@@ -27,8 +27,8 @@ POSTERN = {'large': -15, 'small': -9}
 NO_BODY = ('minecraft:air', 'minecraft:light[', 'minecraft:ladder', 'minecraft:lever', 'minecraft:polished_blackstone_button',
            'minecraft:white_banner', 'minecraft:end_rod', 'minecraft:chain')
 LOOT = ('chest', 'barrel', 'spawner', 'shulker', 'beacon', 'hopper', 'dispenser', 'dropper', 'furnace', 'vault', 'brewing')
-OPEN = ('minecraft:air', 'minecraft:light[', 'createdeco:industrial_iron_bars', 'createdeco:industrial_iron_door', 'minecraft:end_rod',
-        'minecraft:campfire', 'minecraft:soul_lantern', 'minecraft:chain', 'minecraft:ladder', 'minecraft:lever', 'minecraft:polished_blackstone_button')
+OPEN = ('minecraft:air', 'minecraft:light[', 'createdeco:industrial_iron_bars', 'createdeco:industrial_iron_door', 'createdeco:locked_industrial_iron_door', 'minecraft:end_rod',
+        'minecraft:campfire', 'minecraft:soul_lantern', 'minecraft:chain', 'minecraft:ladder', 'minecraft:lever', 'minecraft:polished_blackstone_button', 'minecraft:dark_oak_button')
 SHINE = {'minecraft:sea_lantern': 15, 'minecraft:pearlescent_froglight': 15, 'minecraft:campfire': 15, 'minecraft:end_rod': 14, 'minecraft:soul_lantern': 10}
 
 
@@ -55,6 +55,9 @@ def template(location):
         blocks[at] = s
     marks = []
     for e in f['entities']:
+        if str(e['nbt']['id']) == 'minecraft:item_display':          # the arms on the racks: looked at, never taken
+            assert str(e['nbt']['item']['id']).startswith('dune:fusil_'), f'{location}: {e["nbt"]["item"]["id"]} on a rack'
+            continue
         assert str(e['nbt']['id']) == 'minecraft:marker', f'{location}: an entity that is not a marker'
         marks.append((tuple(int(v) for v in e['blockPos']), tuple(str(v) for v in e['nbt']['Tags'])))
     supported(location, blocks)
@@ -223,22 +226,43 @@ def wide(size, world):
         assert at[1] != 1 or near(at) & seen, f'{size}: no way two wide to the {room}'
 
 
+def powers(world, k, s):
+    """The cells a lever or a button powers: around itself and its block, and along redstone dust that touches its
+    block (dust gives power to what it touches and to the block it lies on). Enough for the wiring of these rooms."""
+    dx, dz = STEP[s.split('facing=')[1].split(',')[0]]
+    on = (k[0] - dx, k[1], k[2] - dz)
+    def around(c): return [(c[0] + i, c[1] + j, c[2] + q) for i, j, q in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+    assert full(world.get(on)), f'a control on nothing at {k}'
+    out = set(around(on)) | set(around(k))
+    wire = lambda c: world.get(c, '').startswith('minecraft:redstone_wire')
+    todo = [c for c in around(on) if wire(c)]; seen = set(todo)
+    while todo:
+        c = todo.pop()
+        assert full(world.get((c[0], c[1] - 1, c[2]))), f'dust on nothing at {c}'
+        out.update(around(c)); out.update(around((c[0], c[1] - 1, c[2])))
+        for n in ((c[0] + i, c[1], c[2] + q) for i, q in STEP.values()):
+            if n not in seen and wire(n): seen.add(n); todo.append(n)
+    assert len(seen) <= 15, 'dust too long'
+    return out
+
+
 def doors(size, world):
-    """Each leaf of each door can be opened from both sides: a button or a lever on a block against it."""
+    """Each leaf of each door can be opened from both sides, and one lever or button opens both leaves of a pair.
+    The doors are those no hand opens: a plain createdeco iron door opens on a click and ignores its wiring."""
     leaves = [(k, s) for k, s in world.items() if '_door[' in s and 'half=lower' in s]
+    assert all(s.startswith('createdeco:locked_') for _, s in leaves), f'{size}: a door a hand opens'
+    controls = [(k, powers(world, k, t)) for k, t in world.items() if t.startswith(('minecraft:lever',)) or '_button[' in t]
+    opens = [{(x, y, z) for (x, y, z), _ in leaves if {(x, y, z), (x, y + 1, z)} & p} for _, p in controls]
     for (x, y, z), s in leaves:
         assert 'half=upper' in world.get((x, y + 1, z), ''), f'{size}: half a door at {(x, y, z)}'
         axis = 2 if s.split('facing=')[1].split(',')[0] in ('north', 'south') else 0
-        sides = set()
-        for k, t in world.items():
-            if not t.startswith(('minecraft:lever', 'minecraft:polished_blackstone_button')): continue
-            dx, dz = STEP[t.split('facing=')[1].split(',')[0]]
-            on = (k[0] - dx, k[1], k[2] - dz)
-            if any(sum(abs(on[i] - d[i]) for i in range(3)) == 1 for d in ((x, y, z), (x, y + 1, z))) and k[axis] != (x, y, z)[axis]:
-                sides.add(k[axis] > (x, y, z)[axis])
+        sides = {k[axis] > (x, y, z)[axis] for (k, _), got in zip(controls, opens) if (x, y, z) in got and k[axis] != (x, y, z)[axis]}
         assert sides == {True, False}, f'{size}: the door at {(x, y, z)} cannot be opened from both sides'
+        twins = [(x + i, y, z + q) for i, q in STEP.values() if (x + i, y, z + q) in dict(leaves)]
+        for got in opens:
+            assert (x, y, z) not in got or all(t in got for t in twins), f'{size}: a control opens one leaf of the pair at {(x, y, z)}'
     zg = POSTERN[size]
-    assert '_door[' in world.get((0, 1, zg), '') and len(leaves) == (3 if size == 'large' else 1), f'{size}: postern or grille missing'
+    assert '_door[' in world.get((0, 1, zg), '') and len(leaves) == (9 if size == 'large' else 1), f'{size}: postern or grille missing'
 
 
 def reach(size, world, loots):
@@ -345,9 +369,11 @@ if __name__ == '__main__':
         'stray block': lambda: same_as_design('large', ({**assemble('large')[0], (0, 90, 0): 'minecraft:stone'}, {}, [])),
         'block on a chest': lambda: chests('large', {**large, (32, 2, -34): 'minecraft:deepslate_tiles'}, loots),
         'one chest more': lambda: chests('large', {**large, (0, 1, -50): 'minecraft:chest[facing=south]'}, loots),
-        'no lever inside the armoury': lambda: doors('large', {**large, (26, 2, -41): air}),
+        'no lever inside the armoury': lambda: doors('large', {**large, (26, 3, -41): air, (26, 3, -38): air}),
+        'one leaf of a pair unwired': lambda: doors('large', {**large, (25, 4, -39): air}),
+        'a door a hand opens': lambda: doors('large', {k: v.replace('locked_', '') for k, v in large.items()}),
         'no button outside the postern': lambda: doors('large', {**large, (1, 2, -14): air}),
-        'lever without its block': lambda: supported('large', {**large, (25, 2, -41): 'createdeco:industrial_iron_bars'}),
+        'lever without its block': lambda: supported('large', {**large, (25, 3, -41): 'createdeco:industrial_iron_bars'}),
         'ladder without its column': lambda: supported('large', {**large, (-22, 3, -31): air}),
         'passage bricked up': lambda: reach('large', {**large, **{(x, y, -73): 'minecraft:deepslate_tiles' for x in range(-2, 2) for y in range(1, 5)}}, loots),
         'no steps down from the causeway': lambda: assert_((0, 6, 3) in walk('large', {**large, **{(x, y, z): air for x in range(-2, 3) for y in (1, 2) for z in (-1, 0)}})),

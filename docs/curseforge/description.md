@@ -1,103 +1,88 @@
-![Arrakis Colonies](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/header.jpg)
+![Arrakis Colonies](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_modpack.jpg)
 
-**A cooperative desert-planet pack for Minecraft 1.21.1 (NeoForge). Crash in the deep desert, find water, swear an oath to a House, and grow a colony with your friends while the worms circle outside.**
+**A cooperative desert-planet modpack for Minecraft 1.21.1 (NeoForge), inspired by *Dune*. Swear to a House, survive the desert, found a colony, build machines and craft, and travel between worlds. Solo or with friends.**
 
-![A crash site at sunset, with fires around the wreck](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/arrival.jpg)
+**Early beta.** It was built fast and tested little. There has been no session with two real players at once and no full campaign. Please read "What has been tried" before you start.
 
-## One click to play
+![Survive](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/band_survive.jpg)
 
-Press **Install** in the CurseForge App, then **Play**. The app downloads every mod for you, DuneCraft included. There is nothing to fetch by hand.
+Heat and thirst matter, and shade is worth fighting for. Weekly Coriolis storms sweep the deep desert and leave new wrecks behind. Sandworms follow vibrations on open sand: running, engines, landings. Stay on the rock, or learn to use a thumper and maker hooks.
 
-## Survive the desert
+![Survive, then harvest the spice](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/card_desert.jpg)
 
-Heat and thirst matter, and shade is worth fighting for. Sandworms hunt on the open sand: stay on the rock, or be quick.
+![Your colony](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/band_colony.jpg)
 
-![A giant sandworm bursting out of the sand](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/sandworm.jpg)
+With MineColonies you recruit citizens and guards, in one of eight building styles. Create and Create Aeronautics give you machines and craft of your own.
 
-## Harvest the spice
+![Found a colony](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/card_colony.jpg)
 
-Drive out to a spice field, gather what you can, and leave before something hears you. Trade it, or spend it on a Guild fare.
+![Six Houses](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/band_houses.jpg)
 
-![A player and a buggy in an orange spice field](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/spice.jpg)
+The House you swear to decides your home world, your difficulty, your gear, your buildings and your story.
 
-## Found a colony
+![House Atreides: starts on Caladan, easy](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_card_at.jpg)
 
-Start with a wreck and a few supplies. With MineColonies you recruit citizens, guards and caravans, and build with Create.
+![House Harkonnen: starts on Giedi Prime, normal](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_card_hk.jpg)
 
-![A desert colony with blue domes, awnings and citizens in the street](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/colony.jpg)
+![House Corrino: starts on Kaitain, normal](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_card_co.jpg)
 
-## Choose your side
+![The Smugglers: start on Arrakis, hard](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_card_sm.jpg)
 
-Swear your oath in the quest book. Reputation with each faction unlocks trades and gear. Each one has its own people, armour, weapons, banners, camps and quest chapter.
+![Bene Gesserit: start on Wallach IX, hard](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_card_bg.jpg)
 
-![House Atreides](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_at.jpg)
+![The Fremen: start on Arrakis, very hard](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_card_fr.jpg)
 
-![House Harkonnen](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_hk.jpg)
+![War](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/band_war.jpg)
 
-![The Fremen](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_fr.jpg)
+Each in-game day your House gives an order: obey it, or sell it to a rival (`/dune_war`). Around that war: front operations of six kinds, raids on forts, field digs, contracts and shared missions. The story moves through six ages. A quest book with 22 chapters is available in 11 languages; the translations still need review by native speakers.
 
-![House Corrino](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_co.jpg)
+![Six Houses at war](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/card_war.jpg)
 
-![The Smugglers](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_ct.jpg)
+![Other worlds](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/band_travel.jpg)
 
-![Bene Gesserit](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_bg.jpg)
+Arrakis, Caladan, Giedi Prime, Kaitain, Wallach IX and Salusa Secundus. Only the Spacing Guild crosses space: you board at a spaceport and pay in solari or spice. Your own craft stay on their planet.
 
-![Harkonnen guards lined up on the rocks at dusk](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/guards.jpg)
+![Leave the planet](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/card_travel.jpg)
 
-## Arm yourself
+![Gallery](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/band_gallery.jpg)
 
-![Rifles, blades and faction armour](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gear.jpg)
+Screenshots from the game, taken on test worlds.
 
-## Cross the sand, or fly over it
+![Flying over the rocks of Arrakis](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gal_1.jpg)
 
-![Sandbike, dune buggy and ornithopter](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/vehicles.jpg)
+![Carthag, the Harkonnen city](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gal_2.jpg)
 
-![An ornithopter flying over the desert](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/flight.jpg)
+![Riding a sandworm](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gal_3.jpg)
 
-## Leave the planet
+![The domes of Wallach IX](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gal_4.jpg)
 
-Pay the Guild in Solari or spice and visit Caladan, Giedi Prime and Kaitain. Build your own ships with Create Aeronautics to fly within a planet; only the Guild travels between worlds.
+![An Atreides hall](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gal_5.jpg)
 
-![Ships of the Spacing Guild, Atreides, Harkonnen, Corrino and Smugglers](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/ships.jpg)
+![A Harkonnen bunker in the sand](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gal_6.jpg)
 
----
+![Late game: grass on Arrakis](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gal_7.jpg)
 
-**Unofficial fan project. Not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment or any other rights holder of *Dune*.**
+![A crashed ornithopter on the open sand](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gal_8.jpg)
 
-**NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+![What has been tried](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/band_beta.jpg)
 
-## Honest state of the beta
+## What has been tried, and what has not
 
-This is version 0.1.0, a first public test. Expect rough edges.
-
-- Six factions have their own outfits, armour, weapons, banners, camps and quest chapter. House Harkonnen is the most detailed; the others still need polish.
-- Caladan, Giedi Prime and Kaitain can be visited by Guild ship, for a fare in Solari or spice. They have terrain, a port and local dangers, but few buildings beyond the port.
-- Ships you build with Create Aeronautics fly within one planet. Only the Guild travels between worlds.
-- The quest book is available in 11 languages. The translations need review by native speakers, and the guide book title is still in French.
-- The colony loop (combat, work, spice blows, reputation) has had little play testing.
-- Performance with many players has not been measured.
+- One person has checked things by hand in a running game. The war story was played with a single client in test runs.
+- Server load was measured with four simulated players, not with real ones.
+- **Never played:** two real players at once, the colony war with a real colony, a raid from start to end on a fort, a harvest front, a merchant voyage without operator commands, and most steps of the 66 newest missions.
+- **Rarely tried:** the late game (greening Arrakis, atomics, the spice agony, the Jihad, gholas). The battle of Enfeil has so far been won by a single player.
+- **Closed by default:** the hold of the Guild Heighliner and the battle for Habbanya are off until the server owner turns them on.
+- **Rough:** balance, Sardaukar helmets that look too much alike, and a gamepad that was never tried with a real pad.
 - Worlds from this beta may not carry over to later versions. Back up before updating.
 
-## Requirements
+## Requirements and installing
 
-- Minecraft 1.21.1 through the CurseForge App
-- Allocate 8 GB of memory to the pack
-- Playing with friends: see the guide below
+1. In the CurseForge App, search for **Arrakis Colonies** and press **Install**. The app downloads the mods, DuneCraft included.
+2. In the settings of the pack, set the memory to about 8192 MB.
+3. Press **Play** and create a new world.
 
-## Installing
-
-1. In the CurseForge App, search for **Arrakis Colonies** and press **Install**.
-2. In the app settings for the pack, set the memory to about 8192 MB.
-3. Press **Play** and create a new world. You start on Arrakis and receive a guide book.
-
-## Optional shaders
-
-Two shaders are listed as optional files, and neither is turned on by default. Both keep the ochre sky of Arrakis.
-
-- **MakeUp - Ultra Fast**: the lightest, for modest graphics cards
-- **Complementary Shaders - Reimagined**: medium to high cost, soft light and haze
-
-To turn one on: Options, Video Settings, Shader Packs. If something looks wrong, turn the shader off first.
+**Optional shaders**, both off by default: MakeUp - Ultra Fast (the lightest) and Complementary Shaders - Reimagined. To turn one on: Options, Video Settings, Shader Packs. Distant Horizons is also included, off by default; it is heavy. Controlify is included for gamepads.
 
 ## Playing with friends
 
@@ -107,27 +92,27 @@ To turn one on: Options, Video Settings, Shader Packs. If something looks wrong,
 
 1. Download the **server pack** listed under the additional files of the same release.
 2. Unzip it into an empty folder. You need Java 21.
-3. DuneCraft: if this pack is installed on the same computer through the CurseForge App, the installer copies the file from there. Otherwise, download `dunemm` 1.1.0 from [its CurseForge page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod) and put it in the `mods` folder.
+3. DuneCraft: if the pack is installed on the same computer through the CurseForge App, the installer copies the file from there. Otherwise, download `dunemm` 1.1.0 from [its CurseForge page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod) and put it in the `mods` folder.
 4. Read the Minecraft EULA, then set `eula=true` in `eula.txt`.
 5. Run `start.bat` (Windows) or `sh start.sh` (Linux). The first run downloads the mods and installs NeoForge.
 6. Open TCP port 25565. For voice chat, also open UDP port 24454.
 
-Everyone must use the same pack version as the server. The pack is made for co-op: the server pack turns player-versus-player combat off (`pvp` in `server.properties`).
+Everyone must use the same pack version as the server. The pack is made for co-op: the server pack turns player-versus-player combat off.
 
 ## AI assistance
 
-Part of this project (code, scripts, configuration, translations, textures, 3D shapes, this page and its artwork) was made with the help of AI. Problems may remain: please report them. Artists, builders and translators are welcome to improve or replace anything.
+Made with the help of AI: code, scripts, configuration, translations, textures, 3D shapes, this page and its artwork. The pictures on this page are built from game screenshots, model renders and textures of the project, assembled by a script with frames and captions; none of them is an AI-generated scene. Problems may remain: please report them.
 
 ## Credits and licences
 
 - Code and scripts: GPL-3.0. Original assets: CC BY-SA 4.0.
 - **Music:** generated with Suno (AI) for this pack. It is not covered by the CC BY-SA licence above.
 - **NPC voices:** AI-generated with ElevenLabs. They are not covered by the CC BY-SA licence above.
-- Every mod in the pack belongs to its authors and keeps its own licence. The full list is on the pack's dependencies page.
+- Every third-party mod belongs to its authors and keeps its own licence. The full list is on the dependencies page of the pack.
 - **DuneCraft** is All Rights Reserved. Many thanks to its author. The pack lists it as a dependency, so the CurseForge App downloads it from [its own page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod); we do not redistribute it.
 - **Dune - Sandworms** is our modified fork, under GPL-3.0, of [Desert Behemoths: Sandworms!](https://github.com/frozenhamburgers/desert-behemoths-sandworms) by frozenhamburgers and JellyCarbonara. They made the worm, its movement, models and sounds; they neither made nor support our version. [Source and list of changes](https://github.com/benjibossk/arrakis-colonies/tree/main/mods-src/dune-worms).
-- **Our own mods** (creatures, vehicles, ships, interface, House outfits and shields, guide book, world data) by the Arrakis Colonies team, GPL-3.0 code and CC BY-SA 4.0 assets. [Source](https://github.com/benjibossk/arrakis-colonies/tree/main/mods-src).
-- **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT and [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
+- **Our own mods** (creatures, vehicles, ships, interface, House outfits and shields, guide book, world data) by the Arrakis Colonies team. [Source](https://github.com/benjibossk/arrakis-colonies/tree/main/mods-src).
+- **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT and [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST. We do not redistribute them; problems with them in this pack are ours to fix, so report them to us.
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.
 
 ## Help and feedback
@@ -136,3 +121,9 @@ Part of this project (code, scripts, configuration, translations, textures, 3D s
 - Source and bug reports: https://github.com/benjibossk/arrakis-colonies
 
 If you hold rights to something here and want it changed or removed, open an issue on GitHub and we will act promptly.
+
+---
+
+**Unofficial fan project. Not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment or any other rights holder of *Dune*.**
+
+**NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
