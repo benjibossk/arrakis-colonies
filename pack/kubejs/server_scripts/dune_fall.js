@@ -16,14 +16,15 @@ const FALL_THEIRS = { a: ['harkonnen_trooper', 'harkonnen_rifleman'], c: ['harko
 const FALL_BUILD = {
   a: [[0, 'spaceport', -27, -130], [180, 'block_harkonnen_transport', -55, 66], [181, 'block_harkonnen_transport', -7, 72],
     [182, 'block_harkonnen_transport', 41, 66], [600, 'block_frigate_corrino', -11, 84], [720, 'crusher', -16, 6]],
-  c: [[0, 'sietch_tabr', -34, -144], [1, 'block_frigate_harkonnen', -21, 70]],
+  c: [[0, 'sietch_tabr', -34, -144], [1, 'block_harkonnen_gunship', 56, 6]],
   b: [[0, 'imperial_flagship', -23, 80]],
   r: []
 }
 const FALL_SIZE = { spaceport: [55, 16, 55], crusher: [33, 17, 33], imperial_flagship: [47, 43, 55], sietch_tabr: [68, 44, 83],
-  block_harkonnen_transport: [15, 11, 38], block_frigate_harkonnen: [43, 23, 46], rakis_apron_transport: [25, 18, 41], rakis_apron_noship: [41, 18, 29], block_frigate_corrino: [23, 28, 60] }
-// the frigate of the bombing hangs in the air (no new gunship is built)
-const FALL_HIGH = { block_frigate_harkonnen: 30 }
+  block_harkonnen_transport: [15, 11, 38], block_harkonnen_gunship: [23, 31, 19], rakis_apron_transport: [25, 18, 41], rakis_apron_noship: [41, 18, 29], block_frigate_corrino: [23, 28, 60] }
+// The gunship of the bombing hangs in the air, east of the lanes (the right one ends at x 55) and some 70
+// blocks from the sietch. It is scenery: nobody flies it, so it calls no worm.
+const FALL_HIGH = { block_harkonnen_gunship: 30 }
 const FALL_JACKS = [[-6, 5], [0, 5], [6, 5]], FALL_RUBBLE = [[-48, -52], [0, -52], [48, -52]]
 const FALL_FILL = 32000
 
@@ -389,11 +390,26 @@ function fallSalvo(s, x, axis) {
   x.run.mark = { x: FALL_X[i] + Math.floor(Math.random() * 25) - 12, z: (axis ? -20 : 0) + Math.floor(Math.random() * 25) - 12 + 10 * b.sectors[i].line, wait: 5 }
   fallHere(s).forEach(p => p.setStatusMessage(TR('fall.salvo').color('red')))
 }
+// the fire leaves the gunship: a flash on its firing face while the mark burns, then a streak down to it
+const FALL_GUN = FALL_BUILD.c[1], FALL_MUZZLE = { x: FALL_GUN[2] + 11, y: FALL_Y + FALL_HIGH[FALL_GUN[1]] + 8, z: FALL_GUN[3] }
+function fallGuns(s, m) {
+  const o = FALL_MUZZLE
+  fallDo(s, `particle minecraft:flame ${o.x} ${o.y} ${o.z} 2 2 0.3 0.05 40 force`)
+  fallDo(s, `particle minecraft:large_smoke ${o.x} ${o.y + 1} ${o.z} 2 2 0.5 0.02 20 force`)
+  if (m.wait > 0) return
+  for (let k = 1; k <= 24; k++) {
+    let t = k / 25
+    fallDo(s, `particle minecraft:flame ${(o.x + (m.x - o.x) * t).toFixed(1)} ${(o.y + (FALL_Y + 1 - o.y) * t).toFixed(1)} ${(o.z + (m.z - o.z) * t).toFixed(1)} 0.3 0.3 0.3 0.01 6 force`)
+  }
+  fallDo(s, `playsound minecraft:entity.generic.explode master @a ${o.x} ${o.y} ${o.z} 6 0.5`)
+}
 function fallBlast(s, x) {
   const m = x.run.mark
   if (!m) return
   fallDo(s, `particle minecraft:dust 1 0.2 0.1 2 ${m.x} ${FALL_Y + 0.3} ${m.z} 2.5 0.1 2.5 0 60 force`)
-  if (--m.wait > 0) return
+  --m.wait
+  if (x.run.ch == 'c') fallGuns(s, m)
+  if (m.wait > 0) return
   fallDo(s, `particle minecraft:explosion_emitter ${m.x} ${FALL_Y + 1} ${m.z} 2 1 2 0 6 force`)
   fallDo(s, `playsound minecraft:entity.generic.explode master @a ${m.x} ${FALL_Y} ${m.z} 6 0.8`)
   fallHere(s).filter(p => fallFar(p, m) <= 5 && !p.isCreative()).forEach(p => fallDo(s, `damage ${p.username} 8 minecraft:explosion`))

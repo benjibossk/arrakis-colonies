@@ -59,5 +59,13 @@
   "dune.enfeil.reward.day": "Dzisiejszy udział już został odebrany.",
   "dune.enfeil.home.button": "[Wróć na Arrakis]",
   "dune.enfeil.out": "Trwa tu bitwa. Zabrano cię z powrotem do portu kosmicznego.",
-  "dune.enfeil.protected": "Na polu bitwy nie można kopać ani budować."
+  "dune.enfeil.protected": "Na polu bitwy nie można kopać ani budować.",
+  "dune.enfeil.case.give": "[Oddaj Fremenom]",
+  "dune.enfeil.haul.hint": "Kucnij i kliknij skrzynię, by oddać ją dwóm Fremenom.",
+  "dune.enfeil.haul.go": "%s oddaje spalacz kamieni dwóm Fremenom. Eskortujcie ich!",
+  "dune.enfeil.haul.alone": "Tragarze czekają: trzymajcie się blisko.",
+  "dune.enfeil.haul.contact": "Tragarze czekają: odpędźcie wroga.",
+  "dune.enfeil.haul.one": "Jeden tragarz padł. Drugi idzie dalej, wolniej.",
+  "dune.enfeil.haul.dropped": "Obaj tragarze padli. Odzyskajcie spalacz kamieni.",
+  "dune.enfeil.haul.nopath": "Tragarze nie widzą stąd drogi. Nieście go sami."
 }

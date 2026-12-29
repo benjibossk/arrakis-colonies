@@ -59,5 +59,13 @@
   "dune.enfeil.reward.day": "今日の取り分はすでに受け取っています。",
   "dune.enfeil.home.button": "[アラキスへ帰る]",
   "dune.enfeil.out": "ここでは戦闘が行われています。宇宙港へ戻されました。",
-  "dune.enfeil.protected": "戦場では掘ることも建てることもできません。"
+  "dune.enfeil.protected": "戦場では掘ることも建てることもできません。",
+  "dune.enfeil.case.give": "[フレメンに託す]",
+  "dune.enfeil.haul.hint": "しゃがんで箱をクリックすると、二人のフレメンに託せる。",
+  "dune.enfeil.haul.go": "%sはストーンバーナーを二人のフレメンに託した。護衛せよ！",
+  "dune.enfeil.haul.alone": "運び手は待っている：そばを離れるな。",
+  "dune.enfeil.haul.contact": "運び手は待っている：敵を追い払え。",
+  "dune.enfeil.haul.one": "運び手が一人倒れた。残りは遅くなって進む。",
+  "dune.enfeil.haul.dropped": "運び手が二人とも倒れた。ストーンバーナーを取り戻せ。",
+  "dune.enfeil.haul.nopath": "運び手はここから道を見つけられない。自分で運べ。"
 }

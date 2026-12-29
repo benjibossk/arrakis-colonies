@@ -73,6 +73,8 @@ ServerEvents.recipes(e => {
     }
     houseKit('frigate_atreides', 'atreides', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
     houseKit('frigate_harkonnen', 'harkonnen', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
+    // the frigate's workshop and Guild plan, a third shield in place of a plasteel block
+    houseKit('gunship_harkonnen', 'harkonnen', 'dune:schematic_guild', ['HFH', 'OHO', 'QIQ'])
     houseKit('frigate_corrino', 'corrino', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
     houseKit('frigate_smugglers', 'contrebande', 'dune:schematic_guild', ['HFH', 'OPO', 'QIQ'])
     houseKit('fremen_transport', 'fremen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])

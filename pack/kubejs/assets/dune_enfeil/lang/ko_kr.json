@@ -59,5 +59,13 @@
   "dune.enfeil.reward.day": "오늘은 이미 몫을 받았습니다.",
   "dune.enfeil.home.button": "[아라키스로 돌아가기]",
   "dune.enfeil.out": "이곳에서 전투가 벌어지고 있습니다. 우주항으로 돌려보냈습니다.",
-  "dune.enfeil.protected": "전장에서는 땅을 파거나 건물을 지을 수 없습니다."
+  "dune.enfeil.protected": "전장에서는 땅을 파거나 건물을 지을 수 없습니다.",
+  "dune.enfeil.case.give": "[프레멘에게 맡기기]",
+  "dune.enfeil.haul.hint": "웅크리고 상자를 클릭하면 프레멘 두 명에게 맡깁니다.",
+  "dune.enfeil.haul.go": "%s님이 스톤 버너를 프레멘 두 명에게 맡겼습니다. 호위하세요!",
+  "dune.enfeil.haul.alone": "운반병이 기다립니다: 가까이 있으세요.",
+  "dune.enfeil.haul.contact": "운반병이 기다립니다: 적을 몰아내세요.",
+  "dune.enfeil.haul.one": "운반병 한 명이 쓰러졌습니다. 남은 한 명은 느리게 갑니다.",
+  "dune.enfeil.haul.dropped": "운반병이 모두 쓰러졌습니다. 스톤 버너를 되찾으세요.",
+  "dune.enfeil.haul.nopath": "운반병이 여기서 길을 찾지 못합니다. 직접 옮기세요."
 }

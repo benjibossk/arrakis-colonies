@@ -59,5 +59,13 @@
   "dune.enfeil.reward.day": "你今天已经领过份额了。",
   "dune.enfeil.home.button": "[返回厄拉科斯]",
   "dune.enfeil.out": "此处正在交战。你已被送回太空港。",
-  "dune.enfeil.protected": "战场上不能挖掘或建造。"
+  "dune.enfeil.protected": "战场上不能挖掘或建造。",
+  "dune.enfeil.case.give": "[交给弗雷曼人]",
+  "dune.enfeil.haul.hint": "潜行时点击箱子，交给两名弗雷曼人。",
+  "dune.enfeil.haul.go": "%s把熔石弹交给了两名弗雷曼人。护送他们！",
+  "dune.enfeil.haul.alone": "搬运者在等待：靠近他们。",
+  "dune.enfeil.haul.contact": "搬运者在等待：清除附近的敌人。",
+  "dune.enfeil.haul.one": "一名搬运者倒下了。另一人放慢脚步继续。",
+  "dune.enfeil.haul.dropped": "两名搬运者都倒下了。拿回熔石弹。",
+  "dune.enfeil.haul.nopath": "搬运者从这里找不到路。你们自己搬吧。"
 }
