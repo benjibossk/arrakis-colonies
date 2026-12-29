@@ -115,7 +115,7 @@ function boot(w) {
 const goTo = (p, at) => { p.dim = at.dim; p.x = at.x; p.z = at.z }
 const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod', brass_casing: 'create:brass_casing',
   lantern: 'minecraft:lantern', _banner: 'minecraft:red_banner', iron_bars: 'minecraft:iron_bars', _wall: 'minecraft:sandstone_wall', cauldron: 'minecraft:cauldron', bookshelf: 'minecraft:bookshelf',
-  _fence: 'minecraft:oak_fence', _slab: 'minecraft:oak_slab', _stairs: 'minecraft:oak_stairs', glass: 'minecraft:glass', fluid_pipe: 'create:fluid_pipe' }
+  _fence: 'minecraft:oak_fence', _slab: 'minecraft:oak_slab', _stairs: 'minecraft:oak_stairs', glass: 'minecraft:glass', fluid_pipe: 'create:fluid_pipe', note_block: 'minecraft:note_block' }
 // a machine of Create at y 70, turned by an engine `gap` blocks away (none: gap -1)
 function machine(g, p, id, x, z, speed, gap) {
   const pos = (a, b) => ({ getX: () => a, getZ: () => b }), w = g.w
