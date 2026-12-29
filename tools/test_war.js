@@ -78,4 +78,24 @@ for (let g = 1; g <= 50; g++) {
   assert(taken > 60, 'the war stands still')
 }
 if (games >= 200) for (const h of W.WAR_KEYS) assert((wins[h] || 0) / games > 0.03 && (wins[h] || 0) / games < 0.45, h + ' is out of balance')
+// the War window: the order of the day comes first, then the warning, whose violet is inside the sentence
+{
+  const game = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_war.js'), 'utf8')
+  const fn = game.match(/function warShowOrder[\s\S]*?\r?\n}/)[0]
+  const rows = [], text = k => ({ k: k, kids: [], color(c) { this.c = c; return this }, append(x) { this.kids.push(x); return this } })
+  const ctx = {
+    getFaction: () => 'atreides', warToday: () => 'done', warHeld: () => false, WAR_SISTERS_WARN: 2, warOrderText: () => ({}), warHouseO: () => ({}),
+    TR: text, TO: k => ({ k: k }), Text: { of: s => text(s) }, dvTellraw: (s, p, line) => rows.push(line[0])
+  }
+  vm.createContext(ctx)
+  vm.runInContext(fn + '; this.show = warShowOrder', ctx)
+  ctx.show({}, { tell: t => rows.push(t) }, { orders: { atreides: {} }, agents: { atreides: 2 } })
+  assert.strictEqual(rows[0].k, 'war.order.title', 'the warning hides the order of the day')
+  assert(rows[1].k === '' && !rows[1].c && rows[1].kids[0].k === 'war.sisters.warn' && rows[1].kids[0].c === 'light_purple', 'the window loses the violet')
+  const dir = path.join(__dirname, '../server/kubejs/assets/dune/lang')
+  fs.readdirSync(dir).filter(f => /\.json$/.test(f)).forEach(f => {
+    const t = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+    for (const k of ['warn', 'held']) assert(t['dune.war.sisters.' + k].length <= 70, f + ' ' + k + ' is too long')
+  })
+}
 console.log('ok')
