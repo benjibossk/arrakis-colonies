@@ -22,6 +22,26 @@ const all = w => w.entities.filter(e => ['dune_field', 'dune_front', 'dune_battl
   assert(w.bad.length == 1 && /a colony was not read/.test(w.bad[0]), w.bad.join())
 }
 
+// a payment that fails halfway (error, server stopped): what is already owed is never paid a second time
+{
+  const w = makeWorld(6)
+  w.data.dune_players = '2'
+  const api = boot(w, FILES, NAMES), g = api.g, s = api.s
+  const p = player(w, 'p0', 4000, 4000)
+  p.server = s; p.level = s.getLevel()
+  seconds(w, api, 2)
+  const own = g.warGet(s).own
+  g.frontForceOpen(s, p, 'atreides', Object.keys(own).filter(l => own[l] == 'harkonnen')[0])
+  const st = g.warGet(s)
+  w.data.dune_front_gave = JSON.stringify({ op: st.front.id, by: { [String(p.uuid)]: 1000000, gone: 1000000 } })
+  const run = s.runCommandSilent
+  s.runCommandSilent = c => { if (/^give /.test(String(c))) throw new Error('cut'); return run(c) }
+  assert.throws(() => g.frontEnd(s, st, 'lost'), /cut/)
+  assert.strictEqual(w.data.dune_front_gave, '{}', 'the goods given can be paid again')
+  assert.strictEqual(g.warGet(s).front.paid, true, 'the operation can be paid again')
+  assert(JSON.parse(w.data.dune_front_pay).gone > 0, 'the absent player is forgotten')
+}
+
 function start(seed, files, names, extra, limit) {
   const w = makeWorld(seed)
   w.data.dune_players = '8'
