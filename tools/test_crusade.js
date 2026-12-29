@@ -143,7 +143,8 @@ function game(seed, opts) {
     cut(acts, 'const ACT_SESSION', 'const ACT_PEOPLE'), /const actMates = [\s\S]*?\n}\n/.exec(acts)[0],
     cut(acts, 'const ACT_SIEGES', '// ---------- Atreides: the night'),
     "ServerEvents.tick(e => { if (e.server.tickCount % 20 == 7) Object.keys(actSieges).forEach(id => actSiegeTick(e.server, id)) })",
-    ';this.acts = { actSieges }'
+    'const actFlights = {}, actCargos = {}', cut(acts, 'const actHeld', '// /dune_act:'),
+    ';this.acts = { actSieges, actStray }'
   ].join('\n'), api.ctx)
   const run = api.s.runCommandSilent.bind(api.s), cmds = []
   api.s.runCommandSilent = text => {
@@ -395,6 +396,31 @@ function jihad() {
   t.wait(120, () => { t.foes().forEach(en => kill(t.w, t.api, en)); return !!t.sieges[p.uuid] })
   same([!!t.sieges[p.uuid], p.items['dune:solari'], t.g.jihadGet(t.api.s).won], [false, 80, 1], 'a fight under way on Caladan is stuck')
 
+  // soldiers asleep in an unloaded chunk: not beaten, taken back when they return, given up after a while, thrown out once it is over
+  t = game(9); p = t.join('Ann', 'atreides')
+  const sleep = () => { const men = t.foes(); t.w.entities = t.w.entities.filter(en => men.indexOf(en) < 0); men.forEach(en => { en.alive = false }); return men }
+  // the game loads another object for the same soldier
+  const wake = men => men.map(en => { const back = Object.assign(Object.create(Object.getPrototypeOf(en)), en); t.api.join(back); return back })
+  assert(vm.runInContext('actSiege', t.api.ctx)(t.api.s, p, 'jihad_harkonnen', 0, 64, 0, () => {}))
+  t.wait(60, () => t.foes().length == 0)
+  const stray = t.api.ctx.acts.actStray, first = sleep(), held = t.sieges[p.uuid]
+  assert(first.length > 0, 'no wave')
+  t.wait(2)
+  assert.strictEqual(held.foes.length, first.length, 'a sleeping wave is beaten')
+  const back = wake(first)
+  t.wait(2)
+  assert(held.foes.length == back.length && back.every(en => held.foes.indexOf(en) >= 0 && en.alive && !stray(en)), 'the wave which returned is not taken back')
+  sleep()
+  t.wait(8)
+  assert(held.foes.every(en => en.alive), 'a wave which never comes back blocks the siege')
+  t.wait(60, () => t.foes().length == 0)
+  const last = sleep()
+  p.go('arrakis', 9000, 0)
+  t.wait(30)
+  assert(!t.sieges[p.uuid], 'the siege of nobody goes on')
+  assert(wake(last).every(en => stray(en)), 'a sleeper of an ended siege stays')
+  t.clean()
+
   // Enfeil: the warriors of the world, its officer in the last wave
   t = game(9); p = t.join('Ann', 'atreides')
   t.g.jihadStart(t.api.s, 3, 'atreides')
@@ -425,6 +451,9 @@ const all = () => { rules(); play(); jihad(); files() }
 all()
 
 const DEFECTS = [
+  ['a sleeping wave is beaten', 'dune_acts.js', 'en.isAlive() || (en.getHealth() > 0 && g.gone < 5))', 'en.isAlive())'],
+  ['a wave which never comes back blocks', 'dune_acts.js', 'en.getHealth() > 0 && g.gone < 5)', 'en.getHealth() > 0)'],
+  ['a sleeper of an ended siege stays', 'dune_acts.js', ' || !actHeld(en))', ')'],
   ['open by default', 'dune_crusade.js', "getBoolean('dune_crus_on') == true", "getBoolean('dune_crus_on') != true || true"],
   ['anybody opens', 'dune_crusade.js', 'C.literal(name).requires(op)', 'C.literal(name)'],
   ['no triumph needed', 'dune_crusade.js', 'if (!cruTriumph(s, house))', 'if (false)'],

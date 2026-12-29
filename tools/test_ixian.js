@@ -334,6 +334,12 @@ function play() {
   g.ixnTest(s, p, 'inspect')
   forget(); seconds(w, api, 2)
   assert.strictEqual(thieves().length, 2, 'no thieves')
+  // they sleep in an unloaded chunk: not beaten
+  const asleep = thieves(), seen = w.loaded
+  w.entities = w.entities.filter(e => asleep.indexOf(e) < 0); w.loaded = () => false
+  seconds(w, api, 2)
+  assert(!told('ixn.passed'), 'won while the thieves sleep')
+  w.loaded = seen; asleep.forEach(e => w.entities.push(e))
   thieves().forEach(e => e.discard())
   seconds(w, api, 2)
   assert(told('ixn.passed') && !told('ixn.found'))
@@ -513,6 +519,7 @@ const DEFECTS = {
   'silence is free': [SRC, "else if (day >= w.day + IXN_CASE_AGE)", "else if (false)"],
   'a half debt has no friends': [SRC, "if (lead.trap) ixnThieves", "if (false) ixnThieves"],
   'walls downwind shelter': [ENGINE, "const d = IXN_UPWIND[side]\n", "const d = IXN_UPWIND[IXN_SIDES[(IXN_SIDES.indexOf(side) + 2) % 4]]\n"],
+  'thieves asleep are beaten': [GAME, ' && ixnLoadedAt(s, at)) {', ') {'],
   'inspected from afar': [GAME, 'if (!near.some(k => ixnAway(p, o.machines[k].at) <= IXN_SITE)) return', '']
 }
 const readFile = fs.readFileSync

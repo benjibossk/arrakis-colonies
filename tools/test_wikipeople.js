@@ -77,6 +77,24 @@ test('seeker: the trail goes cold', () => {
   assert(said(p, 'wkp.seek.gone') && !t.g.wkpJson(t.api.s, 'wkp_nests')[p.uuid])
 })
 
+test('seeker: men asleep when the trail goes cold do not come back', () => {
+  const t = setup(), p = t.add('Paul', 0, 0)
+  p.items['dune:snooper'] = 1
+  t.g.wkpOpenSeeker(p, stack('x'))
+  const nest = t.g.wkpJson(t.api.s, 'wkp_nests')[p.uuid]
+  p.x = nest.x + 10; p.z = nest.z
+  t.g.wkpNestTick(t.api.s)
+  const men = F.tagged(t.w, 'dune_wkp')
+  t.w.entities = []
+  men.forEach(en => t.api.join(en))
+  assert.strictEqual(F.tagged(t.w, 'dune_wkp').length, 3, 'they come back while the hideout stands')
+  t.w.entities = []
+  t.w.time += 48001
+  t.g.wkpNestTick(t.api.s)
+  men.forEach(en => t.api.join(en))
+  assert.strictEqual(F.tagged(t.w, 'dune_wkp').length, 0, 'men of a hideout given up')
+})
+
 // ---- baradye pistol
 const sandAt = id => ({ block: { id, x: 20, y: 63, z: 0 } })
 test('baradye: needs a dye and sand, keeps three marks, tells the others', () => {

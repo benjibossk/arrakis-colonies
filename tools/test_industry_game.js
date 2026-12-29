@@ -103,6 +103,13 @@ function play(defect) {
   // a second place of the same kind pays nothing; its guards can also be found gone by the card
   g.indSeek(s, p, 'stravidium', false)
   go(p, run()); seconds(w, api, 3)
+  // one falls far from the place while the others sleep in their unloaded chunks: nothing is won
+  const lured = guards()[0], asleep = guards().slice(1), spot = p.x
+  w.entities = w.entities.filter(e => asleep.indexOf(e) < 0); asleep.forEach(en => { en.alive = false })
+  p.x += 1000; kill(w, api, lured); seconds(w, api, 2)
+  assert(!run().secured, 'won while the guards sleep')
+  p.x = spot; asleep.forEach(en => api.join(en))
+  assert.strictEqual(guards().length, asleep.length, 'guards lost with their chunk')
   guards().forEach(en => { w.entities = w.entities.filter(e => e !== en) })
   const at = [p.x, p.z]
   p.x += 100
@@ -266,7 +273,8 @@ const DEFECTS = [
   "{ const f = indLoad; indLoad = s => Object.assign(f(s), { sold: {} }) }",
   "{ const f = indSave; indSave = (s, st) => { Object.keys(st.paid).forEach(k => delete st.paid[k].proof_weave); f(s, st) } }",
   "{ const f = indSite; indSite = (s, run) => { const was = crsFree; crsFree = () => true; const r = f(s, run); crsFree = was; return r } }",
-  "{ const f = indSeek; indSeek = (s, p, k, t) => f(s, p, k, false) }"
+  "{ const f = indSeek; indSeek = (s, p, k, t) => f(s, p, k, false) }",
+  "opsLoaded = () => true"
 ]
 DEFECTS.forEach(d => {
   let seen = false

@@ -105,6 +105,13 @@ function wkpOperatorDown(en) {
   })
 }
 
+// men of a hideout which was given up while its chunk was asleep: they do not come back
+;['harkonnen_rifleman', 'harkonnen_trooper'].forEach(type => {
+  EntityEvents.spawned('dune_creatures:' + type, e => {
+    const tags = e.entity.getTags()
+    if (tags.contains('dune_wkp') == true && !Object.keys(wkpJson(e.server, 'wkp_nests')).some(id => tags.contains('wkp_' + id) == true)) e.cancel()
+  })
+})
 ItemEvents.rightClicked('dune:seeker_captured', e => wkpOpenSeeker(e.player, e.item))
 EntityEvents.death(e => { if (e.entity.tags.contains('dune_wkp_op')) wkpOperatorDown(e.entity) })
 ServerEvents.tick(e => { if (e.server.tickCount % 20 == 3) wkpNestTick(e.server) })
