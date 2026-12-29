@@ -1,0 +1,2 @@
+// Written by tools/gen_navigator_model.py, do not edit: the pieces of the tank creature, in model pixels.
+const NAV_MODEL = {"lo": [-23, 2, -9], "hi": [23, 49, 6], "pieces": [{"name": "body", "cmd": 7101, "pivot": [0, 25, 0]}, {"name": "head", "cmd": 7102, "pivot": [0, 39, 0]}, {"name": "wing_left", "cmd": 7103, "pivot": [3, 30, 0]}, {"name": "wing_right", "cmd": 7104, "pivot": [-3, 30, 0]}, {"name": "tail", "cmd": 7105, "pivot": [0, 17, -1]}]}

@@ -1,5 +1,5 @@
 import json, os, sys, random
-from nbtlib import File, Compound, List, Int, String, Double
+from nbtlib import File, Compound, List, Int, String, Double, Float
 from chest_lids import lids
 OUT = '.'
 class T:
@@ -32,9 +32,12 @@ class T:
         ents = []
         for x, y, z, tags in s.ent:
             p = [x - mn[0], y - mn[1], z - mn[2]]
+            yaw = next((float(t[4:]) for t in tags if t.startswith('yaw:')), None)
+            nbt = Compound({'id': String('minecraft:marker'), 'Tags': List[String](([] if 'nav_tank' in tags else [String('dune_spawn')]) + [String(t) for t in tags if not t.startswith('yaw:')])})   # a tank is no NPC: the camps must not remove it
+            if yaw is not None: nbt['Rotation'] = List[Float]([Float(yaw), Float(0)])   # turned with the structure when it is placed
             ents.append(Compound({'pos': List[Double]([Double(p[0] + .5), Double(p[1]), Double(p[2] + .5)]),
                                   'blockPos': List[Int]([Int(v) for v in p]),
-                                  'nbt': Compound({'id': String('minecraft:marker'), 'Tags': List[String]([String('dune_spawn')] + [String(t) for t in tags])})}))
+                                  'nbt': nbt}))
         os.makedirs(f'{OUT}', exist_ok=True)
         File({'DataVersion': Int(3955), 'size': List[Int]([Int(mx[i] - mn[i] + 1) for i in range(3)]), 'palette': List[Compound](pal),
               'blocks': List[Compound](blocks), 'entities': List[Compound](ents)}, gzipped=True).save(f'{OUT}/{name}.nbt')
