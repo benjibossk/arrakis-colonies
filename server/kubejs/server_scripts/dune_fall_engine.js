@@ -5,16 +5,18 @@
 const FALL_STEP = 10, FALL_CRATE = 24, FALL_GOODS = ['water', 'bread', 'powder', 'sheet']
 const FALL_USE = 0.16        // of each good, per step and per 12 soldiers fighting
 const FALL_KILL = 0.017      // losses per step and per soldier fighting
-const FALL_LENGTH = { a: 1500, c: 1080, b: 1800 }
+const FALL_CHAPTERS = ['a', 'c', 'b', 'r']       // r: the last fight for Rakis (dune_rakis_engine.js)
+const FALL_LENGTH = { a: 1500, c: 1080, b: 1800, r: 1320 }
 // by 1, 2, 4 and 8 players
 const FALL_ARMY = [96, 120, 156, 204]
-const FALL_FOES = { a: [125, 150, 190, 250], c: [112, 138, 175, 225], b: [112, 136, 176, 224] }
+const FALL_FOES = { a: [125, 150, 190, 250], c: [112, 138, 175, 225], b: [112, 136, 176, 224], r: [115, 145, 185, 235] }
 const FALL_REAL = [56, 64, 80, 80]
 // when the enemy comes: [second, share of the whole, sector (-1: all three)]
 const FALL_WAVES = {
   a: [[180, 0.2, -1], [330, 0.2, -1], [480, 0.2, -1], [600, 0.2, 1], [780, 0.2, 2]],
   c: [[30, 0.3, -1], [240, 0.2, 0], [480, 0.2, 1], [720, 0.3, -1]],
-  b: [[0, 0.35, -1], [480, 0.15, -1], [1020, 0.25, -1], [1260, 0.25, -1]]
+  b: [[0, 0.35, -1], [480, 0.15, -1], [1020, 0.25, -1], [1260, 0.25, -1]],
+  r: [[120, 0.2, -1], [360, 0.2, -1], [540, 0.2, 1], [780, 0.2, -1], [1080, 0.2, -1]]
 }
 
 function fallAt(table, n) {
@@ -25,6 +27,7 @@ function fallAt(table, n) {
 
 // free: companies the fall of Arrakeen saved (b only); stock: what was brought before the battle
 function fallNew(ch, n, free, stock) {
+  if (FALL_CHAPTERS.indexOf(ch) < 0) return null
   const b = { ch: ch, n: n, t: 0, army0: 0, army: 0, sectors: [], companies: [], reserve: [], depot: {}, result: '',
     civ: { total: 60, safe: 0, lost: 0 }, shown: 0, jacks: 0, crusher: -1, charge: 0, breach: false, worms: 0, door: 0,
     exits: [0, 0, 0], gone: [false, false, false], escort: 0 }
@@ -43,6 +46,7 @@ function fallNew(ch, n, free, stock) {
     men -= k
     id++
   }
+  if (ch == 'r') b.rk = rakisNew()
   b.army = battleArmy(b)
   return b
 }
@@ -50,6 +54,7 @@ function fallNew(ch, n, free, stock) {
 const fallFoes = b => Math.round(b.sectors.reduce((s, c) => s + c.foe, 0))
 const fallStorm = b => b.ch == 'b' && b.t >= 420 && b.t < 1020
 const fallPhase = b => {
+  if (b.ch == 'r') return rakisPhase(b)
   if (b.ch == 'a') return b.t < 180 ? 'shields' : b.t < 600 ? 'harkonnen' : b.t < 720 ? 'sardaukar' : b.t < 960 ? 'crusher' : b.t < 1140 ? 'sortie' : 'flight'
   if (b.ch == 'c') return b.t < 240 ? 'bombing' : b.t < 720 ? 'evacuate' : b.t < 900 ? 'axis' : 'rearguard'
   return b.t < 300 ? 'approach' : b.t < 420 ? 'breach' : b.t < 720 ? 'storm' : b.t < 1020 ? 'worms' : b.t < 1620 ? 'ring' : 'door'
@@ -193,7 +198,8 @@ function fallChapter(b, ev) {
       b.civ.lost += 20 - k
       ev.push({ k: 'out', exit: i, n: k })
     }
-  } else {
+  } else if (b.ch == 'r') rakisChapter(b, ev)
+  else if (b.ch == 'b') {
     if (b.t < 300) b.charge = Math.min(100, b.charge + (b.sectors[1].lost ? 0 : b.sectors[1].player ? 0.6 : 0.4))
     if (b.t == 300) ev.push({ k: 'charge', ready: b.charge >= 100 })
     if (b.t == 420) { b.breach = true; ev.push({ k: 'breach' }) }
@@ -204,7 +210,7 @@ function fallChapter(b, ev) {
         if (++b.door >= 60) b.result = 'won'
       } else b.door = 0
     }
-  }
+  } else throw new Error('dune_fall: unknown chapter ' + b.ch)
 }
 
 // the worms of the retaking: a thumper in place, one wave of them across a flank, friends in the lane included
