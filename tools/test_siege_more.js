@@ -161,6 +161,51 @@ const CASES = {
     }
   },
 
+  // a holder gone from the server with nobody there: no winner. Unless the army already held the middle
+  abandoned() {
+    const storm = game => () => game.w.entities.filter(e => e.tags.contains('sge') && ![...e.tags.set].some(t => /^sgek_[gj]/.test(t))).forEach(e => { e.x = CX + 28.5; e.z = CZ + 28.5; e.y = GROUND; e.goal = null; e.to = null })
+    const begin = () => {
+      const game = ready('sappers', 0)
+      st(game).caught = true
+      assert(call(game))
+      stand(game.p, 14, 14)
+      return game
+    }
+    // gone before the army is there
+    let game = begin(), w = game.w
+    w.players = []
+    storm(game)()
+    seconds(w, game.api, 55, storm(game))
+    assert(live(game), 'taken with nobody there: ' + st(game).end)
+    assert.strictEqual(live(game).run.hold, 0)
+    seconds(w, game.api, 10, storm(game))
+    assert(!live(game) && st(game).phase == 'build' && !st(game).end, st(game).phase + ' ' + st(game).end)
+    healthy(game)
+    // both stores burnt takes nothing either
+    game = begin()
+    game.w.players = []
+    live(game).run.burnt = [true, true]
+    seconds(game.w, game.api, 20)
+    assert(live(game), 'lost by the stores with nobody there')
+    // gone once the army holds the middle: lost all the same
+    game = begin()
+    seconds(game.w, game.api, 4, storm(game))
+    assert(live(game).run.hold > 0 && live(game).run.hold < 15, 'hold ' + live(game).run.hold)
+    game.w.players = []
+    seconds(game.w, game.api, 20, storm(game))
+    assert(!live(game) && st(game).end == 'taken', 'saved by leaving: ' + st(game).phase + ' ' + st(game).end)
+    healthy(game)
+    // somebody else is there to defend: as before
+    game = begin()
+    const q = person(game.w, 'Zoe', CX + 14, CZ + 14)
+    q.server = game.s
+    q.y = GROUND
+    game.w.players = [q]
+    seconds(game.w, game.api, 30, storm(game))
+    assert(!live(game) && st(game).end == 'taken', 'a defender there changes nothing: ' + st(game).phase + ' ' + st(game).end)
+    healthy(game)
+  },
+
   // the column: one carrier for each thing, the first to fall is what the assault goes without
   column() {
     const run = kind => {

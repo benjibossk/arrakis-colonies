@@ -383,6 +383,15 @@ function sgeFight(s, st) {
   let guards = live.guards.filter(g => bodies[g.k]).map(g => ({ x: Number(bodies[g.k].x) - st.x, z: Number(bodies[g.k].z) - st.z }))
   near.forEach(p => guards.push({ x: p.x - st.x, z: p.z - st.z }))
   let burnt = run.burnt.filter(x => x).length, end = sgeSecond(run, live.men, guards, live.gaps)
+  // Holder gone from the server and nobody there: the army takes nothing while the minute runs, so that it is called
+  // off with no winner. Unless it already held the middle when the last of them left: leaving does not save the place
+  if (!st.robot) {
+    if (around.length || frontOnline(s, st.owner)) live.seized = run.hold > 0
+    else {
+      live.seized = live.seized && run.hold > 0
+      if (!live.seized) { run.hold = 0; if (end == 'taken') end = '' }
+    }
+  }
   if (!end && run.burnt.filter(x => x).length != burnt) {
     around.forEach(p => p.tell(TR('sge.store.lost').color('red')))
     live.job = sgePlanner(run, live.m)

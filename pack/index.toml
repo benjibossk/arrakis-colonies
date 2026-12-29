@@ -20298,7 +20298,7 @@ hash = "204e9dd2fe1d7c12786ad209c8fb57c83695ce0b19201e82175112d8e5a5bc12"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege.js"
-hash = "ca222f3db630e8fb7ccab483343f48b664888296fae05d890ee8b43dcfb1cdd8"
+hash = "be791cf35c3e4df8abb8d2407b285cbddc80689c597559767fb31b62f6590fe1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_engine.js"
