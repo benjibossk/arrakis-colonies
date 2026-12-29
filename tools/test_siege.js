@@ -392,11 +392,17 @@ const CASES = {
         assert(call(game))
         for (let i = 0; i < stop && !w.set.length; i++) seconds(w, game.api, 1)
         if (stop == 99) assert(w.set.length && game.g.sgeMem.live, 'this one must stop after a breach')
+        // the server is back before its holder: the word waits, and is said once
+        w.players.splice(w.players.indexOf(p), 1)
+        p.told.length = 0
         up(game, true)
         assert.strictEqual(tagged(w, 'sge').length, 0, 'soldiers of before')
+        seconds(w, game.api, 5)
+        w.players.push(p)
         seconds(w, game.api, 30)
         assert.strictEqual(game.g.sgeMem.st.phase, 'build')
         assert(!game.g.sgeMem.live)
+        assert.strictEqual(p.told.filter(k => k == 'sge.off').length, 1, 'told once that it was called off')
         assert.strictEqual(world(w), built, 'the walls as they were')
         assert.strictEqual(p.items['dune:solari'], 940)
       }
@@ -858,6 +864,8 @@ if (!only) {
     ['given before it is struck', G, 'sgeMem.st = null\n  sgeMem.blocks = {}\n  sgeMem.ground = null\n  sgePut(s) // struck', 'sgeMem.blocks = {}\n  sgePut(s) // struck', 'hands'],
     ['the assault goes on after a restart', G, "else sgeOff(s, st, 'restart')", "else { st.phase = 'build'; sgeStart(s, st) }", 'restarts'],
     ['the hole is not mended', G, "if (sgeMem.live) sgeFight(s, st)\n    else sgeOff(s, st, 'restart')", "if (sgeMem.live) sgeFight(s, st)\n    else st.phase = 'build'", 'restarts'],
+    ['nobody is told after a restart', G, 'if (st.word) sgeWord(s, st)', '', 'restarts'],
+    ['told again every second', G, 'st.word = false', '', 'restarts'],
     ['a block comes back without its state', G, "${st.states[b[2] - 1] || ''} keep", ' keep', 'restarts'],
     ['old soldiers come back', G, "if (!sgeMem.summoning && e.entity", 'if (false && e.entity', 'restarts'],
     ['walking away costs nothing', G, 'if (!owner) { sgeOff', 'if (true) { sgeOff', 'fled'],
