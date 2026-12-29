@@ -385,6 +385,7 @@ if __name__ == '__main__':
     import synoche_dune; regles['citoyens']['synoche'] = synoche_dune.ecrire(reliefs, mc)  # army of Enfeil
     import errants_dune  # troops of the late eras
     if errants_dune.METIERS: regles['citoyens']['errants'] = errants_dune.ecrire(reliefs, mc)
+    import salusa_dune; regles['citoyens']['salusa'] = salusa_dune.ecrire(reliefs, mc)  # people of Salusa Secundus
     import tenue_guerre_fremen; regles['citoyens']['fremenwar'] = tenue_guerre_fremen.ecrire(reliefs, mc)  # war dress worn beyond Arrakis
     import sardaukar_tenues; regles['citoyens']['corrino'].update(sardaukar_tenues.ecrire(reliefs, mc))  # court and Salusa Sardaukar
     import tenues_joueur; tenues_joueur.ecrire(reliefs)  # the armour worn by players, cut out of the NPC outfits above

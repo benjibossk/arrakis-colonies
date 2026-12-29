@@ -1,0 +1,32 @@
+{
+ "structures": [
+  {
+   "structure": "dune:salusa_workshop",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 8,
+  "salt": 51091,
+  "clear_of": [
+   {
+    "set": "dune:salusa_sites",
+    "chunks": 8
+   }
+  ],
+  "ground": {
+   "radius": 16,
+   "max_rise": 8,
+   "min_y": 58,
+   "footprint": {
+    "width": 25,
+    "depth": 18,
+    "x1": 0,
+    "z1": 0,
+    "x2": 24,
+    "z2": 17
+   }
+  }
+ }
+}

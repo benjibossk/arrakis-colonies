@@ -24,6 +24,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 | `caladan_keep`, `caladan_hamlet` | `tools/place_caladan.py` | redrawn 2026-12-24 from the films; same day: vaulted hearth, square piers and stone walls in the great hall of the keep; 2026-12-28 hamlet: grey stone gables with round claustra windows, stone smokehouse, slate roofs on smokehouse and well (triangular huts and their colours kept, see COLONY_REFERENCES) |
 | `kaitain_pavilion`, `kaitain_theatre` | `tools/place_kaitain.py` | redrawn / new 2026-12-24 |
 | `salusa_parade`, `salusa_prison` | `tools/place_salusa.py` | new 2026-12-24 |
+| `salusa_workshop` | `tools/place_salusa_workshop.py` | new 2026-12-29; our invention: the wire and its vine are in the books, this workshop is not |
 | `wallach_school` | `tools/place_wallach.py` | new 2026-12-24; same day: ribbed domes on the roofs, round hall of the Reverend Mother, tube-shaped wings |
 | `terraformer` | `tools/place_terraformer.py` | new 2026-12-24: a floating pyramid of brown plates that rains on an oasis; stair in the mast, deck of condensers, garden and planetologist under the roof |
 | `kaitain_banquet` | `tools/place_banquet.py` | new 2026-12-24: two leaning walls with moulded ribs meet at a slot of light, a round window behind an uneven stone screen, one long table on a round carpet; the great bowl serves a shared meal |

@@ -280,11 +280,11 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 
 | Axis | Sardaukar | Saluskans |
 |---|---|---|
-| NPCs | 2: pillagers re-skinned (norse archer / chief, 3 types) in 3D with loot tables; an Easy NPC Bashar at the Kaitain spaceport; Levenbrech, Bator and Bashar in the tribute raid | 0: no entity, no text beyond lore |
+| NPCs | 2: pillagers re-skinned (norse archer / chief, 3 types) in 3D with loot tables; an Easy NPC Bashar at the Kaitain spaceport; Levenbrech, Bator and Bashar in the tribute raid | 1: a freed convict, a shigawire spinner and a gardener of the exiled court, in relief; their clothes are our invention; not yet seen in game |
 | Armour | 2: one of three versions (book / film / game) | 0 |
 | Weapons | 2: `arme_lame_sardaukar` | 0 |
 | Gameplay | 1: `dune_imperium.js` tribute, paid to the Bashar or through the quests, and Sardaukar raid; reputation counts Sardaukar kills | 0 |
-| World | 2: Salusa Secundus can be visited: port, parade ground, prison (2026-12-24) | 0: no inhabitants of their own |
+| World | 2: Salusa Secundus can be visited: port, parade ground, prison (2026-12-24) | 1: one shigawire workshop with its people (`salusa_workshop`), our invention, only in chunks never visited before |
 
 ### Missing according to the lore
 
@@ -293,7 +293,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | 1 | Higher ranks (Colonel Bashar, Burseg) in the camps and at court | L02; ROADMAP Phase 3 | Low | DEV, 3D |
 | 2 | Other two outfit versions | L03 plates 14-16; L12 | Medium | 3D |
 | 3 | Done: Sardaukar in Harkonnen livery (`dune_livery.js`), not yet seen in game | L02 | Low | DEV, WRI |
-| 4 | Partly: Salusa Secundus world done; no Saluskan inhabitants | L07 | Low | MAP, 3D |
+| 4 | Done: Salusa Secundus world, and the people of a shigawire workshop (`dune_salusafolk.js`), closed by default, not yet seen in game | L07 | Low | MAP, 3D |
 | 5 | Decide legion count and uniform | L12 | Medium | WRI |
 
 ---

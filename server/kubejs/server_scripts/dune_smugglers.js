@@ -189,7 +189,10 @@ ServerEvents.tick(e => {
 ItemEvents.entityInteracted(e => {
   if (String(e.target.type) !== 'easy_npc:humanoid' || String(e.hand) !== 'MAIN_HAND') return
   if (e.target.tags.contains('dune_npc_smuggler_boss')) smugBoss(e.server, e.player)
-  else if (e.target.tags.contains('dune_npc_smuggler_contact')) smugContact(e.server, e.player)
+  else if (e.target.tags.contains('dune_npc_smuggler_contact')) {
+    if (typeof slhContact == 'function') slhContact(e.server, e.player)   // dune_salusafolk.js: a letter to send
+    smugContact(e.server, e.player)
+  }
 })
 
 ServerEvents.commandRegistry(e => {

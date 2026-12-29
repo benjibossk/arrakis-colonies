@@ -102,6 +102,7 @@ function slsSite(s, st, p, run) {
       ys.push(h); low = Math.min(low, h); high = Math.max(high, h)
     }
     if (high - low > 2) continue
+    if (typeof slhNear == 'function' && slhNear(s, dim, x0 + 6, z0 + 8)) continue   // dune_salusafolk.js
     if (towns === null) towns = crsTowns(s, dim)
     let free = true
     for (let i = 0; i < 9 && free; i++) free = crsFree(s, dim, x0 + 6 * (i % 3), z0 + 8 * Math.floor(i / 3), towns)

@@ -68,6 +68,7 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 - The bare stillsuit (`dunemm:stillsuit_*`) follows the same path without an NPC: `tools/tenue_distille.py` draws it with the shared engine, `tools/tenues_joueur.py` cuts it. It is the close-fitting suit alone: grey-brown ribbed pads, nose tube, filter mask worn low, hood rolled on the nape, heel pumps. Bare head and no robe keep it apart from `fremen` (sand robe, turban) and `fremen_war` (helmet, pack, pale tubes). `tools/armures_dune.py` writes its four icons over those of dunemm.
 - The late era sets are costumes: leather level, no recipe. A caravan sells each of them once its mission is won (`ERA_OUTFITS` in `dune_factions.js`). The bare-headed ones have a hood (Face Dancer) or a collar (Honored Matre) as head piece.
 - `kaitain` and `salusa` are costumes: leather level, no recipe, not sold. Ivory (`corrino`) stays the Sardaukar combat dress. The Sardaukar guards wear the court dress on Kaitain and the sealed suit on Salusa (`dune_camps.js`, `dune_salusa.js`).
+- The convict, the spinner and the gardener of Salusa Secundus (`tools/salusa_dune.py`) are characters, not costumes. The books do not describe such clothes: they are our invention.
 - A new wearable set needs an entry in `REFS` and in the `PIECE` pattern of `TenueJoueur.java`.
 
 ## Hearts, bars and minimap
