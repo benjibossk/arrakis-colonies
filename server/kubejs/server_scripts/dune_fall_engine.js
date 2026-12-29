@@ -38,7 +38,7 @@ function fallNew(ch, n, free, stock) {
   b.army0 = men
   men -= held
   while (men > 0) {
-    const k = Math.min(BATTLE_COMPANY, men)
+    let k = Math.min(BATTLE_COMPANY, men)
     b.companies.push({ id: id, sector: (id - 1) % 3, n: k, order: 'hold', owner: '' })
     men -= k
     id++
@@ -82,7 +82,7 @@ function fallNeed(b) {
   let best = null, low = 1e9
   b.sectors.forEach((c, i) => FALL_GOODS.forEach(k => {
     if (c.lost || b.depot[k] <= 0) return
-    const men = b.companies.reduce((s, x) => s + (x.sector == i ? x.n : 0), 0), left = c.stock[k] - men / 60
+    let men = b.companies.reduce((s, x) => s + (x.sector == i ? x.n : 0), 0), left = c.stock[k] - men / 60
     if (left < low) { low = left; best = { sector: i, good: k } }
   }))
   return best
@@ -120,7 +120,7 @@ function fallHurt(b, i, loss) {
   c.hurt = (c.hurt || 0) + loss
   b.companies.forEach(x => {
     if (x.sector != i || x.n <= 0) return
-    const k = Math.min(x.n, Math.floor(c.hurt))
+    let k = Math.min(x.n, Math.floor(c.hurt))
     x.n -= k
     c.hurt -= k
   })
@@ -128,20 +128,20 @@ function fallHurt(b, i, loss) {
 
 function fallFight(b, ev) {
   for (let i = 0; i < 3; i++) {
-    const c = b.sectors[i]
+    let c = b.sectors[i]
     if (c.lost) continue
-    const men = b.companies.filter(x => x.sector == i && x.n > 0), ours = men.reduce((s, x) => s + x.n, 0)
+    let men = b.companies.filter(x => x.sector == i && x.n > 0), ours = men.reduce((s, x) => s + x.n, 0)
     if (c.foe <= 0) continue
     if (ours <= 0) {
       c.line--
       if (c.line < -2) fallLose(b, i, ev)
       continue
     }
-    const attack = men.reduce((s, x) => s + (x.order == 'attack' ? x.n : 0), 0) / ours
-    const fight = Math.min(ours, 2 * c.foe), face = Math.min(c.foe, 2 * ours)
+    let attack = men.reduce((s, x) => s + (x.order == 'attack' ? x.n : 0), 0) / ours
+    let fight = Math.min(ours, 2 * c.foe), face = Math.min(c.foe, 2 * ours)
     let hit = 1 + 0.4 * attack, taken = 1 + 0.3 * attack
     FALL_GOODS.forEach(k => {
-      const want = FALL_USE * fight / 12, got = Math.min(want, c.stock[k])
+      let want = FALL_USE * fight / 12, got = Math.min(want, c.stock[k])
       c.stock[k] -= got
       if (got >= want * 0.99) return
       if (k == 'powder') hit *= 0.55
@@ -152,10 +152,10 @@ function fallFight(b, ev) {
     if (c.player) { hit *= 1.15; taken *= 0.9 }
     // the storm cuts every shield and silences the guns: ours close in, theirs cannot shoot (a rule of the game)
     if (fallStorm(b)) { hit *= 1.25; taken *= 0.6 }
-    const down = Math.min(c.foe, fight * FALL_KILL * hit)
+    let down = Math.min(c.foe, fight * FALL_KILL * hit)
     c.foe -= down
     fallHurt(b, i, face * FALL_KILL * taken)
-    const now = b.companies.reduce((s, x) => s + (x.sector == i ? x.n : 0), 0)
+    let now = b.companies.reduce((s, x) => s + (x.sector == i ? x.n : 0), 0)
     if (c.foe > 2 * now + 4) c.line--
     else if (attack > 0.5 && now > c.foe) c.line = Math.min(2, c.line + 1)
     if (c.line < -2) fallLose(b, i, ev)
@@ -176,7 +176,7 @@ function fallChapter(b, ev) {
     if (b.t > 960 && b.t <= 1200 && b.companies.filter(c => c.order == 'escort' && c.n > 0).length >= 2) b.escort++
     // an ornithopter a minute while the gate (the right sector) holds
     if (b.t > 1140 && b.t % 60 == 0 && !b.sectors[2].lost) {
-      const k = Math.min(b.civ.total - b.civ.safe, b.escort >= 180 ? 16 : 8)
+      let k = Math.min(b.civ.total - b.civ.safe, b.escort >= 180 ? 16 : 8)
       b.civ.safe += k
       ev.push({ k: 'thopter', n: k })
     }
@@ -188,7 +188,7 @@ function fallChapter(b, ev) {
       if (b.gone[i] || b.t < 240 + 160 * i || b.exits[i] < 10) continue
       if (++b.exits[i] < 70) continue
       b.gone[i] = true
-      const k = b.sectors[i].lost ? 10 : 20
+      let k = b.sectors[i].lost ? 10 : 20
       b.civ.safe += k
       b.civ.lost += 20 - k
       ev.push({ k: 'out', exit: i, n: k })
@@ -225,7 +225,7 @@ function fallSecond(b) {
   if (b.result) return ev
   FALL_WAVES[b.ch].forEach(w => {
     if (w[0] != b.t) return
-    const all = Math.round(fallAt(FALL_FOES[b.ch], b.n) * w[1]), open = [0, 1, 2].filter(i => !b.sectors[i].lost)
+    let all = Math.round(fallAt(FALL_FOES[b.ch], b.n) * w[1]), open = [0, 1, 2].filter(i => !b.sectors[i].lost)
     if (!open.length) return
     if (w[2] >= 0 && !b.sectors[w[2]].lost) b.sectors[w[2]].foe += all
     else open.forEach(i => b.sectors[i].foe += all / open.length)
@@ -237,7 +237,7 @@ function fallSecond(b) {
     if (r[0] != b.t) return
     let left = r[1], id = b.companies.reduce((m, x) => Math.max(m, x.id), 0)
     while (left > 0) {
-      const k = Math.min(BATTLE_COMPANY, left), to = [1, 0, 2].filter(i => !b.sectors[i].lost)[0]
+      let k = Math.min(BATTLE_COMPANY, left), to = [1, 0, 2].filter(i => !b.sectors[i].lost)[0]
       b.companies.push({ id: ++id, sector: to === undefined ? 1 : to, n: k, order: 'hold', owner: '' })
       left -= k
     }

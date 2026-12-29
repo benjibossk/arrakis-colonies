@@ -103,7 +103,7 @@ function checks(E) {
   const wa = E.fallNew('a', 1); wa.t = 800; wa.sectors[0].foe = 40
   ok(E.fallWorm(wa, 0) == 0, 'no worm in the fall')
 
-  const g = E.fallNew('a', 1); g.t = 1200; g.sectors[2].lost = true; E.fallSecond(g)
+  const g = E.fallNew('a', 1); g.t = 1199; g.sectors[2].lost = true; E.fallSecond(g)
   ok(g.civ.safe == 0, 'no ornithopter through a lost gate')
 
   // the battle is stored as text
