@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[4 Spulen spannen]",
   "dune.lse.case.noreel": "Du brauchst %s Spulen Shigadraht.",
   "dune.lse.enfeil.owed": "Du hast vor deinem Fortgehen gekämpft: hier ist dein Anteil.",
-  "dune.lse.enfeil.back": "Die Schlacht um Enfeil tobt noch."
+  "dune.lse.enfeil.back": "Die Schlacht um Enfeil tobt noch.",
+  "dune.stp.sister": "Verbannte Schwester",
+  "dune.stp.boat": "Dieser Posten liegt auf einem Fels im Meer: Fahrt mit dem Boot oder fliegt mit dem Ornithopter."
 }

@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[Rozciągnij 4 szpule]",
   "dune.lse.case.noreel": "Potrzeba %s szpul szigastruny.",
   "dune.lse.enfeil.owed": "Walczyłeś przed odejściem: oto twoja część.",
-  "dune.lse.enfeil.back": "Bitwa o Enfeil wciąż trwa."
+  "dune.lse.enfeil.back": "Bitwa o Enfeil wciąż trwa.",
+  "dune.stp.sister": "Wygnana Siostra",
+  "dune.stp.boat": "Ta placówka stoi na skale pośród morza: płyńcie łodzią albo lećcie ornitopterem."
 }

@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[Tendre 4 bobines]",
   "dune.lse.case.noreel": "Il faut %s bobines de shigavrille.",
   "dune.lse.enfeil.owed": "Vous avez combattu avant de partir : voici votre part.",
-  "dune.lse.enfeil.back": "La bataille d'Enfeil fait toujours rage."
+  "dune.lse.enfeil.back": "La bataille d'Enfeil fait toujours rage.",
+  "dune.stp.sister": "Sœur exilée",
+  "dune.stp.boat": "Ce poste est sur un rocher en mer : allez-y en barque ou en ornithoptère."
 }

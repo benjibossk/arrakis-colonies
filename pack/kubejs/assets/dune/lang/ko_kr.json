@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[릴 4개 설치]",
   "dune.lse.case.noreel": "시가와이어 릴 %s개가 필요합니다.",
   "dune.lse.enfeil.owed": "떠나기 전에 싸웠습니다. 당신의 몫입니다.",
-  "dune.lse.enfeil.back": "엔페일 전투가 아직 벌어지고 있습니다."
+  "dune.lse.enfeil.back": "엔페일 전투가 아직 벌어지고 있습니다.",
+  "dune.stp.sister": "추방된 시스터",
+  "dune.stp.boat": "이 초소는 바다의 바위 위에 있습니다. 배나 오니솝터를 타고 가십시오."
 }

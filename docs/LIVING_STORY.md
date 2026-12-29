@@ -831,9 +831,9 @@ Missions in `dune_story_c8.js`; the New Desert in `dune_dry_engine.js` (rules) a
 
 The main story alone is 1.0 to 2.4 h; the rest is chosen. Without the battle, 4.2 to 10 h. Not added, because they are counted elsewhere: the deeds (tender, dig, champion, raid), the colony levels, and the days of the world that pass between questions. Both ways of the missions take two cycles.
 
-**Left for later:** the lift of a worm by a ship (`dune_lift.js` is tied to the cargo of a harvester, so a player carries it), Buzzell and Junction as places of their own. The stones, and the prices and patrols of two states, are in 6.16.
+**Left for later:** the lift of a worm by a ship (`dune_lift.js` is tied to the cargo of a harvester, so a player carries it), Buzzell and Junction as places of their own (both done since: the rock of Buzzell in the sea of Caladan, and the steps of Junction are fought in the open court of its citadel on Kaitain). The stones, and the prices and patrols of two states, are in 6.16.
 
-**Would deserve a real model:** the Honored Matres and their men (today soldiers in their dress), the Futar (today told, never shown), Scytale; Odrade, Murbella, Sheeana, Bellonda, Dortujla, Streggi, Dama, Logno, Rebecca, Duncan, and Teg as a child. And places: the no-ship, the citadel of Junction, the rocks of Buzzell.
+**Would deserve a real model:** the Honored Matres and their men (today soldiers in their dress), the Futar (today told, never shown), Scytale; Odrade, Murbella, Sheeana, Bellonda, Dortujla, Streggi, Dama, Logno, Rebecca, Duncan, and Teg as a child. The places (the no-ship, the citadel of Junction, the rock of Buzzell) are built in real blocks; the missions find them (`dune_storyplaces.js`), and a world generated before them keeps the old points.
 
 ### 6.9 Third lot of missions: 18 more, four new acts
 
@@ -1089,7 +1089,7 @@ Not yet played in game: `tools/test_latewar.js` plays it on a false world. Our o
 - **Patrols** of each state walk round its port: 3 to 6 by the players within 96 blocks, unhurt, on our side, not saved (one read back from disk is refused).
 - **Settlers:** if the families left on the ships, 3 to 6 of them live round the village of the New Desert.
 
-A new cycle empties the purses. **Not done:** no model, drawing or voice of its own; the lift of a worm by a ship; Buzzell and Junction as places of their own.
+A new cycle empties the purses. **Not done:** no model, drawing or voice of its own; the lift of a worm by a ship (Buzzell and Junction have their places since 2026-12-29).
 
 ### 6.17 The long road, Salusa, the worm pens, and an evening by the time one has
 

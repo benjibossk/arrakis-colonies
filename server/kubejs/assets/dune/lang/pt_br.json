@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[Esticar 4 carretéis]",
   "dune.lse.case.noreel": "São precisos %s carretéis de shigafio.",
   "dune.lse.enfeil.owed": "Você lutou antes de sair: aqui está a sua parte.",
-  "dune.lse.enfeil.back": "A batalha de Enfeil ainda está em curso."
+  "dune.lse.enfeil.back": "A batalha de Enfeil ainda está em curso.",
+  "dune.stp.sister": "Irmã exilada",
+  "dune.stp.boat": "Este posto fica num rochedo no mar: vá de barco ou de ornitóptero."
 }

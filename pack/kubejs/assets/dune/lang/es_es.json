@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[Tender 4 carretes]",
   "dune.lse.case.noreel": "Necesitas %s carretes de shigahilo.",
   "dune.lse.enfeil.owed": "Luchaste antes de irte: aquí tienes tu parte.",
-  "dune.lse.enfeil.back": "La batalla de Enfeil aún continúa."
+  "dune.lse.enfeil.back": "La batalla de Enfeil aún continúa.",
+  "dune.stp.sister": "Hermana exiliada",
+  "dune.stp.boat": "Este puesto está en una roca en el mar: id en barca o en ornitóptero."
 }

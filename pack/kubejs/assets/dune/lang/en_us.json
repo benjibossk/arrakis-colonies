@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[String 4 reels]",
   "dune.lse.case.noreel": "You need %s reels of shigawire.",
   "dune.lse.enfeil.owed": "You fought for the field before you left: here is your share.",
-  "dune.lse.enfeil.back": "The battle of Enfeil is still being fought."
+  "dune.lse.enfeil.back": "The battle of Enfeil is still being fought.",
+  "dune.stp.sister": "Exiled Sister",
+  "dune.stp.boat": "This post stands on a rock in the sea: go by boat or by ornithopter."
 }

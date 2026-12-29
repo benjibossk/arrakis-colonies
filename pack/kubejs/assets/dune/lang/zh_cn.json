@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[架设4个线轴]",
   "dune.lse.case.noreel": "需要%s个志贺丝线轴。",
   "dune.lse.enfeil.owed": "你离开前参加了战斗：这是你的那一份。",
-  "dune.lse.enfeil.back": "恩费尔之战仍在继续。"
+  "dune.lse.enfeil.back": "恩费尔之战仍在继续。",
+  "dune.stp.sister": "被流放的姐妹",
+  "dune.stp.boat": "这个哨站在海中的礁岩上：请乘船或扑翼机前往。"
 }

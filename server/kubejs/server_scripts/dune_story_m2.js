@@ -191,17 +191,17 @@ Object.assign(OPS, {
     lose: { aim: { atreides: -2 }, pool: {} },
     ways: {
       refuse: [
-        opsStep('table', 'give', 'e6_keep', ['colony'], 4, { items: [[OPS_BREAD, 16], [OPS_WATER, 12]] }),
-        opsStep('envoys', 'judge', 'e6_keep', ['explorer', 'colony'], 5, { spread: 26, ambush: 3, troops: ['smuggler_trooper', 'brigand'] }),
-        opsStep('sea_wall', 'build', 'e6_shore', ['builder'], 4, { block: '_wall', count: 16 }),
-        opsStep('sea_wall_held', 'guard', 'e6_shore', ['fighter', 'builder'], 5, { block: '_wall', count: 16, sec: 240, waves: 2, guards: 5, troops: E5_BANDITS })
+        opsStep('table', 'give', 'bz_keep', ['colony'], 4, { items: [[OPS_BREAD, 16], [OPS_WATER, 12]] }),
+        opsStep('envoys', 'judge', 'bz_keep', ['explorer', 'colony'], 5, { spread: 26, ambush: 3, troops: ['smuggler_trooper', 'brigand'] }),
+        opsStep('sea_wall', 'build', 'bz_strand', ['builder'], 4, { block: '_wall', count: 16 }),
+        opsStep('sea_wall_held', 'guard', 'bz_strand', ['fighter', 'builder'], 5, { block: '_wall', count: 16, sec: 240, waves: 2, guards: 5, troops: E5_BANDITS })
       ],
       listen: [
-        opsStep('landing', 'trail', 'e6_keep', ['explorer'], 5, { from: 'e6_shore', signs: 3, ambush: 3, troops: E5_BANDITS }),
-        opsStep('guests', 'calm', 'e6_keep', ['colony'], 3, { item: OPS_BREAD, troops: ['smuggler_trooper'], guards: 6 }),
-        opsStep('hold_below', 'search', 'e6_shore', ['explorer'], 4, { caches: 7, need: 3, spread: 34 }),
-        opsStep('kennels', 'build', 'e6_shore', ['builder'], 3, { block: 'iron_bars', count: 14 }),
-        opsStep('matres', 'clear', 'e6_shore', ['fighter'], 3, { troops: E5_MATRES, guards: 8 })
+        opsStep('landing', 'trail', 'bz_keep', ['explorer'], 5, { from: 'bz_strand', signs: 3, ambush: 3, troops: E5_BANDITS }),
+        opsStep('guests', 'calm', 'bz_keep', ['colony'], 3, { item: OPS_BREAD, troops: ['smuggler_trooper'], guards: 6 }),
+        opsStep('hold_below', 'search', 'bz_strand', ['explorer'], 4, { caches: 7, need: 3, spread: 34 }),
+        opsStep('kennels', 'build', 'bz_strand', ['builder'], 3, { block: 'iron_bars', count: 14 }),
+        opsStep('matres', 'clear', 'bz_strand', ['fighter'], 3, { troops: E5_MATRES, guards: 8 })
       ]
     }
   }

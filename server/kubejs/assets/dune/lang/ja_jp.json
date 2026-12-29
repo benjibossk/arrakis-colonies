@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[リール4個を張る]",
   "dune.lse.case.noreel": "シガワイヤーのリールが%s個必要です。",
   "dune.lse.enfeil.owed": "離れる前にあなたは戦いました。これがあなたの分け前です。",
-  "dune.lse.enfeil.back": "エンフェイルの戦いはまだ続いています。"
+  "dune.lse.enfeil.back": "エンフェイルの戦いはまだ続いています。",
+  "dune.stp.sister": "追放されたシスター",
+  "dune.stp.boat": "この拠点は海の岩の上にある。舟かオーニソプターで向かえ。"
 }

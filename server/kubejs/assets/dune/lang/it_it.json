@@ -13056,5 +13056,7 @@
   "dune.lse.case.reel": "[Tendi 4 bobine]",
   "dune.lse.case.noreel": "Servono %s bobine di filo shiga.",
   "dune.lse.enfeil.owed": "Hai combattuto prima di andartene: ecco la tua parte.",
-  "dune.lse.enfeil.back": "La battaglia di Enfeil è ancora in corso."
+  "dune.lse.enfeil.back": "La battaglia di Enfeil è ancora in corso.",
+  "dune.stp.sister": "Sorella esiliata",
+  "dune.stp.boat": "Questo posto sta su uno scoglio in mare: andateci in barca o in ornitottero."
 }

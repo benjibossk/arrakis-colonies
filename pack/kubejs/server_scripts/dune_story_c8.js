@@ -10,11 +10,16 @@ Object.assign(OPS_PLACES, {
   e6_grove: { planet: 'wallach', from: 'school', near: 120, far: 200 },
   e6_edge: { planet: 'wallach', from: 'e6_grove', near: 140, far: 220 },
   e6_hill: { planet: 'wallach', from: 'school', near: 160, far: 240 },
-  // Buzzell, a rock in a cold sea
+  // the landed no-ship; without it (an older world) a hill as before, where a ship of plain blocks is put down
+  stp_ship: { planet: 'wallach', find: 'no_ship', from: 'school', near: 160, far: 240, within: 3000, stp: 'ship' },
+  // Buzzell, a rock in a cold sea: the post and its strand on the rock (dune_storyplaces.js), far enough apart for a way
+  // between them (reach 20 each). Without the rock, the old places.
+  bz_keep: { planet: 'caladan', find: 'buzzell_rock', or: 'caladan_places', within: 2500, reach: 20, stp: 'rock' },
+  bz_strand: { planet: 'caladan', from: 'bz_keep', near: 120, far: 200, reach: 20, stp: 'strand' },
   e6_keep: { planet: 'caladan', find: 'caladan_places' },
   e6_shore: { planet: 'caladan', from: 'e6_keep', near: 120, far: 200 },
   // Junction, the old world of the Guild: the citadel and its landing fields
-  e6_citadel: { planet: 'kaitain', find: 'bks_junction', or: 'kaitain_places', within: 2500 },
+  e6_citadel: { planet: 'kaitain', find: 'bks_junction', or: 'kaitain_places', within: 2500, stp: 'junction' },
   e6_flat: { planet: 'kaitain', from: 'e6_citadel', near: 90, far: 150 }
 })
 
@@ -62,30 +67,30 @@ Object.assign(OPS, {
     lose: { aim: { atreides: -2 }, pool: {} },
     ways: {
       buy: [
-        opsStep('landing', 'go', 'e6_shore', ['explorer'], 2, {}),
-        opsStep('stores', 'give', 'e6_keep', ['colony'], 3, { items: [[OPS_BREAD, 20], [OPS_WOOL, 12]], face: 'atreides_trooper@weigher' }),
-        opsStep('stove', 'build', 'e6_keep', ['builder'], 2, { block: 'campfire', count: 4 }),
-        opsStep('beds', 'search', 'e6_shore', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
-        opsStep('pirates', 'clear', 'e6_shore', ['fighter'], 3, { troops: E5_BANDITS, guards: 8 }),
-        opsStep('sacks', 'carry', 'e6_keep', ['colony', 'fighter'], 3, { from: 'e6_shore', loads: 4, ambush: 3, troops: E5_BANDITS })
+        opsStep('landing', 'go', 'bz_strand', ['explorer'], 2, {}),
+        opsStep('stores', 'give', 'bz_keep', ['colony'], 3, { items: [[OPS_BREAD, 20], [OPS_WOOL, 12]], face: 'atreides_trooper@weigher' }),
+        opsStep('stove', 'build', 'bz_keep', ['builder'], 2, { block: 'campfire', count: 4 }),
+        opsStep('beds', 'search', 'bz_strand', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
+        opsStep('pirates', 'clear', 'bz_strand', ['fighter'], 3, { troops: E5_BANDITS, guards: 8 }),
+        opsStep('sacks', 'carry', 'bz_keep', ['colony', 'fighter'], 3, { from: 'bz_strand', loads: 4, ambush: 3, troops: E5_BANDITS })
       ],
       seize: [
-        opsStep('watch', 'search', 'e6_shore', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
-        opsStep('beacon', 'use', 'e6_shore', ['builder'], 2, { caches: 4, item: OPS_COPPER, label: true, sneak: true, spread: 26 }),
-        opsStep('crew', 'clear', 'e6_shore', ['fighter'], 3, { troops: E5_MATRES, guards: 9 }),
-        opsStep('divers', 'calm', 'e6_keep', ['colony'], 3, { item: OPS_BREAD, troops: E6_SISTERS, guards: 6 }),
-        opsStep('cargo', 'carry', 'e6_keep', ['colony', 'fighter'], 3, { from: 'e6_shore', loads: 4, ambush: 4, troops: E5_MATRES })
+        opsStep('watch', 'search', 'bz_strand', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
+        opsStep('beacon', 'use', 'bz_strand', ['builder'], 2, { caches: 4, item: OPS_COPPER, label: true, sneak: true, spread: 26 }),
+        opsStep('crew', 'clear', 'bz_strand', ['fighter'], 3, { troops: E5_MATRES, guards: 9 }),
+        opsStep('divers', 'calm', 'bz_keep', ['colony'], 3, { item: OPS_BREAD, troops: E6_SISTERS, guards: 6 }),
+        opsStep('cargo', 'carry', 'bz_keep', ['colony', 'fighter'], 3, { from: 'bz_strand', loads: 4, ambush: 4, troops: E5_MATRES })
       ]
     },
     turns: {
       buy: [
-        { when: 'stones', at: 'beds', step: opsStep('ledger', 'go', 'e6_shore', ['explorer'], 1, {}) },
-        { when: 'e6_exiles.free', at: 'stores', step: opsStep('friends', 'give', 'e6_keep', ['colony'], 1, { items: [[OPS_BREAD, 10]] }) },
-        { when: 'past.matres', at: 'pirates', step: opsStep('patrol', 'clear', 'e6_shore', ['fighter'], 3, { troops: E5_MATRES, guards: 7 }) }
+        { when: 'stones', at: 'beds', step: opsStep('ledger', 'go', 'bz_strand', ['explorer'], 1, {}) },
+        { when: 'e6_exiles.free', at: 'stores', step: opsStep('friends', 'give', 'bz_keep', ['colony'], 1, { items: [[OPS_BREAD, 10]] }) },
+        { when: 'past.matres', at: 'pirates', step: opsStep('patrol', 'clear', 'bz_strand', ['fighter'], 3, { troops: E5_MATRES, guards: 7 }) }
       ],
       seize: [
-        { when: 'old.see', at: 'crew', step: opsStep('drilled', 'clear', 'e6_shore', ['fighter'], 2, { troops: E5_MATRES, guards: 6 }) },
-        { when: 'e6_exiles.order', at: 'divers', step: opsStep('report', 'give', 'e6_keep', ['colony'], 1, { items: [[OPS_WATER, 12]] }) }
+        { when: 'old.see', at: 'crew', step: opsStep('drilled', 'clear', 'bz_strand', ['fighter'], 2, { troops: E5_MATRES, guards: 6 }) },
+        { when: 'e6_exiles.order', at: 'divers', step: opsStep('report', 'give', 'bz_keep', ['colony'], 1, { items: [[OPS_WATER, 12]] }) }
       ]
     }
   },
@@ -218,7 +223,7 @@ Object.assign(OPS, {
         opsStep('locks', 'use', 'e6_hill', ['builder'], 2, { caches: 4, item: OPS_IRON, label: true, sneak: true, spread: 26 }),
         opsStep('travellers', 'escort', 'e6_hill', ['explorer', 'fighter'], 4, { from: 'school', people: 'atreides_trooper', radius: 18, wounded: 5, friends: 2, ambush: 4, troops: E5_FACES }),
         opsStep('farewell', 'give', 'e6_hill', ['colony'], 1, { items: [[OPS_WATER, 16], [OPS_WOOL, 12]] }),
-        opsStep('ship', 'hold', 'e6_hill', ['fighter'], 5, { sec: 240, waves: 3, guards: 5, troops: E5_FACES, scene: 'e5_ship' })
+        opsStep('ship', 'hold', 'stp_ship', ['fighter'], 5, { sec: 240, waves: 3, guards: 5, troops: E5_FACES, scene: 'e5_ship' })
       ]
     },
     turns: {
@@ -255,7 +260,7 @@ Object.assign(OPS, {
         opsStep('fuel', 'use', 'e6_hill', ['builder', 'explorer'], 3, { caches: 4, item: OPS_COPPER, label: true, sneak: true, spread: 26 }),
         opsStep('worm', 'carry', 'e6_hill', ['colony', 'fighter'], 4, { from: 'e6_edge', loads: 3, ambush: 4, troops: E5_MATRES }),
         opsStep('chase', 'clear', 'e6_hill', ['fighter'], 3, { troops: E5_MATRES, guards: 9 }),
-        opsStep('lift_off', 'hold', 'e6_hill', ['fighter'], 5, { sec: 240, waves: 3, guards: 5, troops: E5_MATRES, scene: 'e5_ship' }),
+        opsStep('lift_off', 'hold', 'stp_ship', ['fighter'], 5, { sec: 240, waves: 3, guards: 5, troops: E5_MATRES, scene: 'e5_ship' }),
         opsStep('letters', 'give', 'school', ['colony'], 1, { items: [[OPS_BREAD, 16]] })
       ]
     },
@@ -302,18 +307,18 @@ Object.assign(OPS, {
     lose: { aim: { atreides: -2 }, pool: {} },
     ways: {
       free: [
-        opsStep('pardon', 'go', 'e6_keep', ['explorer'], 2, {}),
-        opsStep('clothes', 'give', 'e6_keep', ['colony'], 2, { items: [[OPS_WOOL, 16], [OPS_BREAD, 12]] }),
-        opsStep('boats', 'build', 'e6_shore', ['builder'], 3, { block: '_slab', count: 16 }),
-        opsStep('column', 'escort', 'e6_shore', ['explorer', 'fighter'], 4, { from: 'e6_keep', people: 'atreides_trooper', radius: 18, wounded: 5, friends: 2, ambush: 3, troops: E5_MATRES }),
-        opsStep('hunters', 'clear', 'e6_shore', ['fighter'], 2, { troops: E5_MATRES, guards: 7 })
+        opsStep('pardon', 'go', 'bz_keep', ['explorer'], 2, {}),
+        opsStep('clothes', 'give', 'bz_keep', ['colony'], 2, { items: [[OPS_WOOL, 16], [OPS_BREAD, 12]] }),
+        opsStep('boats', 'build', 'bz_strand', ['builder'], 3, { block: '_slab', count: 16 }),
+        opsStep('column', 'escort', 'bz_strand', ['explorer', 'fighter'], 4, { from: 'bz_keep', people: 'atreides_trooper', radius: 18, wounded: 5, friends: 2, ambush: 3, troops: E5_MATRES }),
+        opsStep('hunters', 'clear', 'bz_strand', ['fighter'], 2, { troops: E5_MATRES, guards: 7 })
       ],
       order: [
-        opsStep('roll', 'calm', 'e6_keep', ['colony'], 2, { item: OPS_WATER, troops: E6_SISTERS, guards: 6 }),
-        opsStep('coves', 'search', 'e6_shore', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
-        opsStep('wall', 'build', 'e6_keep', ['builder'], 3, { block: '_wall', count: 14 }),
-        opsStep('raid', 'hold', 'e6_keep', ['fighter'], 4, { sec: 180, waves: 2, guards: 4, troops: E5_MATRES }),
-        opsStep('share', 'carry', 'e6_shore', ['colony', 'fighter'], 3, { from: 'e6_keep', loads: 3, ambush: 3, troops: E5_BANDITS })
+        opsStep('roll', 'calm', 'bz_keep', ['colony'], 2, { item: OPS_WATER, troops: E6_SISTERS, guards: 6 }),
+        opsStep('coves', 'search', 'bz_strand', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
+        opsStep('wall', 'build', 'bz_keep', ['builder'], 3, { block: '_wall', count: 14 }),
+        opsStep('raid', 'hold', 'bz_keep', ['fighter'], 4, { sec: 180, waves: 2, guards: 4, troops: E5_MATRES }),
+        opsStep('share', 'carry', 'bz_strand', ['colony', 'fighter'], 3, { from: 'bz_keep', loads: 3, ambush: 3, troops: E5_BANDITS })
       ]
     }
   },
