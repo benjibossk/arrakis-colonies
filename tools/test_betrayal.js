@@ -277,6 +277,18 @@ function testProjectorDown() {
   t.run(2)
   assert.strictEqual(t.st().result, 'lost')
 }
+// a forced sign in a House whose story is not open: looking and accusing answer
+function testQuiet() {
+  const t = open('atreides')
+  t.w.story = false
+  t.g.btrForceClue(t.api.s, t.p)
+  assert(t.st(), 'no sign forced')
+  const quiet = () => t.p.told.filter(k => k == 'betr.status.quiet').length
+  t.g.btrLookInto(t.api.s, t.p)
+  assert.strictEqual(quiet(), 1, 'look says nothing')
+  t.g.btrSay(t.api.s, t.p, 1)
+  assert.strictEqual(quiet(), 2, 'accuse says nothing')
+}
 // who may type what
 function testCommands() {
   const t = open('atreides')
@@ -292,7 +304,7 @@ function testCommands() {
   assert.strictEqual(t.w.data.dune_betrayal_on, true)
 }
 
-const TESTS = [testRules, testClosed, testAlone, testNoBase, testStoryFirst, testWrongAndWarned, testLost, testMend, testPlayers, testOrders, testAbort, testGoneAway, testProjectorDown, testCommands]
+const TESTS = [testRules, testClosed, testAlone, testNoBase, testStoryFirst, testWrongAndWarned, testLost, testMend, testPlayers, testOrders, testAbort, testGoneAway, testProjectorDown, testQuiet, testCommands]
 TESTS.forEach(f => f())
 HOUSES.forEach(h => { testSurprised(h); testUnmasked(h) })
 console.log('betrayal: signs, accusation, the night of six Houses, won, lost and put off hold')
@@ -300,6 +312,7 @@ console.log('betrayal: signs, accusation, the night of six Houses, won, lost and
 // ---------- the same checks on broken scripts: each defect must be seen ----------
 const oneSurprised = () => testSurprised('corrino'), oneUnmasked = () => testUnmasked('corrino')
 const DEFECTS = [
+  ['mute before the story', testQuiet, GAME, "if (!btrMay(s, p)) { p.tell(TR('betr.status.quiet').color('gray')); return null }", 'if (!btrMay(s, p)) return null'],
   ['open by default', testClosed, GAME, 'if (!btrOn(s) || btrMem.clock % 2) return', 'if (btrMem.clock % 2) return'],
   ['two signs a day', testRules, ENGINE, 'BTR.wait : day > st.day', 'BTR.wait : day >= st.day'],
   ['the night the same day', testRules, ENGINE, 'st.clue >= 3 && day > st.day', 'st.clue >= 3 && day >= st.day'],
