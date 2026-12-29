@@ -12614,5 +12614,6 @@
   "dune.f30.sign_whisper": "Questo segno è di un'altra sorella. Il racconto fu sussurrato: solo la sua squadra può invocarlo.",
   "dune.f30.hauled_empty": "Senza fiato: l'equipaggio ti ha tirato su con la cima. La campana non aveva più aria.",
   "dune.f30.hauled": "Senza fiato: l'equipaggio ti ha tirato su con la cima.",
-  "dune.f30.lsi.eaten": "Il verme ha preso tutti i contrabbandieri prima che ne batteste uno. La sala è vuota; l'uscita si apre."
+  "dune.f30.lsi.eaten": "Il verme ha preso tutti i contrabbandieri prima che ne batteste uno. La sala è vuota; l'uscita si apre.",
+  "dune.stc.storm": "Una tempesta è su Salusa: la liana non si taglia sotto di essa. Tornate tra circa %s min."
 }

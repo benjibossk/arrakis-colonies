@@ -12614,5 +12614,6 @@
   "dune.f30.sign_whisper": "Este sinal é de outra irmã. A história foi sussurrada: só a equipe dela pode invocá-la.",
   "dune.f30.hauled_empty": "Sem fôlego: a tripulação puxou você pelo cabo. O sino já não tinha ar.",
   "dune.f30.hauled": "Sem fôlego: a tripulação puxou você pelo cabo.",
-  "dune.f30.lsi.eaten": "O verme levou todos os contrabandistas antes que vocês vencessem um. O salão está vazio; a saída se abre."
+  "dune.f30.lsi.eaten": "O verme levou todos os contrabandistas antes que vocês vencessem um. O salão está vazio; a saída se abre.",
+  "dune.stc.storm": "Há uma tempestade sobre Salusa: a liana não é cortada sob ela. Volte em cerca de %s min."
 }

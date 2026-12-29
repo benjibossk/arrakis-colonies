@@ -12614,5 +12614,6 @@
   "dune.f30.sign_whisper": "Este signo es de otra hermana. Su relato se susurró: solo su equipo puede invocarlo.",
   "dune.f30.hauled_empty": "Sin aliento: la tripulación te subió con el cabo. A la campana ya no le quedaba aire.",
   "dune.f30.hauled": "Sin aliento: la tripulación te subió con el cabo.",
-  "dune.f30.lsi.eaten": "El gusano se ha llevado a todos los contrabandistas antes de que vencierais a ninguno. La sala está vacía; la salida se abre."
+  "dune.f30.lsi.eaten": "El gusano se ha llevado a todos los contrabandistas antes de que vencierais a ninguno. La sala está vacía; la salida se abre.",
+  "dune.stc.storm": "Hay una tormenta sobre Salusa: la liana no se corta bajo ella. Volved dentro de unos %s min."
 }

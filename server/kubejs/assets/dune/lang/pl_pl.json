@@ -12614,5 +12614,6 @@
   "dune.f30.sign_whisper": "To znak innej siostry. Jej opowieść wyszeptano: może ją przywołać tylko jej drużyna.",
   "dune.f30.hauled_empty": "Brak tchu: załoga wyciągnęła cię na linie. W dzwonie nie było już powietrza.",
   "dune.f30.hauled": "Brak tchu: załoga wyciągnęła cię na linie.",
-  "dune.f30.lsi.eaten": "Czerw zabrał wszystkich przemytników, zanim pokonaliście choć jednego. Sala jest pusta; wyjście się otwiera."
+  "dune.f30.lsi.eaten": "Czerw zabrał wszystkich przemytników, zanim pokonaliście choć jednego. Sala jest pusta; wyjście się otwiera.",
+  "dune.stc.storm": "Nad Salusą szaleje burza: pod nią pnącza się nie ścina. Wróćcie za około %s min."
 }

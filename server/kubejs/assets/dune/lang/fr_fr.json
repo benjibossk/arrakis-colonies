@@ -12614,5 +12614,6 @@
   "dune.f30.sign_whisper": "Ce signe est celui d'une autre sœur. Son récit a été chuchoté : seule son équipe peut l'invoquer.",
   "dune.f30.hauled_empty": "À bout de souffle : l'équipage vous a remonté au filin. La cloche n'avait plus d'air.",
   "dune.f30.hauled": "À bout de souffle : l'équipage vous a remonté au filin.",
-  "dune.f30.lsi.eaten": "Le ver a pris tous les contrebandiers avant que vous en battiez un. La salle est vide ; la sortie s'ouvre."
+  "dune.f30.lsi.eaten": "Le ver a pris tous les contrebandiers avant que vous en battiez un. La salle est vide ; la sortie s'ouvre.",
+  "dune.stc.storm": "Une tempête passe sur Salusa : on ne coupe pas la liane sous l'orage. Revenez dans environ %s min."
 }

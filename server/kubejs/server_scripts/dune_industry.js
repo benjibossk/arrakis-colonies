@@ -11,6 +11,25 @@ const IND_SPOTS = [[0, 0], [4, 2], [-3, 4], [2, -4], [-4, -2], [6, -1], [-1, 7],
 // keys: our blocks, rebuilt after each save; work: a place to build or a block to take back (null: not known yet)
 const indMem = { keys: null, work: null }
 
+// "between two storms": the vine is not cut under a thunderstorm. Salusa has no sky of its own, it wears the server's
+// weather (so it thunders there during a Coriolis storm of Arrakis too). 0: it may be cut; else the minutes left.
+const IndRules = Java.loadClass('net.minecraft.world.level.GameRules')
+function indStormLeft(s, dim) {
+  if (!s.getLevel(dim).isThundering()) return 0
+  // a weather held still would never pass: nobody is made to wait for it
+  if (!s.overworld().getGameRules().getBoolean(IndRules.RULE_WEATHER_CYCLE)) return 0
+  let sky = s.overworld().getLevelData()
+  // the last seconds, the sky still dark: the counters already run towards the next storm
+  if (!sky.isThundering() || !sky.isRaining()) return 1
+  return Math.max(1, Math.ceil(Math.min(sky.getThunderTime(), sky.getRainTime()) / 1200))
+}
+// true: a storm holds the harvest of this place, and it has been said
+function indStorm(s, p, run) {
+  let left = run.kind == 'vine' ? indStormLeft(s, run.dim) : 0
+  if (left) p.tell(TR('stc.storm', String(left)).color('yellow'))
+  return left > 0
+}
+
 function indLoad(s) {
   let st = null
   try { st = JSON.parse(String(s.persistentData.getString('dune_industry')) || 'null') } catch (err) { console.error('[dune] the industries could not be read: ' + err) }
@@ -109,7 +128,7 @@ function indBuild(s, st, run, near) {
       `{CustomName:'{"translate":"dune.ind.guard","color":"dark_red","insertion":"dune:harkonnen/knight"}',CustomNameVisible:1b,Tags:["ind_guard","ind${run.num}"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
       `HandItems:[{id:"dune:lame_harkonnen",count:1},{}],HandDropChances:[0f,0f],Health:30f,attributes:[${attribut('minecraft:generic.max_health', 30)},${attribut('minecraft:generic.armor', 8)},${attribut('minecolonies:mc_mob_damage', 6)}]}`)
   }
-  near.forEach(q => q.tell(TR('ind.found.' + run.kind, String(n)).color('gold')))
+  near.forEach(q => { q.tell(TR('ind.found.' + run.kind, String(n)).color('gold')); indStorm(s, q, run) })
 }
 // the guards are gone: the place is secured, and each of the party is paid once for this kind of place
 function indSecure(s, st, run) {
@@ -142,6 +161,7 @@ function indHarvest(s, p, key) {
   if (!run) return true
   if (run.m.indexOf(indUid(p)) < 0) { opsHandsOff(p, 'ind.no.yours'); return false }
   if (!run.secured && indGuardsLeft(s, run) > 0) { opsHandsOff(p, 'ind.no.guards'); return false }
+  if (indStorm(s, p, run)) return false
   let src = IND_SOURCES[run.kind]
   if (src.shears && String(p.mainHandItem.id) != 'minecraft:shears') { opsHandsOff(p, 'ind.no.shears'); return false }
   indSecure(s, st, run)
@@ -229,6 +249,7 @@ function indCard(s, p) {
   if (run) {
     if (run.built && !run.secured && String(p.level.dimension) == run.dim && Math.hypot(p.x - run.x, p.z - run.z) <= IND.near && indGuardsLeft(s, run) == 0) { indSecure(s, st, run); indSave(s, st) }
     p.tell(TR('ind.current.' + run.kind, TR('ind.way.' + indWay(p, run.x, run.z)), String(Math.round(Math.hypot(run.x - p.x, run.z - p.z)))).color('white'))
+    if (run.built) indStorm(s, p, run)
     indButtons(s, p, [dvButton('ind.button.drop', 'red', '/dune_industry drop')])
   } else indButtons(s, p, IND_KINDS.map(k => dvButton('ind.button.seek.' + k, 'aqua', '/dune_industry seek ' + k)))
   let known = st.paid[indUid(p)] || {}

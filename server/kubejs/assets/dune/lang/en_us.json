@@ -12614,5 +12614,6 @@
   "dune.f30.sign_whisper": "This is another sister's sign. Her tale was whispered: only her team may call on it.",
   "dune.f30.hauled_empty": "Out of breath: the crew pulled you up on the line. The bell had no air left.",
   "dune.f30.hauled": "Out of breath: the crew pulled you up on the line.",
-  "dune.f30.lsi.eaten": "The worm took every smuggler before you beat one. The hall is empty; the way out opens."
+  "dune.f30.lsi.eaten": "The worm took every smuggler before you beat one. The hall is empty; the way out opens.",
+  "dune.stc.storm": "A storm is over Salusa: the vine is not cut under it. Come back in about %s min."
 }

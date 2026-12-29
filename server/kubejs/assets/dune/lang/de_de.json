@@ -12614,5 +12614,6 @@
   "dune.f30.sign_whisper": "Das Zeichen gehört einer anderen Schwester. Ihre Geschichte wurde geflüstert: Nur ihr Team darf sie anrufen.",
   "dune.f30.hauled_empty": "Außer Atem: Die Mannschaft hat dich an der Leine hochgezogen. Die Glocke hatte keine Luft mehr.",
   "dune.f30.hauled": "Außer Atem: Die Mannschaft hat dich an der Leine hochgezogen.",
-  "dune.f30.lsi.eaten": "Der Wurm hat alle Schmuggler geholt, bevor ihr einen besiegt habt. Die Halle ist leer; der Ausgang geht auf."
+  "dune.f30.lsi.eaten": "Der Wurm hat alle Schmuggler geholt, bevor ihr einen besiegt habt. Die Halle ist leer; der Ausgang geht auf.",
+  "dune.stc.storm": "Ein Sturm steht über Salusa: Darunter wird die Ranke nicht geschnitten. Kommt in etwa %s Min. wieder."
 }
