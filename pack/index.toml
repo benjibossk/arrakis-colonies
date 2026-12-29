@@ -17502,19 +17502,19 @@ hash = "e95d3c17346457d946be12b135633d5ff82c47576250a0ddd9f6202e6736d2d5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_gardens.json"
-hash = "01857f96dff8542e010a41e59a21d7367315a0153af071a649619a746acf262d"
+hash = "f61224188f2d5fee910201d8ceeeaef0983fa60988905bb9d5e43a722e28bdfb"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_meadows.json"
-hash = "8acc6e718c9b90dd893009a70c2ce22a834f016f39c541ae80a6b2a89aeb3926"
+hash = "fb6c4d22eabc328fb2f2e91b0f144e008a16bac62abe58952dea3445fb5c136f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_parks.json"
-hash = "0ad8d4f0ac86431aa4c85c1a0b5237739d109babb75c1d6304804327c8959d9b"
+hash = "7b09c599d96287dd4118362eb9940d74d1c085fdd99643580fb94078c4af6b2c"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_waters.json"
-hash = "c021d5fbd2d398a25856a2cdd9caaf12d93dc0a9b3f5cd97c1887b51c03e74d4"
+hash = "33e62905071b991f0094385b466eec0576ff5f10be53bb926c0af4aa68e0c151"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/polar_cap.json"
@@ -19454,7 +19454,7 @@ hash = "dedf4effe5b69ca512bd24d6458046eeb04de11b9ee70a6a1083be9c2f403596"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "ffbc7b236a9c20318a4cfc29d3e467fb3cae72f63d4eadc10ac902b9f6277080"
+hash = "e1a25a2c2057fe424b4ca3d649f338b3ae972f168fbd89de2ff3eeaa480f493b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fence.js"
@@ -19574,7 +19574,7 @@ hash = "d8062fca38c4ea23e827fe8f826c3d1821fe6582a934b55ef13d339b52f1de7c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
-hash = "9e0671b944c52b248532d16986f45178da4f87d21ddea03c77225df64fdd99e3"
+hash = "3b464f4480c4cf40b0800255d0e1a2609b344bc87aa5d613470dc06f17b5d3d0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"

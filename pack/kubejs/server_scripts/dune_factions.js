@@ -174,6 +174,9 @@ function offers(f, p) {
     o(3, 'dunemm:plastic_fibers', 4, 32), o(6, 'dunemm:plasteel_ingot', 2, 32), o(2, 'minecraft:cactus', 4, 16),
     o(2, 'dunemm:mesquite_sapling', 2, 16), o(3, 'dunemm:mesquite_planks', 16, 32),
     o(2, 'minecraft:coal', 6, 32), o(3, 'minecraft:stripped_oak_log', 8, 32), o(3, 'minecraft:leather', 4, 32), o(16, 'minecraft:diamond', 1, 16), o(24, 'create:blaze_burner', 1, 4))
+  // What a colony founds its cook, its hospital and its stables with (the hut blocks ask for one of these)
+  list.push(o(2, 'minecraft:apple', 4, 8), o(2, 'minecraft:carrot', 4, 8), o(2, 'minecraft:egg', 4, 8), o(2, 'minecraft:poppy', 4, 8),
+    o(3, 'minecraft:beef', 2, 8), o(3, 'minecraft:porkchop', 2, 8), o(3, 'minecraft:rabbit', 2, 8))
   if (r >= 25) list.push(o(48, 'dunemm:wormteeth', 1, 2)) // the worm must be met; trade is the second path
   if (f == 'fremen') {
     list.push(o(3, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16), o(8, 'dune:literjon', 1, 8), o(4, 'dunemm:farmsand', 4, 8))
@@ -208,6 +211,7 @@ function offers(f, p) {
     if (r >= 50) list.push(o(40, 'minecraft:totem_of_undying', 1, 1))
   } else {
     list.push(o(3, 'minecraft:cooked_beef', 4, 16), o(4, 'minecraft:iron_ingot', 5, 8), o(6, 'dunemm:dart', 24, 8))
+    list.push(o(6, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 8)) // Giedi Prime has no water of its own
     if (r >= 10) list.push(o(12, 'dune:fusil_pistolet_harkonnen', 1, 2), o(10, 'minecraft:tnt', 2, 4))
     if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1), o(8, 'dune:hunter_seeker', 2, 4))
     if (r >= 50) list.push(o(40, 'dune:fusil_harkonnen', 1, 1))
