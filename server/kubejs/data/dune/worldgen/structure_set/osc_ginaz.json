@@ -1,0 +1,36 @@
+{
+ "structures": [
+  {
+   "structure": "dune:osc_ginaz",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 6,
+  "salt": 51078,
+  "clear_of": [
+   {
+    "set": "dune:caladan_keep",
+    "chunks": 7
+   },
+   {
+    "set": "dune:caladan_hamlet",
+    "chunks": 6
+   }
+  ],
+  "ground": {
+   "radius": 24,
+   "max_rise": 8,
+   "min_y": 64,
+   "footprint": {
+    "width": 55,
+    "depth": 52,
+    "x1": 5,
+    "z1": 5,
+    "x2": 51,
+    "z2": 47
+   }
+  }
+ }
+}
