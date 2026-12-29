@@ -11717,6 +11717,7 @@
   "dune.pord.drill.lost": "Учение %s проиграно через %s с. Измените план и попробуйте снова.",
   "dune.pord.drill.held.gun": "Орудие ещё стреляет: %s.",
   "dune.pord.drill.held.post": "Пост ещё держится: %s.",
+  "dune.pord.drill.held.wave": "Бойцы волны ещё на ногах: %s",
   "dune.pord.done": "Все приказы плана отданы.",
   "dune.pord.opened": "Планы боя открыты: /dune_tactics",
   "dune.pord.shut": "Планы боя закрыты.",

@@ -11717,6 +11717,7 @@
   "dune.pord.drill.lost": "Ćwiczenie %s przegrane po %s s. Zmień plan i spróbuj znowu.",
   "dune.pord.drill.held.gun": "Działo wciąż strzela: %s.",
   "dune.pord.drill.held.post": "Posterunek wciąż się broni: %s.",
+  "dune.pord.drill.held.wave": "Żołnierze fali wciąż na nogach: %s",
   "dune.pord.done": "Wszystkie rozkazy planu wydane.",
   "dune.pord.opened": "Plany bitew otwarte: /dune_tactics",
   "dune.pord.shut": "Plany bitew zamknięte.",

@@ -11717,6 +11717,7 @@
   "dune.pord.drill.lost": "Übung %s nach %s s verloren. Ändere den Plan und versuche es erneut.",
   "dune.pord.drill.held.gun": "Das Geschütz feuert noch: %s.",
   "dune.pord.drill.held.post": "Der Posten hält noch: %s.",
+  "dune.pord.drill.held.wave": "Noch stehende Männer der Welle: %s",
   "dune.pord.done": "Alle Befehle des Plans sind erteilt.",
   "dune.pord.opened": "Schlachtpläne sind offen: /dune_tactics",
   "dune.pord.shut": "Schlachtpläne sind geschlossen.",
