@@ -16,10 +16,6 @@
     "chunks": 8
    },
    {
-    "set": "dune:arrakeen",
-    "chunks": 8
-   },
-   {
     "set": "dune:arrakis_sites",
     "chunks": 7
    },
@@ -38,10 +34,6 @@
    {
     "set": "dune:carryall_drop",
     "chunks": 7
-   },
-   {
-    "set": "dune:carthag",
-    "chunks": 8
    },
    {
     "set": "dune:crashed_ornithopter",
@@ -76,6 +68,14 @@
     "chunks": 8
    },
    {
+    "set": "dune:onn_square",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_cistern",
+    "chunks": 7
+   },
+   {
     "set": "dune:sietch_jacurutu",
     "chunks": 7
    },
@@ -102,10 +102,6 @@
    {
     "set": "dune:veterans_district",
     "chunks": 8
-   },
-   {
-    "set": "dune:sietch_cistern",
-    "chunks": 7
    },
    {
     "set": "cataclysm:cursed_pyramid",

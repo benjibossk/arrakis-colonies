@@ -13078,5 +13078,11 @@
   "dune.lfc.usher.2": "Tablica jest pełna, ale nic z niej nie ginie.",
   "dune.lfc.usher.3": "Zanoszę prośby pod drzwi. Odpowiedź nie należy do mnie.",
   "dune.stp.sister": "Wygnana Siostra",
-  "dune.stp.boat": "Ta placówka stoi na skale pośród morza: płyńcie łodzią albo lećcie ornitopterem."
+  "dune.stp.boat": "Ta placówka stoi na skale pośród morza: płyńcie łodzią albo lećcie ornitopterem.",
+  "dune.wpl.seen.gammu": "Stara twierdza Harkonnenów. Ktoś wciąż prowadzi jej archiwum, wysoko w wieży.",
+  "dune.wpl.seen.onn": "Plac wielkich audiencji i most nad rzeką.",
+  "dune.wpl.seen.watch": "Stacja pogodowa na palach, która śledzi nadciągający piasek.",
+  "dune.wpl.seen.tomb": "Grobowiec pod kopułą. Pod szkłem spoczywa jedna czaszka.",
+  "dune.wpl.clue": "Notatka na marginesie: komnata, której nie znajdzie żaden jasnowidz, leży pogrzebana na pustyni Arrakis, w pobliżu X %1$s, Z %2$s.",
+  "dune.wpl.chamber": "Nikt nie przewidzi tej komnaty. To, co tu zostawiono, należy do ciebie."
 }

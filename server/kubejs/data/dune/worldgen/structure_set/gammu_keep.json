@@ -1,0 +1,52 @@
+{
+ "structures": [
+  {
+   "structure": "dune:gammu_keep",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 16,
+  "salt": 51096,
+  "clear_of": [
+   {
+    "set": "dune:giedi_dome_large",
+    "chunks": 7
+   },
+   {
+    "set": "dune:giedi_dome_small",
+    "chunks": 7
+   },
+   {
+    "set": "dune:giedi_outpost",
+    "chunks": 7
+   },
+   {
+    "set": "dune:giedi_sites",
+    "chunks": 7
+   },
+   {
+    "set": "dune:giedi_tram",
+    "chunks": 7
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
+   }
+  ],
+  "ground": {
+   "radius": 24,
+   "max_rise": 8,
+   "min_y": -64,
+   "footprint": {
+    "width": 45,
+    "depth": 45,
+    "x1": 0,
+    "z1": 0,
+    "x2": 44,
+    "z2": 44
+   }
+  }
+ }
+}

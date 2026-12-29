@@ -13078,5 +13078,11 @@
   "dune.lfc.usher.2": "O quadro está cheio, mas nada é jogado fora.",
   "dune.lfc.usher.3": "Levo os pedidos até a porta. A resposta não é minha.",
   "dune.stp.sister": "Irmã exilada",
-  "dune.stp.boat": "Este posto fica num rochedo no mar: vá de barco ou de ornitóptero."
+  "dune.stp.boat": "Este posto fica num rochedo no mar: vá de barco ou de ornitóptero.",
+  "dune.wpl.seen.gammu": "Uma velha fortaleza Harkonnen. Alguém ainda cuida do arquivo, no alto da torre.",
+  "dune.wpl.seen.onn": "A praça das grandes audiências e a ponte sobre o rio.",
+  "dune.wpl.seen.watch": "Uma estação meteorológica sobre palafitas, vigiando o avanço da areia.",
+  "dune.wpl.seen.tomb": "Um túmulo sob uma cúpula. Um único crânio repousa sob o vidro.",
+  "dune.wpl.clue": "Uma nota na margem: uma câmara que nenhum vidente encontra está enterrada no deserto de Arrakis, perto de X %1$s, Z %2$s.",
+  "dune.wpl.chamber": "Ninguém pode prever esta câmara. O que ficou aqui é seu."
 }

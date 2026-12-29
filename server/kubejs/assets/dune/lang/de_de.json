@@ -13078,5 +13078,11 @@
   "dune.lfc.usher.2": "Die Tafel ist voll, aber nichts davon wird weggeworfen.",
   "dune.lfc.usher.3": "Ich trage Bitten bis zur Tür. Die Antwort gebe nicht ich.",
   "dune.stp.sister": "Verbannte Schwester",
-  "dune.stp.boat": "Dieser Posten liegt auf einem Fels im Meer: Fahrt mit dem Boot oder fliegt mit dem Ornithopter."
+  "dune.stp.boat": "Dieser Posten liegt auf einem Fels im Meer: Fahrt mit dem Boot oder fliegt mit dem Ornithopter.",
+  "dune.wpl.seen.gammu": "Eine alte Harkonnen-Festung. Jemand führt noch ihr Archiv, hoch im Turm.",
+  "dune.wpl.seen.onn": "Der Platz der großen Audienzen und die Brücke über den Fluss.",
+  "dune.wpl.seen.watch": "Eine Wetterstation auf Stelzen, die den vorrückenden Sand beobachtet.",
+  "dune.wpl.seen.tomb": "Ein Grab unter einer Kuppel. Ein einzelner Schädel ruht unter Glas.",
+  "dune.wpl.clue": "Eine Randnotiz: Ein Raum, den kein Seher findet, liegt in der Wüste von Arrakis begraben, bei X %1$s, Z %2$s.",
+  "dune.wpl.chamber": "Niemand kann diesen Raum vorhersehen. Was hier zurückblieb, gehört dir."
 }

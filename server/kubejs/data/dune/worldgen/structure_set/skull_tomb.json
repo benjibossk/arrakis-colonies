@@ -1,0 +1,92 @@
+{
+ "structures": [
+  {
+   "structure": "dune:skull_tomb",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 24,
+  "salt": 51095,
+  "clear_of": [
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakeen",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakis_sites",
+    "chunks": 7
+   },
+   {
+    "set": "dune:bks_citadel",
+    "chunks": 7
+   },
+   {
+    "set": "dune:bks_goygoa",
+    "chunks": 7
+   },
+   {
+    "set": "dune:bks_shuloch",
+    "chunks": 7
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 8
+   },
+   {
+    "set": "dune:fremen_village",
+    "chunks": 7
+   },
+   {
+    "set": "dune:guild_house",
+    "chunks": 7
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:onn_square",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_jacurutu",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_tabr",
+    "chunks": 7
+   },
+   {
+    "set": "dune:smugglers_hollow",
+    "chunks": 7
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
+   }
+  ],
+  "ground": {
+   "radius": 10,
+   "max_rise": 4,
+   "min_y": -64,
+   "footprint": {
+    "width": 19,
+    "depth": 19,
+    "x1": 0,
+    "z1": 0,
+    "x2": 18,
+    "z2": 18
+   }
+  }
+ }
+}

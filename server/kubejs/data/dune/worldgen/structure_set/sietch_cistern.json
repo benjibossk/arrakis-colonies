@@ -76,11 +76,19 @@
     "chunks": 8
    },
    {
+    "set": "dune:onn_square",
+    "chunks": 7
+   },
+   {
     "set": "dune:sietch_jacurutu",
     "chunks": 7
    },
    {
     "set": "dune:sietch_tabr",
+    "chunks": 7
+   },
+   {
+    "set": "dune:skull_tomb",
     "chunks": 7
    },
    {

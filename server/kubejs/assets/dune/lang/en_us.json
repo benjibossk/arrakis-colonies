@@ -13078,5 +13078,11 @@
   "dune.lfc.usher.2": "The board is full, but nothing on it is thrown away.",
   "dune.lfc.usher.3": "I carry petitions to the door. The answer is not mine to give.",
   "dune.stp.sister": "Exiled Sister",
-  "dune.stp.boat": "This post stands on a rock in the sea: go by boat or by ornithopter."
+  "dune.stp.boat": "This post stands on a rock in the sea: go by boat or by ornithopter.",
+  "dune.wpl.seen.gammu": "An old Harkonnen keep. Someone still keeps its archive, high in the tower.",
+  "dune.wpl.seen.onn": "The square of the great audiences, and the bridge over the river.",
+  "dune.wpl.seen.watch": "A weather station on stilts, watching the sand advance.",
+  "dune.wpl.seen.tomb": "A tomb under a dome. A single skull rests under glass.",
+  "dune.wpl.clue": "A note in the margin: a room no seer can find lies buried in the desert of Arrakis, near X %1$s, Z %2$s.",
+  "dune.wpl.chamber": "Nobody can foresee this room. What was left here is yours."
 }

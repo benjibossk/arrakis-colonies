@@ -13078,5 +13078,11 @@
   "dune.lfc.usher.2": "El tablón está lleno, pero nada se tira.",
   "dune.lfc.usher.3": "Llevo las peticiones hasta la puerta. La respuesta no es mía.",
   "dune.stp.sister": "Hermana exiliada",
-  "dune.stp.boat": "Este puesto está en una roca en el mar: id en barca o en ornitóptero."
+  "dune.stp.boat": "Este puesto está en una roca en el mar: id en barca o en ornitóptero.",
+  "dune.wpl.seen.gammu": "Una vieja fortaleza Harkonnen. Alguien guarda aún su archivo, en lo alto de la torre.",
+  "dune.wpl.seen.onn": "La plaza de las grandes audiencias, y el puente sobre el río.",
+  "dune.wpl.seen.watch": "Una estación meteorológica sobre pilotes, que vigila el avance de la arena.",
+  "dune.wpl.seen.tomb": "Una tumba bajo una cúpula. Un solo cráneo reposa bajo el cristal.",
+  "dune.wpl.clue": "Una nota al margen: una cámara que ningún vidente encuentra está enterrada en el desierto de Arrakis, cerca de X %1$s, Z %2$s.",
+  "dune.wpl.chamber": "Nadie puede prever esta cámara. Lo que quedó aquí es tuyo."
 }

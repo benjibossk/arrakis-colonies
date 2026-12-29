@@ -13078,5 +13078,11 @@
   "dune.lfc.usher.2": "La bacheca è piena, ma non si butta niente.",
   "dune.lfc.usher.3": "Porto le richieste fino alla porta. La risposta non spetta a me.",
   "dune.stp.sister": "Sorella esiliata",
-  "dune.stp.boat": "Questo posto sta su uno scoglio in mare: andateci in barca o in ornitottero."
+  "dune.stp.boat": "Questo posto sta su uno scoglio in mare: andateci in barca o in ornitottero.",
+  "dune.wpl.seen.gammu": "Una vecchia fortezza Harkonnen. Qualcuno ne custodisce ancora l'archivio, in cima alla torre.",
+  "dune.wpl.seen.onn": "La piazza delle grandi udienze e il ponte sul fiume.",
+  "dune.wpl.seen.watch": "Una stazione meteo su palafitte, che sorveglia l'avanzata della sabbia.",
+  "dune.wpl.seen.tomb": "Una tomba sotto una cupola. Un solo teschio riposa sotto vetro.",
+  "dune.wpl.clue": "Una nota a margine: una stanza che nessun veggente trova è sepolta nel deserto di Arrakis, verso X %1$s, Z %2$s.",
+  "dune.wpl.chamber": "Nessuno può prevedere questa stanza. Ciò che vi fu lasciato è tuo."
 }

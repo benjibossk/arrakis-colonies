@@ -13078,5 +13078,11 @@
   "dune.lfc.usher.2": "Le panneau est plein, mais rien n’y est jeté.",
   "dune.lfc.usher.3": "Je porte les requêtes jusqu’à la porte. La réponse ne m’appartient pas.",
   "dune.stp.sister": "Sœur exilée",
-  "dune.stp.boat": "Ce poste est sur un rocher en mer : allez-y en barque ou en ornithoptère."
+  "dune.stp.boat": "Ce poste est sur un rocher en mer : allez-y en barque ou en ornithoptère.",
+  "dune.wpl.seen.gammu": "Un vieux fort harkonnen. Quelqu'un en tient encore les archives, au sommet du donjon.",
+  "dune.wpl.seen.onn": "La place des grandes audiences, et le pont sur la rivière.",
+  "dune.wpl.seen.watch": "Une station météo sur pilotis, qui surveille l'avancée du sable.",
+  "dune.wpl.seen.tomb": "Un tombeau sous une coupole. Un seul crâne repose sous verre.",
+  "dune.wpl.clue": "Une note en marge : une chambre qu'aucun voyant ne trouve est enfouie dans le désert d'Arrakis, vers X %1$s, Z %2$s.",
+  "dune.wpl.chamber": "Nul ne peut prévoir cette chambre. Ce qu'on y a laissé est à toi."
 }
