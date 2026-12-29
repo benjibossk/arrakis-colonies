@@ -741,6 +741,26 @@ file = "kubejs/assets/dune/models/item/mat_harkonnen.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
+file = "kubejs/assets/dune/models/item/navigator_body.json"
+hash = "51beffaa4dffa5f559004d49fb3a6a93d97814572c0e8ef8d2f5b76be2b17bcf"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/navigator_head.json"
+hash = "9af5a61c29b386360d1b8393957b5f149089565913cef6d4ea8ac2048fd9f8e9"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/navigator_tail.json"
+hash = "3812b47163ed7906c947e406af3b973d3160a3d1a7a3caeddf7951988fe69571"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/navigator_wing_left.json"
+hash = "543d89e063ec34d04066ebf771741c8924ee0c3cbfcd837ba7816340b9a319a7"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/navigator_wing_right.json"
+hash = "4133944b37b0a94c9a15c44d18c8eec8af2f3f48bd997826c95e0749ff2eb96d"
+
+[[files]]
 file = "kubejs/assets/dune/models/item/pain_box.json"
 hash = "386281ba549c3c621b3723a025362a15656babd58c2b466493aca0d77ea92f3d"
 
@@ -2975,6 +2995,10 @@ hash = "367d563d4e591a440decc6a5bf7827759fe9a9ff84efe4fe061dd4f2f6eb00ff"
 [[files]]
 file = "kubejs/assets/dune/textures/item/muster_smugglers.png"
 hash = "ca0896d3cbe4533f95c36d09f2f9c510c25b795983b21bc6523f0a38ab5e0900"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/navigator_palette.png"
+hash = "5063d59bfffed1080793639f37680aea82c8ba6a979ca6ba8f27130a17140518"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/nursery_boots.png"
@@ -15689,6 +15713,10 @@ file = "kubejs/assets/minecraft/models/item/crossbow.json"
 hash = "a213b0d6f2f84be9ea5f5c0d0b42c7851dc199da06496a3d8fbf3463c62133b6"
 
 [[files]]
+file = "kubejs/assets/minecraft/models/item/structure_void.json"
+hash = "e4e1deea0d8853aca6aa97bf8225bcf164d35691de03a7875d24be23b4c79b50"
+
+[[files]]
 file = "kubejs/assets/minecraft/texts/splashes.txt"
 hash = "6b473af9b78c110c2086160d42f9fd1728b93383b1690057d3df905a6aae8f97"
 
@@ -16854,7 +16882,7 @@ hash = "f741456ef4cd64da1b0db33abb28bc6e8493c6ae17a6ac221f1fa81d737e0d33"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_heighliner.nbt"
-hash = "db42bdfabe0bd05999d0797c40ecf57e868bf84a15a48d34a305fd4ac4eced60"
+hash = "f0e5b8b0df9351af232e7eb62e925498d5a8a76e0c91034fae0771c86466cf25"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_irulan_ship.nbt"
@@ -17018,7 +17046,7 @@ hash = "9e315412d6956518386004d58846ba1096799796691c55f7f2b5fdd49ef11092"
 
 [[files]]
 file = "kubejs/data/dune/structure/guild_house.nbt"
-hash = "7b4110768ea92b8f20f92881566fd402416988c5b66bf051e2c7e803be2af90f"
+hash = "39907230c469b3df03adc85c0805b850fa6e7eb42a46c8e2d642727b956f6834"
 
 [[files]]
 file = "kubejs/data/dune/structure/harkonnen_bunker.nbt"
@@ -20522,7 +20550,7 @@ hash = "9e6a93c924c34a0a69c51996728a835fa46a3e235a12031c202620844371af02"
 
 [[files]]
 file = "kubejs/server_scripts/dune_heighliner.js"
-hash = "67ca2ce550c6bff16949958f3ad39215af07c02283cfad264dcb32f8c2511f6f"
+hash = "c73f01dfe4b2515d1aa66974a60b447c779e88429f1a4bd17260748247d075c5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_homeworld.js"
@@ -20763,6 +20791,10 @@ hash = "671d4bee1db0fab3ab8efcce98f9f4d5ce5a6f0c76fee5eabf09057f8f8066f3"
 [[files]]
 file = "kubejs/server_scripts/dune_music.js"
 hash = "5300c7502c25cfa2a951abd1bfe065d8e573ed120c253a613034a94502fb15ce"
+
+[[files]]
+file = "kubejs/server_scripts/dune_navigator_model.js"
+hash = "c867e2a928261276130fee235cbbc27262842ce5576e502419a0748328d63ff5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_network.js"
@@ -21265,6 +21297,10 @@ file = "kubejs/server_scripts/dune_survival.js"
 hash = "180153533f287167b4c00783f769fd65d39a9beb51cb000855d13a9f6532cf88"
 
 [[files]]
+file = "kubejs/server_scripts/dune_tank_creature.js"
+hash = "c542af4ecc548417f3e9b9374eba7a71f11ae371268955b5e14b4af4bea1ee8e"
+
+[[files]]
 file = "kubejs/server_scripts/dune_team.js"
 hash = "c5271f11c8a47f737906d7bbeb4788cc296c3be2d986ca76a3bf7d81b95eee82"
 
@@ -21710,7 +21746,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-vehicles.pw.toml"
-hash = "da35897255ba5487412d4fbb4f2d5c7a4d4ebb7ed7803f8f0335998c98edfbfe"
+hash = "154a00cd681bd2c271baa4235767d706be53cd856e2cdf96e916bb0409f892aa"
 metafile = true
 
 [[files]]
