@@ -210,6 +210,16 @@
     ]
    },
    {
+    "set": "dune:rsd_dar_es_balat",
+    "chunks": 2,
+    "box": [
+     -80,
+     -80,
+     80,
+     80
+    ]
+   },
+   {
     "set": "dune:sietch_cistern",
     "chunks": 2,
     "box": [
