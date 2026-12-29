@@ -21,11 +21,11 @@ Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (85
 - A world created before 2026-12-24 keeps its old chunks: expect visible seams. Use a new world.
 
 ## Ground shape (measured in a height simulator, not yet seen in game)
-- Giedi Prime: industrial ground and wastes are nearly level around height 66; steep rounded crags rise from it; seas where the continent noise is low.
+- Giedi Prime: industrial ground and wastes are nearly level around height 66; steep rounded crags rise from it. There is no sea: the dimension holds no water (sea level -64, fluid air).
 - Salusa Secundus: barrens are wide flat mud at height 82-83, without overhang noise; ridges stay far and high, scars still cut trenches.
 
 ## Imperial gardens (not yet seen in game)
-- Kaitain gardens and parks: a few very large old trees with low limbs (about one chunk in 45), and still rectangular lily pools rimmed with pale stone (about one in 30), where the lawn is level enough.
+- Kaitain gardens and parks: a few very large old trees with low limbs (about one chunk in 100), and still rectangular lily pools rimmed with pale stone (about one in 100), where the lawn is level enough.
 
 ## Caladan farms (not yet seen in game)
-- Coast and forest, rare and only on nearly level ground: small orchards of oaks (apples), three stepped flooded paddies for pundi rice (mud, water, seagrass), rows of vines with paradan melons. Nothing needs farmland or light to stay.
+- Coast and highlands (outside the spruce forest), rare and only on nearly level earth: small orchards of oaks (apples), three stepped flooded paddies for pundi rice (mud, water, seagrass), rows of vines with paradan melons. Nothing needs farmland or light to stay.

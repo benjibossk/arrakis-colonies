@@ -180,14 +180,13 @@ def enfeil_density():
 
 def giedi_density():
     """The industrial plain at 66, a level black floor; only the crags (vanilla erosion < -.38, as in the biome map) rise,
-    with steep sides. The seas stay where the vanilla continents put them. Takes the place of the vanilla ground inside
+    with steep sides. No sea: the dimension has no fluid, so a basin would only be a dry pit. Takes the place of the vanilla ground inside
     the vanilla cave switch, so the caves stay: hence the factor 6, about the slope of the vanilla density."""
     crag = flat(under(EROSION, -.38, 24))
     peaks = mul(crag, add(.5, mul(1.4, clamp(add(.1, noise2('ridge', 1.3)), 0, 1))))
-    basin = mul(-.42, mul(under(CONT, -.16, 10), add(1, mul(-1, crag))))  # sea floor near 49
     ripple = mul(.03, noise2('gravel', 1.5))
     ramp = dens('y_clamped_gradient', from_y=66 - 80, to_y=66 + 200, from_value=2.0, to_value=-5.0)
-    return mul(6, add(ramp, add(flat(add(add(peaks, basin), ripple)), mul(flat(mul(.3, crag)), MC + 'overworld/base_3d_noise'))))
+    return mul(6, add(ramp, add(flat(add(peaks, ripple)), mul(flat(mul(.3, crag)), MC + 'overworld/base_3d_noise'))))
 
 def cave_switch(o, ground_density):
     """The vanilla final density chooses caves or ground on the value of the ground: give it ours."""
@@ -233,6 +232,13 @@ MAPS = {
 # ---------- scenery ----------
 # name: (templates, sink, max_rise, water depth, one chunk in N, biomes)
 def v(name, n): return [f'{name}_{i}' for i in range(1, n + 1)]
+# the farms only settle on earth: a tagged dirt block under their middle and near their four corners
+ON_EARTH = ('caladan_rice', 'caladan_orchard', 'caladan_vines')
+def on_earth():
+    at = [{'type': MC + 'any_of', 'predicates': [
+        {'type': MC + 'matching_block_tag', 'tag': MC + 'dirt', 'offset': [x, y, z]} for y in (-3, -2, -1, 0)]}
+        for x, z in ((0, 0), (-6, -6), (-6, 6), (6, -6), (6, 6))]
+    return {'type': MC + 'block_predicate_filter', 'predicate': {'type': MC + 'all_of', 'predicates': at}}
 SCENERY = {
     'arrakis_spires': (v('rock_spires', 3), 3, 12, 0, 110, ['erg', 'deep_desert']),
     'arrakis_arch': (v('rock_arch', 2), 3, 12, 0, 180, ['erg', 'deep_desert', 'shield_wall']),
@@ -243,19 +249,19 @@ SCENERY = {
     'arrakis_salt_teeth': (v('salt_teeth', 2), 2, 5, 0, 60, ['salt_flats']),
     'arrakis_ice': (v('ice_fin', 3), 3, 12, 0, 8, ['polar_cap']),
     # farms of Caladan first: they cut the ground, so nothing must stand there yet
-    'caladan_rice': (v('rice_terrace', 2), 2, 2, 0, 55, ['caladan_coast', 'caladan_forest']),
-    'caladan_orchard': (v('orchard', 2), 1, 2, 0, 45, ['caladan_coast', 'caladan_forest']),
-    'caladan_vines': (v('vineyard', 2), 1, 2, 0, 70, ['caladan_coast', 'caladan_forest']),
+    'caladan_rice': (v('rice_terrace', 2), 2, 2, 0, 6, ['caladan_coast', 'caladan_highlands']),
+    'caladan_orchard': (v('orchard', 2), 1, 2, 0, 6, ['caladan_coast', 'caladan_highlands']),
+    'caladan_vines': (v('vineyard', 2), 1, 2, 0, 10, ['caladan_coast', 'caladan_highlands']),
     'caladan_stacks': (v('sea_stack', 3), 3, 14, 18, 14, ['caladan_coast', 'caladan_ocean']),
     'caladan_stones': (v('standing_stones', 3), 2, 6, 0, 40, ['caladan_highlands', 'caladan_coast']),
     'caladan_boulders': (v('mossy_boulder', 3), 2, 6, 0, 7, ['caladan_highlands', 'caladan_forest', 'caladan_coast']),
     'caladan_logs': (v('fallen_log', 2), 0, 2, 0, 9, ['caladan_forest']),
-    'kaitain_pool': (v('lily_pool', 2), 2, 1, 0, 30, ['kaitain_gardens', 'kaitain_parks']),
+    'kaitain_pool': (v('lily_pool', 2), 2, 1, 0, 16, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_cypress': (v('cypress', 3), 1, 6, 0, 3, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_topiary': (v('topiary', 3), 1, 3, 0, 9, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_garden': (v('formal_garden', 2), 1, 3, 0, 26, ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows']),
     'kaitain_obelisk': (v('obelisk', 2), 2, 5, 0, 60, ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows']),
-    'kaitain_elder': (v('elder_tree', 3), 2, 2, 0, 45, ['kaitain_gardens', 'kaitain_parks']),  # last: nothing digs into it
+    'kaitain_elder': (v('elder_tree', 3), 2, 2, 0, 20, ['kaitain_gardens', 'kaitain_parks']),  # last: nothing digs into it
     'giedi_columns': (v('basalt_columns', 3), 4, 12, 0, 8, ['giedi_crags', 'giedi_wastes']),
     'giedi_slag': (v('slag_heap', 3), 2, 7, 0, 14, ['giedi_industrial', 'giedi_wastes']),
     'giedi_pylon': (v('pylon', 2), 2, 6, 0, 22, ['giedi_industrial']),
@@ -333,7 +339,8 @@ def main():
         save(f'worldgen/configured_feature/scenery/{name}', {'type': 'dune_creatures:scenery', 'config': c})
         save(f'worldgen/placed_feature/scenery/{name}', {'feature': f'dune:scenery/{name}', 'placement': [
             {'type': MC + 'rarity_filter', 'chance': chance}, {'type': MC + 'in_square'},
-            {'type': MC + 'heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}, {'type': MC + 'biome'}]})
+            {'type': MC + 'heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}, {'type': MC + 'biome'}]
+            + ([on_earth()] if name in ON_EARTH else [])})
     for f in sorted(glob.glob(f'{D}/worldgen/biome/*.json')):
         b = os.path.basename(f)[:-5]; o = load(f'worldgen/biome/{b}'); fx = o['effects']
         for k, val in AIR.get(b, {}).items():
