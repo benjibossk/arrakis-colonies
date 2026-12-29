@@ -5,5 +5,6 @@
  "entity.minecraft.evoker": "Harkonnen Mentat",
  "entity.minecraft.ravager": "Harkonnen War Beast",
  "event.minecraft.raid": "Raid",
- "item.minecraft.ominous_banner": "Harkonnen Banner"
+ "item.minecraft.ominous_banner": "Harkonnen Banner",
+ "entity.minecraft.villager.nitwit": "Resident"
 }
