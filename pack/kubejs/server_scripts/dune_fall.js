@@ -14,14 +14,14 @@ const FALL_OURS = { a: ['atreides_trooper'], c: ['fremen_warrior', 'fremen_rifle
 const FALL_THEIRS = { a: ['harkonnen_trooper', 'harkonnen_rifleman'], c: ['harkonnen_trooper', 'harkonnen_rifleman'], b: ['sardaukar', 'harkonnen_trooper'], r: ['harkonnen_overseer@matre', 'harkonnen_trooper@matretrooper'] }
 // [second, structure, x, z]: z of the north-west corner, on the ground
 const FALL_BUILD = {
-  a: [[0, 'spaceport', -27, -130], [180, 'block_harkonnen_transport', -55, 66], [181, 'block_harkonnen_transport', -7, 72],
-    [182, 'block_harkonnen_transport', 41, 66], [600, 'block_frigate_corrino', -11, 84], [720, 'crusher', -16, 6]],
+  a: [[0, 'spaceport', -27, -130], [180, 'block_harkonnen_transport', -61, 66], [181, 'block_harkonnen_transport', -13, 72],
+    [182, 'block_harkonnen_transport', 35, 66], [600, 'block_frigate_corrino', -11, 84], [720, 'crusher', -16, 6]],
   c: [[0, 'sietch_tabr', -34, -144], [1, 'block_harkonnen_gunship', 56, 6]],
   b: [[0, 'imperial_flagship', -23, 80]],
   r: []
 }
 const FALL_SIZE = { spaceport: [55, 16, 55], crusher: [33, 17, 33], imperial_flagship: [47, 43, 55], sietch_tabr: [68, 44, 83],
-  block_harkonnen_transport: [15, 11, 38], block_harkonnen_gunship: [23, 31, 19], rakis_apron_transport: [25, 18, 41], rakis_apron_noship: [41, 18, 29], block_frigate_corrino: [23, 28, 60] }
+  block_harkonnen_transport: [27, 13, 37], block_harkonnen_gunship: [23, 31, 19], rakis_apron_transport: [25, 18, 41], rakis_apron_noship: [41, 18, 29], block_frigate_corrino: [23, 28, 60] }
 // The gunship of the bombing hangs in the air, east of the lanes (the right one ends at x 55) and some 70
 // blocks from the sietch. It is scenery: nobody flies it, so it calls no worm.
 const FALL_HIGH = { block_harkonnen_gunship: 30 }

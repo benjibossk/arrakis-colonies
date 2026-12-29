@@ -72,7 +72,12 @@ public final class ShipBuilder {
     /** Blocks of the structure, turned, with the helm added. Read again each time: this is rare. */
     @Nullable
     private static List<Part> parts(ServerLevel level, ShipDefinition def, Rotation rotation) {
-        Optional<StructureTemplate> template = level.getStructureManager().get(def.structure());
+        return parts(level, def.structure(), def.helm(), rotation);
+    }
+
+    @Nullable
+    private static List<Part> parts(ServerLevel level, ResourceLocation structure, BlockPos helm, Rotation rotation) {
+        Optional<StructureTemplate> template = level.getStructureManager().get(structure);
         if (template.isEmpty()) {
             return null;
         }
@@ -90,11 +95,11 @@ public final class ShipBuilder {
             ListTag at = block.getList("pos", Tag.TAG_INT);
             BlockPos pos = new BlockPos(at.getInt(0), at.getInt(1), at.getInt(2));
             BlockState state = states.get(block.getInt("state"));
-            if (!state.isAir() && !state.is(Blocks.STRUCTURE_VOID) && !pos.equals(def.helm())) {
+            if (!state.isAir() && !state.is(Blocks.STRUCTURE_VOID) && !pos.equals(helm)) {
                 parts.add(new Part(pos.rotate(rotation), state));
             }
         }
-        parts.add(new Part(def.helm().rotate(rotation), DuneShips.HELM.get().defaultBlockState()
+        parts.add(new Part(helm.rotate(rotation), DuneShips.HELM.get().defaultBlockState()
                 .setValue(HelmBlock.FACING, rotation.rotate(Direction.NORTH))));
         return parts;
     }
@@ -376,15 +381,33 @@ public final class ShipBuilder {
         return tag.getList("Items", Tag.TAG_COMPOUND).isEmpty() && !tag.contains("Book") && !tag.contains("LootTable");
     }
 
-    /** Blocks missing from the ship, and blocks added to it. */
+    /**
+     * Blocks missing from the ship, and blocks added to it, against the hull it is closest to: the present one, or an
+     * earlier one for a ship built before the hull changed.
+     */
     private static int @Nullable [] changes(ServerLevel level, ServerSubLevel craft, HelmBlockEntity helm,
                                             ShipDefinition def) {
+        int[] best = changes(level, craft, helm, def.structure(), def.helm());
+        for (ShipDefinition.Design old : def.previous()) {
+            if (best != null && best[0] + best[1] == 0) {
+                break;
+            }
+            int[] found = changes(level, craft, helm, old.structure(), old.helm());
+            if (found != null && (best == null || found[0] + found[1] < best[0] + best[1])) {
+                best = found;
+            }
+        }
+        return best;
+    }
+
+    private static int @Nullable [] changes(ServerLevel level, ServerSubLevel craft, HelmBlockEntity helm,
+                                            ResourceLocation structure, BlockPos helmLocal) {
         Rotation rotation = rotation(helm.getBlockState().getValue(HelmBlock.FACING));
-        List<Part> parts = parts(level, def, rotation);
+        List<Part> parts = parts(level, structure, helmLocal, rotation);
         if (parts == null) {
             return null;
         }
-        BlockPos origin = helm.getBlockPos().subtract(def.helm().rotate(rotation));
+        BlockPos origin = helm.getBlockPos().subtract(helmLocal.rotate(rotation));
         int missing = 0;
         for (Part part : parts) {
             if (!same(part.state, level.getBlockState(origin.offset(part.pos)))) {

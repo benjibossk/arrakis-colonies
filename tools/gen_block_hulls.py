@@ -1,6 +1,6 @@
 """Block-built hulls drawn from the production pictures of Part Three and of Giedi Prime, for Create Aeronautics / Sable.
 
-    dune:block_harkonnen_transport   troop transport of House Harkonnen, a dark egg split along its back
+    dune:block_harkonnen_transport   troop transport of House Harkonnen, two egg lobes and a nacelle between them
     dune:block_escape_pod             escape pod of five seats, open on the sand
     dune:block_worm_tractor           worm-catcher tractor, a winch tower between two claws
     dune:block_irulan_ship            Princess Irulan's ship
@@ -44,88 +44,90 @@ def lighten(v):
 
 
 def harkonnen_transport():
-    v = Ship('block_harkonnen_transport', 'Harkonnen troop transport, 2 crew and 12 troopers', 2600, 24)
+    v = Ship('block_harkonnen_transport', 'Harkonnen troop transport, 2 crew and 12 troopers', 3500, 24)
     ax = lambda X: np.abs(X - .5)
-    def egg(X, Y, Z):
-        l = np.where(Z < 3, 20.5, 14.5); u = np.abs(Z - 3) / l
-        return ((ax(X) / 7.7) ** 2.3 + (np.abs(Y - 5.6) / np.where(Y < 5.6, 4.6, 4.9)) ** 2.3 + u ** 2.6 - 1) * 3.2
+    def lobe(X, Y, Z):                                                             # egg: blunt at the back, slimmer at the front
+        t = (Z - 1) / 18.0; r = 1 - np.where(t < 0, .16, .04) * np.abs(np.clip(t, -1, 1))
+        return ((np.abs(ax(X) - 8.7) / (4.9 * r)) ** 2.3 + (np.abs(Y - 8.2) / (np.where(Y < 8.2, 4.7, 4.9) * r)) ** 2.3 + np.abs(t) ** 2.8 - 1) * 3.2
+    def nacelle(X, Y, Z):
+        return np.maximum.reduce([ax(X) - 4.45, 2.0 - Y, Y - 8.0, -13.0 - Z, Z - 13.0, (ax(X) - 4.45) + (Y - 8.0) + 1.6, (-13.0 - Z) + (2.0 - Y) + .9, (Z - 13.0) + (2.0 - Y) + 2.5])
     def skin(x, y, z):
-        if y <= 2: return DEEP
-        if z in (-11, -4, 3, 10): return SCORCH                                  # joints between the shells
-        if y in (3, 4) and abs(x) > 5: return SCORCH
-        return TUFF if y >= 8 else CDEEP
-    v.sculpt(lambda X, Y, Z: np.maximum(egg(X, Y, Z), 1 - Y), (-9, 1, -19, 9, 11, 18), skin, shell=.95, inside=AIR)
-    top = lambda x, z: max((y for y in range(12) if v.b.get((x, y, z), AIR) != AIR), default=None)
-    # the split along the back: a dark groove one block deep, wider and deeper towards the stern, down to the door
-    for z in range(-8, 18):
-        for x in range(-1, 2):
-            if x and z < 11: continue
-            y = top(x, z)
-            if y is None or y < 7: continue
-            del v.b[x, y, z]
-            v.set(x, y - 1, z, BLACK[0])
-    # rows of small portholes, along the groove and on the flanks
-    for z in range(-10, 13, 2):
-        y = top(3, z)
-        if '[' not in v.b.get((3, y, z), '['): v.sym(3, y, z, TINT)
-        for x in range(9, 4, -1):
-            if v.b.get((x, 6, z), AIR) != AIR:
-                if z < -4 or z > 10: v.sym(x, 6, z, TINT)
-                break
-    # floor, stern door in the split, ramp
-    for (x, y, z), st in list(v.b.items()):
-        if y == 2 and -17 < z < 16 and (st == AIR or (x, 3, z) in v.b and v.b[x, 3, z] == AIR): v.b[x, 2, z] = SHEET if abs(x) < 5 else SCORCH[0]
-        if y == 1 and st == AIR: v.b[x, y, z] = AIR
-    for (x, y, z) in [k for k in v.b if k[2] >= 13 and abs(k[0]) <= 1 and 3 <= k[1] <= 5]: v.b[x, y, z] = AIR
-    for (x, y, z) in [k for k in v.b if k[2] >= 16 and abs(k[0]) <= 1 and k[1] <= 2]: del v.b[x, y, z]
-    v.fill(-1, 2, 14, 1, 2, 15, SHEET)
-    tailramp(v, 1, 2, 16, CDEEP, SCORCH, BLACK)
-    for z in (15, 16, 17, 18):
-        for y in range(0 if z in (16, 17) else 1, 7 if z < 17 else 5 if z == 17 else 3): v.sym(2, y, z, BLACK[0])
-    v.sym(2, 5, 17, stair(BLACK, 'north')); v.sym(2, 3, 18, stair(BLACK, 'north')); v.sym(2, 1, 18, stair(BLACK, 'north', 'top')); v.fill(-1, 6, 14, 1, 6, 16, BLACK[0])
-    # four blunt feet
-    for x, z in ((3, -7), (3, 9)):
-        for a in (0, 1):
-            for c in (0, 1, 2): v.sym(x + a, 0, z + c, stair(SCORCH, 'south', 'top') if c == 0 else stair(SCORCH, 'north', 'top') if c == 2 else SCORCH[0])
-    # nose: a round dark port, the cockpit behind it
-    for k in [k for k in v.b if k[2] < -17]: del v.b[k]
+        if z in (-11, -4, 3, 10) or (y == 8 and abs(x) > 5): return SCORCH      # joints between the shells
+        if y <= 4: return DEEP
+        return TUFF if y >= 10 else CDEEP
+    # one skin around the two lobes and the nacelle between them: no wall inside another, the lobes stay empty
+    v.sculpt(lambda X, Y, Z: np.minimum(lobe(X, Y, Z), nacelle(X, Y, Z)), (-15, 2, -18, 15, 14, 20), skin, shell=.95, inside=None)
+    room = {(x, y, z) for x in range(-3, 4) for y in range(3, 7) for z in range(-12, 12)}
+    for k in room: v.b[k] = AIR
+    for x, y, z in room:
+        for a, b, c in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            k = (x + a, y + b, z + c)
+            if k not in room and v.b.get(k, AIR) == AIR: v.b[k] = SHEET if b < 0 else CDEEP[0]
     for x in range(-3, 4):
-        for y in range(3, 8):
-            z = next(z for z in range(-17, -10) if v.b.get((x, y, z), AIR) != AIR); ring = abs(x) == 3 or y in (3, 7)
-            if ring and abs(x) == 3 and y in (3, 7): continue
-            v.set(x, y, z, SCORCH[0] if ring else TINT)
-            if (x, y, z + 1) in v.b and v.b[x, y, z + 1] != AIR and not ring: v.b[x, y, z + 1] = AIR
-    for x in (-1, 1): v.set(x, 1, -14, slab(DEEP, 'top')); v.set(x, 2, -15, DEEP[0]); v.set(2 * x, 2, -14, DEEP[0])
-    v.station('pilot', -1, 3, -13, 'black'); v.control('steering wheel', -1, 3, -14)
-    v.station('copilot', 1, 3, -13, 'black'); v.control('throttle levers', 1, 3, -14)
-    wall(v, -9, 3, 9, SCORCH, DEEP); wall(v, 7, 3, 9, SCORCH, DEEP)
-    for s in (-1, 1): v.set(3 * s, 3, -11, M + 'barrel[facing=up]')
-    # hold: six seats a side facing each other, racks over them, a red runner
-    for i, z in enumerate((-7, -5, -3, 0, 2, 4)):
-        v.station(f'trooper {i + 1}', -5, 3, z, 'red'); v.station(f'trooper {i + 7}', 5, 3, z, 'red')
-    for z in (-6, -4, -1, 1, 3, 5):
-        for s in (-1, 1): v.set(5 * s, 3, z, IRON if z == -1 else slab(BLACK))
-    for z in range(-8, 7): v.set(0, 3, z, M + 'red_carpet')
-    for z in range(-8, 7):
-        for x in (-3, 3): v.set(x, 8, z, M + 'chain[axis=z]')
-    # armoury at the stern
-    for z in (9, 10, 11):
-        v.set(-4, 3, z, M + 'barrel[facing=east]'); v.set(4, 3, z, IRON if z == 10 else M + 'barrel[facing=west]')
-        v.set(4, 4, z, trap('west', op='true'))
-    v.set(-4, 4, 9, M + 'smithing_table'); v.set(-4, 4, 10, slab(BLACK))
-    for z in (-6, -2, 2, 5): v.light(0, top(0, z) - 1, z, 'down', 'red')
-    for z in (-7, 0, 4): v.light(-3, 7, z, 'down'); v.light(3, 7, z, 'down')
-    v.light(0, 7, -11, 'down'); v.light(0, 7, 10, 'down'); v.light(0, 5, 14, 'down')
-    v.mount('engine, left', -5, 4, 9); v.mount('engine, right', 5, 4, 9)
-    v.walkway('cockpit', 0, 3, -12, 0, -10); v.walkway('hold', -3, 3, -8, 3, 6); v.walkway('armoury', -1, 3, 8, 1, 14)
-    for i, row in enumerate(RAM):                                                 # emblem, painted on the curve of both flanks
-        for j, c in enumerate(row):
-            v.sym(max(x for x in range(9) if v.b.get((x, 9 - i, j - 3), AIR) != AIR), 9 - i, j - 3, M + ('black_concrete' if c == 'K' else 'red_concrete'))
+        for z in range(-12, 12): v.b[x, 2, z] = SHEET
+    # blunt nose of the nacelle: door over the ramp, windows before both pilots, a small ram head over the door
+    for x in range(-4, 5):
+        for y in range(2, 8):
+            v.b.pop((x, y, -14), None); v.b[x, y, -13] = SCORCH[0] if abs(x) == 4 or y in (2, 7) else DEEP[0]
+    for x in (-3, -2, 2, 3):
+        for y in (4, 5): v.b[x, y, -13] = TINT
+    for x in (-1, 0, 1):
+        for y in (3, 4, 5): v.b[x, y, -13] = AIR
+    for i, row in enumerate(('KRRRK', 'RKKKR')):                                    # House emblem, small
+        for j, c in enumerate(row): v.set(j - 2, 7 - i, -13, M + ('black_concrete' if c == 'K' else 'red_concrete'))
+    # front ramp, half a block down per block, and two white lights beside it
+    for i in range(5):
+        yy, up = divmod(4 - i, 2)
+        for x in range(-1, 2):
+            v.set(x, yy, -14 - i, slab(SCORCH if i % 2 else DEEP, 'top' if up else 'bottom'))
+            if not up and yy: v.set(x, yy - 1, -14 - i, slab(BLACK, 'top'))
+    for i, h in enumerate((3, 2, 2, 1, 1)):                                        # cheeks of the ramp, too high to step over
+        for y in range(0, h + 1): v.sym(2, y, -14 - i, BLACK[0] if y < h else SCORCH[0])
+    v.sym(3, 2, -14, M + 'sea_lantern'); v.sym(3, 3, -14, M + 'sea_lantern')
+    # cockpit
+    v.station('pilot', -2, 3, -10, 'black'); v.control('steering wheel', -2, 3, -11)
+    v.station('copilot', 2, 3, -10, 'black'); v.control('throttle levers', 2, 3, -11)
+    wall(v, -8, 3, 6, SCORCH, DEEP); wall(v, 6, 3, 6, SCORCH, DEEP)
+    # hold: six seats a side facing each other, a red runner
+    for i, z in enumerate((-7, -5, -3, -1, 1, 3)):
+        v.station(f'trooper {i + 1}', -3, 3, z, 'red'); v.station(f'trooper {i + 7}', 3, 3, z, 'red')
+    for z in (-6, -4, -2, 0, 2, 4):
+        for s in (-1, 1): v.set(3 * s, 3, z, IRON if z == 0 else slab(BLACK))
+    for z in range(-7, 6): v.set(0, 3, z, M + 'red_carpet')
+    # armoury and engine room at the stern
+    for z in (7, 8, 10):
+        v.set(-3, 3, z, M + 'barrel[facing=east]'); v.set(3, 3, z, IRON if z == 8 else M + 'barrel[facing=west]')
+    v.set(-3, 3, 11, M + 'smithing_table')
+    for z in (-10, -5, 0, 4, 9): v.light(0, 6, z, 'down', 'red' if -8 < z < 6 else 'yellow')
+    v.mount('engine, left', -3, 4, 9); v.mount('engine, right', 3, 4, 9)
+    v.walkway('cockpit', 0, 3, -12, 0, -9); v.walkway('hold', -2, 3, -7, 2, 5); v.walkway('armoury', -1, 3, 7, 1, 11)
+    # dark nozzles at the stern of each lobe, a low spine on the roof of the nacelle
+    for s in (-1, 1):
+        for x in (7, 8, 9, 10):
+            for y in (7, 8, 9):
+                z = max((q for q in range(20) if v.b.get((s * x, y, q), AIR) != AIR), default=None)
+                if z is not None: v.b[s * x, y, z] = IRON if x in (8, 9) and y == 8 else BLACK[0]
+    for z in range(-8, 11): v.set(0, 8, z, slab(SCORCH) if z % 4 else SCORCH[0])
+    # a dark slot across the brow of each lobe, two belly pods under its after half
+    for s in (-1, 1):
+        for x in (7, 8, 9, 10):
+            z = min((q for q in range(-18, 0) if v.b.get((s * x, 10, q), AIR) != AIR), default=None)
+            if z is not None: v.b[s * x, 10, z] = BLACK[0]
+    for z, c in ((2, 'north'), (3, None), (4, None), (5, 'south')):
+        for x in (8, 9):
+            low = min(y for y in range(2, 14) if v.b.get((x, y, z), AIR) != AIR)
+            v.sym(x, low - 1, z, stair(BLACK, c, 'top') if c else BLACK[0])
+    # four short legs under the lobes
+    for x in (8, 9):
+        for z in (-8, -7, 9, 10):
+            top = min(y for y in range(2, 14) if v.b.get((x, y, z), AIR) != AIR)
+            for y in range(0, top): v.sym(x, y, z, IRON)
+    for z in (-9, -6, 8, 11):
+        for x in (8, 9): v.sym(x, 0, z, slab(SCORCH))
     lighten(v)
-    v.men = [(-9, 0, -14), (0, 3, 0), (1, 3, 10)]
-    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('inside from above, roof off', '20,62', 'y<6'), ('cross-section at the hold', 'front', 'z>-1'), ('stern', '155,12', '')]
+    v.men = [(-2, 0, -21), (0, 3, 0), (2, 3, 9)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('inside from above, roof off', '20,62', 'y<6'), ('cross-section at the hold', 'front', 'z>-1'), ('front', '25,12', '')]
     return v
-
 
 def escape_pod():
     v = Ship('block_escape_pod', 'Escape pod, 5 seats, open on the sand', 420, 8)

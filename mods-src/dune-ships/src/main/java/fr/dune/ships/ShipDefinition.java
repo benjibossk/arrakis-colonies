@@ -2,6 +2,7 @@ package fr.dune.ships;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -29,10 +30,20 @@ import net.minecraft.util.StringRepresentable;
  * @param burn         fuel units burnt per tick when not landed
  * @param house        House whose sworn players alone can craft the kit ({@link KitRecipe}); anyone may fly it
  * @param hook         can lift the cargo that the scripts offer ({@link Lifts})
+ * @param previous     earlier hulls of this ship: one already built in a world still folds into its kit
  */
 public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos pilotSeat, Mode mode, double speed,
                              double acceleration, double climb, double descend, double turn, double hoverHeight,
-                             int tank, double burn, Optional<String> house, boolean hook) {
+                             int tank, double burn, Optional<String> house, boolean hook, List<Design> previous) {
+
+    /** A hull and the place of its helm. */
+    public record Design(ResourceLocation structure, BlockPos helm) {
+        static final Codec<Design> CODEC = RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.fieldOf("structure").forGetter(Design::structure),
+                BlockPos.CODEC.fieldOf("helm").forGetter(Design::helm)
+        ).apply(i, Design::new));
+    }
+
     public static final ResourceKey<Registry<ShipDefinition>> REGISTRY =
             ResourceKey.createRegistryKey(DuneShips.id("ship"));
 
@@ -50,7 +61,8 @@ public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos
             Codec.intRange(1, 1_000_000).optionalFieldOf("tank", 48000).forGetter(ShipDefinition::tank),
             Codec.doubleRange(0, 100).optionalFieldOf("burn", 1.0).forGetter(ShipDefinition::burn),
             Codec.STRING.optionalFieldOf("house").forGetter(ShipDefinition::house),
-            Codec.BOOL.optionalFieldOf("hook", false).forGetter(ShipDefinition::hook)
+            Codec.BOOL.optionalFieldOf("hook", false).forGetter(ShipDefinition::hook),
+            Design.CODEC.listOf().optionalFieldOf("previous", List.of()).forGetter(ShipDefinition::previous)
     ).apply(i, ShipDefinition::new));
 
     /** Translated name: {@code ship.<namespace>.<name>}. */
