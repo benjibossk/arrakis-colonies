@@ -111,7 +111,7 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 | 4 | Done: guard mapping in `_regles.json` | L02 deduced scale | Medium | DEV, 3D |
 | 5 | Done: swordmaster school (`dune_schools.js`) and Swordmaster Rapier (`dune_fence.js`) | L02, L04 | Medium | 3D |
 | 7 | Done: 20 heads per outfit and sex (`tools/tetes_dune.py`); not all seen in game | ROADMAP Phase 6 | High | 2D |
-| 8 | Standard bearers for the other Houses | ROADMAP Phase 6 | Medium | DEV |
+| 8 | Done (seen in game): one soldier in three carries the standard of their House (`mods-src/dune-pillards`) | ROADMAP Phase 6 | Medium | DEV |
 | 9 | Hawk / bull's head emblem consistency | L12 | Low | 2D |
 
 ---
