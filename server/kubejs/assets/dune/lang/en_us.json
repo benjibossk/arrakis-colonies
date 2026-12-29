@@ -13305,5 +13305,6 @@
   "dune.lwk.master.well": "Well fought. You already carry the blade of the school.",
   "dune.lwk.nav.intro": "The Ixian machine can fold space without the Guild. It asks more spice than they do.",
   "dune.lwk.nav.go": "[%1$s: %2$s spice]",
-  "dune.lwk.nav.far": "Touch the navigation machine aboard the no-ship first."
+  "dune.lwk.nav.far": "Touch the navigation machine aboard the no-ship first.",
+  "dune.lwk.nav.locked": "The machine does not answer yet. Win the mission first: %s."
 }

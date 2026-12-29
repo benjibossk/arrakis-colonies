@@ -16,7 +16,7 @@ function world(defect, keep) {
   const group = name => new Proxy({}, { get: (t, what) => (...a) => (on[name + '.' + what] = on[name + '.' + what] || []).push(a[a.length - 1]) })
   const text = (key, ...args) => { const t = { key: 'dune.' + key, args, color: () => t }; return t }
   const tags = list => ({ contains: x => list.includes(x), forEach: fn => list.forEach(fn) })
-  const level = () => ({ dimension: 'dune:caladan', getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }), getEntities: () => ({ find: fn => w.entities.find(fn) }), getAllEntities: () => w.entities.slice() })
+  const level = () => ({ dimension: 'dune:caladan', structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (at, key) => { const b = w.ship; return key == 'dune:no_ship' && b && at.x >= b[0] && at.y >= b[1] && at.z >= b[2] && at.x <= b[3] && at.y <= b[4] && at.z <= b[5] ? { isValid: () => true } : null } }), getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }), getEntities: () => ({ find: fn => w.entities.find(fn) }), getAllEntities: () => w.entities.slice() })
   const s = {
     get players() { return w.players }, get tickCount() { return w.tick },
     persistentData: { getInt: k => w.data[k] || 0, putInt: (k, v) => { w.data[k] = v } },
@@ -46,7 +46,8 @@ function world(defect, keep) {
     dvCanPay: (p, k, cur) => true, dvCount: (p, id) => p.items[id] || 0, dvTake: (p, id, n) => { p.items[id] -= n },
     dvBusy: () => !!w.busy, dvSend: (sv, p, k) => { if (w.noPort) return false; p.sent.push(k); return true },
     dvTellraw: (sv, p, parts) => { p.rows = parts.filter(o => typeof o == 'object') },
-    opsFind: () => w.ship ? { x: w.ship[0], z: w.ship[2] } : null, stpStart: () => w.ship ? { box: w.ship } : null
+    ArkPos: function (x, y, z) { Object.assign(this, { x, y, z }) }, ArkTagKey: { create: (reg, id) => id }, ArkRegistries: {}, ArkRL: { parse: id => id },
+    opsLoad: () => ({ done: w.done || {} })
   })
   vm.runInContext(voyage + script('dune_duel.js') + swap(script('dune_lwk.js'), defect) + '\n;this.g = { duels, DUELS, lwkSparring, LWK_MACHINE }', ctx)
   const fire = (name, e) => { try { (on[name] || []).forEach(fn => fn(e)) } catch (x) { if (x !== STOP) throw x } }
@@ -177,6 +178,11 @@ const checks = {
     assert(!a.press(p, 'create:flywheel', 500, 70, 500), 'a flywheel outside the ship')
     assert(!a.press(p, 'create:flywheel', 120, 70, 120, 'dune:arrakis'), 'the machine works off Wallach')
     assert(!a.press(p, 'minecraft:stone', 120, 70, 120), 'any block is the machine')
+    assert(a.press(p, 'create:flywheel', 120, 70, 120) && !p.rows && p.told.includes('dune.lwk.nav.locked'), 'the machine answers before its mission')
+    p.items['dunemm:spice'] = 100
+    a.command(p, 'dune_lwk jump caladan')
+    assert(!p.sent.length, 'the command goes round the mission')
+    a.w.done = { e4_order: true }
     assert(a.press(p, 'create:flywheel', 120, 70, 120) && p.rows.length == 5, 'menu: five worlds (not Wallach, not the closed Enfeil), got ' + (p.rows && p.rows.length))
     const fare = { arrakis: 18, caladan: 24, giedi: 24, kaitain: 48, salusa: 60 }
     p.rows.forEach(r => { const k = r.clickEvent.value.split(' ')[2]; assert.strictEqual(r.args[1], String(fare[k]), 'price of ' + k) })
@@ -211,6 +217,7 @@ const DEFECTS = [
   ['win', 'if (s.persistentData.getInt(key) > 0)', 'if (false)'],
   ['closed', "!lwkOpen(e.server) || !t.tags", '!t.tags'],
   ['machine', 'if (!dvSend(s, p, key)) return', 'dvSend(s, p, key)'],
+  ['machine', '!!opsLoad(s).done[LWK_MISSION]', 'true'],
   ['asking', 's.runCommandSilent(`${there}summon', 's.runCommandSilent(`${there}nothing']
 ]
 DEFECTS.forEach(([name, from, to]) => assert.throws(() => checks[name]([from, to]), assert.AssertionError, 'defect not caught: ' + from))

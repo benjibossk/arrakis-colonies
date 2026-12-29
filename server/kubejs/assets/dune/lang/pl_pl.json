@@ -13305,5 +13305,6 @@
   "dune.lwk.master.well": "Dobra walka. Ostrze szkoły już masz.",
   "dune.lwk.nav.intro": "Iksjańska maszyna zagina przestrzeń bez Gildii. Żąda więcej przyprawy niż ona.",
   "dune.lwk.nav.go": "[%1$s: %2$s przyprawy]",
-  "dune.lwk.nav.far": "Najpierw dotknij maszyny nawigacyjnej na pokładzie pozastatku."
+  "dune.lwk.nav.far": "Najpierw dotknij maszyny nawigacyjnej na pokładzie pozastatku.",
+  "dune.lwk.nav.locked": "Maszyna jeszcze nie odpowiada. Najpierw ukończ misję: %s."
 }
