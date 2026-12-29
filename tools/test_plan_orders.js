@@ -351,11 +351,24 @@ function texts() {
   used.forEach(k => assert(en['dune.' + k], k))
 }
 
-const CHECKS = [rules, card, drill, drillEnds, battle, front, lands, texts]
+// Nobody is in sight of anybody before the launch: 28 blocks of sight and 12 of chase (Soldier.java)
+function drillApart() {
+  for (let n = 1; n <= 8; n++) {
+    const t = start(3)
+    t.cmd('dune_tactics on', t.p, true)
+    t.cmd('dune_tactics drill ' + n)
+    const all = t.w.entities.filter(en => en.alive !== false), ours = all.filter(en => en.tags.set.has('dune_field_ours')), foes = all.filter(en => en.tags.set.has('dune_field_theirs'))
+    assert(ours.length && foes.length, 'drill ' + n + ' is empty')
+    ours.forEach(a => foes.forEach(b => assert(Math.hypot(a.x - b.x, a.z - b.z) > 40, `drill ${n}: ${Math.round(Math.hypot(a.x - b.x, a.z - b.z))} blocks apart before the launch`)))
+  }
+}
+
+const CHECKS = [rules, card, drill, drillApart, drillEnds, battle, front, lands, texts]
 CHECKS.forEach(c => c())
 
 // ---------- the same checks on broken scripts ----------
 const DEFECTS = [
+  ['the exercise starts before the launch', 'dune_plan_orders.js', 'x[0], true)', 'x[0])'],
   ['a signal step does not wait', 'dune_plan_orders_engine.js', "(step.when == 'signal' && run.heard[g])", "(step.when == 'signal')"],
   ['a trigger is forgotten', 'dune_plan_orders_engine.js', 'run.gun = run.gun || !!facts.gun', 'run.gun = !!facts.gun'],
   ['a group does two steps at once', 'dune_plan_orders_engine.js', 'fired.push([g, step])', "fired.push([g, step])\n    if (step.when == 'start' && pordNext(plan, run, g)) fired.push([g, plan.groups[g][run.at[g]++]])"],

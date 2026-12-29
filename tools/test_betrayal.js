@@ -279,6 +279,15 @@ function testProjectorDown() {
 }
 // a forced sign in a House whose story is not open: looking and accusing answer
 function testQuiet() {
+  { // a House whose story has not begun, away from any base: the commands still answer
+    const u = open('atreides')
+    u.p.x = HOME.x + 5000
+    ;[() => u.g.btrLookInto(u.api.s, u.p), () => u.g.btrSay(u.api.s, u.p, 1)].forEach(f => {
+      u.p.told.length = 0
+      f()
+      assert(u.p.told.join().indexOf('betr.far') >= 0, 'no answer away from the base: ' + u.p.told.join())
+    })
+  }
   const t = open('atreides')
   t.w.story = false
   t.g.btrForceClue(t.api.s, t.p)
@@ -317,7 +326,8 @@ console.log('betrayal: signs, accusation, the night of six Houses, won, lost and
 // ---------- the same checks on broken scripts: each defect must be seen ----------
 const oneSurprised = () => testSurprised('corrino'), oneUnmasked = () => testUnmasked('corrino')
 const DEFECTS = [
-  ['mute before the story', testQuiet, GAME, "if (!btrMay(s, p)) { p.tell(TR('betr.status.quiet').color('gray')); return null }", 'if (!btrMay(s, p)) return null'],
+  ['mute before the story', testQuiet, GAME, "if (!st || !btrMay(s, p)) { p.tell(TR('betr.status.quiet').color('gray')); return null }", 'if (!st || !btrMay(s, p)) return null'],
+  ['mute away from the base', testQuiet, GAME, "if (!st && BTR_HOUSES[h] && !btrBaseOf(s, p)) { p.tell(TR('betr.far').color('red')); return null }", 'if (!st) return null'],
   ['a key for the console', testCommands, GAME, "c.source.player ? TR('betr.switch.' + what) : Text.of('The night of betrayal is ' + what + '.')", "TR('betr.switch.' + what)"],
   ['open by default', testClosed, GAME, 'if (!btrOn(s) || btrMem.clock % 2) return', 'if (btrMem.clock % 2) return'],
   ['two signs a day', testRules, ENGINE, 'BTR.wait : day > st.day', 'BTR.wait : day >= st.day'],

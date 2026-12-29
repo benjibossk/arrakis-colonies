@@ -160,7 +160,7 @@ function pordApply(s, p, now, g, step) {
     frontCommandGroup(s, p, gid, step.order, { x: at.x, z: at.z })
     return true
   }
-  const at = pordPlace(now.from, now.face, step.where), men = pordMen(s, now, g)
+  const at = pordPlace(now.from, now.face, step.where, now.kind == 'drill'), men = pordMen(s, now, g)
   if (!men.length) return false
   const y = frontHigh(frontLevel(s), at.x, at.z)
   men.forEach(en => en.frontOrder(step.order, at.x, y, at.z, step.order == 'follow' ? String(p.uuid) : ''))
@@ -219,7 +219,7 @@ function pordDrillStart(s, p, n) {
     for (let i = 0; i < PORD_MEN; i++) if (!fieldSummon(s, ix, 'drill-' + PORD_LETTERS[g], troop, 'ours', at, at, 'hold', '')) short = true
   }
   d.spots.forEach((x, k) => {
-    let at = pordPlace(now.from, now.face, x[0])
+    let at = pordPlace(now.from, now.face, x[0], true)
     now.spots.push({ where: x[0], kind: x[1], at: at, left: x[2], taken: false })
     for (let i = 0; i < x[2] && !short; i++) if (!fieldSummon(s, ix, 'drill-e' + k, i % 2 ? 'brigand_rifleman' : 'brigand', 'theirs', at, at, 'hold', '')) short = true
   })
@@ -249,10 +249,10 @@ function pordDrillSecond(s, p, now) {
   let ours = 0
   for (let g = 0; g < PORD_GROUPS; g++) ours += fieldGroup(ix, 'drill-' + PORD_LETTERS[g]).ours.length
   if (now.run) now.t++
-  const rear = pordPlace(now.from, now.face, 'rear')
+  const rear = pordPlace(now.from, now.face, 'rear', true)
   now.waves = now.waves.filter((w, k) => {
     if (!now.run || now.t < w[0]) return true
-    let from = pordPlace(now.from, now.face, w[1])
+    let from = pordPlace(now.from, now.face, w[1], true)
     for (let i = 0; i < w[2]; i++) fieldSummon(s, ix, 'drill-w' + w[0], 'brigand', 'theirs', from, rear, 'march', '')
     p.tell(TR('pord.drill.wave', TR('pord.where.' + w[1])).color('red'))
     return false

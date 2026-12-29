@@ -74,7 +74,12 @@ function pordAt(from, yaw, u, v) {
   return { x: Math.round(from.x + fx * u - fz * v), z: Math.round(from.z + fz * u + fx * v) }
 }
 const PORD_PLACE = { left: [24, -16], centre: [26, 0], right: [24, 16], rear: [0, 0] }
-const pordPlace = (from, yaw, where) => pordAt(from, yaw, PORD_PLACE[where][0], PORD_PLACE[where][1])
+// In an exercise the enemy stands further: a soldier sees 28 blocks and chases 12, so nobody fights before the launch
+const PORD_DRILL_PLACE = { left: [50, -16], centre: [50, 0], right: [50, 16], rear: [0, 0] }
+const pordPlace = (from, yaw, where, drill) => {
+  const at = (drill ? PORD_DRILL_PLACE : PORD_PLACE)[where]
+  return pordAt(from, yaw, at[0], at[1])
+}
 // won | lost | '' : spots: [{ kind, left, taken }]
 function pordDrillEnd(spots, ours, t, pending) {
   if (!pending && spots.every(x => x.kind == 'gun' ? x.left == 0 : x.taken)) return 'won'

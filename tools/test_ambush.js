@@ -278,6 +278,17 @@ function play() {
   t.cmd(t.p, '/dune_guerrilla hunt')
   assert(t.heard(t.p, 'busy'))
   assert.strictEqual(t.theirs().length, 0)
+  { // while the charges are laid, the Fedaykin already keep up with their leader
+    const at = { x: t.p.x, z: t.p.z }, r = t.a().routes[Math.max(0, t.a().guess)]
+    t.put(t.p, r.x, r.z)
+    t.wait(2)
+    assert.strictEqual(t.ours().length, 2, 'no Fedaykin during the preparation')
+    t.put(t.p, r.x + 80, r.z)
+    t.wait(2)
+    assert(t.ours().every(en => Math.hypot(en.x - t.p.x, en.z - t.p.z) < 6), 'the Fedaykin are left behind during the preparation')
+    t.put(t.p, at.x, at.z)
+    t.wait(2)
+  }
   set(t)
   t.wait(3)
   const size = 16
@@ -456,6 +467,7 @@ const DEFECTS = [
   ['stopped each second', 'dune_ambush.js', 'if (last && Math.abs(last.x - x) + Math.abs(last.z - z) < 4) return', ''],
   ['Fedaykin sent to 0 0', 'dune_ambush.js', "'hold', Math.floor(en.x), Math.floor(en.y), Math.floor(en.z)", "'hold', 0, 0, 0"],
   ['Fedaykin left behind', 'dune_ambush.js', 'if (far > AMB_LOST) en.teleportTo(x + 0.5, y, z + 0.5)', 'if (0) return'],
+  ['Fedaykin planted before the column', 'dune_ambush.js', 'if (t.length) ambBeside(s, a, t)', ''],
   ['Fedaykin stay planted', 'dune_ambush.js', 'if (far <= AMB_NEAR) {', 'if (true) {'],
   ['Fedaykin stopped each second', 'dune_ambush.js', 'else if (last && Math.abs(last.x - x) + Math.abs(last.z - z) < 4) return', ''],
   ['no supply lost', 'dune_ambush.js', 'c.gen.supply = Math.max(0, c.gen.supply - r.supply)', ''],
