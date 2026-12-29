@@ -19398,7 +19398,7 @@ hash = "2892ee453d68d6a33beb4f64b1382882a6fc2d65d4def4633f1ff2583545c6e9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_giedi.js"
-hash = "5d854c28211dd38567428a738969fc2dfcec4733e7c301b54c3e0ffb0a480953"
+hash = "66c6b06ab89600fa9ba72b56fb6f8b8dfe3654ad2d1b9f5266754bfd6ef99065"
 
 [[files]]
 file = "kubejs/server_scripts/dune_giedi_engine.js"
@@ -19462,7 +19462,7 @@ hash = "926b41dfbcf991d3b97692b6740d7d3619f208f0afab7b058c1837a663abca4f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_industry.js"
-hash = "a9636934f0eeb251849f0bd2ca01dfc3cd8cb2b65c69c678c08c49c27fdf8ffb"
+hash = "34edc877b09a9f5b48fac8eeb7f99c9f1249495a7e2198d53d081d424ce4d390"
 
 [[files]]
 file = "kubejs/server_scripts/dune_industry_engine.js"
