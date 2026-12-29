@@ -318,47 +318,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "6c79b30f50acd433ca1a6405e7418d30f9e4f996f65ef62365b20345a936f003"
+hash = "10d781193833e540d635bd8ff0502e33999ccaf807d1898d1554fe59577054b4"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "36394e8ba18052d347c3f8bb740a6699bf8dc3aa49fcece046bcd3b48cbb9ae3"
+hash = "3b6a3f269f754f389377f6cf53e631e93912a1c807411e0d06b9db159380695b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "051f2604d6d200bb4adb0b209b3a31bad089c312102c30d1464a4377319fdf61"
+hash = "bb9ba4dab13fb0460031043dedda79158205e4d988336ef318ba415ae3096a20"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "f90aaf4a6551d851c4c150e7776a987ebca5278ad5d5eecf11eb0129ca73d050"
+hash = "7f333396f9e734ff374c7554ac9f7a79b4b1a55ce2776367e91d651c1341619e"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "fc5fc9c8a3fdab23b920b09aaa5b1f0c1b685c5a572070588f17e06ae443f8d0"
+hash = "f372cc4c438300f2a095bc44bebe8449823bf5b61b443866dd0180323681f763"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "e2bba50a72d15410370beabd1885e64a130a45c267b27ff00afe52996a119cd5"
+hash = "91ba6da01afe473c9e1c10227f383b005c9fd3a0276353b4a52a3f932a48974b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "4e10f45195a15389b86913743bd50c4f692cff0c364d379afedf0d73a7507aa3"
+hash = "d67a02a9fc879486b262eed6c2c141bf070896058e4f07530178b1de6129c92a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "ba92edea6c762489a6af19e12e51b7ff5a9d4aaf3b64e49b1dc34164f95a956f"
+hash = "f9bf4ce136b2640c67d9f8a3660a6575d16e15f6b5b025a8fdccd66b46c066ab"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "8bde934d652376f2d0fde2c8419413ccf0d0c8358910fd724e2c62ea6a8ccd9d"
+hash = "f608c042eff39f5a0bcccdf7002aae123626db3afdcd389dd506c687422009e0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "09b0e20f92cc98565cdd56b6b17ef8229773aabb22e5e4fb505481df47b1e0b2"
+hash = "b9686aed8c87f9d3743fd33e18fc2322ef954dc5d442ac60ab02ea18cdf56366"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "afd7bba847d36983f00cf6b5322828a934a28544fe1dfd7239f49fcf8529092a"
+hash = "3861b65308e51e8245abd90448b5cbebbc8ee05f8381e2920875293c6a56ccb7"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -11425,54 +11425,6 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/undertakermal
 hash = "1726976aaef39e7115021864f723a99bdceb0657377ba4c5c08da5f3a3c88b2a"
 
 [[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cisternmale1_a.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cisternmale1_b.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cisternmale1_d.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cisternmale1_w.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/copyistmale1_a.png"
-hash = "437cf582f793f376fb472907bb70d798ec5bfcf95fe6aa2cab2948a58bfc1a7a"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/copyistmale1_b.png"
-hash = "437cf582f793f376fb472907bb70d798ec5bfcf95fe6aa2cab2948a58bfc1a7a"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/copyistmale1_d.png"
-hash = "437cf582f793f376fb472907bb70d798ec5bfcf95fe6aa2cab2948a58bfc1a7a"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/copyistmale1_w.png"
-hash = "437cf582f793f376fb472907bb70d798ec5bfcf95fe6aa2cab2948a58bfc1a7a"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/drummermale1_a.png"
-hash = "fbd4382132eb73b4bc04a68b7ef843e1a1d92159c7a591be427617fe6d7fe840"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/drummermale1_b.png"
-hash = "fbd4382132eb73b4bc04a68b7ef843e1a1d92159c7a591be427617fe6d7fe840"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/drummermale1_d.png"
-hash = "fbd4382132eb73b4bc04a68b7ef843e1a1d92159c7a591be427617fe6d7fe840"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/drummermale1_w.png"
-hash = "fbd4382132eb73b4bc04a68b7ef843e1a1d92159c7a591be427617fe6d7fe840"
-
-[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/facedancermale1_a.png"
 hash = "acfb8cf0920506d78cc436a842beb0bb72a937242b860b8310d4bc23cc673e71"
 
@@ -11585,22 +11537,6 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/rakispriestma
 hash = "592d816e150823f548b959fde15c7f83db1c0da2e916ddb24e64aae3c129ed03"
 
 [[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_a.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_b.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_d.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_w.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
-
-[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/signallermale1_a.png"
 hash = "843d139a96369c80ea57ed8cb0dc7cc2f2d9c09deb4ddcd0de17704b8c9a60f2"
 
@@ -11663,22 +11599,6 @@ hash = "0db6b63c0c75c9481d9f6d0f848f77c7cc57419690c78ce11baa7f6105d128b3"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/tleilaxumale1_w.png"
 hash = "0db6b63c0c75c9481d9f6d0f848f77c7cc57419690c78ce11baa7f6105d128b3"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ushermale1_a.png"
-hash = "8959a24806b4e7c5acd9d32425c07524c448cf3528fcd42f8d47932ab723aebf"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ushermale1_b.png"
-hash = "8959a24806b4e7c5acd9d32425c07524c448cf3528fcd42f8d47932ab723aebf"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ushermale1_d.png"
-hash = "8959a24806b4e7c5acd9d32425c07524c448cf3528fcd42f8d47932ab723aebf"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ushermale1_w.png"
-hash = "8959a24806b4e7c5acd9d32425c07524c448cf3528fcd42f8d47932ab723aebf"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/weighermale1_a.png"
@@ -20414,7 +20334,7 @@ hash = "204e9dd2fe1d7c12786ad209c8fb57c83695ce0b19201e82175112d8e5a5bc12"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege.js"
-hash = "ef7d03a3ecb37f9e7db327221da55f6a940ab31fa8ccafc54f4a1cd8527deded"
+hash = "be791cf35c3e4df8abb8d2407b285cbddc80689c597559767fb31b62f6590fe1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_engine.js"
@@ -20614,7 +20534,7 @@ hash = "0bc97c3526ae84a36c4d28ff9062766434960de701590537e1939ac66a81d6d6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_x5d.js"
-hash = "62a2b2fd9ebad142ad57766fc8c4b461c05335e91778711c061e38a758328f04"
+hash = "54b02c086a21154ff66fc61e969e64127d41d27dd89fd939f9caa5166aa3b2c6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_styles.js"
@@ -20807,10 +20727,6 @@ hash = "e91072b67beab4f8b8ded244b03e4f3c6b8335e1076d9e456f7047d22fd13626"
 [[files]]
 file = "kubejs/server_scripts/dune_written_pages.js"
 hash = "fd4a291640caca0daf36e163110b40d017892cc9d828aa695780ba707b79e42d"
-
-[[files]]
-file = "kubejs/server_scripts/dune_zz_envoys.js"
-hash = "9542b4857cc04e8f0b9ffa546830b05d485be89ae148c2df6dff4074a4b6866d"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"

@@ -61,7 +61,8 @@ Object.assign(OPS, {
         opsStep('sign', 'tail', 'd5x_gate', ['explorer'], 6, { from: 'd5x_lines', people: 'fremen_warrior', ambush: 3, troops: M3_THIEVES }),
         opsStep('word', 'relay', 'd5x_gate', ['builder', 'explorer'], 5, { from: 'd5x_lines', ambush: 3, troops: M3_THIEVES }),
         opsStep('night', 'clear', 'd5x_gate', ['fighter'], 3, { troops: M3_THIEVES, guards: 6 }),
-        opsStep('water', 'give', 'd5x_gate', ['colony', 'builder'], 3, { items: [[OPS_WATER, 14]] })
+        opsStep('water', 'carry', 'd5x_gate', ['colony', 'explorer', 'fighter'], 4, { from: 'd5x_lines', loads: 2, ambush: 3, troops: M3_THIEVES }),
+        opsStep('wall', 'build', 'd5x_gate', ['builder'], 3, { block: '_wall', count: 14 })
       ]
     },
     turns: {
@@ -72,6 +73,9 @@ Object.assign(OPS, {
         { when: 'd5x.flight.stand', at: 'irons', step: opsStep('irons', 'use', 'd5x_lines', ['builder', 'colony'], 2, { caches: 3, item: OPS_IRON, label: true, sneak: false, spread: 16 }) }
       ],
       wait: [
+        { when: 'share.bearers', at: 'water', step: opsStep('water', 'carry', 'd5x_gate', ['colony', 'explorer', 'fighter'], 3, { from: 'd5x_lines', loads: 1, ambush: 3, troops: M3_THIEVES }) },
+        { when: 'share.smiths', at: 'wall', step: opsStep('wall', 'build', 'd5x_gate', ['builder'], 2, { block: '_wall', count: 6 }) },
+        { when: 'share.scouts', at: 'night', step: opsStep('night', 'clear', 'd5x_gate', ['fighter'], 2, { troops: M3_THIEVES, guards: 4 }) },
         { when: 'd5x.flight.night', at: 'sign', step: opsStep('sign', 'tail', 'd5x_gate', ['explorer'], 4, { from: 'd5x_lines', people: 'fremen_warrior', ambush: 2, troops: M3_THIEVES }) }
       ]
     }
