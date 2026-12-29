@@ -7,18 +7,21 @@ const FALL_DIM = 'dune:arrakeen_war', FALL_SESSION = 'dfs' + Math.floor(Math.ran
 const FALL_X = [-48, 0, 48]                       // left, centre, right
 const FALL_DEPOT = { x: 0, z: -60 }, FALL_POST_Z = -34
 const FALL_AGAIN = 3600, FALL_GONE = 600          // seconds: before a chapter is played again; an empty field
-const FALL_SOLARI = { a: [20, 60, 120], c: [20, 60, 100], b: [30, 30, 200] }
-const FALL_OURS = { a: ['atreides_trooper'], c: ['fremen_warrior', 'fremen_rifleman'], b: ['fremen_warrior', 'fremen_rifleman'] }
-const FALL_THEIRS = { a: ['harkonnen_trooper', 'harkonnen_rifleman'], c: ['harkonnen_trooper', 'harkonnen_rifleman'], b: ['sardaukar', 'harkonnen_trooper'] }
+const FALL_SOLARI = { a: [20, 60, 120], c: [20, 60, 100], b: [30, 30, 200], r: [20, 60, 150] }
+// the words of a chapter: those of Rakis have their own prefix
+const fallWord = (word, ch) => ch == 'r' ? 'rks.' + word : 'fall.' + word + '.' + ch
+const FALL_OURS = { a: ['atreides_trooper'], c: ['fremen_warrior', 'fremen_rifleman'], b: ['fremen_warrior', 'fremen_rifleman'], r: ['atreides_trooper@tegveteran'] }
+const FALL_THEIRS = { a: ['harkonnen_trooper', 'harkonnen_rifleman'], c: ['harkonnen_trooper', 'harkonnen_rifleman'], b: ['sardaukar', 'harkonnen_trooper'], r: ['harkonnen_overseer@matre', 'harkonnen_trooper@matretrooper'] }
 // [second, structure, x, z]: z of the north-west corner, on the ground
 const FALL_BUILD = {
   a: [[0, 'spaceport', -27, -130], [180, 'block_harkonnen_transport', -55, 66], [181, 'block_harkonnen_transport', -7, 72],
     [182, 'block_harkonnen_transport', 41, 66], [600, 'block_frigate_corrino', -11, 84], [720, 'crusher', -16, 6]],
   c: [[0, 'sietch_tabr', -34, -144], [1, 'block_harkonnen_gunship', 56, 6]],
-  b: [[0, 'imperial_flagship', -23, 80]]
+  b: [[0, 'imperial_flagship', -23, 80]],
+  r: []
 }
 const FALL_SIZE = { spaceport: [55, 16, 55], crusher: [33, 17, 33], imperial_flagship: [47, 43, 55], sietch_tabr: [68, 44, 83],
-  block_harkonnen_transport: [15, 11, 38], block_harkonnen_gunship: [23, 31, 19], block_frigate_corrino: [23, 28, 60] }
+  block_harkonnen_transport: [15, 11, 38], block_harkonnen_gunship: [23, 31, 19], rakis_apron_transport: [25, 18, 41], rakis_apron_noship: [41, 18, 29], block_frigate_corrino: [23, 28, 60] }
 // The gunship of the bombing hangs in the air, east of the lanes (the right one ends at x 55) and some 70
 // blocks from the sietch. It is scenery: nobody flies it, so it calls no worm.
 const FALL_HIGH = { block_harkonnen_gunship: 30 }
@@ -57,6 +60,7 @@ const fallClosest = (b, x) => [0, 1, 2].filter(k => !b.sectors[k].lost).sort((k,
 // Every chunk, one command each: forced only while a battle or its clearing goes on
 function fallForce(s, add) {
   for (let cx = -5; cx <= 4; cx++) for (let cz = -9; cz <= 8; cz++) fallDo(s, `forceload ${add ? 'add' : 'remove'} ${cx * 16} ${cz * 16}`)
+  if (typeof rkdForce == 'function') rkdForce(s, add)
 }
 // a box to empty, cut in slices that /fill accepts
 function fallSlices(box) {
@@ -194,6 +198,7 @@ function fallTreason(s, x) {
 function fallMay(s, x, ch) {
   if (x.run || x.clean.length) return false
   if (x.last[ch] !== undefined && fallNow(s) - x.last[ch] < FALL_AGAIN) return false
+  if (ch == 'r') return rakisMay(s)
   if (ch == 'a') return fallTreason(s, x)
   if (ch == 'c') return x.a !== null
   return x.c !== null
@@ -201,10 +206,11 @@ function fallMay(s, x, ch) {
 
 function fallStart(s, p, ch, forced) {
   const x = fallLoad(s)
-  if (!x.on && !forced) { p.tell(TR('fall.closed').color('gray')); return false }
+  if (!(ch == 'r' ? x.ron : x.on) && !forced) { p.tell(TR('fall.closed').color('gray')); return false }
   if (x.run || x.clean.length || battleBusy() || frontMem.muster || (typeof jnBusy == 'function' && jnBusy())) { p.tell(TR('battle.busy').color('red')); return false }
-  if (!forced && !fallMay(s, x, ch)) { p.tell(TR('fall.locked.' + ch).color('red')); return false }
+  if (!forced && !fallMay(s, x, ch)) { p.tell(TR(fallWord('locked', ch)).color('red')); return false }
   const n = battleClamp(joueurs(s).length, 1, 8), b = fallNew(ch, n, ch == 'b' ? x.free : 0, x.stock)
+  if (!b) return false
   if (x.raised) { battleRaise(b, x.raised); b.army0 += x.raised }
   x.stock = {}
   x.raised = 0
@@ -216,7 +222,7 @@ function fallStart(s, p, ch, forced) {
   fallMem.posts = {}
   fallMem.carry = {}
   fallMem.gov = null
-  joueurs(s).forEach(q => dvTellraw(s, q, [TO('fall.called.' + ch), ' ', dvButton('fall.join.button', 'green', '/dune_fall join')]))
+  joueurs(s).forEach(q => dvTellraw(s, q, [TO(fallWord('called', ch)), ' ', dvButton('fall.join.button', 'green', '/dune_fall join')]))
   return true
 }
 
@@ -257,7 +263,7 @@ function fallPay(s, x, p) {
 // ---------- the end ----------
 function fallEnd(s, x) {
   const run = x.run, b = run.b, ch = run.ch
-  const tier = ch == 'b' ? (b.result == 'won' ? 2 : 0) : fallTier(b)
+  const tier = ch == 'r' ? rakisTier(b) : ch == 'b' ? (b.result == 'won' ? 2 : 0) : fallTier(b)
   x.last[ch] = fallNow(s)
   if (ch == 'a') {
     x.a = Math.max(x.a === null ? 0 : x.a, tier)
@@ -272,7 +278,8 @@ function fallEnd(s, x) {
     x.paid[key] = 1
     x.owed[id] = (x.owed[id] || 0) + FALL_SOLARI[ch][tier]
   })
-  if (ch == 'b') s.tell(TR(b.result == 'won' ? 'fall.end.won' : 'fall.end.failed').color(b.result == 'won' ? 'gold' : 'red'))
+  if (ch == 'r') rakisEnd(s, b, tier)
+  else if (ch == 'b') s.tell(TR(b.result == 'won' ? 'fall.end.won' : 'fall.end.failed').color(b.result == 'won' ? 'gold' : 'red'))
   else s.tell(TR('fall.end.' + ch + '.' + tier, String(b.civ.safe), String(b.army)).color('gold'))
   joueurs(s).forEach(p => { fallPay(s, x, p); if (fallIn(p)) fallBack(s, p, x) })
   fallClose(s, x)
@@ -295,14 +302,17 @@ function fallClose(s, x) {
 // k: the place in the ranks, eight abreast
 function fallSummon(s, ch, ours, i, at, to, order, k) {
   const kinds = (ours ? FALL_OURS : FALL_THEIRS)[ch], side = ours ? 'ours' : 'theirs'
+  const kind = kinds[Math.floor(Math.random() * kinds.length)].split('@')
+  // '@look': an errand costume, as in the operations
+  const look = kind[1] ? `,CustomName:'{"translate":"dune.errant.${kind[1]}","insertion":"dune:errants/${kind[1]}"}'` : ''
   const px = at.x - 7 + k % 8 * 2, pz = at.z + Math.floor(k / 8) % 6 * (ours ? -2 : 2)
   if (!fallLoaded(s, px, pz) || !fallLoaded(s, to.x, to.z)) return null
   fallMem.summoning = true
   fallMem.last = null
   try {
-    fallDo(s, `summon dune_creatures:${kinds[Math.floor(Math.random() * kinds.length)]} ${px + 0.5} ${FALL_Y} ${pz + 0.5} {Tags:["dfl","dfl_${side}","${FALL_SESSION}","fsec${i}"],` +
+    fallDo(s, `summon dune_creatures:${kind[0]} ${px + 0.5} ${FALL_Y} ${pz + 0.5} {Tags:["dfl","dfl_${side}","${FALL_SESSION}","fsec${i}"],` +
       `DuneSide:"${side}",DuneGroup:"f${i}",DuneOrder:"${order}",DunePost:[I;${Math.floor(to.x)},${FALL_Y},${Math.floor(to.z)}],PersistenceRequired:1b,` +
-      `HandDropChances:[0.0f,0.0f],DeathLootTable:"minecraft:empty"}`)
+      `HandDropChances:[0.0f,0.0f],DeathLootTable:"minecraft:empty"${look}}`)
   } finally { fallMem.summoning = false }
   return fallMem.last
 }
@@ -409,7 +419,7 @@ function fallBlast(s, x) {
 
 function fallEvents(s, x, events) {
   events.forEach(e => {
-    if (e.k == 'wave') fallSay(s, TR('fall.wave.' + x.run.ch).color('red'))
+    if (e.k == 'wave') fallSay(s, TR(fallWord('wave', x.run.ch)).color('red'))
     else if (e.k == 'soon') fallSay(s, TR('fall.soon', fallSide(e.sector)).color('gold'))
     else if (e.k == 'lost') fallSay(s, TR('fall.sector.lost', fallSide(e.sector)).color('dark_red'))
     else if (e.k == 'crusher') {
@@ -429,12 +439,14 @@ function fallEvents(s, x, events) {
       fallBreach(s)
     } else if (e.k == 'reinforce') fallSay(s, TR(e.korba ? 'fall.korba' : 'fall.gurney.wave', String(e.n)).color('green'))
     else if (e.k == 'ring') fallSay(s, TR('fall.ring').color('gold'))
+    else if (e.k.indexOf('rk_') == 0) rakisEvent(s, x, e)
   })
 }
 
 // jacks of the crusher, rubble of the exits: hold by them
 function fallWorks(s, x, here) {
   const run = x.run, b = run.b
+  if (run.ch == 'r') rakisWorks(s, x, here)
   if (run.jacks) FALL_JACKS.forEach((j, k) => {
     if (run.jacks[k] >= 5) return
     const by = here.filter(p => fallFar(p, { x: j[0], z: j[1] }) <= 3)[0]
@@ -504,7 +516,7 @@ function fallLane(s, x) {
 function fallBar(s, x) {
   const b = x.run.b, left = Math.max(0, FALL_LENGTH[b.ch] - b.t)
   s.runCommandSilent('bossbar add dune:fall ""')
-  s.runCommandSilent(`bossbar set dune:fall name ${TJ('fall.bar.' + fallPhase(b), 'gold', String(Math.ceil(left / 60)), String(b.army), String(fallFoes(b)))}`)
+  s.runCommandSilent(`bossbar set dune:fall name ${TJ((b.ch == 'r' ? 'rks.bar.' : 'fall.bar.') + fallPhase(b), 'gold', String(Math.ceil(left / 60)), String(b.army), String(fallFoes(b)))}`)
   s.runCommandSilent(`bossbar set dune:fall max ${FALL_LENGTH[b.ch]}`)
   s.runCommandSilent(`bossbar set dune:fall value ${left}`)
   s.runCommandSilent(`bossbar set dune:fall players @a[nbt={Dimension:"${FALL_DIM}"}]`)
@@ -567,6 +579,8 @@ function fallSecondGame(s) {
   fallLane(s, x)
   fallBlast(s, x)
   fallEvents(s, x, fallSecond(b))
+  // the ground behind the lines of Rakis (dune_rakis_decor.js)
+  if (run.ch == 'r' && !b.result && typeof rkdSecond == 'function') rkdSecond(s, x)
   // the shields fall, then fire from above
   if (run.ch == 'a' && b.t < 180 && b.t % 20 == 0) fallSalvo(s, x, 0)
   if (fallStorm(b)) fallDust(s, here)
@@ -607,7 +621,7 @@ PlayerEvents.loggedIn(e => {
     if (fallIn(p) && !p.isCreative()) {
       if (mine) fallDepot(s, p)
       else fallBack(s, p, x)
-    } else if (x.run) dvTellraw(s, p, [TO('fall.called.' + x.run.ch), ' ', dvButton('fall.join.button', 'green', '/dune_fall join')])
+    } else if (x.run) dvTellraw(s, p, [TO(fallWord('called', x.run.ch)), ' ', dvButton('fall.join.button', 'green', '/dune_fall join')])
     fallSave(s, x)
   })
 })
@@ -658,7 +672,7 @@ function fallCard(s, p) {
     fallSave(s, x)
     return
   }
-  if (!fallIn(p)) { dvTellraw(s, p, [TO('fall.name.' + run.ch), ' ', dvButton('fall.join.button', 'green', '/dune_fall join')]); return }
+  if (!fallIn(p)) { dvTellraw(s, p, [TO(fallWord('name', run.ch)), ' ', dvButton('fall.join.button', 'green', '/dune_fall join')]); return }
   const b = run.b, names = ['left', 'centre', 'right']
   b.sectors.forEach((c, i) => p.tell(c.lost ? TR('fall.row.lost', TR('battle.sector.' + names[i]))
     : TR('fall.row', TR('battle.sector.' + names[i]), String(b.companies.reduce((m, k) => m + (k.sector == i ? k.n : 0), 0)), String(Math.ceil(c.foe)),
@@ -669,6 +683,7 @@ function fallCard(s, p) {
     line.push(dvButton('fall.order.attack', 'red', `/dune_fall order ${c.id} attack ${c.sector}`), ' ',
       dvButton('fall.order.follow', 'green', `/dune_fall order ${c.id} follow ${c.sector}`))
     if (run.ch == 'a' && b.t >= 960 && b.t < 1200) line.push(' ', dvButton('fall.order.escort', 'gold', `/dune_fall order ${c.id} escort 2`))
+    if (run.ch == 'r' && b.t < RK_HAUL[1]) line.push(' ', dvButton('fall.order.escort', 'gold', `/dune_fall order ${c.id} escort ${c.sector}`))
     dvTellraw(s, p, line)
   })
   if (run.ch == 'b' && b.t >= 700 && b.t < 1060) dvTellraw(s, p, [dvButton('fall.thumper.button', 'gold', '/dune_fall thumper')])
@@ -686,7 +701,7 @@ function fallCommand(s, p, id, order, sector) {
 // before a battle: from the bag into the stores
 function fallSupply(s, p) {
   const x = fallLoad(s)
-  if (!x.on || x.run) { fallCard(s, p); return }
+  if (!(x.on || x.ron) || x.run) { fallCard(s, p); return }
   const goods = JN_GOODS()
   let any = false
   FALL_GOODS.forEach(k => {
