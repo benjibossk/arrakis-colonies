@@ -59,7 +59,7 @@ function ctHere(s, p) {
     if (t.port) return t.world == port
     if (dim != String(DV_PLANETS[t.world].dim)) return false
     try {
-      let found = p.level.structureManager().getStructureWithPieceAt(at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + t.tag)))
+      let found = p.level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + t.tag)))
       return !!found && found.isValid() == true
     } catch (err) { console.error('[dune] place of a contract not read: ' + err); return false }
   })

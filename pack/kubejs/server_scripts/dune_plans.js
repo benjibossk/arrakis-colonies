@@ -99,7 +99,7 @@ function planPlace(s, p) {
   const kinds = Object.keys(PLAN_PLACES)
   for (let i = 0; i < kinds.length; i++) {
     try {
-      let at = p.level.structureManager().getStructureWithPieceAt(new ArkPos(x, y, z), ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + PLAN_PLACES[kinds[i]])))
+      let at = p.level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](new ArkPos(x, y, z), ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + PLAN_PLACES[kinds[i]])))
       if (at && at.isValid()) return { kind: kinds[i], key: dim + ':' + at.getChunkPos().x + ':' + at.getChunkPos().z }
     } catch (err) { console.error('[dune] place of the plans not read: ' + err); return null }
   }
