@@ -179,10 +179,19 @@ function play(defect, districts) {
       })
       spots.slice(0, 3).forEach(p => { for (let y = 0; y < 12; y++) delete w.blocks[k3(cx + p[0], GROUND + y, cz + p[1])] })
     }
+    // a dead tree stands where a post, the papers and a control go: they are put beside it, on the ground
+    const L = g.gdiLayout(key), trunks = [L.posts[0], L.papers, L.controls[0]]
+    if (n == 0) trunks.forEach(c => { for (let y = 0; y < 5; y++) put(cx + c[0], GROUND + y, cz + c[1], 'minecraft:acacia_log') })
+    const grounded = (what, i, c) => {
+      const m = marks(key, what, i)
+      assert.ok(m.length, key + ': ' + what + ' placed')
+      assert.strictEqual(Math.min.apply(null, m.map(q => q[1])), GROUND, what + ' stands on the ground, not on a dead tree')
+      assert.ok(Math.hypot(m[0][0] - cx - c[0], m[0][2] - cz - c[1]) < 6 && m.every(q => q[0] == m[0][0] && q[2] == m[0][2]), what + ' in one piece, beside the tree')
+    }
     cmd(a, 'survey ' + key)
     assert.ok(D(key), key + ' marked')
     run(5)
-    const L = g.gdiLayout(key)
+    if (n == 0) { grounded('post', 0, L.posts[0]); grounded('papers', 0, L.papers) }
     assert.strictEqual(marks(key, 'post').length, 20, key + ': eight posts, four with a lamp')
     assert.ok(marks(key, 'papers').length && marks(key, 'workers').length)
 
@@ -191,7 +200,7 @@ function play(defect, districts) {
     click(b, marks(key, 'workers')[0])
     assert.ok(a.told.indexOf('gdi.num') >= 0 || a.told.indexOf('gdi.clue.is') >= 0, 'the papers say something')
     assert.ok(click(a, marks(key, 'post')[0], true), 'a post cannot be broken')
-    const nearPost = (p, i) => go(p, cx + L.posts[i][0] + 0.5, cz + L.posts[i][1] + 1.5)
+    const nearPost = (p, i) => { const m = marks(key, 'post', i)[0]; go(p, m[0] + 0.5, m[2] + 1.5) }
     if (n == 0) {
       const before = JSON.stringify(D(key).survey)
       nearPost(a, (D(key).survey.answer[0] + 1) % 8)
@@ -222,6 +231,7 @@ function play(defect, districts) {
     // step 3: the machine, then the scrap, then the choice
     go(a, cx, cz); go(b, cx + 2, cz); run(3)
     assert.strictEqual(marks(key, 'control').length, g.gdiControls(d.machine))
+    if (n == 0) grounded('control', 0, L.controls[0])
     assert.ok(click(a, marks(key, 'scrap', 0)[0], true), 'the scrap holds while the machine runs')
     cmd(a, 'choose apart'); assert.ok(!D(key).choice)
     a.sneak = true; click(a, marks(key, 'control', 0)[0]); a.sneak = false
@@ -383,6 +393,7 @@ const DEFECTS = {
   'what is removed stays in the world': 'gdiClean = (s, st) => { st.trash = []; return 0 }',
   'a wrong name costs nothing': 'gdiSurveyNew = (function (f) { let seen = {}; return function (s, D) { if (!seen[D.key]) { seen[D.key] = 1; f(s, D) } } })(gdiSurveyNew)',
   'anything may be built on': 'gdiRefuse = () => null',
+  'a post stands on top of a dead tree': 'gdiSpot = (s, D, x, z) => [x, z]',
   'the forest grows at once': 'gdiPlanGrowth = (function (f) { return function (D) { D.stage = 3; f(D) } })(gdiPlanGrowth)'
 }
 Object.keys(DEFECTS).forEach(name => {

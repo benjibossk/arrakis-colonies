@@ -48,6 +48,24 @@ function gdiBase(s, D, x, z) {
   if (D.base[key] === undefined) D.base[key] = opsHigh(s, gdiAt(D, x, z), D.x + x, D.z + z)
   return D.base[key]
 }
+// what a player must reach: never on top of a dead tree or of a pylon
+const GDI_REACHED = ['post', 'papers', 'workers', 'control', 'scrap']
+// the column where such a block goes: its own, or the nearest one on natural ground when scenery stands there
+function gdiSpot(s, D, x, z) {
+  let key = x + ',' + z, under = (a, b) => opsBlockId(s, D.dim, D.x + a, gdiBase(s, D, a, b) - 1, D.z + b)
+  if (!D.moved) D.moved = {}
+  if (D.moved[key]) return D.moved[key]
+  if (!GDI_STREWN.test(under(x, z))) return [x, z]
+  // not where another of them stands or will stand
+  let L = gdiLayout(D.key), taken = L.posts.concat(L.controls, L.scrap, [L.papers, L.workers]).map(a => a[0] + ',' + a[1])
+  Object.keys(D.moved).forEach(k => taken.push(D.moved[k][0] + ',' + D.moved[k][1]))
+  for (let r = 1; r <= 4; r++) for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) {
+    if (Math.max(Math.abs(i), Math.abs(j)) != r || taken.indexOf((x + i) + ',' + (z + j)) >= 0 || !opsLoaded(s, { dim: D.dim, x: D.x + x + i, z: D.z + z + j })) continue
+    if (GDI_NATURAL.test(under(x + i, z + j)) && Math.abs(gdiBase(s, D, x + i, z + j) - gdiBase(s, D, x, z)) <= 12) return D.moved[key] = [x + i, z + j]
+  }
+  return [x, z]
+}
+const gdiAtSpot = (D, a) => (D.moved && D.moved[a[0] + ',' + a[1]]) || a
 // queues one block at dy above the ground of its column
 const gdiPlan = (D, what, i, x, dy, z, block, slow) => (slow ? D.slow : D.todo).push([x, dy, z, block, what, i])
 // puts up to "most" queued blocks; those whose ground is not loaded wait
@@ -57,7 +75,10 @@ function gdiBuild(s, D, list, most) {
     let t = list.shift()
     let ax = D.x + t[0], az = D.z + t[2]
     if (!opsLoaded(s, { dim: D.dim, x: ax, z: az })) { wait.push(t); continue }
-    let y = gdiBase(s, D, t[0], t[2]) + t[1]
+    let at = GDI_REACHED.indexOf(t[4]) < 0 ? [t[0], t[2]] : gdiSpot(s, D, t[0], t[2])
+    let y = gdiBase(s, D, at[0], at[1]) + t[1]
+    ax = D.x + at[0]
+    az = D.z + at[1]
     left--
     if (GDI_FREE.indexOf(opsBlockId(s, D.dim, ax, y, az)) < 0) continue
     opsCmd(s, D.dim, `setblock ${ax} ${y} ${az} ${t[3]}`)
@@ -232,7 +253,7 @@ function gdiFinish(s, st, D) {
 // step 1: the player stands by a post and says what it is
 function gdiNearPost(D, p) {
   let L = gdiLayout(D.key), best = -1
-  L.posts.forEach((a, i) => { if (Math.hypot(p.x - (D.x + a[0] + 0.5), p.z - (D.z + a[1] + 0.5)) < 3.5) best = i })
+  L.posts.forEach((c, i) => { let a = gdiAtSpot(D, c); if (Math.hypot(p.x - (D.x + a[0] + 0.5), p.z - (D.z + a[1] + 0.5)) < 3.5) best = i })
   return best
 }
 function gdiPostText(i) {
@@ -289,7 +310,7 @@ function gdiHold(s, st, D, here) {
   if (!h.n) { h.n = Math.max(1, here.length); changed = true }
   GDI_TARGETS.forEach((name, t) => {
     if (h.cut[t] || h.spawned[t]) return
-    let post = L.posts[D.survey.answer[t]], x = D.x + post[0], z = D.z + post[1]
+    let post = gdiAtSpot(D, L.posts[D.survey.answer[t]]), x = D.x + post[0], z = D.z + post[1]
     if (!here.some(q => Math.hypot(q.x - x, q.z - z) < 24 && !q.isSpectator()) || !opsLoaded(s, { dim: D.dim, x: x, z: z })) return
     let troops = gdiGuards(D.key, h.n, h.right).map(k => gdiTroop(D, k))
     let captain = GDI_DISTRICTS[D.key].captain && h.right === false
