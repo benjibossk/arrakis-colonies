@@ -87,6 +87,8 @@ function play(defect) {
   assert(buttons().indexOf('case.button.strike') >= 0 && buttons().indexOf('frm.button.smoke') >= 0, 'both means shown')
   g.csePost(s, p, 1); assert.strictEqual(run().hunt.posts.length, 0, 'the Judge has way out 1')
   g.csePost(s, p, 2)
+  w.peaceful = true; g.cseStrike(s, p, false); w.peaceful = false
+  assert(told('case.no.peaceful') && !run().fight && !captain(), 'on Peaceful the captain would vanish without a word')
   g.cseStrike(s, p, false)
   assert.strictEqual(captain().hp, g.asnHealth(2), 'a declared captain is not surprised')
   stand(p, g.CSE_POSTS[2]); seconds(w, api, 30)
