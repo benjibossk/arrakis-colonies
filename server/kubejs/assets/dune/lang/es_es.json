@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "Alumno",
   "dune.osc.who.friend": "Fugitivo del bosque",
   "dune.osc.open": "El Bosque Prohibido y la escuela de Ginaz están abiertos.",
-  "dune.osc.closed": "El Bosque Prohibido y la escuela de Ginaz están cerrados: no hay nadie, y las misiones se juegan en otro lugar."
+  "dune.osc.closed": "El Bosque Prohibido y la escuela de Ginaz están cerrados: no hay nadie, y las misiones se juegan en otro lugar.",
+  "dune.lwk.open": "Las lecciones del maestro de armas y la máquina de navegación están abiertas.",
+  "dune.lwk.closed": "Las lecciones del maestro de armas y la máquina de navegación están cerradas.",
+  "dune.lwk.master.hint": "¿Una lección? Tomad una hoja en la mano, agachaos y pedídmela. Sin escudo.",
+  "dune.lwk.master.start": "En guardia. Me detendré antes de que caigáis, y no tendréis que rematarme.",
+  "dune.lwk.master.again": "Basta por ahora. Respirad y volved a pedirlo cuando estéis listo.",
+  "dune.lwk.master.won": "Me rindo. La escuela os entrega su hoja y %s Solari.",
+  "dune.lwk.master.well": "Bien luchado. Ya lleváis la hoja de la escuela.",
+  "dune.lwk.nav.intro": "La máquina ixiana pliega el espacio sin la Cofradía. Pide más especia que ella.",
+  "dune.lwk.nav.go": "[%1$s: %2$s de especia]",
+  "dune.lwk.nav.far": "Tocad primero la máquina de navegación a bordo de la no-nave."
 }

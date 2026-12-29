@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "Aluno",
   "dune.osc.who.friend": "Fugitivo da floresta",
   "dune.osc.open": "A Floresta Proibida e a escola de Ginaz estão abertas.",
-  "dune.osc.closed": "A Floresta Proibida e a escola de Ginaz estão fechadas: não há ninguém, e as missões acontecem em outro lugar."
+  "dune.osc.closed": "A Floresta Proibida e a escola de Ginaz estão fechadas: não há ninguém, e as missões acontecem em outro lugar.",
+  "dune.lwk.open": "As lições do mestre de armas e a máquina de navegação estão abertas.",
+  "dune.lwk.closed": "As lições do mestre de armas e a máquina de navegação estão fechadas.",
+  "dune.lwk.master.hint": "Uma lição? Pegue uma lâmina, agache-se e me peça. Sem escudo.",
+  "dune.lwk.master.start": "Em guarda. Vou parar antes que você caia, e você não precisará me matar.",
+  "dune.lwk.master.again": "Chega por agora. Respire e peça de novo quando estiver pronto.",
+  "dune.lwk.master.won": "Eu me rendo. A escola lhe entrega sua lâmina e %s Solari.",
+  "dune.lwk.master.well": "Bem lutado. Você já leva a lâmina da escola.",
+  "dune.lwk.nav.intro": "A máquina ixiana dobra o espaço sem a Guilda. Pede mais especiaria do que ela.",
+  "dune.lwk.nav.go": "[%1$s: %2$s de especiaria]",
+  "dune.lwk.nav.far": "Toque primeiro na máquina de navegação a bordo da não-nave."
 }

@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "生徒",
   "dune.osc.who.friend": "森の逃亡者",
   "dune.osc.open": "禁断の森とギナーズの学校を開きました。",
-  "dune.osc.closed": "禁断の森とギナーズの学校を閉じました。人はおらず、任務は別の場所で行われます。"
+  "dune.osc.closed": "禁断の森とギナーズの学校を閉じました。人はおらず、任務は別の場所で行われます。",
+  "dune.lwk.open": "剣術師範の稽古と航法機械が開放されました。",
+  "dune.lwk.closed": "剣術師範の稽古と航法機械は閉鎖されました。",
+  "dune.lwk.master.hint": "稽古か？ 刃を手に持ち、しゃがんで頼め。盾はなしだ。",
+  "dune.lwk.master.start": "構えろ。そなたが倒れる前に止める。とどめを刺す必要もない。",
+  "dune.lwk.master.again": "今日はここまで。息を整え、用意ができたらまた来い。",
+  "dune.lwk.master.won": "参った。当流の刃と%sソラリを授けよう。",
+  "dune.lwk.master.well": "見事だ。当流の刃はもう授けてある。",
+  "dune.lwk.nav.intro": "イックスの機械はギルドなしで空間を折りたためる。ただしスパイスは割高だ。",
+  "dune.lwk.nav.go": "[%1$s：スパイス%2$s]",
+  "dune.lwk.nav.far": "先に無現船の航法機械に触れてください。"
 }

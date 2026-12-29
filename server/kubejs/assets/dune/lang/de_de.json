@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "Schüler",
   "dune.osc.who.friend": "Flüchtling aus dem Wald",
   "dune.osc.open": "Der Verbotene Wald und die Schule von Ginaz sind offen.",
-  "dune.osc.closed": "Der Verbotene Wald und die Schule von Ginaz sind geschlossen: niemand ist dort, und Missionen spielen anderswo."
+  "dune.osc.closed": "Der Verbotene Wald und die Schule von Ginaz sind geschlossen: niemand ist dort, und Missionen spielen anderswo.",
+  "dune.lwk.open": "Die Lektionen des Schwertmeisters und die Navigationsmaschine sind freigegeben.",
+  "dune.lwk.closed": "Die Lektionen des Schwertmeisters und die Navigationsmaschine sind gesperrt.",
+  "dune.lwk.master.hint": "Eine Lektion? Nehmt eine Klinge in die Hand, duckt Euch und bittet mich darum. Ohne Schild.",
+  "dune.lwk.master.start": "In Deckung. Ich halte inne, bevor Ihr fallt, und Ihr müsst mich nicht töten.",
+  "dune.lwk.master.again": "Genug für jetzt. Atmet durch und fragt wieder, wenn Ihr bereit seid.",
+  "dune.lwk.master.won": "Ich ergebe mich. Die Schule überreicht Euch ihre Klinge und %s Solari.",
+  "dune.lwk.master.well": "Gut gekämpft. Die Klinge der Schule tragt Ihr bereits.",
+  "dune.lwk.nav.intro": "Die ixianische Maschine faltet den Raum ohne die Gilde. Sie verlangt mehr Gewürz als diese.",
+  "dune.lwk.nav.go": "[%1$s: %2$s Gewürz]",
+  "dune.lwk.nav.far": "Berührt zuerst die Navigationsmaschine an Bord des Nichtschiffs."
 }

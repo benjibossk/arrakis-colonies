@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "学生",
   "dune.osc.who.friend": "林中逃亡者",
   "dune.osc.open": "禁林和吉奈兹学校已开放。",
-  "dune.osc.closed": "禁林和吉奈兹学校已关闭：那里没有人，任务会在别处进行。"
+  "dune.osc.closed": "禁林和吉奈兹学校已关闭：那里没有人，任务会在别处进行。",
+  "dune.lwk.open": "剑术大师的授课与导航机器已开放。",
+  "dune.lwk.closed": "剑术大师的授课与导航机器已关闭。",
+  "dune.lwk.master.hint": "想上一课？手持利刃，蹲下向我请教。不许用护盾。",
+  "dune.lwk.master.start": "摆好架势。在你倒下之前我会收手，你也不必取我性命。",
+  "dune.lwk.master.again": "今天到此为止。喘口气，准备好了再来。",
+  "dune.lwk.master.won": "我认输。本校赠你佩刃和%s索拉里。",
+  "dune.lwk.master.well": "打得好。本校的佩刃你早已到手。",
+  "dune.lwk.nav.intro": "伊克斯机器无需公会即可折叠空间，但索要的香料更多。",
+  "dune.lwk.nav.go": "[%1$s：香料%2$s]",
+  "dune.lwk.nav.far": "请先触碰无舰上的导航机器。"
 }

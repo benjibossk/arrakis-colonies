@@ -68,7 +68,7 @@ function oscWake(s, p) {
   const who = name => once('osc_' + name, `summon dune_creatures:${OSC_WHO[name][0]} ~ ~ ~ {Tags:["osc_npc","osc_who_${name}"],PersistenceRequired:1b,` +
     `CustomName:'{"translate":"dune.osc.who.${name}"${OSC_WHO[name][1] ? `,"insertion":"dune:errants/${OSC_WHO[name][1]}"` : ''}}'}`)
   if (!held) {
-    who('master')
+    if (!(typeof lwkSparring == 'function' && lwkSparring())) who('master') // in a bout (dune_lwk.js)
     who('pupil')
     // their markers wait until the story has got that far
     if (eraLoad(s).era >= OSC_ERA) {

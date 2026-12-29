@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "Élève",
   "dune.osc.who.friend": "Fugitif de la forêt",
   "dune.osc.open": "La Forêt interdite et l'école de Ginaz sont ouvertes.",
-  "dune.osc.closed": "La Forêt interdite et l'école de Ginaz sont fermées : personne sur place, et les missions se jouent ailleurs."
+  "dune.osc.closed": "La Forêt interdite et l'école de Ginaz sont fermées : personne sur place, et les missions se jouent ailleurs.",
+  "dune.lwk.open": "Les leçons du maître d'armes et la machine de navigation sont ouvertes.",
+  "dune.lwk.closed": "Les leçons du maître d'armes et la machine de navigation sont fermées.",
+  "dune.lwk.master.hint": "Une leçon ? Prenez une lame en main, accroupissez-vous et demandez-la-moi. Sans bouclier.",
+  "dune.lwk.master.start": "En garde. Je m'arrêterai avant que vous tombiez, et vous n'aurez pas à m'achever.",
+  "dune.lwk.master.again": "Assez pour cette fois. Reprenez votre souffle et redemandez quand vous serez prêt.",
+  "dune.lwk.master.won": "Je m'incline. L'école vous remet sa lame et %s Solari.",
+  "dune.lwk.master.well": "Bien combattu. Vous portez déjà la lame de l'école.",
+  "dune.lwk.nav.intro": "La machine ixienne sait plier l'espace sans la Guilde. Elle demande plus d'épice qu'eux.",
+  "dune.lwk.nav.go": "[%1$s : %2$s épices]",
+  "dune.lwk.nav.far": "Touchez d'abord la machine de navigation à bord du non-vaisseau."
 }

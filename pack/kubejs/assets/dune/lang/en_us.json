@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "Pupil",
   "dune.osc.who.friend": "Runaway of the wood",
   "dune.osc.open": "The Forbidden Forest and the school of Ginaz are open.",
-  "dune.osc.closed": "The Forbidden Forest and the school of Ginaz are closed: no people, and missions play elsewhere."
+  "dune.osc.closed": "The Forbidden Forest and the school of Ginaz are closed: no people, and missions play elsewhere.",
+  "dune.lwk.open": "The swordmaster's lessons and the navigation machine are open.",
+  "dune.lwk.closed": "The swordmaster's lessons and the navigation machine are closed.",
+  "dune.lwk.master.hint": "A lesson? Take a blade in hand, crouch and ask me. Without a shield.",
+  "dune.lwk.master.start": "On guard. I will stop before you fall, and you will not have to finish me.",
+  "dune.lwk.master.again": "Enough for now. Breathe, and ask me again when you are ready.",
+  "dune.lwk.master.won": "I yield. The school gives you its blade and %s Solari.",
+  "dune.lwk.master.well": "Well fought. You already carry the blade of the school.",
+  "dune.lwk.nav.intro": "The Ixian machine can fold space without the Guild. It asks more spice than they do.",
+  "dune.lwk.nav.go": "[%1$s: %2$s spice]",
+  "dune.lwk.nav.far": "Touch the navigation machine aboard the no-ship first."
 }

@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "제자",
   "dune.osc.who.friend": "숲의 도망자",
   "dune.osc.open": "금지된 숲과 기나즈 학교가 열렸습니다.",
-  "dune.osc.closed": "금지된 숲과 기나즈 학교가 닫혔습니다. 사람이 없으며 임무는 다른 곳에서 진행됩니다."
+  "dune.osc.closed": "금지된 숲과 기나즈 학교가 닫혔습니다. 사람이 없으며 임무는 다른 곳에서 진행됩니다.",
+  "dune.lwk.open": "검술 사범의 수련과 항법 기계가 열렸습니다.",
+  "dune.lwk.closed": "검술 사범의 수련과 항법 기계가 닫혔습니다.",
+  "dune.lwk.master.hint": "수련을 원하오? 칼을 손에 들고 몸을 숙여 청하시오. 방패 없이.",
+  "dune.lwk.master.start": "자세를 잡으시오. 쓰러지기 전에 멈출 것이니, 나를 끝낼 필요도 없소.",
+  "dune.lwk.master.again": "이만하면 됐소. 숨을 고르고 준비되면 다시 청하시오.",
+  "dune.lwk.master.won": "내가 졌소. 학교가 그대에게 칼과 %s 솔라리를 드리오.",
+  "dune.lwk.master.well": "잘 싸웠소. 학교의 칼은 이미 지니고 있소.",
+  "dune.lwk.nav.intro": "익스의 기계는 길드 없이 공간을 접는다. 대신 스파이스를 더 요구한다.",
+  "dune.lwk.nav.go": "[%1$s: 스파이스 %2$s]",
+  "dune.lwk.nav.far": "먼저 무공간선의 항법 기계를 만지십시오."
 }

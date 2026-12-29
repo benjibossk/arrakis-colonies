@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "Allievo",
   "dune.osc.who.friend": "Fuggiasco della foresta",
   "dune.osc.open": "La Foresta Proibita e la scuola di Ginaz sono aperte.",
-  "dune.osc.closed": "La Foresta Proibita e la scuola di Ginaz sono chiuse: non c'è nessuno, e le missioni si giocano altrove."
+  "dune.osc.closed": "La Foresta Proibita e la scuola di Ginaz sono chiuse: non c'è nessuno, e le missioni si giocano altrove.",
+  "dune.lwk.open": "Le lezioni del maestro d'armi e la macchina di navigazione sono aperte.",
+  "dune.lwk.closed": "Le lezioni del maestro d'armi e la macchina di navigazione sono chiuse.",
+  "dune.lwk.master.hint": "Una lezione? Impugnate una lama, chinatevi e chiedetemela. Senza scudo.",
+  "dune.lwk.master.start": "In guardia. Mi fermerò prima che cadiate, e non dovrete finirmi.",
+  "dune.lwk.master.again": "Per ora basta. Riprendete fiato e richiedetelo quando sarete pronto.",
+  "dune.lwk.master.won": "Mi arrendo. La scuola vi consegna la sua lama e %s Solari.",
+  "dune.lwk.master.well": "Ben combattuto. Portate già la lama della scuola.",
+  "dune.lwk.nav.intro": "La macchina ixiana piega lo spazio senza la Gilda. Chiede più spezia di loro.",
+  "dune.lwk.nav.go": "[%1$s: %2$s spezia]",
+  "dune.lwk.nav.far": "Toccate prima la macchina di navigazione a bordo della non-nave."
 }

@@ -13295,5 +13295,15 @@
   "dune.osc.who.pupil": "Uczeń",
   "dune.osc.who.friend": "Zbieg z lasu",
   "dune.osc.open": "Zakazany Las i szkoła Ginaz są otwarte.",
-  "dune.osc.closed": "Zakazany Las i szkoła Ginaz są zamknięte: nikogo tam nie ma, a misje toczą się gdzie indziej."
+  "dune.osc.closed": "Zakazany Las i szkoła Ginaz są zamknięte: nikogo tam nie ma, a misje toczą się gdzie indziej.",
+  "dune.lwk.open": "Lekcje mistrza miecza i maszyna nawigacyjna są otwarte.",
+  "dune.lwk.closed": "Lekcje mistrza miecza i maszyna nawigacyjna są zamknięte.",
+  "dune.lwk.master.hint": "Lekcja? Weź ostrze do ręki, przykucnij i poproś. Bez tarczy.",
+  "dune.lwk.master.start": "Garda. Przerwę, zanim padniesz, i nie musisz mnie dobijać.",
+  "dune.lwk.master.again": "Na razie wystarczy. Odetchnij i poproś znowu, gdy będziesz gotów.",
+  "dune.lwk.master.won": "Poddaję się. Szkoła daje ci swoje ostrze i %s Solari.",
+  "dune.lwk.master.well": "Dobra walka. Ostrze szkoły już masz.",
+  "dune.lwk.nav.intro": "Iksjańska maszyna zagina przestrzeń bez Gildii. Żąda więcej przyprawy niż ona.",
+  "dune.lwk.nav.go": "[%1$s: %2$s przyprawy]",
+  "dune.lwk.nav.far": "Najpierw dotknij maszyny nawigacyjnej na pokładzie pozastatku."
 }
