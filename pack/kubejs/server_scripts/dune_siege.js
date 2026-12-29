@@ -423,10 +423,18 @@ function sgeOff(s, st, why) {
   st.phase = st.robot ? 'clear' : 'mend'
   st.end = st.robot ? 'off' : undefined
   if (typeof sghCalledOff == 'function') sghCalledOff(st)
+  st.word = !st.robot
   sgePut(s)
   console.info(`SIEGE off ${st.num} ${why}`)
-  let owner = st.robot ? null : frontOnline(s, st.owner)
-  if (owner) owner.tell(TR('sge.off').color('yellow'))
+  sgeWord(s, st)
+}
+// The word that it was called off waits for its holder: after a restart nobody is in the game yet
+function sgeWord(s, st) {
+  let owner = st.word ? frontOnline(s, st.owner) : null
+  if (!owner) return
+  st.word = false
+  sgeMem.dirty = true
+  owner.tell(TR('sge.off').color('yellow'))
 }
 function sgeOver(s, st, end) {
   const live = sgeMem.live, run = live.run, taken = end == 'taken'
@@ -660,6 +668,7 @@ function sgeTick(s) {
   sgeMem.clock++
   let st = sgeLoad(s)
   if (!st) return
+  if (st.word) sgeWord(s, st)
   if (st.phase == 'assault') {
     if (sgeMem.live) sgeFight(s, st)
     else sgeOff(s, st, 'restart')
