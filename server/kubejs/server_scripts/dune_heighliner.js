@@ -9,7 +9,7 @@ const HL_DIM = 'dune:heighliner'
 const HL_SECONDS = 90
 const HL_Y = 96            // structure origin height; the hall floor is 8 above it
 const HL_SPACING = 400     // blocks between two bays
-const HL_VERSION = 1       // raise to rebuild every bay
+const HL_VERSION = 2       // raise to rebuild every bay
 const HL_FINE = 20         // Solari for striking anyone under the truce
 const HL_SPICE = 8         // the Navigator's price
 const HL_TRADE = 30        // Solari for secrets
@@ -58,6 +58,10 @@ function hlBuild(server, key) {
   server.scheduleInTicks(200, () => hlRun(server, `forceload remove ${area}`))
   hlLoad(lvl, ox, -35, ox + 52, 91)
   if (server.persistentData.getInt(flag) === HL_VERSION && check()) return true
+  // the creature of the tank and its marker go before the bay is laid again (those not yet loaded: dune_tank_creature.js keeps one of each)
+  let bay = `x=${ox},y=${HL_Y},z=-35,dx=52,dy=45,dz=126`
+  hlRun(server, `kill @e[type=item_display,tag=nav_part,${bay}]`)
+  hlRun(server, `kill @e[type=marker,tag=nav_tank,${bay}]`)
   hlRun(server, `place template dune:block_heighliner ${ox} ${HL_Y} 0`)
   if (!check()) { console.error(`[dune] the hold of ${key} could not be placed`); return false }
   // the mouth of the hall is the porthole: a pane nobody can cross

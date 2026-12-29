@@ -135,36 +135,44 @@ def disc(v):
         v.set(x, D + 1, z, st(EARTH, {'west': 'east', 'east': 'west', 'north': 'south', 'south': 'north'}[f], 'top'))
 
 
+TX, TZ = -9, -3                                  # middle of the upright tank of the audience hall
+
+
 def navigator(v):
-    """The arm and the hull: a curve through control points, a radius along it."""
-    P = [np.array(p, float) for p in ((.5, D - 1, .5), (3.2, D + 5.5, .5), (1.2, D + 8.6, .3), (-5, D + 9.2, -.8), (-17.5, D + 11.5, -4.5))]
+    """The upright tank of the audience hall and the arm that carries it: a curve through control points, scales along it.
+    The occupant is not made of blocks: a marker only, dune_tank_creature.js (room nav_upper: 7 x 8 x 5)."""
+    P = [np.array(p, float) for p in ((.5, D - 1, .5), (3.2, D + 6, .5), (1.2, D + 12, .2), (-3.5, D + 15.5, -1), (TX + .5, D + 15, TZ + .5))]
     def at(t):
         s = min(int(t * 4), 3); u = t * 4 - s
         p0, p1, p2, p3 = P[max(s - 1, 0)], P[s], P[s + 1], P[min(s + 2, 4)]
         return .5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u ** 3)
-    S = .53                                       # where the hull takes over
-    def radius(t):
-        if t < S: return 2.6 if int(t * 34) % 2 else 1.8                 # scales: wide, narrow, wide
-        q = (t - S) / (1 - S)
-        return (1.5 + 2.7 * q ** .75) if q < .8 else 3.8 * math.sqrt(max(1 - ((q - .8) / .32) ** 2, .1))
+    def radius(t): return 2.4 if int(t * 34) % 2 else 1.7                 # scales: wide, narrow, wide
     ts = [i / 100 for i in range(101)]
-    def dist(lo, hi):
-        near = [(at(t), radius(t)) for t in ts if lo <= t <= hi]
-        return lambda X, Y, Z: np.minimum.reduce([np.sqrt((X - p[0]) ** 2 + (Y - p[1]) ** 2 + (Z - p[2]) ** 2) - r for p, r in near])
+    near = [(at(t), radius(t)) for t in ts]
+    def dist(X, Y, Z): return np.minimum.reduce([np.sqrt((X - p[0]) ** 2 + (Y - p[1]) ** 2 + (Z - p[2]) ** 2) - r for p, r in near])
     def where(x, y, z): return min(ts, key=lambda t: np.linalg.norm(at(t) - np.array((x + .5, y + .5, z + .5))))
-    v.sculpt(dist(0, S), (-8, D, -5, 8, TOP, 6), lambda x, y, z: SCALE if int(where(x, y, z) * 34) % 2 else EARTH3)
-    v.sculpt(dist(S, 1), (-IX + 1, D + 2, -11, 6, TOP, 5), lambda x, y, z: HULL2 if x % 2 else HULL)
-    # an amber slit on the side of the audience: something moves in the gas behind it
-    slit = []
-    for x in range(-16, -6):
-        p = at(min((t for t in ts if t > S), key=lambda t: abs(at(t)[0] - x - .5))); y = math.floor(p[1])
-        zs = [z for z in range(-12, 6) if v.get(x, y, z) not in (None, AIR) and 'light' not in v.get(x, y, z)]
-        slit.append((x, y, max(zs)))
-    for x, y, z in slit: v.set(x, y, z - 1, LAMP)
-    for x, y, z in slit: v.set(x, y, z, GLASS)
-    for x, z in ((-8, -2), (-14, -4)):            # two stays, so that the hull hangs
-        y = TOP
-        while v.get(x, y, z) in (None, AIR) or y > TOP - 1: v.set(x, y, z, pillar('y', 'scorchia')); y -= 1
+    v.sculpt(dist, (-13, D, -7, 8, TOP, 6), lambda x, y, z: SCALE if int(where(x, y, z) * 34) % 2 else EARTH3)
+    low, high = D + 5, D + 12                                            # the gas, 8 high
+    for dx in range(-4, 5):
+        for dz in range(-3, 4):
+            x, z = TX + dx, TZ + dz
+            corner, edge = abs(dx) == 4 and abs(dz) == 3, abs(dx) == 4 or abs(dz) == 3
+            if not corner:
+                for y in range(D + 1, low):                              # the stem and the floor of the tank
+                    if y == low - 1: v.set(x, y, z, LAMP if abs(dx) < 2 and abs(dz) < 2 else HULL[0])
+                    elif abs(dx) < 3 and abs(dz) < 2: v.set(x, y, z, (HULL if (dx + y) % 2 else HULL2)[0])
+                v.set(x, high + 1, z, HULL[0])                           # the lid
+                if abs(dx) < 4 and abs(dz) < 3: v.set(x, high + 2, z, HULL2[0])
+            for y in range(low, high + 1):
+                if corner: b = HULL[0]
+                elif not edge: b = AIR
+                elif dz == -3 or abs(dx) == 4 and dz < 0: b = (HULL2 if x % 2 else HULL)[0]   # dark behind: the creature stands out
+                else: b = 'create:framed_glass'
+                v.set(x, y, z, b)
+    for dx in (-3, 3): v.set(TX + dx, high, TZ - 2, M + 'light[level=7,waterlogged=false]')      # no lamp in front of the creature
+    v.mark(TX, low, TZ, 'nav_tank', 'nav_upper', 'yaw:0')
+    for x, z in ((TX - 3, TZ - 1), (TX + 3, TZ - 1)):                                              # two stays, so that the tank hangs
+        for y in range(high + 3, TOP + 1): v.set(x, y, z, pillar('y', 'scorchia'))
 
 
 def stairs(v):

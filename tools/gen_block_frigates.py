@@ -889,12 +889,22 @@ def heighliner():
             for k in (0, 1, 2):
                 x = next((x for x in range(24, 18, -1) if v.isair(s * x, G + 1, z + k)), None)
                 if x: v.set(s * x, G + 1, z + k, seat('orange'))
-    # the Navigator: a tank of spice gas on a plinth
+    # the Navigator: a tank of spice gas on a plinth. Clear glass to the passengers (north), dark behind; the creature
+    # is not made of blocks: a marker only, dune_tank_creature.js (room nav_hold)
     cz = 37
-    v.sculpt(ell(.5, 23.5, cz + .5, 5.6, 6.2, 5.6), B, lambda x, y, z: (M + 'orange_stained_glass',) * 3, shell=.8)
+    def pane(x, y, z):
+        if z > cz: return DARK
+        return (M + 'orange_stained_glass' if abs(x) == 4 else 'create:framed_glass',) * 3
+    v.sculpt(ell(.5, 23.5, cz + .5, 5.6, 6.2, 5.6), B, pane, shell=.8)
     v.sculpt(inter(cyl('y', .5, cz + .5, 5, G + 1, G + 4)), B, lambda x, y, z: DARK, shell=None)
     for y in range(G + 1, G + 3): v.set(0, y, cz, M + 'shroomlight')
-    for (x, y, z) in [(0, y, cz) for y in range(18, 27)] + [(0, 26, cz - 1), (0, 27, cz), (-1, 24, cz), (1, 24, cz), (-2, 24, cz), (2, 24, cz), (-2, 23, cz), (2, 23, cz), (0, 21, cz + 1)]: v.set(x, y, z, M + ('shroomlight' if y == 18 else 'smooth_sandstone'))
+    for x in range(-5, 6):                  # the gas is explicit air: the bays already built lose their statue
+        for z in range(cz - 5, cz + 6):
+            for y in range(G + 4, 31):
+                if v.get(x, y, z) is None and (x / 5.6) ** 2 + ((y + .5 - 23.5) / 6.2) ** 2 + ((z - cz) / 5.6) ** 2 < 1: v.set(x, y, z, AIR)
+    for x in (-1, 0, 1):
+        for z in (cz - 1, cz, cz + 1): v.set(x, G + 3, z, M + 'ochre_froglight')
+    v.mark(0, G + 4, cz, 'nav_tank', 'nav_hold', 'yaw:180')
     for s in (-1, 1):
         for z in (33, 41):
             for y in range(G + 1, 40):
