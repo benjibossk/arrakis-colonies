@@ -1050,7 +1050,16 @@ The card names the doctrine that comes and its side. One fact is missing, told t
 - **The call.** The checks and the two searches for a way in are spread over several ticks, and the soldiers are called six a tick. The log line of the assault gives the time of the first checks, the number of ticks and the worst one. The long tick measured before (up to 354 ms) is thought to come from doing all of this in one tick: the server has not measured it again.
 - **Trial by an operator.** `/dune_siege robot <open|gate|winding|thick|keep> <mass|sappers|guns|knives|blockade|air|mix> [x z]` builds a reference defence, launches the assault without a player, writes the result in the server log and takes everything away. `/dune_siege check` and `/dune_siege stop` go with it, and `/dune_siege doctrine` chooses the doctrine of the plot.
 - **Balance (a rough model, not a measure).** The Node test asks only that each doctrine takes at least one of the five reference designs and fails against another. The numbers have not been set from games.
-- **Left for later:** repairs under fire, a supply column to raid, a traitor inside, jammed radios, saved plans.
+The following five were added later. They have a Node test (`tools/test_siege_more.js`) and **none of them has been played**. Code: `dune_siege_hold.js` (repairs, orders, plans) and `dune_siege_wiles.js` (column, jammer, traitor).
+
+- **Repairs under fire.** While building, the holder stores up to 128 blocks of the kind the walls are made of (`/dune_siege stock`). During the assault a breach is closed block by block, 8 seconds each, by a player crouching within 3 blocks or by a guard posted as mason (`/dune_siege duty mason`). No work goes on with an enemy at the hole. A block taken from the store is used up; an assault called off uses nothing; what was never used comes back with the walls.
+- **Orders.** `/dune_siege order here|posts|repair|sortie` moves the guards during the assault. A mason or a guard sent out can only go where there is a way for him to walk.
+- **Supply column.** Before the assault an enemy column walks towards its army, with one carrier for each thing the assault can lose: charges (two fewer), shells (twelve fewer), men (the second wave does not come). The first carrier to fall decides, and the others vanish. A column that arrives takes nothing from anybody.
+- **Jammed radios.** An operator stands 46 blocks out. While he lives an order only reaches guards within 12 blocks. A sortie goes for him, or `/dune_siege messenger <order>` sends one guard from man to man.
+- **The traitor.** One hired guard is not what they say. Three clues tell which: the watch (known), where they were hired (the scouting), what they carry (`/dune_siege search` at a post). `/dune_siege accuse <number>` sends a guard away: the right one gives the hire back, a wrong one is a guard lost. If nobody finds them, 45 seconds into the assault they open the nearest wall or lock the store for 90 seconds, then flee. Nothing outside the plot is ever touched.
+- **Saved plans.** Three per player (`/dune_siege plan save|use|list`): posts, duties and stores, turned to face the side the next army comes from. Guards are paid again only as far as the money goes.
+- **When.** The column, the jammer and the traitor are not at the first siege (mass) nor in robot trials; `/dune_siege wiles` (operator) turns them on for the current lease.
+- **Left for later:** no new model and no voice recording.
 
 ### 6.15 Twelve written missions, two an era
 
