@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "Registre d'accostage",
   "dune.bks.manifest.lore": "Places des long-courriers, plaques de coque, épice pour les cuves. Les dernières lignes sont vides.",
   "dune.bks.blueprint.name": "Dessin ixien",
-  "dune.bks.blueprint.lore": "Une presse, une chambre nulle à deux portes, et une note : ne jamais ouvrir les deux."
+  "dune.bks.blueprint.lore": "Une presse, une chambre nulle à deux portes, et une note : ne jamais ouvrir les deux.",
+  "dune.gdm.cook": "Cuisinier des rations",
+  "dune.gdm.builder": "Contremaître des rations",
+  "dune.gdm.smelter": "Fondeur",
+  "dune.gdm.concretemixer": "Ouvrier bétonnier"
 }

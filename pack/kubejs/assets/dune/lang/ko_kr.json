@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "정박 기록부",
   "dune.bks.manifest.lore": "대형 수송선의 계류장, 선체 판, 수조용 스파이스. 마지막 줄은 비어 있다.",
   "dune.bks.blueprint.name": "익스의 도면",
-  "dune.bks.blueprint.lore": "프레스, 문이 둘인 무-공간 방, 그리고 메모: 두 문을 함께 열지 말 것."
+  "dune.bks.blueprint.lore": "프레스, 문이 둘인 무-공간 방, 그리고 메모: 두 문을 함께 열지 말 것.",
+  "dune.gdm.cook": "배급 요리사",
+  "dune.gdm.builder": "배급 감독관",
+  "dune.gdm.smelter": "제련공",
+  "dune.gdm.concretemixer": "콘크리트공"
 }

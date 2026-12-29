@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "Anlegeregister",
   "dune.bks.manifest.lore": "Liegeplätze der Heighliner, Rumpfplatten, Spice für die Tanks. Die letzten Zeilen sind leer.",
   "dune.bks.blueprint.name": "Ixianische Zeichnung",
-  "dune.bks.blueprint.lore": "Eine Presse, eine Nicht-Kammer mit zwei Türen und eine Notiz: niemals beide öffnen."
+  "dune.bks.blueprint.lore": "Eine Presse, eine Nicht-Kammer mit zwei Türen und eine Notiz: niemals beide öffnen.",
+  "dune.gdm.cook": "Rationskoch",
+  "dune.gdm.builder": "Rationsaufseher",
+  "dune.gdm.smelter": "Schmelzer",
+  "dune.gdm.concretemixer": "Betonmischer"
 }

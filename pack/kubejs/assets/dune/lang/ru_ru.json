@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "Причальный реестр",
   "dune.bks.manifest.lore": "Места для лайнеров, листы обшивки, пряность для баков. Последние строки пусты.",
   "dune.bks.blueprint.name": "Иксианский чертёж",
-  "dune.bks.blueprint.lore": "Пресс, не-камера с двумя дверями и пометка: никогда не открывать обе."
+  "dune.bks.blueprint.lore": "Пресс, не-камера с двумя дверями и пометка: никогда не открывать обе.",
+  "dune.gdm.cook": "Повар пайков",
+  "dune.gdm.builder": "Смотритель пайков",
+  "dune.gdm.smelter": "Плавильщик",
+  "dune.gdm.concretemixer": "Бетонщик"
 }
