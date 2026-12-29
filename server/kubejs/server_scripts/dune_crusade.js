@@ -162,6 +162,13 @@ function cruFightCmd(s, p) {
 }
 function cruWon(s, p) { cruEndFight(s, p, true) }
 function cruLost(s, p) { cruEndFight(s, p, false) }
+// The siege passed to an ally (actSiegeHand): the campaign follows it
+function cruHand(s, from, to) {
+  let c = cruGet(s)
+  if (!c || c.by != from) return
+  c.by = to
+  cruPut(s, c)
+}
 function cruEndFight(s, p, won) {
   let c = cruGet(s)
   if (!c || c.state != 'fight') return

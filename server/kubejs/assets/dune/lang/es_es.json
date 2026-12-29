@@ -842,6 +842,7 @@
   "dune.act.bar.cargo": "Cargamento para la Cofradía: quedan %s min",
   "dune.act.hold.betrayal": "Ya están aquí. Defiende el pecio: no te alejes más de %s bloques.",
   "dune.act.hold.garden": "Han visto el verdor. Protege el árbol: no te alejes más de %s bloques.",
+  "dune.act.heir": "Quien dirigía este combate se ha ido. Vuestra Casa sigue defendiendo el terreno.",
   "dune.act.lost.away": "Ya nadie defiende el terreno. El enemigo se ha apoderado de él.",
   "dune.act.lost.tree": "El árbol ha muerto. Planta otro cuando quieras.",
   "dune.act.kit": "Un fremkit yace en la arena, junto al pecio. Nadie lo ha perdido. Los cazadores que van tras él no están lejos.",

@@ -842,6 +842,7 @@
   "dune.act.bar.cargo": "交给公会的货物：剩余%s分钟",
   "dune.act.hold.betrayal": "他们来了。守住残骸：不要离开%s格范围。",
   "dune.act.hold.garden": "他们看见绿色了。保护这棵树：不要离开%s格范围。",
+  "dune.act.heir": "指挥这场战斗的人已经离开。你们的家族仍在坚守阵地。",
   "dune.act.lost.away": "再没有人守着这片土地。敌人占领了它。",
   "dune.act.lost.tree": "树死了。准备好了就再种一棵。",
   "dune.act.kit": "残骸附近的沙地上放着一套弗雷曼工具包。它不是谁遗落的。循着它而来的猎手已经不远了。",

@@ -157,14 +157,29 @@ function actSiegeEnd(s, id, why) {
   musicMoment(p, 'victory')
   g.won(s, p)
 }
+// The one who began has left the game or the House: an ally on the spot goes on with the same fight
+function actSiegeHand(s, id, heir, near) {
+  const g = actSieges[id], next = String(heir.uuid), k = ACT_SIEGES[g.key]
+  delete actSieges[id]
+  actSieges[next] = g
+  s.runCommandSilent('bossbar remove ' + actBar(id))
+  s.runCommandSilent(`bossbar add ${actBar(next)} ${TJ('act.bar.' + g.key, 'red', Math.max(1, g.wave), k.waves.length)}`)
+  s.runCommandSilent(`bossbar set ${actBar(next)} color ${k.tree ? 'green' : 'red'}`)
+  s.runCommandSilent(`bossbar set ${actBar(next)} max ${k.tree || k.waves.length}`)
+  if (g.key == 'crus' && typeof cruHand == 'function') cruHand(s, id, next) // dune_crusade.js
+  near.forEach(q => q.tell(TR('act.heir').color('gold')))
+  actSiegeTick(s, next)
+}
 function actSiegeTick(s, id) {
   const g = actSieges[id], k = ACT_SIEGES[g.key], p = s.players.find(q => String(q.uuid) == id)
-  if (!p) return actSiegeEnd(s, id, 'away')
-  if (getFaction(p) != g.h) return actSiegeEnd(s, id, 'away')
   // the place is held while one player of the House is there, also when the one who began has fallen
   const level = s.getLevel(g.dim)
   const near = s.players.filter(q => getFaction(q) == g.h && q.isAlive() && !q.isSpectator() && String(q.level.dimension) == g.dim &&
     Math.hypot(q.x - g.x, q.z - g.z) < ACT_HOLD)
+  if (!p || getFaction(p) != g.h) {
+    let heir = near.find(q => !actSieges[String(q.uuid)])
+    return heir ? actSiegeHand(s, id, heir, near) : actSiegeEnd(s, id, 'away')
+  }
   g.away = near.length > 0 ? 0 : g.away + 1
   if (g.away > ACT_AWAY) return actSiegeEnd(s, id, 'away')
   if (near.length == 0) return

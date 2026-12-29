@@ -789,6 +789,7 @@
   "dune.act.bar.cargo": "Cargaison pour la Guilde : %s min restantes",
   "dune.act.hold.betrayal": "Les voilà. Tenez l'épave : restez à moins de %s blocs.",
   "dune.act.hold.garden": "Ils ont vu le vert. Protégez l'arbre : restez à moins de %s blocs.",
+  "dune.act.heir": "Le meneur de ce combat est parti. Votre Maison tient toujours le terrain.",
   "dune.act.lost.away": "Plus personne ne tient le terrain. L'ennemi l'a pris.",
   "dune.act.lost.tree": "L'arbre est mort. Plantez-en un autre quand vous voudrez.",
   "dune.act.kit": "Un fremkit est posé dans le sable, près de l'épave. Personne ne l'a perdu. Les chasseurs qui le suivent ne sont pas loin.",

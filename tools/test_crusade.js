@@ -319,6 +319,31 @@ function play() {
   same([t.c().worlds.giedi.state, p.items['dune:solari']], ['held', 100])
   t.clean()
 
+  // the one who began leaves the game: an ally on the spot goes on, with the same soldiers; nobody left, it ends
+  for (const stays of [true, false]) {
+    const u = game(8), first = u.open(), ally = u.join('Bo', 'fremen')
+    u.to(first, 'giedi', 'troops troops')
+    u.put(c => { c.worlds.giedi.burner = false })
+    ally.go('giedi', stays ? 1003 : 1500, 1000)
+    u.cmd(first, 'fight')
+    u.wait(8)
+    const men = u.foes().length
+    assert(men > 0, 'no garrison came')
+    ally.told = []
+    u.w.players.splice(u.w.players.indexOf(first), 1)
+    u.wait(3)
+    if (!stays) {
+      same([Object.keys(u.sieges).length, u.c().state], [0, 'read'], 'a siege nobody holds goes on')
+      continue
+    }
+    same([Object.keys(u.sieges), u.c().by, u.c().state, u.foes().length], [[ally.uuid], ally.uuid, 'fight', men], 'the ally did not take over')
+    assert.strictEqual(ally.told.filter(k => k == 'act.heir').length, 1, 'the ally is not told once')
+    assert(u.cmds.indexOf('bossbar remove dune:act_' + first.uuid) >= 0, 'the old bar stays')
+    u.win()
+    assert.strictEqual(u.c().state, 'choose', 'the victory of the ally is not counted')
+    u.clean()
+  }
+
   // the stone burner blinds those who did not read the arsenal; leaving a fight is no defeat on top
   t = game(7)
   p = t.open()
@@ -451,6 +476,8 @@ const all = () => { rules(); play(); jihad(); files() }
 all()
 
 const DEFECTS = [
+  ['the siege dies with the one who began', 'dune_acts.js', 'return heir ? actSiegeHand(s, id, heir, near) : actSiegeEnd', 'return actSiegeEnd'],
+  ['the campaign loses the siege of the ally', 'dune_crusade.js', '  c.by = to', '  c.by = from'],
   ['a sleeping wave is beaten', 'dune_acts.js', 'en.isAlive() || (en.getHealth() > 0 && g.gone < 5))', 'en.isAlive())'],
   ['a wave which never comes back blocks', 'dune_acts.js', 'en.getHealth() > 0 && g.gone < 5)', 'en.getHealth() > 0)'],
   ['a sleeper of an ended siege stays', 'dune_acts.js', ' || !actHeld(en))', ')'],

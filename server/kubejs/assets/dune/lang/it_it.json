@@ -842,6 +842,7 @@
   "dune.act.bar.cargo": "Carico per la Gilda: restano %s min",
   "dune.act.hold.betrayal": "Sono arrivati. Difendi il relitto: resta entro %s blocchi.",
   "dune.act.hold.garden": "Hanno visto il verde. Proteggi l'albero: resta entro %s blocchi.",
+  "dune.act.heir": "Chi guidava questo scontro se n'è andato. La vostra Casa tiene ancora il terreno.",
   "dune.act.lost.away": "Nessuno difende più il terreno. Il nemico se n'è impadronito.",
   "dune.act.lost.tree": "L'albero è morto. Piantane un altro quando vorrai.",
   "dune.act.kit": "Un fremkit giace nella sabbia, accanto al relitto. Nessuno l'ha perduto. I cacciatori che lo seguono non sono lontani.",

@@ -842,6 +842,7 @@
   "dune.act.bar.cargo": "Cargo for the Guild: %s min left",
   "dune.act.hold.betrayal": "They are here. Hold the wreck: stay within %s blocks.",
   "dune.act.hold.garden": "They have seen the green. Protect the tree: stay within %s blocks.",
+  "dune.act.heir": "The one who led this fight is gone. Your House still holds the ground.",
   "dune.act.lost.away": "Nobody holds the ground any more. The enemy has taken it.",
   "dune.act.lost.tree": "The tree is dead. Plant another one when you are ready.",
   "dune.act.kit": "A fremkit lies in the sand, near the wreck. Nobody dropped it. The hunters who follow it are not far.",
