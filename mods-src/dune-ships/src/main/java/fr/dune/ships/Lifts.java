@@ -318,17 +318,18 @@ public final class Lifts {
     }
 
     /**
-     * Every craft of a level, for the scripts: id to {x, y, z}. The scripts cannot ask Sable themselves: on a dedicated
+     * Every craft of a level, for the scripts: id to "x y z" (Rhino cannot read a Java array
+     * of numbers: the numbers go as text). The scripts cannot ask Sable themselves: on a dedicated
      * server its container class names a client class, and Rhino then sees none of its methods.
      */
-    public static Map<String, double[]> crafts(ServerLevel level) {
-        Map<String, double[]> all = new HashMap<>();
+    public static Map<String, String> crafts(ServerLevel level) {
+        Map<String, String> all = new HashMap<>();
         ServerSubLevelContainer container = SubLevelContainer.getContainer(level);
         if (container != null) {
             for (ServerSubLevel craft : List.copyOf(container.getAllSubLevels())) {
                 if (!craft.isRemoved()) {
                     Vector3dc at = craft.logicalPose().position();
-                    all.put(craft.getUniqueId().toString(), new double[] {at.x(), at.y(), at.z()});
+                    all.put(craft.getUniqueId().toString(), at.x() + " " + at.y() + " " + at.z());
                 }
             }
         }
