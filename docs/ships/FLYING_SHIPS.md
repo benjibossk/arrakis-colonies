@@ -14,6 +14,7 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 | shuttle | 15 x 12 x 26 | 1138 | 955 | 14 | 35 | flown |
 | frigate_atreides | 25 x 19 x 52 | 6270 | 5427 | 11 | 18 | flown |
 | frigate_harkonnen | 43 x 23 x 46 | 6173 | 5148 | 9 | 15 | flown |
+| gunship_harkonnen | 23 x 31 x 19 | 3354 | 2816 | 9 | 15 | not flown yet |
 | frigate_corrino | 23 x 28 x 60 | 4396 | 3891 | 12 | 16 | flown |
 | frigate_smugglers | 25 x 14 x 46 | 3580 | 3339 | 14 | 24 | flown |
 | troop_transport | 25 x 18 x 41 | 5665 | 5150 | 10 | 18 | flown |

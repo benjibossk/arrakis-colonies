@@ -1,0 +1,13 @@
+{
+  "structure": "dune:block_harkonnen_gunship",
+  "helm": [9, 18, 3],
+  "pilot_seat": [9, 18, 4],
+  "speed": 9.0,
+  "acceleration": 1.8,
+  "climb": 3.5,
+  "descend": 3.5,
+  "turn": 15.0,
+  "tank": 96000,
+  "burn": 2.5,
+  "house": "harkonnen"
+}
