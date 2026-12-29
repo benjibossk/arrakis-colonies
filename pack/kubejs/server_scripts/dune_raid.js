@@ -379,8 +379,12 @@ function drdSecondTick(s) {
   if (data.old.length) drdRestore(s, data)
   // the men of a former session, or of a finished raid, leave
   // (without a raid, one look every ten seconds is enough)
+  // and one man is there once: he who slept in an unloaded chunk while another took his place leaves too
+  const once = {}
   if (drdLive(data) || s.getTickCount() % 200 == 13) drdSoldiers(s, 'drd').forEach(en => {
-    if (!en.getTags().contains(DRD_SESSION) || !drdLive(data) || !en.getTags().contains(drdTag(data))) en.discard()
+    const id = drdIdOf(en), twice = once[id] && id.indexOf('help') != 0
+    once[id] = true
+    if (twice || !en.getTags().contains(DRD_SESSION) || !drdLive(data) || !en.getTags().contains(drdTag(data))) en.discard()
   })
   const now = Date.now(), sec = drdMem.last ? Math.min(5, (now - drdMem.last) / 1000) : 1
   drdMem.last = now

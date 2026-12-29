@@ -178,7 +178,15 @@ function actSiegeTick(s, id) {
       return actSiegeEnd(s, id, 'tree')
     }
   }
-  g.foes = g.foes.filter(en => en.isAlive())
+  // asleep in an unloaded chunk is not killed: the list takes back the one who returned, for 5 s at most
+  if (g.foes.some(en => !en.isAlive() && en.getHealth() > 0)) {
+    g.gone = (g.gone || 0) + 1
+    level.getEntities().forEach(en => {
+      let i = en.getTags().contains(ACT_SESSION) == true ? g.foes.findIndex(old => !old.isAlive() && String(old.uuid) == String(en.uuid)) : -1
+      if (i >= 0) g.foes[i] = en
+    })
+  } else g.gone = 0
+  g.foes = g.foes.filter(en => en.isAlive() || (en.getHealth() > 0 && g.gone < 5))
   g.time++
   const last = g.wave >= k.waves.length
   if (g.foes.length == 0 || (!last && g.time > ACT_LONG && g.rest <= 0)) {
@@ -197,6 +205,7 @@ function actSiegeTick(s, id) {
     }
   }
   g.foes.forEach((en, i) => {
+    if (!en.isAlive()) return
     let to = near[0]
     near.forEach(q => { if (en.distanceToSqr(q) < en.distanceToSqr(to)) to = q })
     if (k.tree && i % 2 == 0 && en.distanceToSqr(to) > 36) {
@@ -599,8 +608,10 @@ ServerEvents.tick(e => {
   if (t % 200 == 71) s.players.forEach(p => actCall(s, p))
   if (t % 900 == 171) s.players.forEach(p => actKitOffer(s, p))
 })
-// Soldiers of a scene that a restart or a reload of the scripts cut short (swept by dune_duel.js)
-const actStray = en => en.getTags().contains('dune_act') && !en.getTags().contains(ACT_SESSION)
+const actHeld = en => [actSieges, actFlights, actCargos].some(all => Object.keys(all).some(id => all[id].foes.some(f => String(f.uuid) == String(en.uuid))))
+// Soldiers of a scene that a restart or a reload of the scripts cut short, or who slept in an unloaded chunk when theirs
+// ended or gave them up (swept by dune_duel.js)
+const actStray = en => en.getTags().contains('dune_act') && (!en.getTags().contains(ACT_SESSION) || !actHeld(en))
 
 // /dune_act: the answers of the chat buttons; each one checks again that the player may give it
 ServerEvents.commandRegistry(e => {

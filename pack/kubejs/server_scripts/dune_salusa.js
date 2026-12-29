@@ -14,7 +14,7 @@ const SLS_FOES = {
   operator: { look: 'corrino/salusaguard', hp: 40, hit: 3 },
   head: { look: 'corrino/blacksmith', hp: 0, hit: 6 }
 }
-const slsMem = { foes: {}, keys: null, said: {} }
+const slsMem = { foes: {}, keys: null, said: {}, coming: false }
 
 function slsLoad(s) {
   let st = null
@@ -157,6 +157,7 @@ const slsStanding = (num, kind) => slsFoesOf(num).filter(f => f.en.isAlive() && 
 function slsSummon(s, run, kind, x, y, z, hp) {
   if (slsStanding(run.num).length >= SLS.cap) return false
   let mark = 'slsm' + Math.floor(Math.random() * 1e9), tags = `["slsfoe","sls${run.num}","${SLS_SESSION}","${mark}"]`
+  slsMem.coming = true
   if (kind == 'tiger') {
     opsCmd(s, run.dim, `summon dune_creatures:laza_tiger ${x} ${y} ${z} {Tags:${tags},DuneSide:"brigand",PersistenceRequired:1b,Health:${hp}f,attributes:[${attribut('minecraft:generic.max_health', hp)}]}`)
   } else {
@@ -165,6 +166,7 @@ function slsSummon(s, run, kind, x, y, z, hp) {
       `Tags:${tags},PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:iron_sword",count:1},{}],HandDropChances:[0f,0f],Health:${life}f,` +
       `attributes:[${attribut('minecraft:generic.max_health', life)},${attribut('minecolonies:mc_mob_damage', k.hit)}]}`)
   }
+  slsMem.coming = false
   let en = s.getLevel(run.dim).getEntities().find(o => o.getTags().contains(mark))
   if (!en) { console.error(`[dune] a ${kind} of the trial did not appear at ${x} ${y} ${z}`); return false }
   slsFoesOf(run.num).push({ en: en, kind: kind })
@@ -597,11 +599,10 @@ EntityEvents.beforeHurt(e => {
   return e.cancel()
 })
 
-// a foe left by a former start of the server never comes back with its ground
+// a foe which left with its ground never comes back: others were called, or its run is over
 ;['minecolonies:camppirate', 'dune_creatures:laza_tiger'].forEach(type => {
   EntityEvents.spawned(type, e => {
-    const tags = e.entity.getTags()
-    if (tags.contains('slsfoe') == true && tags.contains(SLS_SESSION) != true) e.cancel()
+    if (e.entity.getTags().contains('slsfoe') == true && !slsMem.coming) e.cancel()
   })
 })
 

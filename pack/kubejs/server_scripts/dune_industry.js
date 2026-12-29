@@ -269,7 +269,8 @@ EntityEvents.death('minecolonies:camppirate', e => {
   if (num === undefined) return
   s.scheduleInTicks(1, () => {
     let st = indLoad(s), run = st.runs.find(r => r.num == num)
-    if (run && !run.secured && indGuardsLeft(s, run) == 0) { indSecure(s, st, run); indSave(s, st) }
+    // guards asleep in an unloaded chunk are not down: the card, asked on the spot, looks again
+    if (run && !run.secured && opsLoaded(s, { dim: run.dim, x: run.x, z: run.z }) && indGuardsLeft(s, run) == 0) { indSecure(s, st, run); indSave(s, st) }
   })
 })
 // a guard whose place is gone, loaded again later, does not come back

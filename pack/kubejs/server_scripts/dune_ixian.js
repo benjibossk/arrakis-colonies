@@ -365,7 +365,7 @@ function ixnStep(s, st, p, o) {
     let left = ixnEntities(s, run.dim, ixnTag(run)).filter(en => en.isAlive()).length
     let at = o.machines[run.k] ? o.machines[run.k].at : null
     if (!at) { ixnPassed(s, p, o); ixnEndRun(s, u) }
-    else if (!left && ixnAway(p, at) <= IXN_SITE) { ixnPassed(s, p, o); ixnEndRun(s, u) }
+    else if (!left && ixnAway(p, at) <= IXN_SITE && ixnLoadedAt(s, at)) { ixnPassed(s, p, o); ixnEndRun(s, u) }
     else if (ixnMem.clock >= run.until) { ixnCaught(s, p, o, [run.k]); ixnEndRun(s, u) }
     return
   }
