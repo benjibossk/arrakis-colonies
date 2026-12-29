@@ -17,5 +17,8 @@
  "variant.dune_vehicles.neutral": "Нейтральный",
  "variant.dune_vehicles.harkonnen": "Харконнены",
  "variant.dune_vehicles.atreides": "Атрейдесы",
- "variant.dune_vehicles.smugglers": "Контрабандисты"
+ "variant.dune_vehicles.smugglers": "Контрабандисты",
+ "item.dune_vehicles.groundcar": "Наземный автомобиль",
+ "entity.dune_vehicles.groundcar": "Наземный автомобиль",
+ "entity.dune_vehicles.royal_cart": "Королевская повозка"
 }

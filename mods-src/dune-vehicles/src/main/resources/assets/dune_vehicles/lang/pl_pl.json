@@ -17,5 +17,8 @@
  "variant.dune_vehicles.neutral": "Neutralny",
  "variant.dune_vehicles.harkonnen": "Harkonnenowie",
  "variant.dune_vehicles.atreides": "Atrydzi",
- "variant.dune_vehicles.smugglers": "Przemytnicy"
+ "variant.dune_vehicles.smugglers": "Przemytnicy",
+ "item.dune_vehicles.groundcar": "Wóz naziemny",
+ "entity.dune_vehicles.groundcar": "Wóz naziemny",
+ "entity.dune_vehicles.royal_cart": "Królewski wóz"
 }

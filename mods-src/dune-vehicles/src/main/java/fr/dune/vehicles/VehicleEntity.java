@@ -45,7 +45,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * One entity class for the three vehicles. Movement follows the vanilla boat model: the client of the
+ * One entity class for all the vehicles. Movement follows the vanilla boat model: the client of the
  * controlling passenger simulates and sends the position, the server validates it. Without a driver the
  * server simulates. Fuel, health, inventory and worm sign are server side only.
  */
@@ -205,6 +205,9 @@ public class VehicleEntity extends Entity {
 
     @Override
     public ItemStack getPickResult() {
+        if (kind.story()) {
+            return ItemStack.EMPTY;
+        }
         ItemStack stack = new ItemStack(DuneVehicles.item(kind));
         if (variant() > 0) {
             stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(variant()));
@@ -225,12 +228,12 @@ public class VehicleEntity extends Entity {
 
     @Override
     public boolean isPickable() {
-        return !isRemoved();
+        return !isRemoved() && !kind.story();
     }
 
     @Override
     public boolean isPushable() {
-        return true;
+        return !kind.story();
     }
 
     @Override
@@ -353,12 +356,15 @@ public class VehicleEntity extends Entity {
             }
         }
         if (player.isSecondaryUseActive()) {
-            if (kind != VehicleKind.BUGGY) {
+            if (kind != VehicleKind.BUGGY && kind != VehicleKind.GROUNDCAR) {
                 return InteractionResult.PASS;
             }
             if (!level().isClientSide) {
+                // The groundcar has a small boot (one row), the buggy a trunk (two rows).
+                int rows = kind == VehicleKind.GROUNDCAR ? 1 : 2;
+                MenuType<ChestMenu> menu = rows == 1 ? MenuType.GENERIC_9x1 : MenuType.GENERIC_9x2;
                 player.openMenu(new SimpleMenuProvider(
-                        (id, inventory, p) -> new ChestMenu(MenuType.GENERIC_9x2, id, inventory, trunk, 2),
+                        (id, inventory, p) -> new ChestMenu(menu, id, inventory, trunk, rows),
                         getDisplayName()));
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
@@ -397,7 +403,8 @@ public class VehicleEntity extends Entity {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (isInvulnerableTo(source)) {
+        // The story prop takes no hit at all, not even from a creative player.
+        if (kind.story() || isInvulnerableTo(source)) {
             return false;
         }
         if (level().isClientSide || isRemoved()) {
@@ -478,6 +485,15 @@ public class VehicleEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (kind.story()) {
+            // It hangs where the script put it: no fall, no drift, no physics.
+            if (lerpSteps > 0) {
+                lerpPositionAndRotationStep(lerpSteps, lerpX, lerpY, lerpZ, lerpYRot, lerpXRot);
+                lerpSteps--;
+            }
+            setDeltaMovement(Vec3.ZERO);
+            return;
+        }
         if (isControlledByLocalInstance()) {
             lerpSteps = 0;
             syncPacketPositionCodec(getX(), getY(), getZ());

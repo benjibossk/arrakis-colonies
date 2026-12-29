@@ -13,6 +13,7 @@ from vehicles_mod_data import write_data
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mods-src', 'dune-vehicles')
 RES = os.path.join(ROOT, 'src', 'main', 'resources')
 ASSETS = os.path.join(RES, 'assets', 'dune_vehicles')
+STORY = ('royal_cart',)          # scenery of the story: no item, no icon
 
 VARIANTS = {
     'neutral': {'hull': (158, 142, 114), 'accent': (101, 94, 82), 'membrane': (196, 190, 170)},
@@ -23,10 +24,12 @@ VARIANTS = {
 BASE = {
     'sandbike': {'hull': (176, 130, 72), 'accent': (110, 72, 44)},
     'buggy': {'hull': (170, 150, 108), 'accent': (130, 82, 48)},
+    'groundcar': {'hull': (150, 128, 98), 'accent': (92, 70, 50)},
+    'royal_cart': {'hull': (120, 96, 68), 'accent': (190, 152, 78)},
 }
 FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
          'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
-         'glass': (150, 200, 214)}
+         'glass': (150, 200, 214), 'glow': (120, 214, 228)}
 
 
 def size_px(cube):
@@ -318,8 +321,9 @@ def main():
             tex = paint(model, size, pal, 7)
             suffix = '_' + variant if i else ''
             tex.save(os.path.join(ASSETS, 'textures', 'entity', name + suffix + '.png'))
-            ic = icon(model, name, tex)
-            ic.save(os.path.join(ASSETS, 'textures', 'item', name + suffix + '.png'))
+            if name not in STORY:
+                ic = icon(model, name, tex)
+                ic.save(os.path.join(ASSETS, 'textures', 'item', name + suffix + '.png'))
             if preview:
                 shots = []
                 if name == 'ornithopter':

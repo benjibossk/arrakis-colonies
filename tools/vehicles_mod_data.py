@@ -1,7 +1,7 @@
 """Item models, recipes, tags and language files of the dune_vehicles mod."""
 import os
 
-NAMES = ('sandbike', 'buggy', 'ornithopter')
+NAMES = ('sandbike', 'buggy', 'ornithopter', 'groundcar')
 KEYS = ['item.dune_vehicles.sandbike', 'item.dune_vehicles.buggy', 'item.dune_vehicles.ornithopter',
         'entity.dune_vehicles.sandbike', 'entity.dune_vehicles.buggy', 'entity.dune_vehicles.ornithopter',
         'itemGroup.dune_vehicles', 'hud.dune_vehicles.fuel', 'hud.dune_vehicles.speed',
@@ -16,7 +16,7 @@ LANG = {
               'Out of fuel: right-click with coal, blaze powder or spice', '%s: climb, %s: descend (gamepad: A / L3)', 'Fuel: %s%%', 'Fuel: %s%%',
               'Use on the ground to deploy. Break it to pick it up.', 'Neutral', 'Harkonnen', 'Atreides', 'Smugglers'],
     'fr_fr': ['Moto des sables', 'Buggy des dunes', 'Ornithoptère', "Véhicules d'Arrakis", 'Carburant %s%%', '%s km/h', 'Coque %s%%',
-              'Plus de carburant : clic droit avec du charbon, de la poudre de blaze ou de l’épice', '%s : monter, %s : descendre (manette: A / L3)', 'Carburant : %s%%', 'Carburant : %s%%',
+              'Plus de carburant : clic droit avec du charbon, de la poudre de blaze ou de l’épice', '%s : monter, %s : descendre (manette : A / L3)', 'Carburant : %s%%', 'Carburant : %s%%',
               'Utiliser sur le sol pour déployer. Le casser pour le reprendre.', 'Neutre', 'Harkonnen', 'Atréides', 'Contrebandiers'],
     'de_de': ['Sandbike', 'Dünenbuggy', 'Ornithopter', 'Arrakis-Fahrzeuge', 'Treibstoff %s%%', '%s km/h', 'Rumpf %s%%',
               'Kein Treibstoff: Rechtsklick mit Kohle, Lohenstaub oder Spice', '%s: steigen, %s: sinken (Gamepad: A / L3)', 'Treibstoff: %s%%', 'Treibstoff: %s%%',
@@ -47,6 +47,16 @@ LANG = {
               '对地面使用即可部署。打掉即可回收。', '中立', '哈克南', '厄崔迪', '走私者'],
 }
 
+# names added later, apart from the table above: (Groundcar, Royal Cart). The cart belongs to the story: no item.
+NEW_NAMES = {
+    'en_us': ('Groundcar', 'Royal Cart'), 'fr_fr': ('Voiture de sol', 'Chariot royal'),
+    'de_de': ('Bodenwagen', 'Königlicher Wagen'), 'es_es': ('Coche terrestre', 'Carro real'),
+    'it_it': ('Auto di superficie', 'Carro reale'), 'pt_br': ('Carro terrestre', 'Carro real'),
+    'pl_pl': ('Wóz naziemny', 'Królewski wóz'), 'ru_ru': ('Наземный автомобиль', 'Королевская повозка'),
+    'ja_jp': ('地上車', '王の車'), 'ko_kr': ('지상차', '왕의 수레'),
+    'zh_cn': ('地面车', '皇家御车'),
+}
+
 FORMAT = {'id': 'minecraft:crafting_table'}
 
 
@@ -60,7 +70,11 @@ def write_data(res, save, variants):
     for lang, row in LANG.items():
         assert len(row) == len(KEYS) - 3, lang
         values = row[:3] + row[:3] + row[3:]
-        save(os.path.join(assets, 'lang', lang + '.json'), dict(zip(KEYS, values)))
+        names = dict(zip(KEYS, values))
+        car, cart = NEW_NAMES[lang]
+        names.update({'item.dune_vehicles.groundcar': car, 'entity.dune_vehicles.groundcar': car,
+                      'entity.dune_vehicles.royal_cart': cart})
+        save(os.path.join(assets, 'lang', lang + '.json'), names)
     for name in NAMES:
         model = {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'dune_vehicles:item/' + name}}
         if name == 'ornithopter':

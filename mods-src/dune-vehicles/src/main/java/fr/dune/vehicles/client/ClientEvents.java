@@ -52,7 +52,8 @@ final class ClientEvents {
 
     @SubscribeEvent
     static void join(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() && event.getEntity() instanceof VehicleEntity vehicle) {
+        if (event.getLevel().isClientSide() && event.getEntity() instanceof VehicleEntity vehicle
+                && !vehicle.kind().story()) {
             Minecraft.getInstance().getSoundManager().queueTickingSound(new VehicleSound(vehicle));
         }
     }

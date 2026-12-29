@@ -17,5 +17,8 @@
  "variant.dune_vehicles.neutral": "Neutral",
  "variant.dune_vehicles.harkonnen": "Harkonnen",
  "variant.dune_vehicles.atreides": "Atreides",
- "variant.dune_vehicles.smugglers": "Schmuggler"
+ "variant.dune_vehicles.smugglers": "Schmuggler",
+ "item.dune_vehicles.groundcar": "Bodenwagen",
+ "entity.dune_vehicles.groundcar": "Bodenwagen",
+ "entity.dune_vehicles.royal_cart": "Königlicher Wagen"
 }

@@ -17,5 +17,8 @@
  "variant.dune_vehicles.neutral": "Neutre",
  "variant.dune_vehicles.harkonnen": "Harkonnen",
  "variant.dune_vehicles.atreides": "Atréides",
- "variant.dune_vehicles.smugglers": "Contrebandiers"
+ "variant.dune_vehicles.smugglers": "Contrebandiers",
+ "item.dune_vehicles.groundcar": "Voiture de sol",
+ "entity.dune_vehicles.groundcar": "Voiture de sol",
+ "entity.dune_vehicles.royal_cart": "Chariot royal"
 }

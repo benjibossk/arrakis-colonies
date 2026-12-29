@@ -17,5 +17,8 @@
  "variant.dune_vehicles.neutral": "中立",
  "variant.dune_vehicles.harkonnen": "哈克南",
  "variant.dune_vehicles.atreides": "厄崔迪",
- "variant.dune_vehicles.smugglers": "走私者"
+ "variant.dune_vehicles.smugglers": "走私者",
+ "item.dune_vehicles.groundcar": "地面车",
+ "entity.dune_vehicles.groundcar": "地面车",
+ "entity.dune_vehicles.royal_cart": "皇家御车"
 }

@@ -17,5 +17,8 @@
  "variant.dune_vehicles.neutral": "Neutral",
  "variant.dune_vehicles.harkonnen": "Harkonnen",
  "variant.dune_vehicles.atreides": "Atreides",
- "variant.dune_vehicles.smugglers": "Contrabandistas"
+ "variant.dune_vehicles.smugglers": "Contrabandistas",
+ "item.dune_vehicles.groundcar": "Coche terrestre",
+ "entity.dune_vehicles.groundcar": "Coche terrestre",
+ "entity.dune_vehicles.royal_cart": "Carro real"
 }

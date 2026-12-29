@@ -2,7 +2,7 @@ package fr.dune.vehicles;
 
 import net.minecraft.world.phys.Vec3;
 
-/** Tuning of the three vehicles. Speeds are in blocks per tick, seats in blocks (right, up, forward). */
+/** Tuning of the vehicles. Speeds are in blocks per tick, seats in blocks (right, up, forward). */
 public enum VehicleKind {
     SANDBIKE("sandbike", 1.1F, 1.0F, 20F, 0.75F, 0.45F, 5.0F, 7F, 2,
             new Vec3(0, 0.68, -0.30)),
@@ -10,7 +10,13 @@ public enum VehicleKind {
             new Vec3(-0.31, 0.62, 0.02), new Vec3(0.31, 0.62, 0.02),
             new Vec3(-0.31, 0.62, -0.72), new Vec3(0.31, 0.62, -0.72)),
     ORNITHOPTER("ornithopter", 2.2F, 1.4F, 30F, 1.00F, 0.12F, 3.5F, 0F, 0,
-            new Vec3(0, 0.68, 0.38), new Vec3(0, 0.68, -0.44));
+            new Vec3(0, 0.68, 0.38), new Vec3(0, 0.68, -0.44)),
+    /** Closed four-seater: quick on rock and road, slow in the sand. */
+    GROUNDCAR("groundcar", 2.5F, 2.15F, 45F, 0.25F, 0.55F, 4.0F, 5F, 4,
+            new Vec3(-0.34, 0.56, 0.25), new Vec3(0.34, 0.56, 0.25),
+            new Vec3(-0.34, 0.56, -0.62), new Vec3(0.34, 0.56, -0.62)),
+    /** Prop of the story: empty, not an item, never driven. The quest script places and removes it. */
+    ROYAL_CART("royal_cart", 2.6F, 2.5F, 20F, 0F, 0F, 0F, 0F, 0);
 
     public final String id;
     public final float width;
@@ -43,5 +49,10 @@ public enum VehicleKind {
 
     public boolean flies() {
         return this == ORNITHOPTER;
+    }
+
+    /** Scenery of a mission: no item, no rider, no damage, no physics. */
+    public boolean story() {
+        return this == ROYAL_CART;
     }
 }

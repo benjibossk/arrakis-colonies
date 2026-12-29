@@ -17,5 +17,8 @@
  "variant.dune_vehicles.neutral": "中立",
  "variant.dune_vehicles.harkonnen": "ハルコンネン",
  "variant.dune_vehicles.atreides": "アトレイデス",
- "variant.dune_vehicles.smugglers": "密輸業者"
+ "variant.dune_vehicles.smugglers": "密輸業者",
+ "item.dune_vehicles.groundcar": "地上車",
+ "entity.dune_vehicles.groundcar": "地上車",
+ "entity.dune_vehicles.royal_cart": "王の車"
 }

@@ -17,5 +17,8 @@
  "variant.dune_vehicles.neutral": "중립",
  "variant.dune_vehicles.harkonnen": "하코넨",
  "variant.dune_vehicles.atreides": "아트레이데스",
- "variant.dune_vehicles.smugglers": "밀수꾼"
+ "variant.dune_vehicles.smugglers": "밀수꾼",
+ "item.dune_vehicles.groundcar": "지상차",
+ "entity.dune_vehicles.groundcar": "지상차",
+ "entity.dune_vehicles.royal_cart": "왕의 수레"
 }

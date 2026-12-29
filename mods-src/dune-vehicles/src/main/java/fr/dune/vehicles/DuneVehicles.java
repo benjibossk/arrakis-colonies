@@ -50,6 +50,9 @@ public final class DuneVehicles {
                     .clientTrackingRange(10)
                     .updateInterval(1)
                     .build(kind.id)));
+            if (kind.story()) {
+                continue;
+            }
             VEHICLE_ITEMS.put(kind, ITEMS.register(kind.id,
                     () -> new VehicleItem(kind, new Item.Properties().stacksTo(1).fireResistant())));
         }
@@ -59,6 +62,7 @@ public final class DuneVehicles {
                 .displayItems((params, out) -> {
                     out.accept(item(VehicleKind.SANDBIKE));
                     out.accept(item(VehicleKind.BUGGY));
+                    out.accept(item(VehicleKind.GROUNDCAR));
                     for (int variant = 0; variant < VehicleEntity.VARIANTS.length; variant++) {
                         ItemStack stack = new ItemStack(item(VehicleKind.ORNITHOPTER));
                         if (variant > 0) {

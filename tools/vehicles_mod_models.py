@@ -192,4 +192,84 @@ def pose(name, flying, phase=0.0):
     return rots
 
 
-MODELS = {'sandbike': sandbike, 'buggy': buggy, 'ornithopter': ornithopter}
+def pair(b, r, u, f, mat):
+    """The same cube on both sides; r is given for the right side."""
+    cube(b, r[0], r[1], u[0], u[1], f[0], f[1], mat)
+    cube(b, -r[1], -r[0], u[0], u[1], f[0], f[1], mat)
+
+
+def groundcar():
+    """Closed six wheel car, four seats. Seat cushions end at u 9: see VehicleKind.GROUNDCAR."""
+    m = Model()
+    body = m.bone('body')
+
+    def box(r, u, f, mat):
+        cube(body, r[0], r[1], u[0], u[1], f[0], f[1], mat)
+
+    box((-11, 11), (5, 7), (-22, 17), 'dark')                       # floor pan
+    pair(body, (12, 14), (10, 19), (-21, 14), 'hull')               # flanks, above the wheels
+    pair(body, (14, 15), (10, 12), (-21, 14), 'accent')
+    pair(body, (12, 15), (19, 21), (-21, 14), 'accent')             # belt line
+    box((-12, 12), (9, 21), (14, 17), 'hull')                       # front wall
+    box((-11, 11), (8, 20), (17, 21), 'hull')                       # stepped prow
+    box((-8, 8), (9, 18), (21, 24), 'hull')
+    box((-5, 5), (9, 15), (24, 27), 'hull')
+    box((-6, 6), (18, 19), (21, 22), 'accent')
+    pair(body, (8, 11), (13, 16), (21, 22), 'lamp')
+    box((-12, 12), (7, 20), (-22, -19), 'hull')                     # tail and small trunk
+    box((-9, 9), (20, 22), (-22, -19), 'accent')
+    pair(body, (7, 10), (12, 15), (-23, -22), 'lamp')
+    box((-7, 7), (9, 17), (-23, -22), 'engine')
+    for f in (3, -11):                                              # two rows of two seats
+        pair(body, (2, 9), (7, 9), (f - 1, f + 5), 'seat')
+        pair(body, (2, 9), (9, 20), (f - 3, f - 1), 'seat')
+    box((-8, -3), (18, 19), (10, 11), 'dark')                       # steering wheel
+    box((-6, -5), (13, 18), (11, 12), 'metal')
+    box((-10, 10), (21, 31), (15, 16), 'glass')                     # windscreen
+    pair(body, (12, 13), (21, 31), (-18, 12), 'glass')              # side windows
+    box((-10, 10), (22, 30), (-21, -20), 'glass')                   # rear window
+    pair(body, (10, 13), (19, 31), (14, 17), 'accent')              # pillars
+    pair(body, (12, 14), (21, 31), (-4, -2), 'accent')
+    pair(body, (10, 13), (19, 31), (-22, -18), 'accent')
+    box((-13, 13), (31, 33), (-22, 17), 'hull')                     # roof
+    box((-9, 9), (33, 34), (-18, 12), 'accent')
+    for f, name in ((-15, 'rear'), (1, 'mid'), (15, 'front')):
+        wheel(m, 'wheel_%s_left' % name, None, -13, 5, f, 4, 5)
+        wheel(m, 'wheel_%s_right' % name, None, 13, 5, f, 4, 5)
+    return m
+
+
+def royal_cart():
+    """The Royal Cart of the story: an open bed on suspensor blocks, a ribbed screen behind it. Always empty."""
+    m = Model()
+    body = m.bone('body')
+
+    def box(r, u, f, mat):
+        cube(body, r[0], r[1], u[0], u[1], f[0], f[1], mat)
+
+    for f in (-18, -1, 16):
+        pair(body, (6, 13), (4, 6), (f - 5, f + 5), 'dark')
+        pair(body, (7, 12), (2, 4), (f - 3, f + 3), 'glow')         # nothing touches the ground
+    box((-12, 12), (6, 8), (-24, 22), 'hull')
+    box((-16, 16), (8, 11), (-24, 20), 'hull')
+    box((-17, 17), (9, 10), (-24, 18), 'accent')
+    box((-13, 13), (7, 10), (20, 25), 'hull')                       # prow
+    box((-8, 8), (8, 10), (25, 28), 'hull')
+    box((-4, 4), (8, 9), (28, 30), 'accent')
+    box((-8, 8), (11, 13), (-12, 14), 'seat')                       # the empty bed
+    box((-8, 8), (13, 18), (-15, -12), 'seat')
+    pair(body, (9, 12), (11, 16), (-14, 14), 'hull')
+    pair(body, (9, 12), (16, 17), (-14, 14), 'accent')
+    pair(body, (9, 12), (11, 13), (14, 19), 'hull')
+    for r, f, h in ((0, -22, 38), (5, -21, 36), (9, -19, 32), (13, -16, 26)):   # fan shaped screen
+        for side in ((1,) if r == 0 else (-1, 1)):
+            box((side * r - 2, side * r + 2), (11, h), (f, f + 2), 'hull')
+            box((side * r - 1, side * r + 1), (h, h + 2), (f, f + 2), 'accent')
+    box((-7, 7), (11, 30), (-20, -19), 'dark')
+    box((-2, 2), (11, 15), (17, 19), 'dark')                        # steering desk
+    box((-5, 5), (15, 17), (16, 20), 'accent')
+    return m
+
+
+MODELS = {'sandbike': sandbike, 'buggy': buggy, 'ornithopter': ornithopter,
+          'groundcar': groundcar, 'royal_cart': royal_cart}
