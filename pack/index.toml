@@ -19818,7 +19818,7 @@ hash = "ad2caab9e8986462c452f4453543b890b70931b24dcd5dbab4c2fcdc6aadc7fb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_spr.js"
-hash = "6467db8b741bb6e1aa1751095afd2d21fa55015bada9c5d3390b14aba17a978e"
+hash = "033f42276aeef2f6ac4d6f6279d561b5cf1b7a6e2a571f18a93fd317bdde4079"
 
 [[files]]
 file = "kubejs/server_scripts/dune_spr_engine.js"
@@ -19826,7 +19826,7 @@ hash = "f09ac00cbb7ca3e0ef9a4a76a87f0e134c418c113822f72a136eb0487c66a65e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_spr_ferry.js"
-hash = "93bc4d454be3ae9a474e899c03fcd619d06f21579cae2d230e78fc49bb067a0b"
+hash = "f1bd1ccb7f910ee66adefda089ef51b64999d942624fbc1f0197daeb8eaa2017"
 
 [[files]]
 file = "kubejs/server_scripts/dune_storms.js"

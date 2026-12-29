@@ -27,7 +27,7 @@ function sprFerryKeep(s, f) { sprMem.ferry = f; s.persistentData.putString('spr_
 // every ship and hooked load of the planet: id -> [x, y, z]
 function sprFerrySubs(lvl) {
   let all = {}
-  if (sprLifts != null) sprLifts.crafts(lvl).forEach((id, at) => { all[String(id)] = at })
+  if (sprLifts != null) sprLifts.crafts(lvl).forEach((id, at) => { all[String(id)] = String(at).split(' ').map(Number) })
   return all
 }
 
