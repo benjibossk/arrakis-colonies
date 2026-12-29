@@ -1,0 +1,271 @@
+{
+ "structures": [
+  {
+   "structure": "dune:rock_arch_gate",
+   "weight": 7
+  },
+  {
+   "structure": "dune:rock_arch_window",
+   "weight": 7
+  },
+  {
+   "structure": "dune:rock_arch_span",
+   "weight": 2
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 64,
+  "separation": 28,
+  "salt": 51090,
+  "clear_of": [
+   {
+    "set": "dune:alia_temple",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     88,
+     92
+    ]
+   },
+   {
+    "set": "dune:arrakeen",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     90,
+     90
+    ]
+   },
+   {
+    "set": "dune:arrakis_sites",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     70,
+     70
+    ]
+   },
+   {
+    "set": "dune:bks_citadel",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     68,
+     60
+    ]
+   },
+   {
+    "set": "dune:bks_goygoa",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     45,
+     44
+    ]
+   },
+   {
+    "set": "dune:bks_shuloch",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     39,
+     35
+    ]
+   },
+   {
+    "set": "dune:carryall_drop",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     54,
+     60
+    ]
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     89,
+     86
+    ]
+   },
+   {
+    "set": "dune:crashed_ornithopter",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     34,
+     44
+    ]
+   },
+   {
+    "set": "dune:fremen_ruins",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     85,
+     89
+    ]
+   },
+   {
+    "set": "dune:fremen_village",
+    "chunks": 2,
+    "box": [
+     -80,
+     -80,
+     80,
+     80
+    ]
+   },
+   {
+    "set": "dune:guild_house",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     76,
+     46
+    ]
+   },
+   {
+    "set": "dune:harvester_harkonnen",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     34,
+     52
+    ]
+   },
+   {
+    "set": "dune:harvester_smugglers",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     26,
+     52
+    ]
+   },
+   {
+    "set": "dune:harvester_wreck",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     16,
+     10
+    ]
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     85,
+     95
+    ]
+   },
+   {
+    "set": "dune:sietch_jacurutu",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     39,
+     31
+    ]
+   },
+   {
+    "set": "dune:sietch_tabr",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     67,
+     82
+    ]
+   },
+   {
+    "set": "dune:smugglers_hollow",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     66,
+     53
+    ]
+   },
+   {
+    "set": "dune:terraformer",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     95,
+     53
+    ]
+   },
+   {
+    "set": "dune:thopter_landing",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     56,
+     47
+    ]
+   },
+   {
+    "set": "dune:tleilax_lab",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     32,
+     27
+    ]
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     66,
+     83
+    ]
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 12
+   }
+  ],
+  "ground": {
+   "radius": 48,
+   "max_rise": 10,
+   "min_y": -64,
+   "footprint": {
+    "width": 27,
+    "depth": 32,
+    "x1": 0,
+    "z1": 0,
+    "x2": 108,
+    "z2": 44
+   }
+  }
+ }
+}

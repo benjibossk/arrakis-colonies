@@ -16417,6 +16417,34 @@ file = "kubejs/data/dune/structure/alia_temple.nbt"
 hash = "dbb0f8b5d7ae306ed54dc3a626057a7d0d8338df57a01b7afca62c9d1f1e2e27"
 
 [[files]]
+file = "kubejs/data/dune/structure/arches/rock_arch_gate_1.nbt"
+hash = "81bcae615fcf39d2b126f40935f9e139e1aa7013dd91947c5068f21dc8a65b39"
+
+[[files]]
+file = "kubejs/data/dune/structure/arches/rock_arch_gate_start.nbt"
+hash = "670b04654c3c3a3161150a90a43e07b30cbe8633f0a31d145d9d0bba63b0d0fb"
+
+[[files]]
+file = "kubejs/data/dune/structure/arches/rock_arch_span_1.nbt"
+hash = "02ecb70bb94de5f70db7ff8e94309a6aa540e1d2886f796b46d3fb24531ca8a9"
+
+[[files]]
+file = "kubejs/data/dune/structure/arches/rock_arch_span_2.nbt"
+hash = "2ee57b149f14fdfd7b8691fc5f3c7321e9faf9ab6a5864ff380fdc3c86163f7e"
+
+[[files]]
+file = "kubejs/data/dune/structure/arches/rock_arch_span_start.nbt"
+hash = "91b499f06834ecc65f366b7983973e3934ba8c3b9d36fa67ba1b4b8908d4660b"
+
+[[files]]
+file = "kubejs/data/dune/structure/arches/rock_arch_window_1.nbt"
+hash = "cc54f0fabb02bef6d33ecf9d7451f3e6bd461c68231f6e3c4279a8e311d7ce1a"
+
+[[files]]
+file = "kubejs/data/dune/structure/arches/rock_arch_window_start.nbt"
+hash = "c95d56e7c799832e5ed7bc9e66edaca1cc3bb1b56f9fde029803703e446d9cc0"
+
+[[files]]
 file = "kubejs/data/dune/structure/arrakeen.nbt"
 hash = "51a12ecd7c475b29652da9b0500f666e9e4953b6e429b34ecae60d8a8e08c56d"
 
@@ -17305,6 +17333,18 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/kaitain_theatre.json"
 hash = "23ed8994196457682ce3cf846d9376fc51f309971f92f7d56fe79aa0080a88af"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/rock_arch_gate.json"
+hash = "543e257b48c4ebde39da49dc315b119b0c2169bf23fab4902f5c6e0de16af7cf"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/rock_arch_span.json"
+hash = "543e257b48c4ebde39da49dc315b119b0c2169bf23fab4902f5c6e0de16af7cf"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/rock_arch_window.json"
+hash = "543e257b48c4ebde39da49dc315b119b0c2169bf23fab4902f5c6e0de16af7cf"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/salusa_parade.json"
 hash = "28d7af9c3ee5173c77bf1bf7a2581d5218f6207e2f515d4808d12615fba9b57e"
 
@@ -18161,6 +18201,18 @@ file = "kubejs/data/dune/worldgen/structure/kaitain_theatre.json"
 hash = "3c6214a5d3b8130186d3fb3d0b26b5d130f172dc999b7d3eb9aa0c04e06df63d"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure/rock_arch_gate.json"
+hash = "3000e66b1fb0972232ab4591b0053de16d26f457d9a20fb110f9ba98c3cba29f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/rock_arch_span.json"
+hash = "7840f147abfb0f0151c4e2be70281682ef6f09ed49775b4b9b2bb52e8a2c6c65"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/rock_arch_window.json"
+hash = "39370f4d8251600264e8406b7e1a1d4b097c1f5bed84d1c4950e64c7bec350de"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure/salusa_parade.json"
 hash = "a79727a0cfd30dec36dfcfecdce491c2f64982b6be0dabe68c40ee9a7465e0f4"
 
@@ -18319,6 +18371,10 @@ hash = "4db5e7646a44694ee8bbb9eba3da6b760610f7b155b7ad3d463b36ffc543f6f4"
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/kaitain_sites.json"
 hash = "e4b25970990620f0ee19466ea3b3d232f0f3e840998ceb76567456e6fc1a016f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/rock_arches.json"
+hash = "25f6d226c7dcb94e90c143fe30d0e2305f52a14232ea802a59be07b34f56654e"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/salusa_sites.json"
@@ -18531,6 +18587,34 @@ hash = "210a75f9fe1d7838ecefa64a8a95e7c331d800f5131823ebccfd914ab51abaf0"
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/kaitain_theatre/start.json"
 hash = "da6f7024a55a9ac5086565602f8ea85183939590e570af242b0359d9f3e4a0c4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/rock_arch_gate/1.json"
+hash = "53810dfbbc0e0896ada6e9bbd891794b9305f6a142edd6ea783f43bd6e92978a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/rock_arch_gate/start.json"
+hash = "d81e1c0278f80b935374e5b071ea338d19bd147701884e9ed793991dd9b17f7f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/rock_arch_span/1.json"
+hash = "5ab57f63541324638cdd6559e7d51c33c01e4d41932bc25668e56db22b30ac2e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/rock_arch_span/2.json"
+hash = "5db223f155fe7cc57b0e8876464bd30098ed78f800007a0d1fc3f9870cec375b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/rock_arch_span/start.json"
+hash = "6f417d39f2d3e0d780f2585450ab346178e618025f15359bd67e969acc5f9347"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/rock_arch_window/1.json"
+hash = "07bf727e8074af5d4bf720e365cb1c266f936bbe09c589123b14ad36337926b2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/rock_arch_window/start.json"
+hash = "314b8fa7ae5556ffb2b280652739b7f1130a81c98b63379bfd03a334952181b7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/salusa_parade/start.json"
