@@ -78,6 +78,7 @@ function game(src) {
         if (!m[8] || lvl.idAt(x, y, z) == 'minecraft:air') lvl.blocks.set(key(x, y, z), m[7])
       return
     }
+    if (/^effect give \S+ minecraft:slow_falling 60 0 true$/.test(body)) return
     m = /^tp (\S+) (\S+) (\S+) (\S+)$/.exec(body)
     if (m) { const p = server.players.find(q => q.username == m[1]); p.x = +m[2]; p.y = +m[3]; p.z = +m[4]; return }
     m = /^summon minecolonies:camppirate (\S+) (\S+) (\S+) (\{.*\})$/.exec(body)
@@ -403,6 +404,20 @@ function suite(src, rounds) {
   h.tick(200)
   assert.strictEqual(h.idAt(DIMS.salusa, corner.x + 1, site.base + 1, corner.z + 1), 'minecraft:chest', 'a full chest is never overwritten')
   h.level(DIMS.salusa).things.clear()
+
+  // the operator: where, skip (lands softly), reset
+  k.dgwOperator(h.server, other, 'skip')
+  other.level = h.level(DIMS.caladan)
+  k.dgwStart(h.server, other)
+  k.dgwOperator(h.server, other, 'where')
+  h.commands.length = 0
+  k.dgwOperator(h.server, other, 'skip')
+  assert(/slow_falling/.test(h.commands[0]) && other.y == 200, 'no deadly fall')
+  h.tick(40)
+  k.dgwOperator(h.server, other, 'skip')
+  assert.strictEqual(run(h).phase, 'choose')
+  k.dgwOperator(h.server, other, 'reset')
+  assert.strictEqual(run(h).phase, 'done')
 
   rivals(src)
   museum(src)

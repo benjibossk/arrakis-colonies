@@ -518,7 +518,11 @@ function dgwOperator(s, p, what) {
   if (!dgwLive(data)) { p.tell('No open file.'); return }
   if (what == 'where') p.tell(`${run.planet} ${run.phase} x=${run.x} z=${run.z}` + (run.site ? ` site=${run.site.x},${run.site.z} y=${run.site.base}` : ''))
   if (what == 'skip') {
-    if (run.phase == 'clue') dgwCmd(s, run.planet, `tp ${p.username} ${run.x} 200 ${run.z}`)
+    // the ground there is not loaded yet, so its height is unknown: from high up, falling slowly
+    if (run.phase == 'clue') {
+      dgwCmd(s, run.planet, `effect give ${p.username} minecraft:slow_falling 60 0 true`)
+      dgwCmd(s, run.planet, `tp ${p.username} ${run.x} 200 ${run.z}`)
+    }
     else if (run.phase == 'puzzle') { run.phase = 'choose'; dgwSave(s); dgwAsk(s, p) }
   }
 }

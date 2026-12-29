@@ -19694,7 +19694,7 @@ hash = "de9228279f132a0b60439e22fd6955e0382b6648ddc90e92c230f2a8494b7cda"
 
 [[files]]
 file = "kubejs/server_scripts/dune_dig_worlds.js"
-hash = "0238b3ccea86e06d5e9bb36b3ff7a7851dc61877f544dbf209b03cf7e1758591"
+hash = "01cf7a6e722b80803d03a3c278d1355d288589eb730b461901dd411a5aec91d8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_distrans.js"
