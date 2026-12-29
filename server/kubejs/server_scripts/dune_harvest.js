@@ -92,12 +92,13 @@ function harvInstall(server, lvl, site) {
   stormPlayers(server).forEach(p => harvTell(site, p))
 }
 
+// what draws the worm aside: a shield lure ('decoy'), a thumper ('thumper') or nothing (false)
 function harvDecoy(lvl, site) {
   let b = deepBox(site)
   try {
     let x = site.x + b.w / 2, z = site.z + b.l / 2
-    if (typeof dcyBetween == 'function' && dcyBetween(lvl, x, z, HARV_DECOY[0], HARV_DECOY[1])) return true // dune_lure.js
-    return HarvThumper.runningBetween(lvl, x, z, HARV_DECOY[0], HARV_DECOY[1])
+    if (typeof dcyBetween == 'function' && dcyBetween(lvl, x, z, HARV_DECOY[0], HARV_DECOY[1])) return 'decoy' // dune_lure.js
+    return HarvThumper.runningBetween(lvl, x, z, HARV_DECOY[0], HARV_DECOY[1]) ? 'thumper' : false
   }
   catch (err) { return false }                                              // dune_worms jar older than the pack
 }
@@ -219,10 +220,11 @@ function harvWork(server, lvl, site) {
     harvHeard(server, site, HARV_HEAR).filter(p => liftWelcome(p, site.f)).forEach(p => p.tell(TR('harvest.lift_call').color('gold')))
     soundAt(lvl, site.x + 25, site.g, site.z + 38, 'minecraft:entity.warden.nearby_closest', 'hostile', 6, 0.5)
   }
-  if ((site.sign || site.spotted) && !site.lured && harvDecoy(lvl, site)) {
+  const by = (site.sign || site.spotted) && !site.lured && harvDecoy(lvl, site)
+  if (by) {
     site.lured = true
     harvSave(server, site)
-    harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.lured').color('yellow')))
+    harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR(by == 'decoy' ? 'harvest.lured_decoy' : 'harvest.lured').color('yellow')))
   }
   // drawn aside by a thumper, the worm turns away, then comes back
   let left = HARV_WORK + (site.lured ? HARV_LURED : 0) - age

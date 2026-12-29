@@ -245,7 +245,7 @@ function sprTellEvent(s, lvl, run, site, ev) {
   if (ev.what == 'wave') sprSay(s, run, site, TR('spr.wave', String(ev.n), TR('spr.side_' + ev.side)).color('red'))
   if (ev.what == 'bought') sprSay(s, run, site, TR('spr.bought').color('green'))
   if (ev.what == 'spotted') sprSay(s, run, site, TR('spr.spotted', String(ev.left)).color('yellow'))
-  if (ev.what == 'lured') sprSay(s, run, site, TR('harvest.lured').color('yellow'))
+  if (ev.what == 'lured') sprSay(s, run, site, TR(ev.by == 'decoy' ? 'harvest.lured_decoy' : 'harvest.lured').color('yellow'))
   if (ev.what == 'warn') {
     sprSay(s, run, site, TR(ev.seen ? 'spr.warn' : 'spr.warn_late', String(ev.left)).color('red'))
     soundAt(lvl, mid.x, site.g, mid.z, 'minecraft:entity.warden.nearby_closest', 'hostile', 6, 0.5)

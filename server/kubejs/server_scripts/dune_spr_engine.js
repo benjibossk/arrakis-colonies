@@ -230,7 +230,7 @@ function sprStep(run, see) {
   if (see.lured && !run.lured && run.signed) {
     run.lured = true
     run.worm += run.lure
-    out.push({ what: 'lured' })
+    out.push({ what: 'lured', by: see.lured })
   }
   if (run.signed && !run.warned && (see.lookouts > 0 || run.worm - run.t <= SPR.blind)) {
     run.warned = true

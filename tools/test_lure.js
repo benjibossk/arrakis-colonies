@@ -100,6 +100,15 @@ assert.ok(/thumperTarget != null && ShieldDecoy\.humming\(level\(\), thumperTarg
 const decoy = file(J + 'decoy/ShieldDecoy.java')
 assert.ok(/WaterGrid\.closed\(/.test(decoy) && /arriveSwimming\(\)/.test(decoy), 'no worm called inside a held canal, and it is seen coming')
 assert.ok(/dcyBetween\(/.test(file('server/kubejs/server_scripts/dune_harvest.js')), 'the harvest counts a lure')
+// the harvest names what drew the worm: a lure is not a thumper
+const harvest = file('server/kubejs/server_scripts/dune_harvest.js')
+const harvDecoy = (lure, thumper) => vm.runInNewContext(harvest.match(/function harvDecoy[\s\S]*?\r?\n}/)[0] + '; harvDecoy({}, { x: 0, z: 0 })', {
+  deepBox: () => ({ w: 50, l: 76 }), HARV_DECOY: [4, 64], dcyBetween: () => lure, HarvThumper: { runningBetween: () => thumper }
+})
+assert.strictEqual(harvDecoy(true, false), 'decoy')
+assert.strictEqual(harvDecoy(false, true), 'thumper')
+assert.strictEqual(harvDecoy(false, false), false)
+assert.ok(/TR\(by == 'decoy' \? 'harvest\.lured_decoy' : 'harvest\.lured'\)/.test(harvest))
 assert.ok(/create\('dune:shield_decoy'\)/.test(file('server/kubejs/startup_scripts/dune_lure_items.js')))
 
 // no lure takes away a worm called for a mission or a scene
