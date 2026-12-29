@@ -87,5 +87,5 @@ ways.forEach(([id, way]) => {
 console.log('test_wx: ' + ways.length / 2 + ' missions, every way won alone and by two, lost and retried')
 ways.forEach(([id, way]) => console.log('  ' + id + '/' + way + ': ' + X.opsEstimate(id, way) + ' min'))
 `
-const want = Number(process.env.WX_WANT || 12)
+const want = Number(process.env.WX_WANT || 15)
 new Function('require', '__dirname', 'WANT', body + own)(require, __dirname, want)
