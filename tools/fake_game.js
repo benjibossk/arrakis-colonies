@@ -26,11 +26,16 @@ class Tags {
   size() { return this.set.size }
   forEach(fn) { this.set.forEach(t => fn(t)) }
 }
+// the game writes a longer text as an empty one (NBT: 65535 bytes), and all it held is lost at the next start
+const kept = (k, v) => {
+  if (Buffer.byteLength(String(v)) > 65535) throw new Error('too long to be saved: ' + k + ', ' + Buffer.byteLength(String(v)) + ' bytes')
+  return v
+}
 class Entity {
   constructor(w, type, x, y, z, tags) {
     const id = ++w.next
     Object.assign(this, { w, type, x, y, z, tags: new Tags(tags || []), hp: 20, alive: true, order: '', to: null, leader: '', data: {}, uuid: 'f0000000-0000-4000-8000-' + String(id).padStart(12, '0') })
-    this.persistentData = { getString: k => this.data[k] || '', putString: (k, v) => { this.data[k] = v } }
+    this.persistentData = { getString: k => this.data[k] || '', putString: (k, v) => { this.data[k] = kept(k, v) } }
   }
   getTags() { return this.tags }
   isPlayer() { return false }
@@ -142,7 +147,7 @@ function boot(w, files, names, extra) {
     get tickCount() { return w.tick },
     getTickCount: () => w.tick,
     players: { size: () => w.players.length, forEach: fn => w.players.forEach(p => fn(p)) },
-    persistentData: { getString: k => w.data[k] === undefined ? '' : String(w.data[k]), putString: (k, v) => { w.data[k] = v }, getInt: k => Number(w.data[k] || 0),
+    persistentData: { getString: k => w.data[k] === undefined ? '' : String(w.data[k]), putString: (k, v) => { w.data[k] = kept(k, v) }, getInt: k => Number(w.data[k] || 0),
       putInt: (k, v) => { w.data[k] = v }, getBoolean: k => !!w.data[k], putBoolean: (k, v) => { w.data[k] = v } },
     getLevel: () => level, overworld: () => ({ time: w.tick }), runCommandSilent: command,
     scheduleInTicks: (n, fn) => w.later.push([w.tick + n, fn]), tell: t => w.said.push(t.key),

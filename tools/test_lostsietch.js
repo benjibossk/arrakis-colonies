@@ -371,6 +371,35 @@ function restarted(defect) {
   t.sound()
 }
 
+// everybody far away: the place waits in a small state, through a restart, and goes when its ground is loaded again
+function faraway(defect) {
+  const t = game(defect), loaded = t.w.loaded
+  t.start(); t.build()
+  const site = t.run().site, all = t.blocks()
+  t.w.loaded = () => false
+  t.g.lsiLeave(t.s, t.p); t.g.lsiLeave(t.s, t.friend)
+  t.sec(20)
+  assert.strictEqual(t.blocks(), all, 'taken back in a chunk that is away')
+  assert(t.w.data.dune_lsi.length < 20000, 'the waiting place takes ' + t.w.data.dune_lsi.length + ' bytes')
+  t.restart()
+  t.sec(3)
+  // half of it first
+  t.w.loaded = x => x < site.x0 + 4
+  t.sec(20)
+  assert(t.blocks() < all && t.blocks() > 0, 'half loaded: ' + t.blocks() + ' of ' + all)
+  t.w.loaded = loaded
+  t.sec(20)
+  assert.strictEqual(t.blocks(), 0, 'far away: blocks left')
+  assert.strictEqual(t.g.lsiLoad(t.s).runs.length, 0, 'far away: the run stays')
+  // a state longer than the game can write in one text comes back whole
+  const st = t.g.lsiLoad(t.s)
+  for (let i = 0; i < 4000; i++) st.p['f0000000-0000-4000-8000-' + String(i).padStart(12, '0')] = { n: i }
+  t.g.lsiSave(t.s, st)
+  t.restart()
+  assert.strictEqual(JSON.stringify(t.g.lsiLoad(t.s)), JSON.stringify(st), 'a long state is lost')
+  t.sound()
+}
+
 // the ground: a colony, a hand's work, a chunk away, a block already there
 function ground(defect) {
   const t = game(defect)
@@ -479,7 +508,7 @@ function dunes(defect) {
 }
 
 ;['dry', 'raid', 'smugglers'].forEach(f => wayOf(f))
-lostWay(); restarted(); ground(); ends(); dunes()
+lostWay(); restarted(); faraway(); ground(); ends(); dunes()
 assert.throws(() => dunes(['dune_lostsietch_engine.js', 'slope: 11,', 'slope: 2,']), undefined, 'the old rule passes the dunes')
 const G = 'dune_lostsietch.js'
 ;[['built over what is there', 'if (CRS_AIR.indexOf(opsBlockId(s, run.dim, b[0], b[1], b[2])) < 0) { run.skip.push(run.built); continue }', '', ground],
@@ -493,7 +522,10 @@ const G = 'dune_lostsietch.js'
   ['no pay outside', 'lsiInSite(run.site, q.x, q.z, 40)', 'lsiInSite(run.site, q.x, q.z, 8)', restarted],
   ['said from anywhere', "if (!lsiAtCouncil(run, p)) { lsiNo(p, 'council'); return }", '', d => wayOf('dry', d)],
   ['the store always open', "if (draw.fate == 'raid') lsiOpen", 'lsiOpen', d => wayOf('dry', d)],
-  ['nothing taken back', 'if (run.cur < 0 && !run.late.length) {', 'if (true) {', lostWay]
+  ['a long state in one text', "if (n > 1) for", 'n = 1; if (n > 1) for', faraway],
+  ['never gone through again', "if (s.tickCount % 20 != 0 || !opsLoaded(", 'if (true || !opsLoaded(', faraway],
+  ['blocks away forgotten', 'geo.list[run.cur])) run.left = run.cur', 'geo.list[run.cur])) run.left = -1', faraway],
+  ['nothing taken back', 'if (run.cur < 0 && run.left < 0) {', 'if (true) {', lostWay]
 ].forEach(([name, from, to, run]) => {
   assert(fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_lostsietch.js'), 'utf8').indexOf(from) >= 0, 'defect not found: ' + from)
   try { run(['dune_lostsietch.js', from, to]) } catch (e) { if (process.env.LSI_SHOW) console.log(name, '->', String(e.message).slice(0, 150)); return }
