@@ -22,3 +22,4 @@ Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (74
 
 ## Ground shape (measured in a height simulator, not yet seen in game)
 - Giedi Prime: industrial ground and wastes are nearly level around height 66; steep rounded crags rise from it; seas where the continent noise is low.
+- Salusa Secundus: barrens are wide flat mud at height 82-83, without overhang noise; ridges stay far and high, scars still cut trenches.

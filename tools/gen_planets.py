@@ -153,7 +153,7 @@ def salusa_density():
     high = under(SMALL['erosion'], -.28, 9)
     peaks = mul(high, add(.45, mul(2.6, clamp(add(.05, noise2('ridge', .9)), 0, 1))))
     scar = mul(mul(add(1, mul(-1, high)), under(SMALL['continents'], -.08, 8)), clamp(add(1.25, mul(-9, dens('abs', argument=noise2('ridge', .55)))), 0, 1))
-    return ground(82, add(add(peaks, mul(-.72, scar)), mul(.09, noise2('gravel', 3))), add(.05, add(mul(.3, high), mul(.12, scar))))
+    return ground(82, add(add(peaks, mul(-.72, scar)), mul(.012, noise2('gravel', 3))), add(mul(.3, high), mul(.12, scar)))
 
 def wallach_density():
     high = under(SMALL['erosion'], -.25, 11)
