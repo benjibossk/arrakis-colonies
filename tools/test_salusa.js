@@ -354,7 +354,7 @@ function game(defect) {
 
   // a restart in a fight: the piece stands, nobody twice
   home(); g.slsTest(s, p, 13); sec(1); const before = blocks()
-  load(true); sec(2)
+  load(true); w.unlisted = true; sec(2); w.unlisted = false; sec(2)
   assert.strictEqual(foes().length, 3, 'after a restart: ' + foes().length)
   assert.strictEqual(blocks(), before)
   foes().forEach(en => assert(en.tags.contains('sls' + run().num)))
@@ -475,8 +475,9 @@ const DEFECTS = [
   ['paid for ever', G, "if (book.runs <= SLS.counted) pay", "if (true) pay"],
   ['a test pays', G, "if (!run.test) {", "if (true) {"],
   // (two guards hold this one: the sweep and the refusal at the door)
-  ['foes twice after a restart', G, "slsSweep(s, st, run.dim)\n", "\n", "!slsMem.coming) e.cancel()", "false) e.cancel()"],
-  ['foes twice after an unloaded chunk', G, "!slsMem.coming) e.cancel()", "e.entity.getTags().contains(SLS_SESSION) != true) e.cancel()"],
+  ['foes twice after a restart', G, "slsSweep(s, st, run.dim)\n", "\n", "    else e.cancel()", ""],
+  ['foes twice after an unloaded chunk', G, "    else e.cancel()", "    else if (e.entity.getTags().contains(SLS_SESSION) != true) e.cancel()"],
+  ['foes looked for in the level', G, "let en = slsMem.came", "let en = s.getLevel(run.dim).getEntities().find(o => o.getTags().contains('sls' + run.num))"],
   ['the dead stay dead', G, "p.setHealth(p.getMaxHealth())\n  p.teleportTo", "p.teleportTo"],
   ['claimed ground is built on', G, "free = crsFree(", "free = true || crsFree("],
   ['the wall follows the ground', G, "if (piece == 'wall') slsLevelWall(leg, put)", ""],

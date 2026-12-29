@@ -156,8 +156,9 @@ const slsStanding = (num, kind) => slsFoesOf(num).filter(f => f.en.isAlive() && 
 // false when the run has its sixteen already, or the game did not make him
 function slsSummon(s, run, kind, x, y, z, hp) {
   if (slsStanding(run.num).length >= SLS.cap) return false
-  let mark = 'slsm' + Math.floor(Math.random() * 1e9), tags = `["slsfoe","sls${run.num}","${SLS_SESSION}","${mark}"]`
+  let tags = `["slsfoe","sls${run.num}","${SLS_SESSION}"]`
   slsMem.coming = true
+  slsMem.came = null
   if (kind == 'tiger') {
     opsCmd(s, run.dim, `summon dune_creatures:laza_tiger ${x} ${y} ${z} {Tags:${tags},DuneSide:"brigand",PersistenceRequired:1b,Health:${hp}f,attributes:[${attribut('minecraft:generic.max_health', hp)}]}`)
   } else {
@@ -167,7 +168,8 @@ function slsSummon(s, run, kind, x, y, z, hp) {
       `attributes:[${attribut('minecraft:generic.max_health', life)},${attribut('minecolonies:mc_mob_damage', k.hit)}]}`)
   }
   slsMem.coming = false
-  let en = s.getLevel(run.dim).getEntities().find(o => o.getTags().contains(mark))
+  // taken at the door: just after a restart the level does not list it yet
+  let en = slsMem.came
   if (!en) { console.error(`[dune] a ${kind} of the trial did not appear at ${x} ${y} ${z}`); return false }
   slsFoesOf(run.num).push({ en: en, kind: kind })
   return true
@@ -602,7 +604,9 @@ EntityEvents.beforeHurt(e => {
 // a foe which left with its ground never comes back: others were called, or its run is over
 ;['minecolonies:camppirate', 'dune_creatures:laza_tiger'].forEach(type => {
   EntityEvents.spawned(type, e => {
-    if (e.entity.getTags().contains('slsfoe') == true && !slsMem.coming) e.cancel()
+    if (e.entity.getTags().contains('slsfoe') != true) return
+    if (slsMem.coming) slsMem.came = e.entity
+    else e.cancel()
   })
 })
 
