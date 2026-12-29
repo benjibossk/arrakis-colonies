@@ -501,6 +501,7 @@ def arrakeen():
     g = lambda x, y, z: v.mark(x, y, z, 'atreides', 'atreides_g')
     v.mark(0, 7, -4, 'atreides', 'atreides_officer')
     g(-3, 1, 33); g(3, 1, 33); g(33, 1, 9); g(-6, 8, -5); g(6, 8, -15); g(26, 1, -14); g(-18, 1, 29); g(4, 8, 12)
+    import place_rsd; place_rsd.residency(v)                 # conservatory, roof terrace and its stair   (after the officer: his marker stays the first)
     v.save('arrakeen')
 
 PLACES = {'arrakeen': arrakeen}

@@ -13278,5 +13278,9 @@
   "dune.era.line.d4_tleilax.records": "他们写下的东西，也许有一天能救我们。不要留下痕迹。",
   "dune.era.line.d4_tleilax.gate": "打开那扇门。门后的人并没有选择这场战争。",
   "dune.era.line.d4_tleilax.column": "走得慢的排在前面，谁也不许为行李停下。",
-  "dune.era.line.d4_tleilax.lifter": "最后一艘驳船还需要几分钟。为它争取时间。"
+  "dune.era.line.d4_tleilax.lifter": "最后一艘驳船还需要几分钟。为它争取时间。",
+  "dune.rsd.gardener": "官邸园丁",
+  "dune.rsd.gardener.say": "这些水本可养活一千人，如今只养着这些叶子。请小心脚下。",
+  "dune.rsd.under": "它就在你脚下深处。找到下去的路，把避雷针立在那里。",
+  "dune.rsd.below": "回声从地下传来。在沙中寻找一口竖井。"
 }

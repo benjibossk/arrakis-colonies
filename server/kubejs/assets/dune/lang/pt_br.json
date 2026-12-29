@@ -13278,5 +13278,9 @@
   "dune.era.line.d4_tleilax.records": "O que escreveram talvez nos salve um dia. Não deixe rastro.",
   "dune.era.line.d4_tleilax.gate": "Abra essa porta. Quem está atrás dela não escolheu esta guerra.",
   "dune.era.line.d4_tleilax.column": "Os mais lentos na frente, e ninguém para por bagagem.",
-  "dune.era.line.d4_tleilax.lifter": "A última nave auxiliar precisa de alguns minutos. Dê-os a ela."
+  "dune.era.line.d4_tleilax.lifter": "A última nave auxiliar precisa de alguns minutos. Dê-os a ela.",
+  "dune.rsd.gardener": "Jardineiro da Residência",
+  "dune.rsd.gardener.say": "Esta água poderia manter mil pessoas. Em vez disso, mantém estas folhas. Cuidado onde pisa.",
+  "dune.rsd.under": "Está bem embaixo de você, lá no fundo. Encontre a descida e fixe a haste lá.",
+  "dune.rsd.below": "O chão responde lá de baixo. Procure um poço na areia."
 }

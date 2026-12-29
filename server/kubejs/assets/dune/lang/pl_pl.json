@@ -13278,5 +13278,9 @@
   "dune.era.line.d4_tleilax.records": "To, co zapisali, może nas kiedyś ocalić. Nie zostawiajcie śladów.",
   "dune.era.line.d4_tleilax.gate": "Otwórzcie tę bramę. Ci za nią nie wybrali tej wojny.",
   "dune.era.line.d4_tleilax.column": "Najwolniejsi na czele i nikt nie zatrzymuje się po bagaż.",
-  "dune.era.line.d4_tleilax.lifter": "Ostatni prom potrzebuje kilku minut. Dajcie mu je."
+  "dune.era.line.d4_tleilax.lifter": "Ostatni prom potrzebuje kilku minut. Dajcie mu je.",
+  "dune.rsd.gardener": "Ogrodnik rezydencji",
+  "dune.rsd.gardener.say": "Ta woda mogłaby utrzymać przy życiu tysiąc ludzi. Utrzymuje te liście. Proszę patrzeć pod nogi.",
+  "dune.rsd.under": "Leży dokładnie pod tobą, głęboko w dole. Znajdź zejście i ustaw pręt tam na dole.",
+  "dune.rsd.below": "Ziemia odpowiada z dołu. Poszukaj szybu w piasku."
 }

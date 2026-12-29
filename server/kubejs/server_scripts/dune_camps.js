@@ -508,6 +508,7 @@ ServerEvents.tick(e => {
     if (!resultat(s, `${at}dune_spawn,limit=1] if entity @s`)) return
     let sietch = sietchStaff(s, p)   // the people of a sietch (dune_sietch.js)
     let city = cityStaff(s, p)       // Arrakeen or Carthag (dune_arrakeen.js)
+    rsdStaff(s, at)                   // the Residency's gardener (dune_rsd.js)
     s.runCommandSilent(`${at}harkonnen_g] at @s run ${garde('harkonnen', '~ ~ ~', '', Math.random() < 0.7)}`)
     s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${wardenSummon('~ ~ ~')}`)
     s.runCommandSilent(`${at}harkonnen_chef] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)

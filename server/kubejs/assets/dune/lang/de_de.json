@@ -13278,5 +13278,9 @@
   "dune.era.line.d4_tleilax.records": "Was sie niederschrieben, rettet uns vielleicht eines Tages. Hinterlasst keine Spur.",
   "dune.era.line.d4_tleilax.gate": "Öffnet dieses Tor. Wer dahinter ist, hat sich diesen Krieg nicht ausgesucht.",
   "dune.era.line.d4_tleilax.column": "Die Langsamsten nach vorn, und niemand hält wegen Gepäck an.",
-  "dune.era.line.d4_tleilax.lifter": "Die letzte Fähre braucht ein paar Minuten. Verschafft sie ihr."
+  "dune.era.line.d4_tleilax.lifter": "Die letzte Fähre braucht ein paar Minuten. Verschafft sie ihr.",
+  "dune.rsd.gardener": "Gärtner der Residenz",
+  "dune.rsd.gardener.say": "Dieses Wasser könnte tausend Menschen am Leben halten. Stattdessen erhält es diese Blätter. Achten Sie auf Ihre Schritte.",
+  "dune.rsd.under": "Es liegt genau unter Ihnen, tief unten. Suchen Sie den Weg hinab und setzen Sie den Stab dort.",
+  "dune.rsd.below": "Der Boden antwortet von unten. Suchen Sie einen Schacht im Sand."
 }
