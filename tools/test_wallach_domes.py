@@ -13,6 +13,8 @@ def seated(b, c=conf): return footing.seated(b, v.floor, door, foot, c, T)
 
 
 bad = seated(v.b)
+if footing.trench(v.b, P.FRONT): bad.append('a pit is cut before the porch')
+if not footing.trench({**v.b, (0, -3, P.FRONT + 5): AIR}, P.FRONT): bad.append('the test does not notice: a pit')
 rim_low = {k: s for k, s in v.b.items() if k[1] >= -1 or (k[0], k[2]) in v.floor and s == AIR}     # the foot taken away
 uncut = {k: s for k, s in v.b.items() if not (k[1] > 0 and s == AIR)}
 no_flight = {k: s for k, s in v.b.items() if not (k[2] > P.FRONT and abs(k[0]) <= 2)}

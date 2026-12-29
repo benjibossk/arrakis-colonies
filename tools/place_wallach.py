@@ -337,11 +337,13 @@ def footing(v):
                 for y in range(-DEEP, max(-DEEP, min(-1, top)) + 1): v.set(x, y, z, bedrock(x, y, z))
             for y in range(1 + int(out * 2), CUT + 1):
                 if v.get(x, y, z) is None: v.set(x, y, z, AIR)
-    for n in range(1, DEEP + 1):                              # before the door, a flight down to the low side
+    # before the door, a flight down to the low side. Nothing is cut below the paving: where the ground is higher than a
+    # step, the step stays buried under it, and one walks out on the ground. A higher hill is cut one block a step.
+    for n in range(1, DEEP + 1):
         for x in range(-2, 3):
             for y in range(-DEEP, 1 - n): v.set(x, y, z2 + n, bedrock(x, y, z2 + n))
             v.set(x, 1 - n, z2 + n, st(M + 'stone_brick_stairs', 'north'))
-            for y in range(2 - n, 6 - n): v.set(x, y, z2 + n, AIR)
+            for y in range(n, CUT + 1): v.set(x, y, z2 + n, AIR)
 
 
 SIDE4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
