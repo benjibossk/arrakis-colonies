@@ -97,9 +97,11 @@ function warShowOrder(s, p, st) {
   const h = getFaction(p)
   if (!h || !st.orders[h]) return
   const o = st.orders[h], state = warToday(p, st)
-  if (h != 'bene_gesserit' && st.agents[h] >= WAR_SISTERS_WARN)
-    p.tell(TR(warHeld(st, h) ? 'war.sisters.held' : 'war.sisters.warn').color('light_purple'))
+  // the order first: a card only shows the first lines
   dvTellraw(s, p, [Object.assign(TO('war.order.title', warHouseO(h)), { color: 'gold' }), ' ', Object.assign(warOrderText(o), { color: 'white' })])
+  // wrapped: the window drops the colour of a whole message, not one inside it
+  if (h != 'bene_gesserit' && st.agents[h] >= WAR_SISTERS_WARN)
+    p.tell(Text.of('').append(TR(warHeld(st, h) ? 'war.sisters.held' : 'war.sisters.warn').color('light_purple')))
   if (state != '') { p.tell(TR('war.state.' + state).color('gray')); return }
   const row = o.kind == 'burn' ? [burnHint(p)] // dune_war_burn.js
     : o.kind == 'strike'
@@ -119,7 +121,7 @@ function warDone(s, p, st, h) {
   addRep(p, 2, 'war_order', h)
   storyOrder(s, p, h)
   p.tell(TR('war.done', warHouse(h), share).color('green'))
-  if (st.orders[h].kind == 'unveil') p.tell(TR('war.sisters.sent', st.agents[h]).color('light_purple'))
+  if (st.orders[h].kind == 'unveil') p.tell(Text.of('').append(TR('war.sisters.sent', st.agents[h]).color('light_purple')))
 }
 function warDeliver(s, p) {
   const h = getFaction(p), st = warGet(s)

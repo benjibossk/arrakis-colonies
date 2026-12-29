@@ -529,13 +529,17 @@ function frontSettle(s, st, result) {
   const f = st.front, all = frontJson(s, 'dune_front_gave', {}), by = all.op == f.id ? all.by : {}
   const fighters = frontMem.bat ? frontMem.bat.ids : []
   const pay = frontPay(f, by, fighters, result), owed = frontJson(s, 'dune_front_pay', {})
-  Object.keys(pay).filter(id => pay[id] > 0).forEach(id => {
-    let p = frontOnline(s, id)
-    if (p) frontGive(s, p, pay[id])
-    else owed[id] = (owed[id] || 0) + pay[id]
-  })
+  const paid = Object.keys(pay).filter(id => pay[id] > 0)
+  paid.filter(id => !frontOnline(s, id)).forEach(id => { owed[id] = (owed[id] || 0) + pay[id] })
+  // written off before anything is given: an error or a stop halfway must not pay twice
   frontKeep(s, 'dune_front_pay', owed)
   frontKeep(s, 'dune_front_gave', {})
+  f.paid = true
+  warPut(s, st)
+  paid.forEach(id => {
+    let p = frontOnline(s, id)
+    if (p) frontGive(s, p, pay[id])
+  })
   if (result == 'won') joueurs(s).filter(p => by[frontId(p)] || fighters.indexOf(frontId(p)) >= 0).forEach(p => {
     addRep(p, 3, 'front', f.house)
     s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${FRONT_TASK}`)
@@ -545,7 +549,6 @@ function frontSettle(s, st, result) {
   else if (result == 'won') s.tell(TR('front.won', n[0], n[1]).color('gold'))
   else if (result == 'lost') s.tell(TR('front.lost', n[1], foe).color('red'))
   else s.tell(TR('front.late', n[1]).color('gray'))
-  f.paid = true
   if (typeof cwEnd == 'function') cwEnd(s, f, result, by, fighters) // dune_colonywar.js
   if (typeof vetBattle == 'function') vetBattle(s, 'end', f, { result: result, by: fighters }) // dune_veteran.js
   if (typeof cmpFront == 'function') cmpFront(s, st, f, result) // dune_campaign.js

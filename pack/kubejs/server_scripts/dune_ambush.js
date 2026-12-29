@@ -114,9 +114,20 @@ function ambAllyShow(s, a, ix) {
   }
 }
 
-// An attack is told again each second (its target moves); any other order once
+// An order stops a soldier and makes him forget his foe: an attack is told again only to a man
+// who fights no one, once the place has moved; any other order once
+const ambAimed = {} // soldier -> the last place he was sent to
 function ambOrder(list, order, x, y, z) {
-  list.forEach(en => { if (order == 'attack' || String(en.frontOrderName()) != order) en.frontOrder(order, x, y, z, null) })
+  list.forEach(en => {
+    let now = String(en.frontOrderName()), id = String(en.uuid), last = ambAimed[id]
+    if (order != 'attack') { if (now != order) en.frontOrder(order, x, y, z, ''); return }
+    if (now == 'attack' || now == 'hold') {
+      if (en.getTarget()) return
+      if (last && Math.abs(last.x - x) + Math.abs(last.z - z) < 4) return
+    }
+    ambAimed[id] = { x: x, z: z }
+    en.frontOrder(order, x, y, z, '')
+  })
 }
 
 // The guards: stunned after a blast, then on whoever is nearest. Some go to silence a thumper
@@ -128,7 +139,8 @@ function ambDrive(s, a, ix) {
     if (a.alert) ambTell(s, a, TR('gue.seen'), 'red')
   }
   let fighting = a.struck || a.alert
-  if (!fighting) { ambOrder(allies, 'hold', 0, 0, 0); return }
+  // they wait where they stand
+  if (!fighting) { allies.forEach(en => ambOrder([en], 'hold', Math.floor(en.x), Math.floor(en.y), Math.floor(en.z))); return }
   players.forEach(p => fieldFighters(p))
   if (players.length) {
     let t = players[0]
@@ -139,7 +151,7 @@ function ambDrive(s, a, ix) {
     let men = fieldGroup(ix, 'amb-' + part).theirs
     if (!men.length) return
     let sent = a.thumper && a.struck && part == 'tail' ? men.slice(0, 4) : []
-    sent.forEach(en => en.frontOrder('attack', a.thumper.x, frontHigh(frontLevel(s), a.thumper.x, a.thumper.z), a.thumper.z, null))
+    if (sent.length) ambOrder(sent, 'attack', a.thumper.x, frontHigh(frontLevel(s), a.thumper.x, a.thumper.z), a.thumper.z)
     let rest = men.filter(en => sent.indexOf(en) < 0)
     if (!players.length) return
     let at = ambCartAt(a, i), t = players.slice().sort((p, q) => frontFar(p, at.x, at.z) - frontFar(q, at.x, at.z))[0]
