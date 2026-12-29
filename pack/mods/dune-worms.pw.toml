@@ -1,0 +1,13 @@
+name = "Dune - Sandworms"
+filename = "dune-worms-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "fb370304d2f5f3c67320977712e21fcf7a7c21fc"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10704700
+project-id = 1899762
