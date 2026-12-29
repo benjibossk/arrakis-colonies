@@ -9,6 +9,8 @@ function play(defect) {
   const w = makeWorld(11)
   w.soil = () => 'dunemm:sand'
   const deeds = []
+  // the sky of the server, which Salusa wears too
+  const sky = { dark: false, thunder: false, rain: false, thunderTime: 0, rainTime: 0, cycle: true }
   const MORE = () => ({
     crsFree: () => !w.claimed, crsTowns: () => [], CRS_AIR: ['minecraft:air', 'minecraft:cave_air'],
     opsCmd: (s, dim, cmd) => s.runCommandSilent(`execute in ${dim} run ${cmd}`),
@@ -22,7 +24,16 @@ function play(defect) {
     } }) }) }
   })
   let api, g, s
-  const load = () => { g = api.g; s = api.s; if (defect) vm.runInContext(defect, api.ctx) }
+  const load = () => {
+    g = api.g; s = api.s
+    s.getLevel().isThundering = () => sky.dark
+    const over = s.overworld
+    s.overworld = () => Object.assign(over(), {
+      getGameRules: () => ({ getBoolean: () => sky.cycle }),
+      getLevelData: () => ({ isThundering: () => sky.thunder, isRaining: () => sky.rain, getThunderTime: () => sky.thunderTime, getRainTime: () => sky.rainTime })
+    })
+    if (defect) vm.runInContext(defect, api.ctx)
+  }
   api = boot(w, FILES, NAMES, MORE()); load()
   const person = (name, x, z, house) => {
     const p = player(w, name, x, z, house)
@@ -78,6 +89,7 @@ function play(defect) {
 
   // guarded: the blow is refused and gives nothing
   assert(!hit(p, r.marks[0]) && has(p, 'dune:ind_stravidium_ore') == 0, 'mined under the guards')
+  Object.assign(sky, { dark: true, thunder: true, rain: true, thunderTime: 6000, rainTime: 6000 })
   assert(told(p, 'ind.no.guards'))
   // a stranger may not take it even after the guards
   const thief = person('thief', p.x, p.z)
@@ -86,6 +98,8 @@ function play(defect) {
   assert.strictEqual(has(p, 'dune:solari'), g.IND.pay, 'paid for the place')
   assert(!hit(thief, r.marks[0]) && told(thief, 'ind.no.yours'), 'a stranger took from the place')
   r.marks.forEach(m => assert(hit(p, m), 'refused once secured'))
+  assert(!told(p, 'stc.storm'), 'the storm holds more than the vine')
+  sky.dark = false
   assert.strictEqual(has(p, 'dune:ind_stravidium_ore'), 24, 'ore of one place')
   assert(!run() && marks().length == 0 && guards().length == 0 && told(p, 'ind.done'), 'place not closed')
   clean('mined')
@@ -145,8 +159,33 @@ function play(defect) {
   assert(told(p, 'ind.no.world.vine') && !run())
   p.world = 'dune:salusa_secundus'
   g.indSeek(s, p, 'vine', false)
+  // between two storms: said on arrival, on the card and at the blow, with the minutes left; nothing is cut
+  const lastTold = who => who.told[who.told.length - 1]
+  // asked of the script itself, so that a fault put back is what answers
+  const left = () => { api.ctx.asked = s; return vm.runInContext(`indStormLeft(asked, 'dune:salusa_secundus')`, api.ctx) }
+  const storm = (thunderTime, rainTime) => Object.assign(sky, { dark: true, thunder: true, rain: true, thunderTime, rainTime })
+  storm(2500, 9000)
+  p.told.length = 0
   go(p, run()); seconds(w, api, 3); slay()
+  assert(told(p, 'stc.storm'), 'no word of the storm on arrival')
   let m = run().marks[0]
+  p.told.length = 0
+  g.indCard(s, p)
+  assert(told(p, 'stc.storm'), 'no word of the storm on the card')
+  p.told.length = 0
+  p.mainHandItem = { id: 'minecraft:shears' }
+  assert(!hit(p, m) && has(p, 'dune:ind_vine_cut') == 0 && lastTold(p) == 'stc.storm', 'cut in the storm')
+  assert.strictEqual(left(), 3, 'minutes left, thunder ends first')
+  storm(9000, 1200)
+  assert.strictEqual(left(), 1, 'minutes left, rain ends first')
+  // the storm is over, the sky still dark for a few seconds
+  Object.assign(sky, { thunder: false, thunderTime: 90000 })
+  assert.strictEqual(left(), 1, 'the next storm announced for this one')
+  // a weather held still never passes: no one waits for it
+  storm(2500, 9000); sky.cycle = false
+  assert.strictEqual(left(), 0, 'held for ever')
+  sky.cycle = true; sky.dark = false
+  p.mainHandItem = { id: 'minecraft:air' }
   assert(!hit(p, m) && told(p, 'ind.no.shears') && has(p, 'dune:ind_vine_cut') == 0, 'cut by hand')
   p.mainHandItem = { id: 'minecraft:shears' }
   assert(hit(p, m) && has(p, 'dune:ind_vine_cut') == 4)
@@ -274,7 +313,12 @@ const DEFECTS = [
   "{ const f = indSave; indSave = (s, st) => { Object.keys(st.paid).forEach(k => delete st.paid[k].proof_weave); f(s, st) } }",
   "{ const f = indSite; indSite = (s, run) => { const was = crsFree; crsFree = () => true; const r = f(s, run); crsFree = was; return r } }",
   "{ const f = indSeek; indSeek = (s, p, k, t) => f(s, p, k, false) }",
-  "opsLoaded = () => true"
+  "opsLoaded = () => true",
+  // the rule between two storms: not there, on every kind, the longer counter, a still weather waited for
+  "indStorm = () => false",
+  "indStorm = (s, p, run) => { const n = indStormLeft(s, run.dim); if (n) p.tell(TR('stc.storm', String(n)).color('yellow')); return n > 0 }",
+  "indStormLeft = (s, dim) => s.getLevel(dim).isThundering() ? Math.ceil(Math.max(s.overworld().getLevelData().getThunderTime(), s.overworld().getLevelData().getRainTime()) / 1200) : 0",
+  "{ const f = indStormLeft; indStormLeft = (s, dim) => f(s, dim) || (s.getLevel(dim).isThundering() ? 1 : 0) }"
 ]
 DEFECTS.forEach(d => {
   let seen = false

@@ -131,7 +131,7 @@ function drdGarrison(run) {
     if (run.habit == 'listener') list.push(Object.assign({ id: 'listener', troop: 'harkonnen_trooper', nose: true, n: 1 }, place.listener))
   }
   if (run.id == 'free') list.push({ id: 'feeder', troop: 'harkonnen_trooper', posts: [place.feeder, place.cells[drdCell(run)].front], n: 1 })
-  return list
+  return typeof drdPlanGuards == 'function' ? drdPlanGuards(run, list) : list   // dune_raid_plan.js
 }
 // The men who come at the alarm: half of them when his store has burnt, never more than 24 enemies with the garrison
 const drdRelief = run => Math.min(Math.ceil(drdHelp(run.n, run.diff) / (run.short ? 2 : 1)), 24 - drdGarrison(run).length)
@@ -250,7 +250,7 @@ function drdFire(run) {
 
 // ---------- what a step waits for ----------
 const drdStepDone = (run, step) => step == 'words' ? drdHeard(run).length == 3 || !!run.copied : step == 'key' ? !!run.key || !!run.copied
-  : step == 'copy' || step == 'chest' || step == 'cell' || step == 'seize' || step == 'fire' ? !!run.copied : false
+  : step == 'copy' || step == 'chest' || step == 'cell' || step == 'seize' || step == 'fire' || step == 'charge' ? !!run.copied : false
 // What was won is lost: back to the step that wins it
 function drdLost(run) {
   run.copied = false

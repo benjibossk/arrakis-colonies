@@ -181,7 +181,7 @@ Wallach IX, not in a small private dimension. Everybody shares it, so:
 | War not won by the Fremen | No ship sells the trip: the line is shown greyed, "the Guild does not fly to Enfeil". A player who gets there another way (operator, another mod) sees an empty beach and a silent tower: markers do nothing without the script |
 | War won, no attempt running | The planet can be visited. Guns are cold, the shield is down, no soldier. The tower stands if the last attempt failed or never took place, or lies broken after a victory |
 | An attempt is running and the visitor is not in it | A title warns at 96 blocks. Inside the box the visitor is moved back to its edge; guns only aim at the group |
-| A player logs out during the battle | Comes back at the port, not in the box, and can join again |
+| A player logs out during the battle | A member comes back into it (a fallen one waits for the count). If it ended or the server restarted meanwhile, they are sent to the port |
 
 The template of the trenches, the tower and the landing carry markers and no living soldier, so nothing
 fights before the script exists.

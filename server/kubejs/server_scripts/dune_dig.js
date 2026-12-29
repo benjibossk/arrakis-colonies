@@ -470,6 +470,7 @@ function digChoose(s, p, choice) {
     reward = dfmAgain(reward, DIGS[run.site].price, digRestored(run).length, run.n)
     digTell(s, run, TR('tr_dig.again').color('gray'))
   }
+  if (typeof dgrCut == 'function' && data.site) reward = dgrCut(s, 'a:' + run.site + ':' + data.site.x + ':' + data.site.z, choice, reward)   // dune_dig_rivals.js
   if (reward.fake) { data.fake = true; data.sellers = run.who.slice() }
   digOwe(s, run.who, reward, 'dig_' + choice)
   dffDone(s, data)
@@ -501,7 +502,7 @@ function digAnswer(s, p, layer) {
 // ---------- status, recovery, operator ----------
 function digStatus(s, p) {
   let data = digLoad(s), run = data.run
-  if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); return }
+  if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); if (typeof dgwLoad == 'function' && !dgwLive(dgwLoad(s))) p.tell(TR('dgw.none').color('gray')); return }
   p.tell(TR(dffKey(run.site, 'name')).color('gold'))
   if (run.phase == 'seek') p.tell(TR('dig.seeking').color('gray'))
   if (run.phase == 'clue') p.tell(digClueText(data))

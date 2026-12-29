@@ -230,6 +230,7 @@ function dffChoose(s, p, choice) {
   const again = data.done[run.site] > 0
   let reward = dfmReward(run, choice)
   if (again) reward = dfmAgain(reward, DIG_FIELDS[run.site].price, 1, run.n)
+  if (typeof dgrCut == 'function') reward = dgrCut(s, 'a:' + run.site + ':' + data.site.x + ':' + data.site.z, choice, reward)   // dune_dig_rivals.js
   run.outcome = choice
   run.phase = 'done'
   digOwe(s, run.who, reward, 'dig_' + choice)
@@ -245,6 +246,7 @@ function dffChoose(s, p, choice) {
 function dffDeed(s) { if (typeof eraDeed == 'function') eraDeed(s, 'dig') }
 function dffDone(s, data) {
   data.done[data.run.site] = (data.done[data.run.site] || 0) + 1
+  if (typeof dmuEarned == 'function') dmuEarned(s, data.run.who, data.run.site)   // dune_dig_museum.js
   digEnd(s, data.run)
   digSave(s)
 }

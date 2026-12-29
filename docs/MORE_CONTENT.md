@@ -459,7 +459,19 @@ eight sites, the museum halls and the looters wait for the measure in play. The 
 - **No limit of one dig per world.** One file is open at a time. The next one names the site worked least often. A site worked before pays half the solari and no new trust.
 - **The ground comes back.** It is saved before the first block. It is given back when everybody is 40 blocks away, unless a claim, a colony or a new chest is there. Camps dug before this version are left as they are.
 - **Nothing stays stuck.** A spoiled puzzle closes the file and it can be started again. `/dune_dig leave` closes a file; anybody can use it when the whole team is offline.
-- Not built: the four sites on other worlds, the looters, the halls of the museum.
+**Third slice built** (`dune_dig_worlds.js`, `dune_dig_rivals.js`, `dune_dig_museum.js`, `tools/test_dig_worlds.js`). Not yet played in game. The sites, their puzzles, the rivals and the gifts are *ours*.
+
+`/dune_dig_world start`, standing on one of the four worlds: two marks give the place, an existing structure is set down there and the ground is given back afterwards.
+
+| World | Structure | Puzzle |
+| --- | --- | --- |
+| Caladan | `scenery/standing_stones_2` | Nine lanterns, each also turns its neighbours: light them all. 24 touches |
+| Giedi Prime | `scenery/slag_heap_1` | Six plates of which exactly two are true: brush the one locker. Two tries |
+| Kaitain | `scenery/formal_garden_2` | Five banners to put in the order that written clues give. Three tries |
+| Salusa Secundus | `scenery/prison_ruin_1` | A board of neighbour counts: mark the four caches. Three tries |
+
+- **Looters.** After two minutes of work on a file (here or on Arrakis) a rival crew comes: men in relief, two for a lone player and up to ten for eight. `/dune_dig_rivals fight`, `decoy` (a brick, a clay ball and a brush; not twice running) or `share` (solari). Left without an answer, they help themselves and a sale pays half. Nobody comes in peaceful.
+- **Halls of the museum.** `/dune_museum claim` gives named pottery sherds for the files already closed. Hang all those of one world in item frames under a roof and run `/dune_museum` there: a short story, and one gift for 20 minutes (luck, dolphin's grace, haste, hero of the village or resistance). Gifts do not add up; nothing is taken.
 
 ---
 
@@ -562,7 +574,7 @@ Ours: the districts, the machines, the valves, the choice to keep a machine, the
 
 **Risks:** soldiers must hold a quiet state without attacking at sight: check first in one tower with six guards. Better Combat must not break a silent strike.
 
-**First slice, as built** (`/dune_raid`). One aim (copy the orders), one own copy of `harkonnen_bunker`, six guards for one player and up to eleven. The commander plays one answer, chosen from the way in (drain, gate, roof, breach), not two of eight: barred drain, lamps on the gate, a second man on the roof, a wall watch. Time of day and weapons are recorded but not used; the temper is only a word. Not built: password, dogs, false prisoner, plan at the command table, tools, the other aims, rewards on the map. No jar change: the guards are calm because soldiers of that side only go for front fighters, and the script decides what they see. The deed `raid` is reported to the eras.
+**First slice, as built** (`/dune_raid`). One aim (copy the orders), one own copy of `harkonnen_bunker`, six guards for one player and up to eleven. The commander plays one answer, chosen from the way in (drain, gate, roof, breach), not two of eight: barred drain, lamps on the gate, a second man on the roof, a wall watch. Time of day and weapons are recorded but not used; the temper is only a word. Not built at this stage: password, dogs, false prisoner, plan at the command table, tools, the other aims, rewards on the map (see the later slices below). No jar change: the guards are calm because soldiers of that side only go for front fighters, and the script decides what they see. The deed `raid` is reported to the eras.
 
 **Second slice built** (`dune_raid_more.js`, `dune_raid_aims.js`): three forts, five aims, eight pairs.
 
@@ -576,7 +588,15 @@ Ours: the districts, the machines, the valves, the choice to keep a machine, the
 - **Memory.** One commander meets you three times, with three aims (two in the tower). He keeps his answer to your way in. He also plays one answer to your habit: a listener if you came by night, a count of his men if you killed three, horns if you were heard, checks of every noise if nobody saw you. Each answer empties a post. A way used twice running is shut, and nobody watches it any more.
 - **Pay.** Only those who took part are paid. Before, any player within 200 blocks during the approach was paid.
 - **Nothing stays stuck.** If the bearer dies or leaves for 60 seconds, the raid goes back to the step that won the load. If no ground suits a fort, another kind is tried.
-- Not built: dogs (a listener does that work), false prisoner, the plan at the command table, the tools, the sixth aim, the outpost as a reward.
+- Not built: dogs (a listener does that work).
+
+**Third slice built** (`dune_raid_plan.js`, `dune_raid_six.js`), not yet played in game.
+
+- **Sixth aim** (`gun`, fort only): two charges by hand on the breech blocks of a gun in the court, then get out. The Harkonnen are one gun short in the next great battle.
+- **Plan and tool**, made near a vanilla cartography table (the pack has no command table). One plan card a raid, each with a price. One tool a raid, one use, paid in materials: climbing line, muffled charge, false seal, wind mask, thumper lure.
+- **False prisoner.** Against a commander beaten before, a prisoner raid has a second man. Told to wait, the true one looks at his guide, the false one at the guards; crouching by his hatch sends him back. Otherwise he gives the alarm.
+- **Password.** A commander who was passed by the gate, or fooled by a seal, asks the word of the day of whoever wears the false seal. It is overheard from the guards.
+- **Outpost as a reward.** When a commander is beaten for the last time, those who took part have 30 minutes to found an outpost on the taken fort without metal sheets (the muster order is still needed). The fort stands as long as the post.
 
 ---
 
@@ -1537,8 +1557,15 @@ member is near, removed when stripped, given up or closed. 20 solari once for ea
 `prove plasteel|weave|wire` once for 30 solari and a mark for the era. Three cloths and a stick make the House standard.
 
 Differences from the plan: the belt speed is not judged (Create does not show it to a script); the buyers and the
-town workshops are commands, no new NPC; the rule "between two storms" is not built; citizens do not wear the cloth;
-additions 3 and 4 do not use the products yet. Guards led more than 48 blocks away are removed.
+town workshops are commands, no new NPC; citizens do not wear the cloth (their outfits are one whole drawn texture
+per job, chosen by the colony style, with no clothing layer: it would need new drawings); additions 3 and 4 do not use
+the products yet. Guards led more than 48 blocks away are removed.
+
+**Between two storms** (built, not yet played in game). Salusa has no storms of its own: it shares the server weather,
+so a thunderstorm there is the server's thunder, natural or raised by a Coriolis storm on Arrakis. While it thunders
+the vine cannot be cut; arriving at the place, the order card and each attempt say so, with about how many minutes are
+left. The other two places are not held. With the weather cycle turned off the rule is ignored, so nobody waits for a
+storm that never ends.
 
 | Profile | Calculation | Hours, low / probable |
 | --- | --- | --- |

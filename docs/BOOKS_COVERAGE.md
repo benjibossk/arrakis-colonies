@@ -349,7 +349,7 @@ Places, people and events are (W) unless marked. The steps, the choices offered 
 - **Roles.** Builder: water and weather plant that dries a region without killing the town. Explorer: soostones, then the landing fields of Junction. Fighter: feint, assault, and the retreat under the weapon. Colony: move the orchard villages.
 - **Consequence.** The orders join, or split into two states with their own prices and patrols in the endless game.
 
-*Built: LIVING_STORY 6.8. In: the desert and the worms as the long work of the four roles, the stones, the feint, Junction with its trap and its Weapon as a great battle, Murbella, both ends, the close of the six eras. Not in: a planet of its own for Buzzell or Junction, the stones as a money, prices and patrols of two states. Who made the Futars stays open.*
+*Built: LIVING_STORY 6.8. In: the desert and the worms as the long work of the four roles, the stones, the feint, Junction with its trap and its Weapon as a great battle, Murbella, both ends, the close of the six eras. In since (LIVING_STORY 6.16): the stones as a money, prices and patrols of two states. Not in: a planet of its own for Buzzell or Junction. Who made the Futars stays open.*
 
 #### C9. The ship without a name (after era 6)
 
@@ -431,7 +431,7 @@ In the role column, **B** is the builder, **E** the explorer and trader, **F** t
 | The old soldiers | Gammu. Teg's retired veterans live there and come when called | Find them, equip them, make them one company | Take the willing only, or all who are able | B: weapons from farm tools. E: names and villages. F: train tactics, not strength. C: who looks after their farms | This company takes the no-ship in C7 |
 | Two strangers in Ysai | Lucilla passes for a Matre, with Burzmali beside her | Cross a town held by the enemy without a fight | Keep the disguise while someone is beaten, or step in | B: clothes and a false pass. E: rules of the street. F: hands off the weapon. C: a family that hides them | First knowledge of Matre customs, or a warned enemy |
 
-*Built: Sheeana's village, the false priest, the old soldiers, and a drill of our own against the speed of the Matres (LIVING_STORY 6.7). Not built: the Citadel, Taraza on the Heighliner, Ysai.*
+*Built: Sheeana's village, the false priest, the old soldiers, and a drill of our own against the speed of the Matres (LIVING_STORY 6.7). Since then, in short form (LIVING_STORY 6.16): the Citadel without removing a block, Taraza from the loading field, Ysai.*
 
 **D10. The war of the Sisterhoods (era 6), 5 operations, 5 hours, cost medium, on the Far Worlds**
 

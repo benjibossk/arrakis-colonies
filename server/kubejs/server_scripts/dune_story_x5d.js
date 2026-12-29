@@ -1,5 +1,5 @@
 // The long road of the Zensunni (five memories), a memory of Salusa and the worm pens of Shuloch (chapters d5x, d5xs,
-// d5xw, docs/LIVING_STORY.md 6.16). Only data, on the steps of the other stories. The wiki names the stages of the
+// d5xw, docs/LIVING_STORY.md 6.17). Only data, on the steps of the other stories. The wiki names the stages of the
 // wandering; what happens in each is made up, and other worlds of the pack stand for those it does not have.
 // The switch, the Water of Life and what one memory leaves to the next: dune_d5x.js.
 Object.assign(OPS_PLACES, {

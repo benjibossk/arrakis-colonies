@@ -707,7 +707,7 @@ One data file, `dune_story_c5.js`, and small hooks in `dune_eras_engine.js`, `du
 
 The 10 to 12 h of the table in 6.2 are **not** reached. That figure was a guess at one hour a mission; counted, a mission lasts 6 to 28 minutes. The fields to water, the great battle and the factory add time, but they were already counted elsewhere and are not added here.
 
-**Left for later at batch 7:** D5, the last two of D7, the memories of Salusa and Selim, the timed evening (what has since been built is in 6.16). **Would deserve something new:** models and voices for Ghanima, the Preacher, Farad'n, Tyekanik, Namri and Javid (they speak by text only); a qanat to see in a village; a fight of its own for the trainer of the tigers.
+**Left for later at batch 7:** D5, the last two of D7, the memories of Salusa and Selim, the timed evening (what has since been built is in 6.17). **Would deserve something new:** models and voices for Ghanima, the Preacher, Farad'n, Tyekanik, Namri and Javid (they speak by text only); a qanat to see in a village; a fight of its own for the trainer of the tigers.
 
 ### 6.6 Era 4 as built (batch 7, second part)
 
@@ -784,7 +784,7 @@ Missions in `dune_story_c7.js`; the Exodus in `dune_exodus_engine.js` (rules) an
 
 The 10 h of 6.2 are reached **only** at the probable rate, by one player who does all four works; a third of it is the design of two production lines. A factory that already makes the parts brings it to about 6.5 h at that rate, and a group that shares the works needs less again. Not added, because they are counted elsewhere: the deeds (tender, dig, raid, champion, great battle) and the three colony levels. Both ways of the missions take two cycles, 3.4 to 7.7 h.
 
-**Left for later:** Ysai, Taraza on the Heighliner, the Citadel taken apart, a price of spice changed by the tanks, the settlers in era 6.
+**Left for later:** nothing of this list any more: Ysai, Taraza, the Citadel, the price of the tanks and the settlers are in 6.16.
 
 **Drawn since:** the Honored Matres and their men, the priests of Rakis, Teg's veterans, the Face Dancers and the Tleilaxu Masters (`tools/errants_dune.py`, our own designs). **Would deserve a real model:** Sheeana, the young Duncan, Teg, Odrade and Waff. And places: the Keep, Keen, the no-ship.
 
@@ -831,7 +831,7 @@ Missions in `dune_story_c8.js`; the New Desert in `dune_dry_engine.js` (rules) a
 
 The main story alone is 1.0 to 2.4 h; the rest is chosen. Without the battle, 4.2 to 10 h. Not added, because they are counted elsewhere: the deeds (tender, dig, champion, raid), the colony levels, and the days of the world that pass between questions. Both ways of the missions take two cycles.
 
-**Left for later:** the lift of a worm by a ship (`dune_lift.js` is tied to the cargo of a harvester, so a player carries it), Buzzell and Junction as places of their own, a money of stones, prices and patrols of two states after the split.
+**Left for later:** the lift of a worm by a ship (`dune_lift.js` is tied to the cargo of a harvester, so a player carries it), Buzzell and Junction as places of their own. The stones, and the prices and patrols of two states, are in 6.16.
 
 **Would deserve a real model:** the Honored Matres and their men (today soldiers in their dress), the Futar (today told, never shown), Scytale; Odrade, Murbella, Sheeana, Bellonda, Dortujla, Streggi, Dama, Logno, Rebecca, Duncan, and Teg as a child. And places: the no-ship, the citadel of Junction, the rocks of Buzzell.
 
@@ -1076,7 +1076,22 @@ Twelve free missions in chapters `wx1` to `wx6` (and `wx2b`), two ways each, on 
 
 Written step minutes are 17 to 23 a way. With the guessed rates of the hours recount they come to about 5 minutes (low) to 12 (probable) a way, so about 1.1 to 2.4 hours for one play of the twelve. None of them has run in Minecraft.
 
-### 6.16 The long road, Salusa, the worm pens, and an evening by the time one has
+### 6.16 The late war: what 6.7 and 6.8 had left
+
+Not yet played in game: `tools/test_latewar.js` plays it on a false world. Our own inventions on the ground of the last two books.
+
+**Three free missions of era 5** (`dune_story_t0.js`, chapter `wx5b`, two ways each). *The curfew of Ysai*: the Matres shut the town; watch then take the families out (the watch changes one of three later steps), or get ahead of the informer. *Mother Superior held*: Taraza's party is kept aboard a Guild ship and no fight is asked for; keep the ship grounded by a fault, or get the departure signed. It is played **from the loading field on Giedi Prime**, not on a Heighliner. *The Citadel taken apart*: search it ahead of the hoard hunters, or hold, feed and share with them; **no block of it is removed**. Gammu is played on Giedi Prime, as before.
+
+**The tanks and the price of spice** (`dune_latewar_engine.js`). Once the tanks left on the ships (eras 5 and 6), or Scytale's mission is won (era 6), a caravan gives 2 solari less for 4 spice and asks up to 2 less, never under 11: no pair of market states lets spice be bought and sold back at a gain.
+
+**After the split** (era 6, the orders in two states; `dune_latewar.js`):
+- **Soostones** are a purse kept by the server, not an item: `/dune_stones` at the port of Wallach IX (the Sisterhood) or of Kaitain (the border state), each with its own prices; 30 stones earned a day at most; no solari, spice or war goods; no good earns by going round between the two.
+- **Patrols** of each state walk round its port: 3 to 6 by the players within 96 blocks, unhurt, on our side, not saved (one read back from disk is refused).
+- **Settlers:** if the families left on the ships, 3 to 6 of them live round the village of the New Desert.
+
+A new cycle empties the purses. **Not done:** no model, drawing or voice of its own; the lift of a worm by a ship; Buzzell and Junction as places of their own.
+
+### 6.17 The long road, Salusa, the worm pens, and an evening by the time one has
 
 Seven missions, two ways each, in `dune_story_x5d.js`; what goes with them in `dune_d5x.js`. Test: `tools/test_dfive.js`. **Not yet played in game.** Shut on every server until an operator types `/dune_dfive open`.
 

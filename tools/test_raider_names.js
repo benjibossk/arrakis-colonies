@@ -39,7 +39,7 @@ const added = src => {
   return out
 }
 // where a raider is called, and how many times in each script
-const PLACES = { 'dune_blade.js': 1, 'dune_blade_after.js': 1, 'dune_ixian.js': 1, 'dune_jihad.js': 1, 'dune_ixian_sources.js': 1, 'dune_network.js': 1, 'dune_network_after.js': 1, 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_freight.js': 1, 'dune_imperium.js': 1, 'dune_industry.js': 1, 'dune_lostsietch.js': 1, 'dune_salusa.js': 1, 'dune_sea.js': 1 }
+const PLACES = { 'dune_blade.js': 1, 'dune_blade_after.js': 1, 'dune_ixian.js': 1, 'dune_jihad.js': 1, 'dune_ixian_sources.js': 1, 'dune_network.js': 1, 'dune_network_after.js': 1, 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_freight.js': 1, 'dune_imperium.js': 1, 'dune_industry.js': 1, 'dune_lostsietch.js': 1, 'dune_salusa.js': 1, 'dune_sea.js': 1, 'dune_dig_rivals.js': 1 }
 // a call: the body written out, or any top-level constant of any script which holds a MineColonies body (or DUEL_TYPE)
 const raider = src => {
   const consts = ['DUEL_TYPE']

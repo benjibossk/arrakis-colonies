@@ -192,6 +192,7 @@ function enfReturn(run) {
 }
 function enfHold(s, q, run) {
   graceful(s, q)
+  q.persistentData.putBoolean('enf_in', true)
   const i = run.seat++ % 7
   enfMove(s, q, enfAt(run.f, 32 + i, 10, 145), enfYaw(run.f))
 }
@@ -294,13 +295,15 @@ function enfJoin(s, p) {
   run.members[dvId(p)] = String(p.username)
   enfSay(s, run, TR('enfeil.joined', p.username).color('green'))
   if (run.step == 1) enfHold(s, p, run)
-  else if (run.step > 1) { graceful(s, p); enfMove(s, p, enfReturn(run), enfYaw(run.f)) }
+  else if (run.step > 1) { graceful(s, p); p.persistentData.putBoolean('enf_in', true); enfMove(s, p, enfReturn(run), enfYaw(run.f)) }
 }
 function enfLeave(s, p) {
   const run = enfRun
   if (!run || !run.members[dvId(p)]) return
   enfDrop(s, run, p)
   delete run.members[dvId(p)]
+  delete run.down[dvId(p)]
+  p.persistentData.putBoolean('enf_in', false)
   enfUp(s, p)
   if (String(p.level.dimension) == ENF_DIM && run.step > 0) dvSend(s, p, 'enfeil')
   p.tell(TR('enfeil.left').color('gray'))
@@ -320,6 +323,7 @@ function enfStep(s, run, step) {
   run.t = 0
   run.data = {}
   run.n = Math.max(1, enfHere(s, run).length)
+  enfHere(s, run).forEach(q => q.persistentData.putBoolean('enf_in', true))
   if (step >= 2 && step <= 5) enfSave(s, { step: step, at: Date.now() })
   if (step > 1) {
     enfTitle(s, run, 'enfeil.step.' + step, 'gold', 'enfeil.goal.' + step)
@@ -674,6 +678,8 @@ function enfFail(s, run, key) {
   enfEnd(s, run)
 }
 function enfEnd(s, run) {
+  // those here have been told and offered the way back: whoever is away keeps the note, for their return
+  enfMembers(s, run).forEach(q => q.persistentData.putBoolean('enf_in', false))
   enfRun = null
   s.players.forEach(p => s.runCommandSilent(`clear ${p.username} dune:stone_burner`))
   s.runCommandSilent('bossbar remove dune:enfeil')
@@ -720,7 +726,8 @@ function enfTick(s, run) {
     enfMove(s, q, enfReturn(run), enfYaw(run.f))
   })
   run.fight++
-  run.empty = fighters.length || Object.keys(run.down).length ? 0 : run.empty + 1
+  // a fallen member holds the battle only while connected: gone or withdrawn, they are not waited for
+  run.empty = fighters.length || here.some(q => run.down[dvId(q)] != null) ? 0 : run.empty + 1
   if (run.empty > 1200) { enfFail(s, run, 'enfeil.failed'); return }
   if (run.fight > ENF_LIMIT) { enfFail(s, run, 'enfeil.failed.time'); return }
   if (run.t % 100 == 0) s.players.forEach(q => {   // nobody wanders into somebody else's battle
@@ -848,18 +855,22 @@ PlayerEvents.loggedIn(e => {
     if (run && run.step > 0 && run.members[id] && String(p.level.dimension) == ENF_DIM && !p.isCreative()) {
       // back into a battle that still goes on, without a button that another message could hide.
       // Whoever fell waits for the end of the count: enfTick puts them back on their feet
+      // the case was put back, taken up or spent while they were away: the one they left with is no more
+      if (run.step != 5 || run.data.box || enfFighters(s, run).some(o => dvId(o) != id && enfHas(o))) s.runCommandSilent(`clear ${p.username} dune:stone_burner`)
       if (run.down[id] != null) { if (run.down[id] > run.fight) p.tell(TR('enfeil.down', Math.ceil((run.down[id] - run.fight) / 20)).color('red')); return }
       enfUp(s, p)
       if (run.step == 1) enfHold(s, p, run)
       else { graceful(s, p); enfMove(s, p, enfReturn(run), enfYaw(run.f)) }
       return
     }
-    const down = p.persistentData.getBoolean('enf_down')
+    const down = p.persistentData.getBoolean('enf_down'), was = p.persistentData.getBoolean('enf_in')
+    p.persistentData.putBoolean('enf_in', false)
     enfUp(s, p)
     if (!enfRun || !enfRun.members[dvId(p)]) s.runCommandSilent(`clear ${p.username} dune:stone_burner`)
     if (String(p.level.dimension) != ENF_DIM || p.isCreative()) return
     const f = enfLoad(s).f
-    if (!f || !(down || (enfRun && enfZone(f, p.x, p.z, 24)))) return
+    // was: the battle they were in ended, or the server stopped, while they were away
+    if (!f || !(down || (was && enfZone(f, p.x, p.z, 40)) || (enfRun && enfZone(f, p.x, p.z, 24)))) return
     dvSend(s, p, 'enfeil')
     if (enfRun) dvTellraw(s, p, [dvButton('enfeil.join.button', 'green', '/dune_enfeil join')])
   })

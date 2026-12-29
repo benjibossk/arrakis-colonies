@@ -165,7 +165,8 @@ function eraOutfits(f, done) {
 function offers(f, p) {
   const r = getRep(p, f)
   const o = (bc, sid, sc, uses) => `{buy:{id:"dunemm:spice",count:${housePrice(p, f, sid, bc)}},sell:{id:"${sid}",count:${sc}},maxUses:${uses},rewardExp:0b}`
-  const price = WAR_PRICES[warMarket(warGet(p.server)).state] // dune_war_engine.js: the price follows the war
+  const war = warMarket(warGet(p.server)).state
+  const price = typeof ltwPrice == 'function' ? ltwPrice(war, p.server) : WAR_PRICES[war] // dune_war_engine.js, dune_latewar.js
   const list = [o(4, 'dune:solari', price.sell, 32), `{buy:{id:"dune:solari",count:${price.buy}},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
   // up to two stacks: [id, count], [id, count]
   const deal = (a, b, sid, uses) => `{buy:{id:"${a[0]}",count:${a[1]}},${b ? `buyB:{id:"${b[0]}",count:${b[1]}},` : ''}sell:{id:"${sid}",count:1},maxUses:${uses},rewardExp:0b}`
