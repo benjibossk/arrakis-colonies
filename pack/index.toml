@@ -19073,6 +19073,10 @@ file = "kubejs/server_scripts/dune_banquet.js"
 hash = "23017cc7344869261a5765f7934e9afeb447c2e44e1b3995ca082ceec37713f6"
 
 [[files]]
+file = "kubejs/server_scripts/dune_bars.js"
+hash = "4145cddd18953adca4288cc43979fda662495141c99ef85323c84bf045056527"
+
+[[files]]
 file = "kubejs/server_scripts/dune_baton.js"
 hash = "b824b0f9fa852fb0ee618020382e09a5ded025d2d7594c638b46be9d6cd73952"
 
