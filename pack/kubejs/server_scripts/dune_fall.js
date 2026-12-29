@@ -491,7 +491,7 @@ function fallBar(s, x) {
   s.runCommandSilent(`bossbar set dune:fall name ${TJ('fall.bar.' + fallPhase(b), 'gold', String(Math.ceil(left / 60)), String(b.army), String(fallFoes(b)))}`)
   s.runCommandSilent(`bossbar set dune:fall max ${FALL_LENGTH[b.ch]}`)
   s.runCommandSilent(`bossbar set dune:fall value ${left}`)
-  s.runCommandSilent(`bossbar set dune:fall players @a`)
+  s.runCommandSilent(`bossbar set dune:fall players @a[nbt={Dimension:"${FALL_DIM}"}]`)
 }
 
 function fallSecondGame(s) {
