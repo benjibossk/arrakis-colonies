@@ -357,6 +357,12 @@
    "signaller": "er_signaller",
    "skywatcher": "er_skywatcher",
    "weigher": "er_weigher"
+  },
+  "salusa": {
+   "defaut": "sl_convict",
+   "convict": "sl_convict",
+   "spinner": "sl_spinner",
+   "gardener": "sl_gardener"
   }
  }
 }
