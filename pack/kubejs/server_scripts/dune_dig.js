@@ -470,6 +470,7 @@ function digChoose(s, p, choice) {
     reward = dfmAgain(reward, DIGS[run.site].price, digRestored(run).length, run.n)
     digTell(s, run, TR('tr_dig.again').color('gray'))
   }
+  if (typeof dgrCut == 'function' && data.site) reward = dgrCut(s, 'a:' + run.site + ':' + data.site.x + ':' + data.site.z, choice, reward)   // dune_dig_rivals.js
   if (reward.fake) { data.fake = true; data.sellers = run.who.slice() }
   digOwe(s, run.who, reward, 'dig_' + choice)
   dffDone(s, data)

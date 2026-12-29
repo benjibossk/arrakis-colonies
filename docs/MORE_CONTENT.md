@@ -459,7 +459,19 @@ eight sites, the museum halls and the looters wait for the measure in play. The 
 - **No limit of one dig per world.** One file is open at a time. The next one names the site worked least often. A site worked before pays half the solari and no new trust.
 - **The ground comes back.** It is saved before the first block. It is given back when everybody is 40 blocks away, unless a claim, a colony or a new chest is there. Camps dug before this version are left as they are.
 - **Nothing stays stuck.** A spoiled puzzle closes the file and it can be started again. `/dune_dig leave` closes a file; anybody can use it when the whole team is offline.
-- Not built: the four sites on other worlds, the looters, the halls of the museum.
+**Third slice built** (`dune_dig_worlds.js`, `dune_dig_rivals.js`, `dune_dig_museum.js`, `tools/test_dig_worlds.js`). Not yet played in game. The sites, their puzzles, the rivals and the gifts are *ours*.
+
+`/dune_dig_world start`, standing on one of the four worlds: two marks give the place, an existing structure is set down there and the ground is given back afterwards.
+
+| World | Structure | Puzzle |
+| --- | --- | --- |
+| Caladan | `scenery/standing_stones_2` | Nine lanterns, each also turns its neighbours: light them all. 24 touches |
+| Giedi Prime | `scenery/slag_heap_1` | Six plates of which exactly two are true: brush the one locker. Two tries |
+| Kaitain | `scenery/formal_garden_2` | Five banners to put in the order that written clues give. Three tries |
+| Salusa Secundus | `scenery/prison_ruin_1` | A board of neighbour counts: mark the four caches. Three tries |
+
+- **Looters.** After two minutes of work on a file (here or on Arrakis) a rival crew comes: one to four men in relief, after the number of players. `/dune_dig_rivals fight`, `decoy` (a brick, a clay ball and a brush; not twice running) or `share` (solari). Left without an answer, they help themselves and a sale pays half. Nobody comes in peaceful.
+- **Halls of the museum.** `/dune_museum claim` gives named pottery sherds for the files already closed. Hang all those of one world in item frames under a roof and run `/dune_museum` there: a short story, and one gift for 20 minutes (luck, dolphin's grace, haste, hero of the village or resistance). Gifts do not add up; nothing is taken.
 
 ---
 
