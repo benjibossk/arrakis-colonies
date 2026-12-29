@@ -49,7 +49,7 @@ S = [  # name, template, biomes, adaptation
     # trenches in the middle, the tower and the landing join their two ends; no adaptation, it would dig a moat around their own ground
     ('enfeil_battlefield', 'enfeil_trenches', ['enfeil_plain', 'enfeil_shore', 'enfeil_flats'], 'none'),
 ]
-SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck', 'sietch_jacurutu', 'smugglers_hollow')   # looked up by the scripts (the Guild does not tell of Jacurutu)
+SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck', 'sietch_jacurutu', 'smugglers_hollow', 'tleilax_lab')   # looked up by the scripts (the Guild does not tell of Jacurutu)
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 for k, pieces in (('large', ('mid', 'back', 'west', 'west_back', 'east', 'east_back', 'way', 'way_end')), ('small', ('back',))):
     JOINED[f'giedi_dome_{k}'] = {p: f'giedi_dome_{k}_{p}' for p in pieces}
