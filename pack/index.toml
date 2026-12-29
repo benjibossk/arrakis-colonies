@@ -20230,7 +20230,7 @@ hash = "1e0a377f6e911140ebd08b1ee3aa32f3aff31ce87188aff9eec69f1ac2b2f3c8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall.js"
-hash = "763345f829c6e6be314f4f4db89ab6d5c115eea69b90ce1f6329b74b83443f0e"
+hash = "ea00c885fa9362b0474451142ed47f03d80ee083ad32cb579830302c35e05dd8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall_engine.js"
@@ -20850,11 +20850,11 @@ hash = "ef7d03a3ecb37f9e7db327221da55f6a940ab31fa8ccafc54f4a1cd8527deded"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_engine.js"
-hash = "fda4a845f493a2c1ef4e70897a9d7fcc59ec76033d515048be86aa41c88aff60"
+hash = "0bba06c646ee1d1b6ff3f739f7a1464eac95138b6d68f5975ec9957540877204"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_field.js"
-hash = "7a1b20c88fe872f67badba009024dd662b21d4de055ce6469d53fbef450c45dd"
+hash = "e869dd776ea95de8bdf88c69fe0051fe240b5bc06ff83b7055beb6deb2717e6f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_hold.js"
@@ -20862,7 +20862,7 @@ hash = "cf41c6909cf38a718d2ad3dbc7c394c3cf3952692f24c4d0c5e556c537956b98"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_more.js"
-hash = "71e1d6f13d3bebe50c19c97d5f859e2c026c314a9b7725ba2a6f7b6b406d954c"
+hash = "cc79b93c8b7853c89ead9dc8cafd8021d18456002390d9ebd14f50b7f4759684"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_wiles.js"

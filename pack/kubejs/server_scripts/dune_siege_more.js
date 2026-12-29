@@ -4,7 +4,7 @@
 
 const SGE_HOST = 1.8                 // the three waves together, against the single band of before: never more than SGE_FOES
 const SGE_BURST = 6                  // soldiers called in one tick
-const SGE_WAVE = 30                  // seconds between two waves; sooner when nobody of the last one is left
+const SGE_WAVE = 45                  // seconds between two waves; sooner when nobody of the last one is left
 const SGE_CREW = 2, SGE_SHELLS = 24, SGE_RELOAD = 5, SGE_SPLASH = 2.5, SGE_SHELL_HURT = 8
 const SGE_KNIVES = 4, SGE_CLIMB = 3, SGE_WATCH = 7 // seconds to go over a wall, blocks a guard watches
 const SGE_AIRBORNE = 6, SGE_FLIGHT = 35, SGE_DROP_CLEAR = 4
