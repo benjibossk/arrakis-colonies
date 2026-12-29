@@ -1760,3 +1760,29 @@ Closed by default: an operator opens it with `/dune_spicerun on`. Not seen in th
 **Testing.** `/dune_spicerun test` (operator): no fee, no rest, clock x4. `sign`, `wave`, `end` jump ahead.
 
 **Hours, computed and not measured:** about 1 h for one player (five kinds of field: a first run of each, about 15 minutes with travel, then less for a second one, weighted as in the recount). The depot is not counted.
+
+## The sea of Caladan (built, never seen in game)
+
+Closed by default: an operator opens it with `/dune_sea on`. Not seen in the game yet. A dive for one to eight players on Caladan. Rules in `dune_sea_engine.js`, places in `dune_sea_pieces.js` (written by `tools/place_sea.py`), game in `dune_sea.js`, sentences in `tools/sea_text.py`. Test: `node tools/test_sea.js`.
+
+**The start.** A fisherman of Caladan, or `/dune_sea`, tells of a ground, then `go` gives a place at sea, 96 to 640 blocks away. Friends within 24 blocks join. When somebody comes within 56 blocks the pontoon, the bell and the wreck are set in open water. If no spot fits, the place moves, then the dive is given up without a cost.
+
+**The bell** hangs from a real Create shaft. A hand crank on the deck turns it; a shaft end on the edge of the deck takes a machine of the crew. The faster it turns, the more air it holds (240 s at most). Dry, the bell is a place to breathe, and fills a Create tank worn on the back. Empty, it floods. Divers under it use its air, and so do the lance and the line.
+
+**Three clues, four heaps.** Debris, current and flattened weeds each leave two heaps out of four; two clues leave one. A strong current turns the debris round, murky water hides the weeds, great cold makes everything cost half as much again. A wrong heap costs 50 air, never a tool or a life. A diver out of breath is hauled up by the line for 60 air.
+
+**What to bring up.** Two things out of three, while the air and the 240 s of the tide last: cargo of the House (150 air, 40 solari), proof against the rival (100, 35), an old object (60, 20 and a pottery sherd).
+
+**The rival** sometimes waits on the surface, more often when there is a proof: pay a quarter, trick them (only with the clues read below), or fight on the deck. No fight ever takes place under water. After 5 minutes they leave with one of the two things.
+
+**Five grounds:** rice barge, patrol cutter, drowned battery, scree, kelp field. Each asks for its own depth (9 to 24 blocks), chosen from the measured sea floor. In six zones of real worlds every ground found a place.
+
+**Pay.** The whole grows by 60 % for each more diver and is shared in equal parts. One paid dive a day for each player, 60 % on a ground already dived, 3 points of standing a day at most. A diver who lost the connection is paid on return.
+
+**The sea is given back.** Only water, weeds and air are replaced; what else is there is left alone. Never on a claim, a colony, a bed laid by somebody or under a raft. Once the dive is over, the site is taken away as soon as nobody is within 40 blocks, 3 minutes later at most; a dive left by everybody is given up after 20 minutes. Weeds are put back. A block that a player put there stays. A site far away waits until its chunks are loaded. A restart goes on where it was.
+
+**Limits.** The current of the sea is told, not felt: the water does not push. Kelp put back may be a little younger. Water makes divers cold (Legendary Survival Overhaul): a fire burns on the deck. Three dives at once on a server. The test uses a false sea: the crank, the swim, the light below and the look of the bell have to be seen in game.
+
+**Testing.** `/dune_sea test <ground> <sea>` (operator) builds one where you are, alone and without pay; `skip` jumps to the next step; `reset` takes everything back.
+
+**Hours, computed and not measured:** about 1.3 h for one player (five grounds once each, about 15 minutes with travel).
