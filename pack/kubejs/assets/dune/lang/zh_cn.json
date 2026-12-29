@@ -13305,5 +13305,6 @@
   "dune.lwk.master.well": "打得好。本校的佩刃你早已到手。",
   "dune.lwk.nav.intro": "伊克斯机器无需公会即可折叠空间，但索要的香料更多。",
   "dune.lwk.nav.go": "[%1$s：香料%2$s]",
-  "dune.lwk.nav.far": "请先触碰无舰上的导航机器。"
+  "dune.lwk.nav.far": "请先触碰无舰上的导航机器。",
+  "dune.lwk.nav.locked": "机器尚无回应。请先完成任务：%s"
 }

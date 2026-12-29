@@ -13305,5 +13305,6 @@
   "dune.lwk.master.well": "Bem lutado. Você já leva a lâmina da escola.",
   "dune.lwk.nav.intro": "A máquina ixiana dobra o espaço sem a Guilda. Pede mais especiaria do que ela.",
   "dune.lwk.nav.go": "[%1$s: %2$s de especiaria]",
-  "dune.lwk.nav.far": "Toque primeiro na máquina de navegação a bordo da não-nave."
+  "dune.lwk.nav.far": "Toque primeiro na máquina de navegação a bordo da não-nave.",
+  "dune.lwk.nav.locked": "A máquina ainda não responde. Conclua primeiro a missão: %s."
 }

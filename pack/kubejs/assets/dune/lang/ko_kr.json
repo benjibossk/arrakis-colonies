@@ -13305,5 +13305,6 @@
   "dune.lwk.master.well": "잘 싸웠소. 학교의 칼은 이미 지니고 있소.",
   "dune.lwk.nav.intro": "익스의 기계는 길드 없이 공간을 접는다. 대신 스파이스를 더 요구한다.",
   "dune.lwk.nav.go": "[%1$s: 스파이스 %2$s]",
-  "dune.lwk.nav.far": "먼저 무공간선의 항법 기계를 만지십시오."
+  "dune.lwk.nav.far": "먼저 무공간선의 항법 기계를 만지십시오.",
+  "dune.lwk.nav.locked": "기계가 아직 응답하지 않습니다. 먼저 임무를 완수하십시오: %s"
 }

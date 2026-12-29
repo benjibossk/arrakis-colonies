@@ -13305,5 +13305,6 @@
   "dune.lwk.master.well": "Ben combattuto. Portate già la lama della scuola.",
   "dune.lwk.nav.intro": "La macchina ixiana piega lo spazio senza la Gilda. Chiede più spezia di loro.",
   "dune.lwk.nav.go": "[%1$s: %2$s spezia]",
-  "dune.lwk.nav.far": "Toccate prima la macchina di navigazione a bordo della non-nave."
+  "dune.lwk.nav.far": "Toccate prima la macchina di navigazione a bordo della non-nave.",
+  "dune.lwk.nav.locked": "La macchina non risponde ancora. Completate prima la missione: %s."
 }

@@ -1,20 +1,21 @@
 // Two small things of the wiki audit, closed until /dune_lwk on:
 // - a training bout against the swordmaster of the school (dune_oldschools.js, /dune_osc on as well): sneak and right-click
 //   him with a blade. Nobody dies: he yields at a quarter of his strength, and stops before the player falls;
-// - the Ixian navigation machine of the landed no-ship of Wallach IX: it folds space without the Guild, in spice only.
+// - the Ixian navigation machine of the landed no-ship of Wallach IX: it folds space without the Guild, in spice only,
+//   once the mission e4_order is won.
 
 const LWK_KEY = 'lwk_ginaz'
 const LWK_FLOOR = 6        // half hearts: the master lowers his blade instead of striking the player down to this
 const LWK_PAY = 40         // Solari, once per player, with the blade of the school
 const LWK_NAV_RATE = 1.5   // times the Guild's fare in spice: the machine never undercuts the Guild
 const LWK_NAV_REACH = 8
+const LWK_MISSION = 'e4_order'
 const LWK_MACHINE = ['create:flywheel', 'create:gearbox', 'create:mechanical_pump', 'create:encased_fan', 'create:andesite_casing']
 
 DUELS[LWK_KEY] = { name: 'dune.osc.who.master', color: 'gold', look: 'errants/tegveteran', blade: 'dune:lame_atreides',
   hp: 60, hit: 5, armor: 6, bare: true, yields: 0.25 }
 
 const lwkAt = {}           // uuid -> { x, y, z, dim }: where the player last touched the machine
-let lwkBox = null          // the box of the no-ship last touched
 
 const lwkOpen = s => s.persistentData.getInt('lwk_open') == 1
 // dune_oldschools.js does not wake the standing master while he is in a ring
@@ -69,15 +70,13 @@ EntityEvents.beforeHurt(e => {
 })
 
 // ---------- the navigation machine ----------
-const lwkInBox = (b, x, y, z) => !!b && x >= b[0] && y >= b[1] && z >= b[2] && x <= b[3] && y <= b[4] && z <= b[5]
-function lwkAboard(s, dim, x, y, z) {
-  if (lwkInBox(lwkBox, x, y, z)) return true
-  const at = opsFind(s, 'no_ship', x, z, dim)
-  const start = at && stpStart(s, 'no_ship', at)
-  if (!start || !lwkInBox(start.box, x, y, z)) return false
-  lwkBox = start.box
-  return true
+// asks only the pieces that cover this block: no search over the map for every gearbox of a workshop
+function lwkAboard(level, x, y, z) {
+  const found = level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](new ArkPos(x, y, z), ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:no_ship')))
+  return !!found && found.isValid() == true
 }
+// the mission about the machine comes first: it is what the players earn there
+const lwkTrusted = s => !!opsLoad(s).done[LWK_MISSION]
 const lwkPrice = key => Math.ceil(DV_PLANETS[key].spice * LWK_NAV_RATE)
 
 function lwkMenu(s, p) {
@@ -92,6 +91,7 @@ function lwkMenu(s, p) {
 
 function lwkJump(s, p, key) {
   if (!lwkOpen(s)) return p.tell(TR('lwk.closed').color('gray'))
+  if (!lwkTrusted(s)) return p.tell(TR('lwk.nav.locked', TR('op.' + LWK_MISSION + '.name')).color('yellow'))
   const at = lwkAt[String(p.uuid)]
   if (!at || String(p.level.dimension) != at.dim || Math.hypot(p.x - at.x, p.y - at.y, p.z - at.z) > LWK_NAV_REACH) {
     return p.tell(TR('lwk.nav.far').color('red'))
@@ -112,7 +112,12 @@ BlockEvents.rightClicked(e => {
   const p = e.player, s = e.server, b = e.block
   if (!p || !s || String(e.hand) !== 'MAIN_HAND' || LWK_MACHINE.indexOf(String(b.id)) < 0 || !lwkOpen(s)) return
   const dim = String(p.level.dimension)
-  if (dvKeyOfDim(p.level.dimension) != 'wallach' || !lwkAboard(s, dim, b.x, b.y, b.z)) return
+  if (dvKeyOfDim(p.level.dimension) != 'wallach' || !lwkAboard(p.level, b.x, b.y, b.z)) return
+  if (!lwkTrusted(s)) {
+    p.tell(TR('lwk.nav.locked', TR('op.' + LWK_MISSION + '.name')).color('yellow'))
+    e.cancel()
+    return
+  }
   lwkAt[String(p.uuid)] = { x: b.x, y: b.y, z: b.z, dim: dim }
   lwkMenu(s, p)
   e.cancel()

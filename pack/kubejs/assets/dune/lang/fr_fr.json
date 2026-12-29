@@ -13305,5 +13305,6 @@
   "dune.lwk.master.well": "Bien combattu. Vous portez déjà la lame de l'école.",
   "dune.lwk.nav.intro": "La machine ixienne sait plier l'espace sans la Guilde. Elle demande plus d'épice qu'eux.",
   "dune.lwk.nav.go": "[%1$s : %2$s épices]",
-  "dune.lwk.nav.far": "Touchez d'abord la machine de navigation à bord du non-vaisseau."
+  "dune.lwk.nav.far": "Touchez d'abord la machine de navigation à bord du non-vaisseau.",
+  "dune.lwk.nav.locked": "La machine ne répond pas encore. Réussissez d'abord la mission : %s."
 }
