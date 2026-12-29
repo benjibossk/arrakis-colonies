@@ -585,6 +585,7 @@ function opsClose(s, data, won, counts) {
   if (first && typeof quotaCount == 'function') quotaCount(s, run) // dune_quota.js
   if (first && typeof exodusLeaves == 'function') exodusLeaves(s, run) // dune_exodus.js
   if (first && typeof dryWon == 'function') dryWon(s, run) // dune_dry.js
+  if (typeof d5xClose == 'function') d5xClose(s, run, won, first) // dune_d5x.js
   opsForget(data)
   opsBarOff(s)
   opsMem.ready = {}
@@ -687,6 +688,7 @@ function opsStartCmd(s, p, id, way) {
   if (typeof quotaStart == 'function') quotaStart(s, run) // dune_quota.js, before the places: the steps depend on it
   if (typeof exodusStart == 'function') exodusStart(s, run) // dune_exodus.js, the same for the fifth era
   if (typeof dryStart == 'function') dryStart(s, run) // dune_dry.js, and for the sixth
+  if (typeof d5xStart == 'function') d5xStart(s, run) // dune_d5x.js, what the earlier memories left
   run.places = opsPlaces(s, p, run)
   data.run = run
   data.dims = opsDims(data)

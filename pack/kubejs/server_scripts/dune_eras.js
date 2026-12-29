@@ -36,7 +36,7 @@ function eraDeed(s, id) {
 
 // ---------- what other scripts ask ----------
 const eraLegacy = (s, id) => eraHas(eraLoad(s), id)
-const eraShows = (s, id) => eraGate(eraLoad(s), id, opsLoad(s).done)
+const eraShows = (s, id) => eraGate(eraLoad(s), id, opsLoad(s).done) && !(typeof d5xShut == 'function' && d5xShut(s, id)) // dune_d5x.js
 // veterans: the first company of a front operation has a quarter more health
 function eraVeterans(s, op, squad) {
   if (squad != 1 || !(eraLegacy(s, 'veterans') || (typeof gdiVeterans == 'function' && gdiVeterans(s)))) return

@@ -707,7 +707,7 @@ One data file, `dune_story_c5.js`, and small hooks in `dune_eras_engine.js`, `du
 
 The 10 to 12 h of the table in 6.2 are **not** reached. That figure was a guess at one hour a mission; counted, a mission lasts 6 to 28 minutes. The fields to water, the great battle and the factory add time, but they were already counted elsewhere and are not added here.
 
-**Left for later:** D5, the last two of D7, the memories of Salusa and Selim, the timed evening. **Would deserve something new:** models and voices for Ghanima, the Preacher, Farad'n, Tyekanik, Namri and Javid (they speak by text only); a qanat to see in a village; a fight of its own for the trainer of the tigers.
+**Left for later at batch 7:** D5, the last two of D7, the memories of Salusa and Selim, the timed evening (what has since been built is in 6.16). **Would deserve something new:** models and voices for Ghanima, the Preacher, Farad'n, Tyekanik, Namri and Javid (they speak by text only); a qanat to see in a village; a fight of its own for the trainer of the tigers.
 
 ### 6.6 Era 4 as built (batch 7, second part)
 
@@ -1075,6 +1075,22 @@ Twelve free missions in chapters `wx1` to `wx6` (and `wx2b`), two ways each, on 
 | 6 | `wx_embassy`, `wx_bandalong` | Bandalong is told as a memory, on the ground of Giedi Prime |
 
 Written step minutes are 17 to 23 a way. With the guessed rates of the hours recount they come to about 5 minutes (low) to 12 (probable) a way, so about 1.1 to 2.4 hours for one play of the twelve. None of them has run in Minecraft.
+
+### 6.16 The long road, Salusa, the worm pens, and an evening by the time one has
+
+Seven missions, two ways each, in `dune_story_x5d.js`; what goes with them in `dune_d5x.js`. Test: `tools/test_dfive.js`. **Not yet played in game.** Shut on every server until an operator types `/dune_dfive open`.
+
+| Chapter | Missions | Note |
+| --- | --- | --- |
+| `d5x` (era 1, in order) | `d5x_flight`, `d5x_chains`, `d5x_crossing`, `d5x_thirst`, `d5x_sietch` | the long road of the ancestors; also needs one player who has drunk the Water of Life |
+| `d5xs` (era 2, free) | `d5x_salusa` | the day the machines came, told as a memory; no machine is shown |
+| `d5xw` (era 3, free) | `d5x_pens` | after the village of `n3_shuloch`: open the worm pens or keep them |
+
+The way taken in one mission is remembered and changes a step of a later one. Caladan stands in for Poritrin and Giedi Prime for Bela Tegeuse. The events inside each mission are made up. The Selim memory (`wx_selim`) and the Preacher (`e3_preacher`) existed already and were not doubled. "Caladan closes its ports" is not built.
+
+**Evening by the time one has.** `/dune_evening open` (operator), then `/dune_evening 30|60|90`: a list of missions not yet won whose estimated minutes fit, then the next one to start; `/dune_evening stop` ends it with a summary. It is kept over a restart. The minutes are estimates of the engine, travel between worlds not counted: this does not replace the timed evening with a watch (#147).
+
+**Minutes (calculated, not measured).** 17 to 26 a way; one way of each of the seven is about 2.3 to 2.6 h, both ways of all seven about 4.9 h.
 
 ## 7. One long loop per profile
 
