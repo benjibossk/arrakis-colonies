@@ -165,6 +165,19 @@ function play(defect, districts) {
       put(cx, GROUND - 1, cz, 'minecraft:gray_concrete_powder')
       assert.strictEqual(g.gdiRefuse(s, g.gdiLoad(s), key, GIEDI, cx, cz), null, 'on the powder of the plains')
       delete w.blocks[k3(cx, GROUND - 1, cz)]
+      // the scenery of the plains is no building, unless there is a lot of it; two rocks do not make a hill, three do
+      const why = () => g.gdiRefuse(s, g.gdiLoad(s), key, GIEDI, cx, cz)
+      const spots = [[-28, -28], [-14, 0], [0, 14], [28, 28]]
+      spots.forEach((p, i) => {
+        put(cx + p[0], GROUND - 1, cz + p[1], ['minecraft:acacia_log', 'minecraft:coal_block', 'minecraft:polished_blackstone_bricks', 'minecraft:black_concrete'][i])
+        assert.strictEqual(why(), i < 3 ? null : 'built', (i + 1) + ' pieces of scenery')
+      })
+      spots.forEach(p => delete w.blocks[k3(cx + p[0], GROUND - 1, cz + p[1])])
+      spots.slice(0, 3).forEach((p, i) => {
+        for (let y = 0; y < 12; y++) put(cx + p[0], GROUND + y, cz + p[1], 'minecraft:basalt')
+        assert.strictEqual(why(), i < 2 ? null : 'uneven', (i + 1) + ' high rocks')
+      })
+      spots.slice(0, 3).forEach(p => { for (let y = 0; y < 12; y++) delete w.blocks[k3(cx + p[0], GROUND + y, cz + p[1])] })
     }
     cmd(a, 'survey ' + key)
     assert.ok(D(key), key + ' marked')
