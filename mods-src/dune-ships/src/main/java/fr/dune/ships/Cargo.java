@@ -113,7 +113,7 @@ final class Cargo {
     }
 
     /** Lowest or highest block of each column of a craft. */
-    private static Long2IntMap edge(ServerSubLevel craft, boolean lowest) {
+    static Long2IntMap edge(ServerSubLevel craft, boolean lowest) {
         Long2IntMap edge = new Long2IntOpenHashMap();
         BoundingBox3ic box = craft.getPlot().getBoundingBox();
         for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(),
@@ -125,6 +125,11 @@ final class Cargo {
             }
         }
         return edge;
+    }
+
+    /** Where a point of the plot of the cargo comes in the plot of the carrier, once it hangs in its place. */
+    Vector3d inCarrier(Vector3d point) {
+        return turn.transform(new Vector3d(point).sub(own)).add(at);
     }
 
     boolean winching() {

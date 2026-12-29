@@ -1,5 +1,8 @@
 package fr.dune.ships;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -31,6 +34,7 @@ public final class ShipNetwork {
             }
         });
         registrar.playToClient(Status.TYPE, Status.CODEC, (status, context) -> PilotView.receive(status));
+        registrar.playToClient(Cables.TYPE, Cables.CODEC, (cables, context) -> CableView.receive(cables));
     }
 
     /** Keys held by the pilot: -1, 0 or 1 each. Turn is positive to the left. */
@@ -74,6 +78,45 @@ public final class ShipNetwork {
 
         @Override
         public Type<Status> type() {
+            return TYPE;
+        }
+    }
+
+    /** The cables of a loaded carrier, sent to the players it is sent to; no ends means no cables. */
+    public record Cables(UUID carrier, UUID load, List<CableView.Ends> ends) implements CustomPacketPayload {
+        public static final Type<Cables> TYPE = new Type<>(DuneShips.id("cables"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Cables> CODEC = StreamCodec.of((out, cables) -> {
+            out.writeUUID(cables.carrier);
+            out.writeUUID(cables.load);
+            out.writeByte(cables.ends.size());
+            for (CableView.Ends ends : cables.ends) {
+                write(out, ends.carrier());
+                write(out, ends.load());
+            }
+        }, in -> {
+            UUID carrier = in.readUUID();
+            UUID load = in.readUUID();
+            int count = in.readByte();
+            List<CableView.Ends> ends = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                ends.add(new CableView.Ends(read(in), read(in)));
+            }
+            return new Cables(carrier, load, List.copyOf(ends));
+        });
+
+        // plot coordinates are in the millions: floats would be blocks off
+        private static void write(RegistryFriendlyByteBuf out, CableGeometry.Point point) {
+            out.writeDouble(point.x());
+            out.writeDouble(point.y());
+            out.writeDouble(point.z());
+        }
+
+        private static CableGeometry.Point read(RegistryFriendlyByteBuf in) {
+            return new CableGeometry.Point(in.readDouble(), in.readDouble(), in.readDouble());
+        }
+
+        @Override
+        public Type<Cables> type() {
             return TYPE;
         }
     }

@@ -369,8 +369,10 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         }
         boolean winching = false;
         if (cargo != null) {
-            if (load(craft) != null) {
+            ServerSubLevel load = load(craft);
+            if (load != null) {
                 Lifts.holds(this, cargo.id);
+                CableSync.holds(craft, load, cargo);
                 winching = cargo.winching();
             } else if (++missing > MISSING_TICKS) {
                 // the cargo is gone for good

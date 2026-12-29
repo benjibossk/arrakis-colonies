@@ -2,6 +2,7 @@ package fr.dune.ships.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.ryanhcode.sable.mixinhelpers.camera.new_camera_types.SableCameraTypes;
+import fr.dune.ships.CableView;
 import fr.dune.ships.DuneShips;
 import fr.dune.ships.PilotView;
 import fr.dune.ships.ShipNetwork;
@@ -18,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -65,6 +67,8 @@ public final class ShipClient {
         modBus.addListener((RegisterGuiLayersEvent event) ->
                 event.registerAboveAll(DuneShips.id("helm"), ShipClient::render));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> tick());
+        NeoForge.EVENT_BUS.addListener(CableRenderer::render);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> CableView.clear());
     }
 
     /**

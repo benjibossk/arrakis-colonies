@@ -96,8 +96,11 @@ public final class DuneShips {
         NeoForge.EVENT_BUS.addListener(CabinShade::tick);
         NeoForge.EVENT_BUS.addListener(Lifts::tick);
         NeoForge.EVENT_BUS.addListener(Noise::drops);
+        NeoForge.EVENT_BUS.addListener(CableSync::tick);
+        NeoForge.EVENT_BUS.addListener(CableSync::left);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
             Lifts.clear();
+            CableSync.clear();
             Noise.clear();
         });
     }
