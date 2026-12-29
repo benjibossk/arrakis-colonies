@@ -124,7 +124,7 @@ function m7Tailing(s, run, st, step, players, dt) {
   }
   st.man = [Math.floor(en.x), Math.floor(en.z)]
   where = { dim: st.dim, x: en.x, z: en.z }
-  const eyes = players.filter(p => !p.isSpectator() && String(p.level.dimension) == st.dim).map(p => ({ d: opsFar(p, where), low: p.isCrouching() == true }))
+  const eyes = players.filter(p => !p.isSpectator() && String(p.level.dimension) == st.dim).map(p => ({ d: opsFar(p, where), low: p.isCrouching() == true, hood: typeof hnaHooded == 'function' && hnaHooded(p) }))
   const out = m7Watch(run, dt, eyes, Math.hypot(goal[0] - en.x, goal[1] - en.z) <= 4)
   if (out == 'gone') en.discard()
   else if (st.phase == 'walk') m7Lead(s, st, en, goal)

@@ -233,7 +233,7 @@ function m8Spying(s, run, st, step, at, players, dt) {
   })
   const eyes = near.filter(p => !p.isCreative()).map(p => {
     const en = men.slice().sort((a, b) => a.distanceToEntity(p) - b.distanceToEntity(p))[0], d = en.distanceToEntity(p)
-    return { d: d, low: p.isCrouching() == true, clear: d <= M8_EYES && (d < M8_BLIND || st.phase == 'sweep') && en.hasLineOfSight(p) == true }
+    return { d: d, low: p.isCrouching() == true, hood: typeof hnaHooded == 'function' && hnaHooded(p), clear: d <= M8_EYES && (d < M8_BLIND || st.phase == 'sweep') && en.hasLineOfSight(p) == true }
   })
   const out = m8Sentries(run, dt, eyes)
   if (out == 'seen' || out == 'lost') s.tell(TR('m8.spy.' + out, String(M8_SEEN - st.seen)).color('red'))

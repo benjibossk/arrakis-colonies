@@ -487,3 +487,22 @@ Without an answer, the default applies.
 | 5 | May a player change House once? | **Yes, once, before the end of act 1**, by an operator command; no second kit. Final afterwards |
 
 The review of 2026-12-24 in [VISION.md](VISION.md) challenges several choices of this document: the single difficulty note (section 6.1), and two rules that still wait for the owner: a duel between players, and no flight between worlds without the Guild. Its story points are built since 2026-12-24: the Bene Gesserit start on Wallach IX, the night Arrakeen fell, the named characters and one last act per House, open when the story is finished and the gauge is at 60.
+
+## 10. Hand weapons without killing, and lingering poisons
+
+Closed by default: an operator opens the lot with `/dune_handarms on`, and player against player with `/dune_handarms pvp on` (the server must also allow PvP). Closed, the items can be crafted and do nothing, every creature has its AI back and every lingering poison is removed. Recipes are free of locks; the smugglers sell the same goods face to face. Engine: `dune_handarms_engine.js` (rules) and `dune_handarms.js` (game). Item models are provisional.
+
+| Item | What it does |
+| --- | --- |
+| Stunner and needles | a slow, visible needle: 2 s daze; a House shield dome stops it, a body shield does not |
+| Stun baton | 1.5 s daze on a blow |
+| Stun grenade | 1.5 s daze, up to four targets within 3 blocks |
+| Inkvine whip | longer reach, a little harm, a mark; never the last point of health |
+| Shigawire snare | on the ground (3 s daze, three per player, gone at a restart) or as a garrote from behind |
+| Chaumas | poison in food that shows its signs at once and strikes after 30 s (PvP only) |
+| Residual poison | two hearts less for three days of play; a counter-dose holds it off one day, a full antidote cures it (PvP only) |
+| Cibus hood | put on by a right click (it swaps with what is on the head); a face seen from a distance counts half in the two watching missions |
+
+Rules: a daze never lasts more than 3 s and is followed by 20 s of immunity; champions and bosses only slow down; villagers, merchants, allies, mission people and figures that already had no AI are never touched; a dazed captain yields below 35% of health (25% otherwise).
+
+Not built: the loyalty hold of residual poison on a recruited officer, and the Suk doctor giving the full antidote.

@@ -52,7 +52,9 @@ ItemEvents.rightClicked(e => {
 })
 
 ItemEvents.foodEaten(e => {
-  if (e.player && poisonIn(e.item)) poisonStrike(e.player)
+  if (!e.player || !poisonIn(e.item)) return
+  if (typeof hnaAte == 'function' && hnaAte(e.player, e.item)) return   // dune_handarms.js
+  poisonStrike(e.player)
 })
 
 ItemEvents.rightClicked('dune:snooper', e => {
@@ -68,6 +70,7 @@ ItemEvents.rightClicked('dune:snooper', e => {
 ItemEvents.rightClicked('dune:antidote', e => {
   const p = e.player
   p.persistentData.putDouble('poison_immune', poisonNow(e.server) + POISON.immune)
+  p.persistentData.putInt('hna_chaumas', 0)
   ;['wither', 'poison', 'nausea'].forEach(n => e.server.runCommandSilent(`effect clear ${p.username} minecraft:${n}`))
   e.item.shrink(1)
   p.give('minecraft:glass_bottle')
@@ -105,6 +108,7 @@ function poisonShop(s, p, who) {
   if (getRep(p, 'smugglers') < 0) { sietchSays(p, who, TR('poison.no_trust')); return }
   sietchSays(p, who, TR('poison.shop'))
   Object.keys(POISON.price).forEach(id => dvTellraw(s, p, [dvButton('poison.buy', 'gold', '/dune_poison buy ' + id, { translate: 'item.dune.' + id }, String(POISON.price[id]))]))
+  if (typeof hnaShop == 'function') hnaShop(s, p)   // dune_handarms.js
   const mark = String(p.persistentData.getString('poison_mark'))
   if (mark) p.tell(TR('poison.contract_open', TR('faction.' + mark)).color('gray'))
   else if (p.persistentData.getInt('poison_day') != poisonDay(s)) dvTellraw(s, p, [dvButton('poison.contract', 'red', '/dune_poison contract', String(POISON.pay))])
