@@ -421,6 +421,21 @@ ItemEvents.rightClicked('dune:snooper', e => {
 // ---------- cibus hood: who wears it is slower to be recognised (dune_ops_acts4.js, acts5.js) ----------
 const hnaHooded = p => hnaOn(p.level.server) && String(p.getItemBySlot('head').id) == 'dune:cibus_hood'
 
+// a plain item cannot be dragged into the head slot: a right click swaps it with what is on the head
+const $HnaEnchantments = Java.loadClass('net.minecraft.world.item.enchantment.EnchantmentHelper')
+const $HnaEnchantEffects = Java.loadClass('net.minecraft.world.item.enchantment.EnchantmentEffectComponents')
+ItemEvents.rightClicked('dune:cibus_hood', e => {
+  const p = e.player, worn = p.getItemBySlot('head')
+  // a cursed helmet stays on: the swap is not a way around the curse of binding
+  if ($HnaEnchantments.has(worn, $HnaEnchantEffects.PREVENT_ARMOR_CHANGE)) return hnaSay(p, 'no_binding', 'red')
+  const hood = e.item.copy(), taken = worn.copy()
+  p.setItemSlot('head', hood)
+  p.setItemInHand(e.hand, taken)
+  p.swing(e.hand, true)
+  hnaSound(p.level, p, 'minecraft:item.armor.equip_leather', 1)
+  e.cancel()
+})
+
 // ---------- tick ----------
 ServerEvents.tick(e => {
   const s = e.server

@@ -38,6 +38,11 @@ ServerEvents.recipes(e => {
     { G: '#createbigcannons:gunpowder', C: 'create:andesite_casing', P: 'create:piston_extension_pole' })
   planned('createbigcannons:proximity_fuze', '4x createbigcannons:proximity_fuze', 'fuze', [' A ', 'RCR', ' IZ'],
     { A: 'minecraft:iron_bars', R: '#createbigcannons:dusts_redstone', C: '#createbigcannons:gems_quartz', I: '#c:ingots/iron' })
+  // the groundcar: its plan, sold once the operator opens it (dune_groundcars.js), stays in the grid
+  if (Platform.isLoaded('dune_vehicles')) {
+    planned('dune:groundcar_vehicle', 'dune_vehicles:groundcar', 'groundcar', ['PGP', 'CZE', 'WPW'],
+      { P: 'dune:plasteel_sheet', G: 'minecraft:glass', C: 'minecraft:chest', E: 'create:precision_mechanism', W: 'create:cogwheel' })
+  }
   // block-built ships (mods-src/dune-ships): a kit unfolds into the ship; the shield is its Holtzman lift
   if (Platform.isLoaded('dune_ships')) {
     let shipParts = { P: 'dune:plasteel_sheet', H: 'dune:holtzman_shield', O: 'dune_vehicles:ornithopter', U: 'dune_vehicles:buggy',

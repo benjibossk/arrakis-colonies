@@ -58,7 +58,7 @@ function landsErgStep(op, x) {
 
 // ---------- the game side ----------
 const landsErgNow = s => Number(s.overworld().dayTime())
-const ERG_WHEELS = ['dune_vehicles:buggy', 'dune_vehicles:sandbike']
+const ERG_WHEELS = ['dune_vehicles:buggy', 'dune_vehicles:groundcar', 'dune_vehicles:sandbike']
 function landsErgSecond(s, op, near) {
   near.forEach(p => {
     if (p.vehicle && ERG_WHEELS.indexOf(String(p.vehicle.type)) >= 0) {

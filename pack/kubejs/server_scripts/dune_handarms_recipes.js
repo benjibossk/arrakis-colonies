@@ -5,7 +5,7 @@ ServerEvents.recipes(e => {
   e.shaped('dune:stun_baton', ['R', 'I', 'L'], { R: 'minecraft:redstone', I: 'minecraft:iron_ingot', L: 'minecraft:leather' })
   e.shaped('2x dune:stun_grenade', [' I ', 'GPG', ' I '], { I: 'minecraft:iron_nugget', G: 'minecraft:glass_pane', P: 'minecraft:gunpowder' })
   e.shapeless('dune:inkvine_whip', ['minecraft:vine', 'minecraft:vine', 'minecraft:leather', 'minecraft:purple_dye'])
-  e.shapeless('4x dune:shigawire_snare', ['dune:cargo_shigawire', 'minecraft:leather', 'minecraft:leather'])
+  e.shapeless('4x dune:shigawire_snare', ['dune:ind_reel', 'minecraft:leather', 'minecraft:leather'])
   e.shapeless('dune:chaumas', ['dune:poison_vial', 'minecraft:bone_meal'])
   e.shapeless('dune:residual_poison', ['dune:poison_vial', 'minecraft:fermented_spider_eye'])
   e.shapeless('dune:counter_dose', ['minecraft:glass_bottle', 'minecraft:sugar', 'minecraft:fermented_spider_eye'])
