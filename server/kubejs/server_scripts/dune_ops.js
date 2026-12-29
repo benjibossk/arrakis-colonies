@@ -48,7 +48,19 @@ const opsStepName = (run, step) => TR('op.' + run.id + '.step.' + step)
 // cells of the structure grid searched around a point (270 to 610 blocks each): farther is too far to walk, and every
 // cell looked at costs the server a chunk
 const OPS_SEARCH = 8
-function opsFind(s, name, x, z, dim) {
+// The game looks cell by cell and gives the first cell that has one, not the nearest: with within, a place found
+// farther than that is looked for again from eight points around, until one is within reach.
+function opsFind(s, name, x, z, dim, within) {
+  let at = opsFindFirst(s, name, x, z, dim), far = p => Math.hypot(p.x - x, p.z - z)
+  if (!within || !at || far(at) <= within) return at
+  let half = Math.floor(within / 2)
+  for (let i = 0; i < 9 && far(at) > within; i++) {
+    let next = i == 4 ? null : opsFindFirst(s, name, x + (i % 3 - 1) * half, z + (Math.floor(i / 3) - 1) * half, dim)
+    if (next && far(next) < far(at)) at = next
+  }
+  return at
+}
+function opsFindFirst(s, name, x, z, dim) {
   try {
     let at = s.getLevel(dim || OPS_ARRAKIS).findNearestMapStructure(ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + name)), new ArkPos(x, 80, z), OPS_SEARCH, false) // dune_arrakeen.js
     if (at) return { dim: dim || OPS_ARRAKIS, x: Number(at.getX()), z: Number(at.getZ()) }
@@ -107,11 +119,11 @@ function opsPlaces(s, p, run) {
     if (typeof chkPlace == 'function' && chkPlace(s, places, name, from, run, port.dim)) return // dune_chk.js
 
     if (typeof oscPlace == 'function' && oscPlace(s, places, name, from, run, port.dim)) return // dune_oldschools.js
-    if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim)
+    if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim, def.within)
     // without a stand-in, a building too far for the roads of its missions gives way to a point drawn near
     if (def.within && !def.or && places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) > def.within) places[name] = null
     // a rare place that is missing (an older world) or too far to walk gives way to a common one
-    if (def.or && !(places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) <= def.within)) places[name] = opsFind(s, def.or, from.x, from.z, port.dim)
+    if (def.or && !(places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) <= def.within)) places[name] = opsFind(s, def.or, from.x, from.z, port.dim, def.within)
     if (typeof stpPlace == 'function') stpPlace(s, places, name, def) // dune_storyplaces.js
     if (places[name]) return
     // an escort or a load may not start where it ends: the other end of the road, when this place is not measured from it, stays away
