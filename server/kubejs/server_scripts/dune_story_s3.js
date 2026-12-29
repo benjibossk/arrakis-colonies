@@ -50,10 +50,17 @@ Object.assign(OPS, {
       ],
       message: [
         opsStep('ground', 'survey', 'wx_tabr', ['explorer', 'fighter'], 5, { ambush: 3, troops: M3_THIEVES }),
-        opsStep('hollow', 'sound', 'wx_deep', ['explorer'], 4, { spread: 44, ambush: 3, troops: M3_THIEVES }),
         opsStep('priests', 'spy', 'wx_deep', ['explorer', 'fighter'], 5, { ambush: 3, troops: ['fremen_rifleman@rakispriest'] }),
+        opsStep('hollow', 'sound', 'wx_deep', ['explorer'], 4, { spread: 44, ambush: 3, troops: M3_THIEVES }),
         opsStep('reseal', 'build', 'wx_deep', ['builder'], 3, { block: '_wall', count: 16 }),
         opsStep('water', 'give', 'wx_deep', ['colony'], 3, { items: [[OPS_WATER, 12], [OPS_BREAD, 8]] })
+      ]
+    },
+    turns: {
+      message: [
+        { when: 'spy.guards', at: 'hollow', step: opsStep('hollow', 'sound', 'wx_deep', ['explorer'], 4, { spread: 44, ambush: 1, troops: M3_THIEVES }) },
+        { when: 'spy.road', at: 'water', step: opsStep('water', 'give', 'wx_deep', ['colony'], 2, { items: [[OPS_WATER, 6], [OPS_BREAD, 4]] }) },
+        { when: 'spy.stores', at: 'reseal', step: opsStep('reseal', 'build', 'wx_deep', ['builder'], 2, { block: '_wall', count: 8 }) }
       ]
     }
   },

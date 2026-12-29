@@ -90,6 +90,13 @@ Object.assign(OPS, {
         opsStep('master', 'bout', 'wx_grumman', ['fighter'], 5, { troops: ['brigand'] }),
         opsStep('pupils', 'escort', 'parade', ['explorer', 'colony', 'fighter'], 5, { from: 'wx_grumman', people: 'atreides_trooper', radius: 20, wounded: 4, friends: 1, ambush: 3, troops: M3_THIEVES })
       ]
+    },
+    turns: {
+      night: [
+        { when: 'spy.guards', at: 'pupils', step: opsStep('pupils', 'escort', 'parade', ['explorer', 'colony', 'fighter'], 5, { from: 'wx_grumman', people: 'atreides_trooper', radius: 20, wounded: 4, friends: 1, ambush: 1, troops: M3_THIEVES }) },
+        { when: 'spy.road', at: 'pupils', step: opsStep('pupils', 'escort', 'parade', ['explorer', 'colony', 'fighter'], 5, { from: 'wx_grumman', people: 'atreides_trooper', radius: 20, wounded: 3, friends: 2, ambush: 2, troops: M3_THIEVES }) },
+        { when: 'spy.stores', at: 'steps', step: opsStep('steps', 'build', 'wx_grumman', ['builder'], 2, { block: '_stairs', count: 5 }) }
+      ]
     }
   }
 })

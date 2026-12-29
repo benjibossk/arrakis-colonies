@@ -13,7 +13,7 @@ let count = 0
 const test = (name, fn) => { fn(); count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 4
-const MAIN = ['e4_journals', 'e4_order', 'e4_crossing', 'e4_friends'], FREE = ['e4_embassy', 'e4_goygoa', 'm4_nunepi', 'm4_anteac', 'm4_cult', 'n4_kobat', 'n4_museum', 'n4_seep', 'p4_onn', 'p4_malky', 'q4_wood', 'q4_levy', 'r4_sareer', 'r4_siaynoq']
+const MAIN = ['e4_journals', 'e4_order', 'e4_crossing', 'e4_friends'], FREE = ['e4_embassy', 'e4_goygoa', 'm4_nunepi', 'm4_anteac', 'm4_cult', 'n4_kobat', 'n4_museum', 'n4_seep', 'p4_onn', 'p4_malky', 'q4_wood', 'q4_levy', 'r4_sareer', 'r4_siaynoq', 'wx_room']
 const OWN = { course: 'clean', chase: 'quick', ambush: 'clean', press: 'clean', dome: 'quick', gale: 'clean', survey: 'clean' }
 const ENDS = { hide: 'e4_bridge', oath: 'e4_guard' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
@@ -138,7 +138,7 @@ test('turns: every flag exists, has its text, and changes a real step', () => {
       const [op, way] = t.when.split('.')
       // a choice made earlier in the story, never a later one
       // share.<role>: a group served in this very mission (dune_story_n0.js), told on the spot
-      if (op == 'spy') assert.ok(['guards', 'road', 'stores'].indexOf(way) >= 0 && X.OPS[id].ways[w][0].kind == 'spy', id + ' ' + t.when) // the camp watched first (dune_story_p0.js)
+      if (op == 'spy') assert.ok(['guards', 'road', 'stores'].indexOf(way) >= 0 && X.OPS[id].ways[w].findIndex(s => s.kind == 'spy') >= 0 && X.OPS[id].ways[w].findIndex(s => s.kind == 'spy') < base.indexOf(t.at || t.before), id + ' ' + t.when) // the camp watched before the step it changes (dune_story_p0.js)
       else if (OWN[op]) assert.ok(way == OWN[op] && X.OPS[id].ways[w][0].kind == op, id + ' ' + t.when) // the act just played (dune_story_q0.js, dune_story_r0.js)
       else if (op == 'share') assert.ok(['smiths', 'bearers', 'scouts'].indexOf(way) >= 0 && X.OPS[id].ways[w].some(x => x.kind == 'share'), id + ' ' + t.when)
       else if (FLAGS.indexOf(t.when) < 0) assert.ok(MAIN.indexOf(op) >= 0 && X.OPS[op].ways[way] && (MAIN.indexOf(id) < 0 || MAIN.indexOf(op) < MAIN.indexOf(id)), id + ' ' + t.when)
@@ -149,7 +149,7 @@ test('turns: every flag exists, has its text, and changes a real step', () => {
       assert.ok((op == 'share' || op == 'spy' || OWN[op] ? t.step.id == t.at : base.indexOf(t.step.id) < 0) && !own[t.step.id], 'a new step has its own name')
       own[t.step.id] = true
       assert.ok(texts['dune.op.' + id + '.step.' + t.step.id], id + ' ' + t.step.id)
-      ;[t.step.place, t.step.from].filter(Boolean).forEach(p => assert.ok(!X.OPS_PLACES[p] || X.OPS_PLACES[p].planet == 'arrakis', p))
+      ;[t.step.place, t.step.from].filter(Boolean).forEach(p => assert.ok(!X.OPS_PLACES[p] || X.OPS_PLACES[p].planet == (id == 'wx_room' ? 'giedi' : 'arrakis'), p))
       if (['clear', 'hold', 'calm'].indexOf(t.step.kind) >= 0) assert.ok(t.step.troops.length && t.step.guards)
     })
   }))
@@ -175,9 +175,9 @@ test('any set of flags leaves a mission that can be played, with the four tastes
   assert.strictEqual(X.opsSteps({ id: 'e4_order', way: 'copy' }), X.OPS.e4_order.ways.copy)
 })
 
-// the third lot (m4_) goes to the Far Worlds on purpose, and the engine asks for travel there
+// the third lot (m4_) goes to the Far Worlds on purpose, wx_room to Giedi Prime, and the engine asks for travel there
 test('the story and its free missions stay on Arrakis', () => {
-  mine.filter(id => id.indexOf('m4_') != 0).forEach(id => ways(id).forEach(w => X.OPS[id].ways[w].forEach(s => [s.place, s.from].filter(Boolean).forEach(p =>
+  mine.filter(id => id.indexOf('m4_') != 0 && id != 'wx_room').forEach(id => ways(id).forEach(w => X.OPS[id].ways[w].forEach(s => [s.place, s.from].filter(Boolean).forEach(p =>
     assert.ok(!X.OPS_PLACES[p] || X.OPS_PLACES[p].planet == 'arrakis', id + ' ' + p)))))
 })
 
