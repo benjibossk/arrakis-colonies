@@ -470,7 +470,7 @@ eight sites, the museum halls and the looters wait for the measure in play. The 
 | Kaitain | `scenery/formal_garden_2` | Five banners to put in the order that written clues give. Three tries |
 | Salusa Secundus | `scenery/prison_ruin_1` | A board of neighbour counts: mark the four caches. Three tries |
 
-- **Looters.** After two minutes of work on a file (here or on Arrakis) a rival crew comes: one to four men in relief, after the number of players. `/dune_dig_rivals fight`, `decoy` (a brick, a clay ball and a brush; not twice running) or `share` (solari). Left without an answer, they help themselves and a sale pays half. Nobody comes in peaceful.
+- **Looters.** After two minutes of work on a file (here or on Arrakis) a rival crew comes: men in relief, two for a lone player and up to ten for eight. `/dune_dig_rivals fight`, `decoy` (a brick, a clay ball and a brush; not twice running) or `share` (solari). Left without an answer, they help themselves and a sale pays half. Nobody comes in peaceful.
 - **Halls of the museum.** `/dune_museum claim` gives named pottery sherds for the files already closed. Hang all those of one world in item frames under a roof and run `/dune_museum` there: a short story, and one gift for 20 minutes (luck, dolphin's grace, haste, hero of the village or resistance). Gifts do not add up; nothing is taken.
 
 ---
