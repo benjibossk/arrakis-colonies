@@ -283,6 +283,12 @@ test('the guides: they follow, wait, die, and go for good', () => {
   assert(men().every(e => /dune_creatures:fremen/.test(e.type) && e.order == 'follow'))
   t.at(p, 1300, 1000); seconds(t.w, t.api, 3)
   assert(men().every(e => Math.hypot(e.x - p.x, e.z - p.z) < 32))
+  // left behind in an unloaded chunk, others take their place; the first ones do not double them when they come back
+  const lost = men()
+  lost.forEach(e => t.w.entities.splice(t.w.entities.indexOf(e), 1))
+  seconds(t.w, t.api, 2); assert.strictEqual(men().length, n)
+  lost.forEach(e => t.w.entities.push(e))
+  seconds(t.w, t.api, 2); assert.strictEqual(men().length, n, 'the guides are doubled')
   // away from Arrakis, dead or gone: the time stops and nobody stays in the world
   const left = m().left
   p.dim = 'dune:caladan'; seconds(t.w, t.api, 5)

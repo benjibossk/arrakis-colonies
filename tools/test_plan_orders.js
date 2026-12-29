@@ -219,6 +219,16 @@ function drillEnds() {
   assert(t.api.g.pordMem['id-ann'].spots[1].taken && !t.said('pord.drill.won'), 'the wave has just come')
   t.go(5)
   assert(!t.said('pord.drill.won'), 'the wave stands')
+  // one who has arrived and sees nobody walks on to the nearest man, and is told once; one who fights is left alone
+  const wave = t.group('drill-w40').theirs, prey = t.group('drill-A').ours[0], asked = wave.map(en => en.told || 0)
+  wave.forEach(en => { Object.assign(en, { x: prey.x + 20, z: prey.z, order: 'hold' }) })
+  wave[1].target = prey
+  wave[2].x = prey.x + 5
+  t.go(1)
+  assert(wave[0].order == 'march' && Math.hypot(wave[0].to.x - prey.x, wave[0].to.z - prey.z) < 20, 'the wave stands idle')
+  assert(wave[1].order == 'hold' && wave[2].order == 'hold', 'a man who fights is turned away')
+  t.go(3)
+  assert.strictEqual((wave[0].told || 0) - asked[0], 1, 'the order comes every second')
   t.slay('drill-w40')
   t.go(2)
   assert(t.said('pord.drill.won'))
@@ -398,8 +408,10 @@ const DEFECTS = [
   ['a group does two steps at once', 'dune_plan_orders_engine.js', 'fired.push([g, step])', "fired.push([g, step])\n    if (step.when == 'start' && pordNext(plan, run, g)) fired.push([g, plan.groups[g][run.at[g]++]])"],
   ['left and right are swapped', 'dune_plan_orders_engine.js', 'x: Math.round(from.x + fx * u - fz * v)', 'x: Math.round(from.x + fx * u + fz * v)'],
   ['waves are not waited for', 'dune_plan_orders_engine.js', 'if (!pending && spots', 'if (spots'],
-  ['the men of a wave are forgotten', 'dune_plan_orders.js', 'coming += fieldGroup(ix, key).theirs.length', 'coming += 0'],
+  ['the men of a wave are forgotten', 'dune_plan_orders.js', 'coming += wave.length', 'coming += 0'],
   ['a wave is forgotten the second it comes', 'dune_plan_orders.js', "'march', '')) coming++", "'march', '')) coming += 0"],
+  ['a wave stands idle at its place', 'dune_plan_orders.js', 'wave.forEach(en => pordHunt(s, en, men))', ''],
+  ['a wave is ordered every second', 'dune_plan_orders.js', "String(en.frontOrderName()) != 'hold' || ", ''],
   ['anyone opens it', 'dune_plan_orders.js', "C.literal('on').requires(op)", "C.literal('on')"],
   ['closing leaves the field full', 'dune_plan_orders.js', 'if (!open) Object.keys(pordMem).forEach(id => pordEnd(s, id))', ''],
   ['an exercise leaves its soldiers', 'dune_plan_orders.js', "if (now.kind == 'drill') pordDismiss(s)", ''],

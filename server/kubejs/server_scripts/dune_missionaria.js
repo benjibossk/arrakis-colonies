@@ -270,6 +270,7 @@ function mprSecond(s, ix) {
       g.left = 0
       return
     }
+    men.ours.splice(g.n).forEach(en => en.discard())   // men of an unloaded chunk who came back after others took their place
     for (let n = men.ours.length; n < g.n; n++) {
       if (!fieldSummon(s, ix, key, n % 2 ? 'fremen_rifleman' : 'fremen_warrior', 'ours', { x: p.x, z: p.z }, { x: p.x, z: p.z }, 'follow', fieldUuid(p), `,CustomName:'{"translate":"dune.gue.fedaykin"}'`)) break
     }
