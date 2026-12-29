@@ -127,6 +127,13 @@ public final class Essai {
         for (int i = 0; i < 300 && vit; i++) vit = VirevoltantPhysique.avancer(b, EST, true, b.x, b.z + 20, barriere);
         verifie(!vit && b.x < 6, "obstacle: a fence stops it");
 
+        b = neuf(0, 8);
+        b.y = 1.5;
+        b.alpha = 1;
+        VirevoltantPhysique.arreter(b);
+        for (int i = 0; i < 15; i++) VirevoltantPhysique.avancer(b, EST, false, b.x, b.z + 20, colonnes(plat));
+        verifie(b.y == 0 && b.x == 0.5, "obstacle: stopped in mid air, it drops to the ground");
+
         b = neuf(0, 4);
         Relief falaise = (x, z) -> x >= 6 ? -40 : 0;
         boolean[] r = rouler(b, falaise, 400, false);

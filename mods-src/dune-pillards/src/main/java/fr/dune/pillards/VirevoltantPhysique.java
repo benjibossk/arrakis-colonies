@@ -112,7 +112,13 @@ final class VirevoltantPhysique {
         } else {
             b.alpha = Math.min(1f, b.alpha + FONDU_ENTREE);
         }
-        if (b.arrete) return true;
+        if (b.arrete) {                      // stopped in mid hop: it drops while fading
+            if (b.y > b.sol) {
+                b.vy = Math.max(-CHUTE_MAX, b.vy - PESANTEUR);
+                b.y = Math.max(b.sol, b.y + b.vy);
+            }
+            return true;
+        }
 
         double but = ventVitesse(tempete) * b.allure * (1 + 0.25 * Math.sin(b.age * 0.07 + b.phase));
         b.vx += (Math.sin(angle) * but - b.vx) * 0.08;
