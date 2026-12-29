@@ -81,8 +81,8 @@ Object.assign(OPS, {
       front: [
         opsStep('yard', 'press', 'wx_grumman', ['fighter', 'explorer'], 6, { troops: M3_THIEVES, guards: 4, friends: 'atreides_trooper' }),
         opsStep('master', 'bout', 'wx_grumman', ['fighter'], 5, { troops: ['brigand'] }),
-        opsStep('wounded', 'give', 'wx_grumman', ['colony'], 4, { items: [[OPS_WATER, 12], [OPS_BREAD, 12]] }),
-        opsStep('gate', 'build', 'wx_grumman', ['builder'], 3, { block: '_wall', count: 14 })
+        opsStep('gate', 'build', 'wx_grumman', ['builder'], 3, { block: '_wall', count: 14 }),
+        opsStep('wounded', 'give', 'wx_grumman', ['colony'], 4, { items: [[OPS_WATER, 12], [OPS_BREAD, 12]] })
       ],
       night: [
         opsStep('sentries', 'spy', 'wx_grumman', ['explorer', 'fighter'], 5, { ambush: 3, troops: M3_THIEVES }),
