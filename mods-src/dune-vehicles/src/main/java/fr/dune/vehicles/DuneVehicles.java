@@ -80,9 +80,11 @@ public final class DuneVehicles {
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         TABS.register(modBus);
-        // Fired before the player is saved: soldiers of a sled stay in the world instead of leaving with them.
+        // Fired before the player is saved: when the pilot leaves, the soldiers stay in the world.
+        // A player who only rides along leaves the crew aboard.
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
-            if (event.getEntity().getVehicle() instanceof VehicleEntity vehicle && vehicle.kind().floats()) {
+            if (event.getEntity().getVehicle() instanceof VehicleEntity vehicle && vehicle.kind().floats()
+                    && vehicle.getFirstPassenger() == event.getEntity()) {
                 vehicle.unloadCrew();
             }
         });

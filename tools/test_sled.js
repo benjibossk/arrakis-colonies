@@ -79,7 +79,7 @@ test('soldiers get off when the pilot goes, dies, leaves or changes world', () =
   assert.ok(/pilotLeaves && !level\(\)\.isClientSide\) \{\s*unloadCrew\(\)/.test(entity))
   assert.ok(entity.includes('!driver.isAlive() || driver.level() != level()'))
   assert.ok(/kind\.floats\(\) && isVehicle\(\)\) \{\s*unloadCrew\(\)/.test(entity))
-  assert.ok(/PlayerLoggedOutEvent[\s\S]{0,200}unloadCrew\(\)/.test(mainClass))
+  assert.ok(/PlayerLoggedOutEvent[\s\S]{0,300}getFirstPassenger\(\) == event\.getEntity\(\)\) \{\s*vehicle\.unloadCrew\(\)/.test(mainClass), 'only the pilot takes the crew off')
   assert.ok(entity.includes('ejectPassengers();'))
 })
 test('the search for followers is short, around the sled, and only after a pilot takes the controls', () => {
