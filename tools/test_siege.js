@@ -87,7 +87,7 @@ if (!only) {
 }
 
 // ---------- the game ----------
-const FILES = ['dune_field.js', 'dune_front.js', 'dune_front_engine.js', 'dune_siege.js', 'dune_siege_engine.js', 'dune_siege_field.js', 'dune_siege_more.js', 'dune_fort.js', 'dune_fort_engine.js']
+const FILES = ['dune_field.js', 'dune_front.js', 'dune_front_engine.js', 'dune_siege.js', 'dune_siege_engine.js', 'dune_siege_field.js', 'dune_siege_more.js', 'dune_siege_hold.js', 'dune_siege_wiles.js', 'dune_fort.js', 'dune_fort_engine.js']
 const NAMES = ['sgeMem', 'sgeLoad', 'sgeRent', 'sgePost', 'sgeUnpost', 'sgeCall', 'sgeLeave', 'sgeRead', 'sgeCard', 'sgeRobot', 'sgeStop', 'sgeCheck', 'sgeStore', 'sgeHolds', 'frontColonies', 'fieldPay']
 const OPS = (() => {
   const code = read('dune_ops.js').replace(/\r/g, '')
