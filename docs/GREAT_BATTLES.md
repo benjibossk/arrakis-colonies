@@ -42,5 +42,15 @@ solari by what was saved. Orders are those of the other battles (`/dune_fall ord
 - `/dune_rakis` (card), `start`, `join`, `leave`
 - operator: `on`, `off`, `test`, `skip`, `clean` (skip and clean never touch a battle of Arrakeen)
 
-No scenery of its own yet. Rules: `dune_rakis_engine.js`; game side: `dune_rakis.js`;
-checks: `node tools/test_rakis_engine.js`, `node tools/test_rakis.js`.
+Scenery, set one piece a second and taken away with the battle: behind the lines, the sand the worm is hauled from,
+ringed by water, with its cradle and haul lines (the worm itself is only particles); three launch aprons to the north,
+a transport on each, which is gone when its ship lifts (it stays if the field was lost); the no-ship to the east, gone
+with the worm if it is aboard. The transports are our own ship models with nothing to open or take.
+
+The same lot adds decor to the Naraj rescue (`d2_naraj`): rims of thrown earth around the point of the search and a
+wounded ward beside the camp, set only in the air and removed with the mission (`dune_x6_decor.js`).
+
+Rules: `dune_rakis_engine.js`; game side: `dune_rakis.js`, `dune_rakis_decor.js` (ships:
+`tools/gen_rakis_decor_ships.py`);
+checks: `node tools/test_rakis_engine.js`, `node tools/test_rakis.js`,
+`node tools/test_rakis_decor.js`.

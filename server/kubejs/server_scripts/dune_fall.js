@@ -21,7 +21,7 @@ const FALL_BUILD = {
   r: []
 }
 const FALL_SIZE = { spaceport: [55, 16, 55], crusher: [33, 17, 33], imperial_flagship: [47, 43, 55], sietch_tabr: [68, 44, 83],
-  block_harkonnen_transport: [15, 11, 38], block_frigate_harkonnen: [43, 23, 46], block_frigate_corrino: [23, 28, 60] }
+  block_harkonnen_transport: [15, 11, 38], block_frigate_harkonnen: [43, 23, 46], rakis_apron_transport: [25, 18, 41], rakis_apron_noship: [41, 18, 29], block_frigate_corrino: [23, 28, 60] }
 // the frigate of the bombing hangs in the air (no new gunship is built)
 const FALL_HIGH = { block_frigate_harkonnen: 30 }
 const FALL_JACKS = [[-6, 5], [0, 5], [6, 5]], FALL_RUBBLE = [[-48, -52], [0, -52], [48, -52]]
@@ -59,6 +59,7 @@ const fallClosest = (b, x) => [0, 1, 2].filter(k => !b.sectors[k].lost).sort((k,
 // Every chunk, one command each: forced only while a battle or its clearing goes on
 function fallForce(s, add) {
   for (let cx = -5; cx <= 4; cx++) for (let cz = -9; cz <= 8; cz++) fallDo(s, `forceload ${add ? 'add' : 'remove'} ${cx * 16} ${cz * 16}`)
+  if (typeof rkdForce == 'function') rkdForce(s, add)
 }
 // a box to empty, cut in slices that /fill accepts
 function fallSlices(box) {
@@ -562,6 +563,8 @@ function fallSecondGame(s) {
   fallLane(s, x)
   fallBlast(s, x)
   fallEvents(s, x, fallSecond(b))
+  // the ground behind the lines of Rakis (dune_rakis_decor.js)
+  if (run.ch == 'r' && !b.result && typeof rkdSecond == 'function') rkdSecond(s, x)
   // the shields fall, then fire from above
   if (run.ch == 'a' && b.t < 180 && b.t % 20 == 0) fallSalvo(s, x, 0)
   if (fallStorm(b)) fallDust(s, here)

@@ -369,6 +369,8 @@ function opsPrepare(s, run, players) {
     let where = run.places[marks.from || marks.place]
     if (awake(where)) opsCaches(s, run, marks, where)
   }
+  // the ground of a mission that dresses it (dune_x6_decor.js)
+  if (typeof x6Decor == 'function') x6Decor(s, run, players)
   if (awake(at)) {
     if (step.place == 'cave' || step.place == 'watch' || step.place.indexOf('halt') == 0 || (OPS_PLACES[step.place] && !OPS_PLACES[step.place].find)) opsLantern(s, run, at)
     if (step.scene) opsScene(s, run, at, step.scene)
