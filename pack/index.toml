@@ -17945,6 +17945,10 @@ file = "kubejs/data/dune/tags/worldgen/structure/thopter_landing.json"
 hash = "c4ec88aa67630ba6a02206e4a5261533b9c2b5b433251a251e1732e90012d770"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/tleilax_lab.json"
+hash = "57ec34ddedcad78a1b9b2ed4294753a788389cfe59e3718d134ce71280198d1e"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/troop_carrier.json"
 hash = "215b51059ad0a3b65291198b288da7b1ae5ccc281962c2d29a2e9cba23ed68db"
 
