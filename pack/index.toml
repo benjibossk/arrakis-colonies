@@ -19421,6 +19421,10 @@ file = "kubejs/server_scripts/dune_domes.js"
 hash = "1bdcf7199a706f4e3761086527e2aff35fd56737598f1b45e8408082be7d0fc4"
 
 [[files]]
+file = "kubejs/server_scripts/dune_doors.js"
+hash = "05855a698d89d06b3f5e87e72c213455bf2e5ffe5133db71e1c15bef0a45b50d"
+
+[[files]]
 file = "kubejs/server_scripts/dune_dry.js"
 hash = "d307230210d0365ae11019cfd82dbc88c1d340e7815c6425f210c5174a5959e3"
 
