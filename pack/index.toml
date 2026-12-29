@@ -19254,7 +19254,7 @@ hash = "13cf5be236678e048fd9ce160fb276f646741d89b9ad36c129335406f0a6c0f2"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lostsietch.js"
-hash = "ae95b043af44cc631230cfbffd26876373c94ad6629ac3b451264b39cb6c347d"
+hash = "dc7c04e8c99f265dec31a56743e6ce3b3bd31ad71b5a14ac8129d0c8b5eca6a5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lostsietch_engine.js"
