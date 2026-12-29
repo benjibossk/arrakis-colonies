@@ -164,8 +164,8 @@ final class Messages {
             conversation(GATHERED).forEach(entry -> show(minecraft, entry));
             GATHERED.clear();
         }
-        if (minecraft.screen instanceof OathScreen || minecraft.screen instanceof JournalScreen || minecraft.screen instanceof TalkScreen) {
-            return; // nothing is drawn with a window of the pack open: what is said waits
+        if (minecraft.screen instanceof OathScreen || minecraft.screen instanceof JournalScreen) {
+            return; // nothing is drawn behind them: what is said waits
         }
         // the next window: once the player is free, and not while the answer to what they just said is on its way
         if (later != null && minecraft.screen == null && now - spoke >= JUST_NOW && safe(minecraft)) {
@@ -198,12 +198,11 @@ final class Messages {
     }
 
     /**
-     * A window that is neither the chat nor one of the pack (a building tool, an inventory): the cards
-     * would be drawn over it, so they wait, without ageing. Dangers are still shown.
+     * A window other than the chat (a dialog, a building tool, an inventory): the cards would be drawn
+     * over it, so they wait, without ageing. Dangers are still shown.
      */
     private static boolean covered(Minecraft minecraft) {
-        return minecraft.screen != null && !(minecraft.screen instanceof ChatScreen || minecraft.screen instanceof TalkScreen
-                || minecraft.screen instanceof JournalScreen || minecraft.screen instanceof OathScreen);
+        return minecraft.screen != null && !(minecraft.screen instanceof ChatScreen || minecraft.screen instanceof JournalScreen || minecraft.screen instanceof OathScreen);
     }
 
     /** After a click on somebody, a menu sent line by line is one window, whatever its lines talk about. */
@@ -262,8 +261,24 @@ final class Messages {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.options.hideGui || minecraft.screen instanceof OathScreen || minecraft.screen instanceof JournalScreen
                 || minecraft.screen instanceof TalkScreen) {
+            return; // a dialog draws the dangers itself, over its own panel
+        }
+        draw(minecraft, g, partial);
+    }
+
+    /** The dangers over a dialog: a worm does not wait for the end of a talk. */
+    static void dangers(GuiGraphics g, float partial) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.options.hideGui) {
             return;
         }
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        draw(minecraft, g, partial);
+        g.pose().popPose();
+    }
+
+    private static void draw(Minecraft minecraft, GuiGraphics g, float partial) {
         Font font = minecraft.font;
         int width = g.guiWidth(), height = g.guiHeight();
         if (!WARNINGS.isEmpty()) {

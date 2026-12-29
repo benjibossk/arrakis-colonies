@@ -118,6 +118,7 @@ final class TalkScreen extends Screen {
         if (hovered >= 0 && hovered < entry.answers().size()) {
             g.renderComponentHoverEffect(font, entry.answers().get(hovered).style(), mouseX, mouseY);
         }
+        Messages.dangers(g, partial);
     }
 
     private int[] box(int i) {
