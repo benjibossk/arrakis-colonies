@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "入港記録",
   "dune.bks.manifest.lore": "巨大輸送船の泊地、外板、水槽用のスパイス。最後の行は空白だ。",
   "dune.bks.blueprint.name": "イックスの図面",
-  "dune.bks.blueprint.lore": "プレス機、二枚扉の不可視の間、そして注記：両方を同時に開けるな。"
+  "dune.bks.blueprint.lore": "プレス機、二枚扉の不可視の間、そして注記：両方を同時に開けるな。",
+  "dune.gdm.cook": "配給の料理人",
+  "dune.gdm.builder": "配給の監督",
+  "dune.gdm.smelter": "精錬工",
+  "dune.gdm.concretemixer": "コンクリート工"
 }

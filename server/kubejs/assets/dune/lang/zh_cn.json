@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "停泊清单",
   "dune.bks.manifest.lore": "巨型运输舰的泊位、舰壳板、水箱用的香料。最后几行是空白的。",
   "dune.bks.blueprint.name": "伊克斯图纸",
-  "dune.bks.blueprint.lore": "一台压机，一间双门的无形密室，还有一句话：切勿同时打开两扇门。"
+  "dune.bks.blueprint.lore": "一台压机，一间双门的无形密室，还有一句话：切勿同时打开两扇门。",
+  "dune.gdm.cook": "口粮厨子",
+  "dune.gdm.builder": "口粮监工",
+  "dune.gdm.smelter": "冶炼工",
+  "dune.gdm.concretemixer": "混凝土工"
 }
