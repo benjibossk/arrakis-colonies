@@ -2,8 +2,8 @@
 // Rules in dune_whisper_engine.js; yard, household, judgement and hunt are those of dune_case.js. Text keys 'wsp.'.
 // Campaigns 5 to 7, offered to who has won the first one. Uses the store of dune_case.js (+ st.met: the moves met).
 
-// from the corner of the yard: five stones, then the sign
-const WSP_SPOTS = [[3, 12], [6, 12], [9, 12], [12, 12], [15, 12], [9, 5]]
+// from the corner of the yard: five stones, then the sign. Never [9, 5]: the yard is laid round the player, who stands there
+const WSP_SPOTS = [[3, 12], [6, 12], [9, 12], [12, 12], [15, 12], [12, 6]]
 const WSP_STONE = 'minecraft:chiseled_sandstone', WSP_SIGN = 'minecraft:cartography_table'
 
 function wspIsRun(st, run) { return !!run && !run.hunt && caseSecond(st.camps[run.owner].seed) }
@@ -97,7 +97,7 @@ function wspShow(s, p, st, run) {
   } else if (puz.move == 'water') {
     puz.sluices.forEach((feeds, i) => {
       let line = TR('wsp.water.sluice', String(i + 1)).color('white')
-      feeds.forEach(c => { line = line.append(' ').append(TR('wsp.water.channel.' + c)) })
+      feeds.forEach((c, n) => { line = line.append(n ? ', ' : ' ').append(TR('wsp.water.channel.' + c)) })
       p.tell(line)
     })
     p.tell(TR('wsp.water.mark', String(puz.mark[0]), String(puz.mark[1]), String(puz.mark[2])).color('gray'))

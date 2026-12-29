@@ -9219,6 +9219,7 @@
   "dune.case.reset": "All cases are forgotten.",
   "dune.case.no.closed": "The cases are closed for now.",
   "dune.case.no.era": "Your House is not yet far enough in the story for this campaign.",
+  "dune.case.no.peaceful": "The world is set to Peaceful: the captain cannot stand there. Raise the difficulty, then strike.",
   "dune.case.no.far": "Too far away.",
   "dune.case.no.ground": "There is no open, level sand here, nobody's ground, for the yard.",
   "dune.case.no.guard": "That guard cannot be set.",

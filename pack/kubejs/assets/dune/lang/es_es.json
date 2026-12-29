@@ -9219,6 +9219,7 @@
   "dune.case.reset": "Todos los casos se han olvidado.",
   "dune.case.no.closed": "Los casos están cerrados por ahora.",
   "dune.case.no.era": "Tu Casa aún no ha avanzado bastante en la historia para esta campaña.",
+  "dune.case.no.peaceful": "El mundo está en modo Pacífico: el capitán no puede aparecer. Subid la dificultad y luego atacad.",
   "dune.case.no.far": "Demasiado lejos.",
   "dune.case.no.ground": "No hay aquí arena despejada, llana y sin dueño para el patio.",
   "dune.case.no.guard": "Esa guardia no puede ponerse.",

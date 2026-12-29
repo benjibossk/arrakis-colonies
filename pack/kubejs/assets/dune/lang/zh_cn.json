@@ -9219,6 +9219,7 @@
   "dune.case.reset": "所有案件已被抹去。",
   "dune.case.no.closed": "案件目前尚未开放。",
   "dune.case.no.era": "你的家族在故事中的进展还不足以开启这场战役。",
+  "dune.case.no.peaceful": "世界处于和平难度：队长无法现身。请先提高难度，再突袭。",
   "dune.case.no.far": "距离太远。",
   "dune.case.no.ground": "这里没有开阔、平坦、无主的沙地可设庭院。",
   "dune.case.no.guard": "无法布置这项防备。",

@@ -9219,6 +9219,7 @@
   "dune.case.reset": "Alle Fälle sind vergessen.",
   "dune.case.no.closed": "Die Fälle sind zurzeit geschlossen.",
   "dune.case.no.era": "Euer Haus ist in der Geschichte noch nicht weit genug für diese Kampagne.",
+  "dune.case.no.peaceful": "Die Welt steht auf Friedlich: Der Hauptmann kann dort nicht erscheinen. Erhöht die Schwierigkeit und schlagt dann zu.",
   "dune.case.no.far": "Zu weit weg.",
   "dune.case.no.ground": "Hier ist kein freier, ebener, herrenloser Sand für den Hof.",
   "dune.case.no.guard": "Diese Wache kann nicht gestellt werden.",
