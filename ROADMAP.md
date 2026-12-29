@@ -87,7 +87,7 @@ Legend: [x] done and verified in game, [~] done but to be verified or incomplete
 ### Sharing (GitHub / CurseForge)
 - [~] Preparation repository D:\Dev\dune-modpack-github: cleaned copy, README (EN/FR), CONTRIBUTING, AI guide (ai/ folder), visuals in progress
 - [x] RCON password in an environment variable (DUNE_RCON_PASSWORD) in tools/
-- [ ] Replace the 5 pillager textures derived from MineColonies (ARR) and 4 Minecraft villager textures
+- [x] Replace the 5 pillager textures derived from MineColonies (ARR) and 4 Minecraft villager textures (all redrawn; compared with the originals on 2026-12-29, no copied texture found)
 - [x] Film images in lore/: none in the repository or its history, only text sheets. Keep it that way
 - [x] 363 Space Wars/Fortress plans: none in the repository or its history, and no structure we ship comes from them ([docs/STRUCTURE_SOURCES.md](docs/STRUCTURE_SOURCES.md)). Their licence was not checked: do not import one before it is
 - [ ] User decisions: neutral project name, licences (GPL-3.0 code, CC BY-SA 4.0 assets), contact, online-mode/whitelist, sandworm (GPL-3.0 fork)
@@ -99,7 +99,7 @@ Legend: [x] done and verified in game, [~] done but to be verified or incomplete
 - [ ] Rewrite PASSATION.md (outdated: says "never launched" and "nothing coded for flags or weapons")
 
 - [x] Public repository published: https://github.com/benjibossk/arrakis-colonies (GPL-3.0 code, CC BY-SA 4.0 resources, neutral name Arrakis Colonies). Explicit call to real artists, designers and mappers: AI only saves time.
-- [ ] To do: change the real server's RCON password, redo the textures derived from MineColonies/Minecraft as originals, public URL for pack.toml, test on a clean machine, Blockbench skills (licence to check).
+- [ ] To do: change the real server's RCON password, public URL for pack.toml, test on a clean machine, Blockbench skills (licence to check).
 
 ### Sandworm (note of 2026-12-21)
 - [ ] Replace the sandworm 3D model. The worm is now our own GPL-3.0 fork of "Desert Behemoths: Sandworms!" (`mods-src/dune-worms`), still with the original model: a new one replaces its geo, texture and animation files and keeps the bone names, see [docs/3d-mobs-pipeline.md](docs/3d-mobs-pipeline.md). Compare in game (side-by-side screenshots) before deciding.

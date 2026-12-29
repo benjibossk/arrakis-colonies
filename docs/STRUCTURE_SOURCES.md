@@ -50,7 +50,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 ## What this does not cover
 
 - Plans or images kept on someone's computer. Their licence has not been checked.
-- Textures. The ones derived from MineColonies or Minecraft are a separate roadmap item.
+- Textures. The ones first derived from MineColonies or Minecraft have been redrawn.
 - Buildings that come with other mods, which keep their own licence.
 
 ## Adding a structure

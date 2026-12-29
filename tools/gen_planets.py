@@ -245,19 +245,19 @@ SCENERY = {
 
 # ---------- biomes: air and plants ----------
 AIR = {  # effects changed: sky, fog, grass, foliage, water; particle (options, probability)
-    'erg': dict(sky_color=0xE3BF8C, fog_color=0xD8B584, particle=({'type': 'falling_dust', 'block_state': {'Name': 'minecraft:sand'}}, .0012)),
-    'deep_desert': dict(sky_color=0xE0B47C, fog_color=0xD4AA74, particle=({'type': 'falling_dust', 'block_state': {'Name': 'minecraft:sand'}}, .0018)),
+    'erg': dict(sky_color=0xDECBAE, fog_color=0xD6BC96, particle=({'type': 'falling_dust', 'block_state': {'Name': 'minecraft:sand'}}, .0012)),
+    'deep_desert': dict(sky_color=0xDBC3A0, fog_color=0xD0B28A, particle=({'type': 'falling_dust', 'block_state': {'Name': 'minecraft:sand'}}, .0018)),
     'shield_wall': dict(sky_color=0xDDBB90, fog_color=0xCDAE86),
     'salt_flats': dict(sky_color=0xEDE0C8, fog_color=0xEFE4D2),
     'polar_cap': dict(particle=({'type': 'snowflake'}, .003)),
-    **{f'caladan_{b}': dict(grass_color=0x5C8449, foliage_color=0x426E3E, sky_color=0x94A9BB, fog_color=0xB4C2C9) for b in ('coast', 'forest', 'highlands', 'ocean', 'deep_ocean')},
+    **{f'caladan_{b}': dict(grass_color=0x5C6B45, foliage_color=0x46573A, sky_color=0x8F9CA6, fog_color=0xA3ABAF) for b in ('coast', 'forest', 'highlands', 'ocean', 'deep_ocean')},
     'giedi_industrial': dict(sky_color=0x44474A, fog_color=0x36393B, particle=({'type': 'ash'}, .02)),
     'giedi_wastes': dict(sky_color=0x505356, fog_color=0x424547, particle=({'type': 'white_ash'}, .012)),
     'giedi_crags': dict(sky_color=0x4A4D50, fog_color=0x3A3D40, particle=({'type': 'ash'}, .008)),
     **{f'salusa_{b}': dict(sky_color=0x6F7473, fog_color=0x7C7F7A, grass_color=0x5E5A3E, foliage_color=0x54503A, particle=({'type': 'rain'}, .02)) for b in ('barrens', 'scars', 'ridges')},
     **{f'wallach_{b}': dict(sky_color=0x9FB0BC, fog_color=0xB3BEC4, grass_color=0x6C7048, foliage_color=0x5A6040) for b in ('flats', 'moors', 'cliffs')},
     # low cloud and cold blue rain, seen on every picture of the assault
-    **{f'enfeil_{b}': dict(sky_color=0x6D8BB6, fog_color=0x8FA3B4, water_color=0x3B5173, water_fog_color=0x0A1627, grass_color=0x4E583B, foliage_color=0x485237, particle=({'type': 'white_ash'}, .04)) for b in ('plain', 'shore', 'flats', 'sea', 'cape')},
+    **{f'enfeil_{b}': dict(sky_color=0x767784, fog_color=0x848E93, water_color=0x46525C, water_fog_color=0x0A1627, grass_color=0x4E583B, foliage_color=0x485237, particle=({'type': 'white_ash'}, .04)) for b in ('plain', 'shore', 'flats', 'sea', 'cape')},
     'kaitain_gardens': dict(particle=({'type': 'cherry_leaves'}, .0006)),
 }
 DROP = {'forest_rock', 'spring_lava', 'patch_dead_bush', 'patch_pumpkin', 'patch_grass_badlands'}

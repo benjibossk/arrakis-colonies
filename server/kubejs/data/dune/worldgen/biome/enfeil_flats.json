@@ -3,9 +3,9 @@
  "temperature": 0.4,
  "downfall": 0.8,
  "effects": {
-  "sky_color": 7179190,
-  "fog_color": 9413556,
-  "water_color": 3887475,
+  "sky_color": 7763844,
+  "fog_color": 8687251,
+  "water_color": 4608604,
   "water_fog_color": 661031,
   "mood_sound": {
    "block_search_extent": 8,
