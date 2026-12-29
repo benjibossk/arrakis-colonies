@@ -30,10 +30,11 @@ test('no loop pays: vine under its cost by order, thread sold nowhere for as muc
   assert(E.SLH.vine.pay / E.SLH.vine.n < src.cost / 16, 'vine by order would be sold with a gain')
   // thread bought here at its best price, sold again: no script buys thread or reels from a player
   const sellers = fs.readdirSync(path.join(kjs, 'server_scripts')).filter(f => !/^dune_(industry|salusafolk)/.test(f) && /ind_(thread|reel)\b/.test(script(f)))
-  // the alarm wire and the Ixian dealer only take reels as a price, never against solari
-  assert.deepStrictEqual(sellers.sort(), ['dune_assassins.js', 'dune_ixian_engine.js'], 'thread is named elsewhere: look whether it is bought back')
+  // the alarm wire and the Ixian dealer only take reels as a price, never against solari; a snare is made of one, and nobody buys a snare
+  assert.deepStrictEqual(sellers.sort(), ['dune_assassins.js', 'dune_handarms_recipes.js', 'dune_ixian_engine.js'], 'thread is named elsewhere: look whether it is bought back')
   sellers.forEach(f => assert.strictEqual((script(f).match(/ind_(thread|reel)\b/g) || []).length, 1, f))
   assert(/dvTake\(p, ASN_REEL, ASN_REELS\)/.test(script('dune_assassins.js')) && !/(give|Item\.of)\([^)]*ASN_REEL/.test(script('dune_assassins.js')))
+  assert(/shapeless\('4x dune:shigawire_snare', \['dune:ind_reel'/.test(script('dune_handarms_recipes.js')))
   const I = new Function(script('dune_ixian_engine.js') + ';return { IXN_VALUE, ixnCost, ixnOwnCost }')()
   Object.keys(I.IXN_VALUE).forEach(k => {
     const own = I.ixnOwnCost(k, false, () => 9999)
