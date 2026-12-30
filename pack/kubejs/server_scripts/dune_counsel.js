@@ -38,6 +38,7 @@ const CSL_PAGES = {
     ['dune_tactics', 'pord.title', 'gold', s => pordOpen(s)],
     ['dune_supply', 'sup.title', 'gold', s => supOn(s)],
     ['dune_appuis', 'csl.go.appuis', 'gold', s => apuOn(s)],
+    ['dune_banner', 'bnr.title', 'gold', s => bnrOn(s)],
     ['dune_wargoods', 'wg_title', 'gold']
   ],
   town: [
@@ -56,6 +57,7 @@ const CSL_PAGES = {
     ['dune_freight', 'cld.card', 'aqua', s => cldLoadState(s).open],
     ['dune_giedi', 'gdi.title', 'aqua', s => gdiLoad(s).open || gdiLoad(s).active],
     ['dune_museum', 'csl.go.museum', 'aqua'],
+    ['dune_trophies', 'csl.go.trophies', 'aqua', s => thrOn(s)],
     ['dune_suk hire', 'csl.go.suk_hire', 'aqua', (s, p) => !wkpJson(s, 'wkp_suk')[String(p.uuid)] && wkpSukTrained(s, p)],
     ['dune_suk dismiss', 'csl.go.suk_dismiss', 'gray', (s, p) => !!wkpJson(s, 'wkp_suk')[String(p.uuid)]],
     ['dune_difficulty', 'csl.go.difficulty', 'gray']
