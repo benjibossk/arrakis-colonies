@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "シールドを穿孔中：%s%%",
   "dune.enfeil.pierced": "穿孔機が役目を終えた：%s / 3",
   "dune.enfeil.case.take": "%s がストーンバーナーを運んでいる。援護せよ！",
-  "dune.enfeil.case.lost": "ストーンバーナーが失われた。次のものが向かっている。",
+  "dune.enfeil.case.lost": "ストーンバーナーを運ぶ者がいない。運び手が戻らなければ、30秒後に次のものが届く。",
   "dune.enfeil.case.back": "新しいストーンバーナーが塹壕にある。",
   "dune.enfeil.case.hands": "ストーンバーナーを持ったままでは戦えません。",
   "dune.enfeil.arm": "起動まで：%s",

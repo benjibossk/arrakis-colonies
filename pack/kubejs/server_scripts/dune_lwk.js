@@ -13,7 +13,7 @@ const LWK_MISSION = 'e4_order'
 const LWK_MACHINE = ['create:flywheel', 'create:gearbox', 'create:mechanical_pump', 'create:encased_fan', 'create:andesite_casing']
 
 DUELS[LWK_KEY] = { name: 'dune.osc.who.master', color: 'gold', look: 'errants/tegveteran', blade: 'dune:lame_atreides',
-  hp: 60, hit: 5, armor: 6, bare: true, yields: 0.25 }
+  hp: 60, hit: 5, armor: 6, bare: true, yields: 0.25, spar: true }  // spar: nobody dies here, so the line of a duel to the death is not said
 
 const lwkAt = {}           // uuid -> { x, y, z, dim }: where the player last touched the machine
 

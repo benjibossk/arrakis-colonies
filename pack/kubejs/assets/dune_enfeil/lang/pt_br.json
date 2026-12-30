@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "Perfurando o escudo: %s%%",
   "dune.enfeil.pierced": "Um perfurador terminou: %s de 3",
   "dune.enfeil.case.take": "%s leva o queimador de pedra. Deem cobertura!",
-  "dune.enfeil.case.lost": "O queimador de pedra se perdeu. Outro está a caminho.",
+  "dune.enfeil.case.lost": "Ninguém leva o queimador de pedra. Se quem o levava não voltar, outro chega em 30 segundos.",
   "dune.enfeil.case.back": "Um novo queimador de pedra espera na trincheira.",
   "dune.enfeil.case.hands": "Você não pode lutar com o queimador de pedra nas mãos.",
   "dune.enfeil.arm": "Armando: %s",
