@@ -22206,7 +22206,7 @@ hash = "3c5b611f16dad4e06132579f0ec5ca02c5b468068d6b8347925b92cdef4c64b3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_paths.js"
-hash = "4b583fd2eb4ebadc5569d1a2656ae393d98ce81826a16940d0265c235630324c"
+hash = "c5d3793553703a37f71cd2ab8e4cbf9baf17b0d2c7c2049d6e3f71f62ec800c0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_paths_engine.js"
