@@ -406,6 +406,47 @@ def irulan(r):
     lr('right_arm', -3.3, -2.4, -2.3, 4.6, 6.4, 4.6, 'ir_perle'); lr('right_arm', -3.7, 3.8, -2.7, 5.4, 3, 5.4, 'ir_perle'); lr('right_arm', -4.1, 6.4, -3.1, 6, 2.4, 6.2, 'ir_perle', bord='k_or')
 GENS.update(shaddam=(shaddam, 'co', 'noble', 0, 0), irulan=(irulan, 'co', 'noble', 0, 1))
 
+# Chusuk and Ecaz (dune_chz.js): two craft people of our own, named in no book. Cuts from the board of the lot:
+# a dark tunic, a small cap and a leather apron for the luthier; a draped cloth and a pale apron for the envoy.
+MAT.update(cz_nuit='2b3040', cz_nuit2='1d212c', cz_cuir='8a5a32', cz_cuir2='5e3b20', cz_lin='b9a98c', cz_bois='6e4424', cz_fer='8e8f94',
+  ez_sauge='6f7a62', ez_sauge2='4e5844', ez_prune='5f3f4e', ez_prune2='432c38', ez_lin='c9bea4', ez_ocre='a3783c')
+P.update(cz=dict(a='cz_nuit', b='cz_cuir', c='cz_nuit2', m='cz_fer', s='cz_cuir2', l='lueur_o', t='cz_lin', p='peau_c', n='cz_bois'),
+  ez=dict(a='ez_sauge', b='ez_prune', c='ez_prune2', m='ez_ocre', s='ez_sauge2', l='lueur_b', t='ez_lin', p='peau_c', n='ez_ocre'))
+def chz_luthier(r):
+    p = P['cz']; tete(r, p, 'cz'); T.coupe(r, 0, 'cheveu')
+    # round cap, close to the head
+    r.b('head', -4.7, -9.3, -4.6, 9.4, 1.8, 9.4, p['c']); r.b('head', -3.6, -10, -3.6, 7.2, .9, 7.4, p['a'])
+    # standing collar, long dark tunic, rolled sleeves
+    r.b('body', -3.4, -1.5, -2.9, 6.8, 1.8, 5.8, p['c'])
+    r.b('body', -4.4, 0, -2.6, 8.8, 9, .6, p['a']); r.b('body', -4.4, 0, 2.1, 8.8, 9, .6, p['a'])
+    r.b('body', -4.6, 9, -3.5, 9.2, 1.4, 6.6, p['s'])
+    r.lr('right_leg', -2.6, 0, -2.6, 5.2, 4.6, 5.2, p['a'], bord=p['c'])
+    r.lr('right_arm', -3.6, -2.3, -2.6, 5.2, 5.2, 5.2, p['a']); r.lr('right_arm', -3.8, 2.8, -2.8, 5.6, 1.6, 5.6, p['c'])
+    r.lr('right_leg', -2.4, 6.6, -2.4, 4.8, 5.5, 4.8, p['s'], bord=p['c'])
+    # leather apron with its straps and pocket, pegs and a tuning key in it
+    r.b('body', -3.2, 2.4, -3.4, 6.4, 7.6, .8, p['b'], bord=p['s']); r.lr('body', -3.1, -.2, -3, .9, 2.8, .6, p['s'])
+    r.b('body', -3.4, 9.8, -3.6, 6.8, 7.4, .8, p['b'], anim='pan', force=.3, piv=(0, 9.8, -3.4), bord=p['s'])
+    r.b('body', -2.2, 6, -4, 4.4, 2.8, .7, p['s'])
+    for x in (-1.6, -.4): r.b('body', x, 4.6, -4.1, .7, 1.8, .6, p['n'])
+    r.b('body', 1, 4.2, -4.1, .6, 2.2, .6, p['m']); r.b('body', .5, 3.8, -4.1, 1.6, .6, .6, p['m'])
+def chz_envoy(r):
+    p = P['ez']; tete(r, p, 'ez'); T.coupe(r, 1, 'cheveu')
+    # head cloth, tied low
+    r.b('head', -4.9, -9.3, -4.7, 9.8, 2.2, 9.8, p['b']); r.b('head', -4.7, -7.4, 3.9, 9.4, 6.6, 1.2, p['b'], bord=p['m'])
+    # high collar, long under-robe
+    r.b('body', -3.2, -1.4, -2.8, 6.4, 1.7, 5.6, p['t'])
+    r.b('body', -4.3, 0, -2.5, 8.6, 10, .5, p['a']); r.b('body', -4.3, 0, 2.1, 8.6, 10, .5, p['a'])
+    r.lr('right_leg', -2.6, 0, -2.6, 5.2, 7, 5.2, p['a']); r.lr('right_leg', -2.8, 6.6, -2.8, 5.6, 5.4, 5.6, p['a'], bord=p['s'])
+    r.lr('right_arm', -3.5, -2.3, -2.5, 5, 6.6, 5, p['a']); r.lr('right_arm', -3.9, 4.2, -2.9, 5.8, 3.4, 5.8, p['a'], bord=p['m'])
+    # the drape: over the left shoulder, across the breast, gathered on the right hip, falling behind
+    r.b('body', -1.7, -.8, -3.4, 3.4, 12.4, .8, p['b'], (0, 0, 38), (0, 5.4, -3), bord=p['m'])
+    r.b('body', 2.2, -2.2, -3.1, 3, 2, 6.4, p['b'], bord=p['m']); r.b('body', -4.9, 8.4, -3.2, 3, 3.2, 6.4, p['c'])
+    r.b('body', -1.2, -1.4, 2.7, 6, 19, .8, p['b'], (5, 0, 0), (1.8, -1, 2.8), 'cape', bord=p['m'])
+    # pale apron under a narrow belt
+    r.b('body', -4.6, 9.2, -3, 9.2, 1.2, 6, p['m'])
+    r.b('body', -3, 10.2, -3.5, 6, 9.6, .8, p['t'], anim='pan', force=.3, piv=(0, 10.2, -3.3), bord=p['m'])
+GENS.update(chz_luthier=(chz_luthier, 'cz', 'civil', 0, 0), chz_envoy=(chz_envoy, 'ez', 'civil', 0, 1))
+
 def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
 
 def peau(nom):

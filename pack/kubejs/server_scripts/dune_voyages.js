@@ -141,6 +141,7 @@ function dvStaff(server, key, port) {
   if (DV_GARRISON[key]) dvPlaceStaff(server, key, port, DV_GARRISON[key], 'garrison')
   if (DV_HOUSE[key]) dvPlaceStaff(server, key, port, DV_HOUSE[key], 'house')
   if (DV_SMUGGLERS[key]) dvPlaceStaff(server, key, port, DV_SMUGGLERS[key], 'smugglers')
+  if (typeof chzPost == 'function') chzPost(server, key, port)   // dune_chz.js
 }
 // Placed long ago and missing now. Entities load after their chunk, so one look proves nothing:
 // somebody is gone after three looks in a row, ten seconds apart, with a player near the booth all along.

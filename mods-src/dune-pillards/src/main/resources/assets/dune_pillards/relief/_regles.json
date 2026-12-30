@@ -334,7 +334,9 @@
    "chkgardener": "pn_chkgardener",
    "chkguard": "pn_chkguard",
    "shaddam": "pn_shaddam",
-   "irulan": "pn_irulan"
+   "irulan": "pn_irulan",
+   "chzluthier": "pn_chzluthier",
+   "chzenvoy": "pn_chzenvoy"
   },
   "fremenwar": {
    "defaut": "fw_garde",

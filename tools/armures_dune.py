@@ -1002,7 +1002,7 @@ def main():
             im.save(ASSETS / f'item/{fac}_{piece}.png')
             slots.alpha_composite(im.resize((128, 128), Image.NEAREST), (i * 180 + 4, j * 140 + 4))
             slots.alpha_composite(im, (i * 180 + 138, j * 140 + 50))
-    for fac in tenues_joueur.ERRANTS + ('swordmaster', 'swordmaster_hk', 'suk_doctor', 'emperor', 'kaitain', 'salusa'):                     # troops of the late eras: icons and flat fallback, all from the outfit
+    for fac in tenues_joueur.ERRANTS + ('swordmaster', 'swordmaster_hk', 'suk_doctor', 'emperor', 'kaitain', 'salusa') + tenues_joueur.CHZ:                     # troops of the late eras: icons and flat fallback, all from the outfit
         for n, l in enumerate(tenues_joueur.repli(fac), 1):
             l.save(ASSETS / f'models/armor/{fac}_layer_{n}.png')
         for piece in PIECES:

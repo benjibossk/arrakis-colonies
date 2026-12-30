@@ -148,7 +148,8 @@ ItemEvents.rightClicked('dune:wkd_paracompass', e => {
 // Who is playing what, by uuid: {air, i, second: uuid or ''}. A restart only stops the music.
 let wkdSongs = {}
 const wkdId = p => String(p.uuid)
-const wkdHolds = p => String(p.mainHandItem.id) == 'dune:wkd_baliset' || String(p.offHandItem.id) == 'dune:wkd_baliset'
+const wkdIsBaliset = id => id == 'dune:wkd_baliset' || id == 'dune:chz_baliset'   // the second: Chusuk (dune_chz.js)
+const wkdHolds = p => wkdIsBaliset(String(p.mainHandItem.id)) || wkdIsBaliset(String(p.offHandItem.id))
 function wkdByUuid(server, id) {
   let found = null
   server.players.forEach(q => { if (wkdId(q) == id) found = q })
@@ -179,6 +180,7 @@ function wkdEnd(server, id, song, second) {
   const p = wkdByUuid(server, id)
   if (!p) return
   const day = wkdDay(server)
+  if (typeof chzHeard == 'function') chzHeard(server, p, second, day)   // dune_chz.js
   server.players.forEach(q => {
     if (!wkdNear(p, q, WKD.hear) || q.persistentData.getInt('wkd_song_day') == day) return
     q.persistentData.putInt('wkd_song_day', day)

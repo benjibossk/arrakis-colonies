@@ -529,8 +529,30 @@ def sardaukar_bashar(k):
     k.mirror()
 
 
+def chz_luthier(k):
+    tunic, apron, skin, hair = '2b3040', '8a5a32', 'bd8a68', '5a5149'
+    k.head(skin, hair, '4a3a2a')
+    k.wrap('body', tunic); k.cloth('rarm', tunic, 0, 6); k.hands(skin); k.wrap('rleg', '1d212c'); k.boots('5e3b20')
+    k.r('body', 'front', 1, 3, 6, 9, apron, 2, True, True); k.r('body', 'front', 2, 7, 4, 2, '5e3b20', 2)
+    for x in (1, 6): k.r('body', 'front', x, 0, 1, 3, '5e3b20', 2)
+    k.r('head', 'top', 0, 0, 8, 8, '1d212c', 2, True); k.r('head', SIDES, 0, 0, 8, 1, '1d212c', 2, True)
+    k.mirror()
+
+
+def chz_envoy(k):
+    robe, drape, pale, skin, hair = '6f7a62', '5f3f4e', 'c9bea4', 'b07a56', '2c2018'
+    k.head(skin, hair, '2e241a')
+    k.wrap('body', robe); k.cloth('rarm', robe, 0, 9); k.hands(skin); k.wrap('rleg', robe); k.boots('4a3a2a')
+    for y in range(0, 9): k.r('body', 'front', max(0, 5 - y * 2 // 3), y, 3, 1, drape, 2, True)
+    k.r('body', 'back', 3, 0, 4, 12, drape, 2, True)
+    k.r('body', 'front', 2, 9, 4, 3, pale, 2, True, True)
+    k.r('head', 'top', 0, 0, 8, 8, drape, 2, True); k.r('head', SIDES, 0, 0, 8, 1, drape, 3, True)
+    k.mirror()
+
+
 # name: (painter, label, category)
-PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother', 'bene_gesserit'),
+PEOPLE = dict(chz_luthier=(chz_luthier, 'Chusuk Luthier', 'neutral'), chz_envoy=(chz_envoy, 'Envoy of Ecaz', 'neutral'),
+              reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother', 'bene_gesserit'),
               sister_a=(sister_a, 'Bene Gesserit Sister (veiled)', 'bene_gesserit'),
               sister_b=(sister_b, 'Bene Gesserit Sister', 'bene_gesserit'),
               guild_agent=(guild_agent, 'Spacing Guild Agent', 'guild'),
