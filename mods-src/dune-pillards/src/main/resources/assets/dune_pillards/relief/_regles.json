@@ -365,7 +365,10 @@
    "copyist": "er_copyist",
    "drummer": "er_drummer",
    "cistern": "er_cistern",
-   "usher": "er_usher"
+   "usher": "er_usher",
+   "suboid": "er_suboid",
+   "sboforeman": "er_sboforeman",
+   "sbocaptain": "er_sbocaptain"
   },
   "salusa": {
    "defaut": "sl_convict",

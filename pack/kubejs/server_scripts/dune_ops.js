@@ -117,6 +117,7 @@ function opsPlaces(s, p, run) {
     let from = places[def.from] || (def.planet == 'arrakis' ? post : port)
     if (typeof wplPlace == 'function' && wplPlace(s, places, name, from, run, port.dim)) return // dune_wikiplaces.js
     if (typeof chkPlace == 'function' && chkPlace(s, places, name, from, run, port.dim)) return // dune_chk.js
+    if (typeof sboPlace == 'function' && sboPlace(s, places, name, from, run, port.dim)) return // dune_sbo.js
 
     if (typeof oscPlace == 'function' && oscPlace(s, places, name, from, run, port.dim)) return // dune_oldschools.js
     if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim, def.within)

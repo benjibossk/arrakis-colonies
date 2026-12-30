@@ -1,0 +1,41 @@
+{
+ "structures": [
+  {
+   "structure": "dune:sbo_halt",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 28,
+  "separation": 12,
+  "salt": 51144,
+  "clear_of": [
+   {
+    "set": "dune:kaitain_sites",
+    "chunks": 6
+   },
+   {
+    "set": "dune:bks_junction",
+    "chunks": 5
+   },
+   {
+    "set": "dune:bks_ix",
+    "chunks": 5
+   }
+  ],
+  "ground": {
+   "radius": 26,
+   "max_rise": 5,
+   "min_y": 40,
+   "footprint": {
+    "width": 40,
+    "depth": 30,
+    "x1": 0,
+    "z1": 0,
+    "x2": 39,
+    "z2": 29
+   }
+  }
+ }
+}

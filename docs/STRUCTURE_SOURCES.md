@@ -19,6 +19,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 | `veterans_district` | `tools/place_veterans.py` | new 2026-12-24, drawn from the production design of the third film: street of leaning blocks, eight homes, house of Farok |
 | `oath_field` | `tools/place_oathfield.py` | new 2026-12-30, the Oath Field: parvis, dais, seated colossus holding a cup, banners; after frames of the recent films (internal reference only, not in the repository); the colossus is an original figure, no actor's face |
 | `fremen_ruins` | `tools/place_fremen_ruins.py` | new 2026-12-24, drawn from the production design of the third film: fan of buried slabs, towers, crevice, dark hall, tilted frame, lit chamber |
+| `sbo_halt` | `tools/place_sbo.py` | new 2026-12-30: crust rail halt of Ix, rail car and two diamond columns; original design, no film shows it: photos of real mine railways and galleries gave the look (not in the repository) |
 | `carthag`, `harkonnen_fort`, `harkonnen_bunker`, `harkonnen_watchtower` | `tools/place_harkonnen.py` | redrawn 2026-12-24 from the films |
 | `giedi_factory`, `giedi_arena` | `tools/place_giedi.py` | redrawn / new 2026-12-24 |
 | `giedi_tram` | `tools/place_giedi_tram.py` | new 2026-12-28; aerial tram after the 1984 film (general traits only), two stations, no loot |

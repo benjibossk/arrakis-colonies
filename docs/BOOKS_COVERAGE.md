@@ -497,7 +497,7 @@ Found in the 239 pages and used by no chapter or operation above. The event is F
 
 - Names without a story: the battles of Renditai, Acline, Kroinin, Markon and Ponciard, the revolt of Cerbol, the incident of Barandiko, the last battles of Molitor and Zabulon, the disease of Tarahell, the Matre hold on Bela Tegeuse.
 - Too close to something already planned: Kobat's crates (C6), the machine that replaces Navigators (D3), Scytale's flight (D4), the message at Sietch Tabr (C7), Garimi's group (C9).
-- Optional, BH/KJA, zero toward the floor: the Great Spice War, the revolt of the Suboids, the raids of Selim.
+- Optional, BH/KJA, zero toward the floor: the Great Spice War, the revolt of the Suboids (made 2026-12-30: chapter `sbo`, closed until `/dune_sbo on`, zero hours counted), the raids of Selim.
 
 ### One great work per era, for each profile
 

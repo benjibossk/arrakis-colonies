@@ -187,6 +187,10 @@ LFC_UN = {}
 for _n, _g in late_faces_dune.metiers(globals()).items(): METIERS[_n] = _g[:5]; LFC_UN[_n] = _g[5]
 import envoys_dune   # five more, on the calm steps of era 3 (dune_zz_envoys.js)
 for _n, _g in envoys_dune.metiers(globals()).items(): METIERS[_n] = _g[:5]; LFC_UN[_n] = _g[5]
+import suboid_dune   # the people of the Ix memory (dune_sbo.js): the worker has twenty heads
+for _n, _g in suboid_dune.metiers(globals()).items():
+    METIERS[_n] = _g[:5]
+    if _g[5] is not None: LFC_UN[_n] = _g[5]
 def visage(h, v, femme, casque=False):
     """a face of the Houses (tetes_dune.py) with other features, under our own name: the faces of the Houses stay as they are.
     Men: clean-shaven. Women: thin brows, small mouth, light jaw, no scar; under a helmet, locks of hair at its edge."""
