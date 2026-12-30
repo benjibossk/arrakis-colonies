@@ -20,6 +20,7 @@ function rbrAt(level, x, y, z) {
       rot: turn.indexOf('counter') >= 0 ? 3 : turn.indexOf('180') >= 0 ? 2 : turn.indexOf('90') >= 0 ? 1 : 0 }
   } catch (err) { console.error('[dune] the bridge of the Royal Road was not read: ' + err); return null }
 }
+const RBR_BLAST = 5   // blocks a TNT or a creeper reaches
 const rbrInside = (level, x, y, z) => String(level.dimension) == OPS_ARRAKIS && !!rbrAt(level, x, y, z)
 
 // a point of the template in the world, [x, y, z]
@@ -201,13 +202,18 @@ BlockEvents.broken(e => {
   if (rbrInside(e.player.level, e.block.x, e.block.y, e.block.z)) e.cancel()
 })
 LevelEvents.beforeExplosion(e => {
-  if (e.level.getServer() && rbrInside(e.level, Math.floor(e.x), Math.floor(e.y), Math.floor(e.z))) e.cancel()
+  if (!e.level.getServer() || String(e.level.dimension) != OPS_ARRAKIS) return
+  // a charge set just outside still ate the edge of the gorge
+  const x = Math.floor(e.x), y = Math.floor(e.y), z = Math.floor(e.z), r = RBR_BLAST
+  const near = [[0, 0, 0], [r, 0, 0], [-r, 0, 0], [0, 0, r], [0, 0, -r], [r, 0, r], [r, 0, -r], [-r, 0, r], [-r, 0, -r], [0, r, 0], [0, -r, 0]]
+  if (near.some(o => rbrInside(e.level, x + o[0], y + o[1], z + o[2]))) e.cancel()
 })
 // the river is not carried off, neither in a flask nor through a pipe
 BlockEvents.placed(e => {
   let p = e.player
   if (!p || p.creative || RBR_DRAINS.indexOf(String(e.block.id)) < 0 || !rbrInside(e.level, e.block.x, e.block.y, e.block.z)) return
   p.tell(TR('rbr.water').color('yellow'))
+  if (p.inventoryMenu) p.server.scheduleInTicks(1, () => p.inventoryMenu.sendAllDataToRemote())   // the client thinks it used one
   e.cancel()
 })
 ItemEvents.rightClicked(e => {
@@ -215,6 +221,7 @@ ItemEvents.rightClicked(e => {
   if (!p || p.creative || RBR_FILLS.indexOf(String(e.item.id)) < 0 || !rbrRead(p.server).wet) return
   if (!rbrInside(p.level, Math.floor(p.x), Math.floor(p.y), Math.floor(p.z))) return
   p.tell(TR('rbr.water').color('yellow'))
+  if (p.inventoryMenu) p.server.scheduleInTicks(1, () => p.inventoryMenu.sendAllDataToRemote())   // the client thinks it used one
   e.cancel()
 })
 

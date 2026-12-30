@@ -28,6 +28,8 @@ const opsAlive = s => joueurs(s).filter(p => p.isAlive())
 const OPS_HANDS = {}
 function opsHandsOff(p, key) {
   if (!p) return
+  // a refused block: the client believes it is gone from the hand
+  if (p.inventoryMenu) p.server.scheduleInTicks(1, () => p.inventoryMenu.sendAllDataToRemote())
   let who = String(p.uuid), now = Date.now()
   if (OPS_HANDS[who] !== undefined && now - OPS_HANDS[who] < 3000) return
   OPS_HANDS[who] = now

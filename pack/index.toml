@@ -16745,6 +16745,10 @@ file = "kubejs/client_scripts/dune_styles.js"
 hash = "a1a95d9dc38fb1219a4b3b97632a573726b5fbdd810719916fc71c85182708c1"
 
 [[files]]
+file = "kubejs/client_scripts/dune_tutorial.js"
+hash = "fc9a8f4bc4949e81a2288839d4d95d26c4283297cb7f90b4a67db3572cd3d079"
+
+[[files]]
 file = "kubejs/config/common.json"
 hash = "e00a67922942660d77c213379b5128a46c5abc894178b0be04006d325ff5f6b3"
 
@@ -21362,7 +21366,7 @@ hash = "f7023505ae94d14596858cca10bb4e8a1dbb089306729d587f23a763132cf5ef"
 
 [[files]]
 file = "kubejs/server_scripts/dune_houses.js"
-hash = "d4e2ed46f0ca6938b1867d9f68aa15561d606be46e0706fe222e12ae4fd775ea"
+hash = "e53b655b3fccd07dc96762058c7cc429974566dd4dcafa44a3f346e20adfc474"
 
 [[files]]
 file = "kubejs/server_scripts/dune_houseshield.js"
@@ -21638,7 +21642,7 @@ hash = "1975025cb6f8248b41b3656c46009cf9f8f33d130d4e014b327eb3bf6818e820"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "d7954ce1358ad40ddd71d11ed47ac95e13c972e760fc74b6ea23be89d5b88b11"
+hash = "745b8e241df1657927382f4a75eab3d68de48d702aa1a24aa9d7b1e41ecb3d38"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
@@ -21806,7 +21810,7 @@ hash = "c37dfb27b663318a01680913193edfd8a47684b039b4a44bef79528936aaa503"
 
 [[files]]
 file = "kubejs/server_scripts/dune_rbr.js"
-hash = "f78080e8fca832336c7274e0a9c26bd62b457342ba558d78c587b7f2cb082363"
+hash = "8f570a9f9707bc6d90aa0f6c227106302ec7753a1ef64d2db66f7f6f88fbebd3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_rbr_engine.js"
