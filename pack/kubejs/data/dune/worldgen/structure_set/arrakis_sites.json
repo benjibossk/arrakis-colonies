@@ -48,6 +48,10 @@
     "chunks": 8
    },
    {
+    "set": "dune:imperial_hutment",
+    "chunks": 8
+   },
+   {
     "set": "dune:fremen_village",
     "chunks": 7
    },

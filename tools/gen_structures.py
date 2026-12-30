@@ -48,9 +48,10 @@ S = [  # name, template, biomes, adaptation
     ('wallach_school', 'wallach_school', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 'none'),   # tools/place_wallach.py: its own footing and cutting
     ('wallach_domes', 'wallach_domes', ['wallach_flats', 'wallach_moors'], 'none'),       # its own footing and cutting
     # trenches in the middle, the tower and the landing join their two ends; no adaptation, it would dig a moat around their own ground
+    ('imperial_hutment', 'imperial_hutment', ['salt_flats', 'erg', 'deep_desert', 'shield_wall'], 'beard_box'),   # tools/place_emperor.py
     ('enfeil_battlefield', 'enfeil_trenches', ['enfeil_plain', 'enfeil_shore', 'enfeil_flats'], 'none'),
 ]
-SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck', 'sietch_jacurutu', 'smugglers_hollow', 'tleilax_lab', 'rsd_dar_es_balat')   # looked up by the scripts (the Guild does not tell of Jacurutu)
+SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck', 'sietch_jacurutu', 'smugglers_hollow', 'tleilax_lab', 'rsd_dar_es_balat', 'imperial_hutment')   # looked up by the scripts (the Guild does not tell of Jacurutu)
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 for k, pieces in (('large', ('mid', 'back', 'west', 'west_back', 'east', 'east_back', 'way', 'way_end')), ('small', ('back',))):
     JOINED[f'giedi_dome_{k}'] = {p: f'giedi_dome_{k}_{p}' for p in pieces}
@@ -58,8 +59,8 @@ for k, pieces in (('large', ('mid', 'back', 'west', 'west_back', 'east', 'east_b
 REACH = {'giedi_dome_large': (3, 128)}
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
 # templates with layers under the ground that the game must not dig round: name -> ground_level_delta (dune_creatures:sunk_pool_element)
-SUNK = {'ecological_station': 16}    # the ray dome of tools/place_ray_dome.py
-GROUND = {'ecological_station': 0, 'giedi_dome_large': -4, 'giedi_dome_small': -4, 'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+SUNK = {'ecological_station': 16, 'imperial_hutment': 5}    # the ray dome of tools/place_ray_dome.py; place_emperor.py DEEP + 1
+GROUND = {'ecological_station': 0, 'imperial_hutment': 0, 'giedi_dome_large': -4, 'giedi_dome_small': -4, 'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
 RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one site on level ground instead of a ring
@@ -72,7 +73,9 @@ SEATS = {k: (d, salt, {'alia_temple': 8, 'imperial_keep': 8, 'veterans_district'
 # Oath Field, one per world as the seats: it stays clear of them, none of them looks back at it. 12 chunks: two 96 wide
 # places turned away from each other cannot touch. Rise 10: all 24 seeds of the site probe still find level ground.
 SEATS['oath_field'] = (16, 51101, {k: 12 for k in ('arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district')}, (46, 10, -64))
-CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, 'oath_field': 8}
+# The Emperor's camp, one per world as the field: it stays clear of the seats and of the field, none of them looks back.
+SEATS['imperial_hutment'] = (16, 51102, {k: 12 for k in ('arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district', 'oath_field')}, (46, 10, -64))
+CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, 'oath_field': 8, 'imperial_hutment': 8}
 SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_ruins': 7, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
 # name: ({structure: weight}, spacing, separation, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y) of flat dry ground). Never let two sets avoid each other.
@@ -128,6 +131,7 @@ FOOTPRINT = {
     'imperial_keep': (86, 96, 0, 0, 85, 95),
     'veterans_district': (67, 84, 0, 0, 66, 83),
     'oath_field': (93, 96, 0, 0, 92, 95),
+    'imperial_hutment': (93, 93, 0, 0, 92, 92),
 }
 # The Cursed Pyramid of Cataclysm stands on the same sands. The five seats are in its own avoid tag; every other place of Arrakis
 # avoids it instead: the tag may not name a set that avoids the pyramid, or the two would ask each other forever.
@@ -144,7 +148,7 @@ def spread(sp, sep, salt, clear, ground, foot=None):
     return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [zone(k, n) for k, n in clear.items()]} if clear else {}),
             'ground': level(ground, foot)}
 # Open ground too wide to light: no monster is born there at night.
-QUIET = {'oath_field'}
+QUIET = {'oath_field', 'imperial_hutment'}
 for name, tpl, biomes, adapt in S:
     if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})

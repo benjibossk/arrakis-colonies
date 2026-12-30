@@ -36,6 +36,10 @@
     "chunks": 8
    },
    {
+    "set": "dune:imperial_hutment",
+    "chunks": 8
+   },
+   {
     "set": "dune:terraformer",
     "chunks": 5
    },

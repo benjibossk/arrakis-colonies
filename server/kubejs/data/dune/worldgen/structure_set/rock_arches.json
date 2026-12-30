@@ -170,6 +170,16 @@
     ]
    },
    {
+    "set": "dune:imperial_hutment",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     92,
+     92
+    ]
+   },
+   {
     "set": "dune:imperial_keep",
     "chunks": 2,
     "box": [
