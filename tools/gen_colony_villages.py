@@ -52,7 +52,7 @@ PEOPLE = {
     # the blocks of a street are not those of the ground of its world: a road, or a player, can tell them apart
     'atreides': {
         'style': 'atreides_caladan', 'set': 'caladan_village', 'weights': (5, 4, 2), 'work': ['builder', 'lumber', 'mason'], 'jobs': {3: ['heal']},
-        'base': 'minecraft:dirt', 'ground': GRASS, 'rise': 16, 'min_y': 64,
+        'base': 'minecraft:dirt', 'ground': GRASS, 'rise': 16, 'min_y': 60,
         'way': ('minecraft:cobblestone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'), 'square': ('minecraft:stone_bricks', 'minecraft:polished_andesite', 'minecraft:cobblestone'),
         'post': 'minecraft:spruce_fence', 'lamp': LAMP, 'rim': RIM},
     'harkonnen': {
@@ -72,7 +72,7 @@ PEOPLE = {
         'post': 'minecraft:dark_oak_fence', 'lamp': LAMP, 'rim': RIM},
     'bene_gesserit': {
         'style': 'bene_gesserit_wallach', 'set': 'wallach_village', 'weights': (5, 4, 2), 'work': ['builder', 'lumber', 'mason'], 'jobs': {3: ['heal']},
-        'base': 'minecraft:stone', 'ground': GRASS, 'rise': 16, 'min_y': 64,
+        'base': 'minecraft:stone', 'ground': GRASS, 'rise': 16, 'min_y': 60,
         'way': ('minecraft:stone_bricks', 'minecraft:cobblestone', 'minecraft:smooth_stone'), 'square': ('minecraft:stone_bricks', 'minecraft:smooth_stone', 'minecraft:cobblestone'),
         'post': 'minecraft:spruce_fence', 'lamp': LAMP, 'rim': RIM},
     # on Arrakis, fewer than the Fremen, and no road shows the way

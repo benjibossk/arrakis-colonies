@@ -16,23 +16,25 @@ const VRO = {
 }
 // by people: the set of the villages; the road (blocks, share of its edges covered; the middle always is), what holds it up, the posts and
 // the ground it may replace. The blocks of the roads are not those of the ground: the tag dune:village_roads holds them all
+// corners: villages are rare there, so that the squares which only touch by a corner are joined too
+const VRO_WAYS = [[1, 0], [0, 1], [1, 1], [1, -1]]
 const VRO_WORLDS = {
   fremen: { set: 'dune:fremen_village', way: ['minecraft:packed_mud', 'minecraft:packed_mud', 'minecraft:smooth_sandstone'], full: 0.4, fill: 'minecraft:sandstone',
     post: ['dunemm:mesquite_fence', 'dunemm:mesquite_fence', 'minecraft:lantern'], posts: 2,
     ground: ['minecraft:sand', 'minecraft:sandstone', 'minecraft:terracotta', 'minecraft:brown_terracotta', 'minecraft:light_gray_terracotta', 'minecraft:white_concrete_powder', 'minecraft:calcite', 'dunemm:rocksand'] },
-  atreides: { set: 'dune:caladan_village', way: ['minecraft:cobblestone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'], full: 0.4, fill: 'minecraft:cobblestone',
+  atreides: { set: 'dune:caladan_village', corners: true, way: ['minecraft:cobblestone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'], full: 0.4, fill: 'minecraft:cobblestone',
     post: ['minecraft:spruce_fence', 'minecraft:spruce_fence', 'minecraft:lantern'], posts: 2,
     ground: ['minecraft:andesite', 'minecraft:coarse_dirt', 'minecraft:dirt', 'minecraft:grass_block', 'minecraft:gravel', 'minecraft:moss_block', 'minecraft:podzol', 'minecraft:sand', 'minecraft:stone', 'minecraft:tuff'] },
   harkonnen: { set: 'dune:giedi_village', way: ['minecraft:polished_deepslate', 'minecraft:deepslate_tiles', 'minecraft:deepslate_bricks'], full: 0.4, fill: 'minecraft:cobbled_deepslate',
     post: ['minecraft:nether_brick_fence', 'minecraft:nether_brick_fence', 'minecraft:lantern'], posts: 2,
     ground: ['minecraft:basalt', 'minecraft:black_concrete_powder', 'minecraft:blackstone', 'minecraft:gravel', 'minecraft:gray_concrete_powder', 'minecraft:smooth_basalt', 'minecraft:tuff'] },
-  corrino: { set: 'dune:kaitain_village', way: ['minecraft:smooth_stone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'], full: 0.4, fill: 'minecraft:stone',
+  corrino: { set: 'dune:kaitain_village', corners: true, way: ['minecraft:smooth_stone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'], full: 0.4, fill: 'minecraft:stone',
     post: ['minecraft:birch_fence', 'minecraft:birch_fence', 'minecraft:lantern'], posts: 2,
     ground: ['minecraft:calcite', 'minecraft:diorite', 'minecraft:dirt', 'minecraft:grass_block', 'minecraft:sand', 'minecraft:white_terracotta'] },
   salusa: { set: 'dune:salusa_village', way: ['minecraft:cobblestone', 'minecraft:deepslate_bricks', 'minecraft:polished_deepslate'], full: 0.4, fill: 'minecraft:cobbled_deepslate',
     post: ['minecraft:dark_oak_fence', 'minecraft:dark_oak_fence', 'minecraft:lantern'], posts: 2,
     ground: ['minecraft:coarse_dirt', 'minecraft:cobbled_deepslate', 'minecraft:gravel', 'minecraft:mud', 'minecraft:packed_mud', 'minecraft:smooth_basalt', 'minecraft:tuff'] },
-  bene_gesserit: { set: 'dune:wallach_village', way: ['minecraft:stone_bricks', 'minecraft:cobblestone', 'minecraft:smooth_stone'], full: 0.4, fill: 'minecraft:cobblestone',
+  bene_gesserit: { set: 'dune:wallach_village', corners: true, way: ['minecraft:stone_bricks', 'minecraft:cobblestone', 'minecraft:smooth_stone'], full: 0.4, fill: 'minecraft:cobblestone',
     post: ['minecraft:spruce_fence', 'minecraft:spruce_fence', 'minecraft:lantern'], posts: 2,
     ground: ['minecraft:andesite', 'minecraft:clay', 'minecraft:coarse_dirt', 'minecraft:dirt', 'minecraft:grass_block', 'minecraft:gravel', 'minecraft:moss_block', 'minecraft:mud', 'minecraft:packed_mud', 'minecraft:stone', 'minecraft:tuff'] }
 }
@@ -195,10 +197,10 @@ function vroLook(s, men) {
     const level = s.getLevel(dim), n = Number(vroSet(level, h).placement().spacing()) * 16
     here.forEach(p => {
       let cx = Math.floor(p.x / n), cz = Math.floor(p.z / n)
-      for (let rx = cx - 1; rx <= cx + 1; rx++) for (let rz = cz - 1; rz <= cz + 1; rz++) for (let way = 0; way < 2; way++) {
+      for (let rx = cx - 1; rx <= cx + 1; rx++) for (let rz = cz - 1; rz <= cz + 1; rz++) for (let way = 0; way < (VRO_WORLDS[h].corners ? 4 : 2); way++) {
         let k = h + ':' + rx + ',' + rz + ',' + way
         if (all[k] !== undefined || vroDice(rx, rz, way) >= VRO.chance || vroWork.some(o => o.k == k) || (vroJob && vroJob.k == k)) continue
-        let a = vroSite(level, h, rx, rz), b = a && vroSite(level, h, rx + (way ? 0 : 1), rz + (way ? 1 : 0))
+        let a = vroSite(level, h, rx, rz), b = a && vroSite(level, h, rx + VRO_WAYS[way][0], rz + VRO_WAYS[way][1])
         if (!b || Math.hypot(a[0] - b[0], a[1] - b[1]) > VRO.far * 16) { all[k] = 0; vroDirty = true; continue }
         if (vroOff([p.x, p.z], a, b) < VRO.near && Object.keys(all).length < VRO.most * 4) vroWork.push({ k: k, h: h, a: a, b: b })
       }
