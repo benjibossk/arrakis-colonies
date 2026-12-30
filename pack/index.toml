@@ -22706,7 +22706,7 @@ hash = "f1bd1ccb7f910ee66adefda089ef51b64999d942624fbc1f0197daeb8eaa2017"
 
 [[files]]
 file = "kubejs/server_scripts/dune_standard.js"
-hash = "bb169ffa0bd94cc186b6fcb13e3caf1dc3a6455b5d1386df4420cfd1984fb23b"
+hash = "ba34a5e015f393ee6db26ba923ffd68b7ed5ddb8de023b557e0d37624c919595"
 
 [[files]]
 file = "kubejs/server_scripts/dune_standard_engine.js"
@@ -22954,7 +22954,7 @@ hash = "4e0284f7aeeb73e4f1e7d4c22a05efbac05e8b82a6e5745e20543f98b2da482d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trophyhall.js"
-hash = "693a477ad88aad004293a02a6309bba07b319c2523fdcf290f90a01c4d300bc5"
+hash = "634a930c6dd305a0f9152a7c35c62bee69473ef413253b89ca1f1a9be01ca170"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trophyhall_engine.js"
