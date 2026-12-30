@@ -128,6 +128,7 @@ function chzAir(server, p, air) {
 // Called by wkdEnd (dune_wikidesert.js) before the usual rest: a learned air takes its place for those who have not
 // rested yet today, so that nothing is added up.
 function chzHeard(server, p, second, day) {
+  if (typeof chzFogPlayed == 'function' && chzOpen(server)) chzFogPlayed(p, second)   // dune_chz_fog.js
   const air = String(p.persistentData.getString('chz_air')), effect = CHZ_EFFECTS[air]
   if (!effect || !chzOpen(server) || chzKnows(p.persistentData.getInt('chz_done')).indexOf(air) < 0) return
   server.players.forEach(q => {

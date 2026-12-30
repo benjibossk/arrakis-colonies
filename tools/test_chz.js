@@ -65,7 +65,7 @@ function world() {
     let refused = false
     const dim = 'dune:caladan', key = [dim, x, y, z].join('|'), before = w.blocks[key]
     if (kind == 'placed') w.blocks[key] = id
-    const e = { player: p, hand: 'MAIN_HAND', level: level(dim), block: { id, x, y, z, popItem: s => w.popped.push(s.id) }, cancel: () => { refused = true } }
+    const e = { player: p, hand: 'MAIN_HAND', level: level(dim), block: { id, x, y, z, popItem: s => w.popped.push(s.id), hasTag: t => t == 'minecraft:crops' && id == 'minecraft:wheat' }, cancel: () => { refused = true } }
     ;(w.events[kind == 'block' ? 'block' : kind] || []).forEach(fn => { if (!fn.id || fn.id == id) fn(e) })
     if (kind == 'placed' && refused) { if (before) w.blocks[key] = before; else delete w.blocks[key] }
     if (kind == 'broken' && !refused) delete w.blocks[key]
@@ -99,7 +99,7 @@ function world() {
     TR: (k, ...a) => { const s = LANG['dune.' + k]; ok(s !== undefined, 'text dune.' + k); ok(!s || (s.match(/%s/g) || []).length == a.length, 'arguments of dune.' + k + ': ' + a.length); return text('dune.' + k) },
     TO: (k, ...a) => { ok(LANG['dune.' + k] !== undefined, 'text dune.' + k); return { translate: 'dune.' + k } },
     ItemEvents: { rightClicked: on('item'), entityInteracted: on('interact') },
-    BlockEvents: { placed: on('placed'), broken: on('broken'), rightClicked: on('block') },
+    EntityEvents: { death: on('death') }, BlockEvents: { placed: on('placed'), broken: on('broken'), rightClicked: on('block') },
     ServerEvents: {
       tick: on('tick'),
       recipes: fn => {
@@ -379,6 +379,93 @@ TESTS.push(() => {
   const w = world(), made = w.recipes.map(r => r.name)
   ;['dune:chz_trellis', 'dune:chz_retted', 'dune:chz_fibre', 'dune:chz_rope', 'dune:chz_snare', 'dune:chz_strings_rope'].forEach(n => ok(made.indexOf(n) >= 0, 'recipe ' + n))
   ;['chz_trellis', 'chz_vine', 'chz_vine_grow', 'chz_vine_ripe'].forEach(n => ok(fs.existsSync(path.join(ROOT, 'assets', 'dune', 'blockstates', n + '.json')) && LANG['block.dune.' + n], 'block ' + n + ' has a model and a name'))
+})
+// ---------- lot c: fogwood ----------
+const boxes = w => JSON.parse(w.server.persistentData.getString('dune_chz_b') || '{}')
+const boxAt = (w, x) => boxes(w)['dune:caladan|' + x + '|64|0']
+const kill = (w, p, monster) => (w.events.death || []).forEach(fn => fn({ source: { player: p }, entity: { monster } }))
+TESTS.push(() => {
+  const { w, p, q } = vineWorld()
+  p.near.chz_envoy = true
+  p.inv['dune:solari'] = 8
+  w.cmd(p, 'dune_chz buy sapling')
+  ok(p.inv['dune:chz_box'] == 1 && p.inv['dune:solari'] == 0, 'a sapling for eight solari')
+  ok(!w.act('placed', p, 'dune:chz_box', 0, 64, 0) && boxAt(w, 0), 'planted and recorded')
+  w.act('block', p, 'dune:chz_box', 0, 64, 0)
+  ok(p.said.some(m => m.key == 'dune.chz.fog.new') && p.said.some(m => m.key == 'dune.chz.fog.still'), 'a hint at planting')
+  kill(w, p, false)
+  kill(w, q, true)
+  ok(!boxAt(w, 0).pts.blade, 'not from a sheep, nor from another\'s fight')
+  kill(w, p, true)
+  ok(boxAt(w, 0).pts.blade == 3, 'a fight nearby')
+  w.act('broken', p, 'minecraft:wheat', 3, 64, 0)
+  w.act('broken', p, 'minecraft:stone', 3, 64, 0)
+  ok(boxAt(w, 0).pts.sheaf == 1, 'a crop, not a stone')
+  w.act('placed', p, 'minecraft:stone', 3, 64, 0)
+  w.act('placed', p, 'minecraft:stone', 30, 64, 0)
+  ok(boxAt(w, 0).pts.arch == 1, 'a block built within eight')
+  w.act('placed', p, 'dune:chz_trellis', 3, 65, 0)
+  ok(boxAt(w, 0).pts.arch == 1, 'our own blocks do not count')
+  p.persistentData.putInt('chz_done', 1)
+  w.js('chzHeard')(w.server, p, null, 1)
+  ok(boxAt(w, 0).pts.spiral == 12, 'an air played beside it')
+  w.time += 24000
+  w.run(100)
+  ok(w.block('dune:caladan', 0, 64, 0) == 'dune:chz_box_young', 'young after a day')
+  w.act('block', p, 'dune:chz_box_young', 0, 64, 0)
+  ok(p.said.some(m => m.key == 'dune.chz.fog.young') && p.said.some(m => m.key == 'dune.chz.fog.lean'), 'a hint and the shape at the young stage')
+  w.time += 24000
+  w.run(100)
+  ok(w.block('dune:caladan', 0, 64, 0) == 'dune:chz_box_spiral' && boxAt(w, 0).done, 'grown to the leading shape')
+  for (let i = 0; i < 30; i++) kill(w, p, true)
+  ok(boxAt(w, 0).pts.blade == 3, 'a grown one never changes again')
+  ok(w.act('block', q, 'dune:chz_box_spiral', 0, 64, 0) && !q.inv['dune:chz_sculpt_spiral'], 'another player lifts nothing')
+  ok(w.act('broken', q, 'dune:chz_box_spiral', 0, 64, 0) && boxAt(w, 0), 'nor breaks it')
+  w.act('block', p, 'dune:chz_box_spiral', 0, 64, 0)
+  ok(p.inv['dune:chz_sculpt_spiral'] == 1 && !boxAt(w, 0) && w.block('dune:caladan', 0, 64, 0) == 'minecraft:air', 'the keeper lifts the sculpture')
+})
+TESTS.push(() => {
+  const { w, p, q } = vineWorld()
+  for (let i = 0; i < 4; i++) w.act('placed', p, 'dune:chz_box', i * 20, 64, 0)
+  ok(w.act('placed', p, 'dune:chz_box', 80, 64, 0) && Object.keys(boxes(w)).length == 4, 'four boxes each')
+  ok(!w.act('placed', q, 'dune:chz_box', 100, 64, 0), 'the other has their own four')
+  ok(!w.act('broken', p, 'dune:chz_box', 0, 64, 0) && w.popped.join() == 'dune:chz_box' && !boxAt(w, 0), 'the keeper takes the sapling back')
+  for (let i = 0; i < 100; i++) w.act('placed', p, 'minecraft:stone', 20, 65, 0)
+  ok(boxAt(w, 20).pts.arch == 48, 'capped')
+  w.time += 24000
+  w.run(100)
+  w.time += 24000
+  w.loaded = false
+  w.run(100)
+  ok(w.block('dune:caladan', 20, 64, 0) == 'dune:chz_box_young', 'unloaded: left alone')
+  w.loaded = true
+  w.blocks['dune:caladan|40|64|0'] = 'minecraft:stone'
+  w.run(100)
+  ok(!boxAt(w, 40) && w.block('dune:caladan', 40, 64, 0) == 'minecraft:stone', 'a box that is gone is forgotten, the block stays')
+  w.popped = []
+  w.act('broken', p, 'dune:chz_box_arch', 20, 64, 0)
+  ok(w.popped.join() == 'dune:chz_sculpt_arch', 'broken when grown: the sculpture')
+  w.cmd(p, 'dune_chz close', 2)
+  ok(w.act('placed', p, 'dune:chz_box', 200, 64, 0), 'closed: no planting')
+})
+TESTS.push(() => {
+  const { w, p } = vineWorld()
+  p.near.chz_envoy = true
+  w.cmd(p, 'dune_chz offer atreides')
+  ok(!p.rep, 'nothing to offer')
+  p.inv['dune:chz_sculpt_blade'] = 4
+  w.click(p, 'chz_envoy')
+  ok(['atreides', 'harkonnen', 'corrino'].every(f => (p.buttons || []).indexOf('/dune_chz offer ' + f) >= 0), 'three Houses offered')
+  w.cmd(p, 'dune_chz offer atreides')
+  ok(p.rep == 3 && p.inv['dune:chz_sculpt_blade'] == 3 && p.inv['dune:chz_envoy_helmet'] == 1, 'first gift: points and the clothes')
+  w.cmd(p, 'dune_chz offer atreides')
+  ok(p.rep == 3 && p.inv['dune:chz_sculpt_blade'] == 3, 'once per House')
+  w.cmd(p, 'dune_chz offer corrino')
+  ok(p.rep == 6 && p.inv['dune:chz_envoy_helmet'] == 1, 'the clothes only once')
+})
+TESTS.push(() => {
+  const names = ['box', 'box_young'].concat(['spiral', 'blade', 'sheaf', 'arch'].reduce((a, k) => a.concat(['box_' + k, 'sculpt_' + k]), []))
+  names.forEach(n => ok(fs.existsSync(path.join(ROOT, 'assets', 'dune', 'models', 'block', 'chz_' + n + '.json')) && LANG['block.dune.chz_' + n], 'fogwood ' + n + ' has a model and a name'))
 })
 
 TESTS.forEach(t => t())

@@ -20,3 +20,14 @@ StartupEvents.registry('block', e => {
       .notSolid().noCollision().renderType('cutout').box(2, 0, 2, 14, 16, 14).noDrops()
   })
 })
+// Ecaz fogwood grown in a box: it takes the shape of what its keeper does nearby (server_scripts/dune_chz_fog.js).
+StartupEvents.registry('block', e => {
+  const grown = (id, name) => e.create('dune:' + id).displayName(name).soundType('wood').hardness(1.5).resistance(1200).notSolid().noDrops()
+  grown('chz_box', 'Boxed Fogwood Sapling').box(2, 0, 2, 14, 12, 14)
+  grown('chz_box_young', 'Young Fogwood').box(2, 0, 2, 14, 14, 14)
+  ;[['spiral', 'Spiral'], ['blade', 'Blade'], ['sheaf', 'Sheaf'], ['arch', 'Arch']].forEach(k => {
+    grown('chz_box_' + k[0], 'Grown Fogwood (' + k[1] + ')').box(2, 0, 2, 14, 16, 14)
+    e.create('dune:chz_sculpt_' + k[0]).displayName('Living Fogwood: ' + k[1]).soundType('wood').hardness(1).resistance(2)
+      .notSolid().box(3, 0, 3, 13, 16, 13)
+  })
+})

@@ -93,6 +93,82 @@ def write_blocks():
         {'parent': 'dune:block/chz_trellis'})
 
 
+# ---------- fogwood: boxes of [x1, y1, z1, x2, y2, z2, texture]; our own four shapes ----------
+def shape(kind):
+    """One block high sculpture standing on y = 0, 16 units tall."""
+    if kind == 'spiral':
+        turns = [(9, 7), (8.5, 9), (7, 9.5), (5.5, 9), (5, 7), (5.5, 5.5), (7, 5), (8.5, 5.5), (9, 7), (8.5, 8.5), (7, 9), (6, 8), (6.5, 6.5), (7, 7)]
+        return [[x, i, z, x + 2, i + 2.0 if i < 13 else 16, z + 2, 'wood'] for i, (x, z) in enumerate(turns)]
+    if kind == 'blade':
+        return [[7, 0, 7, 9, 3, 9, 'dark'], [4, 3, 7, 12, 4.5, 9, 'dark'], [6, 4.5, 7.5, 10, 12, 8.5, 'wood'], [6.5, 12, 7.5, 9.5, 14, 8.5, 'wood'],
+                [7.25, 14, 7.5, 8.75, 16, 8.5, 'wood']]
+    if kind == 'sheaf':
+        out = [[5.5, 5, 5.5, 10.5, 6.5, 10.5, 'dark']]
+        for dx, dz, top in ((-1, -1, 13), (0, -1, 15), (1, -1, 12), (-1, 0, 16), (0, 0, 14), (1, 0, 15), (-1, 1, 12), (0, 1, 16), (1, 1, 13)):
+            out.append([7.25 + dx * 1.5, 0, 7.25 + dz * 1.5, 8.75 + dx * 1.5, 7, 8.75 + dz * 1.5, 'wood'])
+            out.append([7.25 + dx * 2.6, 7, 7.25 + dz * 2.6, 8.75 + dx * 2.6, top - 1.5, 8.75 + dz * 2.6, 'wood'])
+            out.append([7 + dx * 3.2, top - 1.5, 7 + dz * 3.2, 9 + dx * 3.2, top, 9 + dz * 3.2, 'bud'])
+        return out
+    return [[1, 0, 6.5, 4, 8, 9.5, 'wood'], [12, 0, 6.5, 15, 8, 9.5, 'wood'], [2, 8, 6.75, 5, 12, 9.25, 'wood'], [11, 8, 6.75, 14, 12, 9.25, 'wood'],
+            [4, 11, 7, 7, 14, 9, 'wood'], [9, 11, 7, 12, 14, 9, 'wood'], [6, 13, 7, 10, 15.5, 9, 'wood'], [7, 15.5, 7.5, 9, 16, 8.5, 'bud']]
+
+
+PLANTER = [[2, 0, 2, 14, 5, 14, 'planter'], [3, 5, 3, 13, 5.5, 13, 'soil'], [2, 5, 2, 14, 6, 3, 'planter'], [2, 5, 13, 14, 6, 14, 'planter'],
+           [2, 5, 3, 3, 6, 13, 'planter'], [13, 5, 3, 14, 6, 13, 'planter']]
+
+
+def potted(boxes, k):
+    """The same shape, shrunk by k and set in the planter."""
+    return PLANTER + [[8 + (a - 8) * k, 5.5 + b * k, 8 + (c - 8) * k, 8 + (d - 8) * k, 5.5 + e * k, 8 + (f - 8) * k, t] for a, b, c, d, e, f, t in boxes]
+
+
+def fog_blocks():
+    out = {'chz_box': PLANTER + [[7.25, 5.5, 7.25, 8.75, 10, 8.75, 'wood'], [6, 9, 7.5, 7.5, 10.5, 8.5, 'bud'], [8.5, 10, 7.5, 10, 11.5, 8.5, 'bud']],
+           'chz_box_young': PLANTER + [[7, 5.5, 7, 9, 13, 9, 'wood'], [5, 9, 7.5, 7, 10.5, 8.5, 'wood'], [9, 10.5, 7.5, 11, 12, 8.5, 'wood'],
+                                       [4.5, 10, 7, 6.5, 12, 9, 'bud'], [9.5, 11.5, 7, 11.5, 13.5, 9, 'bud'], [6.5, 12.5, 6.5, 9.5, 14, 9.5, 'bud']]}
+    for kind in ('spiral', 'blade', 'sheaf', 'arch'):
+        out['chz_box_' + kind] = potted(shape(kind), 0.66)
+        out['chz_sculpt_' + kind] = [[3, 0, 3, 13, 2, 13, 'base']] + [[a, 2 + b * 0.875, c, d, 2 + e * 0.875, f, t] for a, b, c, d, e, f, t in shape(kind)]
+    return out
+
+
+TEXTURES = {'wood': ((182, 186, 180), (150, 156, 154), (208, 212, 204)), 'dark': ((122, 126, 124), (98, 102, 104), (146, 150, 146)),
+            'bud': ((214, 222, 208), (184, 200, 186), (236, 240, 230)), 'planter': ((96, 60, 34), (74, 46, 28), (120, 80, 48)),
+            'soil': ((72, 54, 40), (58, 42, 32), (90, 70, 52)), 'base': ((150, 134, 108), (128, 112, 90), (170, 156, 130))}
+
+
+def grain(name):
+    base, low, high = TEXTURES[name]
+    im = Image.new('RGBA', (16, 16), base + (255,))
+    for x in range(16):
+        for y in range(16):
+            v = (x * 7 + (y + (x * 5) % 11) // 3 * 13) % 11
+            if v < 3:
+                im.putpixel((x, y), low + (255,))
+            elif v == 7:
+                im.putpixel((x, y), high + (255,))
+    return im
+
+
+def element(b):
+    a, c = b[0:3], b[3:6]
+    faces = {f: {'texture': '#' + b[6]} for f in ('up', 'down', 'north', 'south', 'east', 'west')}
+    return {'from': [round(v, 2) for v in a], 'to': [round(v, 2) for v in c], 'faces': faces}
+
+
+def write_fog():
+    for name in TEXTURES:
+        grain(name).save(os.path.join(ASSETS, 'textures', 'block', 'chz_fog_' + name + '.png'))
+    for name, boxes in fog_blocks().items():
+        used = sorted({b[6] for b in boxes})
+        textures = {t: 'dune:block/chz_fog_' + t for t in used}
+        textures['particle'] = 'dune:block/chz_fog_' + used[-1]
+        write(os.path.join(ASSETS, 'blockstates', name + '.json'), json.dumps({'variants': {'': {'model': 'dune:block/' + name}}}) + '\n')
+        write(os.path.join(ASSETS, 'models', 'block', name + '.json'),
+              json.dumps({'parent': 'minecraft:block/block', 'textures': textures, 'elements': [element(b) for b in boxes]}) + '\n')
+        write(os.path.join(ASSETS, 'models', 'item', name + '.json'), json.dumps({'parent': 'dune:block/' + name}) + '\n')
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
@@ -130,5 +206,6 @@ def write_langs():
 if __name__ == '__main__':
     write_items()
     write_blocks()
+    write_fog()
     write_langs()
     print('chz assets written: %d item icons, %d texts' % (len(ITEMS), len(T)))
