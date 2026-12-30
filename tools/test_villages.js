@@ -354,6 +354,17 @@ test('the claimant falls or leaves', b => {
   t.w.players.splice(t.w.players.indexOf(q), 1); t.tick(); assert(!t.foe(q))
   const r = t.player('Cid'); t.known(r, 80); t.run(r, 'dune_village claim'); assert(t.foe(r), 'a claimant who vanished blocks the sietch')
 })
+test('the rule is read before the fight', b => {
+  const t = boot(b), p = t.player('Ann'); t.naib(3); t.open(); t.known(p, 90); p.said.length = 0; t.run(p, 'dune_village')
+  const at = key => p.said.findIndex(m => m.key == 'dune.vil.' + key)
+  assert(t.button(p, 'vil.claim_button')); assert(at('rules') > 0 && at('price') == at('rules') + 1 && at('price') < at('need'), 'the rule is not at the head of the card')
+  assert(!p.said.some(m => m.tint == 'red'), 'a red line leaves the window of dune_ui')
+})
+test('one word for a defeat', b => {
+  const t = boot(b), p = t.player('Ann'); t.naib(3); t.open(); t.known(p, 90)
+  t.run(p, 'dune_village claim'); t.fell(p); t.tick(); assert(t.heard(p, 'vil.lost')); assert(!t.heard(p, 'duel.lost'), 'told to ask again at once')
+  assert(t.duelStart(t.s, p, 'jamis', () => {})); t.fell(p); t.tick(); assert(t.heard(p, 'duel.lost'), 'the other duels lost their word')
+})
 test('only the duels of a village spare', b => {
   const t = boot(b), p = t.player('Ann'); t.naib(3); t.open(); t.known(p, 80); p.bag.water = 3
   assert.strictEqual(t.fell(p), true, 'an ordinary death is spared'); p.hp = 20; p.bag.water = 3
@@ -643,6 +654,10 @@ const defects = [
   [R, 'if (!v.lives) v.turn++', '', 'the dead lead again'],
   [G, "how != 'death', how", "false, how", 'a naib who yields is dead'],
   [G, "  vilTry(v, id, vilDay(s))\n", '', 'a challenge at any time'],
+  [G, "'rules_yield' : 'rules').color('yellow')", "'rules_yield' : 'rules').color('red')", 'the rule leaves the window'],
+  [G, "  if (ready) {\n", "  if (false) {\n", 'the rule is not told'],
+  [G, "  duels[id].told = true", '', 'a village lost says two things'],
+  ['dune_duel.js', "if (!d.told) p.tell", 'if (false) p.tell', 'the other duels lost their word'],
   [G, "if (h.v.chief != String(p.uuid)) return vilNo(p, vilWord(h.v, 'not_chief'))", '', 'anyone gives the sietch back'],
   [G, "!!duels[id] && ", '', 'a claimant who left blocks the sietch'],
   [G, "  dvTake(p, need[0], need[1])\n", '', 'free gifts'],
