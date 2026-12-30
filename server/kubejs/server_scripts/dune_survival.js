@@ -464,6 +464,7 @@ function startRide(p, chain) {
   p.tell(TR('surv.ride_start').color('gold').append(TR('surv.ride_hint').color('gray')))
   p.addItemCooldown('dune:maker_hook', 100)
   rideRep(p)   // dune_factions.js
+  if (typeof ttlDeed == 'function') ttlDeed(p, 'worm') // dune_titles.js
   wcrCall(p, chain)   // a follower climbs aboard
 }
 
