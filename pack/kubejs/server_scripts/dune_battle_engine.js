@@ -210,6 +210,16 @@ function battleKill(b, i) {
   b.byPlayers = (b.byPlayers || 0) + k
   return k
 }
+// water brought in battle (dune_appuis.js): some of the wounded of a sector stand up again, never more than have fallen
+function battleMend(b, i, n) {
+  let left = Math.min(n, b.lost)
+  b.companies.filter(c => c.sector == i && c.n > 0).sort((a, c) => a.n - c.n).forEach(c => {
+    let k = Math.max(0, Math.min(left, BATTLE_COMPANY - c.n))
+    c.n += k
+    b.lost -= k
+    left -= k
+  })
+}
 const battleSilence = b => { if (b.foeGuns > 0) { b.foeGuns--; return true } return false }
 const battleBreakGun = b => { if (b.guns > 0) { b.guns--; b.broken++; return true } return false }
 // at: the time of the charge defused, the next one without it. Too late if it has blown.
@@ -306,11 +316,12 @@ function battleStep(b) {
       // behind walls the defender loses less; an advance under their guns costs twice as much
       let walls = attacking * 2 < ours ? 0.7 + 0.3 * b.short.sheet : 1
       let cover = attacking * 2 >= ours && b.foeGuns > 0 && phase == 'assault' ? 2 : 1
-      let lostOurs = battleRound(b, foeP * BATTLE_KILL * strength * walls * cover * (1 + 0.6 * b.short.water) / worth.size)
+      let lostOurs = battleRound(b, foeP * BATTLE_KILL * strength * walls * cover * (1 + 0.6 * b.short.water) * (s.smoke > 0 ? 0.6 : 1) / worth.size)
       let lostFoe = battleRound(b, ourP * BATTLE_KILL * strength * (attacking * 2 < ours ? 1.1 : 0.9))
       battleLoss(b, i, 'ours', lostOurs)
       battleLoss(b, i, 'foe', lostFoe)
     }
+    if (s.smoke > 0) s.smoke-- // a screen of dune_appuis.js
     // the line moves
     let was = s.line
     if (ours == 0 && foe > 0) s.push -= phase == 'guns' ? 0.04 : 0.09

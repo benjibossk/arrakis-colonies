@@ -291,7 +291,7 @@ Three honest choices for the owner
 
 ## 8. Playing again (apart, never in a total above)
 
-- New House chapter: 1.2 to 5.0 h.
+- New House chapter: 1.2 to 5.0 h, without the nine steps of its path (`HOUSE_PATHS.md`): 21 to 37 h by estimate, never played, and partly the colony time already counted here. Not added to any total.
 - The four missions of the other branches: about 0.5 / 1.1 h at the mean of section 3.
 - Second ways of the missions, if the other House takes them: at most about 8 to 20 h of content for the first 62 missions, much of it the same places. Not counted again for the later ones.
 - The other plan of the exodus and of the new desert: part of the works lines again.

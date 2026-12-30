@@ -1,0 +1,276 @@
+// A town with real work: a MineColonies colony which belongs to its House, not to a player (docs/LIVING_VILLAGES.md).
+// Nothing is founded alone: an operator stands on a level site and types /dune_villages town. The town is then one more
+// village of the register (its steward speaks for it). Whoever leads it is an officer there; the House stays the owner.
+// Cost: the colony sleeps by itself when nobody is near; here one look every ten seconds, only with a player in town.
+const TOWN_KEY = 'vil_towns'
+let townBusy = false   // one founding at a time
+const TOWN = { every: 200, near: 80, people: 14, steep: 8, x: [-8, 72], z: [-27, 53], up: 24, step: 8, hold: 1200 }
+const VIL_TOWNS = {
+  atreides: {
+    k: 'town_atreides_caladan_2:0,0', pack: 'House Atreides - Caladan', owner: 'a7e1de50-0000-4000-8000-00000ca1ada0', name: 'House Atreides',
+    steward: [17, -1],
+    // hut, plan, corner of the plan in the town (x, z), its hut block in the plan (x, z). The doors look north, on the streets
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 0, 0, 23, 24], ['cook', 'fundamentals/cook1', 35, 0, 13, 15],
+      ['residence', 'fundamentals/residence3', 0, 31, 9, 9], ['residence', 'fundamentals/residence3', 16, 31, 9, 9],
+      ['residence', 'fundamentals/residence3', 32, 31, 9, 9], ['tavern', 'fundamentals/tavern1', 48, 31, 11, 13],
+      ['builder', 'fundamentals/builder1', 0, -19, 11, 12], ['fisherman', 'agriculture/husbandry/fisherman1', 19, -19, 16, 13],
+      ['lumberjack', 'fundamentals/lumberjack1', 43, -19, 9, 12], ['guardtower', 'military/guardtower1', 56, 0, 5, 5]
+    ],
+    streets: [[-2, -3, 66, -1], [-2, 28, 66, 30], [-2, -23, 66, -20], [39, -19, 42, -4], [31, 0, 34, 27]],   // x, z to x, z
+    pond: [55, 13, 65, 23],   // for the fisher: 5 by 5 and 2 deep at the least (MineColonies)
+    lamps: [[16, -4], [57, -4], [53, 0], [5, 27], [25, 27], [45, 27], [60, 27], [5, -24], [28, -24], [49, -24], [62, -24]]
+  }
+}
+// what a hut must hold: brought again once a day, when somebody comes. [thing, how many it should have]
+const TOWN_STOCK = {
+  fisherman: [['minecraft:fishing_rod', 2]],
+  lumberjack: [['minecraft:stone_axe', 2], ['minecraft:stone_hoe', 2], ['minecraft:oak_sapling', 16]],
+  cook: [['minecraft:bread', 32], ['minecraft:cooked_cod', 32], ['minecraft:coal', 16]],
+  guardtower: [['minecraft:stone_sword', 1], ['minecraft:leather_helmet', 1], ['minecraft:leather_chestplate', 1], ['minecraft:leather_leggings', 1], ['minecraft:leather_boots', 1]],
+  builder: [['minecraft:stone_axe', 1], ['minecraft:stone_pickaxe', 1], ['minecraft:stone_shovel', 1], ['minecraft:stone_hoe', 1]]
+}
+
+// ---------- rules, without the game ----------
+function townRead(raw) {
+  let st = null
+  try { st = JSON.parse(String(raw || '')) } catch (err) { st = null }
+  return st && typeof st == 'object' && !Array.isArray(st) ? st : {}
+}
+// heights: the first free block of each sample; wet: samples under water. { y } of the ground, or { why }
+function townSite(heights, wet) {
+  const all = heights.slice().sort((a, b) => a - b), at = f => all[Math.floor((all.length - 1) * f)]
+  if (wet > all.length / 10) return { why: 'wet' }   // a pond is filled, a shore is not
+  if (at(0.9) - at(0.1) > TOWN.steep) return { why: 'steep', by: at(0.9) - at(0.1) }   // a few trees do not count
+  return { y: at(0.5) - 1 }
+}
+// one more citizen? A new town fills up; later the dead are replaced one a day
+const townGrows = (t, n, room, fresh) => n < Math.min(TOWN.people, room) && (!t.full || fresh)
+// who must be officer: the chief of the town, while the villages are open
+const townChief = (on, v) => (on && v && v.chief ? v.chief : '')
+
+// ---------- the colony ----------
+const townLoad = s => townRead(s.persistentData.getString(TOWN_KEY))
+const townSave = (s, all) => s.persistentData.putString(TOWN_KEY, JSON.stringify(all))
+const townMgr = () => Java.loadClass('com.minecolonies.api.colony.IColonyManager').getInstance()
+// MineColonies gives the number of a deleted colony to the next one: the town must still belong to its House
+function townCol(s, h, t) {
+  const col = townMgr().getColonyByWorld(t.id, s.getLevel(VIL_HOUSES[h].dim))
+  return col != null && String(col.getPermissions().getOwner()) == VIL_TOWNS[h].owner ? col : null
+}
+const townHouse = v => Object.keys(VIL_TOWNS).find(h => VIL_TOWNS[h].k == v.k) || ''
+
+// The rank follows the register: called at each save of it (dune_villages.js), at the gate, and at each look
+function townRank(s, st) {
+  const all = townLoad(s)
+  let changed = false
+  Object.keys(all).forEach(h => {
+    const t = all[h], v = vilGet(st, VIL_TOWNS[h].k), id = townChief(vilOn(s), v)
+    if ((t.officer || '') == id) return
+    const col = townCol(s, h, t)
+    if (!col) return
+    const perm = col.getPermissions(), level = s.getLevel(VIL_HOUSES[h].dim), UUID = Java.loadClass('java.util.UUID')
+    if (t.officer) perm.setPlayerRank(UUID.fromString(t.officer), perm.getRankNeutral(), level)
+    if (id) {
+      let who = UUID.fromString(id)
+      if (perm.getPlayers().containsKey(who)) perm.setPlayerRank(who, perm.getRankOfficer(), level)
+      else perm['addPlayer(java.util.UUID,java.lang.String,com.minecolonies.api.colony.permissions.Rank)'](who, v.name || id, perm.getRankOfficer())
+    }
+    t.officer = id
+    changed = true
+  })
+  if (changed) townSave(s, all)
+}
+
+function townPlan(level, law, e) {
+  // named in full: Rhino takes the version for a path on the disk, which answers nothing
+  const bp = Java.loadClass('com.ldtteam.structurize.storage.StructurePacks')['getBlueprint(java.lang.String,java.lang.String,boolean,net.minecraft.core.HolderLookup$Provider)'](law.pack, e[1] + '.blueprint', false, level.registryAccess())
+  if (bp == null) throw 'no plan ' + e[1]
+  return bp
+}
+function townHut(level, col, law, c, e, bp) {
+  const Rot = Java.loadClass('com.ldtteam.structurize.api.RotationMirror')
+  const pos = new BlockPos(c.x + e[2] + e[4], c.y + 1, c.z + e[3] + e[5]), file = e[1] + '.blueprint', lv = Number(e[1].slice(-1))
+  level.setBlockAndUpdate(pos, bp.getBlockState(bp.getPrimaryBlockOffset()))
+  const hut = level.getBlockEntity(pos)
+  hut.setRotationMirror(Rot.NONE)
+  hut.setPackName(law.pack)
+  hut.setBlueprintPath(file)
+  const b = col.getServerBuildingManager().addNewBuilding(hut, level)
+  if (b == null) throw 'no hut ' + file
+  b.setStructurePack(law.pack)
+  b.setBlueprintPath(file)
+  b.setRotationMirror(Rot.NONE)
+  b.setBuildingLevel(lv)
+  b.onUpgradeComplete(bp, lv)
+  Java.loadClass('com.minecolonies.api.util.CreativeBuildingStructureHandler').loadAndPlaceStructureWithRotation(level,
+    Java.loadClass('java.util.concurrent.CompletableFuture').completedFuture(bp), pos, Rot.NONE, true, null)
+}
+function townColony(s, h, c) {
+  const law = VIL_TOWNS[h], dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), st = vilLoad(s), all = townLoad(s)
+  const plans = law.huts.map(e => townPlan(level, law, e))   // all of them, before anything is founded
+  const mark = [c.x + law.steward[0], c.y + 1, c.z + law.steward[1]]
+  st.list = st.list.filter(o => o.k != law.k || !!o.chief)   // an earlier town that was lost
+  const v = vilAdd(st, law.k, dim, mark[0], mark[1], mark[2])
+  if (!v) return 'full'
+  v.x = mark[0]; v.y = mark[1]; v.z = mark[2]
+  const first = law.huts[0], centre = new BlockPos(c.x + first[2] + first[4], c.y + 1, c.z + first[3] + first[5])
+  const col = Java.loadClass('com.minecolonies.api.colony.savedata.IServerColonySaveData').getOrComputeSaveData(level).createColony(level, vilSietch(v), centre)
+  if (col == null) return 'failed'
+  // written at once: a stop of the server must not leave a colony nobody knows
+  all[h] = { id: Number(col.getID()), x: c.x, y: c.y, z: c.z, hold: 1 }
+  townSave(s, all)
+  col.setStructurePack(law.pack)
+  col.setName(vilSietch(v))
+  const perm = col.getPermissions()
+  perm.addPlayer(Java.loadClass('java.util.UUID').fromString(law.owner), law.name, perm.getRankOwner())
+  // an officer builds and gives work, but does not take down the huts of the House
+  perm.setPermission(perm.getRankOfficer(), Java.loadClass('com.minecolonies.api.colony.permissions.Action').BREAK_HUTS, false)
+  // a "colony manager" may type /minecolonies colony setowner, setabandoned and citizens kill: without this the chief takes the colony
+  perm.getRankOfficer().setColonyManager(false)
+  Java.loadClass('com.minecolonies.core.util.ChunkDataHelper').claimColonyChunks(level, true, col, col.getCenter())
+  col.getRaiderManager().setCanHaveRaiderEvents(false)   // one guard: a raid would empty the town
+  law.huts.forEach((e, i) => townHut(level, col, law, c, e, plans[i]))
+  duneHabiller(col, h)   // dune_colonies.js: the clothes and the names of the House
+  vilSave(s, st)
+  return ''
+}
+
+// ---------- the founding ----------
+const townForce = (s, h, t, word) => s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run forceload ${word} ${t.x + TOWN.x[0]} ${t.z + TOWN.z[0]} ${t.x + TOWN.x[1]} ${t.z + TOWN.z[1]}`)
+// the commands which make the ground: earth under the holes, a lawn, the air above, streets and lamps
+function townGround(law, c) {
+  const out = [], x0 = c.x + TOWN.x[0], x1 = c.x + TOWN.x[1], z0 = c.z + TOWN.z[0], z1 = c.z + TOWN.z[1]
+  const fill = (ya, yb, what) => out.push(`fill ${x0} ${ya} ${z0} ${x1} ${yb} ${z1} ${what}`)
+  for (let y = TOWN.up; y > 0; y -= 4) fill(c.y + y - 3, c.y + y, 'minecraft:air')
+  fill(c.y - 12, c.y - 9, 'minecraft:stone replace #minecraft:replaceable')
+  fill(c.y - 8, c.y - 5, 'minecraft:stone replace #minecraft:replaceable')
+  fill(c.y - 4, c.y - 1, 'minecraft:dirt')
+  fill(c.y, c.y, 'minecraft:grass_block')
+  law.streets.forEach(r => out.push(`fill ${c.x + r[0]} ${c.y} ${c.z + r[1]} ${c.x + r[2]} ${c.y} ${c.z + r[3]} minecraft:dirt_path`))
+  out.push(`fill ${c.x + law.pond[0]} ${c.y - 2} ${c.z + law.pond[1]} ${c.x + law.pond[2]} ${c.y} ${c.z + law.pond[3]} minecraft:water`)
+  law.lamps.forEach(l => {
+    out.push(`setblock ${c.x + l[0]} ${c.y + 1} ${c.z + l[1]} minecraft:spruce_fence`)
+    out.push(`setblock ${c.x + l[0]} ${c.y + 2} ${c.z + l[1]} minecraft:lantern`)
+  })
+  return out
+}
+function townFound(s, p) {
+  const dim = String(p.level.dimension), h = Object.keys(VIL_TOWNS).find(o => VIL_HOUSES[o].dim == dim)
+  if (!vilOn(s)) return vilNo(p, 'off')
+  if (townBusy) return vilNo(p, 'town.work')
+  if (!h) return vilNo(p, 'town.world')
+  const all = townLoad(s), law = VIL_TOWNS[h], level = p.level
+  if (all[h] && townCol(s, h, all[h])) return vilNo(p, 'town.had')
+  // the operator stands in the middle
+  const c = { x: Math.floor(p.x) - 32, y: 0, z: Math.floor(p.z) - 13 }, tops = []
+  let wet = 0
+  for (let x = TOWN.x[0]; x <= TOWN.x[1]; x += TOWN.step) for (let z = TOWN.z[0]; z <= TOWN.z[1]; z += TOWN.step) {
+    level.getChunk((c.x + x) >> 4, (c.z + z) >> 4)
+    let top = Number(level.getHeight('motion_blocking_no_leaves', c.x + x, c.z + z))
+    tops.push(top)
+    if (Number(level.getHeight('ocean_floor', c.x + x, c.z + z)) < top) wet++
+  }
+  const site = townSite(tops, wet)
+  if (site.why) return vilNo(p, 'town.' + site.why, site.by || 0, TOWN.steep)
+  c.y = site.y
+  if (!townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, c.y + 1, c.z + 24))) return vilNo(p, 'town.near')
+  townRelease(s, h)   // of a town deleted in its first minute
+  townBusy = true
+  townForce(s, h, c, 'add')
+  p.tell(TR('vil.town.work').color('gold'))
+  const jobs = townGround(law, c)
+  const next = () => {   // one command every other tick: a layer of the ground is 26 000 blocks
+    if (jobs.length) {
+      s.runCommandSilent(`execute in ${dim} run ${jobs.shift()}`)
+      return s.scheduleInTicks(2, next)
+    }
+    let why = 'failed'
+    try { why = townColony(s, h, c) } catch (err) {
+      console.error('[dune] the town was not founded: ' + err)
+      townUndo(s, h)
+    }
+    townBusy = false
+    if (why) { townForce(s, h, c, 'remove'); return vilNo(p, why == 'full' ? 'full' : 'town.' + why) }
+    p.tell(TR('vil.town.done', vilSietch(vilGet(vilLoad(s), law.k))).color('gold'))
+    s.scheduleInTicks(TOWN.hold, () => townRelease(s, h))   // the plans are laid down block after block
+  }
+  s.scheduleInTicks(20, next)
+}
+// a founding that broke in the middle leaves no colony behind
+function townUndo(s, h) {
+  const all = townLoad(s)
+  if (!all[h]) return
+  s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run minecolonies colony delete ${all[h].id} false true`)
+  delete all[h]
+  townSave(s, all)
+}
+function townRelease(s, h) {
+  const all = townLoad(s)
+  if (!all[h] || !all[h].hold) return
+  townForce(s, h, all[h], 'remove')
+  delete all[h].hold
+  townSave(s, all)
+}
+
+// ---------- the life of the town ----------
+function townStock(col) {
+  const H = Java.loadClass('net.neoforged.neoforge.items.ItemHandlerHelper')
+  col.getServerBuildingManager().getBuildings().forEach((k, b) => {
+    const list = TOWN_STOCK[String(b.getSchematicName())], inv = b.getItemHandlerCap()
+    if (!list || !inv) return
+    list.forEach(g => {
+      let had = 0
+      for (let i = 0; i < inv.getSlots(); i++) { let it = inv.getStackInSlot(i); if (String(it.id) == g[0]) had += Number(it.count) }
+      if (had < g[1]) H.insertItemStacked(inv, Item.of(g[0], g[1] - had), false)
+      b.overruleNextOpenRequestWithStack(Item.of(g[0]))   // a worker who asked before does not look again
+    })
+  })
+}
+function townLook(s, h, all, near) {
+  const t = all[h], law = VIL_TOWNS[h], dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), day = vilDay(s), col = townCol(s, h, t)
+  if (!col) {   // deleted by an operator: the place is free again
+    console.warn('[dune] the town of ' + h + ' has no colony any more')
+    if (t.hold) townForce(s, h, t, 'remove')
+    delete all[h]
+    return townSave(s, all)
+  }
+  // who already stood there at the founding, or came back into the same chunk, is not seen by the colony
+  const seen = col.getPackageManager().getCloseSubscribers()
+  near.forEach(p => {
+    let here = townMgr().getColonyByPosFromWorld(level, p.blockPosition())
+    if (here && Number(here.getID()) == t.id && !seen.contains(p)) col.getPackageManager().addCloseSubscriber(p)
+  })
+  const st = vilLoad(s), had = !!vilGet(st, law.k), v = vilAdd(st, law.k, dim, t.x + law.steward[0], t.y + 1, t.z + law.steward[1])
+  if (!v) return
+  if (!had) vilSave(s, st)
+  else townRank(s, st)
+  if (level.getEntities().find(en => en.tags.contains(VIL_HOUSES[h].npc) == true && Math.hypot(en.x - v.x, en.z - v.z) < 16)) delete vilMissed[law.k]
+  else if ((vilMissed[law.k] = (vilMissed[law.k] || 0) + 1) >= 2) {
+    delete vilMissed[law.k]
+    s.runCommandSilent(`execute in ${dim} run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${VIL_HOUSES[h].preset}.npc.snbt ${v.x + 0.5} ${v.y} ${v.z + 0.5}`)
+    s.runCommandSilent(`execute in ${dim} positioned ${v.x + 0.5} ${v.y} ${v.z + 0.5} run tp @e[tag=${VIL_HOUSES[h].npc},distance=..2] ~ ~ ~ 180 0`)
+  }
+  if (String(col.getState()) != 'ACTIVE') return
+  const men = col.getCitizenManager(), n = Number(men.getCitizens().size()), room = Number(men.getMaxCitizens()), now = JSON.stringify(t), fresh = t.day != day
+  if (townGrows(t, n, room, fresh)) {
+    men.spawnOrCreateCivilian(null, level, Java.loadClass('java.util.Collections').singletonList(col.getServerBuildingManager().getTownHall().getID()), true)
+  } else if (n >= Math.min(TOWN.people, room)) t.full = 1
+  if (fresh) { townStock(col); t.day = day }
+  if (JSON.stringify(t) == now) return
+  const latest = townLoad(s)   // townRank may have written in between
+  if (latest[h]) { latest[h].full = t.full; latest[h].day = t.day; townSave(s, latest) }
+}
+ServerEvents.tick(e => {
+  const s = e.server
+  if (s.getTickCount() % TOWN.every != 131 || !s.persistentData.getString(TOWN_KEY) || !vilOn(s)) return
+  const all = townLoad(s)
+  Object.keys(all).forEach(h => {
+    if (!VIL_TOWNS[h]) return
+    const t = all[h], near = joueurs(s).filter(p => String(p.level.dimension) == VIL_HOUSES[h].dim && Math.hypot(p.x - t.x - 32, p.z - t.z - 13) < TOWN.near)
+    if (!near.length) return
+    try { townLook(s, h, all, near) } catch (err) { console.error('[dune] the town was not looked after: ' + err) }
+  })
+})
+// a founding cut short by a stop of the server leaves its chunks forced
+ServerEvents.loaded(e => { const s = e.server; Object.keys(townLoad(s)).forEach(h => { if (VIL_TOWNS[h]) townRelease(s, h) }) })

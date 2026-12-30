@@ -12,7 +12,14 @@ function vilOn(s) {
   return String(s.persistentData.getString('vil_on')) == '1'
 }
 const vilLoad = s => vilRead(longLoad(s.persistentData, VIL_KEY))
-const vilSave = (s, st) => longSave(s.persistentData, VIL_KEY, JSON.stringify(st))
+function vilSave(s, st) {
+  longSave(s.persistentData, VIL_KEY, JSON.stringify(st))
+  vilRanks(s, st)
+}
+// who leads a real town is an officer of its colony. A colony that fails must not stop a village
+function vilRanks(s, st) {
+  try { townRank(s, st) } catch (err) { console.error('[dune] the rank in a town was not given: ' + err) }   // dune_villages_town.js
+}
 const vilDay = s => Math.floor(Number(s.overworld().time) / 24000) + 1
 const vilEra = s => (typeof eraLoad == 'function' ? eraLoad(s).era : 1)   // dune_eras.js
 const vilThing = id => Text.translate(String(Item.of(id).getDescriptionId()))
@@ -103,6 +110,15 @@ function vilCard(s, p) {
   const v = h.v, id = String(p.uuid), team = planTeam(p), day = vilDay(s), era = vilEra(s), total = vilTeam(v, team), tier = vilTier(total)
   vilSave(s, h.st)
   p.tell(vilSay(v, 'card', vilSietch(v), v.chief && !v.lives ? v.name : vilNaib(v)).color('gold'))
+  const who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight'), mine = !!v.chief && team.indexOf(v.chief) >= 0
+  const calm = vilHouse(v) == 'atreides' || (vilHouse(v) == 'harkonnen' && !v.chief)   // an affair to settle first
+  const ready = !mine && !vilCase(v, id) && total >= VIL.team && vilOwn(v, id) >= VIL.own && ['place', 'era', 'many', 'safe', 'week', 'rest'].indexOf(why) < 0
+  // what is at stake comes first, where the window never scrolls it away. Never in red: a red line is a warning for
+  // dune_ui, which takes it out of the window and leaves it to the journal
+  if (ready) {
+    p.tell(vilSay(v, calm ? 'rules' : v.chief ? 'rules_champ' : era >= 2 ? 'rules_yield' : 'rules').color('yellow'))
+    p.tell((calm ? vilSay(v, 'price', VIL.lose, VIL.rest) : TR('vil.price', VIL.lose, VIL.rest)).color('gray'))
+  }
   if (vilSize(v)) p.tell(TR('vil.size.' + vilSize(v)).color('gray'))
   if (v.chief && v.lives) p.tell(vilSay(v, 'sworn_to', v.name).color('yellow'))
   p.tell(TR('vil.stand', vilOwn(v, id), total, TR('vil.tier.' + tier)).color('white'))
@@ -114,9 +130,9 @@ function vilCard(s, p) {
     p.tell(TR('vil.parcel', need[1] * VIL.bulk, vilSietch(v), VIL.crate, VIL.give).color('gray'))
     dvTellraw(s, p, ['  ', dvButton('vil.give_button', 'green', '/dune_village give')])
   }
-  const who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight')
-  if (v.chief && team.indexOf(v.chief) >= 0) {
+  if (mine) {
     p.tell(vilSay(v, 'duty').color('gray'))
+    if (v.chief == id && townHouse(v)) p.tell(TR('vil.town.officer').color('aqua'))
     if (!vilAwake(v, era)) p.tell(TR('vil.no.era').color('gray'))
     else if (v.s != day) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
     if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, 'leave_button'), 'dark_gray', '/dune_village leave')])
@@ -127,9 +143,6 @@ function vilCard(s, p) {
   if (q) return vilCaseCard(s, p, h, q)   // dune_villages_people.js
   if (total < VIL.team || vilOwn(v, id) < VIL.own) { p.tell(TR('vil.goal', VIL.own, VIL.team).color('gray')); return }
   if (['many', 'safe', 'week', 'rest'].indexOf(why) >= 0) return vilSayNo(p, v, why, who)
-  const calm = vilHouse(v) == 'atreides' || (vilHouse(v) == 'harkonnen' && !v.chief)   // an affair to settle first
-  p.tell(vilSay(v, calm ? 'rules' : v.chief ? 'rules_champ' : era >= 2 ? 'rules_yield' : 'rules').color(calm ? 'yellow' : 'red'))
-  p.tell((calm ? vilSay(v, 'price', VIL.lose, VIL.rest) : TR('vil.price', VIL.lose, VIL.rest)).color('gray'))
   dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, v.chief && !calm ? 'retake_button' : 'claim_button'), calm ? 'gold' : 'red', '/dune_village claim')])
   if (era >= 2 && !v.chief && vilHouse(v) == 'fremen') dvTellraw(s, p, ['  ', dvButton('vil.oath_button', 'gold', '/dune_village oath', VIL.oath)])
 }
@@ -162,7 +175,7 @@ function vilParcel(s, p, h, need) {
 const vilSayTo = (p, key, a) => { p.tell(TR(key, a).color('gray')); return false }
 function vilSayNo(p, v, why, who) {
   const left = vilLeft(v, who, why)
-  if (left) return vilNo(p, 'no.' + why, left)
+  if (left) return vilNo(p, vilWord(v, 'no.' + why), left)   // a wrong name is not a lost challenge
   if (why == 'many') return vilNo(p, 'no.many', VIL.led)
   if (why == 'own') return vilNo(p, 'no.own', VIL.own, vilOwn(v, String(p.uuid)))
   if (why == 'team') return vilNo(p, 'no.team', vilTeam(v, planTeam(p)))
@@ -232,6 +245,7 @@ function vilFight(s, p, h, key, how) {
   vilTry(v, id, vilDay(s))
   vilSave(s, h.st)
   vilFights[id] = k
+  duels[id].told = true   // the village says itself what a defeat costs
   duels[id].end = (q, end) => {
     delete vilFights[id]
     if (end != 'won') vilBeaten(s, q, k)
@@ -322,6 +336,7 @@ ServerEvents.commandRegistry(e => {
   const gate = value => c => {
     const s = c.source.server
     s.persistentData.putString('vil_on', value)
+    vilRanks(s, vilLoad(s))
     s.tell(TR(value == '1' ? 'vil.on' : 'vil.off').color('gold'))
     return 1
   }
@@ -349,6 +364,7 @@ ServerEvents.commandRegistry(e => {
   }))))
   e.register(C.literal('dune_villages').requires(src => src.hasPermission(2))
     .then(C.literal('on').executes(gate('1'))).then(C.literal('off').executes(gate('0'))).then(rule)
+    .then(C.literal('town').executes(later(townFound)))   // dune_villages_town.js
     .then(C.literal('state').executes(later((s, p) => {
       const list = vilLoad(s).list
       p.tell(TR('vil.state', list.length, list.filter(v => v.chief).length).color('gold'))
