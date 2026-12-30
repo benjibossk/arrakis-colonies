@@ -20014,31 +20014,31 @@ hash = "6f633cc185729c992554f7ba24aa828724ffe2051ba69763cd4fbc40af96cfbd"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/deposit_coal.json"
-hash = "a8ec565094fd42140c9bee9fefd4186ccd317c345d1713f33875fd561c8344f9"
+hash = "2f4988df3cf721ce86cdac919dd5ea25426c32822383bb98d773a0d6889d0e8f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/deposit_copper.json"
-hash = "6ad8ad23ceb6b567d0f535f2bb0a7f3f70ed97b1a31045be629d814a58b1f8dc"
+hash = "cc809411549663164d4331c6fe12b743cb81b7f53dde1090dfc101ea5209f414"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/deposit_gold.json"
-hash = "72d56906e30774a4f92fd7f3de1eea335a47fc0a2a0a97feef097a4f154bb774"
+hash = "dc777793602e60e7f6787558d53b2032938749e609c3f56e8fb31ca04d062d40"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/deposit_iron.json"
-hash = "2e09387f06cec4076438d1ac1dd86d19eed4cb080dd135cf612597fdeb3fabfe"
+hash = "de33ecb5c6fc8d35b02688331b19d8c9b082967f3e51752848dfabe2a6ad432d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/deposit_lapis.json"
-hash = "885db05d80adbb3f008f1716edcd4d667c29ef79bd91a767472a7c5242f3ce9d"
+hash = "161eb038df6d52831c244ba294ec4877c2f94ceb9fc1ebfb24b51a4d3832f858"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/deposit_redstone.json"
-hash = "6a5c3692b06c9961a96dd8d4da3e8e707b36557b294b94fd46c948c8c7673fed"
+hash = "f9c86689680f4c0f8835325b7758891ae69b9d8f5ca0f98f4bfaa6c28c3e6bc3"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/deposit_zinc.json"
-hash = "3ea486e427ca6af0ff7e3fd220352cd21cb0336e12360867628caede370bcdee"
+hash = "af5a09ee43d854aeafe4cdcc501c868b79ab2dcc38854cd86c9574daac12bd53"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/desert_watch.json"

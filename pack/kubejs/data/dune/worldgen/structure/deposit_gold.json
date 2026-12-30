@@ -3,8 +3,8 @@
   "biomes": "#dune:has_deposit/gold",
   "placement_strategy": "overworld",
   "height": {
-    "min": 10,
-    "max": 10
+    "min": -10,
+    "max": -10
   },
   "structures": [
     {
