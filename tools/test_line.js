@@ -22,6 +22,7 @@ function start(seed) {
   const real = w.random
   w.random = () => t.roll === null ? real() : t.roll
   t.api = boot(w, FILES, NAMES, {
+    dvPick: (s, p, choices) => { if (choices.length) t.rows.push({ p, parts: choices.map(c => ({ key: c[0], command: c[1] })) }) },
     dvTellraw: (s, p, parts) => t.rows.push({ p, parts }),
     dvButton: (key, color, command) => ({ key, command }),
     DV_MONEY: { solari: SOLARI, spice: SPICE },

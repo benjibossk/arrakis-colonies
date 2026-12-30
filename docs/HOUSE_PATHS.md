@@ -10,7 +10,7 @@ Numbers live in `server/kubejs/server_scripts/dune_paths_engine.js`, the quests 
 - One colony must meet a step by itself: two half towns are not added together. Every colony of the FTB team counts, and so do the squads, operations, runs and sisters of each member.
 - Machines turn at 8 rpm or more, all at once, inside the colony, with a player within two chunks, for three looks (about half a minute). The step is then kept for the whole team, friends who join later included.
 - The three acts open the **last act** of the House. After it and the triumph of the House in the war, the ending asks for one more thing, different for each House.
-- The House officer says what is missing when a player talks to them. No command.
+- The House officer says what is missing when a player talks to them, and so does the counsellor (Z key) when nothing more urgent waits. No command.
 
 Town, everywhere: act I town hall 2 and 8 citizens; act II 3 and 16; act III 4 and 24. The third building changes with the House.
 

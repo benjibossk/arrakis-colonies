@@ -99,6 +99,7 @@ function lneWalkCmd(s, p) {
   if (!lneAt(p, l.caches[to - 1])) { p.tell(TR('lne.no.start', String(to)).color('red')); return }
   lneMem.walk[frontId(p)] = to
   p.tell(TR('lne.walk.go', String(to + 1), String(l.caches[to][0]), String(l.caches[to][2])).color('gold'))
+  dvPick(s, p, [['csl.do.walk_stop', '/dune_line stop']], 'gray')
 }
 function lneStopCmd(s, p) {
   delete lneMem.walk[frontId(p)]
