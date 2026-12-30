@@ -37,7 +37,7 @@ const LOTS = [
   { id: 'campaign', cmd: 'dune_campaign', wave: 0, open: true, when: { colony: 1, mission: 5 }, says: 'war', key: 'dune_campaign_on', t: 'b' },
   { id: 'flm', cmd: 'dune_flm', wave: 0, open: true, when: { colony: 1, mission: 5 }, says: 'smugglers', key: 'dune_flm', t: 'b' },
   { id: 'betrayal', cmd: 'dune_betrayal', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'house', key: 'dune_betrayal_on', t: 'b' },
-  { id: 'fall', cmd: 'dune_fall', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'war', doc: 'dune_fall', f: 'on' },
+  { id: 'fall', cmd: 'dune_fall', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'war', doc: 'dune_fall', f: 'on', soft: true },
   { id: 'lands', cmd: 'dune_lands', wave: 5, open: false, when: { colony: 1, mission: 7 }, need: 'fall', says: 'war', key: 'dune_lands_on', t: 'b' },
   { id: 'crusade', cmd: 'dune_crusade', wave: 0, open: true, when: { travel: 1, era: 2 }, says: 'war', key: 'dune_crus_on', t: 'b' },
 

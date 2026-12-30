@@ -151,6 +151,9 @@ function game(R, eng) {
   w = world({}, {}, eng); w.op('open', 'all'); assert.strictEqual(w.opened().length, R.LOTS.length); w.op('close', 'all'); assert.deepStrictEqual(w.opened(), []); assert.deepStrictEqual(w.log, [])
   // the old command of dune_d5x.js, on a lot that waits
   w = world({}, FULL, eng); vm.runInContext('lotsSay', w.ctx)(w.s, 'evening'); assert(JSON.parse(w.data.dune_lots).did.evening)
+  // the document of the fall is written at the first login, closed: nobody chose, it opens like the others
+  w = world({ dune_fall: '{"on":false,"treason":false,"run":null}' }, FULL, eng); w.minutes(600); assert.strictEqual(w.said('fall'), true, 'the fall opens after a login')
+  assert(/x\.on = on\n\s+fallSave\(s, x\)\n(?:\s*\/\/.*\n)?\s+lotsSay\(s, 'fall'\)/.test(fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_fall.js'), 'utf8').replace(/\r/g, '')), 'the old command of the fall says that somebody chose')
   // one lot that fails does not stop the others, and its document is not touched
   w = world({}, FULL, eng, 'bltSwitch'); w.minutes(600); assert(w.said('sea')); assert.strictEqual(w.log.length, 1)
   w = world({ dune_belt: '{broken' }, FULL, eng); w.minutes(600); assert.strictEqual(w.data.dune_belt, '{broken'); assert(w.said('sea'))
@@ -170,6 +173,7 @@ function names() {
 const good = engine(); register(good); names(); texts(good); game(good, read('dune_lots_engine.js'))
 const swap = (a, b) => src => src.replace(a, b)
 const DEFECTS = { 'a lot is missing': swap(/ {2}\{ id: 'blade'.*\n/, ''), 'a wave opens': swap("wave: 2, open: false", "wave: 2, open: true"),
+  'a login closes the fall': swap("f: 'on', soft: true", "f: 'on'"),
   'no rest': swap('st.rest = LOTS_REST', 'st.rest = 0'), 'an operator is not heard': swap('now === false && !lot.soft && !st.free[lot.id]', 'false'),
   'the group is not asked': swap('!lotsReady(lot, has)', 'false'), 'need is forgotten': swap("lot.need && said(lotsFind(lot.need)) !== true ||", ''),
   'free is forgotten': swap('st.free[id] = 1', ''), 'told twice': swap('told = true;', '') }
