@@ -9,7 +9,7 @@ There is no NPC in it yet: tenues_joueur.py calls corps() and peau(), then cuts 
 import os, sys
 from relief_pillards import MAT
 
-MAT.update(d_base='5e594e', d_pad='736d5f', d_arete='7f7868', d_cote='766e5f', d_masque='35322c', d_creux='3b3831', d_noir='262420', d_tube='1b1a19', d_tissu='4d4639', d_tissu2='5b5344')
+MAT.update(d_base='6b6851', d_pad='817d60', d_arete='8f8a6b', d_cote='848063', d_masque='3a382d', d_creux='424033', d_noir='262420', d_tube='1b1a19', d_tissu='545038', d_tissu2='645f43')
 PAL = dict(a='d_base', b='d_base', c='d_creux', m='d_arete', s='d_noir', l='lueur_b', t='d_tissu', p='peau_f', n='d_arete')
 
 

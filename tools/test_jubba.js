@@ -13,6 +13,7 @@ const src = {
   java: text(DP + 'java/fr/dune/pillards/Manteau.java'), client: text(DP + 'java/fr/dune/pillards/ManteauClient.java'),
   layer: text(DP + 'java/fr/dune/pillards/CoucheManteau.java'),
   relief: text(DP + 'java/fr/dune/pillards/CoucheRelief.java'),
+  outfit: text(DP + 'java/fr/dune/pillards/TenueJoueur.java'),
   storms: text(S + 'dune_storms.js'), survival: text(S + 'dune_survival.js'), jubba: text(S + 'dune_jubba.js'),
   sietch: text(S + 'dune_sietch.js'), items: text(K + 'startup_scripts/dune_items.js'), recipes: text(S + 'dune_recipes.js')
 }
@@ -77,8 +78,9 @@ function check(s) {
   assert(cloak.some(p => p.pli), 'no hinge')
   assert(/p\.xRot = -m\.body\.xRot/.test(s.relief) && /addOrReplaceChild\("bas", cubes/.test(s.relief), 'the hinge is not turned')
   // --- the stillsuit is still there under it: at most the plain skin layer of each limb is drawn another way
-  const lost = suit.filter(p => !bare.has(shape(p)))
+  const lost = suit.filter(p => !p.drape && !bare.has(shape(p)))   // the jubba hides the drape
   assert(lost.length <= 7 && new Set(lost.map(p => p.bone + p.slot)).size === lost.length, lost.length + ' parts of the stillsuit are gone')
+  assert(/Manteau\.look\(\w+\) != 0/.test(s.outfit) && /p\.has\("drape"\)/.test(s.outfit), 'the drape shows through the jubba')
   assert(!/(jacket|Sleeve|Pants|head|body)\.visible/.test(s.client), 'the cloak hides more than the cape and the hat')
   assert(/cape\.visible = false/.test(s.client) && /m\.hat\.visible = false/.test(s.client))
   // --- its own slot

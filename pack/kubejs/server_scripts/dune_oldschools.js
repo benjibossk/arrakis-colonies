@@ -65,8 +65,8 @@ function oscWake(s, p) {
     s.runCommandSilent(`${at}${tag}] at @s run ${cmd}`)
     s.runCommandSilent(`${at}${tag}] at @s run kill @s`)
   }
-  const who = name => once('osc_' + name, `summon dune_creatures:${OSC_WHO[name][0]} ~ ~ ~ {Tags:["osc_npc","osc_who_${name}"],PersistenceRequired:1b,` +
-    `CustomName:'{"translate":"dune.osc.who.${name}"${OSC_WHO[name][1] ? `,"insertion":"dune:errants/${OSC_WHO[name][1]}"` : ''}}'}`)
+  const who = name => resWake(s, `${at}osc_${name}`, OSC_WHO[name][0], `"osc_npc","osc_who_${name}"`,
+    `{"translate":"dune.osc.who.${name}"${OSC_WHO[name][1] ? `,"insertion":"dune:errants/${OSC_WHO[name][1]}"` : ''}}`)
   if (!held) {
     if (!(typeof lwkSparring == 'function' && lwkSparring())) who('master') // in a bout (dune_lwk.js)
     who('pupil')

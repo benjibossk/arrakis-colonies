@@ -105,7 +105,7 @@ function boot(world, defect) {
       return { box: [x, 60, z, x + (turned ? 111 : 95), 109, z + (turned ? 95 : 111)], rot: world.rot }
     } }
   vm.createContext(box)
-  vm.runInContext(cut(STP, 'stpAt') + cut(STP, 'stpMove') + swap(CHK, defect) + ';this.api={chkPlace,chkWake}', box)
+  vm.runInContext(cut(STP, 'stpAt') + cut(STP, 'stpMove') + read('server_scripts/dune_residents.js') + '\n' + swap(CHK, defect) + ';this.api={chkPlace,chkWake}', box)
   return { api: box.api, on }
 }
 const server = open => ({ persistentData: { getInt: () => open ? 1 : 0 } })

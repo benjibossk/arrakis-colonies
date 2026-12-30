@@ -5,6 +5,7 @@ House people wear the clothes of their House with one personal sign; the others 
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import habitants_dune as H, tetes_dune as T
+import drape_fremen
 from relief_pillards import R, MAT
 P = H.P
 MAT.update(cf_vin='5e1f2a', cf_vin2='431720', cf_sarc='1f5553', cf_ivoire='d5ccb4',
@@ -20,7 +21,7 @@ P.update(
   gu=dict(a='gu_pale', b='gu_gris', c='gu_blanc', m='acier', s='gu_fonce', l='lueur_o', t='gu_blanc', p='peau_h', n='c_cuivre'),
   pl=dict(a='pl_sable', b='pl_vert', c='pl_vert2', m='f_tuyau', s='f_noir', l='lueur_b', t='pl_toile', p='peau_c', n='c_cuivre'),
   ws=dict(a='ws_sable', b='ws_bleu', c='ws_bleu2', m='ws_terre', s='f_noir', l='lueur_b', t='ws_toile', p='peau_f', n='c_cuivre'),
-  wm=dict(P['fr'], a='wm_brun', b='f_gris', c='wm_ocre', t='wm_nuit'),
+  wm=dict(P['fr'], a='wm_brun', b='f_distille', c='wm_ocre', t='wm_nuit'),
   na=dict(P['fr'], t='na_brique', c='na_brique2', n='c_cuivre'),
   cb=dict(P['ct'], b='ct_ardoise', t='ct_ardoise', c='ct_ardoise2'),
   gy=dict(P['ct'], a='gy_cuir', b='gy_vert', c='gy_vert2', n='gy_vert2'), ja=dict(P['fr'], a='ja_terre', c='ja_terre2', t='f_brun'), fe=dict(P['co'], a='fe_gris', b='fe_gris2', t='k_nuit'),
@@ -95,14 +96,14 @@ def water_seller(r):
     r.lr('body', -9.4, .4, 2.8, 2.6, 4.8, 2.4, p['m'], bord=p['b']); r.lr('body', -8.9, -.2, 3.2, 1.6, 1, 1.6, p['l'])
     r.b('body', 4, 9.8, -2.2, 2.2, 4.4, 3.8, 'cuir', (0, 0, -6)); r.b('body', 4.6, 9, -.9, 1, 1.2, 1.2, p['n'], (0, 0, -6))
 def worm_master(r):
-    p = P['wm']; H.garde_fr(r, p); corps(r); H.nez(r, p)
+    p = P['wm']; H.garde_fr(r, p); drape_fremen.poser(r, 'garde'); corps(r); H.nez(r, p)
     # sand rider: open face, tied scarf, goggles up, maker hooks and rope on the back
     r.b('head', -4.8, -9.4, -4.7, 9.6, 2.2, 9.8, p['a'], (3, 0, 0)); r.b('head', -5, -7.8, -5, 10, 1.1, 10.2, p['c']); r.lr('head', -4.9, -6.8, -2.6, 1.1, 5.4, 7, p['a']); r.b('head', -4.7, -7, 4, 9.4, 7.4, 1.3, p['a'])
     r.b('head', -4.9, -1.2, -5, 9.8, 2.2, 9.8, p['c'], (4, 0, 0)); H.lunettes(r, p, True)
     for s in (-1, 1): r.b('body', -.5, -9, 5+s*.5, 1, 22, 1, p['m'], (0, 0, 32*s), (0, 3, 5)); r.b('body', -.5 if s > 0 else -2.9, -9.6, 5+s*.5, 3.4, 1.2, 1, 'ivoire', (0, 0, 32*s), (0, 3, 5)); r.b('body', 2 if s > 0 else -2.9, -8.8, 5+s*.5, .9, 2.6, 1, 'ivoire', (0, 0, 32*s), (0, 3, 5))
     r.b('body', 3.6, 8, -3, 2.6, 5, 5, 'ivoire2', (0, 0, -8)); r.b('body', 4.1, 9.4, -3.3, 2.4, 2.2, 5.6, 'cuir', (0, 0, -8))
 def fremen_naib(r):
-    p = P['na']; H.noble(r, p, 'fr'); corps(r); H.nez(r, p); capuche(r, p['t'], p['c']); tuyau(r, p)
+    p = P['na']; H.noble(r, p, 'fr'); drape_fremen.poser(r, 'noble'); corps(r); H.nez(r, p); capuche(r, p['t'], p['c']); tuyau(r, p)
     r.b('body', -4.8, -1.4, -3.8, 9.6, 2.4, 4, p['a'], (4, 0, 0)); krys(r)
 def smuggler_boss(r):
     p = P['ct']; H.soldat_ct(r, p); corps(r); H.nez(r, p); H.oreilles(r, p); T.coupe(r, 1, 'hr_noir')
@@ -151,13 +152,13 @@ def gurney(r):
     r.b('body', -2.6, 5, 3.8, 5.2, 6.4, 2.4, 'gy_bois', t, o, bord='gy_bois2'); r.b('body', -2, 3.6, 4, 4, 1.8, 2, 'gy_bois', t, o); r.b('body', -.7, -8, 4.3, 1.4, 12.4, 1.2, 'gy_bois2', t, o)
     r.b('body', -1.3, -10.4, 4.2, 2.6, 2.8, 1.4, 'gy_bois2', t, o); r.b('body', -.4, -8, 5.5, .8, 17, .6, 'ivoire', t, o); r.b('body', -1.1, 7, 5.9, 2.2, 2.2, .6, 'f_noir', t, o)
 def jamis(r):
-    p = P['ja']; H.garde_fr(r, p); corps(r); H.nez(r, p); H.oreilles(r, p); tuyau(r, p)
+    p = P['ja']; H.garde_fr(r, p); drape_fremen.poser(r, 'garde'); corps(r); H.nez(r, p); H.oreilles(r, p); tuyau(r, p)
     # bare head, tight dark hair tied behind, headband, two crysknives: he fights with both hands
     r.b('head', -4.3, -8.6, -4.2, 8.6, 1.4, 8.4, 'hr_noir'); r.b('head', -4.3, -7.4, .4, 8.6, 4.4, 4, 'hr_noir'); r.b('head', -1.2, -7, 4.2, 2.4, 3.6, 1.8, 'hr_noir')
     r.b('head', -4.7, -6.9, -4.7, 9.4, 1, 9.6, p['c']); r.b('head', -4.9, -.9, -5, 9.8, 2, 9.8, p['t'], (4, 0, 0)); krys(r)
     r.b('body', -4.8, 8.6, -3.3, 1.1, 2.4, 1.1, 'cuir', (0, 0, 14)); r.b('body', -4.9, 10.8, -3.2, 1.4, 4.6, .9, 'ivoire', (0, 0, 14))
 def farok(r):
-    p = P['fa']; H.civil(r, p, 'fr'); corps(r); H.nez(r, p); H.oreilles(r, p); T.coupe(r, 0, 'hr_gris'); robe(r, p['a'], p['c'])
+    p = P['fa']; H.civil(r, p, 'fr'); drape_fremen.poser(r, 'civil'); corps(r); H.nez(r, p); H.oreilles(r, p); T.coupe(r, 0, 'hr_gris'); robe(r, p['a'], p['c'])
     # old veteran at home: grey hair, scarred brow, heavy mantle on one shoulder, and a scarf the colour of the sea he went to war for
     r.b('head', -3.2, -6.4, -4.6, .7, 3, .7, 'na_brique2', (0, 0, -16)); r.b('head', -4.9, -1.2, -5, 9.8, 2.4, 9.8, 'fa_mer', (4, 0, 0)); r.b('head', -4.7, .8, -4.8, 9.4, .8, 9.4, 'fa_mer2', (4, 0, 0))
     r.b('body', 1.4, 1, -4.1, 2.4, 9.4, .9, 'fa_mer', (0, 0, 4), bord='fa_mer2')

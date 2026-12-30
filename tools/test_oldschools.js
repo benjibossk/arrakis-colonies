@@ -54,7 +54,7 @@ function boot(world, defect) {
     stpStart: (s, name, at) => (world.old ? null : { box: [at.x, 60, at.z, at.x + 63, 90, at.z + 63], rot: world.rot || 0 }),
     resultat: (s, cmd) => ((world.near || []).some(t => cmd.includes('tag=' + t + ',')) ? 1 : 0), opsLoad: () => ({ run: world.run || null }) }
   vm.createContext(box)
-  vm.runInContext(STORY.concat([cut(OPS, 'opsAround'), cut(OPS, 'opsPlaces'), cut(STP, 'stpAt'), cut(STP, 'stpMove'), swap(OSC, defect)]).join('\n') +
+  vm.runInContext(STORY.concat([cut(OPS, 'opsAround'), cut(OPS, 'opsPlaces'), cut(STP, 'stpAt'), cut(STP, 'stpMove'), script('dune_residents.js'), swap(OSC, defect)]).join('\n') +
     '\n;out = { opsPlaces, oscPlace, oscWake, OSC_AT, OSC_WHO }', box)
   return Object.assign(box.out, { on })
 }
