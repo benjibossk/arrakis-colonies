@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Texts of the call of the banners (server_scripts/dune_banners.js), written into the eleven language files.
 #   python -X utf8 tools/banners_text.py      safe to run again
-# One key a line: the key without "dune.bnr.", then the eleven texts in the order of LANGS, separated by '|'.
+# One key a line: the key without "dune.lvb.", then the eleven texts in the order of LANGS, separated by '|'.
 import json, re
 from pathlib import Path
 
@@ -50,7 +50,7 @@ def rows():
     for line in T.strip('\n').split('\n'):
         key, *texts = line.split('|')
         assert len(texts) == len(LANGS), '%s: %d texts' % (key, len(texts))
-        yield 'dune.bnr.' + key, texts
+        yield 'dune.lvb.' + key, texts
 
 
 def main():
