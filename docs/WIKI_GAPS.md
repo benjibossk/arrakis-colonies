@@ -85,7 +85,7 @@ To decide or to do:
 - "Build the rocket engine" after the Guild licence: in the books only the Guild leaves a system. It stays because Ad Astra needs it.
 - Bene Gesserit start on Kaitain (issue #43).
 - The people of the first era never leave: line 1 of the table below.
-- The friends of Siona are counted twice. "The stolen journals" says eleven young people left the Citadel, "Eleven Names" says eleven friends besides Siona. The wiki does not agree with itself: page Siona Atreides gives ten lost companions, page Forbidden Forest eleven who left. Ten friends and Siona, eleven in all, fits both pages; it changes the title, the texts and the stones of `q4_wood` in 11 languages.
+- The friends of Siona: decided and done. Ten friends and Siona, eleven in all. Page Siona Atreides gives ten lost companions, page Forbidden Forest eleven who left; both now fit "The stolen journals" and `q4_wood` ("Ten Names"), in the 11 languages.
 
 ## Second audit: what is left, most useful first
 

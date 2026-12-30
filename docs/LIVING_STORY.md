@@ -959,7 +959,7 @@ Two free missions an era again, in `dune_story_q1.js` (eras 1 to 3) and `dune_st
 | 2 | Fighter | `q2_threes` They Walk in Threes | Break the threes; or: Cut the road in the pass |
 | 3 | Explorer | `q3_marks` The Marks of the Thieves | Follow the marks; or: Catch the man who sells nothing |
 | 3 | Fighter | `q3_column` The Night Column | Wait for the column; or: Open the prison |
-| 4 | Explorer | `q4_wood` Eleven Names | Find where they fell; or: Catch the informer |
+| 4 | Explorer | `q4_wood` Ten Names | Find where they fell; or: Catch the informer |
 | 4 | Fighter | `q4_levy` The Borrowed Faces | Lie in wait on the road; or: Face the false guards |
 | 5 | Explorer | `q5_charts` The Blank on the Chart | Walk the blank; or: Catch the one who draws |
 | 5 | Fighter | `q5_hunters` Hunters Hunted | Lie in wait for the hunters; or: Break their circle |
