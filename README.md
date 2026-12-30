@@ -8,7 +8,7 @@
 
 [Project page](https://benjibossk.github.io/arrakis-colonies/) | [GitHub discussions](https://github.com/benjibossk/arrakis-colonies/discussions)
 
-A cooperative, desert-planet modpack for Minecraft 1.21.1 (NeoForge 21.1.268), inspired by Frank Herbert's *Dune*.
+Arrakis Colonies is a **Minecraft Dune modpack** for 1.21.1 (NeoForge 21.1.268), inspired by Frank Herbert's *Dune*: sandworms, spice, six Houses, a colony and an army, alone or with friends. [See it in videos](https://benjibossk.github.io/arrakis-colonies/minecraft-dune-modpack.html).
 
 **Unofficial fan project. Not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment, Mojang or Microsoft.**
 

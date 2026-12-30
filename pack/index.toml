@@ -22394,7 +22394,7 @@ hash = "47a3b63a576ef57587a398610873aac2c9e1ae1aeb771fbed79417f911ef3071"
 
 [[files]]
 file = "kubejs/server_scripts/dune_salusafolk.js"
-hash = "46c2587030089f495ae4a343382ec2716f3395905833a4aa81ba199e8f70f268"
+hash = "4e6c5922404a217ed0836e9f975059a9ae3b473c4debc868b40165841dc34af6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_salusafolk_engine.js"
@@ -22418,7 +22418,7 @@ hash = "5d63962687634cee164dd86fab94471489191f02fc1d1649e5790be08958c92e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sea.js"
-hash = "bc3b09f5a35b28eaccb417e8a321dfe07767a858e19f98302e49c170d8f2fddc"
+hash = "9079cf5a0a4673a72a43cb01b55f789473d8a63db8619ba4d862b6be4cb580e5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sea_engine.js"
