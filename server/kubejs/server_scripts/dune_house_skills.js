@@ -11,7 +11,8 @@ const houseSkill = (p, tag) => p.tags.contains('dune_sk_' + tag)
 const hskId = h => 'dune:house_' + h
 function hskEarned(p, h) {
   let n = Math.floor(p.persistentData.getInt('war_orders_' + h) / HSK_ORDERS)
-  for (let key in STORY_TASKS[h]) if (p.persistentData.getBoolean('story_' + h + '_' + key)) n++
+  // p1_town to p3_make (dune_paths.js) give no point: the price of the tree stays what it was
+  for (let key in STORY_TASKS[h]) if (!/^p\d_/.test(key) && p.persistentData.getBoolean('story_' + h + '_' + key)) n++
   return Math.min(HSK_POINTS, n)
 }
 function hskCategory(h) {

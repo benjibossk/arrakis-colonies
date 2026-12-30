@@ -134,6 +134,7 @@ function smugContact(server, p) {
   server.runCommandSilent(`give ${p.username} ${DV_MONEY.solari} ${run.pay + SMUG_DEPOSIT}`)
   sietchSays(p, 'smuggler_contact', TR('smug.contact_paid', run.pay, SMUG_DEPOSIT))
   addRep(p, run.gain, 'contraband', 'smugglers')
+  if (typeof pathNote == 'function') pathNote(server, p.uuid, 'runs', 1) // dune_paths.js
   server.runCommandSilent(`ftbquests change_progress ${p.username} complete ${SMUG_QUEST_TASK}`)
   if (dest !== 'caladan') storyStep(server, p, 'run_' + dest)
 }
