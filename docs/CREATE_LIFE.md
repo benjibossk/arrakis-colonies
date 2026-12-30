@@ -1,0 +1,128 @@
+# Create in the life of Arrakis
+
+What Create and its add-ons bring to the player today, what was useless, and three loops that feed each other: farms, exploration, combat. The inventory was read in the installed jars and in our scripts on 2026-12-30. Ideas are marked **built** (coded and tested outside the game, not yet played), **exists** (already in the pack) or **idea**.
+
+Rules kept for every idea: a machine does the work, a person or a place takes the product, nothing pays forever, nothing destroys a player's build, and an hour counts only when the player is doing something. Waiting for a crop, walking and repeating are not counted.
+
+## 1. What was there
+
+| Family | Blocks | Used today by a recipe, order or mission | Useless before this work |
+| --- | --- | --- | --- |
+| Create | 643 | press, mixer, drill, pump, tanks, fan, vault, steam engine, bearing, tracks, precision mechanism | all of the parcel logistics (packager, frogport, postbox, stock link, requester, gauge, chain conveyor), harvester, plough, roller, tree fertiliser, haunting, mechanical arm, sturdy sheet, copper diving set, potato cannon, elevator, display boards |
+| Aeronautics (with Simulated and Offroad) | 141 | burner, propellers, envelopes, borehead, wheels, rope winch, throttle, typewriter, assembler | optical and laser sensors, docking connector, portable engines, auger, plunger launcher, steam vent, levitite, mounted potato cannon |
+| Big Cannons | 139 | loader, powder, proximity fuze, quick-firing mechanism | most shells and rounds, bronze and steel casting, timed fuze |
+| Steam 'n' Rails | 1440 | nothing | everything; a train was only decoration |
+| Crafts & Additions | 25 | wire, capacitor, accumulator, interface, seed oil | biomass, bioethanol, tesla coil, motor, alternator, rolling mill |
+| Deco, Copycats, Interiors | 488 | one iron sheet | the rest is decoration, which is its purpose |
+| Ornithopter glider | 0 (34 items) | nothing | everything |
+
+Four things could not be made at all in survival, and closed whole families behind them:
+
+- **Netherrack** exists on no world. Without it: no cinder flour, no blaze burner, no blaze cake, no cannon bronze, no bioethanol.
+- **Tree fertiliser** asks for coral.
+- **The glider** asks for an elytra piece.
+- **Amethyst** exists on no world. Without it: no optical or laser sensor, no pulse timer, no Ixian damper.
+
+Five recipes open them, and 55 items with them (`dune_createlife_engine.js`). They are open for everybody, whatever the switch of the works says:
+
+| Made | From | Machine |
+| --- | --- | --- |
+| netherrack | magma block | fan through a soul fire |
+| 2 tree fertiliser | biomass, bone meal, poverty grass, water | mixer |
+| glider wing | 4 sails, 2 membranes, 2 plastic fibres | press on a basin |
+| amethyst shard | 2 quartz, 1 spice | heated mixer |
+| pulp (cardboard) | 4 mesquite saplings, water | mixer |
+
+Still closed: melon and chocolate (no seed or bean outside a gift), sugar cane outside Caladan and Kaitain. Nothing may require them.
+
+## 2. The works: built, closed by default
+
+An operator opens them with `/dune_works on`. The player reads `/dune_works`: twelve orders, each filled **once**. Most ask for a Create **parcel**: put the goods in a chest, set a packager against it, write the world's name on a sign placed on the packager, give it power, and hand the parcel over at the terminal of that world's port. A wrong address, a wrong port or a foreign good is refused and the parcel stays in the hand. Several parcels add up. Friends within 16 blocks share the delivery; only the one who hands it over gets the gift.
+
+| Order | Loop | Asked | Opens |
+| --- | --- | --- | --- |
+| fuel | farm | 16 biomass pellets, Arrakis | soil, rails, steel |
+| soil | farm | 16 tree fertiliser, Caladan | rations |
+| rations | farm | 64 bread, Arrakis | wing |
+| wing | explore | 2 glider wings, Giedi Prime | survey |
+| survey | explore | a flight past four marks, by glider or airship | eyes |
+| eyes | explore | 2 optical sensors, 8 electron tubes, Kaitain | |
+| rails | explore | 64 tracks, 4 railway casings, Giedi Prime | |
+| steel | fight | 16 cannon steel, Giedi Prime | rounds, shells |
+| rounds | fight | 64 machine gun rounds, Caladan | armour, hold |
+| shells | fight | 4 explosive shells, 4 timed fuzes, Kaitain | |
+| armour | fight | 8 sturdy sheets, Arrakis | |
+| hold | fight | two waves of raiders held off at your packager | |
+
+How they feed each other: the farm gives the fuel (blaze cakes) that casts the steel; the last farm order gives the membranes of the first wing; the survey brings back the crystals of the sensors; steel makes the rounds that defend the farm.
+
+The gifts are useful goods, never solari, so the works add no money to the economy (`docs/BALANCE.md`).
+
+## 3. Farms
+
+The books give the frame. Pardot Kynes planted in an order: poverty grass, then chenopod, amaranth, broom and lupine, then creosote and saguaro, then animals, then food plants such as dates, cotton, melon and coffee. Dew collectors stand around each plant. Fremen and smugglers keep kulons. No herd of cattle or sheep is described on Arrakis, so herds belong to Caladan.
+
+| Idea | What you do | Why do it again | Difficulty | Alone / group | Active hours |
+| --- | --- | --- | --- | --- | --- |
+| Biomass line, **built** | Press plants into pellets, burn them instead of coal | It is the fuel of the workshop | Easy | one line / one builds, one plants | 0.5 to 1.75 |
+| Fertiliser line, **built** | Mix biomass, bone and poverty grass | Trees and crops under glass grow faster | Medium | same | 0.5 to 1.25 |
+| Sealed sietch farm, **idea** | Harvester on a bearing over farm sand, water from windtraps, dew collectors at the edge | Bread, dates and cotton for the colony, the army and the villages | Medium | small ring / two floors | 1 to 2.5, once |
+| Order of Kynes, **idea** | Fix a dune, then plant each step; a step opens only when the last one lives | Each new dune gives a different crop | Medium | one dune / one each | 1 to 2, then new dunes only |
+| Caladan fields, **idea** | Rice in water, fish, wine; shipped to Arrakis as parcels | Goods Arrakis cannot grow | Easy | | 0.5 to 1.5 |
+| Kulon yard, **idea** | Water and feed the kulons bought from smugglers; they carry parcels | Freight where no vehicle dares to go | Easy | | 0.3 to 0.8 |
+| Spice cracking, **exists** | Harvester, carryall, refinery | See industry and freight | Hard | | counted elsewhere |
+
+## 4. Exploration
+
+| Idea | What you do | Why do it again | Difficulty | Alone / group | Active hours |
+| --- | --- | --- | --- | --- | --- |
+| The wing and the survey, **built** | Make a glider wing, fly past four marks | The glider stays: the fastest way off a cliff | Medium | same | 0.6 to 1.5 |
+| Sensors, **built** | Grow crystals, make optical sensors | They stop doors, lifts and airships by themselves | Medium | same | 0.5 to 1 |
+| Rails, **built** | Automate tracks and casings | First stock for a real line | Medium | same | 0.5 to 1.25 |
+| The rock line, **idea** | A train between two rock shelves; the order is a cargo that no person could carry | Each colony is another line, and worms cannot reach rock | Hard | short line / a whole one | 2 to 5, once per line |
+| Lost botanical stations, **exists in part** (network) | Find a station, repair its pump and its fan with your parts | Each holds another seed or plan | Medium | | 0.5 each, the first time |
+| Buried machines, **idea** | Drill out the wreck of an old harvester with an auger between two worms | An engine part that has no recipe | Hard | hard alone / one watches the sand | 0.5 each, the first time |
+| Airship freight, **idea** | Dock at a sietch in the deep desert with the docking connector | The only way to supply it | Hard | small ship / crew | 1 to 3 |
+
+## 5. Combat
+
+| Idea | What you do | Why do it again | Difficulty | Alone / group | Active hours |
+| --- | --- | --- | --- | --- | --- |
+| Steel, rounds, shells, armour, **built** | Cast steel, press rounds, fill shells, roll sturdy sheets | The same lines supply your own cannons | Hard | same lines / one line each | 2 to 5.5 |
+| Hold the works, **built** | Call raiders on your packager and hold two waves | Once; it teaches how to place turrets | Medium | 7 raiders alone, 4 more per extra player | 0.2 to 0.75 |
+| Wargoods, **exists** | Munition lines asked by the House war | Each front asks for other goods | Hard | | counted elsewhere |
+| Repair yard, **idea** | A deployer line puts sheets back on a damaged vehicle | After each battle | Medium | | 0.5 to 1.25 |
+| Supply under fire, **idea** | Parcels sent to a front by train or airship; the front loses a wave of guards without them | Every operation has another place | Hard | one load / convoy | 0.5 per new place |
+| Diving copper set against gas, **idea** | A tank of air for the poison attacks of the assassins | Prepares a known danger | Easy | | 0.2 to 0.5 |
+
+## 6. Hours, honestly
+
+Estimates with the rates of `docs/HOURS.md` (first production line 0.5 to 1.75 h, the next 0.5 to 1.25 h), not a measure:
+
+| | Low | Probable |
+| --- | --- | --- |
+| The twelve orders, once | 5.5 | 13 |
+| The fourteen quests plugged in | 0.5 | 1.5 |
+| **Total built here** | **6** | **14.5** |
+
+A group of four that shares the lines gets about 4 h each, not 14.5. Part of these hours overlaps the munition lines already counted for a player who fights the House war. The ideas are in no total.
+
+## 7. For the villages
+
+The living villages are another piece of work, with its own reputation. Two functions of `dune_createlife.js` let it take Create parcels without knowing Create:
+
+- `clParcel(stack)` returns `{ address, goods: { id: count } }`, or `null` when the stack is not a parcel or is empty.
+- `clParcelTake(player, address, wants)` takes the parcel in the hand if it bears this address and holds nothing beyond `wants`, and returns its goods; otherwise it returns `null` and takes nothing.
+
+They work even when the works are closed. Address: the village's short name, compared without capitals. Good things to ask, by place: a sietch wants fertiliser, bread, pipes and cloth; a Caladan village wants tools and machine parts and gives rice and fish; Giedi Prime wants food and wood and gives steel. One request each day for each village, not an endless counter.
+
+## 8. Limits
+
+- Nothing here has been played yet. To see first: reading a parcel held in the hand, the height test on an Aeronautics airship (the player stands on a moving structure), and whether the raiders attack at once.
+- The defence refuses to start on Peaceful, underground, or within 110 blocks of a colony. Raiders never break blocks through our script. It is forgotten at a server restart; raiders left behind disappear.
+- `tools/test_createlife.js` proves from a snapshot of the recipes (`tools/createlife_recipes.json`) that each asked good can be made and that the five recipes make no loop that gains goods. The snapshot must be made again when Create or an add-on changes version.
+- One gap predates this work and is untouched: some Simulated engine recipes look cheap in the cost model. It is not caused by the five recipes.
+
+## 9. Objects that deserve a model
+
+They use existing looks today: a parcel crate with the mark of each House, a dew collector for large farms, a Fremen seed box, a survey beacon for the four marks, and a Harkonnen raider's breaching tool.

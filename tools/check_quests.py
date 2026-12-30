@@ -73,7 +73,7 @@ def load_scripts():
     """Ids registered by the KubeJS startup scripts, including the two loops."""
     for path in glob.glob(os.path.join(KJS, 'startup_scripts', '*.js')):
         src = read(path)
-        items.update(re.findall(r"create\('(dune:[a-z0-9_]+)'[,)]", src))
+        items.update(re.findall(r"(?:create|plant)\('(dune:[a-z0-9_]+)'[,)]", src))
         for prefix, table in (('mat_', 'maisons'), ('etendard_', 'maisons'), ('fanion_', 'maisons'), ('', 'lames')):
             m = re.search(r'const %s = \{(.*?)\}' % table, src, re.S)
             if m:

@@ -17,6 +17,7 @@ function wkpKulonBuy(s, p) {
     `CustomName:'${JSON.stringify(TO('wkp.kulon.name'))}',Tags:["dune_wkp_kulon","wkp_${id}","wkpk${n}"]}`)
   p.give('minecraft:lead')
   p.tell(TR('wkp.kulon.bought').color('green'))
+  if (typeof duneQuestMark == 'function') duneQuestMark(s, p, 'kulon')   // dune_quest_marks.js
 }
 
 const wkpThirsty = (s, en) => wkpNow(s) - Number(en.persistentData.getDouble('wkp_drank')) > WKP_KULON.thirst

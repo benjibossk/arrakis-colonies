@@ -60,6 +60,43 @@
 			y: 2.0d
 		}
 		{
+			dependencies: ["01B9F9FE7723AE67"]
+			id: "480D0AA4B438102E"
+			rewards: [
+				{ count: 4, id: "27DD7C8DB10D62F0", item: { count: 1, id: "dunemm:plastic_fibers" }, type: "item" }
+			]
+			tasks: [
+				{ id: "48441D43A68CBBE1", item: { count: 1, id: "dune:wkd_filter" }, type: "item" }
+			]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["46A2113649BA3F89"]
+			id: "326EEB76C73FF311"
+			rewards: [
+				{ count: 8, id: "450A4443D7627F7C", item: { count: 1, id: "minecraft:bone_meal" }, type: "item" }
+			]
+			tasks: [
+				{ count: 8L, id: "5E8CD2B03B9295A5", item: { count: 1, id: "dune:wkd_grass" }, type: "item" }
+			]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["46A2113649BA3F89"]
+			icon: { count: 1, id: "minecraft:water_bucket" }
+			id: "336EB58839D85DE3"
+			rewards: [
+				{ count: 2, id: "6E6CB51EADDD4232", item: { count: 1, id: "dune:literjon" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:water_bucket" }, id: "3C01D935816984D5", type: "custom" }
+			]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
 			dependencies: ["46A2113649BA3F89", "01B9F9FE7723AE67"]
 			id: "4106348254AC6E83"
 			rewards: [

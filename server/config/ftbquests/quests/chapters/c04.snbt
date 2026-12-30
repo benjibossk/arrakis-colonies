@@ -58,6 +58,18 @@
 			y: 1.0d
 		}
 		{
+			dependencies: ["794853A4E5854B35"]
+			id: "42488B4EF7C3B2A5"
+			rewards: [
+				{ count: 8, id: "550EE47A229B8566", item: { count: 1, id: "dunemm:spice" }, team_reward: true, type: "item" }
+			]
+			tasks: [
+				{ id: "6F58596EF0036A1A", item: { count: 1, id: "dune:spice_coffee" }, type: "item" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
 			dependencies: ["783D684761EC5511"]
 			id: "7D1570970CDE3302"
 			rewards: [
