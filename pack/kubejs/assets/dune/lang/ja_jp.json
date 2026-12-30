@@ -14021,5 +14021,12 @@
   "dune.apu.give": "渡す：%1$s",
   "dune.apu.on": "戦闘中の支援を開放した。",
   "dune.apu.off": "戦闘中の支援を閉じた。備蓄は残る。",
-  "dune.apu.filled": "備蓄は満杯だ。"
+  "dune.apu.filled": "備蓄は満杯だ。",
+  "biome.dune.erg": "エルグ",
+  "biome.dune.deep_desert": "深砂漠",
+  "biome.dune.shield_wall": "遮蔽壁",
+  "biome.dune.salt_flats": "塩原",
+  "biome.dune.polar_cap": "極冠",
+  "dune.res.factor.arrakis": "アラキスはどこでも同じものをくれるわけではない。地下には大きな鉱床が眠っている。遮蔽壁の下には鉄、エルグの下には銅、塩原の下にはレッドストーンとラピスラズリ、深砂漠には亜鉛、極冠の下には石炭。Createの採掘機なら掘り出せる。",
+  "dune.res.factor.worlds": "そして一つの世界でしか手に入らないものもある。ダイヤモンドはジエディ・プライム、大量の金はカイテイン、結晶はウォラック9、シガワイヤーはサルーサ・セクンドゥス、米とワインはカラダンだ。"
 }

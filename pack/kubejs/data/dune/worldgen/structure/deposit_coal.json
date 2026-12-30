@@ -1,0 +1,21 @@
+{
+  "type": "create_rns:deposit",
+  "biomes": "#dune:has_deposit/coal",
+  "placement_strategy": "overworld",
+  "height": {
+    "min": 8,
+    "max": 8
+  },
+  "structures": [
+    {
+      "id": "create_rns:ore_deposit_small",
+      "weight": 70,
+      "processor": "dune:deposit_coal"
+    },
+    {
+      "id": "create_rns:ore_deposit_medium",
+      "weight": 30,
+      "processor": "dune:deposit_coal"
+    }
+  ]
+}

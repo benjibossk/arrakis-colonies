@@ -1,0 +1,20 @@
+{
+ "name": "Ricchezze di ogni terra",
+ "icon": "minecraft:raw_iron",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Arrakis conserva ovunque un po' di ferro, rame e carbone. I grandi depositi stanno in profondità, ciascuno sotto una regione:$(br2)Muro Scudo: $(l)ferro$()$(br)Erg: $(l)rame$()$(br)Distese di sale: $(l)redstone, lapislazzuli$()$(br)Deserto profondo: $(l)zinco$()$(br)Calotta polare: $(l)carbone$()"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Ogni mondo ha un bene tutto suo:$(br2)Caladan: $(l)riso, vino, frutta, pesce$()$(br)Giedi Prime: $(l)diamanti$()$(br)Salusa Secundus: $(l)filo shiga$()$(br)Kaitain: $(l)oro$()$(br)Wallach IX: $(l)ametista$()$(br2)Solo le terre mai visitate hanno queste ricchezze."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Il $(l)Deposit Scanner$() indica il deposito più vicino. Scava fino a raggiungerlo, metti appena sopra un $(l)Miner Bearing$() con una $(l)Mine Head$() sotto e fallo girare: non si esaurisce.$(br2)Il Miner Bearing richiede un frammento di ametista: mescola due quarzi e spezia in un bacile riscaldato."
+  }
+ ]
+}

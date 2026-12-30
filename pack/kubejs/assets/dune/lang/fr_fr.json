@@ -14021,5 +14021,12 @@
   "dune.apu.give": "Remettre : %1$s",
   "dune.apu.on": "Les appuis en bataille sont ouverts.",
   "dune.apu.off": "Les appuis en bataille sont fermés. La réserve est gardée.",
-  "dune.apu.filled": "La réserve est pleine."
+  "dune.apu.filled": "La réserve est pleine.",
+  "biome.dune.erg": "Erg",
+  "biome.dune.deep_desert": "Désert profond",
+  "biome.dune.shield_wall": "Bouclier",
+  "biome.dune.salt_flats": "Plaines de sel",
+  "biome.dune.polar_cap": "Calotte polaire",
+  "dune.res.factor.arrakis": "Arrakis ne donne pas la même chose partout. De grands gisements dorment sous le sol : le fer sous le Bouclier, le cuivre sous l'erg, la redstone et le lapis sous les plaines de sel, le zinc dans le désert profond, le charbon sous la calotte polaire. Une foreuse Create sait les exploiter.",
+  "dune.res.factor.worlds": "Et certaines choses ne viennent que d'un monde : les diamants de Giedi Prime, l'or en quantité de Kaitain, les cristaux de Wallach IX, le shigavrille de Salusa Secundus, le riz et le vin de Caladan."
 }

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "dune:wallach_flats",
+    "dune:wallach_moors",
+    "dune:wallach_cliffs"
+  ],
+  "features": "dune:ores/wallach_geode",
+  "step": "local_modifications"
+}

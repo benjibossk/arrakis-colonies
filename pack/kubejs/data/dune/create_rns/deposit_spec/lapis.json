@@ -1,0 +1,7 @@
+{
+  "scanner_icon_item": "minecraft:lapis_lazuli",
+  "map_icon_item": "minecraft:lapis_lazuli",
+  "structure": "dune:deposit_lapis",
+  "dimension": "dune:arrakis",
+  "scannable": true
+}

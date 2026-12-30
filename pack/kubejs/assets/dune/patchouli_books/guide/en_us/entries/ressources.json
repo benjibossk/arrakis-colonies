@@ -1,0 +1,20 @@
+{
+ "name": "Goods of each land",
+ "icon": "minecraft:raw_iron",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Arrakis keeps a little iron, copper and coal everywhere. The great deposits are deep under one region each:$(br2)Shield Wall: $(l)iron$()$(br)Erg: $(l)copper$()$(br)Salt flats: $(l)redstone, lapis$()$(br)Deep desert: $(l)zinc$()$(br)Polar cap: $(l)coal$()"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each world keeps something of its own:$(br2)Caladan: $(l)rice, wine, fruit, fish$()$(br)Giedi Prime: $(l)diamonds$()$(br)Salusa Secundus: $(l)shigawire$()$(br)Kaitain: $(l)gold$()$(br)Wallach IX: $(l)amethyst$()$(br2)Only land nobody has visited yet holds these goods."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A $(l)Deposit Scanner$() points to the nearest deposit. Dig down to it, set a $(l)Miner Bearing$() just above with a $(l)Mine Head$() directly under it, and give it rotation: it never runs dry.$(br2)The bearing asks for an amethyst shard: mix two quartz and spice in a heated basin."
+  }
+ ]
+}

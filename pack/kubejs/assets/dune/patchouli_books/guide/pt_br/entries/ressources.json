@@ -1,0 +1,20 @@
+{
+ "name": "Riquezas de cada terra",
+ "icon": "minecraft:raw_iron",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Arrakis tem um pouco de ferro, cobre e carvão em toda parte. As grandes jazidas ficam no fundo, cada uma sob uma região:$(br2)Muralha Escudo: $(l)ferro$()$(br)Erg: $(l)cobre$()$(br)Salinas: $(l)redstone, lápis-lazúli$()$(br)Deserto profundo: $(l)zinco$()$(br)Calota polar: $(l)carvão$()"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Cada mundo guarda algo seu:$(br2)Caladan: $(l)arroz, vinho, frutas, peixe$()$(br)Giedi Prime: $(l)diamantes$()$(br)Salusa Secundus: $(l)fio shiga$()$(br)Kaitain: $(l)ouro$()$(br)Wallach IX: $(l)ametista$()$(br2)Só as terras nunca visitadas têm essas riquezas."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "O $(l)Deposit Scanner$() aponta para a jazida mais próxima. Cave até ela, coloque logo acima um $(l)Miner Bearing$() com uma $(l)Mine Head$() por baixo e faça-o girar: não se esgota.$(br2)O Miner Bearing pede um fragmento de ametista: misture dois quartzos e especiaria numa bacia aquecida."
+  }
+ ]
+}

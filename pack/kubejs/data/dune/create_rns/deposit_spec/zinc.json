@@ -1,0 +1,7 @@
+{
+  "scanner_icon_item": "create:raw_zinc",
+  "map_icon_item": "create:raw_zinc",
+  "structure": "dune:deposit_zinc",
+  "dimension": "dune:arrakis",
+  "scannable": true
+}

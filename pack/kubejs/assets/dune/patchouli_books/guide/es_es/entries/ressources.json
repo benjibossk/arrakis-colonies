@@ -1,0 +1,20 @@
+{
+ "name": "Riquezas de cada tierra",
+ "icon": "minecraft:raw_iron",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Arrakis guarda un poco de hierro, cobre y carbón en todas partes. Los grandes yacimientos están en lo profundo, cada uno bajo una región:$(br2)Muralla Escudo: $(l)hierro$()$(br)Erg: $(l)cobre$()$(br)Salinas: $(l)redstone, lapislázuli$()$(br)Desierto profundo: $(l)zinc$()$(br)Casquete polar: $(l)carbón$()"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Cada mundo guarda algo propio:$(br2)Caladan: $(l)arroz, vino, fruta, pescado$()$(br)Giedi Prime: $(l)diamantes$()$(br)Salusa Secundus: $(l)hilo shiga$()$(br)Kaitain: $(l)oro$()$(br)Wallach IX: $(l)amatista$()$(br2)Solo las tierras nunca visitadas tienen estas riquezas."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "El $(l)Deposit Scanner$() señala el yacimiento más cercano. Cava hasta él, coloca justo encima un $(l)Miner Bearing$() con una $(l)Mine Head$() debajo y hazlo girar: no se agota.$(br2)El Miner Bearing pide un fragmento de amatista: mezcla dos cuarzos y especia en una cuenca caliente."
+  }
+ ]
+}

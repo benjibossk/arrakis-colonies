@@ -1,0 +1,20 @@
+{
+ "name": "Güter jeder Gegend",
+ "icon": "minecraft:raw_iron",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Ein wenig Eisen, Kupfer und Kohle gibt es überall auf Arrakis. Die großen Vorkommen liegen tief, jedes unter einer Gegend:$(br2)Schildwall: $(l)Eisen$()$(br)Erg: $(l)Kupfer$()$(br)Salzebenen: $(l)Redstone, Lapis$()$(br)Tiefe Wüste: $(l)Zink$()$(br)Polkappe: $(l)Kohle$()"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Jede Welt hat ein eigenes Gut:$(br2)Caladan: $(l)Reis, Wein, Obst, Fisch$()$(br)Giedi Prime: $(l)Diamanten$()$(br)Salusa Secundus: $(l)Shigadraht$()$(br)Kaitain: $(l)Gold$()$(br)Wallach IX: $(l)Amethyst$()$(br2)Nur nie besuchtes Land birgt diese Güter."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Der $(l)Deposit Scanner$() zeigt zum nächsten Vorkommen. Grabt euch hinab, setzt knapp darüber ein $(l)Miner Bearing$() mit einem $(l)Mine Head$() direkt darunter und dreht es: Es versiegt nicht.$(br2)Das Lager braucht eine Amethystscherbe: zwei Quarz und Gewürz in einem beheizten Becken mischen."
+  }
+ ]
+}

@@ -14021,5 +14021,12 @@
   "dune.apu.give": "上交：%1$s",
   "dune.apu.on": "战斗支援已开放。",
   "dune.apu.off": "战斗支援已关闭。储备保留。",
-  "dune.apu.filled": "储备已满。"
+  "dune.apu.filled": "储备已满。",
+  "biome.dune.erg": "沙海",
+  "biome.dune.deep_desert": "深漠",
+  "biome.dune.shield_wall": "屏蔽场城墙",
+  "biome.dune.salt_flats": "盐沼",
+  "biome.dune.polar_cap": "极冠",
+  "dune.res.factor.arrakis": "厄拉科斯并非处处出产相同。地下沉睡着大型矿床：屏蔽场城墙下是铁，沙海下是铜，盐沼下是红石和青金石，深漠里是锌，极冠下是煤。用机械动力的采矿机就能开采。",
+  "dune.res.factor.worlds": "还有些东西只产自一个世界：钻石产自羯地主星，大量黄金产自凯坦，晶体产自瓦拉赫九号星，志贺藤线产自萨鲁撒·塞康达斯，稻米和美酒产自卡拉丹。"
 }

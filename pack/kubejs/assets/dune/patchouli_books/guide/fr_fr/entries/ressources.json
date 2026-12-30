@@ -1,0 +1,20 @@
+{
+ "name": "Richesses des régions",
+ "icon": "minecraft:raw_iron",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Arrakis garde un peu de fer, de cuivre et de charbon partout. Les grands gisements sont en profondeur, chacun sous une région :$(br2)Bouclier : $(l)fer$()$(br)Erg : $(l)cuivre$()$(br)Plaines de sel : $(l)redstone, lapis$()$(br)Désert profond : $(l)zinc$()$(br)Calotte polaire : $(l)charbon$()"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Chaque monde garde un bien à lui :$(br2)Caladan : $(l)riz, vin, fruits, poisson$()$(br)Giedi Prime : $(l)diamants$()$(br)Salusa Secundus : $(l)shigavrille$()$(br)Kaitain : $(l)or$()$(br)Wallach IX : $(l)améthyste$()$(br2)Seules les terres jamais visitées portent ces richesses."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Le $(l)Deposit Scanner$() indique le gisement le plus proche. Creusez jusqu'à lui, posez un $(l)Miner Bearing$() juste au-dessus avec une $(l)Mine Head$() collée dessous, et faites-le tourner : il ne s'épuise pas.$(br2)Le Miner Bearing demande un éclat d'améthyste : deux quartz et de l'épice dans un bassin chauffé."
+  }
+ ]
+}
