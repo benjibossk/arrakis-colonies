@@ -55,3 +55,27 @@ ServerEvents.tick(e => {
   TeamColonies.getInstance().getAllColonies().forEach(c => shareColony(s, c, manager, given))
   d.put('dune_team_ranks', given)
 })
+
+// MineColonies lets every officer type /minecolonies colony setowner and setAbandoned: a teammate, made officer above,
+// could take the colony. Only the owner and an operator keep these two commands. The rank itself stays a "colony manager":
+// the council, the companies, the industry and the wars of our scripts ask for it.
+const TEAM_TAKES = /^\/?(minecolonies|mc)\s+colony\s+(setowner|setabandoned)(\s|$)/i
+function teamMayTake(ctx, p) {
+  try {
+    const c = Java.loadClass('com.minecolonies.core.commands.arguments.ColonyIdArgument').tryGetColony(ctx, 'colonyID', false)
+    return c != null && String(c.getPermissions().getOwner()) == String(p.uuid)
+  } catch (x) { return false }   // no colony to read: refused
+}
+function teamGuard(e) {
+  const pr = e.getParseResults(), line = String(pr.getReader().getString())
+  if (!TEAM_TAKES.test(line)) return
+  const src = pr.getContext().getSource(), p = src.getEntity()
+  if (p == null || src.hasPermission(2)) return
+  if (teamMayTake(pr.getContext().getLastChild().build(line), p)) return
+  e.setCanceled(true)
+  p.tell(TR('team.owner_only').color('red'))
+}
+NativeEvents.onEvent('net.neoforged.neoforge.event.CommandEvent', e => {
+  // an error thrown here would stop every command
+  try { teamGuard(e) } catch (x) { console.error('dune_team: ' + x) }
+})

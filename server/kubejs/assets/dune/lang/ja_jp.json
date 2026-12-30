@@ -108,6 +108,7 @@
   "dune.rep.line_next": "%1$s:%2$s — %3$s(次:%5$sで%4$s)",
   "dune.caravan.approach": "隊商が近づいている:%s。5分後に出発する。",
   "dune.team.officer": "あなたはチームのコロニー「%s」の士官になった。",
+  "dune.team.owner_only": "コロニーを譲れるのは所有者だけだ。",
   "dune.oath.already": "あなたはすでに誓約を立てた:%s。アラキスでは二度裏切ることは許されない。",
   "dune.oath.subtitle": "誓約を立てた",
   "dune.oath.announce": "%1$sが誓約を立てた:%2$s。",

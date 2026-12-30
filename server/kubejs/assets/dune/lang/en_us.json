@@ -108,6 +108,7 @@
   "dune.rep.line_next": "%1$s: %2$s — %3$s (next: %4$s at %5$s)",
   "dune.caravan.approach": "A caravan approaches: %s. It leaves in 5 minutes.",
   "dune.team.officer": "You are now an officer of %s, your team's colony.",
+  "dune.team.owner_only": "Only the owner of the colony can give it away.",
   "dune.oath.already": "You have already sworn an oath: %s. One does not betray twice on Arrakis.",
   "dune.oath.subtitle": "Oath sworn",
   "dune.oath.announce": "%1$s has sworn an oath: %2$s.",
