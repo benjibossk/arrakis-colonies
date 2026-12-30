@@ -322,7 +322,9 @@ function drdGunTouch(s, data, p, b) {
   drdPart(run, p.username)
   const out = drdPlant(run, part)
   if (out == 'first' || out == 'armed') soundAt(b.level, b.x, b.y, b.z, 'minecraft:entity.tnt.primed', 'block', 0.6, 1.4)
-  if (out) drdSixTell(p, out == 'armed' ? 'gold' : 'yellow', 'rs6.gun.' + out)
+  // a lit fuse is everybody's business, the rest is for the one who touched the gun
+  if (out == 'first' || out == 'armed') drdTellNear(s, data, 'rs6.gun.' + out, out == 'armed' ? 'gold' : 'yellow')
+  else if (out) drdSixTell(p, 'yellow', 'rs6.gun.' + out)
   drdSave(s)
   return true
 }

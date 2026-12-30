@@ -168,9 +168,21 @@ function dvStaffGone(server, key, port, dim, names) {
     return true
   })
 }
+// Is every place of this group in a chunk whose entities are awake? Before that, somebody summoned there cannot be
+// found again: he is taken for missing and placed a second time. A player can see the booth and still be too far.
+function dvStaffAwake(lvl, port, staff) {
+  return Object.keys(staff).every(name => {
+    const spot = staff[name]
+    const dx = typeof spot === 'number' ? spot : spot[0]
+    const dz = typeof spot === 'number' ? -4 : spot[1]
+    return lvl.isPositionEntityTicking(new FrontPos(port.x + dx, port.y + 1, port.z + dz)) == true
+  })
+}
 function dvPlaceStaff(server, key, port, staff, group) {
   const flag = `dune_port_${key}_${group}`
   const dim = DV_PLANETS[key].dim
+  // the next look, ten seconds later, tries again
+  if (!dvStaffAwake(server.getLevel(dim), port, staff)) return
   let names = Object.keys(staff)
   if (server.persistentData.getBoolean(flag)) {
     names = dvStaffGone(server, key, port, dim, names)
