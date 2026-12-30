@@ -13457,5 +13457,11 @@
   "dune.emp.say.sardaukar_guard": "Le garde ne répond pas.",
   "dune.emp.open": "La cour de l'Empereur est ouverte.",
   "dune.emp.closed": "La cour de l'Empereur est fermée.",
-  "dune.emp.coat": "Par faveur impériale, l'habit de cour de la Maison Corrino est à vous."
+  "dune.emp.coat": "Par faveur impériale, l'habit de cour de la Maison Corrino est à vous.",
+  "dune.rbr.water": "La rivière du Tyran reste dans son lit.",
+  "dune.rbr.fall": "Le pont cède ! Regagnez le bord !",
+  "dune.rbr.gone": "Le chariot royal a sombré dans la rivière Idaho.",
+  "dune.rbr.open": "Pont de la Route royale : ouvert.",
+  "dune.rbr.closed": "Pont de la Route royale : fermé.",
+  "dune.rbr.reset": "La travée est remise en place."
 }

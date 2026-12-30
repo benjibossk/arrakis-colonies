@@ -10,7 +10,7 @@ function opsCartWanted(data) {
   if (!opsLive(data)) return null
   const run = data.run, steps = opsSteps(run)
   for (let i = Math.min(run.step, steps.length - 1); i >= 0; i--) {
-    if (steps[i].scene == 'e4_cart' && run.places[steps[i].place]) return run.places[steps[i].place]
+    if (steps[i].scene == 'e4_cart' && run.places[steps[i].place] && !run.places[steps[i].place].fallen) return run.places[steps[i].place]
   }
   return null
 }
@@ -35,6 +35,7 @@ function opsCartSecond(s, data) {
   opsDims(data).forEach(dim => {
     s.getLevel(dim).getEntities().forEach(en => {
       if (String(en.type) != OPS_CART_ID || !en.isAlive()) return
+      if (typeof rbrFalls == 'function' && rbrFalls(s, en)) return // dune_rbr.js: on its way down
       const here = !kept && at && dim == at.dim && Math.abs(en.x - spot.x) < 1.5 && Math.abs(en.z - spot.z) < 1.5 && en.getTags().contains(tag)
       if (here) kept = true
       else en.discard()

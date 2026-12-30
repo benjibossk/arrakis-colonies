@@ -13457,5 +13457,11 @@
   "dune.emp.say.sardaukar_guard": "O guarda não responde.",
   "dune.emp.open": "A corte do Imperador está aberta.",
   "dune.emp.closed": "A corte do Imperador está fechada.",
-  "dune.emp.coat": "Por graça imperial, o traje de corte da Casa Corrino é seu."
+  "dune.emp.coat": "Por graça imperial, o traje de corte da Casa Corrino é seu.",
+  "dune.rbr.water": "O rio do Tirano fica em seu leito.",
+  "dune.rbr.fall": "A ponte está caindo! Voltem para a borda!",
+  "dune.rbr.gone": "O carro real afundou no rio Idaho.",
+  "dune.rbr.open": "Ponte da Estrada Real: aberta.",
+  "dune.rbr.closed": "Ponte da Estrada Real: fechada.",
+  "dune.rbr.reset": "O vão foi reposto."
 }

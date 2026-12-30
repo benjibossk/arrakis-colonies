@@ -13457,5 +13457,11 @@
   "dune.emp.say.sardaukar_guard": "卫兵没有回答。",
   "dune.emp.open": "皇帝的宫廷已开启。",
   "dune.emp.closed": "皇帝的宫廷已关闭。",
-  "dune.emp.coat": "承蒙皇恩，科瑞诺家族的宫廷礼服归你了。"
+  "dune.emp.coat": "承蒙皇恩，科瑞诺家族的宫廷礼服归你了。",
+  "dune.rbr.water": "暴君之河不可带走。",
+  "dune.rbr.fall": "桥要塌了！快回到岸边！",
+  "dune.rbr.gone": "皇家座车坠入了爱达荷河。",
+  "dune.rbr.open": "皇家大道之桥：已开放。",
+  "dune.rbr.closed": "皇家大道之桥：已关闭。",
+  "dune.rbr.reset": "桥段已复原。"
 }

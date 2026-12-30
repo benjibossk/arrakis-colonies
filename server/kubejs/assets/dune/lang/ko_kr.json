@@ -13457,5 +13457,11 @@
   "dune.emp.say.sardaukar_guard": "경비병은 대답하지 않습니다.",
   "dune.emp.open": "황제의 궁정이 열렸습니다.",
   "dune.emp.closed": "황제의 궁정이 닫혔습니다.",
-  "dune.emp.coat": "황제의 은총으로 코리노 가문의 궁정복을 받았습니다."
+  "dune.emp.coat": "황제의 은총으로 코리노 가문의 궁정복을 받았습니다.",
+  "dune.rbr.water": "폭군의 강물은 강바닥을 떠나지 않습니다.",
+  "dune.rbr.fall": "다리가 무너진다! 가장자리로 돌아가라!",
+  "dune.rbr.gone": "왕의 수레가 아이다호 강에 빠졌다.",
+  "dune.rbr.open": "왕도의 다리: 열림.",
+  "dune.rbr.closed": "왕도의 다리: 닫힘.",
+  "dune.rbr.reset": "다리 상판을 복구했습니다."
 }

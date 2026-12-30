@@ -13457,5 +13457,11 @@
   "dune.emp.say.sardaukar_guard": "The guard does not answer.",
   "dune.emp.open": "The Emperor's court is open.",
   "dune.emp.closed": "The Emperor's court is closed.",
-  "dune.emp.coat": "By imperial favour, the court coat of House Corrino is yours."
+  "dune.emp.coat": "By imperial favour, the court coat of House Corrino is yours.",
+  "dune.rbr.water": "The river of the Tyrant stays in its bed.",
+  "dune.rbr.fall": "The bridge is breaking! Get back to the rim!",
+  "dune.rbr.gone": "The royal cart has gone into the Idaho River.",
+  "dune.rbr.open": "Bridge of the Royal Road: open.",
+  "dune.rbr.closed": "Bridge of the Royal Road: closed.",
+  "dune.rbr.reset": "The span is put back."
 }

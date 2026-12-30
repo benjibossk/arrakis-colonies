@@ -13457,5 +13457,11 @@
   "dune.emp.say.sardaukar_guard": "Die Wache antwortet nicht.",
   "dune.emp.open": "Der Hof des Imperators ist geöffnet.",
   "dune.emp.closed": "Der Hof des Imperators ist geschlossen.",
-  "dune.emp.coat": "Durch kaiserliche Gunst gehört euch das Hofgewand des Hauses Corrino."
+  "dune.emp.coat": "Durch kaiserliche Gunst gehört euch das Hofgewand des Hauses Corrino.",
+  "dune.rbr.water": "Der Fluss des Tyrannen bleibt in seinem Bett.",
+  "dune.rbr.fall": "Die Brücke bricht! Zurück zum Rand!",
+  "dune.rbr.gone": "Der königliche Wagen ist im Idaho-Fluss versunken.",
+  "dune.rbr.open": "Brücke der Königsstraße: offen.",
+  "dune.rbr.closed": "Brücke der Königsstraße: geschlossen.",
+  "dune.rbr.reset": "Der Brückenbogen ist wiederhergestellt."
 }

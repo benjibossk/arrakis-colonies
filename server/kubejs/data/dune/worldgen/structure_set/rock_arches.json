@@ -240,6 +240,16 @@
     ]
    },
    {
+    "set": "dune:rbr_bridge",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     48,
+     70
+    ]
+   },
+   {
     "set": "dune:rsd_dar_es_balat",
     "chunks": 2,
     "box": [

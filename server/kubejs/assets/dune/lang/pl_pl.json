@@ -13457,5 +13457,11 @@
   "dune.emp.say.sardaukar_guard": "Strażnik nie odpowiada.",
   "dune.emp.open": "Dwór Imperatora jest otwarty.",
   "dune.emp.closed": "Dwór Imperatora jest zamknięty.",
-  "dune.emp.coat": "Z łaski cesarskiej dworski strój Rodu Corrino należy do was."
+  "dune.emp.coat": "Z łaski cesarskiej dworski strój Rodu Corrino należy do was.",
+  "dune.rbr.water": "Rzeka Tyrana zostaje w swoim korycie.",
+  "dune.rbr.fall": "Most się wali! Wracajcie na brzeg!",
+  "dune.rbr.gone": "Królewski wóz wpadł do rzeki Idaho.",
+  "dune.rbr.open": "Most Królewskiej Drogi: otwarty.",
+  "dune.rbr.closed": "Most Królewskiej Drogi: zamknięty.",
+  "dune.rbr.reset": "Przęsło zostało odbudowane."
 }

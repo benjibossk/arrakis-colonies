@@ -115,6 +115,7 @@ function opsPlaces(s, p, run) {
     let def = OPS_PLACES[name], port = DV_PLANETS[def.planet]
     if (def.from) set(def.from)
     let from = places[def.from] || (def.planet == 'arrakis' ? post : port)
+    if (typeof rbrPlace == 'function' && rbrPlace(s, places, name, from, run, port.dim)) return // dune_rbr.js
     if (typeof wplPlace == 'function' && wplPlace(s, places, name, from, run, port.dim)) return // dune_wikiplaces.js
     if (typeof chkPlace == 'function' && chkPlace(s, places, name, from, run, port.dim)) return // dune_chk.js
     if (typeof sboPlace == 'function' && sboPlace(s, places, name, from, run, port.dim)) return // dune_sbo.js
@@ -629,6 +630,7 @@ function opsClose(s, data, won, counts) {
 function opsAdvance(s, data, skipped) {
   let run = data.run, before = opsNow(run).id, out = opsNext(run, skipped)
   if (run.caches && run.caches.step == before) opsClearMarks(s, run)
+  if (typeof rbrAfter == 'function') rbrAfter(s, run, before) // dune_rbr.js
   // brought where they were going, with no stretch left: they go in, and nothing that happens there is held against the group
   let led = out == 'won' || opsLeads(run)
   if (!led) opsDims(data).forEach(dim => opsSoldiers(s, dim, 'dop_hurt').forEach(en => en.discard()))

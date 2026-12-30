@@ -13457,5 +13457,11 @@
   "dune.emp.say.sardaukar_guard": "衛兵は答えない。",
   "dune.emp.open": "皇帝の宮廷は開かれた。",
   "dune.emp.closed": "皇帝の宮廷は閉じられた。",
-  "dune.emp.coat": "皇帝の恩寵により、コリノ家の宮廷服を賜った。"
+  "dune.emp.coat": "皇帝の恩寵により、コリノ家の宮廷服を賜った。",
+  "dune.rbr.water": "暴君の川は川床から持ち出せない。",
+  "dune.rbr.fall": "橋が崩れる！岸へ戻れ！",
+  "dune.rbr.gone": "王の車はアイダホ川に沈んだ。",
+  "dune.rbr.open": "王の道の橋：開放。",
+  "dune.rbr.closed": "王の道の橋：閉鎖。",
+  "dune.rbr.reset": "橋桁を元に戻した。"
 }

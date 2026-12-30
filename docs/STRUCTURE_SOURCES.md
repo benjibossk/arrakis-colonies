@@ -72,3 +72,4 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 - Made by a script: commit the script with the `.nbt`.
 - Built by hand: say in the pull request who built it, and that it may be shared under CC BY-SA 4.0.
 - Taken from a downloaded map or plan (`tools/extract_build.py` can do that): only if its licence allows redistribution. Give the link, the author and the licence in the pull request.
+| `rbr_bridge`, `rbr_span`, `rbr_span_broken` | `tools/place_rbr.py` | new 2026-12-30, the bridge of the Royal Road over the Idaho River: gorge, one great arch, the span that falls; after photographs of the Shaharah bridge (Yemen), internal reference only, not in the repository |
