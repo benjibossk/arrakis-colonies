@@ -16986,15 +16986,15 @@ hash = "e53bf2d4ac035239f840637963ce1e230ab7043151a9d7118a5b12e8c81cd116"
 
 [[files]]
 file = "kubejs/data/dune/structure/buzzell_rock.nbt"
-hash = "991b2765b48acbdbb5aff7784dca965f71f38d34cee0870297213aa0f8cb5096"
+hash = "34070e068e1632512c35690621380c32de5cbfdce7c0a74609aa9e9298ad32fe"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_hamlet.nbt"
-hash = "0e27a2fbb08eaec287d77d4d662b14622dfce7153f0073eae857767b1a10b8fc"
+hash = "cba45a95ba6b18c4730dcd1b6a3c424c4dedd1a03801b2b819b59b8914433655"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_keep.nbt"
-hash = "29e797a11e7da4786961beb9596b8c15be2339ab84441a53f7ea6e40469e4268"
+hash = "f630e59ca2a37a77c489ea876d274d4f41cba6fa8500b5f13e469aeb73fa3c5f"
 
 [[files]]
 file = "kubejs/data/dune/structure/carryall.nbt"
@@ -17022,11 +17022,11 @@ hash = "072c026ed89c3f1030f77f12105b227cfbc0af051b81583798fd987acd0a52e1"
 
 [[files]]
 file = "kubejs/data/dune/structure/ecological_station.nbt"
-hash = "c23516f52348856656b7777295d3bc2034a4c2b011f59330be3fe102a1750728"
+hash = "9a6f003a5a395561d5e40a76a5a525a5f68f16d1c919dc4b7e58dfda1e7688a8"
 
 [[files]]
 file = "kubejs/data/dune/structure/ecological_station_deep.nbt"
-hash = "b7d51b19b41b8f4bb6a12d1fd43afbda768ebc3e4964d4222b922b8030550c0d"
+hash = "7732e03fde5d8cbb58a86e6ffc3aad23934302a3563b3ed320628b94f1ae37a9"
 
 [[files]]
 file = "kubejs/data/dune/structure/enfeil_landing.nbt"
@@ -17162,7 +17162,7 @@ hash = "4661db6ad91251f9c83f82277982b1af40b914d70388c7ead229b995d5e2abba"
 
 [[files]]
 file = "kubejs/data/dune/structure/landing_bene_gesserit.nbt"
-hash = "170f069249b4099c333e4a7721871bb78fa3beabf7854580d1b9f60829671244"
+hash = "d13b080a91ac4f08b23ef5c283ec32385e4b9d94d3bb751c4dde54b8a90ddead"
 
 [[files]]
 file = "kubejs/data/dune/structure/landing_fremen.nbt"
@@ -21843,7 +21843,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-pillards.pw.toml"
-hash = "3f0b75652121fe22ade62fc03e89b23cba46032504fb68f7873e412eb39ff7ff"
+hash = "cca6bbf789abd81e667ec348d7e25a13bce65e2d83a383f26759b5783bc93c3b"
 metafile = true
 
 [[files]]
@@ -21858,7 +21858,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-vehicles.pw.toml"
-hash = "154a00cd681bd2c271baa4235767d706be53cd856e2cdf96e916bb0409f892aa"
+hash = "683aa8372d78e53cc498e6a6346c0c7f898c37994a54f4fe056c3c594c357ca8"
 metafile = true
 
 [[files]]
