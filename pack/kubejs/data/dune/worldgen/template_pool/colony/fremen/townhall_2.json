@@ -1,0 +1,15 @@
+{
+ "fallback": "minecraft:empty",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/fremen/townhall2",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  }
+ ]
+}

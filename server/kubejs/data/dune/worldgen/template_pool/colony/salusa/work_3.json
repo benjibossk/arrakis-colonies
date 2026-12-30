@@ -1,0 +1,35 @@
+{
+ "fallback": "minecraft:empty",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/salusa/builder2",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/salusa/stonemason2",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/salusa/blacksmith2",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  }
+ ]
+}

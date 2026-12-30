@@ -1,0 +1,50 @@
+{
+ "structures": [
+  {
+   "structure": "dune:colony_corrino_1",
+   "weight": 5
+  },
+  {
+   "structure": "dune:colony_corrino_2",
+   "weight": 4
+  },
+  {
+   "structure": "dune:colony_corrino_3",
+   "weight": 2
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 22,
+  "separation": 9,
+  "salt": 51192,
+  "clear_of": [
+   {
+    "set": "dune:kaitain_sites",
+    "chunks": 6
+   }
+  ],
+  "ground": {
+   "radius": 40,
+   "max_rise": 16,
+   "min_y": 31,
+   "footprint": {
+    "width": 17,
+    "depth": 17,
+    "x1": -53,
+    "z1": -18,
+    "x2": 62,
+    "z2": 43
+   }
+  },
+  "apart": {
+   "area": [-53, -18, 62, 43],
+   "from": [
+    { "set": "dune:kaitain_sites", "chunks": 1, "box": [0, 0, 88, 89] },
+    { "set": "dune:bks_junction", "chunks": 1, "box": [0, 0, 60, 65] },
+    { "set": "dune:bks_ix", "chunks": 1, "box": [0, 0, 38, 34] },
+    { "set": "dune:sbo_halt", "chunks": 1, "box": [0, 0, 39, 29] }
+   ]
+  }
+ }
+}

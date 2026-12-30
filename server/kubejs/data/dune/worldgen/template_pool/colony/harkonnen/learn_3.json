@@ -1,0 +1,25 @@
+{
+ "fallback": "minecraft:empty",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/harkonnen/library1",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/harkonnen/hospital2",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  }
+ ]
+}

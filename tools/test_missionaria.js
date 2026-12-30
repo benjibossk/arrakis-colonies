@@ -363,8 +363,10 @@ test('every kind of place has its tag and its structure', () => {
   const kinds = /MPR_SPOTS = \[([^\]]*)\]/.exec(read('dune_missionaria.js'))[1].match(/[a-z_]+/g)
   assert.strictEqual(kinds.length, 4)
   kinds.forEach(k => {
-    assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(data, 'tags/worldgen/structure', k + '.json'))).values, ['dune:' + k])
-    assert(fs.existsSync(path.join(data, 'worldgen/structure', k + '.json')))
+    const all = JSON.parse(fs.readFileSync(path.join(data, 'tags/worldgen/structure', k + '.json'))).values
+    // the first village stays for the worlds made before the colonies (tools/gen_colony_villages.py)
+    assert.deepStrictEqual(all, ['dune:' + k].concat(k == 'fremen_village' ? [1, 2, 3].map(i => 'dune:colony_fremen_' + i) : []))
+    all.forEach(id => assert(fs.existsSync(path.join(data, 'worldgen/structure', id.replace('dune:', '') + '.json')), id))
   })
 })
 console.log('missionaria: ' + done + ' tests')

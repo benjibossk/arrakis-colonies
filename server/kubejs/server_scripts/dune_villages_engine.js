@@ -6,7 +6,7 @@ const VIL = {
   give: 8, kill: 1, kills: 4,       // points: the need of the day, an enemy killed nearby (at most so many a day)
   crate: 12, bulk: 2,               // the need of the day sent in a Create parcel: the points instead of `give`, for so many times the goods
   tiers: [0, 15, 40, 70],
-  most: 80, folk: 40,               // villages kept, people kept in each
+  most: 200, folk: 40,               // villages kept, people kept in each
   near: 48, guard: 96,              // blocks: the same village; close enough to defend it
   lose: 10, rest: 3,                // a challenge lost: points, and days before the next one
   safe: 7, again: 7,                // days: protected after a taking; between two attempts to take a village from its chief
@@ -16,8 +16,11 @@ const VIL = {
   prize: { water: 8, rep: 10 },     // once for each village, whoever takes it
   // one need a day, the same for everybody
   needs: [['dune:literjon', 2], ['create:fluid_pipe', 8], ['dunemm:spice', 8], ['create:shaft', 16], ['create:andesite_alloy', 12], ['create:iron_sheet', 8], ['create:cogwheel', 8]],
-  // sietches and naibs of the books; the first three pairs share a name there, the others are paired by us
-  seats: [['Umbu', 'Umbu'], ['Hobars', 'Hobars'], ['Tasmin', 'Tasmin'], ['Abbir', 'Bikouros'], ['Makab', 'Rajifiri'], ['Coanua', 'Takim'], ['Alhen', 'Saajid'], ['Gara Rulen', 'Djedida']],
+  // sietches and naibs of the books; the first three pairs share a name there, the others are paired by us.
+  // From Habbanya to Ta'lab the places are in the books too; the sietches after them and all these naibs are ours
+  seats: [['Umbu', 'Umbu'], ['Hobars', 'Hobars'], ['Tasmin', 'Tasmin'], ['Abbir', 'Bikouros'], ['Makab', 'Rajifiri'], ['Coanua', 'Takim'], ['Alhen', 'Saajid'], ['Gara Rulen', 'Djedida'],
+    ['Habbanya', 'Farrukh'], ['Tsimpo', 'Subiay'], ['Tuono', 'Turok'], ["Ta'lab", 'Harith'], ['Bir Tarfa', 'Yazan'], ['Ain Murra', 'Dhakir'], ['Hajar', 'Samir'], ['Wadi Sahl', 'Nasr'],
+    ['Rimal', 'Zahir'], ['Dar Shafi', 'Idris'], ['Tell Umar', 'Umar'], ['Sahrat', 'Khalid'], ['Kudayr', 'Barakat'], ['Qasr Nadir', 'Nadir'], ['Shamal', 'Jalil'], ['Bir Zeyn', 'Zeyn']],
   heirs: ['Merkur', 'Cahueit', 'Legg', 'Fash'],   // who leads after a chief steps down
   // places which have a master of their own in the story
   held: { sietch_tabr: ['Tabr', 'Stilgar'], sietch_jacurutu: ['Jacurutu', 'Namri'] }

@@ -172,7 +172,7 @@ function hopMenu(server, p, pilot) {
   if (!list.length) { hopPilotSays(p, TR('hop.none')); return }
   list.forEach(c => {
     const h = st.list[c.id]
-    dvTellraw(server, p, [Object.assign(hopName(c.id, h), { color: 'yellow' }), '  ',
+    dvTellraw(server, p, [Object.assign(hopName(c.id, h), { color: 'yellow' }), ': ',
       Object.assign(TO('hop.line', String(c.d), String(c.secs)), { color: 'gray' }), '  ',
       dvButton('hop.button', 'green', '/dune_hop go ' + c.n, String(c.price))])
   })
@@ -245,7 +245,7 @@ function hopRefund(p, amount) {
 }
 function hopSpotNear(lvl, f) {
   var r, dx, dz, dy
-  for (r = 0; r <= 5; r++) {
+  for (r = 2; r <= 6; r++) {   // the pilot stands on the halt itself: land beside them, not inside
     for (dx = -r; dx <= r; dx++) {
       for (dz = -r; dz <= r; dz++) {
         if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue
@@ -277,7 +277,7 @@ function hopLand(server, p, f, force) {
   const spot = hopSpotNear(lvl, f)
   if (p.isPassenger()) server.runCommandSilent(`ride ${n} dismount`)
   // the halt has been built over: the spaceport, whose arrival circle is always clear
-  if (spot) server.runCommandSilent(`execute in ${HOP_DIM} run tp ${n} ${spot.x + 0.5} ${spot.y} ${spot.z + 0.5}`)
+  if (spot) server.runCommandSilent(`execute in ${HOP_DIM} run tp ${n} ${spot.x + 0.5} ${spot.y} ${spot.z + 0.5} facing ${f.x + 0.5} ${f.y + 1.5} ${f.z + 0.5}`)
   else dvSend(server, p, 'arrakis')
   ;['darkness', 'slowness'].forEach(e => server.runCommandSilent(`effect clear ${n} minecraft:${e}`))
   const label = String(p.persistentData.getString('hop_label'))
@@ -324,16 +324,16 @@ EntityEvents.death(e => {
   const p = e.entity
   if (!p.isPlayer() || !hopFlying(p)) return
   const f = hopFlightRead(p.persistentData.getString('hop_flight'))
-  e.cancel()
   p.health = p.maxHealth
   if (f) hopLand(p.server, p, f, true)
   else p.persistentData.remove('hop_flight')
+  e.cancel()   // last: cancel() leaves the handler at once
 })
 
 ItemEvents.entityInteracted(e => {
   if (String(e.hand) != 'MAIN_HAND' || !e.target.tags.contains(HOP_TAG) || !e.server) return
-  e.cancel()
   hopMenu(e.server, e.player, e.target)
+  e.cancel()   // last: cancel() leaves the handler at once
 })
 
 ServerEvents.commandRegistry(e => {
