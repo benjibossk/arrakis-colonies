@@ -22,11 +22,15 @@ import net.minecraft.server.packs.resources.ResourceManager;
  * with the origin on the ground; model space is mirrored on all three axes.
  */
 final class VehicleModel {
+    /** Everything but the panes. */
     final ModelPart root;
+    /** The panes alone, on bones that never move: drawn apart, see GlassLayer. Null without any. */
+    final ModelPart glass;
     final Map<String, ModelPart> bones = new HashMap<>();
 
-    private VehicleModel(ModelPart root) {
+    private VehicleModel(ModelPart root, ModelPart glass) {
         this.root = root;
+        this.glass = glass;
     }
 
     static VehicleModel load(ResourceManager resources, ResourceLocation location) {
@@ -37,11 +41,30 @@ final class VehicleModel {
         }
     }
 
+    private static boolean pane(JsonObject cube) {
+        String mat = cube.has("mat") ? cube.get("mat").getAsString() : "";
+        return mat.equals("glass") || mat.equals("smoke");
+    }
+
     private static VehicleModel build(JsonObject json) {
+        boolean panes = false;
+        for (JsonElement bone : json.getAsJsonArray("bones")) {
+            for (JsonElement cube : bone.getAsJsonObject().getAsJsonArray("cubes")) {
+                panes |= pane(cube.getAsJsonObject());
+            }
+        }
+        Map<String, String> parents = new HashMap<>();
+        VehicleModel model = new VehicleModel(bake(json, false, parents), panes ? bake(json, true, new HashMap<>()) : null);
+        for (String name : parents.keySet()) {
+            model.bones.put(name, model.find(name, parents));
+        }
+        return model;
+    }
+
+    private static ModelPart bake(JsonObject json, boolean panes, Map<String, String> parents) {
         MeshDefinition mesh = new MeshDefinition();
         Map<String, PartDefinition> parts = new HashMap<>();
         Map<String, float[]> pivots = new HashMap<>();
-        Map<String, String> parents = new HashMap<>();
         for (JsonElement element : json.getAsJsonArray("bones")) {
             JsonObject bone = element.getAsJsonObject();
             String name = bone.get("name").getAsString();
@@ -52,6 +75,9 @@ final class VehicleModel {
             CubeListBuilder cubes = CubeListBuilder.create();
             for (JsonElement cubeElement : bone.getAsJsonArray("cubes")) {
                 JsonObject cube = cubeElement.getAsJsonObject();
+                if (pane(cube) != panes) {
+                    continue;
+                }
                 float[] min = floats(cube.getAsJsonArray("min"));
                 float[] size = floats(cube.getAsJsonArray("size"));
                 float[] uv = floats(cube.getAsJsonArray("uv"));
@@ -70,12 +96,7 @@ final class VehicleModel {
             parents.put(name, parent);
         }
         JsonArray texture = json.getAsJsonArray("texture");
-        VehicleModel model = new VehicleModel(
-                LayerDefinition.create(mesh, texture.get(0).getAsInt(), texture.get(1).getAsInt()).bakeRoot());
-        for (String name : parts.keySet()) {
-            model.bones.put(name, model.find(name, parents));
-        }
-        return model;
+        return LayerDefinition.create(mesh, texture.get(0).getAsInt(), texture.get(1).getAsInt()).bakeRoot();
     }
 
     private ModelPart find(String name, Map<String, String> parents) {
