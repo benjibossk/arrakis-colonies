@@ -66,6 +66,7 @@ function boot() {
     dvQuestDone: () => state.suit, DV_ACT_ONE: '', councilMine: () => state.huts ? colony : null, councilAll: () => state.huts ? [colony] : [], councilRank: () => 1,
     councilFacts: () => ({ dim: 'dune:arrakis', buildings: state.huts }), dvTravelOpen: () => state.travel, councilData: () => ({ colonies: {} }), councilKey: () => 'k', councilFresh: () => ({ cur: null }),
     councilNext: () => ({ why: state.council ? 'later' : '' }), councilCycle: () => 0, councilAge: () => 0, warGet: () => ({ orders: { fremen: {} } }), warToday: () => state.today, frontLive: () => state.front,
+    pathMissing: () => ({ end: state.end, lines: state.lacks || [] }), pathList: (p, l) => l.forEach(x => p.tell(T(x))),
     joueurs: () => server.players, landAll: () => ({}), dvStored: () => null, duneOrigin: () => ({ x: 9000, y: 70, z: 9000 }), frontHigh: () => 64, LAND_DIM: 'dune:arrakis', FrontPos: function () {},
     dvSafe: (l, x, y, z) => y == 64, playerNamed: (s, n) => server.players.find(p => p.username == n), repPage: p => p.tell(T('reps')), defectOffers() {}, dvCount: () => 3
   })
@@ -101,6 +102,10 @@ state.travel = true; state.council = false; eq(step(), 'council', 'the council w
 state.council = true; state.today = ''; eq(step(), 'order', 'order of the day unread')
 state.today = 'done'; state.front = true; eq(step(), 'front', 'front open')
 state.front = false; eq(step(), 'mission', 'nothing presses')
+state.lacks = ['guards']; eq(X.cslStep(server, ana).say, 'path.ask', 'the act of the House lacks something')
+X.cslCard(server, ana); ok(ana.told.some(t => t.key == 'path.ask') && ana.told.some(t => t.key == 'guards'), 'the counsellor says what is missing')
+state.end = true; eq(X.cslStep(server, ana).say, 'path.ask_end', 'the ending lacks something')
+state.lacks = []; state.end = false; ana.told.length = 0; ana.buttons.length = 0
 state.mission = true; eq(step(), 'mission_run', 'a mission runs')
 X.ctx.battleMem.run = {}; eq(step(), 'battle', 'a battle comes before all')
 
