@@ -383,7 +383,7 @@ def shaddam(r):
     lr('body', -4.7, 10, -2.9, 3.5, 11.6, .9, p['a'], anim='pan', force=.35, piv=(-3, 10, -2.6), bord='k_or')
     b('body', -4.7, 10, 2.1, 9.4, 11.8, .9, p['a'], (3, 0, 0), (0, 10, 2.5), 'cape', bord='k_or'); H.cotes(r, p['a'], 11, 'k_or')
     # narrow shoulder pieces, straight sleeves with deep cuffs, tall black boots
-    lr('right_arm', -4.1, -3, -2.8, 5.1, 1.3, 5.6, p['a'], (0, 0, -6), bord='k_or'); lr('right_arm', -3.35, -1.8, -2.35, 4.7, 9, 4.7, p['a'])
+    lr('right_arm', -4.1, -3, -2.8, 5.1, 1.3, 5.6, p['a'], (0, 0, -6), bord='k_or'); lr('right_arm', -3.45, -1.8, -2.45, 4.9, 9, 4.9, p['a'])
     lr('right_arm', -3.6, 6, -2.6, 5.2, 2.8, 5.2, p['b'], bord='k_or')
     lr('right_leg', -2.3, 0, -2.3, 4.6, 7, 4.6, p['b']); lr('right_leg', -2.45, 6.6, -2.55, 4.9, 5.6, 5.1, 'sombre'); lr('right_leg', -2.55, 10.6, -3, 5.1, 1.5, 5.7, 'sombre')
 # Irulan, eldest daughter: fair hair under a thin gold circlet and a short ivory veil, a pearl court gown with a purple front.

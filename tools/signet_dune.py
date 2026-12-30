@@ -232,7 +232,7 @@ def model(house):
     """Flat icon in the inventory, relief everywhere else."""
     p = signet(house)
     shown(p, (0, 0, 0), ground=.3, fixed=(0, .7), third=((0, 0, 0), (0, 2.5, 1), .3),
-          first=((0, -35, 0), (1.1, 3, 1), .35), head=((0, 0, 0), (0, 13, 0), .5))
+          first=((0, -35, 0), (1.1, 3, 1), .2), head=((0, 0, 0), (0, 13, 0), .5))
     return p
 
 
