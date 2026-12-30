@@ -592,6 +592,7 @@ function frontDawn(s, st, before) {
 function frontReopen(s, st) {
   frontRewind(st.front) // dune_front_engine.js
   if (typeof cwForget == 'function') cwForget(s, st.front) // dune_colonywar.js
+  if (typeof apuForget == 'function') apuForget(s) // dune_appuis.js
   if (typeof vetBattle == 'function') vetBattle(s, 'forget', st.front, {}) // dune_veteran.js
   if (frontSite(s)) frontForce(s, frontSite(s), st.front, false)
   frontFree(s)
