@@ -17886,99 +17886,99 @@ hash = "3e28f9964bf4520acf975a560183a4b49076e01a46c2a40b0536dae6cbdae5b5"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1a.nbt"
-hash = "222d9869d735ae6d09eedc07740d8c3569da21bbcacbfaa8a250e0e1c9b1d27c"
+hash = "0b80d801c48a7da71c47d07c3fdba0d6d8c19f6ca84fb3df4a5c544fac5f60e3"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1a_e.nbt"
-hash = "93a3007f5320b93030071c81e37cbfcd0e16842d71cb66486a0c11935b34b764"
+hash = "28c7b9aa7c5403ae7af8516586526fa0620f6c1cab9c23b83302125cac3b50fd"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1a_w.nbt"
-hash = "833b79fa7dc066c3b0353bf76f5ff36d1fd06d1d920cdfd503575928da80699e"
+hash = "60e5d21336d19b65ec4c3b0223faa3b4fffe8f2c97c5e216c11edba88d73efba"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1b.nbt"
-hash = "676596356ad11f63439b3d472ba8edffa80c5f2358389d253fdd69b802ecc080"
+hash = "ce33837986fcaf75fddd3b0d941c87bd74f16d38bd237854653afbfe75c6d0a1"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1b_e.nbt"
-hash = "68026dbe65d602f714841b80f668f2894bcecad2d67f3b4d108fc7ee1fb835ee"
+hash = "a76e07ac979508b2e93ff79513bc4f0d06e66615693fc1b61f8b0c9f33df2105"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1b_w.nbt"
-hash = "1a0fadcc1d045c767104316476aef7c5cf46e0f87c397e97ab9d081725d2dea2"
+hash = "8a4dcb6d47f23539bbf079efe2aa22d4c11f6417e9c39748052f7bb0741024a8"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1c.nbt"
-hash = "8eb23e13666d440f64a07159020c85e6eb97d7aa6afea633c8b2c0eeec79eceb"
+hash = "b1194e3bb7ae34663baa717f567f26d3e6c1aba90718f00b5de12b2e9486b2d6"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1c_e.nbt"
-hash = "3e14eb8eb5c80508918f457f69a8c198599d591ea514d33e01c54e5b8d4e92d0"
+hash = "683595984cb90ce48b18e34f41fe0ceb2aacd80ffccb1fb1d8fbdab16873c6d3"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_1c_w.nbt"
-hash = "ad7524610d6c3510e26833e75fc3f335463ccadb028e907e80b5bd37827aa0cc"
+hash = "b3c1e51cbd7a4f4c6fb9c2a32487f3c0f56ddef24b68c693737dfcf942c054f1"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2a.nbt"
-hash = "bce399aa34984179151ac121f06a2349101a433c5488cf0239c2b5dd0c29a331"
+hash = "bd1afb72a6804ef39f2e2621fbd7957ee7b104d5cc35cae673cfd2a4ed279af7"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2a_e.nbt"
-hash = "b9459cc341c07b9a87a06f7136de4882bbf1785ecd2740464fb91405d56def09"
+hash = "47d93b6d1d0b3b18f16b4aee07603114e8b752caeb149a37b4324c266324fec9"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2a_w.nbt"
-hash = "62d1340a5a3c2130c81c0b7822f2a342f8dcd1892d15fd05bf32f4016521fd3d"
+hash = "2ce524d5e50672ecb5122ec7bc7aa3ca011da53d482f266f95b5a75b6f291bbf"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2b.nbt"
-hash = "10ef8b0f908c3941c51cb80a1f761f0d2d10e51cb7c12c8c38607752e9dea578"
+hash = "b2cf991f7baa001af95967658a09d0592cafd31b47fb9bad6bf4e213da375e33"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2b_e.nbt"
-hash = "0c129c9680683ac3e4e0e92be3fe24ae3a04aa1e6964ef506c27bd05498af1ed"
+hash = "d02095224229b827e2828bfda22a20920c35193d9cbd2744152821feff0523b6"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2b_w.nbt"
-hash = "dc3b81df921f88a4f559c3633586cc2e970f46d656b4dff5ddde55f4c7a86fa6"
+hash = "6115f0313c2a659eb106dc9aeec7fa7069982b51cba5f6dab4e9f3a0663d1df2"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2c.nbt"
-hash = "9bdec23fecc88b1f03be4f7959d2f795a50dfd55b679d3c352bd9d25727d5afd"
+hash = "fbfe85d74516adf386a65be56a432f3b46f5cea243e0b2f9eebff5ef060af2bd"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2c_e.nbt"
-hash = "a88186ee82d6efd5b753da4747c9098b05b8c8bf0bcf8381792f98d9d2fe42b0"
+hash = "ca5dccfc3486670115983d4415fec6661fde7260ff0de3201a7a3a792e0ecc88"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_2c_w.nbt"
-hash = "6fa5d02a25b598be18cb0d66c7c07958435b68723531fdd94e554c8f2d648b22"
+hash = "96d72f254c4c9793620a0b980959e8acd62b11681ebba38697cc9bc03a1dcd65"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_3a.nbt"
-hash = "059e13c3e9dc39dd55b6b405bdd9bdc55dc9daaf4abe6214a10bce03fc1fb19e"
+hash = "9bdd404bf75aaa63476e66f3575ceb81fc6b7917c9aa2f893780b08f4e02c52f"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_3a_e.nbt"
-hash = "38bec51935ef293b1696ea4eb9f0ad69fbe66b2e728a08097615ddf729bd4201"
+hash = "eb407b652aa44ef3152eecfec9f01e3adaf75510331d1869c41532907c5d46ea"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_3a_w.nbt"
-hash = "09a1f42ab7e71530b1d3eab789fb2420d868dfc8fb822c05288ef0f678b05cfc"
+hash = "6709b2ef0e7f0a14520a1876eb12e81657966f27982278275629babd4a9775a9"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_3b.nbt"
-hash = "72994c8b7e432de85ee10044f14c1687b15e31791f3eedc86619cb0a6f9b18d3"
+hash = "9e525e3ec87f3b49602f64c3deaa0f8b30e55bb9b147443fa83027aab7a94b36"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_3b_e.nbt"
-hash = "f98cf0a1b2485ded63951f4694090f31fbfa250851d348d74fd5fb52f3d8190b"
+hash = "63abbaec3f4068e9d459b531cc2ff23f38611ca10726d706545067616aed4d51"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/square_3b_w.nbt"
-hash = "d024be8da8846f8607ad4da4ba198ebda0e3e0b9024ee58df48e4270cd21fdd8"
+hash = "0dbb63033cad0bf6421a3cd3041d2ba65642f139afa0c2d99f91e914b3e42c8f"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/fremen/stonemason1.nbt"
@@ -18811,6 +18811,10 @@ hash = "10aff8ee8fc78a98a0abd43c51df27a610c88746cd7a1bb459987f17e16c8e48"
 [[files]]
 file = "kubejs/data/dune/structure/wpl_troop_carrier.nbt"
 hash = "c758a24588a18f83b62c88a9a2f75439d3be9e12fd978d7d32a00f56f1fddb7e"
+
+[[files]]
+file = "kubejs/data/dune/tags/block/village_roads.json"
+hash = "f03ace89d16e1c02038e7605c78bbf5ac97cc980f09a32ec06c92f438dd38cc5"
 
 [[files]]
 file = "kubejs/data/dune/tags/entity_type/patrols.json"
@@ -23114,7 +23118,7 @@ hash = "5ff92809ccfd1060a1aa0f489468453fd87e4dfa2dafbe9a679b51fa7db2c7bb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_roads.js"
-hash = "3490ef96c991399df667af3f4a95a0979a409b1d583993353d788dc24975b9b2"
+hash = "d4c4ba035a312d32bec88c8e042e8c64bccf2ab7a83aed3c03237e9df11d0ee0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_town.js"
