@@ -121,6 +121,8 @@ A sietch is led by a **naib**. The usual way to become naib is to call out the o
 
 Sietch Tabr is never taken: it is Stilgar's.
 
+Today every sietch of the pack is placed with Stilgar as its naib. Once villages are open, only Tabr keeps him: each other sietch gets a naib with a name and clothes of their own. Closed again, it shows Stilgar as before.
+
 ### Atreides: the Duke's trust
 Never a murder: killing a steward closes this path for good in that village.
 Serve until the village speaks for you, clear up one crime there (find who sells the fish stores), then see the Duke, or after him Gurney Halleck. You are named **steward**. You owe an open table: food for the hamlet, and to come when it calls.
