@@ -146,7 +146,8 @@ function sgeRent(s, p) {
   if (st) return sgeMine(st, p) ? sgeNo(p, 'have') : sgeNo(p, 'taken')
   if (String(p.level.dimension) != FRONT_DIM) return sgeNo(p, 'planet')
   const id = frontId(p), past = sgePast(s)[id]
-  const next = sgeNextDoctrine(past)
+  // the holder of seven comes back for the stakes only (dune_siege_stake.js)
+  const left = sgeNextDoctrine(past), next = left || (typeof prvOpen == 'function' && prvOpen(s) ? 'mass' : null)
   if (!next) return sgeNo(p, 'done')
   if (dvCount(p, 'dune:solari') < SGE_LEASE) return sgeNo(p, 'solari', SGE_LEASE)
   const x = Math.floor(p.x) - SGE_HEART, z = Math.floor(p.z) - SGE_HEART
@@ -161,6 +162,7 @@ function sgeRent(s, p) {
   st = sgeNew(x, z, g, sides[Math.floor(Math.random() * sides.length)], next)
   sgeSeal(st, g.low)
   st.phase = 'build'
+  st.only = !left
   st.owner = id
   st.name = String(p.username)
   st.house = String(getFaction(p) || '')
@@ -292,7 +294,8 @@ function sgeStart(s, st) {
   if (!sgeStand(m, sgeAt(SGE_HEART, SGE_HEART), sgeHeartOf(low).y)) return 'shut'
   if (st.posts.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'badpost'
   if (sgeHas(st.doctrine, 'blockade') && st.stores.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'store'
-  let near = sgeClose(s, st, SGE_AT_HAND), n = sgeMen(sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]), sgePast(s)[st.owner])
+  let near = sgeClose(s, st, SGE_AT_HAND), all = sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]), n = sgeMen(all, sgePast(s)[st.owner])
+  if (st.bait) n = prvMen(st.bait.size, sgeHost(all)) // dune_siege_stake_engine.js: the stake sets the number, not the first sieges
   if (opsRoom(s, FRONT_DIM, n + st.posts.length) < n + st.posts.length) return 'room'
   sgeForce(s, st, true)
   sgeMem.arm = { st: st, stage: 'walk', job: sgeSearch(m, sgeHeartOf(low), false), m: m, walls: walls, n: n, walk: null, dig: null, live: null, queue: [], total: 0, ticks: 0, worst: 0, checks: Date.now() - from }
@@ -393,9 +396,10 @@ function sgeFight(s, st) {
     }
   }
   if (!end && run.burnt.filter(x => x).length != burnt) {
-    around.forEach(p => p.tell(TR('sge.store.lost').color('red')))
+    around.forEach(p => p.tell(TR(st.bait ? 'prv.stolen' : 'sge.store.lost').color('red')))
     live.job = sgePlanner(run, live.m)
   }
+  if (st.bait && around.length) live.stolen = prvPiles(live) // dune_siege_stake.js
   live.ms = Math.max(live.ms, Date.now() - from)
   if (end) { sgeOver(s, st, end); return }
   if (run.t % 2 == 0) around.forEach(p => s.runCommandSilent(`title ${p.username} actionbar ${TJ('sge.bar', 'gold', live.men.length + live.reserve.length, run.hold, SGE_TAKE, SGE_TIME - run.t)}`))
@@ -419,6 +423,7 @@ function sgeHome(s) {
 }
 // Called off: no winner. The walls come back as they were, and the next assault waits for a word
 function sgeOff(s, st, why) {
+  if (st.bait) prvOff(st, sgeMem.live) // dune_siege_stake.js
   sgeHome(s)
   st.phase = st.robot ? 'clear' : 'mend'
   st.end = st.robot ? 'off' : undefined
@@ -444,7 +449,10 @@ function sgeOver(s, st, end) {
   if (typeof sghReport == 'function') sghReport(st, report, live)
   st.end = end
   st.phase = 'clear'
-  if (!st.robot) {
+  // the stake of spice has its own bill (dune_siege_stake.js): no siege is won or lost by it
+  const bait = st.bait ? prvOver(s, st, end, live) : null
+  if (bait) report.burnt = -1
+  if (!st.robot && !bait) {
     let past = sgePast(s), mine = past[st.owner] || (past[st.owner] = {})
     mine.last = st.doctrine
     if (taken) mine['lost_' + st.doctrine] = (mine['lost_' + st.doctrine] || 0) + 1
@@ -465,12 +473,13 @@ function sgeOver(s, st, end) {
   sgeHome(s)
   sgePut(s) // written before it is paid: never twice
   pay.forEach(q => fieldGive(s, q[0], 'dune:solari', q[1]))
-  if (typeof cmpSiege == 'function') cmpSiege(s, st, end, pay) // dune_campaign.js
+  if (bait) prvPay(s, st, bait)
+  else if (typeof cmpSiege == 'function') cmpSiege(s, st, end, pay) // dune_campaign.js
   console.info('SIEGE report ' + st.num + ' ' + sgeMem.slow + ' ms ' + JSON.stringify(report))
   sgeClose(s, st, SGE_AROUND).forEach(p => {
     sgeTell(p, report)
     pay.filter(q => q[0] == frontId(p)).forEach(q => p.tell(TR('sge.paid', q[1]).color('green')))
-    if (!st.robot && !report.kept) p.tell(TR(taken ? 'sge.back.half' : 'sge.back.all').color('gray'))
+    if (!st.robot && !report.kept && !bait) p.tell(TR(taken ? 'sge.back.half' : 'sge.back.all').color('gray'))
   })
 }
 // What a player reads after an assault: where they came in, what never served, what held
@@ -553,6 +562,7 @@ function sgeGiveBack(s, st) {
   sgePut(s) // struck before it is given
   Object.keys(owed).forEach(id => fieldGive(s, st.owner, id, owed[id]))
   if (coins) fieldGive(s, st.owner, 'dune:solari', coins)
+  if (st.bait) fieldGive(s, st.owner, 'dunemm:spice', st.bait.n) // dune_siege_stake.js
   let p = st.robot ? null : frontOnline(s, st.owner)
   if (p) p.tell(TR('sge.given').color('green'))
 }
@@ -564,6 +574,7 @@ function sgeLeave(s, p) {
   if (sgeMem.confirm[id] === undefined || sgeMem.clock - sgeMem.confirm[id] > 30) {
     sgeMem.confirm[id] = sgeMem.clock
     p.tell(TR('sge.sure').color('yellow'))
+    dvPick(s, p, [['csl.do.plot_back', '/dune_siege leave']], 'red')
     return false
   }
   delete sgeMem.confirm[id]
@@ -707,7 +718,7 @@ function sgeCard(s, p) {
   p.tell(TR('sge.title').color('gold'))
   if (!st) {
     if (!sgeOpen(s)) { p.tell(TR('front.closed').color('red')); return }
-    if (!sgeNextDoctrine(sgePast(s)[frontId(p)])) p.tell(TR('sge.done').color('gray'))
+    if (!sgeNextDoctrine(sgePast(s)[frontId(p)]) && !(typeof prvOpen == 'function' && prvOpen(s))) p.tell(TR('sge.done').color('gray'))
     else {
     p.tell(TR('sge.intro', SGE_PLOT, SGE_KEEP_OFF).color('gray'))
     p.tell(TR('sge.stake').color('gray'))
@@ -718,8 +729,9 @@ function sgeCard(s, p) {
     p.tell(TR('sge.phase.' + st.phase).color('yellow'))
     if (st.phase == 'build') {
       p.tell(TR('sge.foe', TR('house.' + sgeFoeHouse(st.house)), sgeDir(st.side)).color('red'))
-      sgeKinds(st.doctrine).forEach(d => p.tell(TR('sge.doctrine.' + d).color('red')))
-      if (sgeKinds(st.doctrine).length > 1) p.tell(TR('sge.last').color('gold'))
+      if (st.bait) p.tell(TR('prv.out', String(st.bait.n), sgeDir(st.side)).color('red')) // dune_siege_stake.js
+      else if (!st.only) sgeKinds(st.doctrine).forEach(d => p.tell(TR('sge.doctrine.' + d).color('red')))
+      if (!st.bait && sgeKinds(st.doctrine).length > 1) p.tell(TR('sge.last').color('gold'))
       if (st.known) sgeFacts(st, p)
       else if (st.scout) p.tell(TR('sge.scout.where', Math.round(frontFar(p, st.scout[0], st.scout[1])), sgeDir(st.side)).color('aqua'))
       p.tell(TR('sge.heart', SGE_TAKE).color('gray'))
@@ -727,8 +739,10 @@ function sgeCard(s, p) {
       if (sgeMine(st, p)) {
         add('post', 'aqua', 'post')
         add('unpost', 'gray', 'unpost')
-        if (sgeHas(st.doctrine, 'blockade')) SGE_STORES.forEach((k, i) => add('store_' + k, 'aqua', 'store ' + k))
-        add('assault', 'red', 'assault')
+        if (st.posts.length) dvPick(s, p, [['csl.do.duty_wall', '/dune_siege duty wall'], ['csl.do.duty_mason', '/dune_siege duty mason']])
+        if (!st.bait && sgeHas(st.doctrine, 'blockade')) SGE_STORES.forEach((k, i) => add('store_' + k, 'aqua', 'store ' + k))
+        if (typeof prvOpen == 'function' && prvOpen(s)) { parts.push(' '); parts.push(dvButton('prv.button.master', 'gold', '/dune_provoke')) }
+        if (!st.bait && !st.only) add('assault', 'red', 'assault')
         add('leave', 'gray', 'leave')
       } else p.tell(TR('sge.whose', st.name).color('gray'))
     }
@@ -742,6 +756,8 @@ function sgeCall(s, p) {
   if (!sgeOpen(s)) { p.tell(TR('front.closed').color('red')); return false }
   if (!sgeMine(st, p)) return sgeNo(p, 'none')
   if (frontFar(p, sgeMid(st).x, sgeMid(st).z) > SGE_AT_HAND) return sgeNo(p, 'far')
+  if (st.only && !st.bait) return sgeNo(p, 'done')
+  if (st.calm && Date.now() < st.calm) { p.tell(TR('prv.calm', String(Math.ceil((st.calm - Date.now()) / 60000))).color('yellow')); return false }
   let no = sgeStart(s, st)
   if (!no) return true
   return no == 'busy' ? (p.tell(TR('lnd.no.busy').color('red')), false) : sgeNo(p, no, SGE_KEEP_OFF)

@@ -20,7 +20,7 @@ Code: GNU GPL v3. Original assets: CC BY-SA 4.0. [Source](https://github.com/ben
 
 ---
 
-Made for the [Arrakis Colonies](https://www.curseforge.com/minecraft/modpacks/arrakis-colonies) modpack. Early beta.
+Made for [Arrakis Colonies](https://www.curseforge.com/minecraft/modpacks/arrakis-colonies), a Minecraft Dune modpack. Early beta.
 
 **Unofficial fan project. Not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment or any other rights holder of *Dune*.**
 

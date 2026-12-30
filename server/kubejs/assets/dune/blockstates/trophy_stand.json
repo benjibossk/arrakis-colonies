@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"dune:block/trophy_stand"},"facing=east":{"model":"dune:block/trophy_stand","y":90},"facing=south":{"model":"dune:block/trophy_stand","y":180},"facing=west":{"model":"dune:block/trophy_stand","y":270}}}

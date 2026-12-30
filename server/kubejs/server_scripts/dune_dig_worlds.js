@@ -452,7 +452,11 @@ function dgwChoose(s, p, choice) {
 }
 function dgwStatus(s, p) {
   const data = dgwLoad(s), run = data.run
-  if (!dgwLive(data)) { p.tell(TR('dgw.none').color('gray')); return }
+  if (!dgwLive(data)) {
+    p.tell(TR('dgw.none').color('gray'))
+    if (DGW_WORLDS[dvKeyOfDim(p.level.dimension)]) dvPick(s, p, [['csl.do.dig_start', '/dune_dig_world start']], 'green')
+    return
+  }
   p.tell(dgwName(run.planet).color('gold'))
   if (run.phase == 'clue') p.tell(TR('dgw.marks', run.marks.east.x, run.marks.east.z, run.marks.northWest.x, run.marks.northWest.z).color('yellow'))
   if (run.phase == 'puzzle') {
@@ -461,6 +465,7 @@ function dgwStatus(s, p) {
     p.tell(TR('dgw.where', run.site.x, run.site.z).color('gray'))
   }
   if (run.phase == 'choose') dgwAsk(s, p)
+  dvPick(s, p, [['csl.do.dig_tools', '/dune_dig_world recover'], ['csl.do.leave', '/dune_dig_world leave']], 'gray')
 }
 // back after a death or a disconnection: the brush, the floor redrawn, the text again
 function dgwRecover(s, p) {

@@ -74,6 +74,12 @@ function ixnCard(s, p) {
   if (o.lead) p.tell(TR('ixn.debt.lead', String(o.lead.at[0]), String(o.lead.at[1])).color('yellow'))
   if (o.worker) p.tell(TR('ixn.worker.come').color('gold'))
   if (o.due) ixnChoices(s, p, o)
+  let go = [['csl.do.ixn_dealer', '/dune_ixian dealer'], ['csl.do.ixn_search', '/dune_ixian search']]
+  if (!o.lead) go.push(['csl.do.ixn_debt', '/dune_ixian debt'])
+  if (o.worker) go.push(['csl.do.ixn_worker', '/dune_ixian worker'])
+  dvPick(s, p, go)
+  dvPick(s, p, IXN_MACHINES.filter(k => o.parts[k] && o.mount != k).map(k => [TO('csl.do.ixn_mount', TO('ixn.machine.' + k)), '/dune_ixian mount ' + k]), 'green')
+  dvPick(s, p, IXN_MACHINES.filter(k => o.machines[k] && o.machines[k].done && !o.machines[k].declared).map(k => [TO('csl.do.ixn_declare', TO('ixn.machine.' + k)), '/dune_ixian declare ' + k]), 'yellow')
 }
 function ixnState(o, k, day) {
   let m = o.machines[k]
@@ -91,6 +97,7 @@ function ixnChoices(s, p, o) {
   p.tell(TR('ixn.choice.hide').color('gray'))
   p.tell(TR('ixn.choice.pay', ixnBribe(o)).color('gray'))
   p.tell(TR('ixn.choice.accuse').color('gray'))
+  dvPick(s, p, [['csl.do.ixn_bribe', '/dune_ixian pay'], ['csl.do.ixn_accuse', '/dune_ixian accuse']], 'red')
 }
 
 // ---------- the dealer ----------
@@ -108,9 +115,14 @@ function ixnDealer(s, p) {
   p.tell(TR(ixnKnown(o) ? 'ixn.dealer.known' : 'ixn.dealer.hello').color('yellow'))
   IXN_MACHINES.forEach(k => {
     let c = ixnCost(k, ixnKnown(o))
-    p.tell(TR('ixn.dealer.line', ixnName(k), c['dune:solari'], c['dunemm:plasteel_ingot'], c['dune:cargo_shigawire'], k).color('gray'))
+    p.tell(TR('ixn.dealer.line', ixnName(k), c['dune:solari'], c['dunemm:plasteel_ingot'], c['dune:cargo_shigawire']).color('gray'))
   })
-  if (IXN_OWN_PLATES.concat([IXN_OWN_REEL]).some(id => dvCount(p, id) > 0)) p.tell(TR('lse.ixn.own').color('aqua'))
+  let free = IXN_MACHINES.filter(k => !o.machines[k] && !o.parts[k])
+  dvPick(s, p, free.map(k => ['ixn.machine.' + k, '/dune_ixian buy ' + k]), 'green')
+  if (IXN_OWN_PLATES.concat([IXN_OWN_REEL]).some(id => dvCount(p, id) > 0)) {
+    p.tell(TR('lse.ixn.own').color('aqua'))
+    dvPick(s, p, free.map(k => [TO('csl.do.ixn_own', TO('ixn.machine.' + k)), '/dune_ixian buy ' + k + ' own']))
+  }
   return true
 }
 function ixnBuy(s, p, k, own) {

@@ -161,7 +161,7 @@ function sgeStore(s, p, k) {
   if (sgeInHeart(x, z) || !sgeStand(sgeMap(sgeMem.ground.low, sgeWalls(st)), sgeAt(x, z), y)) return sgeNo(p, 'store')
   st.stores[k] = [x, y, z]
   sgePut(s)
-  p.tell(TR('sge.store.set', TR('sge.store.' + SGE_STORES[k])).color('green'))
+  p.tell((st.bait ? TR('prv.moved') : TR('sge.store.set', TR('sge.store.' + SGE_STORES[k]))).color('green'))
   return true
 }
 

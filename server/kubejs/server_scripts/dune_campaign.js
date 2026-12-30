@@ -98,6 +98,7 @@ function cmpCard(s, p) {
     out.push(' ', button('cmp.button.store', 'yellow', '/dune_campaign store'))
   }
   if (c.report.length) out.push(' ', button('cmp.button.report', 'aqua', '/dune_campaign report'))
+  out.push(' ', dvButton('csl.pick', 'dark_red', '/dune_campaign stop', TO('csl.do.cmp_stop')))
   dvTellraw(s, p, out)
 }
 
@@ -126,7 +127,7 @@ function cmpTargets(s, p, land) {
     else out.push(dvButton('cmp.op.' + q.op, 'green', `/dune_campaign order ${q.op} ${land}`), ' ')
   })
   CMP_WHAT.forEach(w => out.push(dvButton('cmp.button.scout_' + w, 'aqua', `/dune_campaign scout ${land} ${w}`), ' '))
-  out.push(dvButton('cmp.button.ask', 'white', `/dune_campaign ask ${land} intent`), ' ')
+  CMP_WHAT.forEach(w => out.push(dvButton('csl.pick', 'white', `/dune_campaign ask ${land} ${w}`, TO('csl.do.cmp_ask_' + w)), ' '))
   out.push(dvButton('cmp.button.secure', 'yellow', '/dune_campaign secure ' + land))
   dvTellraw(s, p, out)
 }

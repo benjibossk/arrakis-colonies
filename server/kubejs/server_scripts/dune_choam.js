@@ -97,6 +97,7 @@ function choamMenu(s, p) {
   if (typeof arbCounter == 'function') arbCounter(s, p) // dune_arbiter.js
   if (typeof dstCounter == 'function') dstCounter(s, p) // dune_distrans.js
   if (typeof chrCounter == 'function') chrCounter(s, p) // dune_charter.js
+  if (typeof surCounter == 'function') surCounter(s, p) // dune_surplus.js
   if (st.law) { line('choam.law_' + st.law.type, 'red', warHouseO(st.law.house), String(st.law.until)); return }
   if (f == '') { line('choam.no_house', 'gray', ''); return }
   if (st.votes[String(p.uuid)]) { line('choam.voted', 'gray', ''); return }

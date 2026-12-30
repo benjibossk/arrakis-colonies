@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Destillanzug-Filter",
-  "Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an (/dune_suit)."
+  "Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an."
  ],
  "c01/desertplants": [
   "Den Sand halten",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "Die Front",
-  "Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Mit /dune_front lest ihr den Plan."
+  "Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Euer Berater (Taste Z) liest euch den Plan vor."
  ],
  "c08/envoys": [
   "Freunde in der Wüste",
@@ -731,76 +731,94 @@
   "Gewinne das Vertrauen zweier Häuser, die einander hassen, etwa Atreides und Harkonnen: 10 Ruf bei beiden."
  ],
  "cf_atreides/war_first": [
-  "Der erste Befehl",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Der Befehl des Herzogs",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_atreides/war_trusted": [
-  "Die rechte Hand",
+  "Das Vertrauen des Herzogs",
   "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
  ],
  "cf_atreides/war_aim": [
   "Der Name lebt",
-  "Höchstes Ziel: Gerechtigkeit für Leto und ein Arrakis, das mit seinem Volk regiert wird. Hilf Haus Atreides, im Krieg 100 Punkte Einfluss zu erreichen."
+  [
+   "Höchstes Ziel: Gerechtigkeit für Leto und ein Arrakis, das mit seinem Volk regiert wird. Hilf Haus Atreides, im Krieg 100 Punkte Einfluss zu erreichen.",
+   "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Zufriedenheit: 6; Fremen: Ansehen 25."
+  ]
  ],
  "cf_harkonnen/war_first": [
-  "Der erste Befehl",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Der Befehl des Barons",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_harkonnen/war_trusted": [
-  "Die rechte Hand",
+  "Dem Baron nützlich",
   "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
  ],
  "cf_harkonnen/war_aim": [
   "Ein Harkonnen auf dem Thron",
-  "Höchstes Ziel: Arrakis auspressen, bis sein Gewürz das Imperium kauft. Hilf Haus Harkonnen, im Krieg 100 Punkte Einfluss zu erreichen."
+  [
+   "Höchstes Ziel: Arrakis auspressen, bis sein Gewürz das Imperium kauft. Hilf Haus Harkonnen, im Krieg 100 Punkte Einfluss zu erreichen.",
+   "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Wachen: 12; Kaserne (Stufe 2)."
+  ]
  ],
  "cf_fremen/war_first": [
-  "Der erste Befehl",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Das Wort des Naib",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_fremen/war_trusted": [
-  "Die rechte Hand",
+  "Blut des Stammes",
   "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
  ],
  "cf_fremen/war_aim": [
   "Wasser für Arrakis",
-  "Höchstes Ziel: Liets Traum, ein grünes Arrakis ohne fremde Herren. Hilf den Fremen, im Krieg 100 Punkte Einfluss zu erreichen."
+  [
+   "Höchstes Ziel: Liets Traum, ein grünes Arrakis ohne fremde Herren. Hilf den Fremen, im Krieg 100 Punkte Einfluss zu erreichen.",
+   "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Bürger, die das Land bestellen: 4."
+  ]
  ],
  "cf_corrino/war_first": [
-  "Der erste Befehl",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Der Befehl des Imperators",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_corrino/war_trusted": [
-  "Die rechte Hand",
+  "Das Vertrauen des Imperators",
   "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
  ],
  "cf_corrino/war_aim": [
   "Der unangefochtene Thron",
-  "Höchstes Ziel: Kein Haus ist stark genug, sich dem Imperator zu verweigern. Hilf Haus Corrino, im Krieg 100 Punkte Einfluss zu erreichen."
+  [
+   "Höchstes Ziel: Kein Haus ist stark genug, sich dem Imperator zu verweigern. Hilf Haus Corrino, im Krieg 100 Punkte Einfluss zu erreichen.",
+   "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Häuser, die dir vertrauen (10): 2."
+  ]
  ],
  "cf_smugglers/war_first": [
-  "Der erste Befehl",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Der erste Auftrag",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_smugglers/war_trusted": [
-  "Die rechte Hand",
+  "Teil der Mannschaft",
   "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
  ],
  "cf_smugglers/war_aim": [
   "Alle kaufen bei uns",
-  "Höchstes Ziel: Gewürz, das kein Thron beherrscht. Hilf den Schmugglern, im Krieg 100 Punkte Einfluss zu erreichen."
+  [
+   "Höchstes Ziel: Gewürz, das kein Thron beherrscht. Hilf den Schmugglern, im Krieg 100 Punkte Einfluss zu erreichen.",
+   "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Kuriere: 3; Zwei verfeindete Häuser, die dir beide vertrauen (10)."
+  ]
  ],
  "cf_bene_gesserit/war_first": [
-  "Der erste Befehl",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Der Befehl der Schwestern",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_bene_gesserit/war_trusted": [
-  "Die rechte Hand",
+  "Das Vertrauen der Schwestern",
   "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
  ],
  "cf_bene_gesserit/war_aim": [
   "Die Hand hinter jedem Thron",
-  "Höchstes Ziel: eine Schwester an jedem Hof und der Kwisatz Haderach unter ihrer Führung. Hilf der Schwesternschaft, im Krieg 100 Punkte Einfluss zu erreichen."
+  [
+   "Höchstes Ziel: eine Schwester an jedem Hof und der Kwisatz Haderach unter ihrer Führung. Hilf der Schwesternschaft, im Krieg 100 Punkte Einfluss zu erreichen.",
+   "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Höfe mit einer Schwester: 3."
+  ]
  ],
  "cf_atreides/signal": [
   "Ein Feuer für die Überlebenden",
@@ -825,7 +843,10 @@
  "cf_fremen/amtal/task": "Gewinne den Amtal gegen Jamis",
  "cf_fremen/last": [
   "Das erste grüne Land",
-  "Letzter Akt. Wenn die Fremen im Krieg 60 Punkte Einfluss erreichen, pflanze unter dem freien Himmel von Arrakis einen Mesquite-Setzling und halte den Boden um ihn herum. Die Harkonnen und die Sardaukar werden wegen des Baumes kommen. Überlebt er, so hat Liets Traum begonnen. Der Setzling wurzelt nur in Rocksand, den eine Steinsäge aus Sandstein schneidet."
+  [
+   "Letzter Akt. Wenn die Fremen im Krieg 60 Punkte Einfluss erreichen, pflanze unter dem freien Himmel von Arrakis einen Mesquite-Setzling und halte den Boden um ihn herum. Die Harkonnen und die Sardaukar werden wegen des Baumes kommen. Überlebt er, so hat Liets Traum begonnen. Der Setzling wurzelt nur in Rocksand, den eine Steinsäge aus Sandstein schneidet.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
  ],
  "cf_fremen/last/task": "Pflanze einen Mesquitebaum und verteidige ihn",
  "cf_atreides/betrayal": [
@@ -840,7 +861,10 @@
  "cf_atreides/halleck/task": "Finde Gurney Halleck bei den Schmugglern",
  "cf_atreides/last": [
   "Kanly",
-  "Letzter Akt. Wenn das Haus Atreides im Krieg 60 Punkte Einfluss erreicht, folgt Feyd-Rautha, der Erbe des Barons, dem Ruf des Kanly. Sprich mit dem Offizier in der Halle von Arrakeen und kämpfe gegen ihn: ein einziger Kreis, nur Klingen, kein Schild. Hüte dich vor dem vergifteten Sporn an seiner Hüfte."
+  [
+   "Letzter Akt. Wenn das Haus Atreides im Krieg 60 Punkte Einfluss erreicht, folgt Feyd-Rautha, der Erbe des Barons, dem Ruf des Kanly. Sprich mit dem Offizier in der Halle von Arrakeen und kämpfe gegen ihn: ein einziger Kreis, nur Klingen, kein Schild. Hüte dich vor dem vergifteten Sporn an seiner Hüfte.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
  ],
  "cf_atreides/last/task": "Besiege Feyd-Rautha im Duell",
  "cf_harkonnen/baron": [
@@ -850,7 +874,10 @@
  "cf_harkonnen/baron/task": "Sprich mit dem Baron auf Giedi Prime",
  "cf_harkonnen/last": [
   "Die Arena von Giedi Prime",
-  "Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild."
+  [
+   "Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
  ],
  "cf_harkonnen/last/task": "Siege in der Arena",
  "cf_corrino/fenring": [
@@ -860,7 +887,10 @@
  "cf_corrino/fenring/task": "Sprich mit Graf Fenring auf Kaitain",
  "cf_corrino/last": [
   "Der Preis des Schweigens",
-  "Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen."
+  [
+   "Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
  ],
  "cf_corrino/last/task": "Kaufe fünf Stimmen im Landsraad",
  "cf_smugglers/staban": [
@@ -870,7 +900,10 @@
  "cf_smugglers/staban/task": "Sprich mit Staban Tuek",
  "cf_smugglers/last": [
   "Das Spice des Navigators",
-  "Letzter Akt. Kein Schiff durchquert den Raum ohne Navigator, und kein Navigator kommt ohne Spice aus. Wenn die Schmuggler im Krieg 60 Punkte Einfluss erreichen, nennt dir Staban den Ort einer verborgenen Fracht. Hole sie auf Arrakis und bring sie binnen zwanzig Minuten zum Agenten der Gilde, die Patrouillen der Harkonnen im Nacken."
+  [
+   "Letzter Akt. Kein Schiff durchquert den Raum ohne Navigator, und kein Navigator kommt ohne Spice aus. Wenn die Schmuggler im Krieg 60 Punkte Einfluss erreichen, nennt dir Staban den Ort einer verborgenen Fracht. Hole sie auf Arrakis und bring sie binnen zwanzig Minuten zum Agenten der Gilde, die Patrouillen der Harkonnen im Nacken.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
  ],
  "cf_smugglers/last/task": "Bring die verborgene Fracht zur Gilde",
  "cf_bene_gesserit/mohiam": [
@@ -880,7 +913,10 @@
  "cf_bene_gesserit/mohiam/task": "Sprich mit der Ehrwürdigen Mutter Mohiam",
  "cf_bene_gesserit/last": [
   "Das Wasser des Lebens",
-  "Letzter Akt. Wenn die Schwesternschaft im Krieg 60 Punkte Einfluss erreicht, bietet dir die Ehrwürdige Mutter das Wasser des Lebens an, die Galle eines ertränkten Wurms. Lege zuvor deine Habe ab: Eine falsche Antwort tötet. Fünfmal wird das Gift fragen, und jedes Mal bleiben dir achtzehn Sekunden."
+  [
+   "Letzter Akt. Wenn die Schwesternschaft im Krieg 60 Punkte Einfluss erreicht, bietet dir die Ehrwürdige Mutter das Wasser des Lebens an, die Galle eines ertränkten Wurms. Lege zuvor deine Habe ab: Eine falsche Antwort tötet. Fünfmal wird das Gift fragen, und jedes Mal bleiben dir achtzehn Sekunden.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
  ],
  "cf_bene_gesserit/last/task": "Überlebe die Gewürzagonie",
  "c03/projector": [
@@ -897,7 +933,7 @@
  ],
  "c045/arbiter": [
   "Der Schiedsrichter",
-  "Öffnet den CHOAM-Schalter (/dune_choam) und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."
+  "Öffnet über euren Berater (Taste Z) den CHOAM-Schalter und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."
  ],
  "c045/ixdamper": [
   "Ixianischer Dämpfer",
@@ -905,10 +941,338 @@
  ],
  "c08/veteran": [
   "Ein Name unter den Männern",
-  "Hebt einen Trupp aus (/dune_company) und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. /dune_vet zeigt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."
+  "Hebt einen Trupp aus und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. Euer Berater (Taste Z) kennt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."
  ],
  "c08/seeker": [
   "Den Lenker aufspüren",
   "Eine gefallene Harkonnen-Nadel lässt sich als erbeuteter Jäger-Sucher aufheben. Nutze ihn auf Arrakis mit einem Giftschnüffler im Gepäck und folge der Spur zu seinem Lenker."
- ]
+ ],
+ "c10/reign": [
+  "Ein Haus hat gesiegt",
+  "Eines der sechs Häuser hat sein Ende geschrieben. Die letzte Lieferung kann aufbrechen."
+ ],
+ "cf_fremen/p1_town": [
+  "Ein Sietch, der satt wird",
+  [
+   "Ein Sietch beginnt mit Brot, zwei Wächtern und Wasser, das von selbst steigt.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Bauernhof (Stufe 1)."
+  ]
+ ],
+ "cf_fremen/p1_army": [
+  "Zwei Wächter auf dem Fels",
+  "In einer Kolonie und durch das ganze Team: Wachen: 2."
+ ],
+ "cf_fremen/p1_make": [
+  "Das Wasser steigt",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Pumpe × 2."
+ ],
+ "cf_fremen/p1_town/task": "Die Stadt",
+ "cf_fremen/p1_army/task": "Die Streitmacht",
+ "cf_fremen/p1_make/task": "Die Maschinen",
+ "cf_fremen/p2_town": [
+  "Felder im Schatten",
+  [
+   "Stilgar will Felder, einen ersten Trupp und frische Luft in den Höhlen.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Bauernhof (Stufe 3)."
+  ]
+ ],
+ "cf_fremen/p2_army": [
+  "Ein Trupp Fedaykin",
+  "In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."
+ ],
+ "cf_fremen/p2_make": [
+  "Wind in den Höhlen",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Ummantelter Lüfter × 2; Mechanisches Lager × 1."
+ ],
+ "cf_fremen/p2_town/task": "Die Stadt",
+ "cf_fremen/p2_army/task": "Die Streitmacht",
+ "cf_fremen/p2_make/task": "Die Maschinen",
+ "cf_fremen/p3_town": [
+  "Liets Baumschule",
+  [
+   "Liets Traum braucht eine Baumschule, volle Becken und Kämpfer, die sie bewachen.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Plantage (Stufe 1)."
+  ]
+ ],
+ "cf_fremen/p3_army": [
+  "Die Wüste kämpft",
+  "In einer Kolonie und durch das ganze Team: Wachen: 9; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 3; An der Front gewonnene Operationen: 2."
+ ],
+ "cf_fremen/p3_make": [
+  "Die Becken füllen sich",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Schlauchrolle × 1; Mechanische Pumpe × 4."
+ ],
+ "cf_fremen/p3_town/task": "Die Stadt",
+ "cf_fremen/p3_army/task": "Die Streitmacht",
+ "cf_fremen/p3_make/task": "Die Maschinen",
+ "cf_atreides/p1_town": [
+  "Die Tafel des Herzogs",
+  [
+   "Der Herzog ernährt sein Volk, bevor er sein Spice zählt.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Speisesaal (Stufe 2)."
+  ]
+ ],
+ "cf_atreides/p1_army": [
+  "Die Torwache",
+  "In einer Kolonie und durch das ganze Team: Wachen: 2."
+ ],
+ "cf_atreides/p1_make": [
+  "Brot für Arrakeen",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mahlstein × 1; Ummantelter Lüfter × 1."
+ ],
+ "cf_atreides/p1_town/task": "Die Stadt",
+ "cf_atreides/p1_army/task": "Die Streitmacht",
+ "cf_atreides/p1_make/task": "Die Maschinen",
+ "cf_atreides/p2_town": [
+  "Menschen vor Maschinen",
+  [
+   "Der Herzog rettet Menschen vor Maschinen: zuerst ein Hospital, dann die Werkstätten und ein von Gurney ausgebildeter Trupp.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Krankenhaus (Stufe 1)."
+  ]
+ ],
+ "cf_atreides/p2_army": [
+  "Gurneys erster Trupp",
+  "In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."
+ ],
+ "cf_atreides/p2_make": [
+  "Die Werkstätten des Herzogs",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Säge × 2; Mechanische Presse × 1."
+ ],
+ "cf_atreides/p2_town/task": "Die Stadt",
+ "cf_atreides/p2_army/task": "Die Streitmacht",
+ "cf_atreides/p2_make/task": "Die Maschinen",
+ "cf_atreides/p3_town": [
+  "Die Kinder von Arrakeen",
+  [
+   "Die Wüstenmacht, die Leto wollte, nimmt Gestalt an: eine Schule, eine Armee und eine Fertigung für Ornithopter-Teile.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Schule (Stufe 1)."
+  ]
+ ],
+ "cf_atreides/p3_army": [
+  "Die Macht der Wüste",
+  "In einer Kolonie und durch das ganze Team: Wachen: 9; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 3; An der Front gewonnene Operationen: 2."
+ ],
+ "cf_atreides/p3_make": [
+  "Die Ornithopter-Fertigung",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Handwerkseinheit × 9; Mechanischer Arm × 1."
+ ],
+ "cf_atreides/p3_town/task": "Die Stadt",
+ "cf_atreides/p3_army/task": "Die Streitmacht",
+ "cf_atreides/p3_make/task": "Die Maschinen",
+ "cf_harkonnen/p1_town": [
+  "Die erste Grube",
+  [
+   "Giedi Prime sieht auf Arrakis nur eines: was es einbringt.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Bergwerk (Stufe 1)."
+  ]
+ ],
+ "cf_harkonnen/p1_army": [
+  "Die Aufseher",
+  "In einer Kolonie und durch das ganze Team: Wachen: 2."
+ ],
+ "cf_harkonnen/p1_make": [
+  "Die Pressen von Giedi Prime",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Presse × 2."
+ ],
+ "cf_harkonnen/p1_town/task": "Die Stadt",
+ "cf_harkonnen/p1_army/task": "Die Streitmacht",
+ "cf_harkonnen/p1_make/task": "Die Maschinen",
+ "cf_harkonnen/p2_town": [
+  "Die Hochöfen",
+  [
+   "Der Baron will Öfen, die nie erkalten, und Fels, der Tag und Nacht gemahlen wird.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Schmelzhütte (Stufe 1)."
+  ]
+ ],
+ "cf_harkonnen/p2_army": [
+  "Rabbans Faust",
+  "In einer Kolonie und durch das ganze Team: Wachen: 6; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."
+ ],
+ "cf_harkonnen/p2_make": [
+  "Brecht den Fels",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mahlwerkrad × 2; Mechanischer Bohrer × 2."
+ ],
+ "cf_harkonnen/p2_town/task": "Die Stadt",
+ "cf_harkonnen/p2_army/task": "Die Streitmacht",
+ "cf_harkonnen/p2_make/task": "Die Maschinen",
+ "cf_harkonnen/p3_town": [
+  "Die Kriegsschmiede",
+  [
+   "Kein Schild hält den Fels auf, der auf eine Höhle stürzt. Der Baron erinnerte sich an die alten Kanonen, als alle sie vergessen hatten.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Schmiede (Stufe 2)."
+  ]
+ ],
+ "cf_harkonnen/p3_army": [
+  "Die Legion des Barons",
+  "In einer Kolonie und durch das ganze Team: Wachen: 10; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 3; An der Front gewonnene Operationen: 2."
+ ],
+ "cf_harkonnen/p3_make": [
+  "Die alte Artillerie",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mahlwerkrad × 4; Kanonenstütze × 2."
+ ],
+ "cf_harkonnen/p3_town/task": "Die Stadt",
+ "cf_harkonnen/p3_army/task": "Die Streitmacht",
+ "cf_harkonnen/p3_make/task": "Die Maschinen",
+ "cf_corrino/p1_town": [
+  "Unter dem Goldenen Löwen",
+  [
+   "Die Münze des Imperators braucht eine Stadt, die sie prägt, und Männer, die sie bewachen.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Wohnhaus (Stufe 2)."
+  ]
+ ],
+ "cf_corrino/p1_army": [
+  "Die Garde des Imperators",
+  "In einer Kolonie und durch das ganze Team: Wachen: 2."
+ ],
+ "cf_corrino/p1_make": [
+  "Die Solari-Münze",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Presse × 1; Einsatzgerät × 1."
+ ],
+ "cf_corrino/p1_town/task": "Die Stadt",
+ "cf_corrino/p1_army/task": "Die Streitmacht",
+ "cf_corrino/p1_make/task": "Die Maschinen",
+ "cf_corrino/p2_town": [
+  "Die Gelehrten des Hofes",
+  [
+   "Der Hof schickt seine Gelehrten, Salusa Secundus seine Zucht.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Universität (Stufe 1)."
+  ]
+ ],
+ "cf_corrino/p2_army": [
+  "Die Zucht von Salusa",
+  "In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 2."
+ ],
+ "cf_corrino/p2_make": [
+  "Das kaiserliche Arsenal",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Presse × 2; Mechanischer Mixer × 2."
+ ],
+ "cf_corrino/p2_town/task": "Die Stadt",
+ "cf_corrino/p2_army/task": "Die Streitmacht",
+ "cf_corrino/p2_make/task": "Die Maschinen",
+ "cf_corrino/p3_town": [
+  "Ein Palast auf Arrakis",
+  [
+   "Der Imperator kommt nach Arrakis. Er erwartet einen Palast, eine Legion und ein Arsenal, das nie stillsteht.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Wohnhaus (Stufe 4)."
+  ]
+ ],
+ "cf_corrino/p3_army": [
+  "Die Legion der Sardaukar",
+  "In einer Kolonie und durch das ganze Team: Wachen: 9; Kaserne (Stufe 2); In der Kaserne aufgestellte Trupps: 4; An der Front gewonnene Operationen: 2."
+ ],
+ "cf_corrino/p3_make": [
+  "Die Maschinen des Throns",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Handwerkseinheit × 9; Einsatzgerät × 3."
+ ],
+ "cf_corrino/p3_town/task": "Die Stadt",
+ "cf_corrino/p3_army/task": "Die Streitmacht",
+ "cf_corrino/p3_make/task": "Die Maschinen",
+ "cf_smugglers/p1_town": [
+  "Eine Tür, die niemand sieht",
+  [
+   "Ein Versteck ist ein Lager, das niemand findet, und eine Mannschaft, die nicht redet.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Lagerhaus (Stufe 1)."
+  ]
+ ],
+ "cf_smugglers/p1_army": [
+  "Eine Mannschaft, die schweigt",
+  "In einer Kolonie und durch das ganze Team: Wachen und Kuriere: 2."
+ ],
+ "cf_smugglers/p1_make": [
+  "Die Spice-Mischer",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanischer Mixer × 1."
+ ],
+ "cf_smugglers/p1_town/task": "Die Stadt",
+ "cf_smugglers/p1_army/task": "Die Streitmacht",
+ "cf_smugglers/p1_make/task": "Die Maschinen",
+ "cf_smugglers/p2_town": [
+  "Stabans Tisch",
+  [
+   "Staban bezahlt alle, die an seinem Tisch trinken und pünktlich liefern.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Taverne (Stufe 2)."
+  ]
+ ],
+ "cf_smugglers/p2_army": [
+  "Zwei Ladungen in der Nacht",
+  "In einer Kolonie und durch das ganze Team: Wachen und Kuriere: 5; Gelieferte Schmuggelware: 2."
+ ],
+ "cf_smugglers/p2_make": [
+  "Die Abschussrampen",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Gewichteter Werfer × 2; Ummantelter Lüfter × 1."
+ ],
+ "cf_smugglers/p2_town/task": "Die Stadt",
+ "cf_smugglers/p2_army/task": "Die Streitmacht",
+ "cf_smugglers/p2_make/task": "Die Maschinen",
+ "cf_smugglers/p3_town": [
+  "Das große Lager",
+  [
+   "Die Gilde stellt keine Fragen, wenn die Ladung pünktlich ist.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Lagerhaus (Stufe 3)."
+  ]
+ ],
+ "cf_smugglers/p3_army": [
+  "Die freie Flotte",
+  "In einer Kolonie und durch das ganze Team: Wachen und Kuriere: 9; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 2; An der Front gewonnene Operationen: 1; Gelieferte Schmuggelware: 4."
+ ],
+ "cf_smugglers/p3_make": [
+  "Der Nachtzug",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Aufzug-Seilrolle × 1; Zug, der an einem Bahnhof wartet: 1."
+ ],
+ "cf_smugglers/p3_town/task": "Die Stadt",
+ "cf_smugglers/p3_army/task": "Die Streitmacht",
+ "cf_smugglers/p3_make/task": "Die Maschinen",
+ "cf_bene_gesserit/p1_town": [
+  "Das Haus der Studien",
+  [
+   "Eine Schule der Schwesternschaft beginnt mit Büchern, Stille und ein paar Kräutern.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Universität (Stufe 1)."
+  ]
+ ],
+ "cf_bene_gesserit/p1_army": [
+  "Die ersten Schwestern",
+  "In einer Kolonie und durch das ganze Team: Wachen, Forscher, Studenten und Lehrer: 2."
+ ],
+ "cf_bene_gesserit/p1_make": [
+  "Kräuter und Pulver",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mahlstein × 1; Mechanischer Mixer × 1."
+ ],
+ "cf_bene_gesserit/p1_town/task": "Die Stadt",
+ "cf_bene_gesserit/p1_army/task": "Die Streitmacht",
+ "cf_bene_gesserit/p1_make/task": "Die Maschinen",
+ "cf_bene_gesserit/p2_town": [
+  "Die Archive",
+  [
+   "Die Archive füllen sich, und eine erste Schwester reist an einen fremden Hof.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Bibliothek (Stufe 1)."
+  ]
+ ],
+ "cf_bene_gesserit/p2_army": [
+  "Eine Schwester am Hof",
+  "In einer Kolonie und durch das ganze Team: Wachen, Forscher, Studenten und Lehrer: 5; An einen Hof entsandte Schwestern: 1."
+ ],
+ "cf_bene_gesserit/p2_make": [
+  "Geduldige Hände",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Einsatzgerät × 2; Ummantelter Lüfter × 1."
+ ],
+ "cf_bene_gesserit/p2_town/task": "Die Stadt",
+ "cf_bene_gesserit/p2_army/task": "Die Streitmacht",
+ "cf_bene_gesserit/p2_make/task": "Die Maschinen",
+ "cf_bene_gesserit/p3_town": [
+  "Die Schule der Schwesternschaft",
+  [
+   "Eine Uhr für die Stunden der Litanei, Hände, die Spice-Essenz bereiten, und Schwestern, die an drei Höfen lauschen.",
+   "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Schule (Stufe 2)."
+  ]
+ ],
+ "cf_bene_gesserit/p3_army": [
+  "Der Orden im Schatten",
+  "In einer Kolonie und durch das ganze Team: Wachen, Forscher, Studenten und Lehrer: 9; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 2; An einen Hof entsandte Schwestern: 3."
+ ],
+ "cf_bene_gesserit/p3_make": [
+  "Die Stunden der Litanei",
+  "Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Kuckucksuhr × 1; Mechanischer Mixer × 2; Einsatzgerät × 4."
+ ],
+ "cf_bene_gesserit/p3_town/task": "Die Stadt",
+ "cf_bene_gesserit/p3_army/task": "Die Streitmacht",
+ "cf_bene_gesserit/p3_make/task": "Die Maschinen"
 }

@@ -47,17 +47,23 @@ const LOTS = [
   { id: 'rockline', cmd: 'dune_rockline', wave: 1, open: false, when: { colony: 1, mission: 3 }, says: 'colony', doc: 'dune_rockline', f: 'open' },
   { id: 'supply', cmd: 'dune_supply', wave: 1, open: false, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_supply', t: 'b' },
   { id: 'appuis', cmd: 'dune_appuis', wave: 1, open: false, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_appuis', t: 'b' },
+  { id: 'surplus', cmd: 'dune_surplus', wave: 0, open: true, when: { colony: 1, mission: 3 }, says: 'colony', key: 'dune_surplus_on', t: 'b' },
   // wave 2: work and danger in the desert
   { id: 'createlife', cmd: 'dune_works', wave: 2, open: false, when: { colony: 1, mission: 2 }, says: 'colony', doc: 'dune_works', f: 'open' },
   { id: 'buriedrig', cmd: 'dune_buriedrig', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_buriedrig', f: 'open' },
   { id: 'smugbase', cmd: 'dune_smugbase', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'smugglers', key: 'dune_smb_open', t: 'b' },
+  { id: 'sortie', cmd: 'dune_sortie', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'smugglers', key: 'srt_on', t: 'b' },
+  { id: 'prisoner', cmd: 'dune_prisoner', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'war', key: 'pri_on', t: 'b' },
   { id: 'scarab', cmd: 'dune_scarab', wave: 2, open: false, when: { oath: 1, mission: 4 }, says: 'smugglers', key: 'dune_scarab', t: 'b' },
   { id: 'spicerun', cmd: 'dune_spicerun', wave: 2, open: false, when: { colony: 1, mission: 5 }, says: 'colony', key: 'spr_on', t: 'b' },
   // wave 3: trials and war
   { id: 'ranks', cmd: 'dune_ranks', wave: 3, open: false, when: { oath: 1, mission: 2 }, says: 'house', key: 'rnk_on', t: 's' },
   { id: 'blade', cmd: 'dune_blade', wave: 3, open: false, when: { oath: 1, mission: 3 }, says: 'house', doc: 'dune_blade', f: 'open' },
   { id: 'lostsietch', cmd: 'dune_lostsietch', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'desert', doc: 'dune_lsi', f: 'open' },
+  { id: 'banner', cmd: 'dune_banner', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'war', key: 'dune_banner_on', t: 'b' },
+  { id: 'trophies', cmd: 'dune_trophies', wave: 3, open: false, when: { colony: 1, mission: 4 }, says: 'house', key: 'dune_trophies_on', t: 'b' },
   { id: 'siege', cmd: 'dune_siege', wave: 3, open: false, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },
+  { id: 'provoke', cmd: 'dune_provoke', wave: 3, open: false, when: { colony: 1, mission: 6 }, need: 'siege', says: 'war', key: 'dune_provoke_on', t: 'b' },
   { id: 'salusa', cmd: 'dune_salusa', wave: 3, open: false, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_salusa', f: 'open' },
   // wave 4: the industries and the works of other worlds
   { id: 'industry', cmd: 'dune_industry', wave: 4, open: false, when: { colony: 1, mission: 4 }, says: 'colony', doc: 'dune_industry', f: 'open' },
