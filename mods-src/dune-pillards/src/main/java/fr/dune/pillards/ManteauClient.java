@@ -16,6 +16,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderArmEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -46,8 +47,18 @@ public class ManteauClient {
     private static void tick(ClientTickEvent.Post ev) {
         var mc = Minecraft.getInstance();
         while (KEY.consumeClick())
-            if (mc.player != null && Manteau.look(mc.player) != 0 && mc.getConnection() != null && mc.getConnection().hasChannel(Manteau.Hood.TYPE))
+            if (!taken(mc) && mc.player != null && Manteau.look(mc.player) != 0 && mc.getConnection() != null && mc.getConnection().hasChannel(Manteau.Hood.TYPE))
                 PacketDistributor.sendToServer(new Manteau.Hood());
+    }
+
+    /** Another mapping on the same key, active in its own context (the winch at the controls of a carryall), wins. */
+    private static boolean taken(Minecraft mc) {
+        for (var other : mc.options.keyMappings) {
+            var context = other.getKeyConflictContext();
+            if (other != KEY && other.getKey().equals(KEY.getKey()) && context != KeyConflictContext.UNIVERSAL
+                    && context != KeyConflictContext.IN_GAME && context.isActive()) return true;
+        }
+        return false;
     }
 
     private static void tooltip(ItemTooltipEvent ev) {
