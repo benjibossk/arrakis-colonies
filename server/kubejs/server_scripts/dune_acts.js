@@ -1,6 +1,7 @@
 // The scenes of the stories, told after the books (docs/VISION.md, "One last act per House"): the people of the
 // story, the night Arrakeen falls, the Amtal, and one last act per House. The date is 10191, just after the fall.
 // A last act opens when the House trusts the player (quest war_trusted) and its gauge in the war reaches ACT_GAUGE.
+// It also needs the three acts of the path of the House (dune_paths.js).
 // Winning it is the triumph of the House in the war (dune_war.js). Everything here is kept in memory only: a
 // restart, a disconnection or a death ends the scene, and it can always be asked again.
 const ACT_GAUGE = 60
@@ -64,6 +65,7 @@ const actWon = p => storyWon(p, 'last')
 const actOpen = p => {
   const h = getFaction(p)
   return !!h && !actWon(p) && storyWon(p, 'war_trusted') &&
+    (typeof pathReady != 'function' || pathReady(p)) && // dune_paths.js: a town, a force and machines first
     (warGet(p.server).aim[h] >= ACT_GAUGE || p.server.persistentData.getInt('dune_war_won_' + h) > 0)
 }
 // Players of the same House around the one who carried the scene
