@@ -374,47 +374,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "01a391dcd2da1b507475adab0027f14790fc1e987e3de12106e04a4b3246219b"
+hash = "266a3e80aac9544233611927426522c2a8d83eb23735e1c805f734a386cf4f2a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "e6430203519559be8ca0ce35fb04f098aa85d7c79efd0ea175fd14f054e54eca"
+hash = "88dc88307e28c337ce594bfbf716a96690a6318c7ec0e544bf67bc971e75ef7a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "f1abb70dda4357d37665cba23ce9a3268d9e455e3f1d99f366f72e4b2471f570"
+hash = "55dd82c30a55e651aa6e57c45a16aa90e0a093147e12c6a15de584b5e6cbc1d0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "7632adc1350f989c9f9206b93c1c5f76f5e6d738c8ad09c05c7f0d5108417149"
+hash = "77bdb01f405f1560f07d78ca21f10b1126d33cdc055f145009fffe1ef2c2f7aa"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "2c53fdc555669a84cccfec66b3cd94f3859b5968d309557e72f64e038db2df1b"
+hash = "53f8959180e122a60dda072ede6bbc03bece917f3732f172fc12abd5c6d2c6e3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "4004144fe97927679df671db6ecbb9ee4182ff51360e9b3630a58aa1853b982c"
+hash = "5fb2e8bedf70fec6f157336cb08a404d5d99469fd8532c85db6d554cb8f9efef"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "f06f9b147303019eab9a2eec5fa1682e88ebef22a1f36f8ecaec86b7879a7943"
+hash = "3001847b0f222625c43507c8def43e687ea61627baa14c97e83c0cf263131f05"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "7139bfc5edcae707bde753f926bfd0da09a539c6cf53721caf8fa143f8715658"
+hash = "06ec2354e64e2ebac9b092f39a57066e147012b5ab00aefb54e998beb2a3a41f"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "1e5b332b4e0c5487df125784cb9eb6491bbfc3c47d697f28f86b3e9f925b5ed0"
+hash = "6c582dd58658bb56583d60b7c6b7e0808485525e47f9cac7a64ccf37f42a7dd0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "a69cb9912f394b9b1e89e7caf90e137b99ae1ed1bd4ce94b3d2eb4e42c85cdca"
+hash = "bd1d59816358ef0d6c57c849d42a396bc913d9a06fe9a9c2a407022d495a86f1"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "0a76d5510ff9e9571e274ebb0f15208ef64246962eb1392fd4cfe123e82ae114"
+hash = "914835c282ff7c7b9a98ebafb497a907764a8b13beee2b07966c6538b5421b1e"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/chz_box.json"
@@ -18617,6 +18617,30 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/sbo_halt.json"
 hash = "c0816e6366f3194d53b21a638233a13b4f520d05d6aaed8fb1cfca2ccae16fdc"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/seat_atreides_caladan_1.json"
+hash = "a3a79dac05d426f051a66df459c34312d1746ec787e2e8fcb0a357dae3a45204"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/seat_atreides_caladan_2.json"
+hash = "a3a79dac05d426f051a66df459c34312d1746ec787e2e8fcb0a357dae3a45204"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/seat_atreides_caladan_3.json"
+hash = "a3a79dac05d426f051a66df459c34312d1746ec787e2e8fcb0a357dae3a45204"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/seat_harkonnen_giedi_prime_1.json"
+hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/seat_harkonnen_giedi_prime_2.json"
+hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/seat_harkonnen_giedi_prime_3.json"
+hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/sietch.json"
 hash = "08cb90f56a73cc6c9843d59ebd1d121bb18d3718d2c926b9875d8d093cc3bb6c"
 
@@ -18757,6 +18781,10 @@ file = "kubejs/data/dune/tags/worldgen/structure/giedi_arena.json"
 hash = "ba637c9f0b299859d321f6f4fd836fba1b622420a77abf248b61487740f5ce55"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/giedi_factory.json"
+hash = "4f96d03a28a770ddd9149aa8e29425d81c63ca4fa1c6065e4a3b205229b739e3"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/giedi_places.json"
 hash = "8b48a1036af6744183ad2f0e3ee2303331e249cd8cd0db6c9a8b1bd451a2a3dc"
 
@@ -18851,6 +18879,30 @@ hash = "b0357fdd7c4f4ceb3b756870ef04e2929dfdca72262bccaebf6d971e33e95441"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/sbo_halt.json"
 hash = "6ca9cc3b2d6f32ceb70bda6443db11fb6cda9591751cc798e36c5a7425f05745"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/seat_atreides_caladan_1.json"
+hash = "0d1f88a52ffefcd7598f73a07b12fcf8b5d8afaf47f20852f5523a0273698eed"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/seat_atreides_caladan_2.json"
+hash = "d9bb68802474843a25cb12f3be8a0951c018dbd926b1b17a79d0659a5b5d0261"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/seat_atreides_caladan_3.json"
+hash = "e6e5447e48be782ac82df65a9863553514772914a4c30e4d236ec16cd2ebed5f"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/seat_harkonnen_giedi_prime_1.json"
+hash = "b71bd9ea8a38d421e5a95e873666a26330cdc73a46f1747e75e65c9be9981d4e"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/seat_harkonnen_giedi_prime_2.json"
+hash = "fbb47e4f0d1d37da05169ce7b22f9eb342d9ebaef5bcd748ed05d76b7c8dc38f"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/seat_harkonnen_giedi_prime_3.json"
+hash = "9c9c3a86b76173b6e8e0e081a6852164189b075127d1d8f88da190987d943794"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/sietch.json"
@@ -19629,6 +19681,30 @@ file = "kubejs/data/dune/worldgen/structure/sbo_halt.json"
 hash = "fc6c32ba5187f73036724073fb23ac7e88306be8a66efc5e7f6232c23ba9db8c"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure/seat_atreides_caladan_1.json"
+hash = "504d3afacf358fabc14220117b37a4a72aed3868fccfb308efb88153de4a5103"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/seat_atreides_caladan_2.json"
+hash = "af4407fad2712a50847f1867ae7f39fc61e116f568ce4bc03dd27fa03691e19e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/seat_atreides_caladan_3.json"
+hash = "8c75b00a87671fae181e9f57852a12799a0d079649eb769883b7e1d9bf1eeaf8"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/seat_harkonnen_giedi_prime_1.json"
+hash = "f97f5e7b73077a5e17306869dc8812806fb9bcca28ae31fe957eb5af95bf07e5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/seat_harkonnen_giedi_prime_2.json"
+hash = "f1b69d4fb9ba502482731502c68b90311e9e4eee8f07d475fd0f70362ae5de5e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/seat_harkonnen_giedi_prime_3.json"
+hash = "956852bb7a4aa5a44efc343ed33cc1d4dcbfa86a5a645abac97c81c2978be3dc"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure/sietch.json"
 hash = "eed1b5ded1e286da4e411760b9c6d0a1c5c3b054c08ce7238b02c635e34a48d8"
 
@@ -19725,6 +19801,10 @@ file = "kubejs/data/dune/worldgen/structure_set/caladan_keep.json"
 hash = "fecce9872e64a3851b92900cb36c691941da7b5a53cf66ce0a8315a786b681e5"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure_set/caladan_seats.json"
+hash = "e47a5d836ec525f9c0e1fe3ada8bfa14c0c7431ae4387bfa5a8bf7530f10dd25"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carryall_drop.json"
 hash = "7aea4a9e556a851f3cc0884f2e1b9cbdcd72018e81883c1b58144f85b29c312e"
 
@@ -19771,6 +19851,10 @@ hash = "3e6ff10e1db6d2c5ebcf3dda2562c11b1c3ffcb15440c78ba6853f1276e5a1e4"
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_outpost.json"
 hash = "a6ef11a030fe7f76ebb50c17d3b09b333e51924b49e77655ad638123d8749b8b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/giedi_seats.json"
+hash = "b25dfabe3f1ac1c9b25b02cdda40e66a28c92bb4221af7d61424b8d7fef4dcd9"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_sites.json"
@@ -20177,6 +20261,30 @@ file = "kubejs/data/dune/worldgen/template_pool/sbo_halt/start.json"
 hash = "66a6eab405c05afcad12549779ef22d420a9fe0ff0c3ee14140bd23519e9560c"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/template_pool/seat_atreides_caladan_1/start.json"
+hash = "065b9da195b6234641870a01a8b1f94c5dbaeb1bc6b858ba47cb9ef6a50f29af"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/seat_atreides_caladan_2/start.json"
+hash = "a6d08e949d0843f639d9f306a437fbff8f19a1a684f90fcb9f45cbb3c979dbe9"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/seat_atreides_caladan_3/start.json"
+hash = "a396006cf8704cf0e75d82783f9e01aba18fea8c634deaa0f55fbc0901304894"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/seat_harkonnen_giedi_prime_1/start.json"
+hash = "b66f0ab3bc2f313ab597e5e626954c45838f7698dab6864d4d7f428f718692b4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/seat_harkonnen_giedi_prime_2/start.json"
+hash = "211ee84565878dbe420de1773a28e0d0d85fecddd1691b45a1ca0a2f1370fd28"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/seat_harkonnen_giedi_prime_3/start.json"
+hash = "ea9fad87735031e2796a0be80419328bebe990adc7e4e897750a2cc141b1d04a"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/template_pool/sietch/start.json"
 hash = "4a25a9d4f2b214db453c4f203a00dcebfc576557330a4c1c23e1cb8d87e7e6af"
 
@@ -20245,6 +20353,10 @@ file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/baron.npc.snbt"
 hash = "c01a4159843e61a5c27421d10d00b93c0f6c3c145c13bac3d66a175bd58d0998"
 
 [[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/caladan_steward.npc.snbt"
+hash = "ceb595dfebe2ed7dc5975d39bf3fc06374b2fdf79bf65f56bc60e5e13b86b324"
+
+[[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/choam_factor.npc.snbt"
 hash = "0597e1e3ab4fd65486fd96ca939b1c0523a8969a1ffac3863c9dd195ed2e3847"
 
@@ -20271,6 +20383,10 @@ hash = "95b6858a8aeea9dfcc1a88ba6763d1cf42628cc02e112cece26d84b4f1248d70"
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/fremen_naib.npc.snbt"
 hash = "ac2675a01261b5d8adea60476c257e4514d6a4cf340a86d997d3d9f3ae1ae8c6"
+
+[[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/giedi_overseer.npc.snbt"
+hash = "717f927d94f1b29776bfe7d071b8b921b92d90b5549f1a133781f1388d3e3f0e"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/guild_agent.npc.snbt"
@@ -20594,6 +20710,18 @@ hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
 [[files]]
 file = "kubejs/data/minecolonies/damage_type/dune.tleilax.ghola_officer.json"
+hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
+
+[[files]]
+file = "kubejs/data/minecolonies/damage_type/dune.vil.champion.json"
+hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
+
+[[files]]
+file = "kubejs/data/minecolonies/damage_type/dune.vil.harkonnen.champion.json"
+hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
+
+[[files]]
+file = "kubejs/data/minecolonies/damage_type/dune.vil.harkonnen.overseer.json"
 hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
 [[files]]
@@ -21302,7 +21430,7 @@ hash = "2f0dc488b71693f462a83dbb659420c9ae3c4d0d5eed219a23d76903c8ceac08"
 
 [[files]]
 file = "kubejs/server_scripts/dune_duel.js"
-hash = "73494292e7fa483ce0fa06290d74a3d453025df757575ce6676fdd5ab82d110f"
+hash = "4232e1c75596f1ac6ace0b7c671c118751226995905f1d2debe6e01026ae4d7d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_edric.js"
@@ -21674,7 +21802,7 @@ hash = "21a8786d3a50e361ea32e6b836e0c7d100bada6a024df11bae67649ce3e5a84d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lisan.js"
-hash = "bac68b5a047935cf38369b668a56eeeb9d244ecdb7c0897f3ad2c452779910b1"
+hash = "e568a5f44742734722a29275bc6c86c0e49dfc9eb2af3df9f1de065d0b7aba66"
 
 [[files]]
 file = "kubejs/server_scripts/dune_livery.js"
@@ -22354,11 +22482,27 @@ hash = "d9402280ad610ecbeb2c12509264bef4a1f99e8d84290b4e512a5f74ac5045c5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages.js"
-hash = "04af787dad3e5cb506408f9ec808029f72f32cc6a0f04494fb8a4e6ede76902e"
+hash = "314acb98a49ccfdebb797275b7daf47a31ab1befe29af21f1f3636236e01fc9f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_engine.js"
-hash = "a336885296a588d79d5820d43f626f8ab627c61401ca7a5c81710c7c7d1adab0"
+hash = "37f42ca1419b772fe1de5a9714aad80f70b64b84f41b72cac3b4f4209b5a0ab4"
+
+[[files]]
+file = "kubejs/server_scripts/dune_villages_harkonnen.js"
+hash = "ea677aa5e67b0c36011228bf2ef429d15febdc66a3a968725373c73aaab66e24"
+
+[[files]]
+file = "kubejs/server_scripts/dune_villages_houses.js"
+hash = "1ad65da6ae1a1056ddb6465545beda621a653cc3bc1f0ce5f48153fa4720a5ab"
+
+[[files]]
+file = "kubejs/server_scripts/dune_villages_mercy.js"
+hash = "87c70f0582909840889ec6b5a38baea06517ba1795e070885daa43cca7f0991d"
+
+[[files]]
+file = "kubejs/server_scripts/dune_villages_people.js"
+hash = "955203e5a281eeea5963a390ff455e8cde6a3edebd5a0f6db6eb2def1e63fc36"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voice_ready.js"
