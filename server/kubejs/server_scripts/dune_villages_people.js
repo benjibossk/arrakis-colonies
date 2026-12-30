@@ -41,7 +41,7 @@ function vilPlaceAt(level, x, y, z, house) {
 // Two looks in a row must miss the person: the entities of a chunk may come later than its blocks
 function vilSettle(s, p, house) {
   const law = VIL_HOUSES[house], at = vilPlaceAt(p.level, p.x, p.y, p.z, house)
-  if (!at) return
+  if (!at || vcoKind(at.k)) return   // a village of colonists puts back its own chief (dune_villages_colonies.js)
   const all = p.level.getEntities()
   if (all.find(en => en.tags.contains(law.npc) == true && Math.hypot(en.x - at.x, en.z - at.z) <= at.r + 16)) { delete vilMissed[at.k]; return }
   const st = vilLoad(s), had = vilGet(st, at.k)
@@ -80,7 +80,7 @@ ServerEvents.tick(e => {
   const s = e.server
   if (s.getTickCount() % VIL_LOOK_EVERY != 83 || !vilOn(s)) return
   joueurs(s).forEach(p => {
-    const dim = String(p.level.dimension), house = Object.keys(VIL_HOUSES).find(h => VIL_HOUSES[h].dim == dim)
+    const dim = String(p.level.dimension), house = Object.keys(VIL_HOUSES).find(h => VIL_HOUSES[h].dim == dim && VIL_HOUSES[h].places.some(k => !vcoKind(k)))   // the others are villages of colonists
     if (!house) return
     try { vilSettle(s, p, house) } catch (err) { console.error('[dune] the person of a village was not placed: ' + err) }
   })
