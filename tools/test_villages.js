@@ -34,13 +34,13 @@ function boot(change) {
     }
     return t
   }
-  const on = { tick: [], death: [], hurt: [], out: [], commands: [] }
+  const on = { tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [] }
   const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], next: 0, saves: 0 }
   const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0) } }
   const tags = list => { const set = new Set(list); return { contains: t => set.has(t) } }
   const entity = over => {
     const en = Object.assign({ uuid: 'e' + (w.next++), x: 0, y: 64, z: 0, hp: 20, max: 20, level: null, tags: tags([]), persistentData: store(),
-      isAlive() { return this.hp > 0 && !this.gone }, isPlayer: () => false, getTags() { return this.tags }, getHealth() { return this.hp }, getMaxHealth() { return this.max },
+      isAlive() { return this.hp > 0 && !this.gone }, isPlayer: () => false, setHealth(n) { this.hp = n }, getTags() { return this.tags }, getHealth() { return this.hp }, getMaxHealth() { return this.max },
       distanceToSqr(o) { return (this.x - o.x) ** 2 + (this.y - o.y) ** 2 + (this.z - o.z) ** 2 }, onGround: () => true,
       teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z }, setTarget() {}, discard() { this.gone = true; w.entities = w.entities.filter(e => e !== this) } }, over)
     en.potionEffects = { add() {} }
@@ -69,8 +69,8 @@ function boot(change) {
     Text: { translate: (k, a) => new Comp(k, a), of: t => new Comp(null, null, String(t)) },
     Item: { of: (id, n) => ({ id, count: n || 1, getDescriptionId: () => 'item.' + id.replace(':', '.') }) },
     ServerEvents: { tick: f => on.tick.push(f), commandRegistry: f => on.commands.push(f) },
-    EntityEvents: { death: f => on.death.push(f), beforeHurt: f => on.hurt.push(f) },
-    PlayerEvents: { loggedOut: f => on.out.push(f), loggedIn() {} },
+    EntityEvents: { death: (f, g) => (g ? on.fall.push(g) : on.death.push(f)), beforeHurt: f => on.hurt.push(f) },
+    PlayerEvents: { loggedOut: f => on.out.push(f), loggedIn: f => on.login.push(f) },
     BOUCLIER: { isOn: p => !!p.shield }, boutOf: () => null, shieldIsShot: () => false, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
     musicTell() {}, musicMoment() {}, npcVoice() {}, templeTold() {}, agonyOffer() {}, sroomTalk() {}, actStray: () => false, champStray: () => false,
     joueurs: () => w.players.slice(), getFaction: p => p.house, getRep: p => p.rep, addRep: (p, n, why, f) => { p.rep += n; p.why = why; p.repTo = f },
@@ -78,15 +78,16 @@ function boot(change) {
     planTeam: p => p.team.map(q => q.uuid), eraLoad: () => ({ era: w.era }),
     mprPlaceAt: (l, x, y, z) => w.places.find(q => Math.hypot(q.x - x, q.z - z) < q.r) || null,
     dvCount: (p, id) => p.bag[id] || 0, dvTake: (p, id, n) => { p.bag[id] -= n },
+    playerNamed: (sv, name) => w.players.find(p => p.username == name) || null, landsForced: src => src == 'genericKill',
     HARKONNEN: ['dune_creatures:harkonnen_trooper'], SARDAUKAR: ['dune_creatures:sardaukar'], BRIGANDS: ['dune_creatures:brigand']
   })
   const shared = [cut('main.js', 'TR'), cut('main.js', 'TO'), cut('main.js', 'TJ'), cut('main.js', 'soundAt'), cut('dune_voyages.js', 'dvButton'), cut('dune_voyages.js', 'dvTellraw')]
   shared.concat([/^const sietchGuest = .*$/m.exec(read('dune_sietch.js'))[0]])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => vm.runInContext(t, ctx))
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
+  ;['dune_villages_engine.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
-    vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart })`, ctx)
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -115,11 +116,21 @@ function boot(change) {
   const naib = (at, dim) => { const en = Object.assign(entity({ x: at, type: 'easy_npc:humanoid', tags: tags(['dune_npc_fremen_naib']) }), { level }); w.entities.push(en); return en }
   const tick = n => { for (let i = 0; i < (n || 10); i++) { s.tickCount++; on.tick.forEach(f => f({ server: s })); drain() } }
   const slay = (en, by) => { en.hp = 0; on.death.forEach(f => f({ entity: en, source: { player: by } })) }
+  // a deadly blow: true when the player is really dead, and their items on the ground
+  const fell = (p, src) => {
+    p.hp = 0
+    let spared = false
+    on.fall.forEach(f => { if (!spared) f({ entity: p, server: s, source: src || {}, cancel() { spared = true } }) })
+    drain()
+    if (!spared) p.bag = {}
+    return !spared
+  }
   const foe = p => x.duels[p.uuid] && x.duels[p.uuid].ents[0]
   const heard = (p, key) => p.said.some(m => m.key == 'dune.' + key)
-  return Object.assign(x, { w, s, on, run, player, naib, tick, slay, foe, entity, heard, drain,
+  return Object.assign(x, { w, s, on, run, player, naib, tick, slay, fell, foe, entity, heard, drain,
     open: () => s.persistentData.putString('vil_on', '1'), list: () => x.vilLoad(s).list,
     button: (p, key) => p.shown.some(o => o.translate == 'dune.' + key),
+    join: p => { w.players.push(p); p.said.length = 0; on.login.forEach(f => f({ server: s, player: p })); drain() },
     quit: p => { on.out.forEach(f => f({ server: s, player: p })); w.players.splice(w.players.indexOf(p), 1); drain() },
     talk: p => { p.said.length = 0; p.shown.length = 0; x.naibTalk(p); drain() },
     known: (p, n) => run(p, 'dune_villages set ' + n, true) })
@@ -161,7 +172,7 @@ test('standing', b => {
 })
 test('claim refusals', b => {
   const t = boot(b), v = t.vilAdd(t.vilRead(''), 'fremen_village:1,1', OPS, 0, 64, 0)
-  const who = o => Object.assign({ id: 'a', team: ['a', 'b'], era: 1, guest: true, day: 5, busy: false, suit: false }, o)
+  const who = o => Object.assign({ id: 'a', team: ['a', 'b'], era: 1, guest: true, day: 5, busy: false, suit: false, led: 0 }, o)
   const no = (o, way) => t.vilRefuse(v, who(o), way || 'fight')
   assert.strictEqual(no(), 'own')
   t.vilMan(v, 'a').p = 40
@@ -176,11 +187,30 @@ test('claim refusals', b => {
   assert.strictEqual(no({ era: 2 }, 'oath'), 'team'); v.folk.b.p = 50
   assert.strictEqual(no({ era: 2 }, 'oath'), '')
   v.folk.a.t = 5
-  assert.strictEqual(no(), 'tomorrow'); assert.strictEqual(no({ day: 6 }), '')
+  assert.strictEqual(no(), 'rest'); assert.strictEqual(no({ day: 7 }), 'rest'); assert.strictEqual(no({ day: 8 }), '')
+  assert.strictEqual(no({ day: 2 }), '', 'a clock set back blocks for ever')
+  assert.strictEqual(no({ day: 8, led: 2 }), ''); assert.strictEqual(no({ day: 8, led: 3 }), 'many')
   assert.strictEqual(t.vilRefuse({ k: 'sietch_tabr:0,0', folk: {} }, who(), 'fight'), 'place')
   assert.strictEqual(t.vilRefuse({ k: 'sietch_jacurutu:0,0', folk: {} }, who(), 'oath'), 'place')
-  assert.strictEqual(t.vilWin(v, 'a', 'A', false), true); assert.strictEqual(no(), 'held')
-  assert.strictEqual(t.vilWin(v, 'b', 'B', false), false); assert.strictEqual(v.chief, 'a', 'a chief is replaced behind their back')
+  assert.strictEqual(t.vilWin(v, 'a', 'A', false, 8), true); assert.strictEqual(no({ day: 99 }), 'held')
+  // another team: after the week of protection, once a week, never by the oath
+  t.vilMan(v, 'x').p = 90
+  const them = (day, way) => no({ id: 'x', team: ['x'], day, era: 2 }, way)
+  assert.strictEqual(them(14), 'safe'); assert.strictEqual(them(15), ''); assert.strictEqual(them(99, 'oath'), 'held')
+  v.tried = 15; assert.strictEqual(them(21), 'week'); assert.strictEqual(them(22), '')
+  assert.strictEqual(t.vilWin(v, 'b', 'B', false, 9), false); assert.strictEqual(v.chief, 'a', 'a chief is replaced behind their back')
+  assert.strictEqual(t.vilWin(v, 'x', 'X', true, 22, 'b'), false, 'a challenge made against somebody else'); assert.strictEqual(t.vilWin(v, 'x', 'X', true, 22, 'a'), false)
+  assert.strictEqual(v.chief, 'x'); assert.strictEqual(v.lives, false, 'a dead naib is back'); assert.strictEqual(v.took, 22); assert.strictEqual(v.tried, undefined)
+})
+test('the numbers of an operator', b => {
+  const t = boot(b), p = t.player('Ann'); t.naib(3); t.open()
+  assert.strictEqual(t.run(p, 'dune_villages rule lose 5', false), false)
+  t.run(p, 'dune_villages rule lose 5', true); t.run(p, 'dune_villages rule led 500', true)
+  assert.strictEqual(t.VIL.lose, 5); assert.strictEqual(t.VIL.led, 20, 'past the limit'); assert.strictEqual(t.VIL.rest, 3)
+  const again = boot(b); again.s.persistentData.putString('vil_rules', t.s.persistentData.d.vil_rules); again.open(); again.naib(3); again.run(again.player('Bob'), 'dune_village')
+  assert.strictEqual(again.VIL.lose, 5, 'the numbers are forgotten at a restart')
+  const st = { list: [] }; t.vilTell(st, 'a', 'B', 'k'); t.vilTell(st, 'a', 'C', 'k'); t.vilTell(st, 'b', 'C', 'k')
+  assert.strictEqual(t.vilTold(st, 'a').length, 1); assert.strictEqual(t.vilTold(st, 'a').length, 0); assert.strictEqual(st.tell.length, 1)
 })
 test('chief, share and step down', b => {
   const t = boot(b), v = t.vilAdd(t.vilRead(''), 'fremen_village:1,1', OPS, 0, 64, 0), first = t.vilNaib(v)
@@ -270,20 +300,54 @@ test('the naib falls', b => {
   // step down, in two words, by the chief only
   t.run(q, 'dune_village leave yes'); assert(t.heard(q, 'vil.not_chief')); t.run(p, 'dune_village leave'); assert.strictEqual(t.list()[0].chief, p.uuid)
   t.run(p, 'dune_village leave yes'); assert.strictEqual(t.list()[0].chief, undefined); assert.strictEqual(n.customName.style.insertion, t.VIL_LOOK.naib)
-  t.w.time += 24000; t.run(p, 'dune_village claim'); t.slay(t.foe(p), p); t.tick()
+  t.w.time += 72000; t.run(p, 'dune_village claim'); t.slay(t.foe(p), p); t.tick()
   assert.strictEqual(t.list()[0].chief, p.uuid); assert.strictEqual(p.got['dune:literjon'], 8, 'the prize is paid twice')
 })
 test('the claimant falls or leaves', b => {
-  const t = boot(b), p = t.player('Ann'), n = t.naib(3); t.open(); t.known(p, 80)
-  t.run(p, 'dune_village claim'); p.hp = 0; t.tick(); p.hp = 20
-  assert(t.heard(p, 'vil.lost')); assert.strictEqual(t.list()[0].chief, undefined); assert.strictEqual(t.list()[0].folk[p.uuid].p, 80, 'a defeat costs standing')
+  const t = boot(b), p = t.player('Ann'), n = t.naib(3); t.open(); t.known(p, 90); assert(t.heard(p, 'vil.price')); p.bag.water = 3
+  t.run(p, 'dune_village claim'); const naib = t.foe(p); assert.strictEqual(t.fell(p), false, 'the claimant is killed'); assert.strictEqual(p.bag.water, 3); assert.strictEqual(p.hp, 20)
+  assert(!t.foe(p)); assert(naib.gone, 'the naib of the duel stays'); t.tick()
+  assert(t.heard(p, 'vil.lost')); assert.strictEqual(t.list()[0].chief, undefined); assert.strictEqual(t.list()[0].folk[p.uuid].p, 80, 'the price of a defeat')
   assert.strictEqual(n.customName.style.insertion, t.VIL_LOOK.naib)
-  t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.tomorrow')); t.w.time += 24000
-  t.run(p, 'dune_village claim'); t.quit(p); assert.strictEqual(Object.keys(t.duels).length, 0)
+  t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.rest')); t.w.time += 48000; t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.rest')); t.w.time += 24000
+  t.run(p, 'dune_village claim'); t.quit(p); assert.strictEqual(Object.keys(t.duels).length, 0); assert.strictEqual(t.list()[0].folk[p.uuid].p, 70, 'leaving costs nothing')
   const q = t.player('Bob'); t.known(q, 80); t.run(q, 'dune_village claim'); assert(t.foe(q), 'a claimant who left blocks the sietch')
   // gone without a word: the duel ends by itself, nobody is told
   t.w.players.splice(t.w.players.indexOf(q), 1); t.tick(); assert(!t.foe(q))
   const r = t.player('Cid'); t.known(r, 80); t.run(r, 'dune_village claim'); assert(t.foe(r), 'a claimant who vanished blocks the sietch')
+})
+test('only the duels of a village spare', b => {
+  const t = boot(b), p = t.player('Ann'); t.naib(3); t.open(); t.known(p, 80); p.bag.water = 3
+  assert.strictEqual(t.fell(p), true, 'an ordinary death is spared'); p.hp = 20; p.bag.water = 3
+  assert(t.duelStart(t.s, p, 'jamis', () => {})); assert.strictEqual(t.fell(p), true, 'the duel with Jamis no longer kills'); t.tick(); p.hp = 20
+  t.run(p, 'dune_village claim'); assert(t.foe(p)); assert.strictEqual(t.fell(p, 'genericKill'), true, 'the command kill is refused')
+})
+test('a sietch is taken from its chief', b => {
+  const t = boot(b), p = t.player('Ann'), q = t.player('Bob', { x: 5 }); t.naib(3); t.open(); t.known(p, 80); t.known(q, 80)
+  t.run(p, 'dune_village claim'); t.slay(t.foe(p), p); t.tick(); assert.strictEqual(t.list()[0].chief, p.uuid)
+  t.run(q, 'dune_village'); assert(t.heard(q, 'vil.no.safe')); assert(!t.button(q, 'vil.retake_button')); t.run(q, 'dune_village claim'); assert(!t.foe(q))
+  t.w.time += 7 * 24000; t.run(q, 'dune_village'); assert(t.button(q, 'vil.retake_button')); assert(t.heard(q, 'vil.rules_champ')); assert(!t.button(q, 'vil.share_button'))
+  t.quit(p); p.said.length = 0
+  t.run(q, 'dune_village claim'); assert.strictEqual(t.duels[q.uuid].key, 'sietch_champ')
+  t.foe(q).hp = 9; t.tick(); const v = t.list()[0]
+  assert.strictEqual(v.chief, q.uuid); assert(t.heard(q, 'vil.won.champ')); assert.strictEqual(q.got['dune:literjon'], undefined, 'a retaken sietch pays the welcome gift')
+  assert.strictEqual(v.folk[p.uuid].p, 80, 'the old chief loses their name')
+  t.join(p); assert(t.heard(p, 'vil.taken')); t.quit(p); t.join(p); assert(!t.heard(p, 'vil.taken'), 'told twice')
+  // the first chief comes back a week later and fails: nobody may try again that week
+  t.w.time += 7 * 24000; t.run(p, 'dune_village claim'); assert(t.foe(p)); t.fell(p); assert.strictEqual(t.list()[0].chief, q.uuid)
+  t.w.time += 3 * 24000; t.known(p, 90); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.week'))
+  t.w.time += 4 * 24000; q.said.length = 0; t.run(p, 'dune_village claim'); t.foe(p).hp = 9; t.tick(); assert(t.heard(q, 'vil.taken'), 'a chief who is there is not told')
+})
+test('three villages for a team', b => {
+  const t = boot(b), p = t.player('Ann'), q = t.player('Bob'); p.team = q.team = [p, q]; t.open()
+  for (let i = 0; i < 4; i++) {
+    p.x = i * 600; t.naib(p.x + 3); t.known(p, 80)
+    // the third is won by a team mate while the first claimant fights for the fourth
+    t.run(p, 'dune_village claim')
+    if (i < 2) { t.slay(t.foe(p), p); t.tick() }
+    if (i == 2) { assert(t.foe(p)); q.x = 1800; t.naib(1803); t.known(q, 80); t.run(q, 'dune_village claim'); assert(t.heard(q, 'vil.no.many'), 'a running challenge is not counted'); t.slay(t.foe(p), p); t.tick() }
+  }
+  assert(t.heard(p, 'vil.no.many')); assert(!t.foe(p)); assert.strictEqual(t.list().filter(v => v.chief).length, 3)
 })
 test('later eras', b => {
   let t = boot(b), p = t.player('Ann'), n = t.naib(3); t.w.era = 2; t.open(); t.known(p, 80)
@@ -314,10 +378,10 @@ function checkTexts() {
   const keys = Object.keys(EN).filter(k => k.startsWith('dune.vil.')).concat('dune.why.village')
   const seen = new Set(['dune.why.village'])
   for (const m of code.matchAll(/'(?:dune\.)?(vil\.[a-z0-9_.]+)'/g)) if (!m[1].endsWith('.')) seen.add('dune.' + m[1])
-  for (const m of code.matchAll(/vilNo\(p, '([a-z._]+)'/g)) seen.add('dune.vil.' + m[1])
+  for (const m of code.matchAll(/vilNo\(p, '([a-z._]+)'/g)) if (!m[1].endsWith('.')) seen.add('dune.vil.' + m[1])
   ;['share_first', 'share_done', 'not_chief'].forEach(k => seen.add('dune.vil.' + k))
-  ;['place', 'era', 'busy', 'tomorrow', 'suit'].forEach(k => seen.add('dune.vil.no.' + k))
-  ;['death', 'yield', 'oath'].forEach(k => seen.add('dune.vil.won.' + k))
+  ;['place', 'era', 'busy', 'rest', 'safe', 'week', 'suit'].forEach(k => seen.add('dune.vil.no.' + k))
+  ;['death', 'yield', 'oath', 'champ'].forEach(k => seen.add('dune.vil.won.' + k))
   for (let i = 0; i < 4; i++) seen.add('dune.vil.tier.' + i)
   for (let i = 1; i <= 6; i++) seen.add('dune.vil.rumour.' + i)
   assert.deepEqual(keys.slice().sort(), [...seen].filter(k => k != 'dune.vil_on').sort(), 'texts and code do not match')
@@ -337,9 +401,9 @@ tests.forEach(([name, f]) => { try { f() } catch (err) { err.message = name + ':
 checkTexts()
 
 // ---------- defects: each one must be seen ----------
-const G = 'dune_villages.js', R = 'dune_villages_engine.js'
+const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js'
 const defects = [
-  [G, "== '1'\nconst vilLoad", "!= '0'\nconst vilLoad", 'open by default'],
+  [G, "getString('vil_on')) == '1'", "getString('vil_on')) != '0'", 'open by default'],
   [R, 'if (vilGave(v, id, day)) return false', '', 'gifts without end'],
   [R, 'if (m.kn >= VIL.kills) return 0', '', 'kills without end'],
   [R, "if (VIL.held[vilKind(v)]) return 'place'", '', 'Tabr can be taken'],
@@ -348,12 +412,24 @@ const defects = [
   [R, 'const due = !v.paid', 'const due = true', 'prize paid again'],
   [R, "if (v.s == day) return 'share_done'", '', 'share without end'],
   [R, 'if (!v.lives) v.turn++', '', 'the dead lead again'],
-  [G, "key == 'naib_yield', key", "false, key", 'a naib who yields is dead'],
+  [G, "how != 'death', how", "false, how", 'a naib who yields is dead'],
   [G, "  vilTry(v, id, vilDay(s))\n", '', 'a challenge at any time'],
   [G, "if (h.v.chief != String(p.uuid)) return vilNo(p, 'not_chief')", '', 'anyone gives the sietch back'],
   [G, "!!duels[id] && ", '', 'a claimant who left blocks the sietch'],
   [G, "  dvTake(p, need[0], need[1])\n", '', 'free gifts'],
-  [G, "requires(src => src.hasPermission(2))", 'requires(src => true)', 'a command for everybody']
+  [G, "requires(src => src.hasPermission(2))", 'requires(src => true)', 'a command for everybody'],
+  [M, "|| !DUELS[d.key].mercy ", '', 'every duel spares'],
+  [M, "|| landsForced(e.source)", '', 'the command kill is refused'],
+  [M, "  e.cancel()\n", '', 'the claimant dies and loses their items'],
+  [M, "  duelEnd(s, String(p.uuid), 'dead')\n", '', 'the fight goes on after a defeat'],
+  [G, "if (end != 'won') vilBeaten(s, q, k)", '', 'a defeat is free'],
+  [R, "if (v.chief && vilWait(v.took, VIL.safe, who.day)) return 'safe'", '', 'no protection after a taking'],
+  [R, "  if (v.chief) v.tried = day\n", '', 'attempts without end against a chief'],
+  [R, "if (vilNum(who.led) >= VIL.led) return 'many'", '', 'villages without end'],
+  [G, " + now.length", '', 'a running challenge is not counted'],
+  [R, "v.chief ? 'sietch_champ'", "false ? 'sietch_champ'", 'the naib dies again'],
+  [G, "  if (gone && !there) vilTell(st, gone, String(p.username), k)\n", '', 'an absent chief is not told'],
+  [G, "vilRuled = true; vilRules(s.persistentData.getString(VIL_OWN))", 'vilRuled = true', 'the numbers are forgotten']
 ]
 let missed = []
 defects.forEach(([file, from, to, name]) => {

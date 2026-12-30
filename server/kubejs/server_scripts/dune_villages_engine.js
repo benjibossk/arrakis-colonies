@@ -7,6 +7,9 @@ const VIL = {
   tiers: [0, 15, 40, 70],
   most: 80, folk: 40,               // villages kept, people kept in each
   near: 48, guard: 96,              // blocks: the same village; close enough to defend it
+  lose: 10, rest: 3,                // a challenge lost: points, and days before the next one
+  safe: 7, again: 7,                // days: protected after a taking; between two attempts to take a village from its chief
+  led: 3,                           // villages led by one team, of any kind
   rumours: 6,
   share: { spice: 12, water: 1 },   // once a day for the team of the chief, when the need of the day is met
   prize: { water: 8, rep: 10 },     // once for each village, whoever takes it
@@ -31,6 +34,21 @@ function vilHash(text) {
 }
 const vilKind = v => v.k.split(':')[0]
 const vilGet = (st, k) => st.list.find(v => v.k == k) || null
+// The numbers an operator may change (/dune_villages rule), with their limits. raw: what the save keeps
+const VIL_RULES = { own: [0, 100], team: [0, 100], oath: [0, 100], lose: [0, 100], rest: [0, 30], safe: [0, 60], again: [0, 60], led: [1, 20] }
+function vilRules(raw) {
+  let st = null
+  try { st = JSON.parse(String(raw || '')) } catch (err) { st = null }
+  const out = {}
+  Object.keys(VIL_RULES).forEach(k => {
+    if (!st || st[k] === undefined) return
+    out[k] = Math.max(VIL_RULES[k][0], Math.min(VIL_RULES[k][1], Math.floor(vilNum(st[k]))))
+    VIL[k] = out[k]
+  })
+  return out
+}
+// days left of a wait of n days begun on day from. A clock set back frees everybody
+const vilWait = (from, n, day) => (from === undefined || from > day ? 0 : Math.max(0, from + n - day))
 // the closest known village within r blocks
 function vilNear(st, dim, x, z, r) {
   let best = null, far = r
@@ -104,28 +122,46 @@ function vilKill(v, id, day) {
   m.kn++
   return vilRaise(m, VIL.kill)
 }
-// who: { id, team, era, guest, day, busy, suit }. The reason of a refusal, or '' when the claim is open. way: 'fight' or 'oath'
+// who: { id, team, era, guest, day, busy, suit, led }, led: the villages this team holds or fights for elsewhere. The reason of a refusal, or '' when the claim is open. way: 'fight' or 'oath'
 function vilRefuse(v, who, way) {
   if (VIL.held[vilKind(v)]) return 'place'
   if (who.era > 3 || (way == 'oath' && who.era < 2)) return 'era'
   if (!who.guest) return 'side'
-  if (v.chief) return 'held'
+  // a chief may be challenged by another team, never by their own, and never by the oath
+  if (v.chief && (way == 'oath' || who.team.indexOf(v.chief) >= 0)) return 'held'
   if (who.busy) return 'busy'
+  if (vilNum(who.led) >= VIL.led) return 'many'
+  if (v.chief && vilWait(v.took, VIL.safe, who.day)) return 'safe'
+  if (v.chief && vilWait(v.tried, VIL.again, who.day)) return 'week'
   if (vilOwn(v, who.id) < VIL.own) return 'own'
   if (vilTeam(v, who.team) < (way == 'oath' ? VIL.oath : VIL.team)) return 'team'
-  if (way == 'fight' && v.folk[who.id].t == who.day) return 'tomorrow'
+  if (way == 'fight' && vilWait(v.folk[who.id].t, VIL.rest, who.day)) return 'rest'
   if (way == 'fight' && who.suit) return 'suit'
   return ''
 }
-// the duel of the era: to the death, or until one yields
-const vilDuel = era => (era >= 2 ? 'naib_yield' : 'naib')
-const vilTry = (v, id, day) => { vilMan(v, id).t = day }
+// the days the refusal still lasts, 0 for the others
+const vilLeft = (v, who, why) => (why == 'safe' ? vilWait(v.took, VIL.safe, who.day) : why == 'week' ? vilWait(v.tried, VIL.again, who.day)
+  : why == 'rest' ? vilWait(v.folk[who.id].t, VIL.rest, who.day) : 0)
+// the villages led by this team, but not k
+const vilLed = (st, team, k) => st.list.filter(v => v.k != k && !!v.chief && team.indexOf(v.chief) >= 0).length
+// The duel: to the death, or until one yields in the later eras. A chief who is a player is never fought in person:
+// the champion of the sietch stands for them, and yields
+const vilDuel = (v, era) => (v.chief ? 'sietch_champ' : era >= 2 ? 'naib_yield' : 'naib')
+function vilTry(v, id, day) {
+  vilMan(v, id).t = day
+  if (v.chief) v.tried = day
+}
+// a challenge lost costs standing, nothing else. The points taken
+const vilLose = (v, id) => -vilRaise(vilMan(v, id), -VIL.lose)
 // lives: the old naib keeps the sietch and serves. Returns true when the prize is due, once for each village
-function vilWin(v, id, name, lives) {
-  if (v.chief) return false
+// over: the chief this challenge was made against. Anybody else who came to lead meanwhile keeps the village
+function vilWin(v, id, name, lives, day, over) {
+  if (v.chief && v.chief != over) return false
+  v.lives = v.chief ? !!v.lives : !!lives   // a new chief changes nothing for the one who stands there
   v.chief = id
   v.name = name
-  v.lives = !!lives
+  v.took = day
+  delete v.tried
   const due = !v.paid
   v.paid = true
   return due
@@ -144,4 +180,15 @@ function vilLeave(v) {
   delete v.chief
   delete v.name
   delete v.lives
+  delete v.took
+  delete v.tried
+}
+// What a chief who lost a village will hear at their next login. Bounded; one line for each village
+function vilTell(st, id, by, k) {
+  st.tell = (st.tell || []).filter(m => m.id != id || m.k != k).concat([{ id: id, by: by, k: k }]).slice(-VIL.most)
+}
+function vilTold(st, id) {
+  const mine = (st.tell || []).filter(m => m.id == id)
+  if (mine.length) st.tell = st.tell.filter(m => m.id != id)
+  return mine
 }

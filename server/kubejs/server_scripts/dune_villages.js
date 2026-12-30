@@ -2,9 +2,14 @@
 // Closed by default: /dune_villages on|off (operators). First slice: the sietches, through their naib (dune_sietch.js).
 // No tick here: everything happens on a word to the naib, a command or a death.
 const VIL_KEY = 'dune_villages'
-const VIL_FOE = { naib: 1, naib_yield: 1 }   // the duels of dune_duel.js which take a sietch
+const VIL_FOE = { naib: 1, naib_yield: 1, sietch_champ: 1 }   // the duels of dune_duel.js which take a sietch
 const vilFights = {}                         // uuid of the claimant -> key of the village; true only while their duel lives
-const vilOn = s => String(s.persistentData.getString('vil_on')) == '1'
+const VIL_OWN = 'vil_rules'                  // what an operator changed (/dune_villages rule)
+let vilRuled = false                         // the changed numbers are read once, also after a reload of the scripts
+function vilOn(s) {
+  if (!vilRuled) { vilRuled = true; vilRules(s.persistentData.getString(VIL_OWN)) }
+  return String(s.persistentData.getString('vil_on')) == '1'
+}
 const vilLoad = s => vilRead(longLoad(s.persistentData, VIL_KEY))
 const vilSave = (s, st) => longSave(s.persistentData, VIL_KEY, JSON.stringify(st))
 const vilDay = s => Math.floor(Number(s.overworld().time) / 24000) + 1
@@ -31,7 +36,15 @@ function vilHere(p) {
   const st = vilLoad(p.server), v = vilOf(st, p, npc)
   return v ? { st: st, v: v, npc: npc } : vilNo(p, 'full') || null
 }
-const vilWho = (s, p, v) => ({ id: String(p.uuid), team: planTeam(p), era: vilEra(s), guest: sietchGuest(p), day: vilDay(s), busy: vilFighting(v.k), suit: vilSuit(p) })
+// the villages of the team, and those one of them is fighting for right now
+function vilLedBy(st, team, k) {
+  const now = Object.keys(vilFights).filter(id => team.indexOf(id) >= 0 && vilFights[id] != k && vilFighting(vilFights[id]))
+  return vilLed(st, team, k) + now.length
+}
+function vilWho(s, p, st, v) {
+  const team = planTeam(p)
+  return { id: String(p.uuid), team: team, era: vilEra(s), guest: sietchGuest(p), day: vilDay(s), busy: vilFighting(v.k), suit: vilSuit(p), led: vilLedBy(st, team, v.k) }
+}
 
 // The person who stands there keeps the services of the sietch: the tag never changes, the name and the clothes do.
 // Every sietch is placed with the same naib, Stilgar, who belongs to Tabr: elsewhere the naib has a name of their own.
@@ -86,19 +99,20 @@ function vilCard(s, p) {
     p.tell(TR('vil.need', need[1], vilThing(need[0])).color('aqua'))
     dvTellraw(s, p, ['  ', dvButton('vil.give_button', 'green', '/dune_village give')])
   }
-  if (v.chief) {
-    if (team.indexOf(v.chief) < 0) return
+  const who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight')
+  if (v.chief && team.indexOf(v.chief) >= 0) {
     p.tell(TR('vil.duty').color('gray'))
     if (v.s != day) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
     if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.leave_button', 'dark_gray', '/dune_village leave')])
     return
   }
-  const who = vilWho(s, p, v)
-  if (['place', 'era'].indexOf(vilRefuse(v, who, 'fight')) >= 0) return
+  if (['place', 'era'].indexOf(why) >= 0) return
   if (total < VIL.team || vilOwn(v, id) < VIL.own) { p.tell(TR('vil.goal', VIL.own, VIL.team).color('gray')); return }
-  p.tell(TR(era >= 2 ? 'vil.rules_yield' : 'vil.rules').color('red'))
-  dvTellraw(s, p, ['  ', dvButton('vil.claim_button', 'red', '/dune_village claim')])
-  if (era >= 2) dvTellraw(s, p, ['  ', dvButton('vil.oath_button', 'gold', '/dune_village oath', VIL.oath)])
+  if (['many', 'safe', 'week', 'rest'].indexOf(why) >= 0) return vilSayNo(p, v, why, who)
+  p.tell(TR(v.chief ? 'vil.rules_champ' : era >= 2 ? 'vil.rules_yield' : 'vil.rules').color('red'))
+  p.tell(TR('vil.price', VIL.lose, VIL.rest).color('gray'))
+  dvTellraw(s, p, ['  ', dvButton(v.chief ? 'vil.retake_button' : 'vil.claim_button', 'red', '/dune_village claim')])
+  if (era >= 2 && !v.chief) dvTellraw(s, p, ['  ', dvButton('vil.oath_button', 'gold', '/dune_village oath', VIL.oath)])
 }
 function vilDeliver(s, p) {
   const h = vilHere(p)
@@ -113,17 +127,24 @@ function vilDeliver(s, p) {
   vilSave(s, h.st)
   p.tell(TR('vil.thanks', vilOwn(h.v, id), vilTeam(h.v, planTeam(p))).color('green'))
 }
-function vilSayNo(p, v, why) {
+function vilSayNo(p, v, why, who) {
+  const left = vilLeft(v, who, why)
+  if (left) return vilNo(p, 'no.' + why, left)
+  if (why == 'many') return vilNo(p, 'no.many', VIL.led)
   if (why == 'own') return vilNo(p, 'no.own', VIL.own, vilOwn(v, String(p.uuid)))
   if (why == 'team') return vilNo(p, 'no.team', vilTeam(v, planTeam(p)))
   if (why == 'held') return vilNo(p, 'no.held', v.name)
   return vilNo(p, why == 'side' ? 'side' : 'no.' + why)
 }
-function vilCrown(s, p, k, lives, how) {
+// over: the chief who is challenged, if any
+function vilCrown(s, p, k, lives, how, over) {
   const st = vilLoad(s), v = vilGet(st, k)
-  if (!v || v.chief) return
-  const old = vilNaib(v), due = vilWin(v, String(p.uuid), String(p.username), lives)
+  if (!v || (v.chief && v.chief != over)) return
+  const old = v.chief ? v.name : vilNaib(v), gone = v.chief, there = joueurs(s).find(q => String(q.uuid) == gone)
+  const due = vilWin(v, String(p.uuid), String(p.username), lives, vilDay(s), over)
+  if (gone && !there) vilTell(st, gone, String(p.username), k)
   vilSave(s, st)   // first, so that a crash never pays twice
+  if (there) vilWarn(there, String(p.username), v)
   p.tell(TR('vil.won.' + how, old, vilSietch(v)).color('gold'))
   p.tell(TR('vil.duty').color('gray'))
   if (due) {
@@ -132,37 +153,55 @@ function vilCrown(s, p, k, lives, how) {
   }
   joueurs(s).forEach(q => q.tell(TR('vil.news', String(p.username), vilSietch(v)).color('gold')))
 }
+// the chief who lost the sietch: they keep their name and what they were given
+const vilWarn = (p, by, v) => p.tell(TR('vil.taken', by, vilSietch(v), VIL.safe).color('yellow'))
+PlayerEvents.loggedIn(e => {
+  const s = e.server, p = e.player
+  if (!vilOn(s)) return
+  const st = vilLoad(s), told = vilTold(st, String(p.uuid))
+  if (!told.length) return
+  vilSave(s, st)
+  told.forEach(m => { let v = vilGet(st, m.k); if (v) vilWarn(p, m.by, v) })
+})
 // npc is asked again: a duel lasts, and the sietch may have been unloaded
 function vilRedress(s, p, k) {
   const npc = vilNpc(p)
   if (npc) vilDress(s, npc, vilGet(vilLoad(s), k))
 }
+function vilBeaten(s, p, k) {
+  const st = vilLoad(s), v = vilGet(st, k)
+  if (!v) return
+  const cost = vilLose(v, String(p.uuid))
+  vilSave(s, st)
+  p.tell(TR('vil.lost', cost, VIL.rest).color('gray'))
+}
 function vilClaim(s, p) {
   const h = vilHere(p)
   if (!h) return
-  const v = h.v, id = String(p.uuid), k = v.k, era = vilEra(s), why = vilRefuse(v, vilWho(s, p, v), 'fight')
-  if (why) return vilSayNo(p, v, why)
-  const key = vilDuel(era), old = vilNaib(v), name = vilSietch(v)
-  if (!duelStart(s, p, key, (server, winner) => vilCrown(server, winner, k, key == 'naib_yield', key == 'naib_yield' ? 'yield' : 'death'))) return
+  const v = h.v, id = String(p.uuid), k = v.k, era = vilEra(s), who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight')
+  if (why) return vilSayNo(p, v, why, who)
+  const key = vilDuel(v, era), old = vilNaib(v), name = vilSietch(v), over = v.chief
+  const how = over ? 'champ' : key == 'naib_yield' ? 'yield' : 'death'
+  if (!duelStart(s, p, key, (server, winner) => vilCrown(server, winner, k, how != 'death', how, over))) return
   vilTry(v, id, vilDay(s))
   vilSave(s, h.st)
   vilFights[id] = k
   duels[id].end = (q, end) => {
     delete vilFights[id]
-    if (end != 'won') q.tell(TR('vil.lost').color('gray'))
+    if (end != 'won') vilBeaten(s, q, k)
     s.scheduleInTicks(1, () => vilRedress(s, q, k))   // after the crown
   }
   vilDress(s, h.npc, v)
   const dim = String(p.level.dimension)
   joueurs(s).forEach(q => {
-    if (String(q.level.dimension) == dim && Math.hypot(q.x - v.x, q.z - v.z) < VIL.near) q.tell(TR('vil.witness', String(p.username), old, name).color('gold'))
+    if (String(q.level.dimension) == dim && Math.hypot(q.x - v.x, q.z - v.z) < VIL.near) q.tell((over ? TR('vil.witness_champ', String(p.username), name) : TR('vil.witness', String(p.username), old, name)).color('gold'))
   })
 }
 function vilOath(s, p) {
   const h = vilHere(p)
   if (!h) return
-  const why = vilRefuse(h.v, vilWho(s, p, h.v), 'oath')
-  if (why) return vilSayNo(p, h.v, why)
+  const who = vilWho(s, p, h.st, h.v), why = vilRefuse(h.v, who, 'oath')
+  if (why) return vilSayNo(p, h.v, why, who)
   vilSave(s, h.st)
   vilCrown(s, p, h.v.k, true, 'oath')
   musicMoment(p, 'victory')
@@ -236,8 +275,21 @@ ServerEvents.commandRegistry(e => {
     vilDress(s, h.npc, h.v)
     vilCard(s, p)
   })
+  // rule: the numbers; rule <name> <n>: another value, kept in the save
+  const rule = C.literal('rule').executes(c => {
+    vilOn(c.source.server)
+    c.source.server.tell(Text.of(Object.keys(VIL_RULES).map(k => k + ' ' + VIL[k]).join(', ')).color('gray'))
+    return 1
+  })
+  Object.keys(VIL_RULES).forEach(name => rule.then(C.literal(name).then(C.argument('n', A.INTEGER.create(e)).executes(c => {
+    const s = c.source.server, now = vilRules(s.persistentData.getString(VIL_OWN))
+    now[name] = Number(A.INTEGER.getResult(c, 'n'))
+    s.persistentData.putString(VIL_OWN, JSON.stringify(vilRules(JSON.stringify(now))))
+    s.tell(Text.of(name + ' ' + VIL[name]).color('gold'))
+    return 1
+  }))))
   e.register(C.literal('dune_villages').requires(src => src.hasPermission(2))
-    .then(C.literal('on').executes(gate('1'))).then(C.literal('off').executes(gate('0')))
+    .then(C.literal('on').executes(gate('1'))).then(C.literal('off').executes(gate('0'))).then(rule)
     .then(C.literal('state').executes(later((s, p) => {
       const list = vilLoad(s).list
       p.tell(TR('vil.state', list.length, list.filter(v => v.chief).length).color('gold'))
@@ -245,6 +297,8 @@ ServerEvents.commandRegistry(e => {
     })))
     .then(C.literal('free').executes(mend(v => {
       if (v.chief) vilLeave(v)
+      delete v.took
+      delete v.tried
       Object.keys(v.folk).forEach(id => { delete v.folk[id].t })
     })))
     .then(C.literal('set').then(C.argument('points', A.INTEGER.create(e)).executes(c => {
