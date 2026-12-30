@@ -48,25 +48,36 @@ function thrShown(level, at) {
 function thrRoof(level, at) { return Number(level.getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, at[1], at[3])) > at[2] + 1 }   // dune_terrain.js
 
 // ---------- the keeper ----------
+// A soldier on hold runs up to 12 blocks after an enemy: each keeper carries the place of his stand, and is looked for wide
+function thrMark(at) { return 'thr_at_' + at[1] + '_' + at[2] + '_' + at[3] }
 function thrKeepers(level, at) {
-  let out = []
-  thrAround(level, at, 3, 3).forEach(en => { if (en.getTags().contains('thr_keeper')) out.push(en) })
+  let out = [], mark = thrMark(at)
+  thrAround(level, at, 24, 16).forEach(en => { if (en.getTags().contains(mark)) out.push(en) })
   return out
 }
-function thrWake(s, level, at, p) {
+function thrSpot(level, at) {
   let free = y => String(level.getBlock(y[0], y[1], y[2]).id) == 'minecraft:air' && String(level.getBlock(y[0], y[1] + 1, y[2]).id) == 'minecraft:air'
   let spot = Array.from([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]).map(d => [at[1] + d[0], at[2], at[3] + d[1]]).filter(free)[0]
+  return spot || null
+}
+function thrWake(s, level, at, p) {
+  let spot = thrSpot(level, at)
   if (!spot) return false
   s.runCommandSilent(`execute in ${at[0]} run summon minecraft:marker ${spot[0] + 0.5} ${spot[1]} ${spot[2] + 0.5} {Tags:["thr_here"]}`)
   let look = THR_KEEPERS[getFaction(p)] || 'chkarchivist'
-  resWake(s, 'execute as @e[type=minecraft:marker,tag=thr_here', 'atreides_trooper', '"thr_keeper"', `{"translate":"dune.thr.keeper","insertion":"dune:pnj/${look}"}`, true)   // dune_residents.js
+  resWake(s, 'execute as @e[type=minecraft:marker,tag=thr_here', 'atreides_trooper', `"thr_keeper","${thrMark(at)}"`, `{"translate":"dune.thr.keeper","insertion":"dune:pnj/${look}"}`, true)   // dune_residents.js
   return true
 }
 // Two looks in a row without a keeper: the beings of a chunk come a little after its blocks
 function thrKeep(s, level, at, p) {
   let list = thrKeepers(level, at), k = at.join(',')
   list.slice(1).forEach(en => en.discard())
-  if (list.length) { thrMem.gone[k] = 0; return }
+  if (list.length) {
+    thrMem.gone[k] = 0
+    let en = list[0], spot = Math.hypot(en.x - at[1] - 0.5, en.y - at[2], en.z - at[3] - 0.5) > 3 ? thrSpot(level, at) : null
+    if (spot) en.teleportTo(spot[0] + 0.5, spot[1], spot[2] + 0.5)
+    return
+  }
   thrMem.gone[k] = (thrMem.gone[k] || 0) + 1
   if (thrMem.gone[k] >= 2 && thrWake(s, level, at, p)) thrMem.gone[k] = 0
 }

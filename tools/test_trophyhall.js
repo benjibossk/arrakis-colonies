@@ -36,7 +36,7 @@ function game(source) {
   const extra = {
     planParty: id => party[id] || null, opsLoaded: (s, at) => w.loaded(at.x, at.z), councilHere: () => env.colony ? {} : null, hydrate: () => { env.drunk++ }, $Hauteur: {},
     SCHOOL_POISONS: ['minecraft:poison'], Java: { loadClass: () => function (a, b, c, d, e, f) { this.has = q => q.x >= a && q.x <= d && q.y >= b && q.y <= e && q.z >= c && q.z <= f } },
-    resWake: (s, where, type, tags, name) => { w.entities.filter(q => q.tags.contains('thr_here')).forEach(q => { const k = w.add(type, q.x, q.y, q.z, ['thr_keeper']); k.look = name; q.discard() }) }
+    resWake: (s, where, type, tags, name) => { w.entities.filter(q => q.tags.contains('thr_here')).forEach(q => { const k = w.add(type, q.x, q.y, q.z, tags.replace(/"/g, '').split(',')); k.look = name; q.discard() }) }
   }
   const files = ['dune_long.js', ENGINE, GAME], real = fs.readFileSync
   fs.readFileSync = (f, o) => { const n = path.basename(String(f)); return n == ENGINE || n == GAME ? source(n) : real(f, o) }
@@ -76,7 +76,10 @@ function game(source) {
     w.blocks['1,' + GROUND + ',1'] = { id: BLOCK }; env.colony = false; api.fire('BlockEvents.placed', ev(p, 1, 1), BLOCK); assert.strictEqual(last(p), 'thr.colony')
     env.colony = true; api.fire('BlockEvents.placed', ev(p, 1, 1), BLOCK); assert.strictEqual(last(p), 'thr.placed')
     seconds(w, api, 5); assert.strictEqual(keepers(), 0, 'not at the first look'); seconds(w, api, 21); assert.strictEqual(keepers(), 1, 'one keeper')
-    w.add('dune_creatures:atreides_trooper', 1.5, GROUND, 0.5, ['thr_keeper']); seconds(w, api, 6); assert.strictEqual(keepers(), 1, 'never two')
+    w.add('dune_creatures:atreides_trooper', 1.5, GROUND, 0.5, ['thr_keeper', 'thr_at_1_' + GROUND + '_1']); seconds(w, api, 6); assert.strictEqual(keepers(), 1, 'never two')
+    // he runs after an enemy: still one, brought back; the keeper of another stand is left alone
+    const far = w.entities.find(e => e.alive && e.tags.contains('thr_keeper')); far.x = 13; far.z = 5; seconds(w, api, 26); assert.strictEqual(keepers(), 1, 'one, even when he runs'); assert(Math.hypot(far.x - 1.5, far.z - 1.5) <= 3, 'brought back')
+    const other = w.add('dune_creatures:atreides_trooper', 3, GROUND, 1, ['thr_keeper', 'thr_at_9_' + GROUND + '_1']); seconds(w, api, 6); assert.strictEqual(keepers(), 2, 'of another stand'); other.discard()
     // the trophies around it, and only those
     g.thrCard(s, p); assert.strictEqual(last(p), 'thr.empty'); hang('fremen', 3, 3); hang('harkonnen', -3, 2); hang('atreides', 0, 5); hang('corrino', 2, 5); hang('bene_gesserit', 4, 5); hang('smugglers', 40, 0)
     assert(!click(p, 1, 1, 'OFF_HAND')); assert(click(p, 1, 1)); click(z, 1, 1); assert.strictEqual(last(z), 'thr.other')
@@ -123,7 +126,7 @@ const DEFECTS = [
   [ENGINE, 'book.out[u].t == id || ', ''], [ENGINE, 'hall.next = now + THR.wait', ''], [ENGINE, 'team.next = Math.max(team.next, mine.next)', ''], [ENGINE, '  delete book.halls[own]\n', ''],
   [ENGINE, 'r.left -= THR.step', 'r.left -= 1'], [ENGINE, '{ delete book.out[uuid]; return', '{ return'], [ENGINE, "r.k == 'atreides' && ", ''], [ENGINE, 'if (!who.length)', 'if (false)'],
   [GAME, "if (!thrOn(s)) return p.tell(TR('thr.closed').color('gray'))\n  let id = thrTeam(s, p), book = thrLoad(s), hall = book.halls[id]\n", 'let id = thrTeam(s, p), book = thrLoad(s), hall = book.halls[id]\n'],
-  [GAME, "if (!s || !thrOn(s)) return false", ''], [GAME, 'list.slice(1).forEach(en => en.discard())', ''], [GAME, 'thrMem.gone[k] >= 2', 'thrMem.gone[k] >= 1'], [GAME, 'thrAround(level, at, THR.reach, THR.high)', 'thrAround(level, at, 99, THR.high)'],
+  [GAME, "if (!s || !thrOn(s)) return false", ''], [GAME, 'list.slice(1).forEach(en => en.discard())', ''], [GAME, 'thrMem.gone[k] >= 2', 'thrMem.gone[k] >= 1'], [GAME, 'thrAround(level, at, 24, 16)', 'thrAround(level, at, 3, 3)'], [GAME, 'if (spot) en.teleportTo', 'if (false) en.teleportTo'], [GAME, 'contains(mark)', "contains('thr_keeper')"], [GAME, 'thrAround(level, at, THR.reach, THR.high)', 'thrAround(level, at, 99, THR.high)'],
   [GAME, " && (planParty(String(q.uuid)) || String(q.uuid)) == id", ''], [GAME, 'if (done.lost.indexOf(u) >= 0) { thrBody(s, q);', 'if (done.lost.indexOf(u) >= 0) {'], [GAME, "if (done.why) return p.tell(TR('thr.' + done.why, String(thrMinutes(hall.next - now))).color('red'))\n  thrSave(s)", "if (done.why) return p.tell(TR('thr.' + done.why, String(thrMinutes(hall.next - now))).color('red'))"],
   [GAME, "councilHere(p) == null ? 'colony' : !thrRoof(p.level, hall.at) ? 'roof' : ''", "councilHere(p) == null ? 'colony' : ''"], [GAME, "councilHere(p) == null ? 'colony' : !thrRoof", '!thrRoof'], [GAME, "councilHere(p) == null ? 'colony' : thrSettle", 'thrSettle'],
   [GAME, "String(e.hand) != 'MAIN_HAND' || ", ''], [GAME, '  delete book.out[u]\n  thrSave(s)', '  delete book.out[u]'], [GAME, '  delete book.out[u]\n', ''], [GAME, 'if (r.end) { thrBody(s, p);', 'if (r.end) {'],

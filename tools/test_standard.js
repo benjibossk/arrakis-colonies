@@ -36,7 +36,7 @@ function game(source) {
     councilHere: p => Math.hypot(p.x, p.z) < 60 && env.home ? {} : null, immInBase: p => Math.hypot(p.x, p.z) < 60, getFaction: p => env.faction[p.username] || '', direction: () => 'north',
     DUNE_SIDES: { fremen: { enemies: ['harkonnen'] } }, FRONT_FOES: { harkonnen: ['harkonnen_trooper'] }, DV_PLANETS: { arrakis: { dim: DIM } }, routesPay: (p, n) => { env.paid[p.username] = (env.paid[p.username] || 0) + n; env.log.push('pay') },
     Java: { loadClass: () => function (a, b, c, d, e, f) { this.has = q => q.x >= a && q.x <= d && q.y >= b && q.y <= e && q.z >= c && q.z <= f } },
-    resWake: (s, where, type, tags, name) => { w.entities.filter(q => q.tags.contains('bnr_here')).forEach(q => { const k = add(type, q.x, q.y, q.z, ['bnr_keeper']); k.look = name; q.discard() }) }
+    resWake: (s, where, type, tags, name) => { w.entities.filter(q => q.tags.contains('bnr_here')).forEach(q => { const k = add(type, q.x, q.y, q.z, tags.replace(/"/g, '').split(',')); k.look = name; q.discard() }) }
   }
   env.log = []
   const add = (type, x, y, z, tags) => { const en = new Entity(w, type, x, y, z, tags); w.entities.push(en); return en }
@@ -69,7 +69,9 @@ function game(source) {
     const mast = add('minecraft:item_display', 1.5, GROUND, 0.5, ['dune_drapeau']); let cloth = 'dune:mat_harkonnen'; mast.nbt = { getCompound: () => ({ getString: () => cloth }) }
     g.bnrDo(s, p, 'raise'); assert.strictEqual(last(p), 'bnr.far', 'another House'); seconds(w, api, 20); assert.strictEqual(keepers().length, 0); cloth = 'dune:mat_fremen'
     seconds(w, api, 5); assert.strictEqual(keepers().length, 0, 'not at the first look'); seconds(w, api, 12); assert.strictEqual(keepers().length, 1); assert(keepers()[0].look.includes('fremennaib'))
-    add('dune_creatures:atreides_trooper', 2.5, GROUND, 0.5, ['bnr_keeper']); seconds(w, api, 7); assert.strictEqual(keepers().length, 1, 'never two')
+    add('dune_creatures:atreides_trooper', 2.5, GROUND, 0.5, ['bnr_keeper', 'bnr_at_1_' + GROUND + '_0']); seconds(w, api, 7); assert.strictEqual(keepers().length, 1, 'never two')
+    // he runs after an enemy: still one, brought back
+    const far = keepers()[0]; far.x = 13; far.z = 5; seconds(w, api, 26); assert.strictEqual(keepers().length, 1, 'one, even when he runs'); assert(Math.hypot(far.x - 1.5, far.z - 0.5) <= 4, 'brought back')
     env.home = false; g.bnrDo(s, p, 'raise'); assert.strictEqual(last(p), 'bnr.far'); env.home = true
     env.peace = 0; g.bnrCard(s, p); assert.strictEqual(last(p), 'bnr.peace'); env.peace = 1
     // raised with the standard in a hand
@@ -104,7 +106,7 @@ function game(source) {
     // another House: its bounty stays behind
     go(3, p); g.bnrDo(s, p, 'raise'); run().grade = 1; run().pts = 20; run().house = 'atreides'; g.bnrDo(s, p, 'cash'); assert(!run()); eq(env.paid, { Bob: 27, Ann: 28 })
     // no flagpole, no bearer
-    mast.discard(); seconds(w, api, 7); assert.strictEqual(keepers().length, 0)
+    mast.discard(); seconds(w, api, 14); assert.strictEqual(keepers().length, 0)
     assert.deepStrictEqual(w.bad, [])
   } finally { fs.readFileSync = real }
 }
@@ -122,7 +124,7 @@ const DEFECTS = [
   [GAME, 'if (Math.abs(p.y - floor) > BNR.high) return false', ''], [GAME, ' || towns.some(c => Math.hypot(c[0] - x, c[1] - z) < CRS_CLEAR)', ''], [GAME, 'p.isCreative() || ', ''], [GAME, 'c.isAlive() && bnrHolds(c, run.house)', 'c.isAlive()'],
   [GAME, 'if (f.down < f.come) return', ''], [GAME, '=> tags.contains(bnrMem.foes[id].tag) == true)) e.cancel()', '=> true)) e.stop'], [GAME, 'if (c && now < bnrMem.foes[id].until) return', 'if (now < bnrMem.foes[id].until) return'], [GAME, ' || run.by != String(p.uuid)', ''],
   [GAME, 'bnrSave(s)\n  if (!left)', 'if (!left)'], [GAME, "  if (!left) {\n    bnrRecall(s, id)", '  if (!left) {'], [GAME, 'if (bnrCarrier(s, run)) return bnrCard(s, p)', ''], [GAME, 'if (run.by != me) return bnrCard(s, p)', ''],
-  [GAME, "  bnrSave(s)   // before the pay: a second click finds nothing\n", ''], [GAME, 'list.slice(1).forEach(en => en.discard())', ''], [GAME, 'bnrMem.gone[k] >= 2', 'bnrMem.gone[k] >= 1'], [GAME, 'if (!poles) en.discard()', ''], [GAME, 'if (seen[k]) return', ''],
+  [GAME, "  bnrSave(s)   // before the pay: a second click finds nothing\n", ''], [GAME, 'list.slice(1).forEach(en => en.discard())', ''], [GAME, 'bnrMem.gone[k] >= 2', 'bnrMem.gone[k] >= 1'], [GAME, 'if (bnrMem.gone[k] >= 2) en.discard()', ''], [GAME, 'bnrBearers(level, m.x, m.y, m.z, BNR_WIDE)', 'bnrBearers(level, m.x, m.y, m.z, 4)'], [GAME, 'if (spot) en.teleportTo', 'if (false) en.teleportTo'], [GAME, 'if (seen[k]) return', ''],
   [GAME, "return councilHere(p) != null && ", 'return '], [GAME, 'if (run.house != house) {', 'if (false) {'], [GAME, " && String(en.nbt.getCompound('item').getString('id')) == id", '']
 ]
 let seen = 0

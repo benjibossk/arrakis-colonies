@@ -138,7 +138,13 @@ EntityEvents.death('minecraft:player', e => {
 })
 
 // ---------- the standard-bearer ----------
-function bnrAround(level, x, y, z, r) { return level.getEntitiesWithin(new BnrBox(x - r, y - 6, z - r, x + r, y + 6, z + r)) }
+// A soldier on hold runs up to 12 blocks after an enemy: each bearer carries the place of his flagpole, and is looked for wide
+const BNR_WIDE = 24
+function bnrAround(level, x, y, z, r) {
+  let h = r >= BNR_WIDE ? 24 : 6
+  return level.getEntitiesWithin(new BnrBox(x - r, y - h, z - r, x + r, y + h, z + r))
+}
+function bnrMark(m) { return 'bnr_at_' + Math.floor(m.x) + '_' + Math.floor(m.y) + '_' + Math.floor(m.z) }
 function bnrMasts(level, x, y, z, house) {
   let out = [], id = 'dune:mat_' + bnrCloth(house)
   bnrAround(level, x, y, z, BNR.mast).forEach(en => {
@@ -151,14 +157,23 @@ function bnrBearers(level, x, y, z, r) {
   bnrAround(level, x, y, z, r).forEach(en => { if (en.getTags().contains('bnr_keeper')) out.push(en) })
   return out
 }
-function bnrWake(s, level, m, house) {
+function bnrMarkOf(en) {
+  let out = ''
+  en.getTags().forEach(t => { if (String(t).indexOf('bnr_at_') == 0) out = String(t) })
+  return out
+}
+function bnrSpot(level, m) {
   let x = Math.floor(m.x), y = Math.floor(m.y), z = Math.floor(m.z)
   let free = d => ['minecraft:air', 'minecraft:cave_air'].indexOf(String(level.getBlock(d[0], y, d[1]).id)) >= 0 && String(level.getBlock(d[0], y + 1, d[1]).id) == 'minecraft:air' &&
     String(level.getBlock(d[0], y - 1, d[1]).id) != 'minecraft:air'
   let spot = Array.from([[1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]).map(d => [x + d[0], z + d[1]]).filter(free)[0]
+  return spot ? [spot[0], y, spot[1]] : null
+}
+function bnrWake(s, level, m, house) {
+  let spot = bnrSpot(level, m)
   if (!spot) return false
-  s.runCommandSilent(`execute in ${level.dimension} run summon minecraft:marker ${spot[0] + 0.5} ${y} ${spot[1] + 0.5} {Tags:["bnr_here"]}`)
-  resWake(s, 'execute as @e[type=minecraft:marker,tag=bnr_here', 'atreides_trooper', '"bnr_keeper"', `{"translate":"dune.bnr.keeper","insertion":"dune:pnj/${BNR_LOOKS[house]}"}`, true)   // dune_residents.js
+  s.runCommandSilent(`execute in ${level.dimension} run summon minecraft:marker ${spot[0] + 0.5} ${spot[1]} ${spot[2] + 0.5} {Tags:["bnr_here"]}`)
+  resWake(s, 'execute as @e[type=minecraft:marker,tag=bnr_here', 'atreides_trooper', `"bnr_keeper","${bnrMark(m)}"`, `{"translate":"dune.bnr.keeper","insertion":"dune:pnj/${BNR_LOOKS[house]}"}`, true)   // dune_residents.js
   return true
 }
 // Around a player at home: one bearer for each flagpole of the House. Two looks without one before he comes.
@@ -168,19 +183,28 @@ function bnrKeep(s, p, seen) {
   if (!BNR_LOOKS[house] || councilHere(p) == null) return
   let masts = bnrMasts(level, p.x, p.y, p.z, house)
   masts.forEach(m => {
-    let list = bnrBearers(level, m.x, m.y, m.z, 4), k = [level.dimension, Math.floor(m.x), Math.floor(m.y), Math.floor(m.z)].join(',')
+    let list = bnrBearers(level, m.x, m.y, m.z, BNR_WIDE).filter(en => bnrMarkOf(en) == bnrMark(m)), k = [level.dimension, Math.floor(m.x), Math.floor(m.y), Math.floor(m.z)].join(',')
     if (seen[k]) return
     seen[k] = true
     list.slice(1).forEach(en => en.discard())
-    if (list.length) { bnrMem.gone[k] = 0; return }
+    if (list.length) {
+      bnrMem.gone[k] = 0
+      let en = list[0], spot = Math.hypot(en.x - m.x, en.z - m.z) > 4 || Math.abs(en.y - m.y) > 3 ? bnrSpot(level, m) : null
+      if (spot) en.teleportTo(spot[0] + 0.5, spot[1], spot[2] + 0.5)
+      return
+    }
     bnrMem.gone[k] = (bnrMem.gone[k] || 0) + 1
     if (bnrMem.gone[k] >= 2 && bnrWake(s, level, m, house)) bnrMem.gone[k] = 0
   })
-  // the flagpole was taken away
-  bnrBearers(level, p.x, p.y, p.z, 6).forEach(en => {
-    let poles = 0
-    bnrAround(level, en.x, en.y, en.z, 5).forEach(m => { if (m.getTags().contains('dune_drapeau')) poles++ })
-    if (!poles) en.discard()
+  // the flagpole was taken away: two looks as well, it may still be coming in
+  let poles = []
+  bnrAround(level, p.x, p.y, p.z, BNR_WIDE * 2).forEach(m => { if (m.getTags().contains('dune_drapeau')) poles.push(bnrMark(m)) })
+  bnrBearers(level, p.x, p.y, p.z, BNR_WIDE).forEach(en => {
+    let mark = bnrMarkOf(en), k = level.dimension + ',' + mark
+    if (seen[k]) return
+    seen[k] = true
+    bnrMem.gone[k] = poles.indexOf(mark) >= 0 ? 0 : (bnrMem.gone[k] || 0) + 1
+    if (bnrMem.gone[k] >= 2) en.discard()
   })
 }
 function bnrHome(p) {
