@@ -22922,7 +22922,7 @@ hash = "b4f614de4291f9d5c0e26afa5ccbbe6e296d954fd09badeb8678f042603c36af"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_buriedrig_blocks.js"
-hash = "01a8be2c6d0752e53a3a1ef4f185b2216102d9d320d1dc92b9d818862dec59ca"
+hash = "9227026de39e55a1d421859043b52bf914be986db3f70fcc15768757b27e4dec"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_chz_items.js"
