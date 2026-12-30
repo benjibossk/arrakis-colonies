@@ -21726,7 +21726,7 @@ hash = "f605ec59897ac439a01b837d8a558be6901f0671e8ed81730d0e7e6343c2bb0b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall.js"
-hash = "b2903f6a84ba9bd75c90bcb086337375401166fc5936ab141e117791f740c952"
+hash = "4cc97c0049d176d3882c618406e37e547f81e62a4e2146c0d11b64ad216c5c71"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall_engine.js"
@@ -22086,7 +22086,7 @@ hash = "d0d9a679a207cc5a6556b36e547a2b0db0c1c8d5634969127342c31d2a531149"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "fda00d83e5329d893ff7b82c10c0ade44f6aebe421f70f2dd653e92ce675c9b6"
+hash = "ea34cb6a80dc9b5272e24d79bf7fc4b57bbb868df64e5cd9354ba6cabae3599b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"
