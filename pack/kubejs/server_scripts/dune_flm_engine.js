@@ -91,7 +91,7 @@ function flmHose(a, b, parts) {
 // yaw and pitch (degrees) that turn the +z of a model along a segment
 function flmAngles(a, b) {
   const u = flmUnit(a, b)
-  return { yaw: Math.atan2(-u.x, u.z) * 180 / Math.PI, pitch: -Math.asin(Math.max(-1, Math.min(1, u.y))) * 180 / Math.PI }
+  return { across: Math.atan2(-u.x, u.z) * 180 / Math.PI, down: -Math.asin(Math.max(-1, Math.min(1, u.y))) * 180 / Math.PI }
 }
 
 // ---------- limits ----------
