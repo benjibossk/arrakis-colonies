@@ -1,5 +1,5 @@
 // Living villages in game (rules: dune_villages_engine.js, design: docs/LIVING_VILLAGES.md).
-// Closed by default: /dune_villages on|off (operators). The sietches go through their naib (dune_sietch.js), the other
+// Open: an operator may close them (/dune_villages off). The sietches go through their naib (dune_sietch.js), the other
 // Houses through the people of dune_villages_people.js; what changes between Houses is in dune_villages_houses.js.
 // No tick here: everything happens on a word to the naib, a command or a death.
 const VIL_KEY = 'dune_villages'
@@ -9,7 +9,7 @@ const VIL_OWN = 'vil_rules'                  // what an operator changed (/dune_
 let vilRuled = false                         // the changed numbers are read once, also after a reload of the scripts
 function vilOn(s) {
   if (!vilRuled) { vilRuled = true; vilRules(s.persistentData.getString(VIL_OWN)) }
-  return String(s.persistentData.getString('vil_on')) == '1'
+  return String(s.persistentData.getString('vil_on')) != '0'
 }
 const vilLoad = s => vilRead(longLoad(s.persistentData, VIL_KEY))
 function vilSave(s, st) {
@@ -19,6 +19,7 @@ function vilSave(s, st) {
 // who leads a real town is an officer of its colony. A colony that fails must not stop a village
 function vilRanks(s, st) {
   try { townRank(s, st) } catch (err) { console.error('[dune] the rank in a town was not given: ' + err) }   // dune_villages_town.js
+  try { vcoRanks(s, st) } catch (err) { console.error('[dune] the rank in a village was not given: ' + err) }   // dune_villages_colonies.js
 }
 const vilDay = s => Math.floor(Number(s.overworld().time) / 24000) + 1
 const vilEra = s => (typeof eraLoad == 'function' ? eraLoad(s).era : 1)   // dune_eras.js
@@ -132,7 +133,7 @@ function vilCard(s, p) {
   }
   if (mine) {
     p.tell(vilSay(v, 'duty').color('gray'))
-    if (v.chief == id && townHouse(v)) p.tell(TR('vil.town.officer').color('aqua'))
+    if (v.chief == id && (townHouse(v) || vcoIs(s, v))) p.tell(TR('vil.town.officer').color('aqua'))
     if (!vilAwake(v, era)) p.tell(TR('vil.no.era').color('gray'))
     else if (v.s != day) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
     if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, 'leave_button'), 'dark_gray', '/dune_village leave')])
@@ -224,7 +225,7 @@ function vilBeaten(s, p, k) {
 }
 // the clear floor of a seat, where its people can watch. Elsewhere, no ring: the duel begins where the claimant stands
 function vilRing(p, v) {
-  const mark = vilSize(v) > 0 ? p.level.getEntities().find(en => en.tags.contains('seat_duel') == true && Math.hypot(en.x - v.x, en.z - v.z) < VIL.near && Math.abs(en.y - v.y) < 12) : null
+  const mark = vilSeat(v) ? p.level.getEntities().find(en => en.tags.contains('seat_duel') == true && Math.hypot(en.x - v.x, en.z - v.z) < VIL.near && Math.abs(en.y - v.y) < 12) : null
   return mark ? { x: mark.x, y: mark.y, z: mark.z } : undefined
 }
 function vilClaim(s, p) {

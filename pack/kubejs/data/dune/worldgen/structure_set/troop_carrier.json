@@ -113,7 +113,7 @@
     { "set": "dune:veterans_district", "chunks": 1, "box": [0, 0, 66, 83] },
     { "set": "dune:oath_field", "chunks": 1, "box": [0, 0, 92, 95] },
     { "set": "dune:imperial_hutment", "chunks": 1, "box": [0, 0, 92, 92] },
-    { "set": "dune:fremen_village", "chunks": 1, "box": [-76, -77, 90, 89] },
+    { "set": "dune:fremen_village", "chunks": 1, "box": [-54, -18, 63, 43] },
     { "set": "dune:arrakis_sites", "chunks": 1, "box": [0, 0, 72, 70] },
     { "set": "dune:fremen_ruins", "chunks": 1, "box": [0, 0, 85, 89] },
     { "set": "dune:terraformer", "chunks": 1, "box": [0, 0, 95, 53] },

@@ -54,9 +54,9 @@ function vilSettle(s, p, house) {
     if (d < far) { near = en; far = d }
   })
   const marks = []
-  if (vilSize(at) > 0) all.forEach(en => { if (en.tags.contains('dune_seat') == true && Math.hypot(en.x - at.x, en.z - at.z) <= at.r) marks.push(en) })
+  if (vilSeat(at)) all.forEach(en => { if (en.tags.contains('dune_seat') == true && Math.hypot(en.x - at.x, en.z - at.z) <= at.r) marks.push(en) })
   const chair = marks.find(en => en.tags.contains('seat_chief') == true)
-  if (vilSize(at) > 0 && !chair) return   // the hall is not loaded yet
+  if (vilSeat(at) && !chair) return   // the hall is not loaded yet
   const by = at.spot || near || p, spot = chair ? { x: chair.x, y: chair.y, z: chair.z }
     : (at.spot && duelSpot(p.level, by.x, by.y, by.z, 0, 0)) || duelSpot(p.level, by.x, by.y, by.z, 3, had ? 0 : 1)
   if (!spot) return
