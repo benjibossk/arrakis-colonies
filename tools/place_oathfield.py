@@ -9,7 +9,8 @@ from voxkit import *
 M = 'minecraft:'; C = 'create:'
 STONE = fam(C + 'cut_limestone'); POL = fam(C + 'polished_cut_limestone'); BR = fam(C + 'cut_limestone_bricks')
 LINE = fam(C + 'cut_calcite'); DARK = fam(C + 'cut_deepslate'); SHADE = C + 'cut_deepslate'
-RIM = fam(C + 'cut_andesite')          # the bowl alone: the two hands show against it
+BRONZE, COPPER = M + 'waxed_exposed_cut_copper', M + 'waxed_cut_copper'   # the cup alone: bronze body, waxed copper rim and foot
+SALT = M + 'calcite'                     # the dry channel: what water leaves behind
 GLOW = 'dune:glowglobe'; MAST = M + 'polished_blackstone_wall'; SAND = M + 'sand'
 X1, Z0, Z1 = 46, -50, 45
 OZ = 18                                  # centre of the oath circle
@@ -21,8 +22,9 @@ ROWS = (-12, 3, 18, 33)                  # banner rows
 def noise(x, y, z): return ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) % 101 / 101
 
 
-def worn(x, y, z):                       # one stone, worn: courses and patches of its own cuts
-    return BR if y % 6 == 0 else POL if noise(x // 3, y // 4, z // 3) < .3 else STONE
+def worn(x, y, z):                       # one stone, worn: patches that run downwards, as rain streaks would, never in courses
+    n = noise(x // 2, (y + x * 3) // 9, z // 3)
+    return BR if n < .1 else POL if n < .35 else STONE
 
 
 def plaza(v):
@@ -33,13 +35,20 @@ def plaza(v):
             if (abs(x) - 9) % 17 == 0 or (z - 5) % 17 == 0: b = LINE[0]     # wide empty squares, thin pale lines
             if abs(math.hypot(x, z - OZ) - 8) < .55: b = LINE[0]
             if abs(x) <= 4 and z >= -3: b = DARK[0]
-            if x == 0 and z >= 5 and z < Z1: b = M + 'water'
             v.set(x, 0, z, b)
     for z in range(5, Z1, 8):
         for s in (-4, 4): v.set(s, 0, z, GLOW)
     for x in range(-9, 10):              # flat basin at the foot of the stair
         for z in range(-3, 6):
-            v.set(x, 0, z, DARK[0] if abs(x) == 9 or z in (-3, 5) else M + 'water')
+            v.set(x, 0, z, DARK[0] if abs(x) == 9 or z in (-3, 5) else STONE[0])
+
+
+def dry(v):
+    """The channel down the aisle and the basin at its head, empty: the bed under the paving shows, white with salt."""
+    cells = [(0, z) for z in range(5, Z1)] + [(x, z) for x in range(-8, 9) for z in range(-2, 5)]
+    for x, z in cells:
+        v.set(x, 0, z, AIR)
+        v.set(x, -1, z, SALT if noise(x, 3, z) < .75 else STONE[0])
 
 
 def dais(v):
@@ -87,17 +96,17 @@ def loft(table, p=2.6):
     return f
 
 
-# the mantle behind and the curved back: (y, half width, back, front)
-MANTLE = ((1, 23, -12, -5), (8, 20, -12, -6), (15, 16, -10, -4), (21, 13, -11, -3), (27, 14, -13, -2),
-          (33, 17, -13, 0), (38, 18, -10, 3), (42, 15, -7, 4), (46, 8, -4, 3))
-SEAT = ((1, 20, -13, -4), (5, 20, -13, -5), (6, 17, -13, -5), (12, 17, -13, -5))   # the stone seat under the hips
+# the mantle: wide on the ground, narrow and sloping at the shoulders, a neck under the hood: (y, half width, back, front)
+MANTLE = ((1, 20, -12, -5), (8, 18, -12, -6), (15, 15, -10, -4), (21, 12.5, -11, -3), (27, 13, -13, -2),
+          (32, 13.5, -13, -1), (36, 12, -11, 0), (39, 9, -9, 1), (42, 5.5, -7, 1), (46, 4.5, -5, 1))
+SEAT = ((1, 14, -13, 7), (6, 12, -13, 6), (12, 11, -13, 5), (15, 11, -12, 4))   # solid stone seat: no sky under the thighs
 
 
-def cowl(X, Y, Z):                       # pointed hood, leaning forward over the lap
-    u = Z - .5 - CZ - (1.5 + np.clip(Y - 46, 0, None) * .15)
-    rx = 10 - 9 * np.clip((Y - 47) / 10, 0, 1) ** 1.3
-    rz = 8.5 - 6 * np.clip((Y - 47) / 10, 0, 1)
-    d = np.sqrt(((X - .5) / rx) ** 2 + ((Y - 47) / np.where(Y > 47, 10, 8)) ** 2 + (u / rz) ** 2)
+def cowl(X, Y, Z):                       # pointed hood, held up clear of the shoulders, leaning forward
+    u = Z - .5 - CZ - (1.5 + np.clip(Y - 46, 0, None) * .2)
+    t = np.clip((Y - 49) / 9, 0, 1)
+    rx, rz = 8.6 - 7.8 * t ** 1.3, 8 - 5.8 * t
+    d = np.sqrt(((X - .5) / rx) ** 2 + ((Y - 49) / np.where(Y > 49, 9, 8)) ** 2 + (u / rz) ** 2)
     return (d - 1) * np.minimum(rx, rz)
 
 
@@ -117,83 +126,110 @@ def skirt(X, Y, Z):                      # the cloth hung between the shins, set
     return np.maximum.reduce([np.abs(X - .5) - half, u - front, front - 3 - u, 1 - Y, Y - 15])
 
 
-def arms():                              # elbows low and wide, forearms rising to the cup
+def arms():                              # elbows held in, forearms reaching forward to the cup
     f = []
     for s in (-1, 1):
-        shoulder, elbow, wrist = (s * 14, 38, -3), (s * 19, 24, 0), (s * 11.5, 30.5, 10)
-        f += [capsule(shoulder, elbow, 4.4, 3.6), capsule(elbow, wrist, 3.4, 2.2),
-              capsule((s * 19, 24, 0), (s * 17.5, 16, -2), 3.0, 1.2)]   # the hanging sleeve
+        shoulder, elbow, wrist = (s * 10, 36, -4), (s * 14, 26, -1), (s * 12.5, 30.5, 11)
+        f += [capsule(shoulder, elbow, 3.4, 3.2), capsule(elbow, wrist, 3.2, 2.3)]
     return union(*f)
+
+
+def sleeves(X, Y, Z):                    # the wide cloth hung from each forearm to the lap: no sky between arm and thigh
+    u = Z - .5 - CZ
+    x = np.abs(np.abs(X - .5) - 12.5)
+    low, high = np.interp(u, (-5, 9), (18, 23)), np.interp(u, (-5, -1, 9), (30, 26, 29.5))
+    return np.maximum.reduce([x - 1.4, -5 - u, u - 9, low - Y, Y - high])
+
+
+CUP_U = 15                               # the cup stands proud of the figure: nothing in front of it
+CUP = ((21, 6.4), (23, 6.0), (23.5, 2.4), (26, 2.2), (26.5, 3.4), (27.5, 3.4), (28, 2.2), (29.5, 2.6), (30.5, 4.6), (33, 7.0), (36, 8.2), (39, 8.6))
+
+
+def cup(X, Y, Z):                        # foot, stem with its knot, bowl, lip
+    ys, rs = zip(*CUP)
+    r = np.hypot(X - .5, (Z - .5 - CZ - CUP_U) * 1.1)
+    return np.maximum.reduce([r - np.interp(Y, ys, rs), 21 - Y, Y - 39])
 
 
 def hands():
+    """One hand each side of the bowl: the palm behind, three fingers gripping its flank (they are what holds it) and standing out
+    past the rim, two blocks of gap between them, the thumb behind the lip. None of them crosses the front of the cup."""
     f = []
     for s in (-1, 1):
-        f.append(capsule((s * 11.5, 30.5, 10), (s * 8.8, 32, 13), 2.4, 2.6))                     # palm on the side of the cup
-        for y, x, u in ((29, 2.5, 15.5), (32, 3, 17), (35, 4.5, 19.3)):                          # three fingers wrapping the front
-            f.append(capsule((s * 10, y, 13), (s * 7.5, y, u - 1.5), 1.15, 1.1))
-            f.append(capsule((s * 7.5, y, u - 1.5), (s * x, y, u), 1.1, .95))
-        f.append(capsule((s * 10, 35, 9), (s * 7, 37.5, 13), 1.6, 1.1))                          # thumb over the rim
+        f.append(capsule((s * 12.5, 30.5, 11), (s * 12, 33, 12), 2.3, 2.3))
+        for y in (29.5, 33.5, 37.5):
+            f.append(capsule((s * 12.5, y, 12), (s * 9.6, y, 16), 1.3, 1.3))
+            f.append(capsule((s * 9.6, y, 16), (s * 11.8, y, 21), 1.3, 1.3))
+        f.append(capsule((s * 11.5, 35, 11), (s * 9.8, 40, 13), 1.4, .9))
     return union(*f)
-
-
-BOWL_Y, BOWL_U = 28, 11
-
-
-def bowl(X, Y, Z):
-    r = np.hypot(X - .5, (Z - .5 - CZ - BOWL_U) * 1.15)
-    return np.maximum.reduce([r - np.interp(Y, (BOWL_Y, BOWL_Y + 1, BOWL_Y + 3, BOWL_Y + 8), (4.5, 3, 5.2, 8.6)), BOWL_Y - Y, Y - (BOWL_Y + 8)])
 
 
 def colossus(v):
     def stone(x, y, z): return worn(x, y, z)
-    bounds = (-27, 1, Z0, 27, 58, CZ + 22)
+    bounds = (-27, 1, Z0, 27, 57, CZ + 24)
     arm, hand = arms(), hands()
     # the robe stops two blocks short of the arms: a clear hollow sets each sleeve apart
-    body = minus(union(loft(MANTLE), loft(SEAT, 6), legs(), skirt), lambda X, Y, Z: np.where(Y < 35, arm(X, Y, Z) - 2.0, 1.0))
+    body = minus(union(loft(MANTLE), loft(SEAT, 6), legs(), skirt), lambda X, Y, Z: np.where(Y < 34, arm(X, Y, Z) - 2.0, 1.0))
     v.sculpt(body, bounds, stone, keep=True)
     folds(v)
-    v.sculpt(arm, bounds, lambda x, y, z: BR if y % 4 == 0 else POL, keep=True)   # a shade apart from the robe
-    v.sculpt(cowl, (-14, 39, Z0, 14, 58, CZ + 16), stone, keep=True)
-    for x in range(-7, 8):               # the hood opening: tall, pointed, deep and empty
-        for y in range(40, 54):
-            half = 5.6 * math.sin(math.pi * min(1, max(0, (y - 39) / 15.5)) ** .8)
+    v.sculpt(sleeves, bounds, stone, keep=True)
+    v.sculpt(arm, bounds, lambda x, y, z: POL, keep=True)   # a shade apart from the robe
+    v.sculpt(cowl, (-12, 41, Z0, 12, 57, CZ + 17), stone, keep=True)
+    for x in range(-6, 7):               # the hood opening: tall, pointed, deep and empty
+        for y in range(43, 55):
+            half = 5.0 * math.sin(math.pi * min(1, max(0, (y - 42) / 13.5)) ** .8)
             if abs(x) >= half: continue
-            for z in range(CZ + 4, CZ + 17): v.rm(x, y, z)
+            for z in range(CZ + 4, CZ + 18): v.rm(x, y, z)
             v.set(x, y, CZ + 3, SHADE)
     wear(v)
-    v.sculpt(bowl, (-12, BOWL_Y, CZ + 2, 12, BOWL_Y + 7, CZ + 22), lambda x, y, z: POL if y == BOWL_Y + 7 else RIM, keep=True)
+    v.sculpt(cup, (-10, 21, CZ + 6, 10, 38, CZ + 24), lambda x, y, z: COPPER if y in (21, 22, 37, 38) else BRONZE, keep=True)
     for x in range(-9, 10):              # hollow, dark inside
-        for z in range(CZ + 4, CZ + 20):
-            if math.hypot(x, (z - CZ - BOWL_U) * 1.15) < 6.2:
-                for y in (BOWL_Y + 6, BOWL_Y + 7, BOWL_Y + 8): v.rm(x, y, z)
-                v.set(x, BOWL_Y + 5, z, DARK[0])
-    v.sculpt(hand, (-15, 26, CZ + 6, 15, 40, CZ + 22), lambda x, y, z: POL, keep=True)
-    for x in (-4, 0, 4): v.set(x, BOWL_Y + 6, CZ + int(BOWL_U), GLOW)
+        for z in range(CZ + 6, CZ + 24):
+            if math.hypot(x, (z - CZ - CUP_U) * 1.1) < 6.6:
+                for y in (37, 38): v.rm(x, y, z)
+                v.set(x, 36, z, DARK[0])
+    for s in (-1, 1):                    # the shadow behind the fingers, so the gaps between them read from the aisle
+        for x in range(10, 14):
+            for y in range(29, 39): v.set(s * x, y, CZ + 13, M + 'tuff')
+    v.sculpt(hand, (-16, 26, CZ + 8, 16, 41, CZ + 24), lambda x, y, z: LINE[0], keep=True)   # pale, so they read
+    for x in (-4, 0, 4): v.set(x, 37, CZ + CUP_U, GLOW)
     sand(v)
+    prune(v)
+
+
+def prune(v):
+    """Drop the crumbs that wear, folds and the hood opening can leave hanging."""
+    solid = {p for p, st in v.b.items() if st != AIR}
+    seen = {p for p in solid if p[1] <= 0}
+    todo = list(seen)
+    while todo:
+        x, y, z = todo.pop()
+        for a, b, c in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            q = (x + a, y + b, z + c)
+            if q in solid and q not in seen:
+                seen.add(q); todo.append(q)
+    for p in solid - seen: v.rm(*p)
 
 
 def folds(v):
-    """Folds cut into the cloth, one and two blocks deep, in the same stone: front, sides and back."""
-    def cut(cells, depth):
+    """Deep vertical folds from the shoulders to the ground, two blocks wide and two or three deep, their beds in a duller
+    stone: they part a little as they fall."""
+    def groove(cells, depth):
         for c in cells[:depth]: v.rm(*c)
+        if len(cells) > depth: v.set(*cells[depth], M + 'polished_andesite')        # its bed, in shadow
     for sx in (-1, 1):
-        for y in range(1, 40):           # front: the lower robe and the chest
-            for x0, d in ((2, 2), (6, 1), (17, 2), (22, 1)):
-                x = sx * (x0 + (20 - y) // 9)
-                if x0 in (6, 17) and 16 <= y <= 24: continue        # the knees stay round
-                zs = [z for z in range(CZ + 22, CZ - 6, -1) if v.get(x, y, z) is not None]
-                cut([(x, y, z) for z in zs], d)
-        for u0, d in ((-8, 2), (-3, 1), (2, 2)):                      # sides
-            for y in range(2, 38):
-                z = CZ + u0 + (18 - y) // 7
-                xs = [x for x in range(27, 3, -1) if v.get(sx * x, y, z) is not None]
-                cut([(sx * x, y, z) for x in xs], d)
-        for x0, d in ((4, 2), (10, 1), (15, 2)):                      # back
-            for y in range(2, 40):
-                x = sx * (x0 + (22 - y) // 10)
-                zs = [z for z in range(Z0, CZ) if v.get(x, y, z) is not None]
-                cut([(x, y, z) for z in zs], d)
+        for y in range(2, 41):
+            spread = (40 - y) // 11
+            for x0, d, low in ((2, 3, 2), (7, 3, 2), (13, 2, 24)):               # front, chest to knees to hem
+                for x in (sx * (x0 + spread), sx * (x0 + spread + 1)):
+                    if y >= low: groove([(x, y, z) for z in range(CZ + 22, CZ - 8, -1) if v.get(x, y, z) is not None], d)
+            for x0, d in ((3, 3), (10, 2)):                                      # back
+                for x in (sx * (x0 + spread), sx * (x0 + spread + 1)):
+                    groove([(x, y, z) for z in range(Z0, CZ) if v.get(x, y, z) is not None], d)
+        for u0, d in ((-8, 2), (0, 2)):                                          # sides
+            for y in range(2, 34):
+                for z in (CZ + u0 + (18 - y) // 8, CZ + u0 + (18 - y) // 8 + 1):
+                    groove([(sx * x, y, z) for x in range(27, 3, -1) if v.get(sx * x, y, z) is not None], d)
 
 
 def wear(v):
@@ -285,7 +321,7 @@ def build():
             banner(v, 26 * s, z, s > 0); banner(v, 37 * s, z + 7, s < 0)
     tiers(v); lights(v)
     for c in [c for c, s in v.b.items() if s == AIR]: del v.b[c]
-    people(v); open_air(v)
+    people(v); open_air(v); dry(v)
     return v
 
 
