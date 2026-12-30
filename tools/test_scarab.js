@@ -109,9 +109,23 @@ test('trunk, fuel and deep water', () => {
   assert.ok(entity.includes('ScarabRules.burn(tickCount)'))
   assert.ok(/deepWaterAhead\(Math\.signum\(target\)\)\) \{\s*target = ScarabRules\.throttle\(target, true\);\s*speed = 0;/.test(entity))
 })
-test('version 1.3.0 in both places', () => {
-  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.3.0'"))
-  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.3.0"'))
+test('no pane hides the passengers: drawn apart, without its depth', () => {
+  const layer = java('client/GlassLayer.java'), render = java('client/VehicleRenderer.java'), model = java('client/VehicleModel.java')
+  assert.ok(/setWriteMaskState\(COLOR_WRITE\)/.test(layer))
+  assert.ok(render.indexOf('model.glass.render') > render.indexOf('model.root.render'))
+  assert.ok(model.includes('if (pane(cube) != panes)'))
+  // the panes are not animated: none may sit on a bone that moves, nor under one
+  const dir = path.join(main, 'resources/assets/dune_vehicles/vehicle_models')
+  fs.readdirSync(dir).filter(f => f.endsWith('.json')).forEach(f => {
+    const bones = JSON.parse(read(path.join(dir, f))).bones
+    bones.filter(b => b.cubes.some(c => c.mat === 'glass' || c.mat === 'smoke')).forEach(b => {
+      for (let up = b; up; up = bones.find(o => o.name === up.parent)) assert.ok(!/^(wheel|wing)/.test(up.name), f + ' ' + b.name)
+    })
+  })
+})
+test('version 1.3.1 in both places', () => {
+  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.3.1'"))
+  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.3.1"'))
 })
 
 test('the rules of the mod, compiled alone', () => {

@@ -38,6 +38,7 @@ function storyStep(s, p, key) {
   if (!STORY_TASKS[h] || !STORY_TASKS[h][key]) return
   s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${STORY_TASKS[h][key]}`)
   p.persistentData.putBoolean('story_' + h + '_' + key, true)
+  if (typeof sgnStory == 'function') sgnStory(s, p, key) // dune_signet.js
   houseSkills(p)
   const mark = 'dune_story_' + h + '_' + key
   if (key.indexOf('war_') == 0 || key == 'last' || s.persistentData.getBoolean(mark)) return

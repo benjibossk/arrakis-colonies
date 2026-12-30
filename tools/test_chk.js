@@ -137,6 +137,21 @@ missions()
 caught('the closed switch ignored', () => missions(['!w || !chkOpen(s)', '!w']))
 caught('the distance ignored', () => missions(['> w.max) return false', '> 1e9) return false']))
 
+// the card points at the archives when the barrels are there, at the point of the place otherwise
+function aimed(defect) {
+  const box = { Math }
+  vm.createContext(box)
+  vm.runInContext(swap(cut(script('dune_ops_acts.js'), 'm3Marks'), defect) + ';this.f=m3Marks', box)
+  const world = { keep: [800, 400], rot: 0 }, places = {}
+  boot(world).api.chkPlace(server(true), places, 'school', { x: 700, z: 300 }, { id: 'm6_streggi' }, 'dune:wallach_ix')
+  const at = places.school, to = box.f(at, { caches: 7 }), near = Math.min(...at.spots.map(c => Math.hypot(c[0] - to.x, c[2] - to.z)))
+  assert(to.dim == at.dim && near < 8, 'the card points away from the barrels')
+  assert.strictEqual(box.f(at, { kind: 'judge' }), at)
+}
+aimed()
+caught('the forecourt shown instead of the archives', () => aimed(['!step.caches ||', 'true ||']))
+assert(script('dune_ops_acts.js').includes('return m3Marks(run.places[step.place], step)'), 'm3Aim does not ask for the barrels')
+
 // while a mission is played there its people go back to markers, and none is woken
 function wake(defect) {
   const cmds = [], told = [], run = { state: 'run', places: { school: { chk: 1, dim: 'dune:wallach_ix', x: 0, z: 0 } } }
@@ -151,9 +166,11 @@ function wake(defect) {
   const born = cmds.filter(c => c.includes('summon dune_creatures'))
   assert.strictEqual(born.length, 3)
   born.forEach(c => assert(/insertion":"dune:pnj\/chk(archivist|gardener|guard)"/.test(c)))
+  born.forEach(c => assert.strictEqual(c.includes('HandItems:[{},{}]'), !c.includes('chkguard'), 'only the guard is armed'))
   assert.deepStrictEqual(told, ['chk.seen'], 'the place is told once')
 }
 wake()
+caught('a gardener with a blade', () => wake([", who != 'guard')", ')']))
 caught('people woken in the middle of a mission', () => wake(['if (held) return', '']))
 
 // opsPlaces asks this file before it draws the place its own way

@@ -181,7 +181,8 @@ function sghWalk(s, st, live, bodies) {
 // Those who can be reached by voice: all of them, or those close by while the radios are jammed
 const sghHears = (st, p, en, F) => !F.jam || Math.hypot(Number(en.x) - p.x, Number(en.z) - p.z) <= SGW_HEAR
 function sghFighting(s, p, order) {
-  let st = sghHolder(s, p)
+  // the bearer of a sealed siege order gives the orders, and nothing else (dune_signet.js)
+  let st = typeof sgnSiege == 'function' && sgnSiege(s, p) || sghHolder(s, p)
   if (!st) return null
   if (st.phase != 'assault' || !sgeMem.live) return (sghNo(p, 'quiet'), null)
   if (SGH_ORDERS.indexOf(order) < 0) return null
