@@ -51,8 +51,8 @@ function chzLuthier(server, p) {
     dvTellraw(server, p, ['  ', dvButton('chz.button.order', 'gray', '/dune_chz order')])
     if (dvCount(p, 'dune:chz_untuned') > 0) {
       for (let i = 1; i <= 3; i++) {
-        dvTellraw(server, p, ['  ', TO('chz.string', String(i)), ' ', dvButton('chz.button.hear', 'aqua', `/dune_chz tune ${i} hear`), ' ',
-          dvButton('chz.button.up', 'yellow', `/dune_chz tune ${i} up`), ' ', dvButton('chz.button.down', 'yellow', `/dune_chz tune ${i} down`)])
+        dvTellraw(server, p, ['  ', dvButton('chz.button.hear', 'aqua', `/dune_chz tune ${i} hear`, String(i)), ' ',
+          dvButton('chz.button.up', 'yellow', `/dune_chz tune ${i} up`, String(i)), ' ', dvButton('chz.button.down', 'yellow', `/dune_chz tune ${i} down`, String(i))])
       }
       dvTellraw(server, p, ['  ', dvButton('chz.button.deliver', 'green', '/dune_chz deliver')])
     }
@@ -167,11 +167,12 @@ ServerEvents.commandRegistry(e => {
   }
   const op = (name, fn) => C.literal(name).requires(src => src.hasPermission(2)).executes(later(fn))
   const tune = C.literal('tune')
-  for (let i = 1; i <= 3; i++) {
+  // an array, not a counting loop: Rhino gives every closure of a loop the same variable
+  ;[1, 2, 3].forEach(i => {
     let n = C.literal(String(i))
     ;['hear', 'up', 'down'].forEach(w => n.then(C.literal(w).executes(later((s, p) => chzTune(s, p, i - 1, w)))))
     tune.then(n)
-  }
+  })
   const air = C.literal('air')
   ;CHZ_AIRS.concat(['none']).forEach(a => air.then(C.literal(a).executes(later((s, p) => chzAir(s, p, a)))))
   e.register(C.literal('dune_chz')
