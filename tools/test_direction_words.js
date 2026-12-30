@@ -12,7 +12,7 @@ const each = (keys, at) => keys.split(' ').reduce((o, k) => { o[k] = at; return 
 const FAMILIES = {
   dir: [[0, 1, 2, 3, 4, 5, 6, 7].map(i => 'dir.' + i), Object.assign(
     { 'front.way': [4], 'brg.where': [4], 'sup.ambush': [2], 'camp.spotted': [3], 'chr.way': [2], 'front.post_lost': [1], 'harvest.arrive': [5], 'harvest.spotted': [2],
-      'harvest.sign': [1], 'wake.track': [1], 'wake.seen': [1], 'lnd.where': [2], 'school.wreck': [5], sf_rig_far: [2], sf_warn: [1],
+      'srt.bar_leave': [3], 'srt.bar_spice': [4], 'srt.bar_beacons': [4], 'srt.bar_salvage': [4], 'srt.bar_cache': [4], 'harvest.sign': [1], 'wake.track': [1], 'wake.seen': [1], 'lnd.where': [2], 'school.wreck': [5], sf_rig_far: [2], sf_warn: [1],
       sf_convoy: [1], sf_seen_lanes: [1, 2, 3], sf_seen_harvest: [2], sf_seen_ambush: [2], 'vet.say.scout': [3], 'vet.meet': [3],
       'vet.way': [3], 'vet.say.ambush': [3], 'war.burn.found': [3], 'wtl.open_at': [2] },
     each('spr.field_calm spr.field_rich spr.field_contested spr.field_open spr.field_storm', [3]),
@@ -41,7 +41,7 @@ const BAD = {
 const CALL = /\b(direction|directionKey|wtlHeading|sixSide|wkdLine|wkpBearing)\(|TR\('dir\.'/g
 const CALLS = {
   'dune_battle.js': 1, 'dune_buriedrig.js': 1, 'dune_supply.js': 1, 'dune_camps.js': 2, 'dune_charter.js': 1, 'dune_front.js': 2, 'dune_harvest.js': 3, 'dune_lands.js': 1,
-  'dune_schools.js': 1, 'dune_sixfronts.js': 7, 'dune_spr.js': 1, 'dune_veteran.js': 4, 'dune_war_burn.js': 1, 'dune_waterline.js': 2,
+  'dune_schools.js': 1, 'dune_sixfronts.js': 7, 'dune_sortie.js': 1, 'dune_spr.js': 1, 'dune_veteran.js': 4, 'dune_war_burn.js': 1, 'dune_waterline.js': 2,
   'dune_wikidesert.js': 5, 'dune_wikipeople_dye.js': 1, 'dune_wikipeople_seeker.js': 5, 'dune_wormsign.js': 1,
 }
 
