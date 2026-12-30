@@ -13984,6 +13984,7 @@
   "dune.csl.say.self": "Parliamo di te.",
   "dune.csl.say.purse": "La tua borsa, e che cosa pensa di te ogni potenza.",
   "dune.csl.purse": "Con te: %1$s solari, %2$s misure di spezia. Quote della CHOAM: %3$s.",
+  "dune.csl.rep": "%1$s: %2$s — %3$s",
   "dune.csl.page.purse": "[Borsa e reputazioni]",
   "dune.csl.page.war": "[Guerra]",
   "dune.csl.page.troops": "[Truppe e rifornimenti]",

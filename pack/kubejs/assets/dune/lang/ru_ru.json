@@ -13984,6 +13984,7 @@
   "dune.csl.say.self": "Поговорим о вас.",
   "dune.csl.say.purse": "Ваш кошелёк и то, что думает о вас каждая из сил.",
   "dune.csl.purse": "При вас: %1$s солари, мер пряности: %2$s. Доли КООАМ: %3$s.",
+  "dune.csl.rep": "%1$s: %2$s — %3$s",
   "dune.csl.page.purse": "[Кошелёк и репутация]",
   "dune.csl.page.war": "[Война]",
   "dune.csl.page.troops": "[Войска и снабжение]",
