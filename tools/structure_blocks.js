@@ -28,9 +28,9 @@ function nbt(buf) {
 module.exports = function structure(name) {
   let buf = fs.readFileSync(path.join(__dirname, '..', 'server', 'kubejs', 'data', 'dune', 'structure', name.replace('dune:', '') + '.nbt'))
   if (buf[0] == 0x1f && buf[1] == 0x8b) buf = zlib.gunzipSync(buf)
-  const d = nbt(buf), map = new Map()
-  d.blocks.forEach(b => map.set(b.pos.join(), d.palette[b.state].Name))
-  return { size: d.size, at: (x, y, z) => map.get([x, y, z].join()) || null, props: (x, y, z) => (d.palette[(d.blocks.find(k => k.pos.join() == [x, y, z].join()) || {}).state] || {}).Properties || {}, entities: d.entities || [] }
+  const d = nbt(buf), map = new Map(), states = new Map()
+  d.blocks.forEach(b => { map.set(b.pos.join(), d.palette[b.state].Name); states.set(b.pos.join(), d.palette[b.state]) })
+  return { size: d.size, at: (x, y, z) => map.get([x, y, z].join()) || null, props: (x, y, z) => (d.palette[(d.blocks.find(k => k.pos.join() == [x, y, z].join()) || {}).state] || {}).Properties || {}, entities: d.entities || [], state: (x, y, z) => states.get([x, y, z].join()) || null }
 }
 // what a man can stand in
 module.exports.open = name => !name || /^minecraft:(air|cave_air|structure_void|ladder|light|torch|wall_torch|.*carpet|.*banner|.*button|.*_door|.*pressure_plate|chain)$/.test(name)

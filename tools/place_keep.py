@@ -8,6 +8,7 @@ Usage: python -X utf8 tools/place_keep.py [outdir]"""
 import sys, structlib
 from voxkit import *
 from place_arrakeen import rnd
+from place_keep_halls import halls
 M = 'minecraft:'; C = 'create:'
 DR = fam(C + 'cut_dripstone'); PD = fam(C + 'polished_cut_dripstone'); DB = fam(C + 'cut_dripstone_bricks')
 MUD = fam(M + 'mud_bricks'); OC = fam(C + 'cut_ochrum'); PO = fam(C + 'polished_cut_ochrum'); OB = fam(C + 'cut_ochrum_bricks')
@@ -349,7 +350,7 @@ def glows(v):
 
 def keep():
     v = V(); mass(v); court(v); rings(v); steps(v); rooms(v)
-    greenroom(v); sanctum_in(v); irulan_in(v); armoury_in(v); cell_in(v); post_in(v); ways(v); glows(v)
+    greenroom(v); sanctum_in(v); irulan_in(v); armoury_in(v); cell_in(v); post_in(v); ways(v); halls(v); glows(v)
     g = lambda x, y, z: v.mark(x, y, z, 'keep_g')
     v.mark(0, F + 1, -11, 'imperial_keep')
     for x in (-13, 13): g(x, 1, 11)
