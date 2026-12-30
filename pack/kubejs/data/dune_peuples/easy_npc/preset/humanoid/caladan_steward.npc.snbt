@@ -1,0 +1,6 @@
+{PresetMetadata:{access:"INTERNAL",author:"Arrakis Colonies",category:"atreides",created:1L,description:"Caladan Steward",entityTypeId:"easy_npc:humanoid",modified:1L,name:"Caladan Steward",variantType:"STEVE",version:"1.0.0"},
+ data:{ArmorDropChances:[0f,0f,0f,0f],ArmorItems:[{},{},{},{}],CanPickUpLoot:0b,CustomName:'{"translate":"dune.vil.atreides.steward","insertion":"dune:atreides/aristocrat"}',CustomNameVisible:1b,
+  EasyNPCVersion:3,HandDropChances:[0f,0f],HandItems:[{},{}],Invulnerable:1b,
+  ObjectiveData:{ObjectiveDataSet:[{Type:"LOOK_AT_RESET"},{Type:"LOOK_AT_PLAYER"},{Type:"LOOK_AT_MOB"}]},PersistenceRequired:1b,
+  Tags:["dune_npc_caladan_steward"],
+  SkinData:{Type:"RESOURCE_LOCATION",Texture:"dune:textures/entity/npc/atreides_officer.png"},VariantType:"STEVE",id:"easy_npc:humanoid"}}

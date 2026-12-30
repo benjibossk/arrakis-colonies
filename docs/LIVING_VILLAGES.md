@@ -72,12 +72,13 @@ Each player has 0 to 100 points in each village. The **team** total is the sum o
 
 | What you do | Points | Limit |
 |---|---|---|
-| Bring the village's need of the day (water, spice, parts made with Create) | +8 | one a day for each player |
+| Bring the village's need of the day (water, spice, parts made with Create) | +8 | one a day for each player, by hand or by parcel |
+| The same need, twice the goods, in a Create parcel addressed to the village | +12 | it uses the gift of the day |
 | Kill an enemy near the village | +1 | 4 a day |
 | Later: a contract, a guided convoy, a repaired machine | +3 to +10 | one a day |
 | Later: kill one of its people | back to 0 | |
 
-Today a player earns at most 12 a day. No reset, no slow loss.
+Today a player earns at most 16 a day. No reset, no slow loss.
 
 | Tier | Team standing | What opens |
 |---|---|---|
@@ -107,7 +108,7 @@ A sietch is led by a **naib**. The usual way to become naib is to call out the o
 1. Be known: 40 points of your own, 70 with the team. The Fremen do not let a stranger ask.
 2. Speak to the naib and call them out. No shield, no stillsuit: the fighters of the books wear no stillsuit, because the loser's water goes to the winner. The ban on shields is our reading.
 3. A ring, a crysknife, the tribe told of it. Nobody else may strike.
-4. You win: you are naib. You lose: you live, you keep everything, and may ask again the next day.
+4. You win: you are naib. You lose: you live and keep every item. It costs 10 points in this village, and 3 game days before the next challenge.
 
 **The rule changes with the era.** Paul later refused to call out Stilgar: one does not break one's own knife before a battle. Stilgar kept his sietch and became his vassal.
 
@@ -121,14 +122,31 @@ A sietch is led by a **naib**. The usual way to become naib is to call out the o
 
 Sietch Tabr is never taken: it is Stilgar's.
 
+A sietch taken by a player can be taken in turn: see section 7.
+
 Today every sietch of the pack is placed with Stilgar as its naib. Once villages are open, only Tabr keeps him: each other sietch gets a naib with a name and clothes of their own. Closed again, it shows Stilgar as before.
 
-### Atreides: the Duke's trust
-Never a murder: killing a steward closes this path for good in that village.
-Serve until the village speaks for you, clear up one crime there (find who sells the fish stores), then see the Duke, or after him Gurney Halleck. You are named **steward**. You owe an open table: food for the hamlet, and to come when it calls.
+### Atreides: the Duke's trust (built, eras 1 to 3)
+A **steward** [INV] answers for a fishing hamlet of Caladan, or for the hall of a chief. Nobody fights for a village here.
 
-### Harkonnen: the quota and the knife (era 1 only)
-An **overseer** lives by numbers. Beat the quota of the district for several days, find the false figures of the overseer, then choose: sell them to the Baron, or keep them and make the overseer yours. If they resist, it ends in the arena. You owe a quota. Miss it and nothing is lost, but the Baron's man comes to talk. After era 1 no Harkonnen rules anywhere.
+1. Be known: 40 points of your own, 70 with the team.
+2. Ask what troubles the village: fish vanish from the stores, and three people hold a key.
+3. Ask two fishers. Each saw one thing. The two clues together leave a single name. The answer changes with the player and the day.
+4. A wrong name costs 10 points and 3 days. The right one earns a letter, to carry to the Atreides officer near the spaceport. The Duke answers; after the betrayal, Gurney Halleck.
+5. Come back: the steward gives you the keys and stays beside you. No blood.
+
+Another team takes the village the same way, with an affair of its own.
+
+### Harkonnen: the quota and the knife (built, era 1 only)
+An **overseer** [INV] runs a works of Giedi Prime and lives by numbers. The need of the day is called a quota. Only brigands killed nearby count: nobody is praised for killing the soldiers of the House.
+
+1. Be known: 40 and 70, as elsewhere.
+2. Ask to see the ledger: four shifts, what each made, sent and scrapped. One line does not add up. A wrong shift costs 10 points and 3 days.
+3. With the proof in hand, choose:
+   - **the knife, now.** The overseer fights well, yields and lives, and keeps the books for you;
+   - **a word to the Baron.** Carry the ledger to the Harkonnen officer near the spaceport. The overseer is drugged before the fight, which is easier and to the death. A clerk speaks for the works afterwards.
+
+After era 1 no Harkonnen rules anywhere: these villages wait, and count for nobody.
 
 ### Corrino: the patent
 A **bailiff** holds a sealed patent from the Emperor. Win the Court's favour, pass a trial against a Sardaukar who yields, receive the patent. Rank counts more than love here: House reputation weighs more than standing. You owe a tax and a clean road for the couriers.
@@ -153,9 +171,10 @@ Afterwards the village starts from "stranger". A conquered place must still be w
 - **Each one's part is kept.** Points belong to the player. Leave a team and you take yours with you.
 - **Only one fights.** The others watch. They cannot strike and nobody can strike them.
 - **Several claimants.** First to win, first served. One fight at a time in a village. Others keep all their points.
-- **A village that has a chief** cannot be taken by another team. Later: only if the chief is online and accepts a challenge.
+- **A village that has a chief can be taken.** The same standing is asked. The claimant fights a champion of the village, never the absent player: a player is not made to fight. On Caladan it is an affair, not a fight. At most one attempt a week in each village, and none in the 7 game days after a taking. The former chief is told, even at their next visit, and keeps their standing and gifts.
+- **Three villages** at most for one team, of any kind.
 - **Alone,** everything is possible: 70 points are nine deliveries, fewer days with some defence.
-- **Defeat** costs one day of waiting. No item, no point, no reputation.
+- **Defeat** costs 10 points in that village and 3 game days of waiting. Never an item. Only the duels of a village spare the loser this way.
 - **Paid once.** The reward for a takeover is given a single time for each village, whoever takes it, so two friends cannot pass it back and forth.
 - **Stepping down** is free. The village chooses a new head and keeps its memory of you.
 
@@ -164,26 +183,38 @@ Afterwards the village starts from "stranger". A conquered place must still be w
 | | Gains | Owes |
 |---|---|---|
 | Sietch | a title, one small share of spice and water a day | the day's need first |
-| Atreides hamlet | fish, wood, a harbour | an open table |
-| Harkonnen district | metal, parts | the quota |
+| Atreides hamlet | fish and wood | the day's need first |
+| Harkonnen works | iron and andesite alloy | the quota of the day |
 | Corrino town | silk, glass, a pass at Court | the tax |
 | Smugglers' hollow | cheap contraband | a share for the crews |
 | Bene Gesserit | secrets, one warning a day | silence |
 
-No duty done, no share that day. That is the whole punishment. The share is small on purpose: never a farm.
+No duty done, no share that day. That is the whole punishment. The share is small on purpose: never a farm. A town gives it twice, a capital three times.
 
 ## 9. What exists, and the order of work
 
-**Built, closed by default** (`dune_villages_engine.js`, `dune_villages.js`, `tools/test_villages.js`): the register, standing by village, the need of the day, defence points, tiers, a rumour a day, the naib's challenge by era, the oath, the chief's share, stepping down.
+**Built, closed by default, never seen in game yet** (`tools/test_villages.js`):
 
-Players use the buttons of the naib, or `/dune_village`. Operators: `/dune_villages on`, `off`, `state`, `set <points>`, `free`.
+| File | What it holds |
+|---|---|
+| `dune_villages_engine.js` | the register, standing, needs, refusals, numbers |
+| `dune_villages_houses.js` | what changes from one House to another |
+| `dune_villages_mercy.js` | the loser of a village duel lives |
+| `dune_villages.js` | the card, gifts by hand or parcel, duels, the chief |
+| `dune_villages_people.js` | placing the steward and the overseer, the affair of Caladan |
+| `dune_villages_harkonnen.js` | the ledger, the knife, the word to the Baron |
+
+**Seats.** Halls of three sizes (village, town, capital) stand on Caladan and Giedi Prime. Our script puts the chief, the guards and the folk there when a player comes near, and brings back a chief who is missing. They appear only in chunks made after this version. The fishing hamlets of Caladan and the factories of Giedi Prime are villages too.
+
+**Names [INV].** Every steward, overseer, heir, village of Caladan and works of Giedi Prime in `dune_villages_houses.js` is ours.
+
+Players use the buttons of the chief, or `/dune_village`. Operators: `/dune_villages on`, `off`, `state`, `set <points>`, `free`, `rule <name> <number>`.
 
 Next, in this order:
 
-1. See the Fremen slice in game, then open it.
-2. A steward NPC in the Caladan hamlet and the Atreides path.
+1. See the Fremen, Atreides and Harkonnen ways in game, then open them.
+2. Corrino, then the smugglers.
 3. One real MineColonies town as a trial, measured with 1 and 4 players, before making others.
-4. Smugglers, Harkonnen, Corrino.
-5. Bene Gesserit last: it needs villages held by others.
+4. Bene Gesserit last: it needs villages held by others.
 
 **Assumed, not proved:** what a real colony without an owner costs next to players, and whether our buildings can be registered as MineColonies huts without a player placing them.
