@@ -4,8 +4,9 @@
   {
    "weight": 1,
    "element": {
-    "element_type": "minecraft:single_pool_element",
-    "location": "dune:ecological_station",
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 16,
+    "location": "dune:ecological_station_deep",
     "processors": "minecraft:empty",
     "projection": "rigid"
    }
