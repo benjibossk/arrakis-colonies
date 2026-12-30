@@ -1,6 +1,6 @@
 # Small requests and titles
 
-Lot `errands` (wave 1, closed by default, `oath: 1`). Code: `dune_errands_engine.js`, `dune_errands.js`,
+Lot `errands` (open, `oath: 1`); lot `titles` (wave 1, closed by default, needs `errands`). Code: `dune_errands_engine.js`, `dune_errands.js`,
 `dune_titles_engine.js`, `dune_titles.js`. Test: `node tools/test_errands.js`.
 
 ## Small requests
@@ -33,8 +33,8 @@ Twelve names, no bonus: requests done (5, 25), missions (1, 3), duels (1, 8), wo
 first and aim of the war, a siege held, the last chapter. Chosen at the Guild agent or the colony counsellor.
 Others read it next to the name through a vanilla scoreboard team suffix; a player already in another scoreboard
 team keeps that team and the title is not shown. Some inhabitants greet the bearer by it.
-Deeds are recorded even while the lot is closed (duels, missions, worms, sieges); a mission counts for the team
+Deeds are recorded even while the lot `titles` is closed (duels, missions, worms, sieges); a mission counts for the team
 members who are online when it ends.
 
 ## Operator
-`/dune_errands open | close | status | reset <player>`, or the lots register.
+`/dune_errands open | close | status | reset <player>`, `/dune_titles open | close | status`, or the lots register.

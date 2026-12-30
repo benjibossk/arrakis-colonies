@@ -48,7 +48,7 @@ const curios = { getCuriosInventory: () => ({ orElse: () => neck == null ? null 
   getStacksHandler: id => ({ orElse: () => id != 'necklace' ? null : {
     getSlots: () => 1, getStacks: () => ({ getStackInSlot: stack, setStackInSlot: (i, v) => { neck[i] = v } }) } }) } }) }
 const text = key => ({ key, color: () => ({ key }) })
-const ctx = { TR: text, Java: { loadClass: () => curios }, console, Item: { of: id => id }, getFaction: () => faction, getRep: () => rep, sietchSays: (p, who, m) => said.push(m.key),
+const ctx = { TR: text, dvPick: () => {}, Java: { loadClass: () => curios }, console, Item: { of: id => id }, getFaction: () => faction, getRep: () => rep, sietchSays: (p, who, m) => said.push(m.key),
   bladeLoad: () => ladder, bladeOf: () => ({ guards }), BLADE_ORDER: ['g1', 'g2', 'g3'],
   ItemEvents: { rightClicked: (id, fn) => { on[id] = fn }, entityInteracted: fn => { on.talk = fn } },
   ServerEvents: { recipes: () => {}, tick: () => {} } }

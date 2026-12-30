@@ -933,6 +933,7 @@ function frtList(s, p) {
   st.forts.filter(f => f.by == frtId(p)).forEach(f => p.tell(TR('frt.mine', frtPlan(f.plan), String(f.tries - f.taken), String(f.tries)).color('gray')))
   let others = st.forts.filter(f => f.by != frtId(p)).slice(-8)
   if (others.length) p.tell(TR('frt.others').color('gold'))
+  if (st.runs.some(r => r.phase == 'ready' && !(r.kind == 'build' && r.owner == frtId(p)) && frtAt(p, r, FRT_NEAR))) dvTellraw(s, p, [dvButton('frt.button.attack', 'red', '/dune_fort attack')])
   others.forEach(f => dvTellraw(s, p, [dvButton('frt.button.fort', done['p.' + f.plan] ? 'gray' : 'red', '/dune_fort take ' + f.num, String(f.name), TO('frt.p.' + f.plan)), ' ', TO('frt.record', String(f.tries - f.taken), String(f.tries))]))
 }
 function frtCard(s, p, run) {

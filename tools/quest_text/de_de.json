@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Destillanzug-Filter",
-  "Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an (/dune_suit)."
+  "Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an."
  ],
  "c01/desertplants": [
   "Den Sand halten",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "Die Front",
-  "Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Mit /dune_front lest ihr den Plan."
+  "Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Euer Berater (Taste Z) liest euch den Plan vor."
  ],
  "c08/envoys": [
   "Freunde in der Wüste",
@@ -618,10 +618,6 @@
   "Finde eine Harkonnen-Festung in der tiefen Wüste oder auf den Salzebenen und töte ihren Wächter. Sein Schild hält Pfeile und schnelle Hiebe auf: Schleiche, um langsam zuzuschlagen. Fünf langsame Hiebe schalten den Schild für zehn Sekunden aus. Kommt als Team."
  ],
  "c10/warden/task": "Wächter der tiefen Wüste",
- "c10/reign": [
-  "Ein Haus hat gesiegt",
-  "Eines der sechs Häuser hat sein Ende geschrieben. Die letzte Lieferung kann aufbrechen."
- ],
  "c11": "Räder und Flügel",
  "c11/rubber": [
   "Gummi aus der Wüste",
@@ -736,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "Der Befehl des Herzogs",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_atreides/war_trusted": [
   "Das Vertrauen des Herzogs",
@@ -751,7 +747,7 @@
  ],
  "cf_harkonnen/war_first": [
   "Der Befehl des Barons",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_harkonnen/war_trusted": [
   "Dem Baron nützlich",
@@ -766,7 +762,7 @@
  ],
  "cf_fremen/war_first": [
   "Das Wort des Naib",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_fremen/war_trusted": [
   "Blut des Stammes",
@@ -781,7 +777,7 @@
  ],
  "cf_corrino/war_first": [
   "Der Befehl des Imperators",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_corrino/war_trusted": [
   "Das Vertrauen des Imperators",
@@ -796,7 +792,7 @@
  ],
  "cf_smugglers/war_first": [
   "Der erste Auftrag",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_smugglers/war_trusted": [
   "Teil der Mannschaft",
@@ -811,7 +807,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "Der Befehl der Schwestern",
-  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."
  ],
  "cf_bene_gesserit/war_trusted": [
   "Das Vertrauen der Schwestern",
@@ -853,6 +849,108 @@
   ]
  ],
  "cf_fremen/last/task": "Pflanze einen Mesquitebaum und verteidige ihn",
+ "cf_atreides/betrayal": [
+  "Die Nacht, in der Arrakeen fiel",
+  "Nahe dem Wrack liegt ein Bündel, das niemand verloren hat: ein Fremkit mit dem herzoglichen Siegelring und einem Brief von Doktor Yueh. Öffne es, wenn du bereit bist: Die Jäger sind nicht weit. Halte stand oder flieh in die Wüste wie Paul und Jessica: Die Geschichte geht in beiden Fällen weiter."
+ ],
+ "cf_atreides/betrayal/task": "Öffne das Fremkit und überlebe die Nacht",
+ "cf_atreides/halleck": [
+  "Der Troubadour-Krieger",
+  "Gurney hat bei den Schmugglern von Staban Tuek Zuflucht gefunden und wartet dort auf seine Rache an Rabban. Suche am Raumhafen von Arrakis neben dem Anführer der Schmuggler den Mann mit der Tintenrankennarbe und dem Baliset."
+ ],
+ "cf_atreides/halleck/task": "Finde Gurney Halleck bei den Schmugglern",
+ "cf_atreides/last": [
+  "Kanly",
+  [
+   "Letzter Akt. Wenn das Haus Atreides im Krieg 60 Punkte Einfluss erreicht, folgt Feyd-Rautha, der Erbe des Barons, dem Ruf des Kanly. Sprich mit dem Offizier in der Halle von Arrakeen und kämpfe gegen ihn: ein einziger Kreis, nur Klingen, kein Schild. Hüte dich vor dem vergifteten Sporn an seiner Hüfte.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
+ ],
+ "cf_atreides/last/task": "Besiege Feyd-Rautha im Duell",
+ "cf_harkonnen/baron": [
+  "Ein Plan im Plan",
+  "Der Baron will dich auf Giedi Prime sehen. Du findest ihn am Raumhafen neben seinem Offizier. Höre, was er in Wahrheit von Arrakis erwartet."
+ ],
+ "cf_harkonnen/baron/task": "Sprich mit dem Baron auf Giedi Prime",
+ "cf_harkonnen/last": [
+  "Die Arena von Giedi Prime",
+  [
+   "Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
+ ],
+ "cf_harkonnen/last/task": "Siege in der Arena",
+ "cf_corrino/fenring": [
+  "Der Freund des Imperators",
+  "Graf Hasimir Fenring hat Arrakis zwischen zwei Häusern regiert und weiß, was der Imperator lieber vergessen möchte. Er steht neben dem Bashar am Raumhafen von Kaitain. Höre auf das, was er nicht sagt."
+ ],
+ "cf_corrino/fenring/task": "Sprich mit Graf Fenring auf Kaitain",
+ "cf_corrino/last": [
+  "Der Preis des Schweigens",
+  [
+   "Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
+ ],
+ "cf_corrino/last/task": "Kaufe fünf Stimmen im Landsraad",
+ "cf_smugglers/staban": [
+  "Der Sohn des Esmar",
+  "Staban Tuek nimmt niemanden in Dienst, dem er nicht in die Augen gesehen hat. Stelle dich am Raumhafen von Arrakis vor."
+ ],
+ "cf_smugglers/staban/task": "Sprich mit Staban Tuek",
+ "cf_smugglers/last": [
+  "Das Spice des Navigators",
+  [
+   "Letzter Akt. Kein Schiff durchquert den Raum ohne Navigator, und kein Navigator kommt ohne Spice aus. Wenn die Schmuggler im Krieg 60 Punkte Einfluss erreichen, nennt dir Staban den Ort einer verborgenen Fracht. Hole sie auf Arrakis und bring sie binnen zwanzig Minuten zum Agenten der Gilde, die Patrouillen der Harkonnen im Nacken.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
+ ],
+ "cf_smugglers/last/task": "Bring die verborgene Fracht zur Gilde",
+ "cf_bene_gesserit/mohiam": [
+  "Gaius Helen Mohiam",
+  "Die Ehrwürdige Mutter, die Paul Atreides der Prüfung des Gom Jabbar unterzog, will nun über dich urteilen. Sprich mit ihr auf Wallach IX."
+ ],
+ "cf_bene_gesserit/mohiam/task": "Sprich mit der Ehrwürdigen Mutter Mohiam",
+ "cf_bene_gesserit/last": [
+  "Das Wasser des Lebens",
+  [
+   "Letzter Akt. Wenn die Schwesternschaft im Krieg 60 Punkte Einfluss erreicht, bietet dir die Ehrwürdige Mutter das Wasser des Lebens an, die Galle eines ertränkten Wurms. Lege zuvor deine Habe ab: Eine falsche Antwort tötet. Fünfmal wird das Gift fragen, und jedes Mal bleiben dir achtzehn Sekunden.",
+   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
+  ]
+ ],
+ "cf_bene_gesserit/last/task": "Überlebe die Gewürzagonie",
+ "c03/projector": [
+  "Der Hausschild",
+  "Stellt den Projektor her. Setzt eine drehende Create-Welle an eine Seite und klickt ihn an: Das Feld stoppt Pfeile und Granaten, in beide Richtungen; langsame Klingen kommen durch. Kein Lasgun darf ihn treffen. Auf Sand ruft sein Summen den Wurm."
+ ],
+ "c03/cutteray": [
+  "Schneidstrahler",
+  "Stelle ihn aus Plaststahl und einem Präzisionsmechanismus her; nimm Kondensatoren mit. Er schneidet ein ganzes Felsstück auf einmal. Geduckt glättet er nur die Wand."
+ ],
+ "c03/solido": [
+  "Solido-Projektor",
+  "Stelle ihn aus Glas, Plaststahl und einem Präzisionsmechanismus her. Sein Bild von Soldaten lockt Feinde fort, bis einer zu nahe kommt."
+ ],
+ "c045/arbiter": [
+  "Der Schiedsrichter",
+  "Öffnet über euren Berater (Taste Z) den CHOAM-Schalter und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."
+ ],
+ "c045/ixdamper": [
+  "Ixianischer Dämpfer",
+  "Stelle ihn aus Amethystscherbe, Eisenblechen und Präzisionsmechanismus her; er braucht einen Kondensator. Solange er summt, hört niemand deine Geschäfte mit den Schmugglern, und es folgt kein Hinterhalt."
+ ],
+ "c08/veteran": [
+  "Ein Name unter den Männern",
+  "Hebt einen Trupp aus und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. Euer Berater (Taste Z) kennt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."
+ ],
+ "c08/seeker": [
+  "Den Lenker aufspüren",
+  "Eine gefallene Harkonnen-Nadel lässt sich als erbeuteter Jäger-Sucher aufheben. Nutze ihn auf Arrakis mit einem Giftschnüffler im Gepäck und folge der Spur zu seinem Lenker."
+ ],
+ "c10/reign": [
+  "Ein Haus hat gesiegt",
+  "Eines der sechs Häuser hat sein Ende geschrieben. Die letzte Lieferung kann aufbrechen."
+ ],
  "cf_fremen/p1_town": [
   "Ein Sietch, der satt wird",
   [
@@ -907,24 +1005,6 @@
  "cf_fremen/p3_town/task": "Die Stadt",
  "cf_fremen/p3_army/task": "Die Streitmacht",
  "cf_fremen/p3_make/task": "Die Maschinen",
- "cf_atreides/betrayal": [
-  "Die Nacht, in der Arrakeen fiel",
-  "Nahe dem Wrack liegt ein Bündel, das niemand verloren hat: ein Fremkit mit dem herzoglichen Siegelring und einem Brief von Doktor Yueh. Öffne es, wenn du bereit bist: Die Jäger sind nicht weit. Halte stand oder flieh in die Wüste wie Paul und Jessica: Die Geschichte geht in beiden Fällen weiter."
- ],
- "cf_atreides/betrayal/task": "Öffne das Fremkit und überlebe die Nacht",
- "cf_atreides/halleck": [
-  "Der Troubadour-Krieger",
-  "Gurney hat bei den Schmugglern von Staban Tuek Zuflucht gefunden und wartet dort auf seine Rache an Rabban. Suche am Raumhafen von Arrakis neben dem Anführer der Schmuggler den Mann mit der Tintenrankennarbe und dem Baliset."
- ],
- "cf_atreides/halleck/task": "Finde Gurney Halleck bei den Schmugglern",
- "cf_atreides/last": [
-  "Kanly",
-  [
-   "Letzter Akt. Wenn das Haus Atreides im Krieg 60 Punkte Einfluss erreicht, folgt Feyd-Rautha, der Erbe des Barons, dem Ruf des Kanly. Sprich mit dem Offizier in der Halle von Arrakeen und kämpfe gegen ihn: ein einziger Kreis, nur Klingen, kein Schild. Hüte dich vor dem vergifteten Sporn an seiner Hüfte.",
-   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
-  ]
- ],
- "cf_atreides/last/task": "Besiege Feyd-Rautha im Duell",
  "cf_atreides/p1_town": [
   "Die Tafel des Herzogs",
   [
@@ -979,19 +1059,6 @@
  "cf_atreides/p3_town/task": "Die Stadt",
  "cf_atreides/p3_army/task": "Die Streitmacht",
  "cf_atreides/p3_make/task": "Die Maschinen",
- "cf_harkonnen/baron": [
-  "Ein Plan im Plan",
-  "Der Baron will dich auf Giedi Prime sehen. Du findest ihn am Raumhafen neben seinem Offizier. Höre, was er in Wahrheit von Arrakis erwartet."
- ],
- "cf_harkonnen/baron/task": "Sprich mit dem Baron auf Giedi Prime",
- "cf_harkonnen/last": [
-  "Die Arena von Giedi Prime",
-  [
-   "Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild.",
-   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
-  ]
- ],
- "cf_harkonnen/last/task": "Siege in der Arena",
  "cf_harkonnen/p1_town": [
   "Die erste Grube",
   [
@@ -1046,19 +1113,6 @@
  "cf_harkonnen/p3_town/task": "Die Stadt",
  "cf_harkonnen/p3_army/task": "Die Streitmacht",
  "cf_harkonnen/p3_make/task": "Die Maschinen",
- "cf_corrino/fenring": [
-  "Der Freund des Imperators",
-  "Graf Hasimir Fenring hat Arrakis zwischen zwei Häusern regiert und weiß, was der Imperator lieber vergessen möchte. Er steht neben dem Bashar am Raumhafen von Kaitain. Höre auf das, was er nicht sagt."
- ],
- "cf_corrino/fenring/task": "Sprich mit Graf Fenring auf Kaitain",
- "cf_corrino/last": [
-  "Der Preis des Schweigens",
-  [
-   "Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.",
-   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
-  ]
- ],
- "cf_corrino/last/task": "Kaufe fünf Stimmen im Landsraad",
  "cf_corrino/p1_town": [
   "Unter dem Goldenen Löwen",
   [
@@ -1113,19 +1167,6 @@
  "cf_corrino/p3_town/task": "Die Stadt",
  "cf_corrino/p3_army/task": "Die Streitmacht",
  "cf_corrino/p3_make/task": "Die Maschinen",
- "cf_smugglers/staban": [
-  "Der Sohn des Esmar",
-  "Staban Tuek nimmt niemanden in Dienst, dem er nicht in die Augen gesehen hat. Stelle dich am Raumhafen von Arrakis vor."
- ],
- "cf_smugglers/staban/task": "Sprich mit Staban Tuek",
- "cf_smugglers/last": [
-  "Das Spice des Navigators",
-  [
-   "Letzter Akt. Kein Schiff durchquert den Raum ohne Navigator, und kein Navigator kommt ohne Spice aus. Wenn die Schmuggler im Krieg 60 Punkte Einfluss erreichen, nennt dir Staban den Ort einer verborgenen Fracht. Hole sie auf Arrakis und bring sie binnen zwanzig Minuten zum Agenten der Gilde, die Patrouillen der Harkonnen im Nacken.",
-   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
-  ]
- ],
- "cf_smugglers/last/task": "Bring die verborgene Fracht zur Gilde",
  "cf_smugglers/p1_town": [
   "Eine Tür, die niemand sieht",
   [
@@ -1180,19 +1221,6 @@
  "cf_smugglers/p3_town/task": "Die Stadt",
  "cf_smugglers/p3_army/task": "Die Streitmacht",
  "cf_smugglers/p3_make/task": "Die Maschinen",
- "cf_bene_gesserit/mohiam": [
-  "Gaius Helen Mohiam",
-  "Die Ehrwürdige Mutter, die Paul Atreides der Prüfung des Gom Jabbar unterzog, will nun über dich urteilen. Sprich mit ihr auf Wallach IX."
- ],
- "cf_bene_gesserit/mohiam/task": "Sprich mit der Ehrwürdigen Mutter Mohiam",
- "cf_bene_gesserit/last": [
-  "Das Wasser des Lebens",
-  [
-   "Letzter Akt. Wenn die Schwesternschaft im Krieg 60 Punkte Einfluss erreicht, bietet dir die Ehrwürdige Mutter das Wasser des Lebens an, die Galle eines ertränkten Wurms. Lege zuvor deine Habe ab: Eine falsche Antwort tötet. Fünfmal wird das Gift fragen, und jedes Mal bleiben dir achtzehn Sekunden.",
-   "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
-  ]
- ],
- "cf_bene_gesserit/last/task": "Überlebe die Gewürzagonie",
  "cf_bene_gesserit/p1_town": [
   "Das Haus der Studien",
   [
@@ -1246,33 +1274,5 @@
  ],
  "cf_bene_gesserit/p3_town/task": "Die Stadt",
  "cf_bene_gesserit/p3_army/task": "Die Streitmacht",
- "cf_bene_gesserit/p3_make/task": "Die Maschinen",
- "c03/projector": [
-  "Der Hausschild",
-  "Stellt den Projektor her. Setzt eine drehende Create-Welle an eine Seite und klickt ihn an: Das Feld stoppt Pfeile und Granaten, in beide Richtungen; langsame Klingen kommen durch. Kein Lasgun darf ihn treffen. Auf Sand ruft sein Summen den Wurm."
- ],
- "c03/cutteray": [
-  "Schneidstrahler",
-  "Stelle ihn aus Plaststahl und einem Präzisionsmechanismus her; nimm Kondensatoren mit. Er schneidet ein ganzes Felsstück auf einmal. Geduckt glättet er nur die Wand."
- ],
- "c03/solido": [
-  "Solido-Projektor",
-  "Stelle ihn aus Glas, Plaststahl und einem Präzisionsmechanismus her. Sein Bild von Soldaten lockt Feinde fort, bis einer zu nahe kommt."
- ],
- "c045/arbiter": [
-  "Der Schiedsrichter",
-  "Öffnet den CHOAM-Schalter (/dune_choam) und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."
- ],
- "c045/ixdamper": [
-  "Ixianischer Dämpfer",
-  "Stelle ihn aus Amethystscherbe, Eisenblechen und Präzisionsmechanismus her; er braucht einen Kondensator. Solange er summt, hört niemand deine Geschäfte mit den Schmugglern, und es folgt kein Hinterhalt."
- ],
- "c08/veteran": [
-  "Ein Name unter den Männern",
-  "Hebt einen Trupp aus (/dune_company) und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. /dune_vet zeigt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."
- ],
- "c08/seeker": [
-  "Den Lenker aufspüren",
-  "Eine gefallene Harkonnen-Nadel lässt sich als erbeuteter Jäger-Sucher aufheben. Nutze ihn auf Arrakis mit einem Giftschnüffler im Gepäck und folge der Spur zu seinem Lenker."
- ]
+ "cf_bene_gesserit/p3_make/task": "Die Maschinen"
 }

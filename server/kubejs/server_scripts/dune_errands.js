@@ -99,7 +99,7 @@ function errSpot(level, from, min, max) {
     if (level.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) continue
     let y = Number(level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z))
     let under = String(level.getBlock(x, y - 1, z).id)
-    if (Math.abs(y - from.y) > 10 || under == 'minecraft:water' || under == 'minecraft:lava' || under.indexOf('_leaves') >= 0) continue
+    if (Math.abs(y - from.y) > 10 || under == 'minecraft:water' || under == 'minecraft:lava' || under.indexOf('_leaves') >= 0 || under.indexOf('cactus') >= 0) continue
     return { x: x, y: y, z: z }
   }
   return null

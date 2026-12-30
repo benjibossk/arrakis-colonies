@@ -194,15 +194,19 @@ function pathLine(l) {
   if (n == 'rep') return TR('path.need.rep', TR('house.' + l[3]), have, want)
   return TR('path.need.' + n, have, want)
 }
-function pathTell(s, p) {
-  const h = getFaction(p), lacks = pathLacks(s, p, {}), keys = Object.keys(lacks)
-  if (!keys.length) return
-  const lines = []
+// { end, lines }: what the House path still asks of this player, each thing once. Read by dune_counsel.js too
+function pathMissing(s, p) {
+  const lacks = pathLacks(s, p, {}), lines = []
   // the town and the army may lack the same thing: say it once
-  keys.forEach(k => lacks[k].forEach(l => { if (!lines.some(x => x[0] == l[0] && x[3] == l[3] && x[2] == l[2])) lines.push(l) }))
-  if (!lines.length) return
-  sietchSays(p, PATH_GUIDES[h], TR(lacks.end ? 'path.ask_end' : 'path.ask'))
-  lines.forEach(l => p.tell(Text.of('- ').append(pathLine(l)).color('yellow')))
+  Object.keys(lacks).forEach(k => lacks[k].forEach(l => { if (!lines.some(x => x[0] == l[0] && x[3] == l[3] && x[2] == l[2])) lines.push(l) }))
+  return { end: !!lacks.end, lines: lines }
+}
+const pathList = (p, lines) => lines.forEach(l => p.tell(Text.of('- ').append(pathLine(l)).color('yellow')))
+function pathTell(s, p) {
+  const m = pathMissing(s, p)
+  if (!m.lines.length) return
+  sietchSays(p, PATH_GUIDES[getFaction(p)], TR(m.end ? 'path.ask_end' : 'path.ask'))
+  pathList(p, m.lines)
 }
 ItemEvents.entityInteracted(e => {
   const p = e.player, s = e.server

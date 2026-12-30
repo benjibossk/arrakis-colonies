@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Stillsuit Filters",
-  "Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice (/dune_suit)."
+  "Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice."
  ],
  "c01/desertplants": [
   "Holding the Sand",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "The Front",
-  "When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Type /dune_front to read the plan."
+  "When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Your counsellor (Z key) reads you the plan."
  ],
  "c08/envoys": [
   "Friends in the Desert",
@@ -618,10 +618,6 @@
   "Find a Harkonnen fortress in the deep desert or on the salt flats and kill its Warden. His shield stops arrows and fast blows: sneak to strike slowly. Five slow blows bring the shield down for ten seconds. Come as a team."
  ],
  "c10/warden/task": "Warden of the Deep Desert",
- "c10/reign": [
-  "A House Has Won",
-  "One of the six Houses has written its ending. The last delivery can leave."
- ],
  "c11": "Wheels and Wings",
  "c11/rubber": [
   "Rubber from the Desert",
@@ -736,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "The Duke's Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_atreides/war_trusted": [
   "The Duke's Trust",
@@ -751,7 +747,7 @@
  ],
  "cf_harkonnen/war_first": [
   "The Baron's Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_harkonnen/war_trusted": [
   "Useful to the Baron",
@@ -766,7 +762,7 @@
  ],
  "cf_fremen/war_first": [
   "The Naib's Word",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_fremen/war_trusted": [
   "Blood of the Tribe",
@@ -781,7 +777,7 @@
  ],
  "cf_corrino/war_first": [
   "The Emperor's Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_corrino/war_trusted": [
   "The Emperor's Confidence",
@@ -796,7 +792,7 @@
  ],
  "cf_smugglers/war_first": [
   "The First Job",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_smugglers/war_trusted": [
   "One of the Crew",
@@ -811,7 +807,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "The Sisterhood's Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_bene_gesserit/war_trusted": [
   "The Sisterhood's Trust",
@@ -853,6 +849,108 @@
   ]
  ],
  "cf_fremen/last/task": "Plant a mesquite and defend it",
+ "cf_atreides/betrayal": [
+  "The Night Arrakeen Fell",
+  "A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."
+ ],
+ "cf_atreides/betrayal/task": "Open the fremkit and live through the night",
+ "cf_atreides/halleck": [
+  "The Troubadour Warrior",
+  "Gurney found shelter with the smugglers of Staban Tuek, and waits there for his revenge on Rabban. Look for the man with the inkvine scar and the baliset beside the smuggler chief, at the spaceport of Arrakis."
+ ],
+ "cf_atreides/halleck/task": "Find Gurney Halleck among the smugglers",
+ "cf_atreides/last": [
+  "Kanly",
+  [
+   "Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
+ ],
+ "cf_atreides/last/task": "Defeat Feyd-Rautha in a duel",
+ "cf_harkonnen/baron": [
+  "A Plan Within the Plan",
+  "The Baron wants to see you on Giedi Prime. Find him beside his officer, at the spaceport, and hear what he really expects from Arrakis."
+ ],
+ "cf_harkonnen/baron/task": "Speak to the Baron on Giedi Prime",
+ "cf_harkonnen/last": [
+  "The Arena of Giedi Prime",
+  [
+   "Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
+ ],
+ "cf_harkonnen/last/task": "Win in the arena",
+ "cf_corrino/fenring": [
+  "The Emperor's Friend",
+  "Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."
+ ],
+ "cf_corrino/fenring/task": "Speak to Count Fenring on Kaitain",
+ "cf_corrino/last": [
+  "The Price of Silence",
+  [
+   "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
+ ],
+ "cf_corrino/last/task": "Buy five votes in the Landsraad",
+ "cf_smugglers/staban": [
+  "The Son of Esmar",
+  "Staban Tuek hires no one he has not looked in the eye. Go and introduce yourself at the spaceport of Arrakis."
+ ],
+ "cf_smugglers/staban/task": "Speak to Staban Tuek",
+ "cf_smugglers/last": [
+  "The Navigator's Spice",
+  [
+   "Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
+ ],
+ "cf_smugglers/last/task": "Bring the hidden cargo to the Guild",
+ "cf_bene_gesserit/mohiam": [
+  "Gaius Helen Mohiam",
+  "The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."
+ ],
+ "cf_bene_gesserit/mohiam/task": "Speak to the Reverend Mother Mohiam",
+ "cf_bene_gesserit/last": [
+  "The Water of Life",
+  [
+   "Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
+ ],
+ "cf_bene_gesserit/last/task": "Survive the spice agony",
+ "c03/projector": [
+  "House Shield",
+  "Craft the projector. Set a turning Create shaft against one face and click it: the field stops arrows and shells, both ways; slow blades pass. Never let a lasgun touch it. On sand, its hum calls the worm."
+ ],
+ "c03/cutteray": [
+  "Cutteray",
+  "Craft it with plasteel and a precision mechanism; carry charged capacitors. It cuts a slab of rock at once. Crouch to smooth the wall instead."
+ ],
+ "c03/solido": [
+  "Solido Projector",
+  "Craft it with glass, plasteel and a precision mechanism. Its image of soldiers draws enemies away from you, until one of them comes too close."
+ ],
+ "c045/arbiter": [
+  "The Arbiter",
+  "Open the CHOAM counter with your counsellor (Z key) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."
+ ],
+ "c045/ixdamper": [
+  "Ixian Damper",
+  "Craft it with an amethyst shard, iron sheets and a precision mechanism; it needs a capacitor. While it hums, deals with the smugglers go unheard and draw no ambush."
+ ],
+ "c08/veteran": [
+  "A Name Among the Men",
+  "Raise a squad and lead it in a front battle to its end. What a man really does there can earn him a name. Your counsellor (Z key) knows your named men: hear their stories and decide what becomes of them."
+ ],
+ "c08/seeker": [
+  "Trace the Operator",
+  "A Harkonnen needle that falls can be picked up as a captured hunter-seeker. Use it on Arrakis while carrying a poison snooper: follow the trail to the one who guides them."
+ ],
+ "c10/reign": [
+  "A House Has Won",
+  "One of the six Houses has written its ending. The last delivery can leave."
+ ],
  "cf_fremen/p1_town": [
   "A Sietch That Eats",
   [
@@ -907,24 +1005,6 @@
  "cf_fremen/p3_town/task": "The town",
  "cf_fremen/p3_army/task": "The force",
  "cf_fremen/p3_make/task": "The machines",
- "cf_atreides/betrayal": [
-  "The Night Arrakeen Fell",
-  "A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."
- ],
- "cf_atreides/betrayal/task": "Open the fremkit and live through the night",
- "cf_atreides/halleck": [
-  "The Troubadour Warrior",
-  "Gurney found shelter with the smugglers of Staban Tuek, and waits there for his revenge on Rabban. Look for the man with the inkvine scar and the baliset beside the smuggler chief, at the spaceport of Arrakis."
- ],
- "cf_atreides/halleck/task": "Find Gurney Halleck among the smugglers",
- "cf_atreides/last": [
-  "Kanly",
-  [
-   "Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip.",
-   "The last act opens once the town, the force and the machines of act III are ready."
-  ]
- ],
- "cf_atreides/last/task": "Defeat Feyd-Rautha in a duel",
  "cf_atreides/p1_town": [
   "The Duke's Table",
   [
@@ -979,19 +1059,6 @@
  "cf_atreides/p3_town/task": "The town",
  "cf_atreides/p3_army/task": "The force",
  "cf_atreides/p3_make/task": "The machines",
- "cf_harkonnen/baron": [
-  "A Plan Within the Plan",
-  "The Baron wants to see you on Giedi Prime. Find him beside his officer, at the spaceport, and hear what he really expects from Arrakis."
- ],
- "cf_harkonnen/baron/task": "Speak to the Baron on Giedi Prime",
- "cf_harkonnen/last": [
-  "The Arena of Giedi Prime",
-  [
-   "Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield.",
-   "The last act opens once the town, the force and the machines of act III are ready."
-  ]
- ],
- "cf_harkonnen/last/task": "Win in the arena",
  "cf_harkonnen/p1_town": [
   "The First Pit",
   [
@@ -1046,19 +1113,6 @@
  "cf_harkonnen/p3_town/task": "The town",
  "cf_harkonnen/p3_army/task": "The force",
  "cf_harkonnen/p3_make/task": "The machines",
- "cf_corrino/fenring": [
-  "The Emperor's Friend",
-  "Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."
- ],
- "cf_corrino/fenring/task": "Speak to Count Fenring on Kaitain",
- "cf_corrino/last": [
-  "The Price of Silence",
-  [
-   "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay.",
-   "The last act opens once the town, the force and the machines of act III are ready."
-  ]
- ],
- "cf_corrino/last/task": "Buy five votes in the Landsraad",
  "cf_corrino/p1_town": [
   "Under the Golden Lion",
   [
@@ -1113,19 +1167,6 @@
  "cf_corrino/p3_town/task": "The town",
  "cf_corrino/p3_army/task": "The force",
  "cf_corrino/p3_make/task": "The machines",
- "cf_smugglers/staban": [
-  "The Son of Esmar",
-  "Staban Tuek hires no one he has not looked in the eye. Go and introduce yourself at the spaceport of Arrakis."
- ],
- "cf_smugglers/staban/task": "Speak to Staban Tuek",
- "cf_smugglers/last": [
-  "The Navigator's Spice",
-  [
-   "Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you.",
-   "The last act opens once the town, the force and the machines of act III are ready."
-  ]
- ],
- "cf_smugglers/last/task": "Bring the hidden cargo to the Guild",
  "cf_smugglers/p1_town": [
   "A Door Nobody Sees",
   [
@@ -1180,19 +1221,6 @@
  "cf_smugglers/p3_town/task": "The town",
  "cf_smugglers/p3_army/task": "The force",
  "cf_smugglers/p3_make/task": "The machines",
- "cf_bene_gesserit/mohiam": [
-  "Gaius Helen Mohiam",
-  "The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."
- ],
- "cf_bene_gesserit/mohiam/task": "Speak to the Reverend Mother Mohiam",
- "cf_bene_gesserit/last": [
-  "The Water of Life",
-  [
-   "Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time.",
-   "The last act opens once the town, the force and the machines of act III are ready."
-  ]
- ],
- "cf_bene_gesserit/last/task": "Survive the spice agony",
  "cf_bene_gesserit/p1_town": [
   "The House of Studies",
   [
@@ -1246,33 +1274,5 @@
  ],
  "cf_bene_gesserit/p3_town/task": "The town",
  "cf_bene_gesserit/p3_army/task": "The force",
- "cf_bene_gesserit/p3_make/task": "The machines",
- "c03/projector": [
-  "House Shield",
-  "Craft the projector. Set a turning Create shaft against one face and click it: the field stops arrows and shells, both ways; slow blades pass. Never let a lasgun touch it. On sand, its hum calls the worm."
- ],
- "c03/cutteray": [
-  "Cutteray",
-  "Craft it with plasteel and a precision mechanism; carry charged capacitors. It cuts a slab of rock at once. Crouch to smooth the wall instead."
- ],
- "c03/solido": [
-  "Solido Projector",
-  "Craft it with glass, plasteel and a precision mechanism. Its image of soldiers draws enemies away from you, until one of them comes too close."
- ],
- "c045/arbiter": [
-  "The Arbiter",
-  "Open the CHOAM counter (/dune_choam) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."
- ],
- "c045/ixdamper": [
-  "Ixian Damper",
-  "Craft it with an amethyst shard, iron sheets and a precision mechanism; it needs a capacitor. While it hums, deals with the smugglers go unheard and draw no ambush."
- ],
- "c08/veteran": [
-  "A Name Among the Men",
-  "Raise a squad (/dune_company) and lead it in a front battle to its end. What a man really does there can earn him a name. /dune_vet shows your named men: hear their stories and decide what becomes of them."
- ],
- "c08/seeker": [
-  "Trace the Operator",
-  "A Harkonnen needle that falls can be picked up as a captured hunter-seeker. Use it on Arrakis while carrying a poison snooper: follow the trail to the one who guides them."
- ]
+ "cf_bene_gesserit/p3_make/task": "The machines"
 }

@@ -157,6 +157,7 @@ function rnkOffice(s, p, office) {
   rnkKeep(p, st)
   if (!done) return p.tell(TR('rnk.nothing.' + office).color('gray'))
   if (office == 'guard') p.tell(TR('rnk.guard', String(done), String(RNK_GUARD.minutes)).color('green'))
+  if (office == 'guard') dvPick(s, p, [['csl.do.dismiss', '/dune_rank dismiss']], 'gray')
 }
 const rnkDismiss = (s, p) => {
   rnkGuards(s, rnkGuardTag(p)).forEach(en => en.discard())

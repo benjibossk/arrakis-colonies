@@ -247,7 +247,7 @@ test('the command: pays, hides, refuses, takes back; a count left alone never bl
   const Y = vm.createContext({ Math, Object, JSON, console, era: 4, opsLoad: () => ({ run: Y.run }) })
   const text = key => ({ key, color() { return this } })
   Object.assign(Y, {
-    ServerEvents: { commandRegistry() {} }, TR: text, TO: key => ({ translate: key }), dvTellraw() {}, frontPlayerCount: () => 1,
+    ServerEvents: { commandRegistry() {} }, TR: text, TO: key => ({ translate: key }), dvTellraw() {}, dvQuietly: fn => fn(), frontPlayerCount: () => 1,
     eraLoad: () => ({ era: Y.era }), Item: { of: (id, n) => ({ id, n }) },
     dvCount: () => bag.spice, dvTake: (p, id, n) => { bag.spice -= n }
   })

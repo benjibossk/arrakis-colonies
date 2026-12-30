@@ -1,7 +1,9 @@
-// Titles, on the game side (rules: dune_titles_engine.js; texts: dune.ttl). Part of the lot of the small requests.
+// Titles, on the game side (rules: dune_titles_engine.js; texts: dune.ttl). A lot of its own, which needs the small requests.
 // Chosen at the Guild agent or at the counsellor of the colony, never by a typed command: the buttons only work there.
 // The others read it next to the name: one vanilla scoreboard team for each title, with a suffix.
 const TTL_DATA = 'dune_deeds', TTL_REACH = 8
+const TTL_KEY = 'dune_titles_on'
+const ttlOpen = s => errOpen(s) && s.persistentData.getBoolean(TTL_KEY)
 const ttlMem = { greeted: {}, told: {} }
 const ttlGet = p => ttlRead(p.persistentData.getString(TTL_DATA))
 const ttlPut = (p, st) => p.persistentData.putString(TTL_DATA, JSON.stringify(st))
@@ -19,7 +21,7 @@ function ttlDeed(p, deed) {
   ttlLook(p)
 }
 function ttlLook(p) {
-  if (!errOpen(p.server)) return
+  if (!ttlOpen(p.server)) return
   const st = ttlGet(p), news = ttlNews(st, ttlMine(p, st))
   if (news.length == 0) return
   ttlPut(p, st)
@@ -28,7 +30,7 @@ function ttlLook(p) {
 // somebody who bears a title is greeted by it, now and then
 function ttlGreet(p, en, always) {
   const st = ttlGet(p)
-  if (!st.bear) return
+  if (!st.bear || !ttlOpen(p.server)) return
   const id = String(p.uuid), now = p.server.tickCount
   if (!always && (Math.random() > 0.3 || now - (ttlMem.greeted[id] || -9999) < 1200)) return
   ttlMem.greeted[id] = now
@@ -43,7 +45,7 @@ function ttlShow(s, p) {
     if (st.bear && !ttlMem.told[String(p.uuid)]) { ttlMem.told[String(p.uuid)] = 1; p.tell(TR('ttl.other_team').color('gray')) }
     return
   }
-  if (!st.bear || !errOpen(s)) {
+  if (!st.bear || !ttlOpen(s)) {
     if (mine) s.runCommandSilent(`team leave ${p.username}`)
     return
   }
@@ -66,13 +68,13 @@ const ttlNear = p => {
 const ttlButton = (label, color, cmd) => ({ translate: label, color: color, clickEvent: { action: 'run_command', value: cmd } })
 ItemEvents.entityInteracted(e => {
   const p = e.player, s = e.server
-  if (!p || !s || String(e.hand) != 'MAIN_HAND' || p.isCrouching() || !errOpen(s) || !ttlChooser(e.target)) return
+  if (!p || !s || String(e.hand) != 'MAIN_HAND' || p.isCrouching() || !ttlOpen(s) || !ttlChooser(e.target)) return
   if (ttlMine(p, ttlGet(p)).length == 0) return
   // after their own words, in the same window
   s.scheduleInTicks(1, () => errButtons(s, p, [ttlButton('dune.ttl.ask', 'gold', '/dune_title menu')]))
 })
 function ttlMenu(s, p) {
-  if (!errOpen(s) || !ttlNear(p)) return
+  if (!ttlOpen(s) || !ttlNear(p)) return
   const st = ttlGet(p), earned = ttlMine(p, st)
   if (earned.length == 0) return
   p.tell(Text.translate('entity.dune.npc_guild_agent').color('gold').append(Text.of(': ')).append(TR('ttl.menu').color('white')))
@@ -81,7 +83,7 @@ function ttlMenu(s, p) {
   errButtons(s, p, list)
 }
 function ttlPick(s, p, id) {
-  if (!errOpen(s) || !ttlNear(p)) return
+  if (!ttlOpen(s) || !ttlNear(p)) return
   const st = ttlGet(p)
   if (!ttlBear(st, id, ttlMine(p, st))) return
   ttlPut(p, st)
@@ -90,7 +92,7 @@ function ttlPick(s, p, id) {
 }
 ServerEvents.tick(e => {
   const s = e.server
-  if (s.tickCount % 200 != 113 || !errOpen(s)) return
+  if (s.tickCount % 200 != 113 || !ttlOpen(s)) return
   s.players.forEach(p => ttlLook(p))
 })
 PlayerEvents.loggedIn(e => ttlShow(e.server, e.player))
@@ -110,4 +112,18 @@ ServerEvents.commandRegistry(e => {
     return later((s, p) => ttlPick(s, p, id))(c)
   })))
   e.register(cmd)
+  const op = C.literal('dune_titles').requires(x => x.hasPermission(2))
+  const flag = on => c => { ttlSwitch(c.source.server, on); c.source.sendSystemMessage(Text.of('titles: ' + (on ? 'open' : 'closed'))); return 1 }
+  op.then(C.literal('open').executes(flag(true)))
+  op.then(C.literal('close').executes(flag(false)))
+  op.then(C.literal('status').executes(c => {
+    c.source.sendSystemMessage(Text.of('titles: ' + (ttlOpen(c.source.server) ? 'open' : 'closed')))
+    return 1
+  }))
+  e.register(op)
 })
+function ttlSwitch(s, on) {
+  s.persistentData.putBoolean(TTL_KEY, on)
+  s.players.forEach(p => ttlShow(s, p))
+  if (typeof lotsSay == 'function') lotsSay(s, 'titles')   // dune_lots.js: somebody chose
+}
