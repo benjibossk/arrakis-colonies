@@ -21578,7 +21578,7 @@ hash = "b9faaafed8a516b8908842e93ad6774f552e007a6b5ce43a39699a56e8a0a637"
 
 [[files]]
 file = "kubejs/server_scripts/dune_counsel.js"
-hash = "2d9902e0fb57b430ff8ab5ba462947eba30abf218b9ab4defe822bbee55982b4"
+hash = "71d2358f8a981a44613ab7d19ce2505f01bd42622e89b96fb549ee600058fba0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_createlife.js"
@@ -22210,7 +22210,7 @@ hash = "3c5b611f16dad4e06132579f0ec5ca02c5b468068d6b8347925b92cdef4c64b3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_paths.js"
-hash = "c5d3793553703a37f71cd2ab8e4cbf9baf17b0d2c7c2049d6e3f71f62ec800c0"
+hash = "83692af70af09f8af44ec01082fbade9925bbb3a9d9d50ee4c3eb69341b660d5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_paths_engine.js"

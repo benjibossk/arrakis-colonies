@@ -153,13 +153,16 @@ function cslStep(s, p) {
   const st = warGet(s)
   if (st.orders[f] && warToday(p, st) == '') return { key: 'order', go: ['csl.go.war', 'red', '/dune_war'] }
   if (frontLive(st)) return { key: 'front', go: ['csl.go.front', 'red', '/dune_front'] }
+  const path = pathMissing(s, p)   // dune_paths.js: the acts of the House, then its ending
+  if (path.lines.length) return { say: path.end ? 'path.ask_end' : 'path.ask', lines: path.lines, go: ['csl.go.mission', 'gold', '/dune_mission'] }
   return { key: 'mission', go: ['csl.go.mission', 'gold', '/dune_mission'] }
 }
 function cslCard(s, p) {
   cslHello(p, 'csl.hello')
   const step = cslTry('step', null, () => cslStep(s, p))
   if (step) {
-    p.tell(TR.apply(null, ['csl.step.' + step.key].concat(step.args || [])).color('white'))
+    p.tell(TR.apply(null, [step.say || 'csl.step.' + step.key].concat(step.args || [])).color('white'))
+    if (step.lines) pathList(p, step.lines)
     if (step.at) p.tell(opsWhere(p, step.at))
     if (step.go) dvTellraw(s, p, [dvButton(step.go[0], step.go[1], step.go[2])])
   }
