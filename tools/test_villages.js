@@ -92,6 +92,8 @@ function boot(change) {
     Item: { of: (id, n) => ({ id, count: n || 1, getDescriptionId: () => 'item.' + id.replace(':', '.') }) },
     ServerEvents: { tick: f => on.tick.push(f), commandRegistry: f => on.commands.push(f) },
     EntityEvents: { death: (f, g) => (g ? on.fall.push(g) : on.death.push(f)), beforeHurt: f => on.hurt.push(f) },
+    // a Create parcel: { address, box: [[id, n]] }
+    ClPackage: { isPackage: i => !!i.box, getAddress: i => i.address, getContents: i => ({ getSlots: () => 9, getStackInSlot: n => (i.box[n] ? { id: i.box[n][0], isEmpty: () => false, getCount: () => i.box[n][1] } : { isEmpty: () => true }) }) },
     ItemEvents: { entityInteracted: f => on.touch.push(f) },
     ArkPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, ArkRL: { parse: k => k }, ArkTagKey: { create: (reg, k) => k }, ArkRegistries: {},
     CAMP_PECHEUR: /^const CAMP_PECHEUR = ([\s\S]*?\n)(?=\S)/m.exec(read('dune_camps.js')) ? vm.runInNewContext(/^const CAMP_PECHEUR = ([\s\S]*?\n)(?=\S)/m.exec(read('dune_camps.js'))[1]) : assert.fail('CAMP_PECHEUR'),
@@ -106,7 +108,8 @@ function boot(change) {
     playerNamed: (sv, name) => w.players.find(p => p.username == name) || null, landsForced: src => src == 'genericKill',
     HARKONNEN: ['dune_creatures:harkonnen_trooper'], SARDAUKAR: ['dune_creatures:sardaukar'], BRIGANDS: ['dune_creatures:brigand']
   })
-  const shared = [cut('main.js', 'TR'), cut('main.js', 'TO'), cut('main.js', 'TJ'), cut('main.js', 'soundAt'), cut('dune_voyages.js', 'dvButton'), cut('dune_voyages.js', 'dvTellraw')]
+  const shared = [cut('main.js', 'TR'), cut('main.js', 'TO'), cut('main.js', 'TJ'), cut('main.js', 'soundAt'), cut('dune_voyages.js', 'dvButton'), cut('dune_voyages.js', 'dvTellraw'),
+    cut('dune_createlife.js', 'clParcel'), cut('dune_createlife.js', 'clParcelTake'), read('dune_createlife_engine.js')]
   shared.concat([/^const sietchGuest = .*$/m.exec(read('dune_sietch.js'))[0]])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => vm.runInContext(t, ctx))
   // in the order KubeJS reads them
@@ -399,6 +402,19 @@ test('Tabr belongs to Stilgar', b => {
   t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.place')); assert(!t.foe(p))
   t.talk(p); assert.strictEqual(p.said[0].key, 'entity.dune.npc_fremen_naib'); assert.strictEqual(n.customName.json.translate, 'entity.dune.npc_fremen_naib')
 })
+test('a Create parcel', b => {
+  const t = boot(b), p = t.player('Ann'); t.naib(3); t.open(); t.run(p, 'dune_village'); assert(t.heard(p, 'vil.parcel'))
+  const v = t.list()[0], own = () => (t.list()[0].folk[p.uuid] || { p: 0 }).p, [id, n] = t.vilNeed(v, 1)
+  const give = (address, box) => { p.mainHandItem = { address, box, n: 1, isEmpty() { return this.n < 1 }, shrink(k) { this.n -= k } }; t.run(p, 'dune_village give'); return p.mainHandItem.n }
+  p.bag[id] = 64
+  assert.strictEqual(give('elsewhere', [[id, n * 2]]), 1); assert(t.heard(p, 'cl.no.address'))
+  assert.strictEqual(give('UMBU ', [[id, n]]), 1); assert(t.heard(p, 'vil.short'))
+  assert.strictEqual(give('umbu', [[id, n * 2], ['minecraft:dirt', 1]]), 1); assert(t.heard(p, 'cl.no.goods'))
+  assert.strictEqual(give('umbu', [[id, n * 2 + 1]]), 1); assert.strictEqual(own(), 0); assert.strictEqual(p.bag[id], 64, 'the bag was emptied')
+  assert.strictEqual(give('umbu', [[id, n], [id, n]]), 0); assert.strictEqual(own(), 12)
+  assert.strictEqual(give('umbu', [[id, n * 2]]), 1, 'a second parcel the same day'); assert(t.heard(p, 'vil.gave')); assert.strictEqual(own(), 12)
+  t.w.time += 24000; const next = t.vilNeed(v, 2); assert.strictEqual(give('umbu', [[next[0], next[1] * 2]]), 0); assert.strictEqual(own(), 24)
+})
 test('no tick and a bounded save', b => {
   const t = boot(b), p = t.player('Ann'); t.naib(3); t.open(); t.known(p, 10)
   const saves = t.w.saves; t.w.ran.length = 0; t.tick(400)
@@ -550,6 +566,9 @@ const defects = [
   [R, "v.chief ? 'sietch_champ'", "false ? 'sietch_champ'", 'the naib dies again'],
   [G, "  if (gone && !there) vilTell(st, gone, String(p.username), k)\n", '', 'an absent chief is not told'],
   [G, "vilRuled = true; vilRules(s.persistentData.getString(VIL_OWN))", 'vilRuled = true', 'the numbers are forgotten'],
+  [G, " && box.goods[need[0]] < n) return", ' && false) return', 'one shaft in a parcel is enough'],
+  [G, "if (box.address != clAddress(vilSietch(v)))", 'if (false)', 'any address'],
+  [G, 'vilDay(s), VIL.crate)', 'vilDay(s))', 'a parcel is worth a handful'],
   [H, "|| by.indexOf(who) >= 0) return null", ") return null", 'one fisher tells everything'],
   [H, "  m.t = day\n  return vilLose", "  return vilLose", 'a guess every minute'],
   [H, "  delete m.q\n", '', 'the affair goes on after a wrong name'],

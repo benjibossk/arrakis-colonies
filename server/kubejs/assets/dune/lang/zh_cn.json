@@ -13874,5 +13874,6 @@
   "dune.rl.no.line": "你还没有铁路。请先选定始发站。",
   "dune.rl.no.held": "袭击正在进行：先守住车站。",
   "dune.rl.no.due": "还没有可领取的礼物。",
-  "dune.why.rock_line": "岩石铁路的货运"
+  "dune.why.rock_line": "岩石铁路的货运",
+  "dune.vil.parcel": "或者用一个 Create 包裹装 %s 个，地址“%s”：此地声望 +%s，而非 +%s。"
 }

@@ -13874,5 +13874,6 @@
   "dune.rl.no.line": "Du hast noch keine Linie. Lege zuerst den Start fest.",
   "dune.rl.no.held": "Ein Überfall läuft: Halte zuerst den Bahnhof.",
   "dune.rl.no.due": "Es gibt noch kein Geschenk.",
-  "dune.why.rock_line": "Fracht der Felsenlinie"
+  "dune.why.rock_line": "Fracht der Felsenlinie",
+  "dune.vil.parcel": "Oder %s davon in einem Create-Paket, Adresse „%s“: hier +%s statt +%s."
 }

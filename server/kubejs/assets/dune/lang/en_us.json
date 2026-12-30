@@ -13874,5 +13874,6 @@
   "dune.rl.no.line": "You have no line yet. Set the departure first.",
   "dune.rl.no.held": "A raid is on: hold the station first.",
   "dune.rl.no.due": "There is no present to take yet.",
-  "dune.why.rock_line": "Freight of the rock line"
+  "dune.why.rock_line": "Freight of the rock line",
+  "dune.vil.parcel": "Or %s of it in one Create parcel, address \"%s\": +%s here instead of +%s."
 }

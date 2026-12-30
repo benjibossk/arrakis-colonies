@@ -13874,5 +13874,6 @@
   "dune.rl.no.line": "Você ainda não tem uma linha. Defina primeiro a partida.",
   "dune.rl.no.held": "Há um ataque em curso: defenda primeiro a estação.",
   "dune.rl.no.due": "Ainda não há presente para pegar.",
-  "dune.why.rock_line": "Carga da linha das rochas"
+  "dune.why.rock_line": "Carga da linha das rochas",
+  "dune.vil.parcel": "Ou %s em um só pacote do Create, endereço \"%s\": +%s aqui em vez de +%s."
 }

@@ -13874,5 +13874,6 @@
   "dune.rl.no.line": "Tu n'as pas encore de ligne. Choisis d'abord le départ.",
   "dune.rl.no.held": "Une attaque est en cours : tiens d'abord la gare.",
   "dune.rl.no.due": "Il n'y a pas encore de cadeau à prendre.",
-  "dune.why.rock_line": "Fret de la ligne des rochers"
+  "dune.why.rock_line": "Fret de la ligne des rochers",
+  "dune.vil.parcel": "Ou %s dans un seul colis de Create, adresse « %s » : +%s ici au lieu de +%s."
 }

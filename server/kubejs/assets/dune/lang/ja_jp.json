@@ -13874,5 +13874,6 @@
   "dune.rl.no.line": "まだ路線がない。先に出発駅を決めよう。",
   "dune.rl.no.held": "襲撃の最中だ。まず駅を守れ。",
   "dune.rl.no.due": "受け取れる贈り物はまだない。",
-  "dune.why.rock_line": "岩の路線の貨物"
+  "dune.why.rock_line": "岩の路線の貨物",
+  "dune.vil.parcel": "または Create の荷物ひとつに %s 個、宛先「%s」：ここでの評判は +%s（通常 +%s）。"
 }

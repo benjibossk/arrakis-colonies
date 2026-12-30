@@ -111,6 +111,7 @@ function vilCard(s, p) {
   if (vilGave(v, id, day)) p.tell(TR('vil.gave').color('gray'))
   else {
     p.tell(vilSay(v, 'need', need[1], vilThing(need[0])).color('aqua'))
+    p.tell(TR('vil.parcel', need[1] * VIL.bulk, vilSietch(v), VIL.crate, VIL.give).color('gray'))
     dvTellraw(s, p, ['  ', dvButton('vil.give_button', 'green', '/dune_village give')])
   }
   const who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight')
@@ -138,6 +139,7 @@ function vilDeliver(s, p) {
   if (!vilGuest(p, h.v)) return vilNo(p, vilWord(h.v, 'side'))
   const id = String(p.uuid), day = vilDay(s), need = vilNeed(h.v, day)
   if (vilGave(h.v, id, day)) return vilNo(p, 'gave')
+  if (clParcel(p.mainHandItem)) return vilParcel(s, p, h, need)
   const have = dvCount(p, need[0])
   if (have < need[1]) return vilNo(p, 'short', have, need[1])
   dvTake(p, need[0], need[1])
@@ -145,6 +147,19 @@ function vilDeliver(s, p) {
   vilSave(s, h.st)
   p.tell(vilSay(h.v, 'thanks', vilOwn(h.v, id), vilTeam(h.v, planTeam(p))).color('green'))
 }
+// the need of the day in the hand as a Create parcel (dune_createlife.js), twice the goods, more points. It is the gift
+// of the day like the other: one or the other. A parcel which is refused stays in the hand
+function vilParcel(s, p, h, need) {
+  const v = h.v, id = String(p.uuid), n = need[1] * VIL.bulk, box = clParcel(p.mainHandItem), wants = {}
+  wants[need[0]] = n
+  if (box.address != clAddress(vilSietch(v))) return vilSayTo(p, 'cl.no.address', vilSietch(v))
+  if (Object.keys(box.goods).length == 1 && box.goods[need[0]] < n) return vilNo(p, 'short', box.goods[need[0]], n)
+  if (!clParcelTake(p, vilSietch(v), wants)) return vilSayTo(p, 'cl.no.goods')
+  vilGive(v, id, vilDay(s), VIL.crate)
+  vilSave(s, h.st)
+  p.tell(vilSay(v, 'thanks', vilOwn(v, id), vilTeam(v, planTeam(p))).color('green'))
+}
+const vilSayTo = (p, key, a) => { p.tell(TR(key, a).color('gray')); return false }
 function vilSayNo(p, v, why, who) {
   const left = vilLeft(v, who, why)
   if (left) return vilNo(p, 'no.' + why, left)
