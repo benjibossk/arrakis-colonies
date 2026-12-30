@@ -14061,6 +14061,7 @@
   "dune.pri.name.jailer": "狱卒",
   "dune.pri.name.fremen": "弗雷曼囚犯",
   "dune.pri.ask.title": "投降吗？",
+  "dune.pri.left": "你在这一击落下时离开了。现在它落下了。",
   "dune.pri.ask.how": "打开聊天栏作答",
   "dune.pri.ask.text": "你倒下了。投降可保留随身一切，否则照常死亡。%1$s秒内不作答即照常死亡。",
   "dune.pri.ask.left": "在聊天栏投降：%1$s秒",

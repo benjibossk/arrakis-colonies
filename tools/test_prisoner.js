@@ -16,7 +16,7 @@ const PACK = ['minecraft:diamond 3', 'dune:krys 1', 'dune:solari 250']
 function engine(source) {
   const box = vm.createContext({})
   vm.runInContext(source, box)
-  return vm.runInContext('({ PRI_RULES, priEligible, priChoose, priRecord, priRound, priStep, priGuards, priRescueStep, priInCell, priAtStone })', box)
+  return vm.runInContext('({ PRI_RULES, priEligible, priChoose, priRecord, priRound, priStep, priGuards, priRescueStep, priInCell, priAtStone, PRI_BOX, priBoxPlaces, priPack, priUnpack })', box)
 }
 
 // ---------------- rules ----------------
@@ -72,6 +72,14 @@ const RULES = {
     for (let t = 0; t < 30; t++) gone.push(E.priRescueStep(r, 0, 2))
     assert.strictEqual(gone.indexOf('lapsed'), 29)
   },
+  ground_kept_whole: E => {
+    const places = E.priBoxPlaces(), states = places.map((at, i) => i % 7 == 3 ? 'minecraft:oak_log[axis=x]' : at[1] < 0 ? 'minecraft:sandstone' : 'minecraft:air')
+    const back = {}
+    for (const l of E.priUnpack(E.priPack(states))) for (let x = l[0]; x <= l[1]; x++) back[[x, l[2], l[3]]] = l[4]
+    places.forEach((at, i) => assert.strictEqual(back[at], states[i]))
+    assert.strictEqual(Object.keys(back).length, places.length)
+    assert(JSON.stringify(E.priPack(places.map((a, i) => 'b' + i % 3))).length < 20000, 'too big to save')
+  },
   cell_bounds: E => {
     let c = { x: 100, y: 70, z: -40 }
     assert(E.priInCell(c, 102.5, 71, -37.5) && !E.priInCell(c, 105.5, 71, -37.5) && !E.priInCell(c, 102.5, 71, -35.5))
@@ -84,17 +92,23 @@ const EXIT = {}
 function world(game, engineSource) {
   const on = {}, hears = name => (a, b) => { (on[name] = on[name] || []).push(b || a) }
   const stored = {}, commands = [], later = [], entities = [], players = [], ground = []
-  let state = {}
+  // the land: sand over stone up to y 69, a log with a state, air above
+  const blocks = {}
+  const natural = (x, y, z) => y >= 70 ? 'minecraft:air' : (x + z) % 5 == 0 && y == 69 ? 'minecraft:oak_log[axis=x]' : y > 67 ? 'minecraft:sand' : 'minecraft:sandstone'
+  const blockAt = (x, y, z) => blocks[[x, y, z]] || natural(x, y, z)
+  const stateOf = text => ({ toString: () => text.replace(/^([^\[]+)/, 'Block{$1}') })
   const data = () => {
     const m = {}
-    return { getBoolean: k => !!m[k], putBoolean: (k, v) => { m[k] = v }, getInt: k => m[k] | 0, putString: (k, v) => { m[k] = v }, getString: k => m[k] || '', contains: k => k in m }
+    return { getBoolean: k => !!m[k], putBoolean: (k, v) => { m[k] = v }, getInt: k => m[k] | 0, putInt: (k, v) => { m[k] = v }, putString: (k, v) => { m[k] = v }, getString: k => m[k] || '', contains: k => k in m }
   }
   const s = {
     tickCount: 11, persistentData: data(), players: { forEach: f => players.filter(p => p.online).forEach(f) },
-    getLevel: () => ({ getEntities: () => entities.filter(en => en.alive) }),
+    getLevel: () => ({ getEntities: () => entities.filter(en => en.alive), getBlockState: at => stateOf(blockAt(at.x, at.y, at.z)) }),
     runCommandSilent: cmd => {
       commands.push(cmd)
       let m
+      if ((m = cmd.match(/ run fill (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)$/)))
+        for (let x = +m[1]; x <= +m[4]; x++) for (let y = +m[2]; y <= +m[5]; y++) for (let z = +m[3]; z <= +m[6]; z++) blocks[[x, y, z]] = m[7]
       if ((m = cmd.match(/^gamemode (\w+) (\w+)$/))) players.find(p => p.username == m[2]).mode = m[1]
       if ((m = cmd.match(/ run tp (\w+) (\S+) (\S+) (\S+)/))) Object.assign(players.find(p => p.username == m[1]), { x: +m[2], y: +m[3], z: +m[4], dim: 'dune:arrakis' })
       if (/ run summon .*dune_pri_guard/.test(cmd)) entities.push({ alive: true, tags: { contains: t => t == 'dune_pri_guard' }, isAlive() { return this.alive } })
@@ -121,6 +135,7 @@ function world(game, engineSource) {
       attack: (source, damage) => {
         const e = { entity: p, source: source, damage: damage }
         if (fire('beforeHurt', e)) return
+        if (p.offHandItem.id == 'minecraft:totem_of_undying' && source.getType() != 'genericKill') { p.offHandItem = { id: 'minecraft:air' }; p.saved = true; return }
         p.health -= damage
         if (p.health <= 0 && p.alive) die()
       },
@@ -153,6 +168,7 @@ function world(game, engineSource) {
     frontId: p => p.uuid, frontOnline: (sv, id) => players.find(p => p.online && p.uuid == id) || null,
     frontHigh: () => 70, cityPos: () => ({ x: 1000, z: 2000 }),
     joueurs: () => players.filter(p => p.online), playerNamed: (sv, n) => players.find(p => p.online && p.username == n) || null,
+    $Pos: function (x, y, z) { this.x = x; this.y = y; this.z = z },
     TR: (k) => Object.assign(text(), { key: k }), TO: k => ({ translate: k }), TJ: k => JSON.stringify({ translate: k }),
     Text: { of: text }, dvButton: (k, c, cmd) => ({ key: k, command: cmd }), dvTellraw: () => {}
   })
@@ -169,7 +185,17 @@ function world(game, engineSource) {
     respawn: p => { fire('respawned', { server: s, player: p }); w.flush() },
     leave: p => { fire('loggedOut', { server: s, player: p }); p.online = false },
     join: p => { p.online = true; fire('loggedIn', { server: s, player: p }); w.flush(); w.seconds(1) },
-    restart: () => { players.forEach(p => { p.online = false }); fire('loaded', { server: s }) },
+    // a clean stop sends everyone out first; a crash does not
+    restart: () => { players.filter(p => p.online).forEach(p => { fire('loggedOut', { server: s, player: p }); p.online = false }); fire('loaded', { server: s }) },
+    // every block of the box differs from the land as it was
+    scars: () => {
+      const c = JSON.parse(stored.dune_prisoner).cell
+      let n = 0
+      for (let x = c.x; x <= c.x + 10; x++) for (let y = c.y - 4; y <= c.y + 4; y++) for (let z = c.z; z <= c.z + 9; z++)
+        if (blockAt(x, y, z) != natural(x, y, z)) n++
+      return n
+    },
+    crash: () => { players.forEach(p => { p.online = false }); fire('loaded', { server: s }) },
     held: () => Object.keys((stored.dune_prisoner ? JSON.parse(stored.dune_prisoner) : { held: {} }).held),
     cell: () => JSON.parse(stored.dune_prisoner).cell
   }
@@ -191,6 +217,12 @@ function prison(w) {
   assert.strictEqual(p.mode, 'adventure')
   assert.deepStrictEqual(w.held(), [p.uuid])
   assert(p.alive && p.deaths == 0)
+  return p
+}
+function down(w) {
+  const p = w.player('ann')
+  w.command('on', null)
+  assert(w.blow(p))
   return p
 }
 const free = (w, p) => {
@@ -269,15 +301,124 @@ const SCENES = {
     free(w, p)
     whole(w, p)
   },
-  leaving_while_down: W => {
-    let w = W(), p = w.player('ann')
-    w.command('on', null)
-    w.blow(p)
+  leaving_while_down_is_death: W => {
+    let w = W(), p = down(w)
     w.leave(p)
     w.seconds(30)
+    assert(p.alive && p.deaths == 0, 'no death on leaving')
+    w.join(p)
+    assert(p.told.some(m => m.key == 'pri.left'), 'told why')
+    w.seconds(2)
+    assert(p.alive, 'not before the arrival shield is gone')
+    w.command('yield', p)
+    w.seconds(10)
+    assert(!p.alive && p.deaths == 1 && !p.persistentData.getBoolean('pri_down') && w.held().length == 0)
+    whole(w, p)
+    p.alive = true
+    w.respawn(p)
+    w.leave(p)
     w.join(p)
     w.seconds(30)
-    assert(p.alive && p.deaths == 0 && !p.persistentData.getBoolean('pri_down'))
+    assert(p.deaths == 1, 'paid once')
+  },
+  double_reconnect: W => {
+    let w = W(), p = down(w)
+    for (let i = 0; i < 3; i++) {
+      w.leave(p)
+      w.join(p)
+      assert(p.alive)
+      assert(!w.blow(p), 'a death owed is not held back again')
+    }
+    w.seconds(30)
+    assert(p.deaths == 1)
+    whole(w, p)
+  },
+  totem_taken_on_return_is_not_wasted: W => {
+    let w = W(), p = down(w)
+    w.leave(p)
+    w.join(p)
+    p.offHandItem = { id: 'minecraft:totem_of_undying' }
+    w.seconds(10)
+    assert(p.saved && p.alive && p.deaths == 0, 'the totem saves, as for any blow')
+  },
+  server_stop_is_alive: W => {
+    for (const how of ['restart', 'crash']) {
+      let w = W(), p = down(w)
+      w[how]()
+      w.join(p)
+      w.seconds(30)
+      assert(p.alive && p.deaths == 0 && !p.persistentData.getBoolean('pri_down'), how)
+      assert(w.blow(p), 'asked again afterwards')
+      whole(w, p)
+    }
+    let w = W(), p = down(w)
+    w.leave(p)
+    w.join(p)
+    w.restart()
+    w.join(p)
+    w.seconds(30)
+    assert(p.alive && p.deaths == 0, 'stopped before the death landed')
+  },
+  closed_meanwhile_is_alive: W => {
+    for (const again of [false, true]) {
+      let w = W(), p = down(w)
+      w.leave(p)
+      w.command('off', null)
+      if (again) w.command('on', null)
+      w.join(p)
+      w.seconds(30)
+      assert(p.alive && p.deaths == 0 && !p.persistentData.getBoolean('pri_down'))
+      whole(w, p)
+    }
+    let w = W(), p = down(w)
+    w.leave(p)
+    w.join(p)
+    w.command('off', null)
+    w.seconds(30)
+    assert(p.alive && p.deaths == 0, 'closed before the death landed')
+  },
+  surrendered_then_left_is_free: W => {
+    let w = W(), p = down(w)
+    w.command('yield', p)
+    w.leave(p)
+    w.join(p)
+    w.seconds(30)
+    assert(p.alive && p.deaths == 0)
+    free(w, p)
+    whole(w, p)
+  },
+  closing_puts_the_ground_back: W => {
+    let w = W(), p = prison(w), c = w.cell()
+    assert(w.scars() > 200, 'a cell was built')
+    Object.assign(p, { x: c.x + 2.5, y: c.y + 1, z: c.z + 2.5 })
+    w.command('off', null)
+    w.seconds(3)
+    assert.strictEqual(w.scars(), 0, 'blocks left changed')
+    assert.strictEqual(p.y, 70, 'set on the ground, not buried')
+    const before = w.commands.length
+    w.command('off', null)
+    assert(!w.commands.slice(before).some(cmd => / run fill /.test(cmd)), 'nothing to put back twice')
+    free(w, p)
+    whole(w, p)
+  },
+  second_stay_keeps_the_first_ground: W => {
+    let w = W(), p = prison(w)
+    w.seconds(605)
+    free(w, p)
+    assert(w.blow(p))
+    w.command('yield', p)
+    w.seconds(2)
+    w.command('off', null)
+    assert.strictEqual(w.scars(), 0)
+  },
+  closed_while_the_prisoner_is_away: W => {
+    let w = W(), p = prison(w)
+    w.leave(p)
+    w.command('off', null)
+    assert.strictEqual(w.scars(), 0)
+    w.join(p)
+    free(w, p)
+    assert.strictEqual(p.y, 70, 'on the bare ground')
     whole(w, p)
   },
   friends_beat_the_guards: W => {
@@ -311,14 +452,6 @@ const SCENES = {
     assert(q.alive && !q.persistentData.getBoolean('pri_down'))
     assert(!w.blow(p))
     whole(w, p, q)
-  },
-  closing_while_away: W => {
-    let w = W(), p = prison(w)
-    w.leave(p)
-    w.command('off', null)
-    w.join(p)
-    free(w, p)
-    whole(w, p)
   },
   others_are_not_asked: W => {
     let w = W(), p = w.player('ann')
@@ -361,6 +494,17 @@ const FAULTS = [
   ['game', 'cancel before the question', 'priFall(s, p, e.source)\n  e.cancel()', 'e.cancel()\n  priFall(s, p, e.source)'],
   ['game', 'no confinement', '{ priPut(s, p, c); return }', '{ return }'],
   ['game', 'a second yield restarts the stay', 'if (!d || d.taking) return', 'if (!d) priMem.downed[frontId(p)] = { left: 5, tries: 0 }'],
+  ['game', 'leaving dodges the death', "p.persistentData.putString('pri_left', priStamp(s))\n  }", '}'],
+  ['game', 'a restart kills', "String(p.persistentData.getString('pri_left')) == priStamp(s)", 'true'],
+  ['game', 'closing does not forgive', "s.persistentData.putInt('pri_shut', s.persistentData.getInt('pri_shut') + 1)", ''],
+  ['game', 'held back twice', '|| priMem.due[id] != null ||', '||'],
+  ['game', 'death never cleared', "  p.persistentData.putBoolean('pri_down', false)\n  p.persistentData.putString('pri_left', '')", ''],
+  ['game', 'totem wasted', 'if (p.isAlive() && !(totem && source)) p.kill()', 'if (p.isAlive()) p.kill()'],
+  ['game', 'ground not kept', 'priKeepGround(s, lvl, c)\n    priBuild', 'priBuild'],
+  ['game', 'cell taken for the ground', 'if (priGround(s)) return\n  const states', 'const states'],
+  ['game', 'ground not put back', '    priPutBack(s, c)\n', ''],
+  ['game', 'buried under the ground', 'if (high > 0) priRun(s, `tp ${p.username} ${p.x} ${high} ${p.z}`)', ''],
+  ['engine', 'states lost in packing', 'i = pal.push(state) - 1', "i = pal.push(state.split('[')[0]) - 1"],
   ['engine', 'silence is a yes', "if (answer == 'die' || left <= 0) return 'die'", "if (answer == 'die') return 'die'\n  if (left <= 0) return 'yield'"],
   ['engine', 'being seen costs nothing', 'rec.work = Math.max(0, rec.work - PRI_RULES.caught)', ''],
   ['engine', 'no way out by time', "if (rec.served >= priLimit(fast)) return 'time'", ''],

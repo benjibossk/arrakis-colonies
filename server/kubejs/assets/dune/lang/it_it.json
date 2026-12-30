@@ -14061,6 +14061,7 @@
   "dune.pri.name.jailer": "Carceriere",
   "dune.pri.name.fremen": "Prigioniero fremen",
   "dune.pri.ask.title": "Arrendersi?",
+  "dune.pri.left": "Te ne sei andato mentre il colpo calava. Ora cala.",
   "dune.pri.ask.how": "Apri la chat per rispondere",
   "dune.pri.ask.text": "Sei a terra. Arrenditi e tieni tutto ciò che porti, o muori come sempre. Senza risposta entro %1$s secondi: morte normale.",
   "dune.pri.ask.left": "Arrenditi nella chat: %1$s s",
