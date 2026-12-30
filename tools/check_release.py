@@ -173,7 +173,7 @@ def check_sources():
             bad(f"pack/index.toml: {item['file']} is missing or changed (run packwiz refresh in pack/)")
 
 
-def check_own_jar(mod, data):
+def check_own_jar(mod, data, published=False):
     """The jar holds exactly the resources and classes of mods-src/<mod>, and was built after its last commit."""
     source = ROOT / "mods-src" / mod / "src" / "main"
     with zipfile.ZipFile(io.BytesIO(data)) as jar:
@@ -198,7 +198,8 @@ def check_own_jar(mod, data):
     committed = subprocess.run(["git", "log", "-1", "--format=%ct", "--", f"mods-src/{mod}/src/main"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     newest = max(time.mktime(i.date_time + (0, 0, -1)) for i in infos)
     if committed and newest > time.mktime((1990, 1, 1, 0, 0, 0, 0, 0, -1)) and newest + 2 < int(committed):
-        bad(f"{mod}.jar: built before the last commit of its sources, run gradlew clean build")
+        # A published file stays valid when a later commit changed nothing it holds: its content is compared above.
+        (notes.append if published else bad)(f"{mod}.jar: built before the last commit of its sources, run gradlew clean build")
 
 
 def check_own_jars(client, server, mods, folder):
@@ -221,7 +222,7 @@ def check_own_jars(client, server, mods, folder):
             elif not (folder / filename).is_file():
                 bad(f"{filename}: not in {folder.name}, not compared with its source")
             else:
-                check_own_jar(mod, (folder / filename).read_bytes())
+                check_own_jar(mod, (folder / filename).read_bytes(), True)
             continue
         found = [n for n in jars if re.fullmatch(re.escape(mod) + r"-[\d.]+\.jar", n)]
         if len(found) != 1:
