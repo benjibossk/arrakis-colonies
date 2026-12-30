@@ -163,7 +163,7 @@ function at0(s, x, y, z) { const n = s.at(x, y, z); return n ? String(n).replace
 function chamber() {
   const n0 = text(path.join(KUBE, 'server_scripts', 'dune_story_n0.js'))
   const take = re => { const m = re.exec(n0); assert(m, 'gone from dune_story_n0.js: ' + re); return m[0] }
-  const X = vm.createContext({ Math, Object, ItemEvents: { entityInteracted: () => 0 }, TR: k => ({ color: () => k }) })
+  const X = vm.createContext({ Math, Object, ItemEvents: { entityInteracted: () => 0 }, BlockEvents: { rightClicked: () => 0 }, TR: k => ({ color: () => k }) })
   let found = null, step = { place: 'p5_balat' }
   X.opsNow = () => step
   X.opsFind = (s, name) => name == 'rsd_dar_es_balat' ? found : null
