@@ -1881,8 +1881,8 @@ Test: `tools/test_signet.js`.
 ## Chusuk and Ecaz (built, never seen in game)
 
 Two people wait at the spaceports: a luthier of Chusuk on Caladan, an envoy of Ecaz on Kaitain. That Chusuk is known for its
-instruments, and that fogwood, the hufuf vine and krimskell fiber come from Ecaz, is from the wiki; both people, their orders,
-the airs and the prices are *Ours*.
+instruments, and that fogwood and the hufuf vine come from Ecaz, is from the wiki, which also names krimskell fiber; making that
+fiber from the vine, both people, their orders, the airs and the prices are *Ours*.
 
 - **The baliset.** Wood through a Create workshop, then three strings tuned by ear beside the luthier. Written answers say too
   low, too high or right, so it can be played without sound. Four orders, then one a day. Each air learned gives a short effect
