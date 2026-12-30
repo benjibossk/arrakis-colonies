@@ -229,6 +229,11 @@ def build():
     v.mark(-11, 1, -12, 'guild_agent')
     v.mark(11, 1, -13, 'guild_factor')
     v.mark(0, D + 2, 14, 'navigator')
+    # a cell left out of the template keeps the ground of the site: without this a dune stays inside the open lower hall
+    for x in range(-IX, IX + 1):
+        for z in range(-IZ, OZ + 2):
+            for y in list(range(1, D - 1)) + (list(range(D + 1, TOP + 1)) if z <= IZ else []):
+                if v.get(x, y, z) is None: v.set(x, y, z, AIR)
     return v
 
 

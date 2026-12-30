@@ -17025,6 +17025,10 @@ file = "kubejs/data/dune/structure/ecological_station.nbt"
 hash = "c23516f52348856656b7777295d3bc2034a4c2b011f59330be3fe102a1750728"
 
 [[files]]
+file = "kubejs/data/dune/structure/ecological_station_deep.nbt"
+hash = "b7d51b19b41b8f4bb6a12d1fd43afbda768ebc3e4964d4222b922b8030550c0d"
+
+[[files]]
 file = "kubejs/data/dune/structure/enfeil_landing.nbt"
 hash = "5034dec05e825d3e87e665f643eb189335baa8e9ad9c90107ab78cf509544d4e"
 
@@ -17110,7 +17114,7 @@ hash = "9e315412d6956518386004d58846ba1096799796691c55f7f2b5fdd49ef11092"
 
 [[files]]
 file = "kubejs/data/dune/structure/guild_house.nbt"
-hash = "39907230c469b3df03adc85c0805b850fa6e7eb42a46c8e2d642727b956f6834"
+hash = "ba774fff7b0f30d899eadbdca4dab33a93eb9d23ab5f56599afd26831fc440ab"
 
 [[files]]
 file = "kubejs/data/dune/structure/harkonnen_bunker.nbt"
@@ -18742,7 +18746,7 @@ hash = "6ea7ad8d4e3d83fde5288a7987c3de9bda6dc4e0234c900caedb271ba97d5d76"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/ecological_station.json"
-hash = "fa591e5d22d914f903bbdc0873cc2cf6c085d96e26ec6cb0fa3bdde47ef685c8"
+hash = "e3fab182539ada8ab4524db0bd0f9d7f5c2d8d5b5510bb0809b82dc27df966da"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/enfeil_battlefield.json"
@@ -18938,7 +18942,7 @@ hash = "88cb69e0096e1e7f01f6c7e6faceb4d50d9d858a431bd70f137e8aa96bbc7ef3"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/arrakis_sites.json"
-hash = "21d56ef84e8f18d072ae99a078cfbe984c23648ddd0840d1900a8c261f25877a"
+hash = "0814aea7623172108d132465d91b9ad5767a9d4f86ba577409bdb3fda993f0ff"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_citadel.json"
@@ -19078,7 +19082,7 @@ hash = "b0460ac544ad93c0f5fbc5e0ed0fe450b41941b08c66d47e0090575ace1fc0bd"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rock_arches.json"
-hash = "8ac00f3ef007c2a5a1f26626c98a26f4c26a49f1e61b79dc57f99982a7f91702"
+hash = "432364806b823c68805beb6c765d72312605c3f8d7d03d0ee09f8a3068a4b818"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rsd_dar_es_balat.json"
@@ -19202,7 +19206,7 @@ hash = "d57c7c573454162c793a49ebe2bf3a3fcd2ffdd2843db326f231bbc657f319fe"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/ecological_station/start.json"
-hash = "514d00da0b431947d719ae148cf97f844c9d7841ac65b2f09ec59c97a491fc4c"
+hash = "9ba900a4e6270a9c917f94ab2c1daed5b37487c95a23367bfb2c1ce4e9c27dcd"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/enfeil_battlefield/landing.json"
@@ -21819,12 +21823,12 @@ metafile = true
 
 [[files]]
 file = "mods/dune-pillards.pw.toml"
-hash = "32971666b77aa66cff20d23219eb9212fca15667ec0f8331f81f49e040ed1a5e"
+hash = "3f0b75652121fe22ade62fc03e89b23cba46032504fb68f7873e412eb39ff7ff"
 metafile = true
 
 [[files]]
 file = "mods/dune-ships.pw.toml"
-hash = "e844d73b136d0e68ebd65d5e4ac04867c4511a70d2f366830dca937594ef3ded"
+hash = "1dc86f39afaceda66113abcc9c2a69f7f9203a48c8629ad69e4d81e89a0d3d37"
 metafile = true
 
 [[files]]
