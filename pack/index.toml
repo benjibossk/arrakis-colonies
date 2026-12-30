@@ -22258,7 +22258,7 @@ hash = "d0d9a679a207cc5a6556b36e547a2b0db0c1c8d5634969127342c31d2a531149"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "ea34cb6a80dc9b5272e24d79bf7fc4b57bbb868df64e5cd9354ba6cabae3599b"
+hash = "68dad60914c1b8861cc17f1d1bdf2d4c6c4c459b8a523f056a4e7286d3f936c0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"
