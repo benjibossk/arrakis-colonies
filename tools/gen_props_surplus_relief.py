@@ -256,7 +256,7 @@ def blockstate(name):
     return {'variants': {f'facing={d}': {'model': f'dune:block/{name}', **({'y': y} if y else {})} for d, y in turns.items()}}
 
 
-def main():
+def main(PROPS=PROPS):
     ap = argparse.ArgumentParser()
     ap.add_argument('--preview')
     ap.add_argument('--check', action='store_true')
