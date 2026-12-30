@@ -18910,7 +18910,7 @@ hash = "f9a3754b0ea67b2c50ee5183155fa7a1dc3b1df21a03396f0ac684a2541a1e8f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/oath_field.json"
-hash = "02aaa0a80629e9079117bd46cb053970b36973b5c464ed776da4cf47f9c4daa4"
+hash = "dab14d18e3dc1ea04741ad94735af9d1d1ee04c5ec7066f4319a806a5e8d0e8e"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/onn_square.json"
@@ -21927,7 +21927,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-pillards.pw.toml"
-hash = "cca6bbf789abd81e667ec348d7e25a13bce65e2d83a383f26759b5783bc93c3b"
+hash = "05615805c18888c47863dfe8eda30586c34edc476c0df8940cd6c2227615eb05"
 metafile = true
 
 [[files]]
