@@ -16,8 +16,11 @@ const VIL = {
   prize: { water: 8, rep: 10 },     // once for each village, whoever takes it
   // one need a day, the same for everybody
   needs: [['dune:literjon', 2], ['create:fluid_pipe', 8], ['dunemm:spice', 8], ['create:shaft', 16], ['create:andesite_alloy', 12], ['create:iron_sheet', 8], ['create:cogwheel', 8]],
-  // sietches and naibs of the books; the first three pairs share a name there, the others are paired by us
-  seats: [['Umbu', 'Umbu'], ['Hobars', 'Hobars'], ['Tasmin', 'Tasmin'], ['Abbir', 'Bikouros'], ['Makab', 'Rajifiri'], ['Coanua', 'Takim'], ['Alhen', 'Saajid'], ['Gara Rulen', 'Djedida']],
+  // sietches and naibs of the books; the first three pairs share a name there, the others are paired by us.
+  // From Habbanya to Ta'lab the places are in the books too; the sietches after them and all these naibs are ours
+  seats: [['Umbu', 'Umbu'], ['Hobars', 'Hobars'], ['Tasmin', 'Tasmin'], ['Abbir', 'Bikouros'], ['Makab', 'Rajifiri'], ['Coanua', 'Takim'], ['Alhen', 'Saajid'], ['Gara Rulen', 'Djedida'],
+    ['Habbanya', 'Farrukh'], ['Tsimpo', 'Subiay'], ['Tuono', 'Turok'], ["Ta'lab", 'Harith'], ['Bir Tarfa', 'Yazan'], ['Ain Murra', 'Dhakir'], ['Hajar', 'Samir'], ['Wadi Sahl', 'Nasr'],
+    ['Rimal', 'Zahir'], ['Dar Shafi', 'Idris'], ['Tell Umar', 'Umar'], ['Sahrat', 'Khalid'], ['Kudayr', 'Barakat'], ['Qasr Nadir', 'Nadir'], ['Shamal', 'Jalil'], ['Bir Zeyn', 'Zeyn']],
   heirs: ['Merkur', 'Cahueit', 'Legg', 'Fash'],   // who leads after a chief steps down
   // places which have a master of their own in the story
   held: { sietch_tabr: ['Tabr', 'Stilgar'], sietch_jacurutu: ['Jacurutu', 'Namri'] }
