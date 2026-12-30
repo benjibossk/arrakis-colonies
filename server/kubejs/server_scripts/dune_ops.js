@@ -573,7 +573,7 @@ function opsDetail(p, run) {
   if (step.kind == 'calm') p.tell(TR('op.calm.rule', Item.of(step.item).getHoverName(), String(run.spawned || !step.guards ? Math.max(0, run.spawned - run.dead - run.calm) : opsGuards(step, run.n, 'standard'))).color('gray'))
   if (step.limit) p.tell(TR('op.limit', opsTime(opsLeft(run))).color('red'))
   if (step.kind == 'escort') p.tell(TR(step.people ? 'op.people' : 'op.wounded', String(opsWoundedAlive(run)), String(opsWoundedNeed(step))).color('gray'))
-  if (step.kind == 'escort' && step.lead) p.tell(TR('op.lead', TR(step.lead.replace('dune.', ''))).color('yellow'))
+  if (step.kind == 'escort' && step.lead) p.tell(TR('op.lead', TR(step.lead)).color('yellow'))
   if (typeof m3Detail == 'function') m3Detail(p, run) // dune_ops_acts.js
   if (run.lor) lorDetail(p, run) // dune_landorders.js
 }
@@ -909,7 +909,7 @@ EntityEvents.death(e => {
     run.lost++
     const lead = opsNow(run).lead
     if (lead && tags.contains('dop_lead')) {
-      s.tell(TR('op.lead_down', TR(lead.replace('dune.', ''))).color('red'))
+      s.tell(TR('op.lead_down', TR(lead)).color('red'))
       opsLose(s, data, true)
       return
     }
