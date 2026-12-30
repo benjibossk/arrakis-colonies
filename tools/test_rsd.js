@@ -139,6 +139,10 @@ function tank() {
   const s = structure('guild_house'), w = walker(s, 2)
   const glow = where(s, /ochre_froglight/).filter(p => p[1] === 2)       // the lit foot, three wide
   assert.strictEqual(glow.length, 3, 'the foot of the tank is not lit')
+  // a cell the template leaves out keeps the ground of the site: a dune stood inside the lower hall
+  let left = 0
+  for (let x = -21; x <= 21; x++) for (let hz = -19; hz <= 22; hz++) for (let y = 1; y <= 11; y++) if (at0(s, x + 38, y + 1, hz + 23) == null) left++
+  assert.strictEqual(left, 0, left + ' cells of the lower hall keep the ground of the site')
   const cx = glow.reduce((a, p) => a + p[0], 0) / 3, z = glow[0][2]
   assert(glow.every(p => p[2] === z && Math.abs(p[0] - cx) <= 1), 'the light is not under the tank')
   for (let y = 3; y <= 8; y++) {
