@@ -1,6 +1,6 @@
 # Living villages: towns that know you, and how each House lets you rule one
 
-Status: design. Only the part marked **built** in section 9 exists, and it is closed until it has been seen in game.
+Status: the part marked **built** in section 9 is in the game and open since 31 December 2026. The rest is design.
 Facts come from the local wiki export. **[INV]** marks what we invent because the books say nothing.
 
 ## 1. The idea
@@ -60,7 +60,7 @@ Like the villages of the base game, but each one is a real MineColonies colony o
 
 - `tools/gen_colony_villages.py` turns our own MineColonies styles into the houses of these villages. The world lays them down with their hut blocks.
 - `dune_villages_colonies.js` founds the colony the first time a player comes near, one hut at a time. Far from players nothing is loaded.
-- `dune_villages_roads.js` links some close villages (44 chunks at most) by a road made for the world. It is laid near players only, on natural ground, and stops rather than cut a building, water or a cliff. No road between the caves of the free traders.
+- `dune_villages_roads.js` links some close villages (44 chunks at most) by a road made for the world. It is laid near players only, on natural ground, and stops rather than cut a building, water or a cliff. No road between the caves of the free traders. On Caladan, Wallach IX and Kaitain, where villages are rarer, two squares of the grid that touch only by a corner are joined too.
 
 ## 3. MineColonies everywhere? First a mix, then yes for new villages
 

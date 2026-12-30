@@ -13654,7 +13654,7 @@
   "dune.vil.v.need": "Needed here today: %s x %s.",
   "dune.vil.v.thanks": "It is received, with thanks. Your name here: %s. With your team: %s.",
   "dune.vil.v.defended": "They saw you fight for %s. Your name there: %s.",
-  "dune.vil.v.news": "News from another world: %s now leads %s.",
+  "dune.vil.v.news": "News: %s now leads %s.",
   "dune.vil.v.taken": "%s now leads %s in your place. Your name there and your gifts stay yours. You can try again in %s days.",
   "dune.vil.v.share": "The share of the day: %s %s, %s %s.",
   "dune.vil.v.share_first": "Bring the need of the day first.",
