@@ -9,6 +9,10 @@ file = "config/ad_astra.jsonc"
 hash = "76ae3c4b4c215e97af6f81884f07ac43076790f17b1b116e46f2f1706e1c693e"
 
 [[files]]
+file = "config/chroniclecaravans-common.toml"
+hash = "e15d924a33a3d2325acd6a5ac10f645a82b69901889aa3bdc3045e7ec6e3b37f"
+
+[[files]]
 file = "config/dune_worms-common.toml"
 hash = "1881c2bfbd7c662410572435ec38390118e3d75d2379d4871f8ff3670f364b5f"
 
@@ -155,6 +159,10 @@ hash = "84bff35f4efdba7e0d45fa1d6a61d14a9efb2e00c1dfd341226c55210adced0b"
 [[files]]
 file = "config/legendarysurvivaloverhaul-common.toml"
 hash = "ffbbfcb7f084447cf319d91b9e92c468dbce6c3db68ce36496cc17d5c19d458f"
+
+[[files]]
+file = "config/mctradepost-common.toml"
+hash = "a21010e1561a1fa95ff736e5d2303225a42663e95ecef6adc94ac7cbbac8a64a"
 
 [[files]]
 file = "config/minecolonies-client.toml"
@@ -5259,6 +5267,50 @@ hash = "3552793abfdb184743eb5f00aff756c1b0fb2998e650fbd489ed83ec6a37cef2"
 [[files]]
 file = "kubejs/assets/legendarysurvivaloverhaul/textures/gui/overlay.png"
 hash = "85759fde809bd5dc2a01c50701c9d1cdd0684799a00eee091d033c3c25543169"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/de_de.json"
+hash = "40425c86e5d6a18c7ce3988bf8444fd9b97dd34f88ea898c2eb257e01380ef14"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/en_us.json"
+hash = "fc3d2c5cb7c5df4a25e887ab7b8a31fea09d6ce0514fb0e3b0b3acd5c85aa07e"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/es_es.json"
+hash = "09d3c90ce7b77718e94040639bd8e36e9cadbfb29fe28974d24d70e3b9ec185d"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/fr_fr.json"
+hash = "98e4c91719f40b041e115f3a13029d935add8612a74dcd68ef520f1905fe1e06"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/it_it.json"
+hash = "8034f5fa4100ec5cd3fefdb82e4049d2da6b6b564f2bd8cd247d449cb2a7078a"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/ja_jp.json"
+hash = "6cc80cf5e47cf80b558d8dcbc47ed3852f5bb43fabb23cfb6fa0de4618e41b6d"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/ko_kr.json"
+hash = "990b141f2eb807e0a52d29ae0eeb3b9db1a4f54c5b5aba1f408699511b408c51"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/pl_pl.json"
+hash = "c989b24455a5a40a8234e14ffc0d4fcade0e088c5bfe42fe9cdd1cd09fc1ad08"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/pt_br.json"
+hash = "b7af623564b5935b2405c760faa79d0ef38cadceb57cf8fee2e8232e6dc0d161"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/ru_ru.json"
+hash = "1710aefdf1c2ea2dabce3c81393181d36daac6c1450e30e4deb09d0402e77df4"
+
+[[files]]
+file = "kubejs/assets/mctradepost/lang/zh_cn.json"
+hash = "86bd12356077b61f9209537497fbe44c13e3b54e8ffda2fd346da7a910e38c63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/lang/en_us.json"
@@ -20721,6 +20773,54 @@ file = "kubejs/data/dunemm/legendarysurvivaloverhaul/temperature/items/stillsuit
 hash = "80919a4e5dc96e37c57a349f3cc9e9021386f6f54a03147cb6bcb63882a5a457"
 
 [[files]]
+file = "kubejs/data/mctradepost/researches/economic/antiqueshop.json"
+hash = "c5fc05157671084c2b3c80f6cf050f5f91f858194882727b90537115006b10ce"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/bottomlessinventory.json"
+hash = "8dd9dbcac5ff9f20917c2d64eea010483111d5d76dcb035635cd89e8cb74c442"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/consignmentshop.json"
+hash = "1e75488586f451506f7595cca434e03e307c41492e00d37cf829f2847d3bdbc7"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/evenmoreselection.json"
+hash = "9f5f6483903bed075446ca58950e8a1f3a7deefde6bcef8054b03c6b71f5f224"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/exotic_pets.json"
+hash = "8bc446795ef1926fe08f22ddd674eae777ff596979b7ea051e7ec17e2a486397"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/fastesttracks.json"
+hash = "972fcce71061390cf30c7de5d5a86dc20c7c9486c8fde028b3fe1c8e23747eff"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/golden_parachute.json"
+hash = "02cb0b13cde1ff491517f10309d6f4a3ec71872e8d68528ba9a6abbd6d1e4d7b"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/maritime_trade.json"
+hash = "ce99e2d9ca3f5ec0500a0353532b6079f8143e244ec0aa945bd297faa6b4366b"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/mythical_companions.json"
+hash = "f27b5add06d049e65c4b1bca2b01fdc71dd0321e3011e5c0cf59e4860ea53bda"
+
+[[files]]
+file = "kubejs/data/mctradepost/researches/economic/nine_lives.json"
+hash = "8b2bdb736941f2438640080afc331c05954c6b4025ac3e6dcc54a2d98758f610"
+
+[[files]]
+file = "kubejs/data/mctradepost/tags/block/trade_roads.json"
+hash = "a62a2d0dd07784d8f6463bbe883e45e47644c63e403c2a731e86d8303fafe49f"
+
+[[files]]
+file = "kubejs/data/mctradepost/tags/item/base_currency.json"
+hash = "c00439a72c036b834f9b1540f31fab9cc02e6edd000288007401af30212ee5ce"
+
+[[files]]
 file = "kubejs/data/minecolonies/citizennames/atreides.json"
 hash = "58a9bc451f4a8cea372f28cac457125ce189ad1953d9f9cf22c64c3448ca1cec"
 
@@ -21527,6 +21627,10 @@ hash = "dcd59edd2cf9269f23c5d7dcd5aeea2c47d32e157d707bcc4e7f815612ba8145"
 [[files]]
 file = "kubejs/server_scripts/dune_colonywar_engine.js"
 hash = "560315f57b3f3c3f4d1143ed471006eaaa63fa247b9de972aa22636af8cfb36c"
+
+[[files]]
+file = "kubejs/server_scripts/dune_commerce.js"
+hash = "f194d070d44d2fdfbe30576c1834eba0fa1bddc3afd3365c75703514cba96020"
 
 [[files]]
 file = "kubejs/server_scripts/dune_commission.js"
@@ -23042,7 +23146,7 @@ hash = "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
 
 [[files]]
 file = "licenses/THIRD-PARTY.txt"
-hash = "8062fd2e39399a2f8afbc166d06d2c7ee37a8a574026967988e18fd3b2179a8e"
+hash = "5e8a2160501829b153b72c396db83473df3e1edafc07c720430a8a2767e1933d"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
