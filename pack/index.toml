@@ -23075,6 +23075,11 @@ hash = "643c88ee26ec68650091c395c5c4fbd33d534a9c493e3cc05da3c793cc7ab9db"
 metafile = true
 
 [[files]]
+file = "mods/chronicle-caravans.pw.toml"
+hash = "f9067d633f88502b00cc1398cafee5c1e1c1dc26f9b775b7e7df35b527209c82"
+metafile = true
+
+[[files]]
 file = "mods/chunky.pw.toml"
 hash = "998ddb9cce9e6cbb22aa5ad490ed94e245964228e90feafb53fb12c485e35d6b"
 metafile = true
@@ -23122,6 +23127,11 @@ metafile = true
 [[files]]
 file = "mods/create-ornithopter-glider.pw.toml"
 hash = "9b8fead0c8dc21051780ca3ec362c018b0b9aa9eb47ace9050de4b1b18f9a55f"
+metafile = true
+
+[[files]]
+file = "mods/create-rns.pw.toml"
+hash = "eda98b54aa329bb3f99671a839dd221b310d15c1fd68649a64a8ccd8eb5f279f"
 metafile = true
 
 [[files]]
@@ -23302,6 +23312,11 @@ metafile = true
 [[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "ddd0aa86fa3ec714e41c220f390d8d34be7b642dc952052edc020c238992bc9e"
+metafile = true
+
+[[files]]
+file = "mods/mc-trade-post.pw.toml"
+hash = "4c6af4256c2c11692ee896435f2e0c741d03cef6dd790c149c4574bf67f37c16"
 metafile = true
 
 [[files]]
