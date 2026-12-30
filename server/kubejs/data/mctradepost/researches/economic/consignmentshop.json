@@ -1,0 +1,40 @@
+{
+    "subtitle": "com.mctradepost.research.economic.consignmentshop.subtitle",
+    "branch": "economic",
+    "parentResearch": "mctradepost:economic/pawnshop",
+    "researchLevel": 3,
+    "sortOrder" : 0,
+    "exclusiveChildResearch": false,
+    "no-reset" : false,
+    "hidden": false,
+    "autostart": false,
+    "instant": false,
+    "requirements": [
+        {
+            "type": "minecolonies:building",
+            "building": "mctradepost:station",
+            "level": 3
+        }
+    ],
+    "costs": [
+        {
+            "count": 1,
+            "item": "mctradepost:mctp_coin_gold"
+        },
+        {
+            "count": 1,
+            "item": "dunemm:spice"
+        },
+        {
+            "count": 4,
+            "item": "minecraft:gold_block"
+        }
+    ],
+    "effects": [
+        {
+            "id": "mctradepost:effects/thriftshop_tier",
+            "level": 3
+        }
+    ],
+    "icon": "mctradepost:mctp_coin_gold"
+}

@@ -1,0 +1,12 @@
+# Trade Post (mctradepost). Only the keys changed from the mod defaults.
+[marketplace]
+	# The marketplace pays in solari (the item is also in the tag mctradepost:base_currency)
+	tradeCurrency = "dune:solari"
+	# Value needed to mint one coin (mod default 1000): raised so a colony does not print solari
+	tradeCoinValue = 4000
+[station]
+	# Imports per station level (mod default 5): fewer carts travelling, each one keeps chunks loaded
+	importsPerLevel = 3
+[outpost]
+	# Mod default 800
+	maxDistance = 400

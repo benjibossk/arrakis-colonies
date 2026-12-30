@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dunemm:rocksand",
+      "required": false
+    },
+    "minecraft:sandstone"
+  ]
+}
