@@ -131,6 +131,7 @@ function vilCard(s, p) {
     p.tell(TR('vil.parcel', need[1] * VIL.bulk, vilSietch(v), VIL.crate, VIL.give).color('gray'))
     dvTellraw(s, p, ['  ', dvButton('vil.give_button', 'green', '/dune_village give')])
   }
+  if (typeof bnrVillage == 'function') bnrVillage(s, p, h)   // dune_banners.js
   if (mine) {
     p.tell(vilSay(v, 'duty').color('gray'))
     if (v.chief == id && (townHouse(v) || vcoIs(s, v))) p.tell(TR('vil.town.officer').color('aqua'))
