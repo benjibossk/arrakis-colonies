@@ -13654,7 +13654,7 @@
   "dune.vil.v.need": "今日此地所需：%s x %s。",
   "dune.vil.v.thanks": "已收下，多谢。你在此地的声望：%s。连同队伍：%s。",
   "dune.vil.v.defended": "人们看见你为%s而战。你在那里的声望：%s。",
-  "dune.vil.v.news": "异星传来消息：%s如今统领%s。",
+  "dune.vil.v.news": "消息：%s如今统领%s。",
   "dune.vil.v.taken": "%s已取代你统领%s。你的声望与礼物仍归你所有。%s天后可以再试。",
   "dune.vil.v.share": "今日的份额：%s %s，%s %s。",
   "dune.vil.v.share_first": "先送来今日所需之物。",

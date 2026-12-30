@@ -13654,7 +13654,7 @@
   "dune.vil.v.need": "今日ここで必要なもの：%s x %s。",
   "dune.vil.v.thanks": "確かに受け取りました。感謝します。ここでの名声：%s。チーム合計：%s。",
   "dune.vil.v.defended": "%sのために戦う姿が見られていました。そこでの名声：%s。",
-  "dune.vil.v.news": "異星からの知らせ：%sが%sを率いることになりました。",
+  "dune.vil.v.news": "知らせ：%sが%sを率いることになりました。",
   "dune.vil.v.taken": "%sがあなたに代わって%sを率いています。名声と贈り物はあなたのものです。%s日後に再び挑めます。",
   "dune.vil.v.share": "今日の分け前：%s %s、%s %s。",
   "dune.vil.v.share_first": "まず今日必要なものを届けてください。",
