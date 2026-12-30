@@ -34,6 +34,7 @@ function addRep(p, n, why, f) {
   if (!REP[f] || n == 0) return
   const before = getRep(p, f), after = Math.max(-100, Math.min(100, before + n))
   p.persistentData.putInt('rep_' + f, after)
+  if (n > 0 && typeof bnrDeed == 'function') bnrDeed(p, n, why, f)   // dune_standard.js
   const c = n >= 0 ? 'green' : 'red'
   p.server.runCommandSilent(`title ${p.username} actionbar ${TJ('rep.change', c, TO('faction.' + f), (n >= 0 ? '+' : '') + n, TO('why.' + why), String(after))}`)
   if (rank(after, f) != rank(before, f)) p.tell(TR('rep.rank_up', TR('faction.' + f), TR(rankKey(after, f))).color(REP[f].couleur))

@@ -6,7 +6,8 @@ const SGW_TREASON = 45, SGW_LOCK = 90, SGW_REACH = 10  // seconds into the assau
 const SGW_CHARGES = 2, SGW_SHELLS = 12
 const sgwMem = { col: null, summoning: false }
 
-const sgwOn = st => !!st && !st.robot && (st.doctrine != 'mass' || !!st.wiles)
+const sgwOn = st => !!st && !st.robot && !st.bait && // no column and no traitor for a stake (dune_siege_stake.js)
+  (st.doctrine != 'mass' || !!st.wiles)
 
 // ---------- the column ----------
 // one carrier for each thing the assault can be robbed of
