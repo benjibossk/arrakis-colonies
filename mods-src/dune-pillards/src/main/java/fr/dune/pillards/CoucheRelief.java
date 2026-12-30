@@ -45,14 +45,18 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
         for (int i = 0; i < parts.size(); i++) {
             var p = parts.get(i).getAsJsonObject();
             var part = racine.getChild(p.get("bone").getAsString()).getChild("p" + i);
-            if (p.get("bone").getAsString().endsWith("_arm") && !p.has("shell")
-                && p.getAsJsonArray("pos").get(1).getAsFloat()
-                 + p.getAsJsonArray("boxes").get(0).getAsJsonObject().getAsJsonArray("from").get(1).getAsFloat() < 1.5f)
-                epaules.add(part);
+            if (p.get("bone").getAsString().endsWith("_arm") && !p.has("shell") && epauliere(p)) epaules.add(part);
             if (p.has("pli")) plis.add(part.getChild("bas"));
             if (!p.has("anim")) continue;
             tissus.add(new Tissu(part, p.get("anim").getAsString(), p.get("force").getAsFloat(), part.xRot));
         }
+    }
+
+    /** Sits on the shoulder and stops above the forearm. A piece that starts as high but runs down the arm is a sleeve. */
+    private static boolean epauliere(JsonObject p) {
+        var box = p.getAsJsonArray("boxes").get(0).getAsJsonObject();
+        float haut = p.getAsJsonArray("pos").get(1).getAsFloat() + box.getAsJsonArray("from").get(1).getAsFloat();
+        return haut < 1.5f && haut + box.getAsJsonArray("size").get(1).getAsFloat() < 7;
     }
 
     static ModelPart cuire(JsonObject json) {
