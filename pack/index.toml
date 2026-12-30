@@ -21597,6 +21597,10 @@ file = "kubejs/server_scripts/dune_handarms_recipes.js"
 hash = "99fd9ec106663df0da5846b96ef72a5aef020eabd3262866d5e36b90871b2c9b"
 
 [[files]]
+file = "kubejs/server_scripts/dune_hands.js"
+hash = "3a0e614a3861de33e40b01d9283c505184a977be53a262d5cb242d1d266339ac"
+
+[[files]]
 file = "kubejs/server_scripts/dune_harvest.js"
 hash = "9e6a93c924c34a0a69c51996728a835fa46a3e235a12031c202620844371af02"
 
