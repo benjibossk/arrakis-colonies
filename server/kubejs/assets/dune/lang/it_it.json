@@ -1869,6 +1869,8 @@
   "dune.op.late": "Troppo tardi.",
   "dune.op.people": "Persone vive: %1$s (ne devono arrivare almeno %2$s)",
   "dune.op.people_down": "Uno dei vostri è morto.",
+  "dune.op.lead": "%s deve arrivare in vita.",
+  "dune.op.lead_down": "%s è morta. La scorta è fallita.",
   "dune.op.no_travel.planet": "Serve un passaggio della Gilda aperto per questo mondo: %s",
   "dune.op.where.planet": "Obiettivo su un altro mondo: %s (/dune_voyage).",
   "dune.op.button.won": "[Missioni finite]",

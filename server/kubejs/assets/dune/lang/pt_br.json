@@ -1869,6 +1869,8 @@
   "dune.op.late": "Tarde demais.",
   "dune.op.people": "Pessoas vivas: %1$s (ao menos %2$s devem chegar)",
   "dune.op.people_down": "Um dos seus morreu.",
+  "dune.op.lead": "%s precisa chegar com vida.",
+  "dune.op.lead_down": "%s morreu. A escolta fracassou.",
   "dune.op.no_travel.planet": "É preciso uma passagem da Guilda aberta para este mundo: %s",
   "dune.op.where.planet": "Alvo em outro mundo: %s (/dune_voyage).",
   "dune.op.button.won": "[Missões concluídas]",

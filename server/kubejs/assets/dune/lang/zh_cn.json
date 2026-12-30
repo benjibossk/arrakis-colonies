@@ -1869,6 +1869,8 @@
   "dune.op.late": "太迟了。",
   "dune.op.people": "幸存者:%1$s(至少%2$s人须抵达)",
   "dune.op.people_down": "你们有一人死了。",
+  "dune.op.lead": "%s必须活着抵达。",
+  "dune.op.lead_down": "%s已死。护送失败。",
   "dune.op.no_travel.planet": "需要开通前往该星球的公会航路:%s",
   "dune.op.where.planet": "目标在另一星球:%s(/dune_voyage)。",
   "dune.op.button.won": "[已完成的任务]",

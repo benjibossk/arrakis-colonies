@@ -1869,6 +1869,8 @@
   "dune.op.late": "手遅れだ。",
   "dune.op.people": "生存者: %1$s(最低%2$s人の到着が必要)",
   "dune.op.people_down": "仲間が一人死んだ。",
+  "dune.op.lead": "%sは生きて到着しなければならない。",
+  "dune.op.lead_down": "%sが死んだ。護衛は失敗した。",
   "dune.op.no_travel.planet": "この星へのギルド航路が必要です: %s",
   "dune.op.where.planet": "目標は別の星: %s(/dune_voyage)。",
   "dune.op.button.won": "[完了した任務]",

@@ -1869,6 +1869,8 @@
   "dune.op.late": "Слишком поздно.",
   "dune.op.people": "Живы: %1$s (дойти должны хотя бы %2$s)",
   "dune.op.people_down": "Один из ваших погиб.",
+  "dune.op.lead": "%s: должна дойти живой.",
+  "dune.op.lead_down": "%s: погибла. Сопровождение провалено.",
   "dune.op.no_travel.planet": "Нужен открытый проход Гильдии в этот мир: %s",
   "dune.op.where.planet": "Цель в другом мире: %s (/dune_voyage).",
   "dune.op.button.won": "[Завершённые задания]",

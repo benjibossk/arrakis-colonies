@@ -1869,6 +1869,8 @@
   "dune.op.late": "Demasiado tarde.",
   "dune.op.people": "Personas con vida: %1$s (deben llegar al menos %2$s)",
   "dune.op.people_down": "Uno de los vuestros ha muerto.",
+  "dune.op.lead": "%s debe llegar con vida.",
+  "dune.op.lead_down": "%s ha muerto. La escolta ha fracasado.",
   "dune.op.no_travel.planet": "Necesitas un pasaje de la Cofradía abierto a este mundo: %s",
   "dune.op.where.planet": "Objetivo en otro mundo: %s (/dune_voyage).",
   "dune.op.button.won": "[Misiones terminadas]",

@@ -1869,6 +1869,8 @@
   "dune.op.late": "너무 늦었다.",
   "dune.op.people": "생존자: %1$s (최소 %2$s명 도착해야 함)",
   "dune.op.people_down": "일행 한 명이 죽었다.",
+  "dune.op.lead": "%s: 살아서 도착해야 합니다.",
+  "dune.op.lead_down": "%s: 사망. 호위에 실패했습니다.",
   "dune.op.no_travel.planet": "이 세계로 가는 길드 항로가 열려 있어야 합니다: %s",
   "dune.op.where.planet": "목표는 다른 세계에 있습니다: %s (/dune_voyage).",
   "dune.op.button.won": "[완료한 임무]",

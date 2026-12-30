@@ -1869,6 +1869,8 @@
   "dune.op.late": "Za późno.",
   "dune.op.people": "Żywi: %1$s (musi dotrzeć co najmniej %2$s)",
   "dune.op.people_down": "Jeden z waszych nie żyje.",
+  "dune.op.lead": "%s musi dotrzeć żywa.",
+  "dune.op.lead_down": "%s nie żyje. Eskorta się nie powiodła.",
   "dune.op.no_travel.planet": "Potrzebne jest otwarte przejście Gildii do tego świata: %s",
   "dune.op.where.planet": "Cel na innym świecie: %s (/dune_voyage).",
   "dune.op.button.won": "[Ukończone misje]",

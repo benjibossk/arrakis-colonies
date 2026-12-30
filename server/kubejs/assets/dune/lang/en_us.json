@@ -1869,6 +1869,8 @@
   "dune.op.late": "Too late.",
   "dune.op.people": "People alive: %1$s (at least %2$s must arrive)",
   "dune.op.people_down": "One of your people is dead.",
+  "dune.op.lead": "%s must arrive alive.",
+  "dune.op.lead_down": "%s is dead. The escort has failed.",
   "dune.op.no_travel.planet": "You need an open Guild passage to this world: %s",
   "dune.op.where.planet": "Target on another world: %s (/dune_voyage).",
   "dune.op.button.won": "[Finished missions]",

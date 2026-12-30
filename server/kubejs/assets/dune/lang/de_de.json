@@ -1869,6 +1869,8 @@
   "dune.op.late": "Zu spät.",
   "dune.op.people": "Überlebende: %1$s (mindestens %2$s müssen ankommen)",
   "dune.op.people_down": "Einer von euren Leuten ist tot.",
+  "dune.op.lead": "%s muss lebend ankommen.",
+  "dune.op.lead_down": "%s ist tot. Das Geleit ist gescheitert.",
   "dune.op.no_travel.planet": "Du brauchst eine offene Gildenpassage zu dieser Welt: %s",
   "dune.op.where.planet": "Ziel auf einer anderen Welt: %s (/dune_voyage).",
   "dune.op.button.won": "[Beendete Einsätze]",
