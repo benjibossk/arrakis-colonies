@@ -1,7 +1,7 @@
 // Roads between villages (server/kubejs/server_scripts/dune_villages_roads.js), without the game: node tools/test_village_roads.js
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
 const ROOT = path.join(__dirname, '..'), FILE = path.join(ROOT, 'server/kubejs/server_scripts/dune_villages_roads.js'), SRC = fs.readFileSync(FILE, 'utf8')
-const load = src => { const c = { Java: { loadClass: () => ({ BLOCK: {} }) }, ServerEvents: { tick: () => { } }, Math, JSON, console }; vm.createContext(c); vm.runInContext(src + '\n;globalThis.t = { VRO, VRO_WORLDS, vroDice, vroOff, vroSearch, vroStep, vroBend, vroColumns, vroAside, vroPack, vroOpen, vroCovered }', c); return c.t }
+const load = src => { const c = { Java: { loadClass: () => ({ BLOCK: {} }) }, ServerEvents: { tick: () => { } }, Math, JSON, console }; vm.createContext(c); vm.runInContext(src + '\n;globalThis.t = { VRO, VRO_WORLDS, vroDice, vroOff, vroSearch, vroStep, vroBend, vroColumns, vroAside, vroPack, vroOpen, vroCovered, vroProfile }', c); return c.t }
 const run = (t, a, b, h, most) => { const j = t.vroSearch(a, b); let n = 0; while (!t.vroStep(j, h)) if (++n > (most || 3000)) throw new Error('endless search'); return j.path && j.path.map(p => [p[0], p[1]]) }
 const flat = () => 90
 const TESTS = {
@@ -35,11 +35,26 @@ const TESTS = {
     assert.deepStrictEqual(Array.from(t.vroAside(p, 0, () => true)), [0, 0], 'the ends do not move')
   },
   'a road is written and read back'(t) { const p = [[-16, 0], [0, 16]]; assert.deepStrictEqual(JSON.parse(JSON.stringify(t.vroOpen(t.vroPack(p)))), p) },
-  'the middle is better covered than the edges, never all of it'(t) {
+  'a walker is never stopped: one block up or down at the most, as near to the ground as it can'(t) {
+    const far = Array.from({ length: 33 }, (o, i) => i * 0.7), walk = (g, ends) => Array.from(t.vroProfile(far, g, ends || [null, null]))
+    assert.deepStrictEqual(walk(far.map(() => 90)), far.map(() => 90))
+    const cliff = walk(far.map((o, i) => i < 16 ? 90 : 97)), high = walk(far.map((o, i) => i < 16 ? 90 : 97), [90, 97])
+    ;[cliff, high].forEach(p => p.slice(1).forEach((y, i) => assert(Math.abs(y - p[i]) <= 1, String(p))))
+    assert(cliff[0] == 90 && cliff[32] == 97 && Math.max(...cliff.map((y, i) => Math.abs(y - (i < 16 ? 90 : 97)))) <= 4, String(cliff))
+    const held = walk(far.map(() => 90), [93, null])
+    assert(held[0] == 93 && held[32] == 90, 'the road goes on from the bend already laid: ' + held)
+    assert.deepStrictEqual(walk(far.map((o, i) => i % 5 ? null : 90)), far.map(() => 90), 'a boulder has no height')
+    assert.strictEqual(walk(far.map(() => null))[4], null)
+  },
+  'the blocks of a road tell it from the ground, by a tag and to the caravans'(t) {
+    const tag = JSON.parse(fs.readFileSync(path.join(ROOT, 'server/kubejs/data/dune/tags/block/village_roads.json'), 'utf8')).values
+    Object.values(t.VRO_WORLDS).forEach(law => law.way.forEach(b => assert(tag.includes(b) && !law.ground.includes(b), b)))
+  },
+  'the middle is covered without a hole, the edges are worn'(t) {
     Object.values(t.VRO_WORLDS).forEach(law => {
       let n = [0, 0]
       for (let x = 0; x < 100; x++) for (let z = 0; z < 20; z++) { n[0] += t.vroCovered(x, z, 0.3, law); n[1] += t.vroCovered(x, z, 1.8, law) }
-      assert(n[0] > n[1] * 1.3 && n[1] > 200, String(n))
+      assert(n[0] == 2000 && n[1] > 200 && n[1] < 1500, String(n))
     })
   },
   'the dice are fair enough and the same everywhere'(t) {
@@ -63,7 +78,11 @@ const FAULTS = [
   ['corners move for nothing', 'if (least >= 0 && least <= Math.abs(o) / 10) return', 'if (o == 10) { best = [c[0], c[1] + 10]; return }'],
   ['ends move', 'if (!p || !q) return c', 'if (!p || !q) return [c[0] + 10, c[1]]'],
   ['gap between two bends', '(q[0] + c[0]) / 2, (q[1]', '(q[0] + c[0]) / 3, (q[1]'],
-  ['edges as the middle', 'law.full[d < 1.1 ? 0 : 1]', 'law.full[0]'],
+  ['edges as the middle', 'd < 1.1 || vroDice', 'd < 9 || vroDice'],
+  ['a hole in the middle', 'd < 1.1 || vroDice', 'vroDice'],
+  ['too steep for an animal', 'slope: 0.6', 'slope: 3'],
+  ['a step between two bends', 'if (o[1] === null) return', 'return'],
+  ['a road like the ground', "'minecraft:smooth_sandstone']", "'minecraft:sandstone']"],
   ['a set of its own missing', "set: 'dune:fremen_village'", "set: 'dune:arrakeen'"]
 ]
 const all = t => Object.keys(TESTS).forEach(n => { try { TESTS[n](t) } catch (e) { e.message = n + ': ' + e.message; throw e } })

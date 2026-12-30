@@ -43,7 +43,7 @@ PEOPLE = {
     'fremen': {
         'style': 'fremen_sietch', 'set': 'fremen_village', 'weights': (5, 4, 2), 'work': ['builder', 'mason', 'smith'], 'jobs': {3: ['heal']},
         'base': 'minecraft:sandstone', 'ground': 'minecraft:sand', 'rise': 16, 'min_y': -64,
-        'way': ('minecraft:packed_mud', 'dunemm:rocksand', 'minecraft:sandstone'), 'square': ('minecraft:cut_sandstone', 'dunemm:rocksand', 'minecraft:packed_mud'),
+        'way': ('minecraft:packed_mud', 'minecraft:packed_mud', 'minecraft:smooth_sandstone'), 'square': ('minecraft:cut_sandstone', 'dunemm:rocksand', 'minecraft:packed_mud'),
         'post': 'dunemm:mesquite_fence', 'lamp': 'minecraft:lantern[hanging=false,waterlogged=false]',
         'rim': ['minecraft:barrel[facing=up,open=false]', 'minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]', 'minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]', 'minecraft:composter[level=0]']}
 }
@@ -160,6 +160,7 @@ def square(law, name, spots, streets, pool):
         for z in range(P):
             far = max(abs(x - MID), abs(z - MID))
             t.b[x, 0, z] = law['square'][1 if far in (4, 8) else 2 if (x + z) % 2 and far < 4 else 0]
+    t.b[MID, 1, MID] = 'minecraft:bell[attachment=floor,facing=north,powered=false]'; t.te[MID, 1, MID] = {'id': [8, 'minecraft:bell']}   # the heart of the village, where caravans stop
     for n, (x, z) in enumerate([(1, 1), (P - 2, 1), (1, P - 2), (P - 2, P - 2)]):
         t.b[x, 1, z] = t.b[x, 2, z] = law['post'] + '[east=false,north=false,south=false,waterlogged=false,west=false]'; t.b[x, 3, z] = law['lamp']
         dx, dz = 1 if x < MID else -1, 1 if z < MID else -1
