@@ -92,7 +92,7 @@ def needed(state):
     n, p = state['Name'], state.get('Properties', {})
     if n.startswith('structurize:') or n in ('minecraft:air', 'minecraft:cave_air'): return []
     # MineColonies' own placement handlers ask the builder nothing for these two
-    if n in ('minecolonies:blockhutbarrackstower', 'minecolonies:blockminecoloniesnamedgrave'): return []
+    if n in ('minecolonies:blockhutbarrackstower', 'minecolonies:blockminecoloniesnamedgrave', 'minecolonies:decorationcontroller'): return []   # the builder brings the controller: MineColonies counts it as a free block
     if p.get('half') == 'upper' and re.search(r'_door$|tall_|large_fern|sunflower|lilac|rose_bush|peony', n): return []
     if p.get('part') == 'head': return []
     ns, s = n.split(':')
