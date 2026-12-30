@@ -114,14 +114,24 @@ function vcoFind(s, p) {
       x: (Number(mid.minX()) + Number(mid.maxX())) >> 1, y: Number(mid.minY()), z: (Number(mid.minZ()) + Number(mid.maxZ())) >> 1 })
   }
 }
-// The huts and the furniture in the box: { huts: [tile], things: [[state, pos]], whole }. whole: every chunk was there to read
+// MineColonies reads each chunk it claims, and waits for it if it is not there: a second or more without a tick. Nothing is
+// founded before the land around is loaded: 4 chunks around the hall (initialColonySize), 3 around a watchtower, 2 around the others
+function vcoLand(level, x, z, r) {
+  for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (vcoChunk(level, (x >> 4) + i, (z >> 4) + j) == null) return false
+  return true
+}
+const vcoReach = tile => (vcoHall(tile) ? 4 : String(tile.getBlockState().getBlock().getDescriptionId()).indexOf('guardtower') >= 0 ? 3 : 2)
+// The huts and the furniture in the box: { huts: [tile], things: [[state, pos]], whole }. whole: everything was there to read
 function vcoSurvey(level, box) {
   const Hut = Java.loadClass('com.minecolonies.core.tileentities.TileEntityColonyBuilding'), out = { huts: [], things: [], whole: true }
   for (let x = box[0] >> 4; x <= box[2] >> 4; x++) for (let z = box[1] >> 4; z <= box[3] >> 4; z++) {
     let chunk = vcoChunk(level, x, z)
     if (chunk == null) { out.whole = false; continue }
     chunk.getBlockEntities().forEach((pos, tile) => {
-      if (tile instanceof Hut) out.huts.push(tile)
+      if (tile instanceof Hut) {
+        if (vcoLand(level, Number(pos.getX()), Number(pos.getZ()), vcoReach(tile))) out.huts.push(tile)
+        else out.whole = false
+      }
       else out.things.push([tile.getBlockState(), pos])
     })
   }
@@ -133,7 +143,7 @@ const vcoHall = tile => String(tile.getBlockState().getBlock().getDescriptionId(
 function vcoSaveData(level) { return Java.loadClass('com.minecolonies.api.colony.savedata.IServerColonySaveData').getOrComputeSaveData(level) }
 function vcoPlan(s, q) {
   const law = VCO_PEOPLES[vcoKind(q.k).h], level = q.level, seen = vcoSurvey(level, q.box), hall = seen.huts.find(vcoHall)
-  if (!hall) return null   // its chunk is not loaded yet: at a later look
+  if (!hall) return null   // the land around it is not loaded yet: at a later look
   const all = vcoLoad(s)
   if (!vcoRoom(all)) return []
   const e = { x: q.x, y: q.y, z: q.z, box: q.box }
