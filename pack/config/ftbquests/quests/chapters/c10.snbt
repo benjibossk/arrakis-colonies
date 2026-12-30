@@ -24,7 +24,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["341A8F633D394AB8", "2837C0A74761E1D4"]
+			dependencies: ["341A8F633D394AB8", "2837C0A74761E1D4", "06AE3A6C105D9507"]
 			id: "13B9F517DDED0EBA"
 			rewards: [
 				{ count: 128, id: "0196D350F2CEAB67", item: { count: 1, id: "dune:solari" }, type: "item" }
@@ -35,6 +35,20 @@
 			]
 			x: 2.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["06B8CC66C6FD9EEC", "654A7FD5B9305082", "4C803F6E0D511780", "74D7E59DA7FB289E", "22318B66A6B61D20", "39CF562036BCF985"]
+			dependency_requirement: "one_completed"
+			icon: { count: 1, id: "dune:etendard_fremen" }
+			id: "06AE3A6C105D9507"
+			rewards: [
+				{ count: 32, id: "28AADA02054479AF", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ id: "5BE9DAA794CC8D48", type: "checkmark" }
+			]
+			x: 0.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["341A8F633D394AB8"]
