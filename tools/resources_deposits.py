@@ -5,7 +5,8 @@ import json, os
 
 DATA = os.path.join(os.path.dirname(__file__), '..', 'server', 'kubejs', 'data')
 
-# presets of the mod: (depth under the surface, templates small/medium/large)
+# presets of the mod: (depth under the surface, templates small/medium/large). The mod adds `height` to the ground
+# height, so it is written negative (a positive one hangs the deposit in the air)
 COMMON = (8, {'small': 70, 'medium': 30})
 UNCOMMON = (10, {'small': 30, 'medium': 60, 'large': 10})
 
@@ -37,7 +38,7 @@ for res, ((depth, sizes), dim, biomes, icon) in DEPOSITS.items():
         'output_state': {'Name': block}}]}]})
     write(f'dune/worldgen/structure/deposit_{res}.json', {
         'type': 'create_rns:deposit', 'biomes': f'#dune:has_deposit/{res}', 'placement_strategy': 'overworld',
-        'height': {'min': depth, 'max': depth},
+        'height': {'min': -depth, 'max': -depth},
         'structures': [{'id': f'create_rns:ore_deposit_{s}', 'weight': w, 'processor': f'dune:deposit_{res}'} for s, w in sizes.items()]})
     # without a spec of its own dimension the scanner of the mod lists nothing there
     write(f'dune/create_rns/deposit_spec/{res}.json', {

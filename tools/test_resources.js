@@ -72,6 +72,7 @@ function check(defect) {
   Object.keys(files).filter(f => f.startsWith('dune/worldgen/structure/deposit_')).forEach(f => {
     const s = files[f], res = path.basename(f, '.json').slice(8), name = `dune:deposit_${res}`
     assert.strictEqual(s.type, 'create_rns:deposit')
+    assert(s.height.max < 0, `${name}: height is added to the ground height, positive hangs it in the air`)
     assert(set.includes(name), `${name} not in the set: never generated`)
     assert(listed.includes(name), `${name} not in the tag of the mod`)
     const specs = Object.entries(files).filter(([k, v]) => k.startsWith('dune/create_rns/deposit_spec/') && v.structure === name)
