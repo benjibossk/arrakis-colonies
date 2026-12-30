@@ -146,7 +146,7 @@ function without(defect) {
     run.places = g.opsPlaces(s, { x: 0, y: 0, z: 0 }, run)
     const keep = run.places.bz_keep, strand = run.places.bz_strand
     assert.deepStrictEqual([keep.x, keep.z, keep.reach, keep.rock], [900, 900, undefined, undefined], 'no rock: the old post')
-    assert(strand && gap(keep, strand) >= 119 && gap(keep, strand) <= 201, 'no rock: the old shore, ' + (strand && Math.round(gap(keep, strand))) + ' blocks')
+    assert(strand && gap(keep, strand) >= 118.5 && gap(keep, strand) <= 201.5, 'no rock: the old shore, ' + (strand && Math.round(gap(keep, strand))) + ' blocks') // 120 to 200, each axis rounded down
     assert.strictEqual(g.opsReach({ place: 'bz_keep' }, run), 40)
     g.stpTick(run)
     assert(!g.stpOnRock(keep), 'no rock: the old spots')
