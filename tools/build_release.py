@@ -133,6 +133,11 @@ def guide_jar():
     return f"dune-guide-{version}.jar", make_zip(entries)
 
 
+def world_version():
+    """The world data keeps its own number: it is published again only when the datapack changes."""
+    return read_toml(ROOT / "pack" / "mods" / "dune-world.pw.toml")["filename"][len("dune-world-"):-len(".jar")]
+
+
 def world_jar(version):
     """The Arrakis datapack wrapped as a data-only mod, so every new world has the dimensions."""
     entries = tree(ROOT / "datapacks" / "arrakis") | licences()
@@ -427,7 +432,7 @@ def main():
     third_party = {m["filename"].lower() for m in mods}
     # A data jar published as a CurseForge project (pack/mods/<slug>.pw.toml) is referenced, not built.
     published = {m["slug"] for m in mods}
-    built = [jar for slug, jar in (("dune-guide", guide_jar()), ("dune-world", world_jar(version)))
+    built = [jar for slug, jar in (("dune-guide", guide_jar()), ("dune-world", world_jar(world_version())))
              if slug not in published]
     for name, data in built + [(p.name, p.read_bytes()) for p in args.jar]:
         ids = mod_ids(data)

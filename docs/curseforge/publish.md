@@ -32,7 +32,7 @@ Once a project exists, files can be sent with `tools/upload_curseforge.py` (offi
 1. Fix what the evening found and set the version.
 2. Build the six code mods, from each of `mods-src/dune-creatures`, `dune-vehicles`, `dune-pillards`, `dune-worms`, `dune-ships` and `dune-ui`: `gradlew jar` (Java 21).
 3. Write the two data jars, from the repository root:
-   `python -c "import sys,pathlib; sys.path.insert(0,'tools'); import build_release as b; [pathlib.Path('..',n).write_bytes(d) for n,d in (b.guide_jar(), b.world_jar('0.1.0'))]"`
+   `python -c "import sys,pathlib; sys.path.insert(0,'tools'); import build_release as b; [pathlib.Path('..',n).write_bytes(d) for n,d in (b.guide_jar(), b.world_jar(b.world_version()))]"`
 4. Keep the eight jars in one folder. These exact files are uploaded and later used in the pack.
 
 ## 2. Publish our mods (issue #173)
@@ -87,6 +87,6 @@ To know before the upload: the original repository holds the full GPL-3.0 text, 
 
 1. Page: `summary.txt`, `description.md`, `logo.png`; licence GNU GPL v3; source and issues links. Replace any older Discord link still on the page with the one in `description.md`.
 2. Gallery: `banner.png` and in-game screenshots (`screenshots.md`).
-3. File: the app export, Beta, 1.21.1, NeoForge, changelog `changelogs/modpack-0.1.0.md`.
-4. On that file, "Upload Additional File": `arrakis-colonies-0.1.0-server.zip` from step 4 (upload tool: `--parent <file id>`). Its installer downloads mods itself; if moderation objects, publish without it and attach it to a GitHub release.
+3. File: the app export, Beta, 1.21.1, NeoForge, changelog `changelogs/modpack-<version>.md`.
+4. On that file, "Upload Additional File": `arrakis-colonies-<version>-server.zip` from step 4 (upload tool: `--parent <file id>`). Its installer downloads mods itself; if moderation objects, publish without it and attach it to a GitHub release.
 5. After approval: install from the CurseForge App on a clean machine, then announce.
