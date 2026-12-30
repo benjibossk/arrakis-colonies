@@ -143,6 +143,18 @@ function agonyWon(s, p) {
 }
 
 // ---------- feast of the sietch ----------
+// The changed water goes round (wiki, pages Water of Life and Sietch: the survivor makes it safe, the whole sietch drinks):
+// everyone at the feast sees for a moment what the next years hold. Made up: that guests see it too, and the words.
+function agonyVision(s, name) {
+  const era = eraLoad(s).era
+  s.scheduleInTicks(160, () => {
+    const q = s.players.find(o => String(o.username) == name)
+    if (!q || !q.isAlive()) return
+    q.potionEffects.add('minecraft:darkness', 80, 0, false, false)
+    q.tell(TR('agony.shared').color('gray'))
+    q.tell(TR('agony.vision.' + era).color('light_purple'))
+  })
+}
 function agonyFeast(s, p) {
   if (!agonyDone(p)) return
   // the first feast is owed to the survivor; a later one takes a new Water of Life, and earns no more standing
@@ -159,6 +171,7 @@ function agonyFeast(s, p) {
     q.potionEffects.add('minecraft:luck', 12000, 0, false, false)
     q.tell(TR('agony.feast', p.username).color('gold'))
     if (!again && getFaction(q) != 'harkonnen' && getFaction(q) != 'corrino') addRep(q, 5, 'feast', 'fremen')
+    agonyVision(s, String(q.username))
   })
   for (let i = 0; i < 6; i++) p.level.spawnParticles('minecraft:note', true, p.x + Math.random() * 4 - 2, p.y + 2, p.z + Math.random() * 4 - 2, 0.3, 0.3, 0.3, 3, 1)
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.note_block.didgeridoo', 'player', 2, 1)
