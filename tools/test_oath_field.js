@@ -50,6 +50,8 @@ for (const e of s.entities) {
 assert(s.blocks.some(b => b.nbt && b.nbt.LootTable), 'the chest is gone')
 
 // one site per world, clear of the seats and the veterans, none of them looking back
+const quiet = read('data/dune/worldgen/structure/oath_field.json').spawn_overrides.monster
+assert(quiet && quiet.bounding_box === 'full' && quiet.spawns.length === 0, 'monsters are born behind the dais at night')
 const set = read('data/dune/worldgen/structure_set/oath_field.json').placement
 assert.strictEqual(set.type, 'dune_creatures:one_site')
 for (const other of ['arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district']) {

@@ -143,6 +143,8 @@ def spread(sp, sep, salt, clear, ground, foot=None):
     # our own placement (mods-src/dune-creatures): the vanilla one can stay clear of a single set only, and builds on any slope
     return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [zone(k, n) for k, n in clear.items()]} if clear else {}),
             'ground': level(ground, foot)}
+# Open ground too wide to light: no monster is born there at night.
+QUIET = {'oath_field'}
 for name, tpl, biomes, adapt in S:
     if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
@@ -157,7 +159,7 @@ for name, tpl, biomes, adapt in S:
     # The places of a ring are exempt: each is unique, a refused site would leave the world without it.
     low = {'dimension_padding': {'bottom': 0, 'top': 120}} if name not in RING and name not in SEATS else {}
     w(f'worldgen/structure/{name}.json', {'type': 'minecraft:jigsaw', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures',
-        'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': REACH.get(name, (1,))[0],
+        'spawn_overrides': {'monster': {'bounding_box': 'full', 'spawns': []}} if name in QUIET else {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': REACH.get(name, (1,))[0],
         'start_height': {'absolute': GROUND.get(name, -1)}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
         'max_distance_from_center': REACH.get(name, (0, 112 if name in JOINED else 80))[1], 'use_expansion_hack': False, **low})
     if name in SITE:
