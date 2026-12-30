@@ -70,7 +70,7 @@ const DOCS = { bltSwitch: ['dune_belt', 'open'], bladeSwitch: ['dune_blade', 'op
   ixnSwitch: ['dune_ixian', 'open'], lsiSwitch: ['dune_lsi', 'open'], mprSwitch: ['dune_mpr', 'open'], netSwitch: ['dune_network', 'open'],
   rlSwitch: ['dune_rockline', 'open'], slsSwitch: ['dune_salusa', 'open'], slhSwitch: ['dune_slh', 'open'], seaSwitch: ['dune_sea', 'open'],
   sfSwitch: ['dune_sietchfarm', 'open'], fallSwitch: ['dune_fall', 'on'], rakisSwitch: ['dune_fall', 'ron'], trlOps: ['dune_trail', 'on'] }
-const KEYS = { lneSwitch: 'dune_lne_on', supSwitch: 'dune_supply', chzGate: 'dune_chz_open' }
+const KEYS = { lneSwitch: 'dune_lne_on', apuSwitch: 'dune_appuis', supSwitch: 'dune_supply', chzGate: 'dune_chz_open' }
 function world(data, group, eng, broken) {
   const w = { data: data || {}, group: Object.assign({ online: 1, oath: '', colony: 0, travel: 0, mission: 0, era: 1 }, group), told: [], log: [], tick: null, cmd: {}, calls: [] }
   const text = (k, a) => ({ k, color: () => ({ k }) })
