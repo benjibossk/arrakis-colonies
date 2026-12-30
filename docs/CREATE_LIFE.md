@@ -66,11 +66,13 @@ The books give the frame. Pardot Kynes planted in an order: poverty grass, then 
 | --- | --- | --- | --- | --- | --- |
 | Biomass line, **built** | Press plants into pellets, burn them instead of coal | It is the fuel of the workshop | Easy | one line / one builds, one plants | 0.5 to 1.75 |
 | Fertiliser line, **built** | Mix biomass, bone and poverty grass | Trees and crops under glass grow faster | Medium | same | 0.5 to 1.25 |
-| Sealed sietch farm, **idea** | Harvester on a bearing over farm sand, water from windtraps, dew collectors at the edge | Bread, dates and cotton for the colony, the army and the villages | Medium | small ring / two floors | 1 to 2.5, once |
+| Sealed sietch farm, **built** | A harvester or plough on a contraption over a covered field, bread and fertiliser sent in a parcel to the naib, water taken from the common cistern | The tribe eats 16 rations a game day; thanks after 3, 7 and 14 fed days | Medium | small ring / four hands on one farm | 1 to 2.5 to build, then 0.1 per fed day |
 | Order of Kynes, **idea** | Fix a dune, then plant each step; a step opens only when the last one lives | Each new dune gives a different crop | Medium | one dune / one each | 1 to 2, then new dunes only |
 | Caladan fields, **idea** | Rice in water, fish, wine; shipped to Arrakis as parcels | Goods Arrakis cannot grow | Easy | | 0.5 to 1.5 |
 | Kulon yard, **idea** | Water and feed the kulons bought from smugglers; they carry parcels | Freight where no vehicle dares to go | Easy | | 0.3 to 0.8 |
 | Spice cracking, **exists** | Harvester, carryall, refinery | See industry and freight | Hard | | counted elsewhere |
+
+**The sietch farm** (`/dune_sietchfarm`, closed until an operator types `/dune_sietchfarm on`). The game looks at the machine, not at a promise: every five seconds, a harvester or a plough that has really moved on a field within 24 blocks of the packager is worth one ration of work. A parcel is taken only when the work, the soil (one tree fertiliser for 8 rations), the water (one bucket of the cistern for 8 rations), the day (32 rations for a farm) and the store of the sietch (128) all allow it; a refused parcel stays in the hand. It pays no solaris, and nothing the sietch gives back is a ration, so there is no loop. What it does not prove: that the bread was baked from this very field.
 
 ## 4. Exploration
 
