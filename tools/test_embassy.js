@@ -6,10 +6,10 @@ const ops = src('server_scripts', 'dune_ops.js')
 const cut = head => { const i = ops.indexOf(head); assert(i >= 0, head); return ops.slice(i, ops.indexOf('\n}\n', i) + 3) }
 
 // the data: every escort of the Sisters has the lead, and her name exists everywhere
-const NAME = 'dune.era.who.e6_dortujla'
+const LEAD = 'era.who.e6_dortujla', NAME = 'dune.' + LEAD   // TO and TR put the prefix themselves
 const story = src('server_scripts', 'dune_story_s3.js').split('\n').filter(l => l.includes('people: WX_SISTER'))
 assert.strictEqual(story.length, 2)
-story.forEach(l => assert(l.includes(`lead: '${NAME}'`), l))
+story.forEach(l => assert(l.includes(`lead: '${LEAD}'`), l))
 fs.readdirSync(path.join(kube, 'assets', 'dune', 'lang')).forEach(f => {
   const t = JSON.parse(src('assets', 'dune', 'lang', f))
   ;[NAME, 'dune.op.lead', 'dune.op.lead_down'].forEach(k => assert(t[k], f + ' ' + k))
@@ -18,14 +18,14 @@ fs.readdirSync(path.join(kube, 'assets', 'dune', 'lang')).forEach(f => {
 // a small world: a keep to leave and one to reach
 let mobs, told, lost, saved
 const tagsOf = list => ({ contains: t => list.includes(t), list })
-const step = { kind: 'escort', place: 'end', from: 'start', people: 'a_soldier@bene', lead: NAME, wounded: 3, friends: 1, radius: 20 }
+const step = { kind: 'escort', place: 'end', from: 'start', people: 'a_soldier@bene', lead: LEAD, wounded: 3, friends: 1, radius: 20 }
 const run = { places: { start: { dim: 'w', x: 0, z: 0 }, end: { dim: 'w', x: 300, z: 0 } }, lost: 0, step: 0, n: 1 }
 const level = { getEntities: () => mobs.slice() }
 const s = { runCommandSilent() {}, getLevel: () => level, tell: t => told.push(t[0]) }
 let death = null, now = step
 const box = {
   Math, Object, JSON, String, console, OPS_SESSION: 'sess', OPS_SIZE: {}, OPS_WAKE: 64, opsMem: { ready: {} },
-  TO: k => ({ translate: k }), TR: function () { const a = Array.from(arguments); a.color = () => a; return a },
+  TO: k => ({ translate: 'dune.' + k }), TR: function () { const a = Array.from(arguments); a.color = () => a; return a },
   opsLook: () => ',look', opsHands: () => '', opsHigh: () => 65, opsHunt: () => false, opsRunTag: () => 'run', opsLoaded: () => true, opsOrigin: st => st.from,
   opsCmd: (_, dim, c) => {
     const m = c.match(/^summon (\S+) (\S+) (\S+) (\S+) \{Tags:\[([^\]]*)\]/), named = c.match(/CustomName:'(.*?)'/)
