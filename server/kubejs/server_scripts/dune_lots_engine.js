@@ -57,6 +57,7 @@ const LOTS = [
   // wave 3: trials and war
   { id: 'ranks', cmd: 'dune_ranks', wave: 3, open: false, when: { oath: 1, mission: 2 }, says: 'house', key: 'rnk_on', t: 's' },
   { id: 'blade', cmd: 'dune_blade', wave: 3, open: false, when: { oath: 1, mission: 3 }, says: 'house', doc: 'dune_blade', f: 'open' },
+  { id: 'heirloom', cmd: 'dune_heirloom', wave: 3, open: false, when: { oath: 1, mission: 3 }, says: 'house', key: 'hlm_on', t: 'b' },
   { id: 'lostsietch', cmd: 'dune_lostsietch', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'desert', doc: 'dune_lsi', f: 'open' },
   { id: 'siege', cmd: 'dune_siege', wave: 3, open: false, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },
   { id: 'salusa', cmd: 'dune_salusa', wave: 3, open: false, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_salusa', f: 'open' },
