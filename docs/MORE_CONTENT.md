@@ -1847,3 +1847,19 @@ Three landmarks of bare rock on the open sand, in the beds of the massifs and in
 - Art: `tools/gen_tumbleweed.py`. Test: `tools/test_tumbleweed.js` (physics run by Java).
 
 **Dry bushes.** Half of the `minecraft:dead_bush` keep the vanilla look, the others have four shapes in relief, picked and turned by position (resource files only: the block, its drops and its uses are unchanged, and existing worlds show them too). The potted bush and the item are vanilla. About 60 faces for a bush in relief, against 4 for vanilla.
+
+## The ducal signet (built, not seen in the game yet)
+
+Closed by default; an operator opens it with `/dune_signet on` and closes it with `/dune_signet off`. The charges of the guard,
+the report and the war order also need `/dune_ranks on`.
+
+Each House hands its own ring to a player who has earned it in the story. The ring goes into a ring slot. It is not drawn on
+the hand. It comes back to its owner after death, and a lost ring is replaced with `/dune_signet`: the old one no longer seals.
+
+With a sheet of paper and the ring, `/dune_signet seal guard|report|order|siege` makes a sealed order. Another player of the same
+House right-clicks it and carries it out in the name of the one who sealed it. An order is refused by its own author, by another
+House, after one game day, or once its author has left the House. `/dune_signet revoke` cancels the orders still out.
+
+Bene Gesserit rings seal siege orders only, since the Sisterhood has no ranks here.
+
+Test: `tools/test_signet.js`.
