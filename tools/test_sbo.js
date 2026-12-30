@@ -129,6 +129,7 @@ function wake(defect) {
   const born = cmds.filter(c => c.includes('summon dune_creatures'))
   assert.strictEqual(born.length, 3)
   born.forEach(c => assert(/insertion":"dune:errants\/(sbocaptain|sboforeman|suboid)"/.test(c)))
+  born.forEach(c => assert.strictEqual(c.includes('HandItems:[{},{}]'), !c.includes('sbocaptain'), 'only the captain is armed'))
   assert.deepStrictEqual(told, ['sbo.seen'], 'the place is told once')
   type('off')
   cmds.length = 0; on.tick({ server: s })
