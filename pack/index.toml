@@ -426,47 +426,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "3c459557aad16af7cef34ce71d883738131ab3f23ef4014c9402a4bf5200278f"
+hash = "2d33272f6c50109362ec45f07c55b801bc42a14540099c21c0059e159d9dcc4a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "28ce2425be67e4899517e6a3e23dcf36952c882f2e1f92dd1635e5924ac7e61f"
+hash = "247536e7e5c40c7025ac70022d73cd22f0cb060323de91a7c40602f9188232ff"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "609878cf1ceb1cd73687356d96157f4d5be0386e0afb9d54775ad2d113defbb5"
+hash = "6ba6ecc3e916840aefbc8bf1f1dc096b8170284a8559408111e8237abbb76f51"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "231fc357e2eec3ecef8ded4f9ae45fc2a2d08483d4748a61d800143d7147873d"
+hash = "95e3e6c6f9a43f42ee8483bba9d43fb4e0068e0767fa3f657ce05613dd0a3cf9"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "5111eefe1239ddc9dd89cfedd9cfdf22a987c5ecd1c7b4fde458605719fcf98a"
+hash = "10a787950bc9aecca6b2dee8cbe97c061ffc2debbe9e026fab846d944b6087b1"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "fc3f6aa8370a7bcae208a5a90e31b23a7fc1b22637c2a67663eab0388bd61ab8"
+hash = "0c597209962bb9ac8876248f2bb7978789c88bd749bd970cfb543239b548eb62"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "66d205deb529e2783bb75b60d5284486fcf1b17736905ea81e47af7c50748468"
+hash = "b8746460ef37e02b8cd22410dd54b7d9eb944e4ece7a2a75f3f84c2d4f685277"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "1b53677bd7490d021a5ace49349bdc19dcabcc1da0e5429aafec6031425ca26c"
+hash = "d23c2c2c349bc047119b7baec360ab3549fe65fd93e8ef6916456ac9128ea348"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "b579a4522914a6a6f1686b85f994141f9b4f527b8fa14e975024ff35fb496f9d"
+hash = "3ca67cec895e1446e3000b952b93dad7e405259fb441031c15714519d1c53f13"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "53128af1c769754164e09f315c42347920a3ba6a6a7f667011ae7a1eee1fe267"
+hash = "ab54141625bcf8cfaff85a0d26745a3bfa5747bba4cb62159f6b2fcb093a4234"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "1a7c832ad84302a695211bf3633dcef011a59094871782017c429b7850b7df8a"
+hash = "4cb9fac031130e6b91011b54ffe26c49cff234c3d59f0a3399fa6134998943ff"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/chz_box.json"
@@ -22495,6 +22495,14 @@ hash = "0832df3e6dd503bc9321b257f30096e82401b1be8993f0fae6694fc0cc4626d4"
 [[files]]
 file = "kubejs/server_scripts/dune_snork.js"
 hash = "ad2caab9e8986462c452f4453543b890b70931b24dcd5dbab4c2fcdc6aadc7fb"
+
+[[files]]
+file = "kubejs/server_scripts/dune_sortie.js"
+hash = "7e0e545b97845d152189b10b08d2e534aadc5ff1882816447532c8a6fee1e5d7"
+
+[[files]]
+file = "kubejs/server_scripts/dune_sortie_engine.js"
+hash = "c99ba7743a3db90856897a2f490e06368fba24dc8e345972a945c30600ffd520"
 
 [[files]]
 file = "kubejs/server_scripts/dune_spr.js"
