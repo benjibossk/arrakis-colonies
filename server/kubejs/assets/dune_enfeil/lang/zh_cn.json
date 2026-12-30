@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "正在穿透护盾：%s%%",
   "dune.enfeil.pierced": "一台穿盾器已完成任务：%s / 3",
   "dune.enfeil.case.take": "%s 带着熔石弹。掩护前进！",
-  "dune.enfeil.case.lost": "熔石弹丢失了。另一枚正在路上。",
+  "dune.enfeil.case.lost": "没有人带着熔石弹。如果携带者没有回来，30秒后会送来另一枚。",
   "dune.enfeil.case.back": "新的熔石弹在战壕里等着。",
   "dune.enfeil.case.hands": "手持熔石弹时无法战斗。",
   "dune.enfeil.arm": "启动倒数：%s",

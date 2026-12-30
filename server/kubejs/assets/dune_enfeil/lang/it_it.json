@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "Perforazione dello scudo: %s%%",
   "dune.enfeil.pierced": "Un perforatore ha finito: %s di 3",
   "dune.enfeil.case.take": "%s porta il bruciapietra. Copertura!",
-  "dune.enfeil.case.lost": "Il bruciapietra è perduto. Ne arriva un altro.",
+  "dune.enfeil.case.lost": "Nessuno porta il bruciapietra. Se chi lo portava non torna, ne arriva un altro tra 30 secondi.",
   "dune.enfeil.case.back": "Un nuovo bruciapietra aspetta nella trincea.",
   "dune.enfeil.case.hands": "Non puoi combattere con il bruciapietra in mano.",
   "dune.enfeil.arm": "Innesco: %s",

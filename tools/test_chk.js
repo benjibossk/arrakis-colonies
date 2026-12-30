@@ -38,6 +38,13 @@ const free = (x, y, z) => /(^|:)(air|short_grass|dead_bush)$|carpet$|chain$|sign
 const floor = (x, y, z) => !free(x, y, z) && !/(_fence|_wall|_pane|water)$/.test(block(x, y, z))
 const standing = (x, y, z) => free(x, y, z) && free(x, y + 1, z) && floor(x, y - 1, z)
 const G = 5, F = G + 6
+// no gap round the glass: along the wall, above and below, a pane meets a pane or a whole block
+const openPanes = at => [...T.blocks].filter(([, n]) => /_pane$/.test(n)).map(([k]) => k.split(',').map(Number)).filter(([x, y, z]) => {
+  const tight = (i, j, k) => { const n = at(x + i, y + j, z + k); return /_pane$/.test(n) || !/(^|:)air$|_(slab|stairs|wall|fence)$/.test(n) }
+  return !tight(0, 1, 0) || !tight(0, -1, 0) || !((tight(1, 0, 0) && tight(-1, 0, 0)) || (tight(0, 0, 1) && tight(0, 0, -1)))
+})
+assert.deepStrictEqual(openPanes(block), [], 'the sky shows beside a window')
+caught('a slab under a window', () => assert.deepStrictEqual(openPanes((x, y, z) => /_cut_limestone$/.test(block(x, y, z)) ? 'create:cut_limestone_slab' : block(x, y, z)), []))
 
 // walked from the forecourt, one block up or down at a time (a stair is walked on from the cell above it)
 const walked = new Set(), queue = [[32, G + 1, 76]]

@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "Piercing the shield: %s%%",
   "dune.enfeil.pierced": "A piercer has done its work: %s of 3",
   "dune.enfeil.case.take": "%s carries the stone burner. Cover them!",
-  "dune.enfeil.case.lost": "The stone burner is lost. Another one is on its way.",
+  "dune.enfeil.case.lost": "Nobody carries the stone burner. If its bearer does not come back, another arrives in 30 seconds.",
   "dune.enfeil.case.back": "A new stone burner is waiting in the trench.",
   "dune.enfeil.case.hands": "You cannot fight with the stone burner in your hands.",
   "dune.enfeil.arm": "Arming: %s",
