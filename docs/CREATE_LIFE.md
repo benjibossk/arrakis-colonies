@@ -98,8 +98,10 @@ The books give the frame. Pardot Kynes planted in an order: poverty grass, then 
 | Hold the works, **built** | Call raiders on your packager and hold two waves | Once; it teaches how to place turrets | Medium | 7 raiders alone, 4 more per extra player | 0.2 to 0.75 |
 | Wargoods, **exists** | Munition lines asked by the House war | Each front asks for other goods | Hard | | counted elsewhere |
 | Repair yard, **idea** | A deployer line puts sheets back on a damaged vehicle | After each battle | Medium | | 0.5 to 1.25 |
-| Supply under fire, **idea** | Parcels sent to a front by train or airship; the front loses a wave of guards without them | Every operation has another place | Hard | one load / convoy | 0.5 per new place |
+| Supply under fire, **built** | Parcels sent to a front by hand, train or aircraft; the front loses a wave of guards without them | Every operation has another place | Hard | one load / convoy | 0.5 per new place |
 | Diving copper set against gas, **idea** | A tank of air for the poison attacks of the assassins | Prepares a known danger | Easy | | 0.2 to 0.5 |
+
+**Supply under fire** (`/dune_supply`, closed until an operator types `/dune_supply on`). An operation of the front that holds posts can get two waves of relief guards, with its second and third waves of battle. The first asks for rations (bread and purified water), the second for arms (gunpowder and iron sheets), more with more players. The goods come in Create parcels with the address `front`: in the hand on the depot barrel, into that barrel by a machine, or dropped within 12 blocks from the air. Part of a load is accepted; a parcel with anything else, or too much, is refused and kept. A relief fills the empty places, or adds a squad, or treats the soldiers of a full army. Without its parcels that relief does not march, and the battle goes on as it does today. A player who carries such a parcel on the ground, 60 to 170 blocks from the depot, is met by three to six soldiers, at most once for each load. Trains and aircraft pass over. Each completed load gives one point of standing, no solari.
 
 ## 6. Hours, honestly
 
@@ -125,6 +127,7 @@ They work even when the works are closed. Address: the village's short name, com
 ## 8. Limits
 
 - Not yet seen in game, the buried harvester: the real speed of a drill on fused sand (computed: about 9 seconds a block at 64 turns a minute), how the wreck sits in the dune, and the sound of the worm. Tested on a model of the game only (`tools/test_buriedrig.js`).
+- Not yet seen in game, supply under fire: a train that unloads into the depot barrel, a parcel dropped from an aircraft, and how hard the ambush is. The amounts and the number of soldiers are our choice. Tested on a model of the game only (`tools/test_supply.js`).
 - Nothing here has been played yet. To see first: reading a parcel held in the hand, the height test on an Aeronautics airship (the player stands on a moving structure), and whether the raiders attack at once.
 - The defence refuses to start on Peaceful, underground, or within 110 blocks of a colony. Raiders never break blocks through our script. It is forgotten at a server restart; raiders left behind disappear.
 - `tools/test_createlife.js` proves from a snapshot of the recipes (`tools/createlife_recipes.json`) that each asked good can be made and that the five recipes make no loop that gains goods. The snapshot must be made again when Create or an add-on changes version.

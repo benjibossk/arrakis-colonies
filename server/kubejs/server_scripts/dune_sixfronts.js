@@ -414,6 +414,7 @@ function sixWave(s, st, ours) {
   frontMem.bat.wave++
   frontMem.bat.since = 0
   if (typeof wgWave == 'function') wgWave(s, st, ours)
+  if (typeof supWave == 'function') supWave(s, st, ours) // dune_supply.js
 }
 const sixBlast = (s, at) => {
   const y = frontHigh(frontLevel(s), Math.floor(at.x), Math.floor(at.z))
