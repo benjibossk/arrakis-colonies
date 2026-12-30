@@ -35,6 +35,14 @@
     "x2": 90,
     "z2": 90
    }
+  },
+  "apart": {
+   "area": [0, 0, 90, 90],
+   "from": [
+    { "set": "dune:alia_temple", "chunks": 1, "box": [0, 0, 88, 92] },
+    { "set": "dune:imperial_keep", "chunks": 1, "box": [0, 0, 85, 95] },
+    { "set": "dune:veterans_district", "chunks": 1, "box": [0, 0, 66, 83] }
+   ]
   }
  }
 }

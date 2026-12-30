@@ -11,36 +11,9 @@
   "separation": 16,
   "salt": 51071,
   "clear_of": [
-   {
-    "set": "dune:giedi_sites",
-    "chunks": 1,
-    "box": [
-     0,
-     0,
-     92,
-     92
-    ]
-   },
-   {
-    "set": "dune:giedi_outpost",
-    "chunks": 1,
-    "box": [
-     0,
-     0,
-     20,
-     20
-    ]
-   },
-   {
-    "set": "dune:giedi_tram",
-    "chunks": 1,
-    "box": [
-     0,
-     0,
-     62,
-     62
-    ]
-   }
+   { "set": "dune:giedi_sites", "chunks": 1, "box": [0, 0, 92, 92] },
+   { "set": "dune:giedi_outpost", "chunks": 1, "box": [0, 0, 20, 20] },
+   { "set": "dune:giedi_tram", "chunks": 1, "box": [0, 0, 62, 62] }
   ],
   "ground": {
    "radius": 48,
@@ -54,6 +27,15 @@
     "x2": 71,
     "z2": 129
    }
+  },
+  "apart": {
+   "area": [-23, -71, 71, 129],
+   "from": [
+    { "set": "dune:giedi_sites", "chunks": 1, "box": [0, 0, 92, 89] },
+    { "set": "dune:tleilax_lab", "chunks": 1, "box": [0, 0, 32, 27] },
+    { "set": "dune:giedi_outpost", "chunks": 1, "box": [0, 0, 20, 19] },
+    { "set": "dune:giedi_tram", "chunks": 1, "box": [0, 0, 20, 62] }
+   ]
   }
  }
 }

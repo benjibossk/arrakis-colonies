@@ -23,7 +23,21 @@
    "radius": 20,
    "max_rise": 8,
    "min_y": 40,
-   "footprint": { "width": 39, "depth": 35, "x1": 0, "z1": 0, "x2": 38, "z2": 34 }
+   "footprint": {
+    "width": 39,
+    "depth": 35,
+    "x1": 0,
+    "z1": 0,
+    "x2": 38,
+    "z2": 34
+   }
+  },
+  "apart": {
+   "area": [0, 0, 38, 34],
+   "from": [
+    { "set": "dune:kaitain_sites", "chunks": 1, "box": [0, 0, 88, 89] },
+    { "set": "dune:bks_junction", "chunks": 1, "box": [0, 0, 60, 65] }
+   ]
   }
  }
 }

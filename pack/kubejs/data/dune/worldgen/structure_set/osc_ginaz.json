@@ -31,6 +31,13 @@
     "x2": 51,
     "z2": 47
    }
+  },
+  "apart": {
+   "area": [0, 0, 54, 51],
+   "from": [
+    { "set": "dune:caladan_keep", "chunks": 1, "box": [0, 0, 70, 69] },
+    { "set": "dune:caladan_hamlet", "chunks": 1, "box": [0, 0, 44, 45] }
+   ]
   }
  }
 }

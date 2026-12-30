@@ -20,6 +20,13 @@
    "radius": 10,
    "max_rise": 7,
    "min_y": -64
+  },
+  "apart": {
+   "area": [0, 0, 20, 19],
+   "from": [
+    { "set": "dune:giedi_sites", "chunks": 1, "box": [0, 0, 92, 89] },
+    { "set": "dune:tleilax_lab", "chunks": 1, "box": [0, 0, 32, 27] }
+   ]
   }
  }
 }

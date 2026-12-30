@@ -36,6 +36,14 @@
     "x2": 39,
     "z2": 29
    }
+  },
+  "apart": {
+   "area": [0, 0, 39, 29],
+   "from": [
+    { "set": "dune:kaitain_sites", "chunks": 1, "box": [0, 0, 88, 89] },
+    { "set": "dune:bks_junction", "chunks": 1, "box": [0, 0, 60, 65] },
+    { "set": "dune:bks_ix", "chunks": 1, "box": [0, 0, 38, 34] }
+   ]
   }
  }
 }

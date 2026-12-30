@@ -132,6 +132,41 @@
     "x2": 8,
     "z2": 8
    }
+  },
+  "apart": {
+   "area": [-7, -7, 7, 8],
+   "from": [
+    { "set": "dune:alia_temple", "chunks": 1, "box": [0, 0, 88, 92] },
+    { "set": "dune:imperial_keep", "chunks": 1, "box": [0, 0, 85, 95] },
+    { "set": "dune:veterans_district", "chunks": 1, "box": [0, 0, 66, 83] },
+    { "set": "dune:oath_field", "chunks": 1, "box": [0, 0, 92, 95] },
+    { "set": "dune:imperial_hutment", "chunks": 1, "box": [0, 0, 92, 92] },
+    { "set": "dune:fremen_village", "chunks": 1, "box": [-76, -77, 90, 89] },
+    { "set": "dune:arrakis_sites", "chunks": 1, "box": [0, 0, 72, 70] },
+    { "set": "dune:fremen_ruins", "chunks": 1, "box": [0, 0, 85, 89] },
+    { "set": "dune:terraformer", "chunks": 1, "box": [0, 0, 95, 53] },
+    { "set": "dune:guild_house", "chunks": 1, "box": [0, 0, 76, 46] },
+    { "set": "dune:sietch_tabr", "chunks": 1, "box": [0, 0, 67, 82] },
+    { "set": "dune:sietch_jacurutu", "chunks": 1, "box": [0, 0, 39, 31] },
+    { "set": "dune:tleilax_lab", "chunks": 1, "box": [0, 0, 32, 27] },
+    { "set": "dune:smugglers_hollow", "chunks": 1, "box": [0, 0, 66, 53] },
+    { "set": "dune:bks_shuloch", "chunks": 1, "box": [0, 0, 39, 35] },
+    { "set": "dune:bks_goygoa", "chunks": 1, "box": [0, 0, 45, 44] },
+    { "set": "dune:bks_citadel", "chunks": 1, "box": [0, 0, 68, 60] },
+    { "set": "dune:harvester_harkonnen", "chunks": 1, "box": [0, 0, 34, 52] },
+    { "set": "dune:harvester_smugglers", "chunks": 1, "box": [0, 0, 26, 52] },
+    { "set": "dune:harvester_wreck", "chunks": 1, "box": [0, 0, 16, 10] },
+    { "set": "dune:thopter_landing", "chunks": 1, "box": [0, 0, 56, 47] },
+    { "set": "dune:carryall_drop", "chunks": 1, "box": [0, 0, 54, 60] },
+    { "set": "dune:crashed_ornithopter", "chunks": 1, "box": [0, 0, 34, 44] },
+    { "set": "dune:onn_square", "chunks": 1, "box": [0, 0, 46, 79] },
+    { "set": "dune:osc_wood", "chunks": 1, "box": [0, 0, 63, 61] },
+    { "set": "dune:sietch_cistern", "chunks": 1, "box": [0, 0, 30, 33] },
+    { "set": "dune:qanat_ring", "chunks": 1, "box": [0, 0, 25, 25] },
+    { "set": "dune:no_chamber", "chunks": 1, "box": [0, 0, 19, 19] },
+    { "set": "dune:rbr_bridge", "chunks": 1, "box": [0, 0, 48, 70] },
+    { "set": "dune:troop_carrier", "chunks": 1, "box": [0, 0, 26, 28] }
+   ]
   }
  }
 }

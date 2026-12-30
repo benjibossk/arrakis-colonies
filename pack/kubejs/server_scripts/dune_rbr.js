@@ -92,16 +92,22 @@ function rbrFalls(s, en) {
   return en.getTags().contains('rbr_fall') && rbrRead(s).phase == 'falling'
 }
 
-function rbrClear(s, site) {
-  rbrNear(s, site).forEach(p => {
-    let to = rbrAside(site, Math.floor(p.x), Math.floor(p.y), Math.floor(p.z))
-    if (!to) return
-    let w = rbrWorld(site, to[0], RBR_DECK, to[1])
-    p.fallDistance = 0
-    p.teleportTo(w[0] + 0.5, w[1], w[2] + 0.5)
-    s.runCommandSilent(`effect give ${p.username} minecraft:slow_falling 5 0 true`)
-  })
+function rbrSetAside(s, site, p) {
+  let to = rbrAside(site, Math.floor(p.x), Math.floor(p.y), Math.floor(p.z))
+  if (!to) return
+  let w = rbrWorld(site, to[0], RBR_DECK, to[1])
+  p.fallDistance = 0
+  p.teleportTo(w[0] + 0.5, w[1], w[2] + 0.5)
+  s.runCommandSilent(`effect give ${p.username} minecraft:slow_falling 5 0 true`)
 }
+const rbrClear = (s, site) => rbrNear(s, site).forEach(p => rbrSetAside(s, site, p))
+
+// who left the game on the span and comes back after its fall stands on the rim, not in the air
+PlayerEvents.loggedIn(e => {
+  let p = e.player, s = p.server, st = rbrRead(s)
+  if (st.phase != 'broken' || !st.site || String(p.level.dimension) != OPS_ARRAKIS) return
+  if (Math.floor(p.y) - st.site.box[1] >= RBR_SPAN.y[0]) rbrSetAside(s, st.site, p)
+})
 
 // the far end of the fall: the broken span and the rubble are put as the template has them
 function rbrEnd(s, st) {

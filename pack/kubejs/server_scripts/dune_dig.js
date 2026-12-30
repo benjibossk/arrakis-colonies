@@ -45,6 +45,13 @@ function digSave(s) { s.persistentData.putString(DIG_KEY, JSON.stringify(digData
 function digLive(data) { return data.run && data.run.phase != 'done' }
 function digArrakis(s) { return s.players.filter(p => String(p.level.dimension) === 'dune:arrakis') }
 function digJoinTeam(run, p) { const n = String(p.username); if (run.who.indexOf(n) < 0) run.who.push(n) }
+// somebody outside the team cannot decide for it, nor enter it from afar, while one of the team is here
+function digStranger(s, run, p, dim, site) {
+  if (run.who.indexOf(String(p.username)) >= 0 || !run.who.some(n => playerNamed(s, n))) return false
+  if (site && String(p.level.dimension) === dim && Math.hypot(p.x - site.x, p.z - site.z) < 64) return false
+  p.tell(TR('tr_dig.not_yours').color('gray'))
+  return true
+}
 function digTell(s, run, text) { s.players.forEach(p => { if (run.who.indexOf(String(p.username)) >= 0 || String(p.level.dimension) === 'dune:arrakis') p.tell(text) }) }
 function digName(s, key) { return TR('dig.' + digData.run.site + '.' + key) }
 
@@ -351,6 +358,7 @@ function digRoomAsk(s, data) {
 function digRoom(s, p, id) {
   let data = digLoad(s), run = data.run
   if (!digLive(data) || run.phase != 'room') { p.tell(TR('dig.not_now').color('gray')); return }
+  if (digStranger(s, run, p, 'dune:arrakis', data.site)) return
   digJoinTeam(run, p)
   run.room = id
   run.phase = 'restore'
@@ -462,6 +470,7 @@ function digCollect(s, p) {
 function digChoose(s, p, choice) {
   let data = digLoad(s), run = data.run
   if (!digLive(data)) { p.tell(TR('dig.not_now').color('gray')); return false }
+  if (digStranger(s, run, p, 'dune:arrakis', data.site)) return false
   digJoinTeam(run, p)
   if (dffIs(run)) return dffChoose(s, p, choice)
   let reward = digDecide(DIGS[run.site], run, choice)
@@ -531,6 +540,7 @@ function digSpare(run, what, p) {
 function digRecover(s, p) {
   let data = digLoad(s)
   if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); return }
+  if (digStranger(s, data.run, p, 'dune:arrakis', data.site)) return
   if (data.run.phase == 'field') { dffRecover(s, p, data); return }
   if (data.run.phase != 'dig' && data.run.phase != 'room' && data.run.phase != 'restore') return
   digJoinTeam(data.run, p)

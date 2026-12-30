@@ -21,6 +21,12 @@
     "x2": 85,
     "z2": 95
    }
+  },
+  "apart": {
+   "area": [0, 0, 85, 95],
+   "from": [
+    { "set": "dune:alia_temple", "chunks": 1, "box": [0, 0, 88, 92] }
+   ]
   }
  }
 }
