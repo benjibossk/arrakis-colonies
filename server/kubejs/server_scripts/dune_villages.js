@@ -60,10 +60,10 @@ function vilDress(s, npc, v) {
   s.runCommandSilent(`data merge entity ${npc.uuid} {CustomName:'${name}'}`)
 }
 const vilAt = (p, npc) => vilNear(vilLoad(p.server), String(p.level.dimension), npc.x, npc.z, VIL.near)
-// dune_sietch.js: the name before the words of the naib, or null for the usual one
-function vilSpeaker(p, who) {
+// dune_sietch.js, dune_lisan.js: the name before the words of the naib, or null for the usual one. near: this naib, when known
+function vilSpeaker(p, who, near) {
   if (who != 'fremen_naib' || !vilOn(p.server)) return null
-  const npc = vilNpc(p), v = npc ? vilAt(p, npc) : null, face = vilFace(v)
+  const npc = near || vilNpc(p), v = npc ? vilAt(p, npc) : null, face = vilFace(v)
   return face == 'usual' ? null : face == 'keeper' ? TR('vil.keeper') : TR('vil.naib_of', vilNaib(v))
 }
 // dune_sietch.js: before the first word of the naib, so that the village has its name, and at the end of the talk
