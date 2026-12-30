@@ -380,9 +380,22 @@ function dvButton(key, color, command) {
   o.clickEvent = { action: 'run_command', value: command }
   return o
 }
+// News nobody asked for (the dawn of the war, the words at login) is read, never answered: a line with a button opens the
+// window of dune_ui in the middle of the game. While dvQuietly runs, the buttons are left out; the player finds them again
+// with the counsellor (dune_counsel.js).
+const dvHush = { on: false }
+function dvQuietly(fn) {
+  const was = dvHush.on
+  dvHush.on = true
+  try { fn() } finally { dvHush.on = was }
+}
 // The window (dune_ui) knows a message of ours by its first text: a dash or spaces before it would leave the
 // buttons in the chat only.
 function dvTellraw(server, p, parts) {
+  if (typeof dvHush != 'undefined' && dvHush.on) {
+    parts = parts.filter(c => typeof c == 'string' || !c.clickEvent)
+    if (parts.every(c => typeof c == 'string' && /^[\s-]*$/.test(c))) return
+  }
   let from = 0
   while (from < parts.length - 1 && typeof parts[from] == 'string' && /^[\s-]*$/.test(parts[from])) from++
   server.runCommandSilent(`tellraw ${p.username} ${JSON.stringify([''].concat(parts.slice(from)))}`)

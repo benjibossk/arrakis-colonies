@@ -120,7 +120,11 @@ function eraCouncil(s, p) {
   eraMem.told = {}
   eraMem.waits = false
   s.tell(TR('era.vote.called', String(p.username)).color('gold'))
-  joueurs(s).forEach(q => { eraMem.told[String(q.username)] = true; eraCard(s, q) })
+  joueurs(s).forEach(q => {
+    eraMem.told[String(q.username)] = true
+    if (String(q.username) == String(p.username)) eraCard(s, q)
+    else dvQuietly(() => eraCard(s, q)) // dune_voyages.js: the vote waits with the counsellor
+  })
 }
 function eraChoose(s, p, question, choice) {
   const st = eraLoad(s)

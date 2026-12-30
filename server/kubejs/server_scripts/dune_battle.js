@@ -134,7 +134,6 @@ function battleMove(s, p) {
   battleStore(s, d)
   const found = battlePlace(s)
   s.tell(TR(found ? 'battle.moved' : 'battle.no_field').color('red'))
-  if (found) joueurs(s).forEach(q => dvTellraw(s, q, [dvButton('front.button.way', 'gray', '/dune_battle way')]))
 }
 
 // ---------- the guns: two blocks, placed only in air, removed only if still ours ----------

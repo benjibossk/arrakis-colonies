@@ -752,7 +752,7 @@ PlayerEvents.loggedIn(e => {
     if (!c) return
     const data = councilData(s), col = data.colonies[councilKey(c)] || councilFresh()
     if (!col.cur && councilNext(col, councilFacts(c), councilCycle(s), councilAge(s)).why) return
-    dvTellraw(s, p, [Object.assign(TO(col.cur ? 'council.resume' : 'council.call'), { color: 'gold' }), dvButton('council.button.board', 'green', '/dune_council')])
+    p.tell(TR(col.cur ? 'council.resume' : 'council.call').color('gold')) // the matter waits with the counsellor
   })
 })
 

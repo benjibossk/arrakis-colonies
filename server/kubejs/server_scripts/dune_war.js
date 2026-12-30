@@ -46,7 +46,10 @@ function warDawn(s) {
   frontDawn(s, st, front)
   if (typeof outpostDawn == 'function') outpostDawn(s, st) // dune_outpost.js
   if (typeof landsDawn == 'function') landsDawn(s, st) // dune_lands.js
-  s.players.forEach(p => warShowOrder(s, p, st))
+  s.players.forEach(p => {
+    warShowOrder(s, p, st)
+    if (getFaction(p)) p.tell(TR('csl.reach').color('dark_gray')) // dune_counsel.js
+  })
 }
 // h rules; reached = the House whose goal was reached, another one when the sisters held it
 function warCrown(s, st, h, reached) {
@@ -77,7 +80,7 @@ ServerEvents.tick(e => {
   if (s.tickCount % 20 != 0 || s.players.size() == 0) return
   const t = s.persistentData.getInt('dune_war_clock') + 1
   s.persistentData.putInt('dune_war_clock', t >= WAR_DAY ? 0 : t)
-  if (t >= WAR_DAY) warDawn(s)
+  if (t >= WAR_DAY) dvQuietly(() => warDawn(s)) // dune_voyages.js
 })
 
 // ---------- the order of the day ----------
@@ -258,10 +261,11 @@ PlayerEvents.loggedIn(e => {
   const p = e.player, s = e.server
   s.scheduleInTicks(160, () => {
     if (!playerNamed(s, p.username) || !getFaction(p)) return
-    warHonour(s, p)
-    warShowOrder(s, p, warGet(s))
-    defectOffers(s, p)
-    dvTellraw(s, p, [dvButton('war.button.map', 'aqua', '/dune_war'), ' ', warBoardButton()])
+    dvQuietly(() => { // dune_voyages.js
+      warHonour(s, p)
+      warShowOrder(s, p, warGet(s))
+    })
+    p.tell(TR('csl.reach').color('dark_gray')) // dune_counsel.js
   })
 })
 
