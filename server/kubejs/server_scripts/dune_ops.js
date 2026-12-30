@@ -907,7 +907,7 @@ EntityEvents.death(e => {
   }
   else if (tags.contains('dop_hurt') && opsLeads(run)) {
     run.lost++
-    const lead = opsNow(run).lead
+    let lead = opsNow(run).lead
     if (lead && tags.contains('dop_lead')) {
       s.tell(TR('op.lead_down', TR(lead)).color('red'))
       opsLose(s, data, true)
