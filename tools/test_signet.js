@@ -102,6 +102,8 @@ test('the story step gives the seal once, to its own House only', () => {
   b.get('sgnStory')(b.s, a, 'betrayal')
   b.get('sgnStory')(b.s, a, 'betrayal')
   assert.strictEqual(a.find('dune:signet_atreides').length, 1)
+  // every House has a seal step, and that step is one its story really has
+  Array.from(Object.keys(b.get('SGN_STORY'))).forEach(h => assert.ok(new RegExp(h + ': \\{[^}]*\\b' + b.get('SGN_STORY')[h] + ':').test(read('dune_story.js')), h))
   assert.ok(read('dune_story.js').indexOf("if (typeof sgnStory == 'function') sgnStory(s, p, key)") >= 0)
 })
 
