@@ -52,7 +52,7 @@ function boot(change) {
     const l = { dimension: dim, getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }),
       structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (at, tag) => {
         const b = w.built.find(o => 'dune:' + o.tag == tag && Math.abs(o.x - at.x) <= o.r && Math.abs(o.z - at.z) <= o.r)
-        return b ? { isValid: () => true, getChunkPos: () => ({ x: b.x >> 4, z: b.z >> 4 }), getBoundingBox: () => ({ minX: () => b.x - b.r, maxX: () => b.x + b.r, minZ: () => b.z - b.r, maxZ: () => b.z + b.r }) } : null
+        return b ? { isValid: () => true, getPieces: () => ({ get: () => ({ getRotation: () => b.turn || 'NONE' }) }), getChunkPos: () => ({ x: b.x >> 4, z: b.z >> 4 }), getBoundingBox: () => ({ minX: () => b.x - b.r, maxX: () => b.x + b.r, minY: () => 63, minZ: () => b.z - b.r, maxZ: () => b.z + b.r }) } : null
       } }) }
     return l
   }
@@ -111,6 +111,7 @@ function boot(change) {
   const shared = [cut('main.js', 'TR'), cut('main.js', 'TO'), cut('main.js', 'TJ'), cut('main.js', 'soundAt'), cut('dune_voyages.js', 'dvButton'), cut('dune_voyages.js', 'dvTellraw'),
     cut('dune_createlife.js', 'clParcel'), cut('dune_createlife.js', 'clParcelTake'), read('dune_createlife_engine.js')]
   shared.concat([/^const sietchGuest = .*$/m.exec(read('dune_sietch.js'))[0]])
+    .concat([cut('dune_storyplaces.js', 'stpAt')])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => vm.runInContext(t, ctx))
   // in the order KubeJS reads them
   ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
@@ -555,6 +556,22 @@ test('the knife', b => {
   t.run(q, 'dune_village claim'); assert.strictEqual(t.duels[q.uuid].key, 'overseer_champ'); q.z = 14; t.foe(q).hp = 9; t.tick()
   assert(t.heard(q, 'vil.harkonnen.won.champ')); assert.strictEqual(t.v().chief, q.uuid); assert(!q.got['dune:solari'], 'the prize twice')
 })
+test('the overseer of a factory stands inside its gate', b => {
+  ;[['NONE', 0, 4], ['CLOCKWISE_90', -4, 0], ['CLOCKWISE_180', 0, -4], ['COUNTERCLOCKWISE_90', 4, 0]].forEach(([turn, x, z]) => {
+    const t = boot(b); t.player('Ann', { level: t.world(SOOT), house: 'harkonnen', x: 20, z: -20 }); t.open()
+    t.w.built.push({ tag: 'giedi_factory', x: 0, z: 0, r: 31, turn }); t.tick(400)
+    const boss = t.w.entities.find(e => e.tags.contains('dune_npc_giedi_overseer'))
+    assert(boss, 'nobody'); assert.deepEqual([boss.x, boss.y, boss.z], [x + 0.5, 64, z + 0.5], turn)
+  })
+})
+test('a proof is worth nothing against the next overseer', b => {
+  const t = works(b), { p } = t, q = t.player('Bob', { level: t.world(SOOT), house: 'harkonnen', x: 500 }); t.known(p, 80); prove(t, p)
+  const v = JSON.parse(JSON.stringify(t.v())), same = JSON.parse(JSON.stringify(v))
+  assert(t.vilCase(v, p.uuid)); t.vilWin(v, q.uuid, 'Bob', false, 3); assert(!t.vilCase(v, p.uuid)); t.vilLeave(v); assert(!t.vilCase(v, p.uuid), 'an old proof against the heir')
+  t.vilOpen(v, p.uuid, 9); assert(t.vilCase(v, p.uuid))
+  t.vilWin(same, q.uuid, 'Bob', true, 3); t.vilOpen(same, p.uuid, 4); assert(t.vilCase(same, p.uuid)); t.vilLeave(same); assert(!t.vilCase(same, p.uuid))
+  t.vilWin(same, q.uuid, 'Bob', true, 20); assert(!t.vilCase(same, p.uuid), 'the same chief back in the chair')
+})
 test('a wrong shift', b => {
   const t = works(b), { p } = t; t.known(p, 80); t.run(p, 'dune_village claim')
   t.run(p, 'dune_village name 9'); assert(t.vilCase(t.v(), p.uuid), 'a shift that does not exist')
@@ -648,7 +665,10 @@ const defects = [
   [H, "|| by.indexOf(who) >= 0) return null", ") return null", 'one fisher tells everything'],
   [H, "  m.t = day\n  return vilLose", "  return vilLose", 'a guess every minute'],
   [H, "  delete m.q\n", '', 'the affair goes on after a wrong name'],
-  [H, "return q && q.o == (v.chief || '') ? q : null", 'return q || null', 'an old affair is worth a village'],
+  [H, "return q && q.o == vilHead(v) ? q : null", 'return q || null', 'an old affair is worth a village'],
+  [H, "v.turn ? '#' + v.turn : ''", "''", 'an old proof against the heir'],
+  [H, "v.chief + '@' + v.took", 'v.chief', 'an old proof against a chief who came back'],
+  [H, 'spots: { giedi_factory: [31, 1, 35] },', '', 'the overseer beside the first visitor'],
   [P, "if (n - 1 != vilThief(q)) {", 'if (false) {', 'any name is right'],
   [P, "if (q.s != 'seal') return atrCard(s, p, h, q)", '', 'a village without the word of the Duke'],
   [P, "  if (vilMissed[at.k] < 2) return\n", '', 'a second steward while the chunk loads'],

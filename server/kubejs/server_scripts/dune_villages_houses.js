@@ -20,6 +20,7 @@ const VIL_HOUSES = {
   harkonnen: {
     npc: 'dune_npc_giedi_overseer', hand: 'overseer', preset: 'giedi_overseer', dim: 'dune:giedi_prime', folk: 'worker', guard: 'harkonnen/knight',
     places: ['giedi_factory', 'seat_harkonnen_giedi_prime_1', 'seat_harkonnen_giedi_prime_2', 'seat_harkonnen_giedi_prime_3'],
+    spots: { giedi_factory: [31, 1, 35] },   // where the structure has no marker: a clear floor of the template, inside the gate
     officer: 'dune_npc_harkonnen_officer', foes: ['atreides', 'fremen'], eras: [1, 1], sleeps: true, rep: 'harkonnen', rumours: 4, champ: 'overseer_champ',
     prey: 'brigands',   // the only kills that count here: nobody is praised for killing the soldiers of the House
     look: { naib: 'dune:harkonnen/aristocrat', keeper: 'dune:harkonnen/mechanist' },
@@ -53,14 +54,16 @@ function vilWord(v, key) {
 const vilAwake = (v, era) => !vilLaw(v).sleeps || (era >= vilLaw(v).eras[0] && era <= vilLaw(v).eras[1])
 
 // ---------- the affair of a claimant ----------
-// Kept with their standing: { s: step, o: the chief it was opened against, n: a number that decides the answer }.
+// Kept with their standing: { s: step, o: who led when it was opened (vilHead), n: a number that decides the answer }.
 // It is worth nothing once somebody else leads.
+// Who leads now, a player since such a day or the heir of such a rank: the same player back in the chair is another chief
+const vilHead = v => (v.chief ? v.chief + '@' + v.took : v.turn ? '#' + v.turn : '')
 function vilCase(v, id) {
   const q = v.folk[id] ? v.folk[id].q : null
-  return q && q.o == (v.chief || '') ? q : null
+  return q && q.o == vilHead(v) ? q : null
 }
 function vilOpen(v, id, day) {
-  const q = { s: 'open', o: v.chief || '', n: vilHash(v.k + id + day) }
+  const q = { s: 'open', o: vilHead(v), n: vilHash(v.k + id + day) }
   vilMan(v, id).q = q
   if (v.chief) v.tried = day
   return q

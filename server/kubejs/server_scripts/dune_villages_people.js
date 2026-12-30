@@ -28,7 +28,14 @@ function vilPlaceAt(level, x, y, z, house) {
   if (!kind) return null
   const c = found.getChunkPos(), b = found.getBoundingBox()
   const wide = Math.max(Number(b.maxX()) - Number(b.minX()), Number(b.maxZ()) - Number(b.minZ()))
-  return { k: kind + ':' + Number(c.x) + ',' + Number(c.z), r: Math.ceil(wide / 2) + 16,
+  const own = law.spots ? law.spots[kind] : null
+  let spot = null
+  if (own) {
+    let turn = String(found.getPieces().get(0).getRotation()).toLowerCase()
+    let to = stpAt({ box: [Number(b.minX()), 0, Number(b.minZ()), Number(b.maxX()), 0, Number(b.maxZ())], rot: turn.indexOf('counter') >= 0 ? 3 : turn.indexOf('180') >= 0 ? 2 : turn.indexOf('90') >= 0 ? 1 : 0 }, own[0], own[2])   // dune_storyplaces.js
+    spot = { x: to[0], y: Number(b.minY()) + own[1], z: to[1] }
+  }
+  return { spot: spot, k: kind + ':' + Number(c.x) + ',' + Number(c.z), r: Math.ceil(wide / 2) + 16,
     x: Math.floor((Number(b.minX()) + Number(b.maxX())) / 2), z: Math.floor((Number(b.minZ()) + Number(b.maxZ())) / 2) }
 }
 // Two looks in a row must miss the person: the entities of a chunk may come later than its blocks
@@ -50,7 +57,8 @@ function vilSettle(s, p, house) {
   if (vilSize(at) > 0) all.forEach(en => { if (en.tags.contains('dune_seat') == true && Math.hypot(en.x - at.x, en.z - at.z) <= at.r) marks.push(en) })
   const chair = marks.find(en => en.tags.contains('seat_chief') == true)
   if (vilSize(at) > 0 && !chair) return   // the hall is not loaded yet
-  const by = near || p, spot = chair ? { x: chair.x, y: chair.y, z: chair.z } : duelSpot(p.level, by.x, by.y, by.z, 3, had ? 0 : 1)
+  const by = at.spot || near || p, spot = chair ? { x: chair.x, y: chair.y, z: chair.z }
+    : (at.spot && duelSpot(p.level, by.x, by.y, by.z, 0, 0)) || duelSpot(p.level, by.x, by.y, by.z, 3, had ? 0 : 1)
   if (!spot) return
   const v = vilAdd(st, at.k, law.dim, spot.x, spot.y, spot.z)
   if (!v) return
@@ -131,7 +139,7 @@ function atrClaim(s, p, h) {
   if (q.s != 'seal') return atrCard(s, p, h, q)
   // the week of the claimant began with the affair: only what changed since may stop them
   if (['era', 'side', 'many', 'held'].indexOf(why) >= 0) return vilSayNo(p, v, why, who)
-  vilCrown(s, p, v.k, true, q.o ? 'retrust' : 'trust', v.chief)
+  vilCrown(s, p, v.k, true, v.chief ? 'retrust' : 'trust', v.chief)
   musicMoment(p, 'victory')
 }
 function atrCard(s, p, h, q) {
