@@ -47,7 +47,7 @@ function sboWake(s, p) {
   }
   if (held) return
   Object.keys(SBO_WHO).forEach(who => {
-    resWake(s, `${at}sbo_${who}`, 'atreides_trooper', `"sbo_npc","sbo_who_${who}"`, `{"translate":"dune.sbo.who.${who}","insertion":"dune:errants/${SBO_WHO[who]}"}`)
+    resWake(s, `${at}sbo_${who}`, 'atreides_trooper', `"sbo_npc","sbo_who_${who}"`, `{"translate":"dune.sbo.who.${who}","insertion":"dune:errants/${SBO_WHO[who]}"}`, who != 'captain')
   })
 }
 

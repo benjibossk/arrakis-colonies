@@ -72,7 +72,7 @@ function chkWake(s, p) {
   }
   if (held) return
   CHK_WHO.forEach(who => {
-    resWake(s, `${at}chk_${who}`, 'atreides_trooper', `"chk_npc","chk_who_${who}"`, `{"translate":"dune.chk.who.${who}","insertion":"dune:pnj/chk${who}"}`)
+    resWake(s, `${at}chk_${who}`, 'atreides_trooper', `"chk_npc","chk_who_${who}"`, `{"translate":"dune.chk.who.${who}","insertion":"dune:pnj/chk${who}"}`, who != 'guard')
   })
 }
 

@@ -337,12 +337,18 @@ function m3Lift(s, data, p, en) {
 
 // ---------- the card ----------
 // Where the card points: the last sign and not the end of the trail; the buggy when nobody drives it
+// a place that says where its caches may stand (spots) is pointed at there: its own point can be a forecourt far from them
+function m3Marks(at, step) {
+  if (!step.caches || !at || !at.spots || !at.spots.length) return at
+  const mid = i => Math.round(at.spots.reduce((sum, c) => sum + c[i], 0) / at.spots.length)
+  return { dim: at.dim, x: mid(0), z: mid(2) }
+}
 function m3Aim(run, step) {
   if (typeof m7Aim == 'function' && m7Is(step)) return m7Aim(run, step)
   if (typeof m8Aim == 'function' && m8Is(step)) return m8Aim(run, step)
   if (typeof m9Aim == 'function' && m9Is(step)) return m9Aim(run, step)
   if (typeof m10Aim == 'function' && m10Is(step)) return m10Aim(run, step)
-  if (step.kind != 'trail' && step.kind != 'drive') return run.places[step.place]
+  if (step.kind != 'trail' && step.kind != 'drive') return m3Marks(run.places[step.place], step)
   const st = m3State(run)
   if (!st) return run.places[step.from]
   if (step.kind == 'trail') return { dim: st.dim, x: st.last[0], z: st.last[1] }

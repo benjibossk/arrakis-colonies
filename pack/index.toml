@@ -20562,7 +20562,7 @@ hash = "b2a4c641483888bc5c543c978ed2ad534e81a9037b5f851ab358cf0e56e65633"
 
 [[files]]
 file = "kubejs/server_scripts/dune_chk.js"
-hash = "84b5d000ba7e0e348e2595a0852565a26719013221e86eadeee55d6db8b506c7"
+hash = "b64c1c097f06ff96f679b9462ba9a4d00a3f3db3cabec1054794df14a8c30037"
 
 [[files]]
 file = "kubejs/server_scripts/dune_choam.js"
@@ -21174,7 +21174,7 @@ hash = "5407ae7584793c8fcb502dba6e8bf4c2eefaf0ab062a2162adddd911a9998773"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
-hash = "b00570abc79f04bace1de9cd52b0397d3d31b2290dd800bed2df79602c780aad"
+hash = "5292d9fd3ea0392235633ff13ab08f2f54de9845d021469130cb02961b410407"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts4.js"
@@ -21346,7 +21346,7 @@ hash = "be716781dbfe0c1c7bb18c5150c1f6c37ac93b3739bac35d34917aee38f0bdf2"
 
 [[files]]
 file = "kubejs/server_scripts/dune_residents.js"
-hash = "141b9a7a52923d73984d68a2b00f89cb567e4d8c574c0ba6e4ac7084a419c07a"
+hash = "1f1a0e4325e5444a2bcc81d7278a1066d248fff40ae4d00d786e8e76837e9b1d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_roster.js"
@@ -21382,7 +21382,7 @@ hash = "2f6d46329c0cf88d9d10815a5cf5e9133b1053cf60cb36ea31cb38d92d89664c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sbo.js"
-hash = "8d9696d9d80f0001c6321a6a46e44ee2d2743c2d1128f76b051c02fa98b2b651"
+hash = "8d9e3fa4759bf04d52b77409439118cdaabe5e0dca8f00d086386cc0aaa05efd"
 
 [[files]]
 file = "kubejs/server_scripts/dune_scarab.js"
@@ -22100,7 +22100,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-ships.pw.toml"
-hash = "1dc86f39afaceda66113abcc9c2a69f7f9203a48c8629ad69e4d81e89a0d3d37"
+hash = "6b3ae986c91c3f29ad7eeac8c7a26d52a7dcd3c276a50b4f0239928c56738214"
 metafile = true
 
 [[files]]
@@ -22110,7 +22110,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-vehicles.pw.toml"
-hash = "683aa8372d78e53cc498e6a6346c0c7f898c37994a54f4fe056c3c594c357ca8"
+hash = "39e63de22222025c81ac40483af8d48233dda0060bf2248ea64ed22cb1d43a18"
 metafile = true
 
 [[files]]

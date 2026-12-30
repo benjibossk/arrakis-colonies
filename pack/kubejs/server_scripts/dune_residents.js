@@ -4,8 +4,9 @@
 const RES_NBT = 'PersistenceRequired:1b,Invulnerable:1b,DuneSide:"ours",DuneGroup:"home",DuneOrder:"hold",DunePost:[I;0,0,0]'
 
 // where: "execute at ... as @e[..." up to the tag of the marker; tags: written as in a command
-function resWake(s, where, type, tags, name) {
-  s.runCommandSilent(`${where}] at @s run summon dune_creatures:${type} ~ ~ ~ {Tags:["res_new",${tags}],${RES_NBT},CustomName:'${name}'}`)
+// bare: a soldier is made with the blade of his troop in hand, which a gardener or a clerk does not carry
+function resWake(s, where, type, tags, name, bare) {
+  s.runCommandSilent(`${where}] at @s run summon dune_creatures:${type} ~ ~ ~ {Tags:["res_new",${tags}],${RES_NBT},${bare ? 'HandItems:[{},{}],' : ''}CustomName:'${name}'}`)
   // the post is the spot where they woke: a command cannot write it in the summon
   ;['0', '1', '2'].forEach(i => s.runCommandSilent(`execute as @e[type=dune_creatures:${type},tag=res_new] store result entity @s DunePost[${i}] int 1 run data get entity @s Pos[${i}]`))
   s.runCommandSilent(`tag @e[type=dune_creatures:${type},tag=res_new] remove res_new`)
