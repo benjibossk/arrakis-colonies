@@ -4,8 +4,8 @@
 
 const SRT_KINDS = ['spice', 'beacons', 'salvage']
 const SRT_CONDS = ['sand', 'worm', 'fog']     // 'double' is added for a spice outing only
-const SRT_PAY = { 1: 30, 2: 50, 3: 80 }       // solari, to each, docs/BALANCE.md
-const SRT_PER_COND = 10
+const SRT_PAY = { 1: 20, 2: 30, 3: 45 }       // solari, to each, docs/BALANCE.md
+const SRT_PER_COND = 5
 const SRT_SPICE_SECONDS = 150                 // on the patch, for each member present
 const SRT_BEACON_HOLD = 8
 const SRT_KILLS = 4                           // raiders for each member

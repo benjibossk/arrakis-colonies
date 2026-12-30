@@ -22510,7 +22510,7 @@ hash = "7e0e545b97845d152189b10b08d2e534aadc5ff1882816447532c8a6fee1e5d7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sortie_engine.js"
-hash = "c99ba7743a3db90856897a2f490e06368fba24dc8e345972a945c30600ffd520"
+hash = "39b7112ce3422e585c7b0636819c49ee9136e05c02513b16ef30946801dab1ee"
 
 [[files]]
 file = "kubejs/server_scripts/dune_spr.js"
