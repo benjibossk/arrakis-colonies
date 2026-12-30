@@ -1,6 +1,6 @@
 ![Arrakis Colonies](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_modpack.jpg)
 
-**Arrakis Colonies is an unofficial Dune-inspired modpack for Minecraft 1.21.1 (NeoForge): survive heat, thirst and giant sandworms, swear to one of six Houses, and build a desert colony with MineColonies and Create. Solo or with friends.**
+**Arrakis Colonies is an unofficial Minecraft Dune modpack for 1.21.1 (NeoForge): survive heat, thirst and giant sandworms, swear to one of six Houses, and build a desert colony with MineColonies and Create. Solo or with friends.**
 
 **Early beta.** It was built fast and tested little. There has been no session with two real players at once and no full campaign. Please read "What has been tried" before you start.
 
