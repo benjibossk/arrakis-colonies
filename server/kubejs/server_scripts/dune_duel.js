@@ -15,6 +15,10 @@ const DUELS = {
   // the naib called out for the sietch (dune_villages.js): to the death, or in the later eras until one yields
   naib: { name: 'dune.vil.naib', color: 'gold', look: 'fremen/knight', blade: 'dune:lame_crys', hp: 70, hit: 6, armor: 6, bare: true, mercy: true },
   naib_yield: { name: 'dune.vil.naib', color: 'gold', look: 'fremen/knight', blade: 'dune:lame_crys', hp: 70, hit: 6, armor: 6, bare: true, yields: 0.15, mercy: true },
+  // the overseer of a works of Giedi Prime (dune_villages_harkonnen.js): proud and steady, or drugged by the Baron
+  overseer_yield: { name: 'dune.vil.harkonnen.overseer', color: 'red', look: 'harkonnen/aristocrat', blade: 'dune:lame_harkonnen', hp: 64, hit: 6, armor: 8, bare: true, yields: 0.15, mercy: true },
+  overseer: { name: 'dune.vil.harkonnen.overseer', color: 'red', look: 'harkonnen/aristocrat', blade: 'dune:lame_harkonnen', hp: 48, hit: 4, armor: 4, bare: true, drugged: true, mercy: true },
+  overseer_champ: { name: 'dune.vil.harkonnen.champion', color: 'red', look: 'harkonnen/knight', blade: 'dune:lame_harkonnen', hp: 64, hit: 6, armor: 8, bare: true, yields: 0.15, mercy: true },
   sietch_champ: { name: 'dune.vil.champion', color: 'gold', look: 'fremen/knight', blade: 'dune:lame_crys', hp: 70, hit: 6, armor: 6, bare: true, yields: 0.15, mercy: true },
   // the waves of the arena (dune_arena.js). drugged: the elacca drug makes him slow and deaf to pain, until half health,
   // where it shows that he was given less than the crowd was told

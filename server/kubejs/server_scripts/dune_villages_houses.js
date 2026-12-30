@@ -15,6 +15,20 @@ const VIL_HOUSES = {
     seats: ['Orsa', 'Tevin', 'Marrec', 'Calder', 'Ysolt', 'Brannoc', 'Penhal', 'Dunmor'],
     heads: ['Aldren', 'Corvane', 'Maelis', 'Tobren', 'Ysane', 'Perrow', 'Lorcan', 'Edrin'], heirs: ['Senna', 'Halvor', 'Brisen', 'Odran'],
     own: ['naib_of', 'card', 'duty', 'rules', 'price', 'claim_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4', 'won.trust', 'won.retrust']
+  },
+  // the overseer of a works on Giedi Prime: a quota, a false ledger, then the knife. Asleep once the House has fallen
+  harkonnen: {
+    npc: 'dune_npc_giedi_overseer', hand: 'overseer', preset: 'giedi_overseer', dim: 'dune:giedi_prime', folk: 'worker', guard: 'harkonnen/knight',
+    places: ['giedi_factory', 'seat_harkonnen_giedi_prime_1', 'seat_harkonnen_giedi_prime_2', 'seat_harkonnen_giedi_prime_3'],
+    officer: 'dune_npc_harkonnen_officer', foes: ['atreides', 'fremen'], eras: [1, 1], sleeps: true, rep: 'harkonnen', rumours: 4, champ: 'overseer_champ',
+    prey: 'brigands',   // the only kills that count here: nobody is praised for killing the soldiers of the House
+    look: { naib: 'dune:harkonnen/aristocrat', keeper: 'dune:harkonnen/mechanist' },
+    needs: [['create:iron_sheet', 12], ['create:andesite_alloy', 16], ['create:cogwheel', 8], ['create:shaft', 16], ['create:large_cogwheel', 6], ['create:copper_sheet', 8], ['create:fluid_pipe', 8]],
+    share: [['minecraft:iron_ingot', 8], ['create:andesite_alloy', 8]], prize: ['dune:solari', 40],
+    seats: ['Korvash', 'Harn', 'Drevik', 'Ulmok', 'Skarn', 'Vostek', 'Brannik', 'Tolgar'],
+    heads: ['Drasko', 'Morvan', 'Veska', 'Gorun', 'Tarkh', 'Ilvek'], heirs: ['Radek', 'Sorva', 'Kelm', 'Yurga'],
+    own: ['naib_of', 'keeper', 'card', 'need', 'duty', 'rules', 'rules_champ', 'price', 'claim_button', 'retake_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4',
+      'won.yield', 'won.death', 'won.champ', 'witness', 'witness_champ']
   }
 }
 // kind of a place (its structure, or the word for a person placed by hand) -> House
@@ -59,6 +73,15 @@ function vilWrong(v, id, day) {
   return vilLose(v, id)
 }
 
+// Giedi Prime: four shifts, what each made, sent and scrapped. One line does not add up, and its overseer sells the rest
+function vilLedger(q) {
+  const out = [], bad = q.n % 4
+  for (let i = 0; i < 4; i++) {
+    let made = 120 + (q.n * (i + 3)) % 83, lost = 5 + (q.n + i * 7) % 19
+    out.push({ made: made, lost: lost, sent: made - lost - (i == bad ? 6 + q.n % 9 : 0) })
+  }
+  return out
+}
 // Caladan: fish vanish from the stores. Three people could do it, and two traits tell them apart
 const VIL_SUSPECTS = [{ boat: true, night: true }, { boat: false, night: true }, { boat: false, night: false }]
 const vilThief = q => q.n % VIL_SUSPECTS.length

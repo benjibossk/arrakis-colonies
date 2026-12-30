@@ -63,7 +63,7 @@ function boot(change) {
     runCommandSilent: cmd => {
       w.ran.push(cmd)
       let m = /summon (\S+) (\S+) (\S+) (\S+) \{.*Tags:\[([^\]]*)\].*Health:(\d+)f/.exec(cmd)
-      if (m) w.entities.push(Object.assign(entity({ type: m[1], x: +m[2], y: +m[3], z: +m[4], hp: +m[6], max: +m[6], tags: tags(m[5].replace(/"/g, '').split(',')) }), { level }))
+      if (m) w.entities.push(Object.assign(entity({ type: m[1], x: +m[2], y: +m[3], z: +m[4], hp: +m[6], max: +m[6], tags: tags(m[5].replace(/"/g, '').split(',')) }), { level: world((/^execute in (\S+) /.exec(cmd) || [])[1] || OPS) }))
       m = /^execute in (\S+) run easy_npc preset import data dune_peuples:(\S+) (\S+) (\S+) (\S+)$/.exec(cmd)
       if (m) {
         const preset = fs.readFileSync(path.join(DIR, '../data/dune_peuples', m[2]), 'utf8'), tag = /"(dune_npc_[a-z_]+)"/.exec(preset)
@@ -113,9 +113,9 @@ function boot(change) {
   shared.concat([/^const sietchGuest = .*$/m.exec(read('dune_sietch.js'))[0]])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => vm.runInContext(t, ctx))
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_people.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
+  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
-    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear })`, ctx)
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -464,7 +464,7 @@ test('the affair of Caladan', b => {
 })
 test('a wrong name on Caladan', b => {
   const t = hamlet(b), { p } = t; t.known(p, 80)
-  const n = solve(t); t.run(p, 'dune_village name ' + ((n + 1) % 3 + 1)); assert(t.heard(p, 'vil.atreides.cost'))
+  const n = solve(t); t.run(p, 'dune_village name ' + ((n + 1) % 3 + 1)); assert(t.heard(p, 'vil.v.cost'))
   assert.strictEqual(t.v().folk[p.uuid].p, 70); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.rest'))
   t.w.time += 3 * 24000; t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.atreides.open'))
 })
@@ -501,14 +501,90 @@ test('a seat and its people', b => {
   t.run(p, 'dune_village share'); assert.strictEqual(p.got['minecraft:cooked_cod'], 24, 'a capital gives three times the share')
 })
 
+// ---------- Giedi Prime ----------
+const SOOT = 'dune:giedi_prime'
+// a seat of the House: its overseer, its worker, and the clear floor of the duels
+function works(b, over) {
+  const t = boot(b), p = t.player('Ann', Object.assign({ level: t.world(SOOT), house: 'harkonnen', z: -7 }, over)); t.open()
+  t.w.built.push({ tag: 'seat_harkonnen_giedi_prime_1', x: 0, z: 0, r: 23 })
+  ;[['seat_chief', 1, -9], ['seat_folk', 8, 4], ['seat_duel', 0, 14]].forEach(([kind, x, z]) => t.put('minecraft:marker', ['dune_seat', kind], x, z, SOOT))
+  t.tick(400)
+  t.boss = () => t.w.entities.find(e => e.tags.contains('dune_npc_giedi_overseer'))
+  return Object.assign(t, { p, v: () => t.list().find(v => t.vilHouse(v) == 'harkonnen') })
+}
+const odd = (t, p) => t.vilLedger(t.vilCase(t.v(), p.uuid)).findIndex(l => l.made != l.sent + l.lost) + 1
+const prove = (t, p) => { t.run(p, 'dune_village claim'); t.run(p, 'dune_village name ' + odd(t, p)) }
+test('the ledger', () => {
+  const t = boot(), at = new Set()
+  for (let n = 0; n < 5000; n++) {
+    const lines = t.vilLedger({ n }), bad = lines.filter(l => l.made != l.sent + l.lost)
+    assert.strictEqual(lines.length, 4); assert.strictEqual(bad.length, 1, 'false lines for ' + n); assert(lines.every(l => l.sent > 0 && l.lost > 0 && l.sent < l.made))
+    at.add(lines.indexOf(bad[0]))
+  }
+  assert.strictEqual(at.size, 4)
+})
+test('the overseer of Giedi Prime', b => {
+  const t = works(b), { p } = t
+  assert(t.boss()); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_seat_folk')).length, 1, 'no worker')
+  t.touch(p, t.boss()); assert(t.heard(p, 'vil.harkonnen.greet.0')); assert.strictEqual(t.boss().customName.style.insertion, 'dune:harkonnen/aristocrat')
+  p.z = -7; t.run(p, 'dune_village'); assert(t.heard(p, 'vil.harkonnen.need'))
+  ;['atreides', 'fremen'].forEach(h => { p.house = h; t.touch(p, t.boss()); assert(t.heard(p, 'vil.v.side'), h) })
+})
+test('only brigands count on Giedi Prime', b => {
+  const t = works(b), { p } = t; t.known(p, 20)
+  t.slay(t.entity({ type: 'dune_creatures:harkonnen_trooper', level: t.world(SOOT) }), p); assert.strictEqual(t.v().folk[p.uuid].p, 20)
+  t.slay(t.entity({ type: 'dune_creatures:brigand', level: t.world(SOOT) }), p); assert(t.v().folk[p.uuid].p > 20)
+})
+test('the knife', b => {
+  const t = works(b), { p } = t, q = t.player('Bob', { level: t.world(SOOT), house: 'harkonnen', x: 5, z: -7 })
+  t.known(p, 30); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.own'))
+  t.known(p, 80); assert(t.button(p, 'vil.harkonnen.claim_button')); t.run(p, 'dune_village claim')
+  assert(t.heard(p, 'vil.harkonnen.open')); assert(t.heard(p, 'vil.harkonnen.line')); assert(!t.foe(p), 'the knife before the ledger')
+  const old = t.vilNaib(t.v()); t.run(p, 'dune_village name ' + odd(t, p)); assert(t.heard(p, 'vil.harkonnen.right')); assert(t.button(p, 'vil.harkonnen.knife_button')); assert(!t.foe(p))
+  p.z = -7; q.said.length = 0; t.run(p, 'dune_village claim')
+  const d = t.duels[p.uuid]; assert.strictEqual(d.key, 'overseer_yield'); assert(t.heard(q, 'vil.harkonnen.witness'))
+  assert.deepEqual([d.x, d.z], [0, 14], 'not on the floor of the duels'); assert.deepEqual(Array.from(d.last), [0, 64, 14])
+  // a defeat: spared, and the proof is still worth something after the rest
+  t.fell(p); t.tick(); assert(p.hp > 0); assert.strictEqual(t.v().folk[p.uuid].p, 70); p.x = 0; p.z = -7
+  t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.rest')); assert(!t.foe(p))
+  t.w.time += 3 * 24000; t.run(p, 'dune_village claim'); assert.strictEqual(t.duels[p.uuid].key, 'overseer_yield', 'the proof was lost'); p.z = 14
+  t.foe(p).hp = 9; t.tick(); assert(t.heard(p, 'vil.harkonnen.won.yield')); assert.strictEqual(t.v().chief, p.uuid); assert.strictEqual(t.v().lives, true); assert.strictEqual(t.vilNaib(t.v()), old)
+  assert.strictEqual(p.got['dune:solari'], 40); assert.strictEqual(p.repTo, 'harkonnen')
+  // the next one meets the hired blade, not a ledger
+  q.z = -7; t.known(q, 80); t.w.time += 7 * 24000; t.run(q, 'dune_village'); assert(t.button(q, 'vil.harkonnen.retake_button')); assert(t.heard(q, 'vil.harkonnen.rules_champ')); assert(t.heard(q, 'vil.price'))
+  t.run(q, 'dune_village claim'); assert.strictEqual(t.duels[q.uuid].key, 'overseer_champ'); q.z = 14; t.foe(q).hp = 9; t.tick()
+  assert(t.heard(q, 'vil.harkonnen.won.champ')); assert.strictEqual(t.v().chief, q.uuid); assert(!q.got['dune:solari'], 'the prize twice')
+})
+test('a wrong shift', b => {
+  const t = works(b), { p } = t; t.known(p, 80); t.run(p, 'dune_village claim')
+  t.run(p, 'dune_village name 9'); assert(t.vilCase(t.v(), p.uuid), 'a shift that does not exist')
+  t.run(p, 'dune_village name ' + (odd(t, p) % 4 + 1)); assert(t.heard(p, 'vil.harkonnen.wrong')); assert(t.heard(p, 'vil.v.cost'))
+  assert.strictEqual(t.v().folk[p.uuid].p, 70); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.rest'))
+})
+test('the word of the Baron', b => {
+  const t = works(b), { p } = t, officer = t.put('easy_npc:humanoid', ['dune_npc_harkonnen_officer'], 600, 0, SOOT); t.known(p, 80)
+  t.touch(p, officer); assert(!t.heard(p, 'vil.harkonnen.offer'), 'an offer without a ledger')
+  prove(t, p); t.run(p, 'dune_village sell'); assert(t.heard(p, 'vil.harkonnen.no.officer')); assert.strictEqual(t.vilCase(t.v(), p.uuid).s, 'proof')
+  p.x = 602; t.touch(p, officer); assert(t.heard(p, 'vil.harkonnen.offer')); assert(t.button(p, 'vil.harkonnen.sell_button'))
+  t.w.era = 2; t.touch(p, officer); assert(!t.heard(p, 'vil.harkonnen.offer')); t.w.era = 1
+  t.run(p, 'dune_village sell'); assert(t.heard(p, 'vil.harkonnen.sold')); t.touch(p, officer); assert(!t.heard(p, 'vil.harkonnen.offer'), 'the ledger is sold twice')
+  p.x = 0; p.z = -7; t.run(p, 'dune_village'); assert(t.button(p, 'vil.harkonnen.end_button')); t.run(p, 'dune_village claim'); assert.strictEqual(t.duels[p.uuid].key, 'overseer')
+  p.z = 14; t.slay(t.foe(p), p); t.tick(); assert(t.heard(p, 'vil.harkonnen.won.death')); assert(!t.v().lives)
+  p.z = -7; t.touch(p, t.boss()); assert(p.said[0].toString().startsWith(EN['dune.vil.harkonnen.keeper']), 'the dead overseer speaks')
+})
+test('the House has fallen', b => {
+  const t = works(b), { p } = t; t.known(p, 80); t.w.era = 2; t.run(p, 'dune_village claim'); assert(!t.vilCase(t.v(), p.uuid)); assert(!t.foe(p))
+})
+
 // ---------- texts ----------
 function checkTexts() {
-  const code = read('dune_villages.js') + read('dune_villages_people.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
+  const code = read('dune_villages.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
   const keys = Object.keys(EN).filter(k => k.startsWith('dune.vil.')).concat('dune.why.village')
   const seen = new Set(['dune.why.village']), add = k => seen.add('dune.vil.' + k), t = boot()
   for (const m of code.matchAll(/["'](?:dune\.)?(vil\.[a-z0-9_.]+)["']/g)) if (!m[1].endsWith('.')) seen.add('dune.' + m[1])
   for (const m of code.matchAll(/vil(?:No\(p,|Say\(v,|Say\(h\.v,|Word\(v,|Word\(h\.v,) '([a-z._]+)'/g)) if (!m[1].endsWith('.')) add(m[1])
   for (const m of code.matchAll(/atrTell\(p, (?:h\.)?v, '([a-z]+)'/g)) add('atreides.' + m[1])
+  for (const m of code.matchAll(/hakTell\(p, v, '([a-z]+)'/g)) add('harkonnen.' + m[1])
   ;['naib_of', 'share_first', 'share_done', 'not_chief', 'retake_button', 'claim_button', 'leave_button', 'rules_champ', 'rules_yield', 'rules'].forEach(add)
   ;['place', 'era', 'busy', 'rest', 'safe', 'week', 'suit', 'held'].forEach(k => add('no.' + k))
   ;['death', 'yield', 'oath', 'champ'].forEach(k => add('won.' + k))
@@ -537,7 +613,7 @@ tests.forEach(([name, f]) => { try { f() } catch (err) { err.message = name + ':
 checkTexts()
 
 // ---------- defects: each one must be seen ----------
-const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js'
+const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js', K = 'dune_villages_harkonnen.js'
 const defects = [
   [G, "getString('vil_on')) == '1'", "getString('vil_on')) != '0'", 'open by default'],
   [R, 'if (vilGave(v, id, day)) return false', '', 'gifts without end'],
@@ -563,7 +639,7 @@ const defects = [
   [R, "  if (v.chief) v.tried = day\n", '', 'attempts without end against a chief'],
   [R, "if (vilNum(who.led) >= VIL.led) return 'many'", '', 'villages without end'],
   [G, " + now.length", '', 'a running challenge is not counted'],
-  [R, "v.chief ? 'sietch_champ'", "false ? 'sietch_champ'", 'the naib dies again'],
+  [R, "v.chief ? vilLaw(v).champ", "false ? vilLaw(v).champ", 'the naib dies again'],
   [G, "  if (gone && !there) vilTell(st, gone, String(p.username), k)\n", '', 'an absent chief is not told'],
   [G, "vilRuled = true; vilRules(s.persistentData.getString(VIL_OWN))", 'vilRuled = true', 'the numbers are forgotten'],
   [G, " && box.goods[need[0]] < n) return", ' && false) return', 'one shaft in a parcel is enough'],
@@ -580,7 +656,17 @@ const defects = [
   [P, "  if (had) return\n  marks", '  marks', 'guards without end'],
   [P, "if (vilSize(at) > 0 && !chair) return", '', 'the steward in the street'],
   [P, "if (!v || !vilGuest(p, v)) return\n", '', 'the officer speaks to everybody'],
-  [G, "let big = Math.max(1, vilSize(h.v))", 'let big = 1', 'a capital is worth a village']
+  [G, "let big = Math.max(1, vilSize(h.v))", 'let big = 1', 'a capital is worth a village'],
+  [H, "(i == bad ? 6 + q.n % 9 : 0)", '0', 'a ledger without a false line'],
+  [K, "    let cost = vilWrong(v, String(p.uuid), vilDay(s))\n", '    let cost = 0\n', 'a wrong shift costs nothing'],
+  [K, "q.s = 'proof'", "q.s = 'seal'", 'the overseer drugged without the Baron'],
+  [K, "vilFight(s, p, h, 'overseer_yield', 'yield')", "vilFight(s, p, h, 'overseer_yield', 'death')", 'the overseer who yields is dead'],
+  [K, "vilFight(s, p, h, 'overseer', 'death')", "vilFight(s, p, h, 'overseer', 'yield')", 'the dead overseer keeps the books'],
+  [K, "  if (!by) return vilNo(p, 'harkonnen.no.officer')\n", '', 'the ledger is sold from anywhere'],
+  [K, " || !vilAwake({ k: 'overseer:' }, vilEra(s))", '', 'the officer still writes to a dead Baron'],
+  [G, "(vilLaw(v).prey == 'brigands' && !BRIGANDS.includes(id)) || ", '', 'praised for killing the soldiers of the House'],
+  [G, "  if (ring) duels[id].last = [ring.x, ring.y, ring.z]", '', 'the claimant is brought back outside the ring'],
+  [R, "vilLaw(v).champ || 'sietch_champ'", "'sietch_champ'", 'a Fremen fights for the Harkonnens']
 ]
 let missed = []
 defects.forEach(([file, from, to, name]) => {

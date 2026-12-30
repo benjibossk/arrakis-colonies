@@ -151,7 +151,7 @@ const vilLeft = (v, who, why) => (why == 'safe' ? vilWait(v.took, VIL.safe, who.
 const vilLed = (st, team, k, era) => st.list.filter(v => v.k != k && !!v.chief && team.indexOf(v.chief) >= 0 && vilAwake(v, era)).length
 // The duel: to the death, or until one yields in the later eras. A chief who is a player is never fought in person:
 // the champion of the sietch stands for them, and yields
-const vilDuel = (v, era) => (v.chief ? 'sietch_champ' : era >= 2 ? 'naib_yield' : 'naib')
+const vilDuel = (v, era) => (v.chief ? vilLaw(v).champ || 'sietch_champ' : era >= 2 ? 'naib_yield' : 'naib')
 function vilTry(v, id, day) {
   vilMan(v, id).t = day
   if (v.chief) v.tried = day

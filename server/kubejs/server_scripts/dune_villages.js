@@ -3,7 +3,7 @@
 // Houses through the people of dune_villages_people.js; what changes between Houses is in dune_villages_houses.js.
 // No tick here: everything happens on a word to the naib, a command or a death.
 const VIL_KEY = 'dune_villages'
-const VIL_FOE = { naib: 1, naib_yield: 1, sietch_champ: 1 }   // the duels of dune_duel.js which take a sietch
+const VIL_FOE = { naib: 1, naib_yield: 1, sietch_champ: 1, overseer: 1, overseer_yield: 1, overseer_champ: 1 }   // the duels of dune_duel.js which take a village
 const vilFights = {}                         // uuid of the claimant -> key of the village; true only while their duel lives
 const VIL_OWN = 'vil_rules'                  // what an operator changed (/dune_villages rule)
 let vilRuled = false                         // the changed numbers are read once, also after a reload of the scripts
@@ -127,9 +127,9 @@ function vilCard(s, p) {
   if (q) return vilCaseCard(s, p, h, q)   // dune_villages_people.js
   if (total < VIL.team || vilOwn(v, id) < VIL.own) { p.tell(TR('vil.goal', VIL.own, VIL.team).color('gray')); return }
   if (['many', 'safe', 'week', 'rest'].indexOf(why) >= 0) return vilSayNo(p, v, why, who)
-  const calm = vilHouse(v) == 'atreides'   // an affair to settle, whoever leads there
+  const calm = vilHouse(v) == 'atreides' || (vilHouse(v) == 'harkonnen' && !v.chief)   // an affair to settle first
   p.tell(vilSay(v, calm ? 'rules' : v.chief ? 'rules_champ' : era >= 2 ? 'rules_yield' : 'rules').color(calm ? 'yellow' : 'red'))
-  p.tell(vilSay(v, 'price', VIL.lose, VIL.rest).color('gray'))
+  p.tell((calm ? vilSay(v, 'price', VIL.lose, VIL.rest) : TR('vil.price', VIL.lose, VIL.rest)).color('gray'))
   dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, v.chief && !calm ? 'retake_button' : 'claim_button'), calm ? 'gold' : 'red', '/dune_village claim')])
   if (era >= 2 && !v.chief && vilHouse(v) == 'fremen') dvTellraw(s, p, ['  ', dvButton('vil.oath_button', 'gold', '/dune_village oath', VIL.oath)])
 }
@@ -209,15 +209,26 @@ function vilBeaten(s, p, k) {
   vilSave(s, st)
   p.tell(TR('vil.lost', cost, VIL.rest).color('gray'))
 }
+// the clear floor of a seat, where its people can watch. Elsewhere, no ring: the duel begins where the claimant stands
+function vilRing(p, v) {
+  const mark = vilSize(v) > 0 ? p.level.getEntities().find(en => en.tags.contains('seat_duel') == true && Math.hypot(en.x - v.x, en.z - v.z) < VIL.near && Math.abs(en.y - v.y) < 12) : null
+  return mark ? { x: mark.x, y: mark.y, z: mark.z } : undefined
+}
 function vilClaim(s, p) {
   const h = vilHere(p)
   if (!h) return
   if (vilHouse(h.v) == 'atreides') return atrClaim(s, p, h)   // dune_villages_people.js
-  const v = h.v, id = String(p.uuid), k = v.k, era = vilEra(s), who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight')
+  if (vilHouse(h.v) == 'harkonnen' && !h.v.chief) return hakClaim(s, p, h)   // dune_villages_harkonnen.js
+  const key = vilDuel(h.v, vilEra(s))
+  vilFight(s, p, h, key, h.v.chief ? 'champ' : key == 'naib_yield' ? 'yield' : 'death')
+}
+// key: the duel of dune_duel.js; how: the end which the village will tell
+function vilFight(s, p, h, key, how) {
+  const v = h.v, id = String(p.uuid), k = v.k, who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight')
   if (why) return vilSayNo(p, v, why, who)
-  const key = vilDuel(v, era), old = vilNaib(v), name = vilSietch(v), over = v.chief
-  const how = over ? 'champ' : key == 'naib_yield' ? 'yield' : 'death'
-  if (!duelStart(s, p, key, (server, winner) => vilCrown(server, winner, k, how != 'death', how, over))) return
+  const old = vilNaib(v), name = vilSietch(v), over = v.chief, ring = vilRing(p, v)
+  if (!duelStart(s, p, key, (server, winner) => vilCrown(server, winner, k, how != 'death', how, over), ring)) return
+  if (ring) duels[id].last = [ring.x, ring.y, ring.z]   // the duel brings the claimant there at its first look
   vilTry(v, id, vilDay(s))
   vilSave(s, h.st)
   vilFights[id] = k
@@ -229,7 +240,7 @@ function vilClaim(s, p) {
   vilDress(s, h.npc, v)
   const dim = String(p.level.dimension)
   joueurs(s).forEach(q => {
-    if (String(q.level.dimension) == dim && Math.hypot(q.x - v.x, q.z - v.z) < VIL.near) q.tell((over ? TR('vil.witness_champ', String(p.username), name) : TR('vil.witness', String(p.username), old, name)).color('gold'))
+    if (String(q.level.dimension) == dim && Math.hypot(q.x - v.x, q.z - v.z) < VIL.near) q.tell((over ? vilSay(v, 'witness_champ', String(p.username), name) : vilSay(v, 'witness', String(p.username), old, name)).color('gold'))
   })
 }
 function vilOath(s, p) {
@@ -283,7 +294,7 @@ EntityEvents.death(e => {
   const s = p.server
   if (!vilOn(s)) return
   const st = vilLoad(s), v = vilNear(st, String(p.level.dimension), e.entity.x, e.entity.z, VIL.guard)
-  if (!v || !vilGuest(p, v) || !vilKill(v, String(p.uuid), vilDay(s))) return
+  if (!v || !vilGuest(p, v) || (vilLaw(v).prey == 'brigands' && !BRIGANDS.includes(id)) || !vilKill(v, String(p.uuid), vilDay(s))) return
   vilSave(s, st)
   p.setStatusMessage(vilSay(v, 'defended', vilSietch(v), vilOwn(v, String(p.uuid))).color('green'))
 })
@@ -299,6 +310,7 @@ ServerEvents.commandRegistry(e => {
   e.register(C.literal('dune_village').executes(later(vilCard))
     .then(C.literal('give').executes(later(vilDeliver)))
     .then(C.literal('claim').executes(later(vilClaim)))
+    .then(C.literal('sell').executes(later(hakSell)))   // dune_villages_harkonnen.js
     .then(C.literal('oath').executes(later(vilOath)))
     .then(C.literal('name').then(C.argument('n', A.INTEGER.create(e)).executes(c => {
       const n = Number(A.INTEGER.getResult(c, 'n'))

@@ -8,7 +8,11 @@ const vilMissed = {}                         // key of the place -> looks in a r
 // The guards do not move: a face at the door, not a defence.
 const VIL_GUARD = look => `summon minecraft:villager ~ ~ ~ {CustomName:'{"translate":"dune.vil.guard","insertion":"dune:${look}"}',Tags:["dune_seat_guard"],NoAI:1b,PersistenceRequired:1b,` +
   'VillagerData:{profession:"minecraft:nitwit",type:"minecraft:plains",level:1}}'
-const VIL_FOLK = { fisher: CAMP_PECHEUR }   // dune_camps.js
+const VIL_FOLK = {
+  fisher: CAMP_PECHEUR,   // dune_camps.js
+  worker: `summon minecraft:villager ~ ~ ~ {CustomName:'{"translate":"dune.vil.harkonnen.worker","insertion":"dune:harkonnen/mechanist"}',Tags:["dune_seat_folk"],PersistenceRequired:1b,` +
+    'VillagerData:{profession:"minecraft:nitwit",type:"minecraft:plains",level:1}}'
+}
 
 // The place of a House around a point, from the structure which was generated there (as mprPlaceAt, dune_missionaria.js)
 function vilPlaceAt(level, x, y, z, house) {
@@ -38,7 +42,7 @@ function vilSettle(s, p, house) {
   vilMissed[at.k] = (vilMissed[at.k] || 0) + 1
   if (vilMissed[at.k] < 2) return
   let near = had, far = VIL_ANCHOR
-  if (!had) all.forEach(en => {
+  if (!had && law.anchor) all.forEach(en => {
     const d = en.tags.contains(law.anchor) == true ? Math.hypot(en.x - p.x, en.z - p.z) : Infinity
     if (d < far) { near = en; far = d }
   })
@@ -95,11 +99,13 @@ ItemEvents.entityInteracted(e => {
     let house = vilNpcHouse(en)
     if (house != '' && house != 'fremen') vilMeet(e.server, p, en)
     else if (en.tags.contains(VIL_HOUSES.atreides.officer) == true) atrOfficer(e.server, p, en)
+    else if (en.tags.contains(VIL_HOUSES.harkonnen.officer) == true) hakOfficer(e.server, p, en)   // dune_villages_harkonnen.js
   } else if (type == 'minecraft:villager' && en.tags.contains(VIL_HOUSES.atreides.anchor) == true && atrFisher(e.server, p, en)) e.cancel()   // their stall opens at the next word
 })
 // the step of an affair, on the card
 function vilCaseCard(s, p, h, q) {
   if (vilHouse(h.v) == 'atreides') atrCard(s, p, h, q)
+  else hakCard(s, p, h, q)
 }
 // the answer to a question: /dune_village name <n>
 function vilAnswer(s, p, n) {
@@ -108,6 +114,7 @@ function vilAnswer(s, p, n) {
   const q = vilCase(h.v, String(p.uuid))
   if (!q || q.s != 'open') return vilNo(p, 'v.no.case')
   if (vilHouse(h.v) == 'atreides') atrAccuse(s, p, h, q, n)
+  else hakAccuse(s, p, h, q, n)
 }
 
 // ---------- Caladan: fish vanish from the stores ----------
@@ -168,7 +175,7 @@ function atrAccuse(s, p, h, q, n) {
     let cost = vilWrong(v, id, vilDay(s))
     vilSave(s, h.st)
     atrTell(p, v, 'wrong')
-    p.tell(TR('vil.atreides.cost', cost, VIL.rest).color('gray'))
+    p.tell(TR('vil.v.cost', cost, VIL.rest).color('gray'))
     return
   }
   q.s = 'letter'
