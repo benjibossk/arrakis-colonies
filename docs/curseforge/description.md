@@ -99,6 +99,14 @@ Screenshots from the game, taken on test worlds.
 
 Everyone must use the same pack version as the server. The pack is made for co-op: the server pack turns player-versus-player combat off.
 
+## Questions
+
+- **Can I play alone?** Yes. The pack is made to work in a single-player world too, and hired guards and colonists fill the ranks.
+- **Do I need to know Dune?** No. The quest book and the people you meet explain what matters. If you know the books, you will find a lot to recognise.
+- **How much memory does it need?** Give the pack about 8 GB. The shaders and Distant Horizons ask for more and are off by default.
+- **Which House should I pick first?** Atreides. Caladan has water and rain, so you can learn before you face the desert. The Fremen start is the hardest.
+- **I found a bug, what now?** Type `/bug` in the game, or tell us on Discord or GitHub.
+
 ## AI assistance
 
 Made with the help of AI: code, scripts, configuration, translations, textures, 3D shapes, this page and its artwork. The pictures on this page are built from game screenshots, model renders and textures of the project, assembled by a script with frames and captions; none of them is an AI-generated scene. Problems may remain: please report them.
@@ -118,6 +126,7 @@ Made with the help of AI: code, scripts, configuration, translations, textures, 
 ## Help and feedback
 
 - Discord: https://discord.gg/n4HpGjGFJe
+- Videos: https://www.youtube.com/@arrakiscolonies and https://www.instagram.com/arrakiscolonies/
 - Source and bug reports: https://github.com/benjibossk/arrakis-colonies
 
 If you hold rights to something here and want it changed or removed, open an issue on GitHub and we will act promptly.
