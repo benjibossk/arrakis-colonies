@@ -466,7 +466,7 @@ hash = "961596e7b03afbdd2adfff4024877ce3ee7fc58f2d9edf245978e2a8f44a7912"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "191f77645120bb40c48d729fdc025fed0a920d93489282efaafcfe3dbcb3cdd8"
+hash = "6c9bd24418d3e0c19c85c8aa97bb81120c89d2d52514038833ebc6110a15bc33"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/chz_box.json"
