@@ -294,7 +294,7 @@ function sgeStart(s, st) {
   if (!sgeStand(m, sgeAt(SGE_HEART, SGE_HEART), sgeHeartOf(low).y)) return 'shut'
   if (st.posts.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'badpost'
   if (sgeHas(st.doctrine, 'blockade') && st.stores.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'store'
-  let near = sgeClose(s, st, SGE_AT_HAND), n = sgeHost(sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]))
+  let near = sgeClose(s, st, SGE_AT_HAND), n = sgeMen(sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]), sgePast(s)[st.owner])
   if (st.bait) n = prvMen(st.bait.size, n) // dune_siege_stake_engine.js
   if (opsRoom(s, FRONT_DIM, n + st.posts.length) < n + st.posts.length) return 'room'
   sgeForce(s, st, true)
