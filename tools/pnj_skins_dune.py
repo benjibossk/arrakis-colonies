@@ -548,7 +548,13 @@ PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother',
               gurney=(smuggler_contact, 'Gurney Halleck', 'atreides'), jamis=(worm_master, 'Jamis', 'fremen'), farok=(water_seller, 'Farok', 'fremen'), sand_watcher=(worm_master, 'Fremen Sand Watcher', 'fremen'),
               rabban=(harkonnen_officer, 'Glossu Rabban', 'harkonnen'), baron=(harkonnen_officer, 'Baron Vladimir Harkonnen', 'harkonnen'),
               feyd=(harkonnen_officer, 'Feyd-Rautha Harkonnen', 'harkonnen'), fenring=(choam_factor, 'Count Hasimir Fenring', 'corrino'), mentat_master=(choam_factor, 'Mentat Master', 'neutral'),
-              armsmaster=(atreides_officer, 'Armsmaster (Atreides)', 'atreides'), armsmaster_hk=(harkonnen_officer, 'Armsmaster (Harkonnen)', 'harkonnen'))
+              armsmaster=(atreides_officer, 'Armsmaster (Atreides)', 'atreides'), armsmaster_hk=(harkonnen_officer, 'Armsmaster (Harkonnen)', 'harkonnen'),
+              # the Emperor's camp (dune_emperor.js): the reliefs are drawn by tools/pnj_dune.py, the guard wears the
+              # relief of the Sardaukar camp guard
+              shaddam=(choam_factor, 'Padishah Emperor Shaddam IV', 'corrino'), irulan=(sister_b, 'Princess Irulan', 'corrino'),
+              sardaukar_guard=(sardaukar_bashar, 'Sardaukar Guard', 'corrino'))
+INSERTION = {'sardaukar_guard': 'dune:corrino/guardsardaukar'}
+HELD = {'sardaukar_guard': '{id:"dune:lame_sardaukar",count:1}'}
 
 
 SOLARI, SPICE = 'dune:solari', 'dunemm:spice'
@@ -599,12 +605,12 @@ EXTRA = {'choam_factor': trade(CHOAM_OFFERS), 'water_seller': trade(WATER_OFFERS
 def preset(name, label, category):
     q = json.dumps
     # the insertion is the marker read by PnjRenderer (dune_pillards): it draws the relief made by tools/pnj_dune.py
-    custom = json.dumps({'translate': 'entity.dune.npc_' + name, 'insertion': 'dune:pnj/' + name.replace('_', '')}, separators=(',', ':'))
+    custom = json.dumps({'translate': 'entity.dune.npc_' + name, 'insertion': INSERTION.get(name, 'dune:pnj/' + name.replace('_', ''))}, separators=(',', ':'))
     return (
         f'{{PresetMetadata:{{access:"INTERNAL",author:"Arrakis Colonies",category:{q(category)},created:1L,'
         f'description:{q(label)},entityTypeId:"easy_npc:humanoid",modified:1L,name:{q(label)},variantType:"STEVE",version:"1.0.0"}},\n'
         f' data:{{ArmorDropChances:[0f,0f,0f,0f],ArmorItems:[{{}},{{}},{{}},{{}}],CanPickUpLoot:0b,CustomName:\'{custom}\',CustomNameVisible:1b,\n'
-        f'  EasyNPCVersion:3,HandDropChances:[0f,0f],HandItems:[{{}},{{}}],Invulnerable:1b,\n'
+        f'  EasyNPCVersion:3,HandDropChances:[0f,0f],HandItems:[{HELD.get(name, "{}")},{{}}],Invulnerable:1b,\n'
         f'  ObjectiveData:{{ObjectiveDataSet:[{{Type:"LOOK_AT_RESET"}},{{Type:"LOOK_AT_PLAYER"}},{{Type:"LOOK_AT_MOB"}}]}},PersistenceRequired:1b,\n'
         f'{EXTRA.get(name, "")}'
         f'  Tags:["dune_npc_{name}"],\n'

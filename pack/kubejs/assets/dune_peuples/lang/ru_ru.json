@@ -123,5 +123,12 @@
   "item.dune.suk_doctor_chestplate": "Пальто врача Сук",
   "item.dune.suk_doctor_leggings": "Пояс врача Сук",
   "item.dune.suk_doctor_boots": "Сапоги врача Сук",
-  "entity.dune.npc_sand_watcher": "Страж песков"
+  "entity.dune.npc_sand_watcher": "Страж песков",
+  "entity.dune.npc_shaddam": "Падишах-император Шаддам IV",
+  "entity.dune.npc_irulan": "Принцесса Ирулан",
+  "entity.dune.npc_sardaukar_guard": "Страж-сардаукар",
+  "item.dune.emperor_helmet": "Воротник: императорский двор",
+  "item.dune.emperor_chestplate": "Камзол: императорский двор",
+  "item.dune.emperor_leggings": "Штаны: императорский двор",
+  "item.dune.emperor_boots": "Сапоги: императорский двор"
 }

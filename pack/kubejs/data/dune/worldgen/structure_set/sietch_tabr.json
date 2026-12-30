@@ -36,6 +36,10 @@
     "chunks": 8
    },
    {
+    "set": "dune:imperial_hutment",
+    "chunks": 8
+   },
+   {
     "set": "dune:arrakis_sites",
     "chunks": 7
    },

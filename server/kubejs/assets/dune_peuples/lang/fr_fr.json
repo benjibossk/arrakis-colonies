@@ -123,5 +123,12 @@
   "item.dune.suk_doctor_chestplate": "Manteau de docteur Suk",
   "item.dune.suk_doctor_leggings": "Ceinture de docteur Suk",
   "item.dune.suk_doctor_boots": "Bottes de docteur Suk",
-  "entity.dune.npc_sand_watcher": "Veilleur des sables"
+  "entity.dune.npc_sand_watcher": "Veilleur des sables",
+  "entity.dune.npc_shaddam": "Empereur Padishah Shaddam IV",
+  "entity.dune.npc_irulan": "Princesse Irulan",
+  "entity.dune.npc_sardaukar_guard": "Garde sardaukar",
+  "item.dune.emperor_helmet": "Col de la cour impériale",
+  "item.dune.emperor_chestplate": "Habit de la cour impériale",
+  "item.dune.emperor_leggings": "Pantalon de la cour impériale",
+  "item.dune.emperor_boots": "Bottes de la cour impériale"
 }

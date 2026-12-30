@@ -31,7 +31,7 @@ const landsNear = (s, op) => op.site ? fieldNear(s, op.site, landsReach(op)).fil
 // Places where people live, or that are worth a visit: no war is brought there. The same reading as duneOriginClear (main.js),
 // with a list of our own; no chunk is loaded for it
 const LANDS_HOMES = ['arrakis_sites', 'fremen_village', 'harvester_harkonnen', 'harvester_smugglers', 'thopter_landing', 'arrakeen', 'carthag', 'alia_temple',
-  'imperial_keep', 'veterans_district', 'terraformer', 'guild_house', 'oath_field']
+  'imperial_keep', 'veterans_district', 'terraformer', 'guild_house', 'oath_field', 'imperial_hutment']
 const LANDS_ALONE = 5 // chunks
 const LANDS_LOOKS = 12, LANDS_MOVES = 5, LANDS_HEIGHTS = 60, LANDS_CAMP = 80 // looks at one site, sites, natural heights read in one choice
 function landsHomes(level) {

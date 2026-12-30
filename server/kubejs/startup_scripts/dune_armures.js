@@ -31,6 +31,8 @@ const DUNE_ARMURES = {
 }
 // the coat of the Suk School: cloth and leather, no better than leather armour (recipe in server_scripts/dune_props4.js)
 DUNE_ARMURES.suk_doctor = { nom: 'Suk Doctor', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
+// the court coat cut like the Emperor's: granted once at his camp (dune_emperor.js), no recipe
+DUNE_ARMURES.emperor = { nom: 'Imperial Court', defense: [1, 3, 2, 1], dur: 12, ench: 12, tough: 0, kb: 0, repair: 'minecraft:leather' }
 // Sardaukar court dress and Salusa sealed suit (tools/sardaukar_tenues.py): costumes, level of leather, no recipe yet
 DUNE_ARMURES.kaitain = { nom: 'Kaitain Court', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
 DUNE_ARMURES.salusa = { nom: 'Salusa Sealed', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }

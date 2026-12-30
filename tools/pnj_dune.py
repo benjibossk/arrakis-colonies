@@ -357,6 +357,55 @@ def chk_guard(r):
     r.b('body', -.6, -9, 3.6, 1.2, 27, 1.2, p['c'], (0, 0, -24), (0, 5, 4.2)); r.b('body', -1, -10.6, 3.2, 2, 2.4, 2, p['m'], (0, 0, -24), (0, 5, 4.2)); r.b('body', -.9, 16.8, 3.3, 1.8, 1.8, 1.8, p['m'], (0, 0, -24), (0, 5, 4.2))
 GENS.update(chk_archivist=(chk_archivist, 'ck', 'civil', 0, 1), chk_gardener=(chk_gardener, 'ck', 'civil', 0, 0), chk_guard=(chk_guard, 'ck', 'garde', 0, 0))
 
+# The court of the Emperor's camp (tools/place_emperor.py). Faces and clothes are our own, after the books: no actor.
+# Shaddam IV: a slim man with swept-back red hair and green eyes, a night-dark greatcoat over ivory, the lion on the breast.
+MAT.update(sh_nuit='211c28', sh_nuit2='35303f', sh_roux='8a3d22', sh_roux2='6e2f1a', ir_perle='e2ddd0', ir_ombre='b9b2a4', ir_blond='a98450')
+P.update(sh=dict(P['co'], a='sh_nuit', b='sh_nuit2'))
+def shaddam(r):
+    p = P['sh']; H.nez(r, p); H.oreilles(r, p)
+    b, lr = r.b, r.lr
+    # hair swept back from a high forehead, long on the nape
+    b('head', -4.4, -8.8, -3.4, 8.8, 2.2, 7.9, 'sh_roux'); b('head', -2.6, -9.6, -3.9, 5.2, 1.2, 5.4, 'sh_roux', (-8, 0, 0))
+    b('head', -4.5, -7, .4, 9, 4.6, 4.1, 'sh_roux2'); b('head', -4.2, -2.6, 3.2, 8.4, 2.4, 1.3, 'sh_roux2'); lr('head', -4.55, -7, -3.2, .8, 2.8, 3.6, 'sh_roux2')
+    # tall standing collar over an ivory stock
+    b('body', -1.9, -.6, -3.1, 3.8, 3.4, .9, 'k_ivoire'); b('body', -4.4, -2.4, 1.6, 8.8, 3, 1.1, p['a'], (-7, 0, 0), bord='k_or')
+    lr('body', -4.5, -2, -2.8, 1.1, 2.6, 4.6, p['a'], bord='k_or'); lr('body', -3.6, -1.2, -3.2, 1.9, 1.9, .9, p['a'], bord='k_or')
+    # the long greatcoat, closed by two gold edges
+    lr('body', -4.5, .4, -2.9, 3, 9, 1, p['a']); lr('body', -1.9, 2.2, -3.2, .7, 7.2, .8, 'k_or')
+    b('body', -1.3, 2.6, -2.8, 2.6, 6.8, .7, p['b'])
+    # back and sides of the coat over the base skin
+    b('body', -4.4, -.2, 1.6, 8.8, 10, .8, p['a']); lr('body', -4.45, .4, -2.2, .7, 9, 4.2, p['a'])
+    # purple sash from the right shoulder, thin gold belt, the lion with its mane
+    b('body', -.9, -.8, -3.7, 1.8, 11.6, .7, 'k_pourpre', (0, 0, -40), (0, 4.6, 0))
+    b('body', -4.6, 9, -3.1, 9.2, 1, 6.2, 'k_or'); b('body', -.9, 8.6, -3.7, 1.8, 1.8, .8, 'k_or')
+    b('body', 1.3, 2.2, -4.1, 2.4, 2.4, .7, 'k_or'); b('body', 1.3, 2.2, -4.15, 2.4, 2.4, .5, 'k_or', (0, 0, 45), (2.5, 3.4, -3.9)); b('body', 1.9, 2.8, -4.5, 1.2, 1.2, .6, 'ivoire2')
+    # skirts of the coat to the shins, open in front, and the back panel
+    lr('body', -4.7, 10, -2.9, 3.5, 11.6, .9, p['a'], anim='pan', force=.35, piv=(-3, 10, -2.6), bord='k_or')
+    b('body', -4.7, 10, 2.1, 9.4, 11.8, .9, p['a'], (3, 0, 0), (0, 10, 2.5), 'cape', bord='k_or'); H.cotes(r, p['a'], 11, 'k_or')
+    # narrow shoulder pieces, straight sleeves with deep cuffs, tall black boots
+    lr('right_arm', -4.1, -3, -2.8, 5.1, 1.3, 5.6, p['a'], (0, 0, -6), bord='k_or'); lr('right_arm', -3.45, -1.8, -2.45, 4.9, 9, 4.9, p['a'])
+    lr('right_arm', -3.6, 6, -2.6, 5.2, 2.8, 5.2, p['b'], bord='k_or')
+    lr('right_leg', -2.3, 0, -2.3, 4.6, 7, 4.6, p['b']); lr('right_leg', -2.45, 6.6, -2.55, 4.9, 5.6, 5.1, 'sombre'); lr('right_leg', -2.55, 10.6, -3, 5.1, 1.5, 5.7, 'sombre')
+# Irulan, eldest daughter: fair hair under a thin gold circlet and a short ivory veil, a pearl court gown with a purple front.
+def irulan(r):
+    p = P['co']; H.nez(r, p)
+    b, lr = r.b, r.lr
+    b('head', -4.4, -8.7, -4.3, 8.8, 2, 8.8, 'ir_blond'); b('head', -4.5, -7, .8, 9, 7.6, 3.9, 'ir_blond'); lr('head', -4.6, -7, -4.2, 1.1, 6.4, 5, 'ir_blond')
+    b('head', -2.4, -7.8, 4.2, 4.8, 4.4, 2.4, 'ir_blond')
+    b('head', -4.8, -8.1, -4.8, 9.6, .8, 9.6, 'k_or'); b('head', -.8, -8.8, -5.3, 1.6, 1.6, .8, 'k_or')
+    b('head', -4.9, -9.2, 1.4, 9.8, 1.2, 3.8, 'ir_perle'); b('head', -5, -8.2, 4.6, 10, 11.4, .7, 'ir_perle', (7, 0, 0), (0, -8, 4.6), bord='k_or')
+    # high-waisted bodice, purple front panel edged in gold, gold girdle
+    b('body', -4.4, -1.4, -2.8, 8.8, 2.2, 5.6, 'ir_perle', bord='k_or'); lr('body', -4.3, .6, -2.9, 2.8, 5.4, .9, 'ir_perle')
+    b('body', -1.5, .6, -2.8, 3, 9, .8, 'k_pourpre'); lr('body', -1.9, .6, -3.1, .6, 9, .7, 'k_or')
+    b('body', -4.5, 6, -3, 9, 1.2, 6, 'k_or'); b('body', -.7, 2.2, -3.5, 1.4, 1.6, .7, 'k_or')
+    # full skirt to the ground
+    lr('right_leg', -2.6, 0, -2.6, 5.2, 7, 5.2, 'ir_perle'); lr('right_leg', -2.9, 6.6, -2.9, 5.8, 5.5, 5.8, 'ir_perle', bord='k_or')
+    b('body', -1.6, 9.4, -3.3, 3.2, 12.4, .8, 'k_pourpre', anim='pan', force=.3, piv=(0, 9.4, -3), bord='k_or')
+    b('body', -5.2, -.6, 2.7, 10.4, 21, .8, 'ir_ombre', (5, 0, 0), (0, 0, 2.8), 'cape', bord='k_or')
+    # fitted upper sleeves opening wide at the wrist
+    lr('right_arm', -3.3, -2.4, -2.3, 4.6, 6.4, 4.6, 'ir_perle'); lr('right_arm', -3.7, 3.8, -2.7, 5.4, 3, 5.4, 'ir_perle'); lr('right_arm', -4.1, 6.4, -3.1, 6, 2.4, 6.2, 'ir_perle', bord='k_or')
+GENS.update(shaddam=(shaddam, 'co', 'noble', 0, 0), irulan=(irulan, 'co', 'noble', 0, 1))
+
 def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
 
 def peau(nom):
@@ -366,6 +415,8 @@ def peau(nom):
     else: im = H.base('hk' if h == 'hk' else h, cl, 'a', bool(fem))
     if bleu:
         for x, c in ((10, (30, 88, 200)), (13, (30, 88, 200)), (9, (74, 130, 220)), (14, (74, 130, 220))): im.putpixel((x, 12), c+(255,))
+    if nom == 'shaddam':  # green eyes
+        for x in (10, 13): im.putpixel((x, 12), (62, 132, 76, 255))
     return im
 
 def ecrire(reliefs, mc):

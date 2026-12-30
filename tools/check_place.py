@@ -11,6 +11,7 @@ SOFT = re.compile('air$|:light$|carpet|torch|_door|button|pressure_plate|sign|ba
 LOW = re.compile('slab|stairs|snow$|bed$|chest|campfire|daylight|farmland|lectern|trapdoor|cauldron|composter')
 KNOWN = set()
 def floats(n, p, b):   # meant to float: the Navigator's tank (tools/place_rsd_tank.py), inside its own box only
+    if n == 'imperial_hutment': return p[1] >= 30   # the Emperor's sphere hangs over the hutment (tools/place_emperor.py)
     return n == 'guild_house' and 44 <= p[0] <= 46 and 4 <= p[1] <= 12 and 11 <= p[2] <= 13
 def known():
     if not KNOWN:
@@ -24,7 +25,7 @@ def check(n):
     n, _, g = n.partition('@'); g = int(g or 1)
     f = nbtlib.load(D + n + '.nbt'); size = [int(v) for v in f['size']]; pal = [str(p['Name']) for p in f['palette']]; bad = []
     b = {tuple(int(v) for v in k['pos']): pal[int(k['state'])] for k in f['blocks']}
-    if max(size[0], size[2]) > 96 or size[1] > 60: bad.append(f'too large {size}')
+    if max(size[0], size[2]) > 96 or size[1] > (80 if n == 'imperial_hutment' else 60): bad.append(f'too large {size}')
     bad += [f'unknown block {p}' for p in set(pal) if p not in known() and not p.startswith(('dune:', 'kubejs:'))]
     solid = {p for p, v in b.items() if not re.search('air$|:light$|structure_void|:glowglobe$', v)}   # a glowglobe holds itself up (suspensor)
     seen = {p for p in solid if p[1] <= 1}; q = deque(seen)          # everything must hang on the ground, corners count
@@ -42,6 +43,8 @@ def check(n):
         if not (open_(p) or low) or not open_((x, y + 1, z)): return False
         return bool(low) or 'ladder' in b.get(p, '') or 'water' in b.get(p, '') or not open_((x, y - 1, z)) or y == g and (x, g - 1, z) not in b
     X, Y, Z = size; start = [p for x in range(X) for z in range(Z) for y in (g, g + 1, g + 2) if (x in (0, X - 1) or z in (0, Z - 1)) and stand(p := (x, y, z))]
+    # the Emperor's ship is reached by the suspensor column: from one lodestone to the other (dune_emperor.js)
+    if n == 'imperial_hutment': start += [(x, y + 1, z) for (x, y, z), v in b.items() if v == 'minecraft:lodestone' and stand((x, y + 1, z))]
     walk = set(start); q = deque(start)
     while q:
         x, y, z = q.popleft()

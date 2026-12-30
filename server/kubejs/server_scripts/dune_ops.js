@@ -118,6 +118,7 @@ function opsPlaces(s, p, run) {
     if (typeof wplPlace == 'function' && wplPlace(s, places, name, from, run, port.dim)) return // dune_wikiplaces.js
     if (typeof chkPlace == 'function' && chkPlace(s, places, name, from, run, port.dim)) return // dune_chk.js
     if (typeof sboPlace == 'function' && sboPlace(s, places, name, from, run, port.dim)) return // dune_sbo.js
+    if (typeof empPlace == 'function' && empPlace(s, places, name, from, run, port.dim)) return // dune_emperor.js
 
     if (typeof oscPlace == 'function' && oscPlace(s, places, name, from, run, port.dim)) return // dune_oldschools.js
     if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim, def.within)
@@ -617,6 +618,7 @@ function opsClose(s, data, won, counts) {
   if (first && typeof exodusLeaves == 'function') exodusLeaves(s, run) // dune_exodus.js
   if (first && typeof dryWon == 'function') dryWon(s, run) // dune_dry.js
   if (typeof d5xClose == 'function') d5xClose(s, run, won, first) // dune_d5x.js
+  if (typeof empClose == 'function') empClose(s, run, won, first) // dune_emperor.js
   opsForget(data)
   opsBarOff(s)
   opsMem.ready = {}

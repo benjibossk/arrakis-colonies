@@ -123,5 +123,12 @@
   "item.dune.suk_doctor_chestplate": "수크 의사 외투",
   "item.dune.suk_doctor_leggings": "수크 의사 허리띠",
   "item.dune.suk_doctor_boots": "수크 의사 장화",
-  "entity.dune.npc_sand_watcher": "모래 파수꾼"
+  "entity.dune.npc_sand_watcher": "모래 파수꾼",
+  "entity.dune.npc_shaddam": "패디샤 황제 샤담 4세",
+  "entity.dune.npc_irulan": "이룰란 공주",
+  "entity.dune.npc_sardaukar_guard": "사다우카 경비병",
+  "item.dune.emperor_helmet": "제국 궁정 옷깃",
+  "item.dune.emperor_chestplate": "제국 궁정 상의",
+  "item.dune.emperor_leggings": "제국 궁정 바지",
+  "item.dune.emperor_boots": "제국 궁정 장화"
 }

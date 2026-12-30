@@ -123,5 +123,12 @@
   "item.dune.suk_doctor_chestplate": "Mantel des Suk-Arztes",
   "item.dune.suk_doctor_leggings": "Gürtel des Suk-Arztes",
   "item.dune.suk_doctor_boots": "Stiefel des Suk-Arztes",
-  "entity.dune.npc_sand_watcher": "Sandwächter"
+  "entity.dune.npc_sand_watcher": "Sandwächter",
+  "entity.dune.npc_shaddam": "Padischah-Imperator Shaddam IV",
+  "entity.dune.npc_irulan": "Prinzessin Irulan",
+  "entity.dune.npc_sardaukar_guard": "Sardaukar-Wache",
+  "item.dune.emperor_helmet": "Kragen: Kaiserhof",
+  "item.dune.emperor_chestplate": "Gewand: Kaiserhof",
+  "item.dune.emperor_leggings": "Hose: Kaiserhof",
+  "item.dune.emperor_boots": "Stiefel: Kaiserhof"
 }

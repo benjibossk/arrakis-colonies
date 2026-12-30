@@ -26,11 +26,12 @@ REFS.update({j: ('er_'+j, 'errants', j) for j in ERRANTS})
 REFS['swordmaster'] = ('pn_armsmaster', 'pnj', 'armsmaster')   # the hired armsmaster of pnj_dune.py, sold by nobody: given to a pupil
 REFS['swordmaster_hk'] = ('pn_armsmasterhk', 'pnj', 'armsmasterhk')
 REFS['suk_doctor'] = ('pn_sukdoctor', 'pnj', 'sukdoctor')      # the coat of the Suk School (recipe: dune_props4.js)
+REFS['emperor'] = ('pn_shaddam', 'pnj', 'shaddam')          # the coat cut like the Emperor's own, given after an audience
 REFS.update(kaitain=('co_kaitain', 'corrino', 'kaitainguard'), salusa=('co_salusa', 'corrino', 'salusaguard'))   # sardaukar_tenues.py
 COLS = ('er_facedancer', 'er_matre')                       # bare heads: the hood thrown back or the high collar is the head piece
 SLOTS = ('helmet', 'chestplate', 'leggings', 'boots')
 TROIS = ('helmet', 'chestplate', 'leggings')
-ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, swordmaster=SLOTS, swordmaster_hk=SLOTS, suk_doctor=SLOTS, kaitain=SLOTS, salusa=SLOTS, **{j: SLOTS for j in ERRANTS})   # icons taken from the outfit; armures_dune.py draws the others
+ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, swordmaster=SLOTS, swordmaster_hk=SLOTS, suk_doctor=SLOTS, emperor=SLOTS, kaitain=SLOTS, salusa=SLOTS, **{j: SLOTS for j in ERRANTS})   # icons taken from the outfit; armures_dune.py draws the others
 PEAUX = ('peau', 'peau_h', 'peau_c', 'peau_f')            # NPC skin: nose, ears
 GROW = .33                                                # shell: just above the outer layer of a player skin (.25)
 FERMES = ('atreides', 'harkonnen', 'corrino', 'fishcommander', 'kaitain', 'salusa')   # closed helmets: the outer head layer of the skin is hidden
@@ -155,7 +156,7 @@ def repli(fac):
     import habitants_dune as H, errants_dune as E
     import pnj_dune                                            # registers the palette of the armsmaster
     import sardaukar_tenues                                    # and of the court and Salusa Sardaukar
-    pal = dict(swordmaster='sm', swordmaster_hk='smh', suk_doctor='sk', kaitain='sdk', salusa='sds').get(fac) or E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
+    pal = dict(swordmaster='sm', swordmaster_hk='smh', suk_doctor='sk', emperor='sh', kaitain='sdk', salusa='sds').get(fac) or E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
     for z in ((16, 16, 40, 32), (40, 16, 56, 27)): l1.paste(peau.crop(z), z[:2])
     l1.paste(peau.crop((0, 28, 16, 32)), (0, 28)); l2.paste(peau.crop((0, 16, 16, 28)), (0, 16)); l2.paste(peau.crop((16, 28, 40, 32)), (16, 28))
     tissu = H.rgb(E.MAT[H.P[pal]['a']])+(255,)

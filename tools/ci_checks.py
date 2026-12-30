@@ -116,8 +116,14 @@ def check_npc_relief():
     errors = []
     relief = pathlib.Path(ROOT) / 'mods-src/dune-pillards/src/main/resources/assets/dune_pillards/relief'
     skins = pathlib.Path(ROOT) / 'server/kubejs/assets/minecolonies/textures/entity/citizen'
+    dressed = (relief / '_regles.json').read_text(encoding='utf-8')
     for path in sorted((pathlib.Path(ROOT) / 'server/kubejs/data').glob('*/easy_npc/preset/**/*.npc.snbt')):
-        found = re.search(r'"insertion":"dune:pnj/([a-z]+)"', path.read_text(encoding='utf-8'))
+        text = path.read_text(encoding='utf-8')
+        # a preset may also wear the outfit of a House's own people, if that job has relief clothes and a skin
+        shared = re.search(r'"insertion":"dune:(?!pnj/)([a-z]+)/([a-z]+)"', text)
+        if shared and '"%s"' % shared[2] in dressed and list((skins / shared[1]).glob(shared[2] + 'male1*.png')):
+            continue
+        found = re.search(r'"insertion":"dune:pnj/([a-z]+)"', text)
         if not found:
             errors.append('%s: flat NPC, no "insertion":"dune:pnj/<job>" in its name' % path.name)
         elif not (relief / ('pn_%s.json' % found[1])).exists() or not (skins / 'pnj' / (found[1] + 'male1.png')).exists():

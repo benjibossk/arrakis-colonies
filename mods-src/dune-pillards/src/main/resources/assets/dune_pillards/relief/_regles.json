@@ -332,7 +332,9 @@
    "sandwatcher": "pn_sandwatcher",
    "chkarchivist": "pn_chkarchivist",
    "chkgardener": "pn_chkgardener",
-   "chkguard": "pn_chkguard"
+   "chkguard": "pn_chkguard",
+   "shaddam": "pn_shaddam",
+   "irulan": "pn_irulan"
   },
   "fremenwar": {
    "defaut": "fw_garde",
