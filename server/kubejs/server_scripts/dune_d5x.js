@@ -189,6 +189,7 @@ ServerEvents.commandRegistry(e => {
     x[key] = value
     if (key == 'evenings' && !value) x.evening = null
     d5xWrite(s, x)
+    lotsSay(s, key == 'open' ? 'dfive' : 'evening')   // dune_lots.js: chosen by hand
     p.tell(TR(say).color('yellow'))
   }))
   e.register(C.literal('dune_dfive').executes(later((s, p) => d5xCard(s, p)))
