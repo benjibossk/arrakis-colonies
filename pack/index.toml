@@ -426,47 +426,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "ee18b60c3aa1fe79dba61c884f02a406e7530b9bdb4e0d916b2da37910108479"
+hash = "41c7949641e0c795f3452b1feb162faf2be36da7b38a60561087c4b7f7c15473"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "8b151a8459c5f1f53992ea39e8c85631851ea6d10289488fa2cd5ee1b8975e65"
+hash = "8ab2355cd272fc65b1e9b944c29f93f7b0474356b12d386afa6a5a95d367a15c"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "60d7327966e5700b08365814654053fff26eae0b0e6dcd74e10eedfcc92e5e82"
+hash = "39b6226b824a21f763183b9051086cf885139c7991611a59aa39afbdf7c7add8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "5f939e3cd5c937362dafcdc0024408b4223791819b6fd30abb99d5216f8d6c67"
+hash = "674b3317ed66a1d745f88dc9ea2ad113139e6bf8f9ab68aadf5741ba35f60d31"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "c3382c2b885638ca8e9e50af8726e450f82de4ed96e9efc1e6b67d11e2e40693"
+hash = "92804846a346c0707cd22fe427ef8e4654ffd6335304f9980067e8edf6d8978e"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "09c1f512ff7d20c9eb3d31a78d0252a29b8883f717835f123dfd3e65bd5d2221"
+hash = "d6753cbf3ff555405e02b8f6dcb856284d69c4d5d2ef90f0e5e4e42459e07f06"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "3a16538aa5a1d8c452a69e730d1c08b2a479a8056564a70d126fd5053a85a5ab"
+hash = "086ee779ea242a3c5ceae05516e8e30e6e4e5aaa64bde997f096895c1a02251c"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "0b4d7d4e47d0716c0139058462148008387541c24c37635cb60d299be5083325"
+hash = "7eefcf374e8b2344a9031be577838eabb9a66a0da9ee356e62f895f2b040d2fd"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "729a65446d807363c9a5e2ad1f625847546a225569ae9d1cfb2c57cca8eaefd9"
+hash = "04e792bae41e5f110c34c1d9b077919cc0479747e8e6611f92925097fff25736"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "961596e7b03afbdd2adfff4024877ce3ee7fc58f2d9edf245978e2a8f44a7912"
+hash = "ae2ee5d23429978c16827f77f8c82f4314b8bc61f87ca52068a7c8a1a705ca3a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "6c9bd24418d3e0c19c85c8aa97bb81120c89d2d52514038833ebc6110a15bc33"
+hash = "c6cc11afc47d6539d17a2b6e7dd9153046214ab7792defdba1f34ed0a6eef269"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/chz_box.json"
@@ -17829,6 +17829,1238 @@ file = "kubejs/data/dune/structure/chk_keep.nbt"
 hash = "b824569fdddd809deaac0de094eda73615193f836e0f7740bfeaa667670562f1"
 
 [[files]]
+file = "kubejs/data/dune/structure/colony/atreides/builder1.nbt"
+hash = "408c43dc0bc38cba09eff174a70ff92ca7c93fe37c9e2f199b14a56f67704392"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/builder2.nbt"
+hash = "fd0669fc2726ebdd22c51b54eaf47da97c74ed690b12da8d5ab3560531ad72d7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/cook1.nbt"
+hash = "d94a86b7ce4855773414f588c2e988a430b7ba7555d601b14dbb440a7047aebf"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/cook2.nbt"
+hash = "0791de7c3f9b41b7a03ad0bd91b726f80c852f9c089107ab896ab507673f96e7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/guardtower1.nbt"
+hash = "aec36152cf56f4735c35e051d279eaa044d7a9f595aae3cab6a8391cf8438e76"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/guardtower2.nbt"
+hash = "d138e75c9d35eb585be5c1d925c5171c1468eb544b0d0298ca4661f6effc43c6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/hospital2.nbt"
+hash = "77a3d182eccff5801cbd227cc4828aedffe71e641a153a611670221528a8c590"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/library1.nbt"
+hash = "f1e1f9cbdbc0270739a0f4c8f140eb1ac0789868f6403f010eaf61fd3a4c5190"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/lumberjack1.nbt"
+hash = "2938a6c060808d3392100bb28f2b8ad0b33b9dae5ce96abb4dfa94af173394f7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/lumberjack2.nbt"
+hash = "d66af722c537b0b4002d4cead73ecc6de2bf2b25d51c6a3f0d1cff1796979940"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/residence1.nbt"
+hash = "60aae8bd58ac6b46afecfbbe13a6b7f23c2ab5d530c024fdd965d7fa79ce047f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/residence2.nbt"
+hash = "b55948adf7422cefb44f2a95212a977044eab0c0c15dd1bbfbf7ff25a295f3ef"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/residence3.nbt"
+hash = "703e870ec731573af52fbceec2687eeaa0b49e9308cd4f73319849c85d4bb64e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/residence4.nbt"
+hash = "2891568c9f84a70514358f99b29bec4d2015097c1c52bf0bf89313a0b2be06ab"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1a.nbt"
+hash = "4f794aa45672d8f0e166a2ebe9480173a19d688e4e9ec613372750d0da269d21"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1a_e.nbt"
+hash = "91bdeb5049b61706396c48e6fff1217a3118464a412f040d9b28f4d65bde5b9d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1a_w.nbt"
+hash = "c56c029893f48804c697de7b7467416953909fab5d1cae6e75005a26eefcedd9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1b.nbt"
+hash = "eb5733d268e7bd7ff594d34f2808d4683d086c0e672df686d9f45c9660c4b810"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1b_e.nbt"
+hash = "321dde24ee3cc2108229bab563a4ce3a5ba3fd4e2df4dd4ddb7ba0a16e219fb4"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1b_w.nbt"
+hash = "9a1728d14f13d72e24840934285074f65d16f134fcdf26a5357600c5eaaab720"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1c.nbt"
+hash = "67d4276ad16d30c5cb53519678e302f359373b46e69ccbff7078aac3fb0aa8e3"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1c_e.nbt"
+hash = "2f93aa4a0755631ac49e0833ed6518d5c8e0f192fa5d78d6e5d414f7a964997a"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_1c_w.nbt"
+hash = "22cefab4b93125f8d6a05bf2efa3c47290000b3aaf4be80c0bc7e107c94dce9c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2a.nbt"
+hash = "09c7c3ba482a264f7d41fe341b7674db031f7c73b9a0c938cb97f1d3c5608b01"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2a_e.nbt"
+hash = "760a23ac816a3c18c03c611660ff039df7d3543bb0c99d95ec834d03f53c1307"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2a_w.nbt"
+hash = "373564d5070a04bb4288afd387b70c08b540f9bdf2859db24259c98c1cab33ff"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2b.nbt"
+hash = "da7aa768fc82f0f0ba55cfe16004254514e4bfbef729366269dee02fe14bc14c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2b_e.nbt"
+hash = "e3e71133107d189f82f1cfe29c7e82a719fdc82ba9911ead51a8e2c82e2ae5a7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2b_w.nbt"
+hash = "02947b2ad9edec696eedaefa74b36ce2cd7227b218eb4a79b8fd0279d463704c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2c.nbt"
+hash = "e1bbb4949f498792e4c25a223901bbfde4b05bbc3ca6e4b5fe83530b10d5e6a4"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2c_e.nbt"
+hash = "78e05b7c4935e2266ea948406455666983df86ffe83510dc8c09231153c41f82"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_2c_w.nbt"
+hash = "afe664dc88ef4f8fdbb9bd44fa9a8fc84f55ea18a88be088b03a909657062fbc"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_3a.nbt"
+hash = "b11971940aadf7d455c2494f791f6cba509e5633a1d752645470afb7abc14538"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_3a_e.nbt"
+hash = "22a1baeff4c0dbc3930d3d33f0a93977e74203dd366bc6a159f435ed321e0492"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_3a_w.nbt"
+hash = "acf379742bc91a1872c53fd984743ed990e5ccf66f1536a3c68cbb2799468deb"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_3b.nbt"
+hash = "e3a0b2e91dd86224b2ed644261c75f21f09cf984419161c25f52d938e91fa631"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_3b_e.nbt"
+hash = "89d91a1eebe9a254c69f875c0929c94a75f8066f063bd61252c154bcfdde209b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/square_3b_w.nbt"
+hash = "4ec747791bdec10ae2201b9973c7a21338e122f5b09b4b9bb4c095f99cc412ac"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/stonemason1.nbt"
+hash = "295d337f4ddcb3cd020401ba8687d841eae1183cd6c8c24b94298fa8cd171f78"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/stonemason2.nbt"
+hash = "3a39312d4658073551bd967cf45c2bd5ce2e3ab9320335e87927753cbd2b71f7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/tavern1.nbt"
+hash = "6cf7956cfe6cf61f5ffd5b5feea6f8ded462dc4b578133963be7a156065c0ce1"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/townhall1.nbt"
+hash = "b287b71c94250be03fd1fa5410da0ddffb22c894958ad998c04469530579245c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/townhall2.nbt"
+hash = "fe16797708922c859b0f104296ef0004b6fa3ac20ec1a07d042193c9e9115ae6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/atreides/townhall3.nbt"
+hash = "345ed727a45848ef061448bac8e99c5a0bf41dfc1999d88a7778bfaeb78b8235"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/builder1.nbt"
+hash = "a30e8913e73f4bc6b654e9ceaac8ed87759e06392766953f44cd8ab250f517a7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/builder2.nbt"
+hash = "03fae68a9556e6d6baa953eed94f7f357a4ee891183834b34a48f44754686304"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/cook1.nbt"
+hash = "f2557d0bd2ed486e752b113c4fc0bcbf59541601f711f7701a44cae0424479cb"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/cook2.nbt"
+hash = "b709f852c0debf7c9769528faa42af75207edf6be2a1c5f9d046f58a85c91d5f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/guardtower1.nbt"
+hash = "5f26ee4caf093ec2b2339fa20bdde894fc1092c787bd7a800f88862850d6abdf"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/guardtower2.nbt"
+hash = "59a64dc7bcad1bfec476ea84ae1c588d5b4c313c0f4f6bb52a1a3c889ab0e8c6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/hospital2.nbt"
+hash = "e1d8071bbccc215daae12f5dd17bd21871704d7fb79d4738a804c569105fddbd"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/library1.nbt"
+hash = "ebed0840f35dea7c2cb6dffa0f55bbb6f93df52407e993fae6e98961d820e2c9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/lumberjack1.nbt"
+hash = "5694bb2c0f3cff3ea081e87c97cdc7e213ede386f1bb2be32da45b2dbbbafb8f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/lumberjack2.nbt"
+hash = "49f0acd6f52ee1aee2149d3f19a5ac59bf0d37305828abc2c6721a9c51b34627"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/residence1.nbt"
+hash = "37f9c17a5b86a913f6da62e95da73f2277b7cd68b3dce2e20d464fc02b6dbdb0"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/residence2.nbt"
+hash = "b4cd418a2869e08e66e7a119e4253fefde7969836f7f13bcec77593c518494ee"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/residence3.nbt"
+hash = "a113aca03b24ef94ab33c0a3d576120d9f3947eca289d1a3b5bcfe03f6bb8f6c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/residence4.nbt"
+hash = "694e7f43c628b953df19e5d28d1d8c507d5848343013d58469e260ea91753076"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1a.nbt"
+hash = "8fe777620155f9b0a86472367f1e706a48f88f997591e37f991a9af225be1327"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1a_e.nbt"
+hash = "01e8b08c4475d29e68908f6a584c828f8dbfb250c58ee8c075a0e700d8a37a6d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1a_w.nbt"
+hash = "539bfb9f7dc3dc7d5427180187141ce704d13dd332e4abbc29630a42342f7426"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1b.nbt"
+hash = "835cf6ccff071d3217ead4912cffc449ecf76749897ab986fd1f78635c0c3077"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1b_e.nbt"
+hash = "87b044c6dae0c318961c33aa1e64baa0e6e232897b3bedb2943c51fd30c66551"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1b_w.nbt"
+hash = "0f87ace5322f239378702b3225257b99fcd568a3a1d71bae28ebd03ceaad5819"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1c.nbt"
+hash = "dabbcdad704edaf122235d1d04c34d60e58d29f221249160c83e133b90609ede"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1c_e.nbt"
+hash = "6e026665c1f964cefbfc75ca238b2cb284d5540e9520cbad909dfd2c13553c8d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_1c_w.nbt"
+hash = "5f547e966e1b588c824e504a693b4aab8abd24b6891ad4cc066c26332cbf6159"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2a.nbt"
+hash = "a5082c34ade4e4e88770a7c29faae02d29dcec91b8322cde9537c2383ac8ebe7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2a_e.nbt"
+hash = "701653c5fbbefaa7a398baa90f63ffde7612ad2d80cf3479fecef517d4e76aa9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2a_w.nbt"
+hash = "06b4f26f320da098abfe7ee5037d2ae0fff89b02c635f965c1f8003e860d3bf3"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2b.nbt"
+hash = "2d88648ddccecbb91b6c4d6daa18fff8b4c2eb0d4e41995764e4a26787f6c08c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2b_e.nbt"
+hash = "656c12340d8fc8d53cd7923bbe02bb57e639fcb1cb5fb7d0c844086df1d75bfb"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2b_w.nbt"
+hash = "f6eecfe5913dab3fbfb6821c5e53569e293971cd8de1aad62ccdbf8c064a0c71"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2c.nbt"
+hash = "d6b92e0ef6ba0d37220ff2ff60995ffd5f77dd0bfdd784237c0732bf2e63b75e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2c_e.nbt"
+hash = "6c8795694ee5216c0feaf98666335453f92ece651fda400b821e655b6a810e2f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_2c_w.nbt"
+hash = "a36d12c60d692189f3913d519d07a637274bbe4669f9e8cb568fe7a4f1b37d75"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_3a.nbt"
+hash = "9633fb7552f0b92db2a6f2cdda8094a709beb61a0a8332979ad8865fc67544eb"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_3a_e.nbt"
+hash = "835f72dd4eea9ab3a1d87f87a46b3b43010f32326af93e80373585b3e16ee78e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_3a_w.nbt"
+hash = "e37870601ad8c8c72c556faa3ef35246ae0c5390a31973486a591bea332df407"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_3b.nbt"
+hash = "9fc259f428b36dea04498c7ec08bb3ffbd94179fe0cc1859be10cd67cc6a1519"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_3b_e.nbt"
+hash = "9c070ac2edc812774499e2c75ca630b9d34e66a14097a0c2de3a9e8d359d7e45"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/square_3b_w.nbt"
+hash = "2a37535e39d86245d83a07d9e21fa605154e6ef48623c653c7f85c2b925096da"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/stonemason1.nbt"
+hash = "2c2b4e61496d1fb08eeda63b4f56caf5944e2a13bfdd8542370c54b78ab72d99"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/stonemason2.nbt"
+hash = "078533c576bf50d3cc62db29ed19eddb36638defcdd936412aea0c9a107fd8d9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/tavern1.nbt"
+hash = "a671679c152646a461e47fd0edab334a19fa2339d7dc53129049dc6e6c09a9e4"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/townhall1.nbt"
+hash = "ddeddb48a893092883898a052665c46c06f7fab14435d988e9287b04c0bf1fdc"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/townhall2.nbt"
+hash = "15191a108f8b4f8dcf011ca011ed60e927ac8f0bdb710614334b600ae59a5413"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/bene_gesserit/townhall3.nbt"
+hash = "ec6ff5d2963aca140bc24b50fa8ea0f2fc96b24e4175c35222462813bdab7c53"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/blacksmith1.nbt"
+hash = "eb59dcabdeae2e9e15191cda66c346c86c8c30ba05c794940fc372ba121514df"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/blacksmith2.nbt"
+hash = "82394f65230544c3a58630bb2637ef513b3e9659e45e1c8345a029c3fbb4cd0a"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/builder1.nbt"
+hash = "642d18c915b54ed71111fed281abc0bf706a1c275bab6fab919cbba1f43e7c7d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/builder2.nbt"
+hash = "98b56ceeabe9592648a8f367ce60101fde3b50e9fc2d60649caf4547e3540b2d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/cook1.nbt"
+hash = "d26a8e49b44a4a25240ca337c9f4edde75da92f6ff8d461550acd4a9456e80b4"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/cook2.nbt"
+hash = "88277221e431e276446be5eafe905de7a88ec2a30ac0d32ea4ee6158e70440c1"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/guardtower1.nbt"
+hash = "e49202e3b77cb976c9348b9f2e2fef1070d7976c28e272abe6804a8e281a1bbc"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/guardtower2.nbt"
+hash = "4554757f93acee4aadec1092384257c79a0a122f5c548fabecd237969a08b6cf"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/hospital2.nbt"
+hash = "8c74b4b74dee0d855445bfb348bfc6f3b34d3f107465717aa36dd95976c667f7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/library1.nbt"
+hash = "4b4c861b34f32aabed1d53ef9f83517eabb1a3bcc076641cf410a9a32b25ee2a"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/residence1.nbt"
+hash = "53abfa5a3c1e6c3b0e7d02661bf11823c224f01aeff85abde89146e3d4d49aa3"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/residence2.nbt"
+hash = "fe86cedf208053f243cc839f29502029ad4706b19140a846d9a886154dc5e711"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/residence3.nbt"
+hash = "c2b38e52f5c79d8d47e31cfa399ad0cf8843b2663d5a1e42c501fd6484c4332d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/residence4.nbt"
+hash = "30ad354e59516c86a9856a5f0ab7d450e8d231bfc133f7653e9bc91a74c9e7ef"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1a.nbt"
+hash = "89f5e285e4d283082eccba44acb8c58a76e67825d6a51613e2945317ec2a67ba"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1a_e.nbt"
+hash = "625fa1aa4881141dd16c48f9911f973ced129bbe3b8af010c45fa72788c164f3"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1a_w.nbt"
+hash = "2446abc1acbebe5f9dd5399be2260fcc4032c4c4601dfd1c63b756a04532845e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1b.nbt"
+hash = "5fa3e95d4ba931bbc801f70213f980e62a70efbafe5bbac945e9249c65caffa9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1b_e.nbt"
+hash = "c4d6402145f3baff45eb4edbf81c65754a486907527e3c63edfb1dca1cffa4d2"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1b_w.nbt"
+hash = "abcbc1a29bfef2c58ccff3873472c570bc5558a268c1051ed25e2a4a270f4191"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1c.nbt"
+hash = "9e3f0ca8f23d2564902f9c90ef0028c30e98ce26196cf106d126c6f944926316"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1c_e.nbt"
+hash = "0327f4cc0b9755cf9ec51116328704b63ceb8652e082280da86ca48ede16099f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_1c_w.nbt"
+hash = "6b9ab121e050e08020d85c0eb9c0022e26fde3d53ec41bd8dad0f18747202ee7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2a.nbt"
+hash = "10d24c178ec87936af5c4e89079cdfa079bced9643a340c514f28ee5c205a628"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2a_e.nbt"
+hash = "659d4851ba1d8dab751a9de4aee35906a3aa60da18fbe5e934b04642b8dd8218"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2a_w.nbt"
+hash = "191fc3fab511b786afe9b77f6578be552cc195c9aec6978d9d7e22b12838b919"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2b.nbt"
+hash = "7cd374e3d0eec18beb3255620c671c7acfaf5b71ed4ce00c2da8e5da177b5a88"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2b_e.nbt"
+hash = "b068bdf9dfb05d83a108ae4eab7639c51bbc667ab599dccf582e054e8ecb3ab6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2b_w.nbt"
+hash = "6bb846cd5aeaa7f212f0a71d894a0fe9d41f988cafe9e74dd7e85e19edbf13b2"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2c.nbt"
+hash = "7d74377a4bcfbe5b02d40627db476b3225a1aa56a3f68eddf59f62b52baf86cc"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2c_e.nbt"
+hash = "11dbe27b592329fde865499ddc62ad6da5dec0ad66928f4ec951f7ea6e0de038"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_2c_w.nbt"
+hash = "025f0bbb20d471a0d2e5a29f4a76e7e1b1965e9bb46c5a59ba82a8a193e6be98"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_3a.nbt"
+hash = "27cf7c2c2353c4718eea2e901f7becc1b90cc5ad5482b0aeeddb8c8aedc46c23"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_3a_e.nbt"
+hash = "ce97139faabdb8ebad06648b15eca9f137e91333a37f359e6fbe972e570a754a"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_3a_w.nbt"
+hash = "b1af2ab1adce3621fdbe8acb82a56c5678ef6bc44be045cd591a5ea436f75830"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_3b.nbt"
+hash = "0dc441605d20c024b734453768d1b5627188b92c723788bedee9182047236497"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_3b_e.nbt"
+hash = "63a8a35d6de7dfe4584db2468138ceae22bbad9b393ff88e654df5c3597dd378"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/square_3b_w.nbt"
+hash = "0f2e426e354e2b9e62cc1099beb4e5aa42d14d33fd3224671f162fd658f70fcb"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/stonemason1.nbt"
+hash = "5af5eede87bac82825ee6511ef1e0deb5a549cacfea7c441fb80b91088d7b9ee"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/stonemason2.nbt"
+hash = "fed78088e6bc4dae69b9d272e5f92b3e3cdc2742cff0041d8704a854101e29c3"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/tavern1.nbt"
+hash = "07729c1439446b3d744696b68e93e250d32c0e1392c89a952ba6c14d9dbdc981"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/townhall1.nbt"
+hash = "e445ac71c364a4dc1554f81aec4ce5b691b8163154869919ca2cd3aa29058725"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/townhall2.nbt"
+hash = "d73b965a65ea414841f49a04cfb1220c2841307561e1b46b9476d846bca9eb76"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/corrino/townhall3.nbt"
+hash = "264fc8a0ccfed305641fe934bf852d751ffe5c519382413317d4b668d96af090"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/blacksmith1.nbt"
+hash = "216cb91a49ceb2fc5653f134adfee9303ee8beeda68e2bc1c8dff37342c88139"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/blacksmith2.nbt"
+hash = "522ad95b9761415d47cb336079af5dabbf53397e82807e600142d705f4788b51"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/builder1.nbt"
+hash = "a0fb1969ef8e88e7b12589229b21eb78760b9f5ad27d54c5d57d9a5464b6d44c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/builder2.nbt"
+hash = "30f8db786a9b900739482b0b7a6a34e1aca8c28a2014d09e81f2f2ac62b6edfa"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/cook1.nbt"
+hash = "b73222da717ce41fd0d28daeeba901c951b3587f59a47d371f4232176e0854dc"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/cook2.nbt"
+hash = "a3edbbcc815c09a4fde31767bd24cfe5b0178bf755193d5e8e515349561e0b2f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/guardtower1.nbt"
+hash = "fe11a574110262070318c6191009373346fefdda0335efc85c2d92d0d370bd83"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/guardtower2.nbt"
+hash = "1238ac6ce7cf4e63459716b9f77a83dd1f7cc9fbbed6b28902c484a8139c5906"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/hospital2.nbt"
+hash = "d239fe00aa51daae38fff480b44654797b3a4a5fc9c58357d705d494dc1a065b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/library1.nbt"
+hash = "da1c8a836d8db00596d43e56882a38fd004072ef51d0ac8480583bcfbf236980"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/residence1.nbt"
+hash = "72f61cbfd4952489ed796a4161e1a7b36761f3f0b2062b933d9f3cf06a14b121"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/residence2.nbt"
+hash = "15a18a6c2669fb226aceda70fdb59714c6d752ad8e1384b5df189351d8edb965"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/residence3.nbt"
+hash = "ed3ce5294a2d26dd94a1071f459f4eea82074c713b2d6e6c035688f9ff5d040d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/residence4.nbt"
+hash = "3e28f9964bf4520acf975a560183a4b49076e01a46c2a40b0536dae6cbdae5b5"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1a.nbt"
+hash = "0b80d801c48a7da71c47d07c3fdba0d6d8c19f6ca84fb3df4a5c544fac5f60e3"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1a_e.nbt"
+hash = "28c7b9aa7c5403ae7af8516586526fa0620f6c1cab9c23b83302125cac3b50fd"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1a_w.nbt"
+hash = "60e5d21336d19b65ec4c3b0223faa3b4fffe8f2c97c5e216c11edba88d73efba"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1b.nbt"
+hash = "ce33837986fcaf75fddd3b0d941c87bd74f16d38bd237854653afbfe75c6d0a1"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1b_e.nbt"
+hash = "a76e07ac979508b2e93ff79513bc4f0d06e66615693fc1b61f8b0c9f33df2105"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1b_w.nbt"
+hash = "8a4dcb6d47f23539bbf079efe2aa22d4c11f6417e9c39748052f7bb0741024a8"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1c.nbt"
+hash = "b1194e3bb7ae34663baa717f567f26d3e6c1aba90718f00b5de12b2e9486b2d6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1c_e.nbt"
+hash = "683595984cb90ce48b18e34f41fe0ceb2aacd80ffccb1fb1d8fbdab16873c6d3"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_1c_w.nbt"
+hash = "b3c1e51cbd7a4f4c6fb9c2a32487f3c0f56ddef24b68c693737dfcf942c054f1"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2a.nbt"
+hash = "bd1afb72a6804ef39f2e2621fbd7957ee7b104d5cc35cae673cfd2a4ed279af7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2a_e.nbt"
+hash = "47d93b6d1d0b3b18f16b4aee07603114e8b752caeb149a37b4324c266324fec9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2a_w.nbt"
+hash = "2ce524d5e50672ecb5122ec7bc7aa3ca011da53d482f266f95b5a75b6f291bbf"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2b.nbt"
+hash = "b2cf991f7baa001af95967658a09d0592cafd31b47fb9bad6bf4e213da375e33"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2b_e.nbt"
+hash = "d02095224229b827e2828bfda22a20920c35193d9cbd2744152821feff0523b6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2b_w.nbt"
+hash = "6115f0313c2a659eb106dc9aeec7fa7069982b51cba5f6dab4e9f3a0663d1df2"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2c.nbt"
+hash = "fbfe85d74516adf386a65be56a432f3b46f5cea243e0b2f9eebff5ef060af2bd"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2c_e.nbt"
+hash = "ca5dccfc3486670115983d4415fec6661fde7260ff0de3201a7a3a792e0ecc88"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_2c_w.nbt"
+hash = "96d72f254c4c9793620a0b980959e8acd62b11681ebba38697cc9bc03a1dcd65"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_3a.nbt"
+hash = "9bdd404bf75aaa63476e66f3575ceb81fc6b7917c9aa2f893780b08f4e02c52f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_3a_e.nbt"
+hash = "eb407b652aa44ef3152eecfec9f01e3adaf75510331d1869c41532907c5d46ea"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_3a_w.nbt"
+hash = "6709b2ef0e7f0a14520a1876eb12e81657966f27982278275629babd4a9775a9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_3b.nbt"
+hash = "9e525e3ec87f3b49602f64c3deaa0f8b30e55bb9b147443fa83027aab7a94b36"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_3b_e.nbt"
+hash = "63abbaec3f4068e9d459b531cc2ff23f38611ca10726d706545067616aed4d51"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/square_3b_w.nbt"
+hash = "0dbb63033cad0bf6421a3cd3041d2ba65642f139afa0c2d99f91e914b3e42c8f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/stonemason1.nbt"
+hash = "21a25b35671779e26970686dee4102d933e8682ed50b2507c8a6397b26fecfeb"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/stonemason2.nbt"
+hash = "6a54e2087441591e91a898fe5aab939358d5b0839b1a35da2d71285528f00809"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/tavern1.nbt"
+hash = "5b3b1314549b64ad6cd029c668b931f3d6d07c260fc0f6bb154010042f6e2b37"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/townhall1.nbt"
+hash = "53c6c5c9146cecf7b7e586da884266bbf5235de048f75df6dcab212c8e3fb367"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/townhall2.nbt"
+hash = "a13b716332f4f5b621a92eacd8702f36f79b73a8081590d8999bb2b8bf6cdf11"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/fremen/townhall3.nbt"
+hash = "e046d63eec8603e77906ace28668bffa5a786b9e9718ca47cb3445aa89e33f7f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/blacksmith1.nbt"
+hash = "508b5bc061c5051ef84fde385a19048f8a522251a6f2365243ffd79ee67b2ca8"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/blacksmith2.nbt"
+hash = "a848b9fa3882b6c0bc9f2158fe9c0a16e5a4c265ca99ef095940da78ab19a8b2"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/builder1.nbt"
+hash = "aebda3a08c03f350d9bb8835015c1c2fb8de532246661b74e9b384317b18cef2"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/builder2.nbt"
+hash = "6160c6767d175512345a513380b692e186a42945e02f1cf3042f91d6db723ade"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/cook1.nbt"
+hash = "1615e4747adfb66f6ec6cb5c53da63320d57846aa94c798adad2610b69ac7d25"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/cook2.nbt"
+hash = "81452958a4792f4fd17df9df4f535f717fcd0aaa047ff37911f2d00ab7c40681"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/guardtower1.nbt"
+hash = "b5afa50a34ff278611f5a082181ea7723372293cdbdf771c05cb678de7b518ec"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/guardtower2.nbt"
+hash = "afd2a60b471721e195dcea27ff642ed363e4e0ee86a641c839d2d17e52221c07"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/hospital2.nbt"
+hash = "b221a16a81fe1cba2e567b5707a87b6632661e93e016f6e9a555d352dc37f5c7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/library1.nbt"
+hash = "98c327f59a6c423b36735408eeeb346abfa5d9358d98629cbc4c128ee9ad64d7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/residence1.nbt"
+hash = "840521e1cc45d28fdda3a6b8d27345dc09f26ca5836c9d7d3ccc2b6cd6b3d975"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/residence2.nbt"
+hash = "e7633adec69bae2089cce6159667d9fe34cb9b97c08a87d163605dec8a3b456e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/residence3.nbt"
+hash = "f7049e3e0479cd7b6c944459bf93d568f5e991a3e07efd00f3b09a85d9aacf01"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/residence4.nbt"
+hash = "c260e664fb74c0e128d9164cbdc54fa505251522df7cbcf0bc110167a2dc07e1"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1a.nbt"
+hash = "307313385e6318d7a9a331ca51b471b668c07580de8e747260b191c739e7bc6b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1a_e.nbt"
+hash = "fda061fdfd85e52b413bef8ced2c4e1c73b68f37999a2e3745f5f78c9c91884c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1a_w.nbt"
+hash = "7548160b73e362d85d9089fe053b6f94d68c61b5bff50e7ab8cc2c8d4ab159ce"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1b.nbt"
+hash = "a752b59cbbdc62baf30c975e21e55644193e7696cf3b3fb4519bc9614be22f1d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1b_e.nbt"
+hash = "0e9048610e9c367f605b35c91d2dd034dc94676d41bf6a5a628000277b9148e2"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1b_w.nbt"
+hash = "768dec35545d27825167af02975a83d8d86a704d15ce9560c948212d932cc86c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1c.nbt"
+hash = "9acff875af111c28f08b33bf94d8603b7881ca2c5444e14402bc65383515cd99"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1c_e.nbt"
+hash = "48d577ae668001fe16a0358891908732584004d25eb8ae48001a595f505bd56b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_1c_w.nbt"
+hash = "37e32af1753a9f8ff211b3e20e934e81bd8f0d614d42851c2a9649a329d6eee7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2a.nbt"
+hash = "a739825b4218f435b020e326e81818215138170ee818904a680f1cdd3aac2c88"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2a_e.nbt"
+hash = "d41bee0bf56b180b85a2bcb7d2faabe7f3b6f48aad85376bde82029e1b50a57b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2a_w.nbt"
+hash = "5c0b6126efdf9c247ef55693476e70659168390872c67a77f9492f85397091cd"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2b.nbt"
+hash = "1f862024078b3f9fb8721c40faea4f11e13fea456854f47bb6799da30028c3ab"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2b_e.nbt"
+hash = "b210dac075934b90675171f91717791791e0a26d34448a9105530f7987018853"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2b_w.nbt"
+hash = "a815a4a8383c747a7ecf87705091d84768a041ff4133fb8efd79d4e561c1a198"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2c.nbt"
+hash = "f2df2ed625359b0d26fb1ca45abf6f3ca49875952d60d1a1880f82c70183c61c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2c_e.nbt"
+hash = "328fc0191ee40ef6993b11a8f468a29140ca8296944618b0bb29464d74e270ea"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_2c_w.nbt"
+hash = "4a022526bee9d61dda59f342a47471aed72fa28e74cc1524e1b3ff729c478c4c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_3a.nbt"
+hash = "11d19f45a22d0fe4fe790d69deca9bf051c68f6a4c53cfa716e5a1e5dd046716"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_3a_e.nbt"
+hash = "6034ecf18add777f33bcbf6daedb917c1eccc171079d051345de0332670fb26f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_3a_w.nbt"
+hash = "42faf305481fe3ba8a6cb234e171b4df8e0a990b174f006bfb5be64bbd898036"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_3b.nbt"
+hash = "847c2bfdbda17340a7752ed64da721781320437e7fa31ab4edf58397d3996782"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_3b_e.nbt"
+hash = "437103769c9aee48fa25ff0340c157e1f971530010406884f19b49036b209a79"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/square_3b_w.nbt"
+hash = "1539c7e3d6abddc1e09f6d0f64e77840e9006909412ae30bda662c8c7bb9d344"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/stonemason1.nbt"
+hash = "c1159f05e38d45e9c796ab28a40d4e883ebd6ef784d7e8d53b65a9df274d6306"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/stonemason2.nbt"
+hash = "e1943be139ed4c4fd71771c30f83ddfeeda5b3b52aefc5edf9ac0868a685d51b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/tavern1.nbt"
+hash = "afee335fba928f65e1ad438d058be13f738ec6822741b46466f6ef31a8515a45"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/townhall1.nbt"
+hash = "04d1c1394e05fc880cf4c7275be895de77e7b640c232995d782e8eb5be0c4381"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/townhall2.nbt"
+hash = "05a30b458e1917aa19545b05da505a871337c3afb32b491e0f09c95dee751a53"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/harkonnen/townhall3.nbt"
+hash = "f7d9150e372504945684c27f0fbb332a2c90707d334f3ce46ea1031421371a24"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/blacksmith1.nbt"
+hash = "170e69d55a380ac59583e146a263155739c55858a2d7dc1ebda4110d03c5c3e1"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/blacksmith2.nbt"
+hash = "b49e5435406cd39ddff016ba776e3426c938fb6e29ce6ad26f84e19e0d92bbfa"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/builder1.nbt"
+hash = "1bc8708925890e397f1060880a723c9a8084c20046813b1bab09523337802b7f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/builder2.nbt"
+hash = "da65d458eda52495ba1bd34bb9df247f6a701bdfa81231db7d85ba86cf6b898e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/cook1.nbt"
+hash = "2a3ec5333afd7613d8e7b219803e1788a9a879eaf6784df0ee8b07185dcfcf01"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/cook2.nbt"
+hash = "f3f100e6207fe0cf1d2c36041df927a59b9fd5890f53f4f0112da02302cea590"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/guardtower1.nbt"
+hash = "e2a18a25eb94d3e717546d195dbd372090757daad7327224d9b5ccd3bf3cbd3f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/guardtower2.nbt"
+hash = "6c725ad4763d21c66f42c58e6dc66ce68ec1bdd9a9f7a592913e7bbe341b7fc8"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/hospital2.nbt"
+hash = "e26155c392f4b076ec802be81583dc1e1249e025d3e9fd2ffcb14810a716e115"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/library1.nbt"
+hash = "613e838070eb9cd3f9ee64b50d5061ef9a59b34a45673e08cfcfdbd27f634b4b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/residence1.nbt"
+hash = "cdf4bd303c5384bf22ed6b31524d305b11689ce995a98e429a6364afee8cee47"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/residence2.nbt"
+hash = "83dfb0889997e16ac10f38f3401fa61055e941fb6e48a9ed1601aee5054ad41f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/residence3.nbt"
+hash = "43bb236676a2616c68e44f091cd424015d4a75d3df43a263e562d572ed73940d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/residence4.nbt"
+hash = "58bc5cfd43c823d9f2e1247d637c1e8d13e9a3d61e23b8d90ea204cb7ff8bde6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1a.nbt"
+hash = "962b72c5ec003951719680c69cddb08a4a8890b0b2efa0b7176026090a6473ca"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1a_e.nbt"
+hash = "fd024afdd25afa5b502b1edb32b24e29e5dc977a479cf165399ad0b99c93bc85"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1a_w.nbt"
+hash = "db1704479f27ef4957bf1ca88cbd47c6a040b7443ce60b84b74de9f701f771b6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1b.nbt"
+hash = "bb7cc5dbc74c875f30a3db6fe7339a21022f70ab2ed7c88d5ac087d59dd6a467"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1b_e.nbt"
+hash = "103394d43764d8d6cee10b65fb366aebd877a575df3dfbe3105a98a53ecab4a9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1b_w.nbt"
+hash = "3134e8a69f8a6c1334eac15ded0c78a99b4bd7900ad3aec13760da1007131c5d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1c.nbt"
+hash = "2b77c06d8616ce46cabdabeb3c86f4281543334b34f47f6f10c3c35f245cc79b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1c_e.nbt"
+hash = "dabb9d3c975fd77854eb7acca2f8bbb06f0a588a90c8c489c26fcc1bd3a63485"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_1c_w.nbt"
+hash = "c03ecf9c04c1ea1265ac35c399137dabe36ab2ad19e9b0d29814346a94c62381"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2a.nbt"
+hash = "317911f225111559377851a742c4ba3980301a3a14b15cd50c5fbd35fb192048"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2a_e.nbt"
+hash = "7c41880201c7b8cbb384b77270d28e7a7307072cc92556713d732076a4aad11c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2a_w.nbt"
+hash = "768b1b90ba2c42a1ea1cbf80bffae640c48591edbc597c522ab5374d2cad8d98"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2b.nbt"
+hash = "fbb5cc6ec8e8fb38e0c482c6bc88eadcf00dfd80c15ae45aa9fad0ddc2df40b6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2b_e.nbt"
+hash = "bae5381aca2ba6853b40ac6be211bb7dd27c5e56c3ab1593b70edc9b2436eedd"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2b_w.nbt"
+hash = "a77f81c14770bd16cb4f908ea9a8de06d5bd9ae54a757f33365b78ce1fae5e6d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2c.nbt"
+hash = "4218ba0290ebac12ee96d9122254e41543463b043f6465a3aceb4f221a9d1b1a"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2c_e.nbt"
+hash = "53ed4bf96ecd88cfd7fcfef3d2ea82ed8110bd9b35bea6bc32c032ec2f69f80f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_2c_w.nbt"
+hash = "bf4431bf44ae11239e681f819f0a0678a2a398b00d3947d79bb02f6ff93e48ae"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_3a.nbt"
+hash = "50b5feb94c1d93c1294a4e282bfb44e182bdf404c578e68aee591612b4f58ac6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_3a_e.nbt"
+hash = "c233d32f0f1d9146dd418fb2dbc49e0d1eb4ad9a9a98f305d6a9fd0db7e4f2b5"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_3a_w.nbt"
+hash = "328088bfed5efe28878b80605e8f898b747acffad1e3a8663ff10c9c38b4d6ef"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_3b.nbt"
+hash = "1b0bc647324e1528a4baace4d0d624dd0f40e07844bd434c83cd99e04f22f235"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_3b_e.nbt"
+hash = "c6700855eb97888bd9e8d938d70a92c5a2935d3fdbb376e7a3869b86181e0b60"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/square_3b_w.nbt"
+hash = "c30e5552410447157fd93e9a076659a3b9eb63c36ff6f7d1beaffc3abe9a14e6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/stonemason1.nbt"
+hash = "0c7b747323d6a003d685666d460b95abcf65933351dd62bd0bcb6c29b7ecbf77"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/stonemason2.nbt"
+hash = "f58b3fa00981979340741e7ed19694bb62ef370fcc4e097a9e040b042ac24e48"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/tavern1.nbt"
+hash = "14ff0eebc39858ff1d00ed38a3a5721d9bbe04b2a2317fafeeda0bf50c422200"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/townhall1.nbt"
+hash = "4e048d65f111b1b85e7da880ceecba51a6533339254f36ad64eeaec69e3ca382"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/townhall2.nbt"
+hash = "d47b2e84a389bea6b411f635a9edf8033accc72edd485d478833d6c8d814a0f7"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/salusa/townhall3.nbt"
+hash = "5b3486bd1f362fa4c240d1e10a7f028e063a50cc4f415dee757f831c703f16dc"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/blacksmith1.nbt"
+hash = "212421ca7c8f6202bcad7c4d41a8b97a8a2decb17df7dfb7df1511bd7718f895"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/blacksmith2.nbt"
+hash = "213f3b18ccb2692c2c1c8b283701d099a11209251902e628a7a413a7563a85c0"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/builder1.nbt"
+hash = "5758f4b2f659bb5f8f7ef0e66a85b977680e335ec5e0d3e1bdb958813818e01b"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/builder2.nbt"
+hash = "012ce446f5720348ac7aca160d76526d30d56cabd83279c7c70980cfafacd616"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/cook1.nbt"
+hash = "2bb9be35bd28bd8dce5593cf74f220c09eb735cf23c9aabbd401e423ee069674"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/cook2.nbt"
+hash = "f54ad9c56c66fb29d4f2c5395f4ef391bbe922c05f6f4197902630b7da1da9c0"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/guardtower1.nbt"
+hash = "b05a2abf5ff153587dade9dd5f309b0f91bc1874412ef6704cd3f6272a5f66d3"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/guardtower2.nbt"
+hash = "1d22cc524a2a6a4158937fe2c11ce00910db59b95529d93000ec6b9a6bf44bab"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/hospital2.nbt"
+hash = "911ddbbc09fbc46c3f525c77d38043222971303ab8cbe2533f038a8da364e3ea"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/library1.nbt"
+hash = "48439b9f01b7ecd7f3b0329b2f7f0d16292646555ed2c2d9449e3361f5132485"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/residence1.nbt"
+hash = "abc63424f2388c9857f7aaa4907f2ef0082af5cd7021391c56ea2987f87dfa3a"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/residence2.nbt"
+hash = "d363a3c4f4886b847bca1bb42c3a64486112196d0edbf32d3e31299740ae7bcf"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/residence3.nbt"
+hash = "455d11bd2b16fd9be28bfce62966aa21c55206993826120b23c7285b3b58f0a9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/residence4.nbt"
+hash = "a298004070c4daddb905993bed9f20eb08fa2926ab8c8c9437f6d1665f2acba1"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1a.nbt"
+hash = "96dce96ac714e90ef2df556aefc0c0ae51d86b1c996a110fd4a9f9658b8dfff9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1a_e.nbt"
+hash = "f9f7f91964b6035f2f01aebdda5d0a666ed5a6d90e7954c9904e239fc4faea6a"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1a_w.nbt"
+hash = "e755c6bd4d54cde11571679448c30acc8c7a0c35defb01b462b5b1ee42dfa100"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1b.nbt"
+hash = "7037fb806df8b1c45829b9f59e0a932ab70c7a09f1a6161584c4e8e55998ecec"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1b_e.nbt"
+hash = "db941a8c1ac4103a3853d2cbded4bbfd7365dcf44f82f973e0be0a3242bcd67e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1b_w.nbt"
+hash = "01ed5f7506fe232732355a6bfbd049ca3675fb1bec767f4f4a07ca40c6cd4764"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1c.nbt"
+hash = "09f401da769f4bf104a4346c77fa8a73825c820b604ff417a8f05575cc3418ae"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1c_e.nbt"
+hash = "c822787bae1a253d29626f70db6c36f0c9e029f4d2f9901745ce931a4079c016"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_1c_w.nbt"
+hash = "57d9a5223e15f45e334345ada49efda67d7d8add38f474e2ebdc12577aed8bc9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2a.nbt"
+hash = "5a3fb00a2f29c6df526b2537ba1d169dc4ef93b46eef8f74b5c3545e7e6664b9"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2a_e.nbt"
+hash = "8ffb855485b7c3c65eb5670cdadc06ac79c3004bb959611633cf0ee21b9796ff"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2a_w.nbt"
+hash = "ba006e6ee0688bcb5d2ae37ae9e7bea5a1a5507881b2acc61dafcdb3d5673b6c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2b.nbt"
+hash = "9d345c20b3d9c5aac9a92349c2e5bbff25073d991bb66c887d746d1acbd0b80e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2b_e.nbt"
+hash = "770faf72ac7c8d429bc534cea5394640f801596278838ee26be72afb3461572e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2b_w.nbt"
+hash = "cb8a1bc623068c9ff2f4aaf2bd287634f501c7eb2042e4e801a7c931bb157c4f"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2c.nbt"
+hash = "f4844ab7af511bb5fadb92e577f673ce300f1f4b9b0b9167fef3f7c9fba6600e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2c_e.nbt"
+hash = "8e6649ed395760989b142c5265c1d3ac54cf22e9ef7d9063cad737b8c3000138"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_2c_w.nbt"
+hash = "b252eec6f5529050f00bf9cf70a93f258812e3c023433422fa4f8a8612fae8fd"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_3a.nbt"
+hash = "6b928b55f638d1430161da6eaf409addf8479b7afcf4df6ab436da1e60c52fa4"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_3a_e.nbt"
+hash = "8bc994a60f53843d888c0dad3768ceff7a3a18ddaaa13a918c73040cd891be01"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_3a_w.nbt"
+hash = "0480f38953bbcb74522322b1737bdf7dbee468472146cd3d3eb37d800ecaf27c"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_3b.nbt"
+hash = "94e5750d36c0a5408b6cd0a64ed66f99fb5f81de0a20b0eb5f827357d2625357"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_3b_e.nbt"
+hash = "da066013af1546c9cd1cf83df569ff0aeba7ce4d7e2f1ed03b1f1b8f4a191861"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/square_3b_w.nbt"
+hash = "50d635fc24ce4ed236bb29f8fb8255bfdfed7ee012398db0fec6c4caafec068d"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/stonemason1.nbt"
+hash = "2f36e1d259a7fa00dcdeb35f6dbedae2828f3c32f1a8a8e23c55ae4071a7fff1"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/stonemason2.nbt"
+hash = "79ed310393a36b9ca91c6d7b1173a42c0ff470616595a3203cf7123bc24db1c6"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/tavern1.nbt"
+hash = "77b8cc576d05e6238e105201d7709631a5b85cb0557387ca42ddeb1d5ed241d0"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/townhall1.nbt"
+hash = "91b9a0028de6d1c2a5766c0da0d2e3f3a0b2b72cbf5db9ec24eb04f2572e4255"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/townhall2.nbt"
+hash = "c1e1a9dccc2782b10559ad43b5486c63aedeb49cd1fa029949f4c5e2636ca58e"
+
+[[files]]
+file = "kubejs/data/dune/structure/colony/smugglers/townhall3.nbt"
+hash = "4fb8f4f5960e8814dd53599538eb7713825a281bed115b092de0f42d58fa449a"
+
+[[files]]
 file = "kubejs/data/dune/structure/crusher.nbt"
 hash = "e9ac2790c973c4fa2f50d78ad144b3f681c23db55272796c0d0f92d5f2728e82"
 
@@ -18637,6 +19869,10 @@ file = "kubejs/data/dune/structure/wpl_troop_carrier.nbt"
 hash = "c758a24588a18f83b62c88a9a2f75439d3be9e12fd978d7d32a00f56f1fddb7e"
 
 [[files]]
+file = "kubejs/data/dune/tags/block/village_roads.json"
+hash = "afceb20998acf48e1b38de77926076acf271a96a53784d27313ee5558f3307cd"
+
+[[files]]
 file = "kubejs/data/dune/tags/entity_type/patrols.json"
 hash = "de3ebd38aef4c34d89f43ca4bc7ce8ab93c29b1108f1374e4717d3c22e0bca22"
 
@@ -18683,6 +19919,10 @@ hash = "a3a79dac05d426f051a66df459c34312d1746ec787e2e8fcb0a357dae3a45204"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/caladan_keep.json"
 hash = "2b33ba2d53a55b78fa5afe1ce5fc09daeb4287f0013ef8dec7a8dd2b571bf2d5"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/caladan_village.json"
+hash = "e520cf7831fc24abdc9784878449d8b135c537d1586c0b5c0231712b97e58402"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/carthag.json"
@@ -18741,6 +19981,10 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/giedi_tram.json"
 hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/giedi_village.json"
+hash = "758e480d9f69ef7d8d04744d92e178375af5def99ae9c63de9cc4237affb8cc3"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/guild_house.json"
 hash = "3c070301a4d1a54b018fcb25c90a98a9d89b6aa0e20e9baaae16b81459d15bd8"
 
@@ -18783,6 +20027,10 @@ hash = "23ed8994196457682ce3cf846d9376fc51f309971f92f7d56fe79aa0080a88af"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/kaitain_theatre.json"
 hash = "23ed8994196457682ce3cf846d9376fc51f309971f92f7d56fe79aa0080a88af"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/kaitain_village.json"
+hash = "e64d65b02eb380b6860b5d2037fe9ddc9fedc8356c0383265b77345206e49b67"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/no_chamber.json"
@@ -18841,6 +20089,10 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/salusa_prison.json"
 hash = "e8139fc93e03d9df0eb3c90b790946d8b4d657ed2ae2e08fdf0133133d83f725"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/salusa_village.json"
+hash = "ccfb1b2a2da2d18013eeb9c0153ea7ad733d67740f37a592dc03bd619f5d6f2a"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/salusa_workshop.json"
 hash = "6d90155a32ffeff14e7f550e61f9b38f1073f5875884405c684b1b6f4f0e8a29"
 
@@ -18897,6 +20149,10 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/smugglers_hollow.json
 hash = "08cb90f56a73cc6c9843d59ebd1d121bb18d3718d2c926b9875d8d093cc3bb6c"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/smugglers_village.json"
+hash = "ee1a9f622120d97a94a67c7f7d16afc6fb83af9f46a46e0b86f60aa6db564345"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/terraformer.json"
 hash = "2fdcb3072d2d3cfaae64368b0734f58034e30f8c7120ab5e169dffa36e8aebc6"
 
@@ -18923,6 +20179,10 @@ hash = "15fa80a533e087667bcb10d27aa682b4dfb6c858424655619e3d7c6cdf80bb3f"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/wallach_school.json"
 hash = "c43af84d252c6031d806d4e324a13b2c8f0e2b20466ef4b079a8a83781ab39ec"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/wallach_village.json"
+hash = "c2f102ed87c411fbeabc4098fd1ec7f7b2221e7985aecb783431724a8607e1d9"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/kaitain_land.json"
@@ -18973,12 +20233,100 @@ file = "kubejs/data/dune/tags/worldgen/structure/caladan_places.json"
 hash = "d4485a52c58a10ceadac05b0f2af27955cba16e4ce37f2fd2ac9e7f9746032bb"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/caladan_village.json"
+hash = "d1854192483f0421b680f052bb301aa7c874a564c80c283a79bed118bf9ce61f"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/carthag.json"
 hash = "07819ceac4a3bbba41c8c79cbabf50e50ab943cb2a7efafa575d80b099957c53"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/chk_keep.json"
 hash = "bef289611f9a9806454293fd8464686decc80bdbbfa178623fab38c82f0772c5"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_atreides_1.json"
+hash = "dc696dcdc74677e2d92a99bf0469909961a92f7ec2c2db8656f9598ac3d786ef"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_atreides_2.json"
+hash = "b8c9f9c263515dba448934db39c238acb4d28ee4cc26aa1c79d9ef33383e85b3"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_atreides_3.json"
+hash = "a29d45e1d1bb626c45004f831087d194759c4a3e6531c131c8846dbb5545ecdf"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_bene_gesserit_1.json"
+hash = "8f5299fa2493a781e84f8793fac0c2306f08e2b51d648c8a26bac87a22fb36d2"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_bene_gesserit_2.json"
+hash = "3e3652098ba11d435f2ac76de90948de7ddddb01526891caaf59de599b1fd559"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_bene_gesserit_3.json"
+hash = "50e1e262380f3fb21c9216fd991ea6400706efd6f5f81034c4317e4d26945ef0"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_corrino_1.json"
+hash = "2d550a4f4dc8d0905e9475fbb7a237e1c2e0f65f809dd2eb228c2f02c59ea830"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_corrino_2.json"
+hash = "5b12e54cb9417382f277b64542498d822c7e56661745ca8aa73948a286030fb0"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_corrino_3.json"
+hash = "f50a8fa46f7bf29e5bfa0e9030e07be372c01b598a28b7323d166da83a019786"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_fremen_1.json"
+hash = "1ad138b5fa76de2837f4c46ae515a07cdcb0df101db3b68e208911c44cb26940"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_fremen_2.json"
+hash = "7dcb982c6cb53930feb842a0bcd944da32066337b5d51fd1c1ed33a30ca2e1bb"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_fremen_3.json"
+hash = "c1aaf7bbfe996b9e9ec8cf36e8f10e90555b44689e9bac2778f1de5ce7aef105"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_harkonnen_1.json"
+hash = "c76990cedd63a2d59547268156bd70935a3ce253167c26a71bee950e8c1401e8"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_harkonnen_2.json"
+hash = "8fb6088942b8cb6e3a0f4176db9162f593ccec4772e68efe17cb07b65bd86ea6"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_harkonnen_3.json"
+hash = "f6fa46c7c133f73d7f5fe7e9c2762fa63387a7a00214ba8d328cf1824cc94b67"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_salusa_1.json"
+hash = "1994fd5dc3d36e13b5fc19a44731482635b3aaf4cbcbd5cb79198bc07a4977e7"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_salusa_2.json"
+hash = "fc6a274533bc42af6d5dba1b3507cf8bf7bfd4b315a24d1d2a01e7a767f9ce3d"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_salusa_3.json"
+hash = "a7cda836a9e25df777070249d4a1da3b9dfb22ed197c5b1e7fd2c9948df1b6d9"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_smugglers_1.json"
+hash = "52d400f8bd1700843c428c85a4cadac04a8b76b94c094142c74845001f59f558"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_smugglers_2.json"
+hash = "da10f6ce705852c274cacd145322e6dc3f52673500c6be508c40f4f19fee08f6"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/colony_smugglers_3.json"
+hash = "617d4ba27172369dd515275bd46489a57d1d7460adda4ff2ed99d679c9de7aea"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/desert_watch.json"
@@ -19002,7 +20350,7 @@ hash = "72b457d9d3504387a3b01b3b94dcf8c9dd7b6f0d3e6918320e836fff8e7cbdb3"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/fremen_village.json"
-hash = "5477c1b7176d297d0bcaa14a097dfe9abd62566502c71e8d9834c4eec6615084"
+hash = "0edf407ee2249873107af5c5eba6e8885ca137d31a1eaacf92357c758ec4011a"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/gammu_keep.json"
@@ -19019,6 +20367,10 @@ hash = "4f96d03a28a770ddd9149aa8e29425d81c63ca4fa1c6065e4a3b205229b739e3"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/giedi_places.json"
 hash = "8b48a1036af6744183ad2f0e3ee2303331e249cd8cd0db6c9a8b1bd451a2a3dc"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/giedi_village.json"
+hash = "e20d1ee2585d198d3e8ddb44933f9c4ba2caacdcc3802ad4c168848fa02e6291"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/guild_house.json"
@@ -19059,6 +20411,10 @@ hash = "3c68aeceac5a861163aa3b2e709af5afb5092818db1d55ae4ef75d1f79a152b9"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/kaitain_theatre.json"
 hash = "3d19de59999fd79481dbb1d785e34dbb664aab01dcf8555afda8acca538088a6"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/kaitain_village.json"
+hash = "385914a80305200f0f69be51a32eab8d2306c4aeef58079996f6a0c4099e7913"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/no_chamber.json"
@@ -19103,6 +20459,10 @@ hash = "62884cac43a8d9969f6f677ee591a3102ec5a7533e2246d3e47099adbd8c98fa"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/salusa_prison.json"
 hash = "03af0b96faa0777f5035e5fa197e20741f6d0475efe4bb52fb4ef3f0453e63af"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/salusa_village.json"
+hash = "f02f84ea5715a505a9bd55362ff9dca76898314c0e2ca7901f93aa00d76d1294"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/salusa_workshop.json"
@@ -19161,6 +20521,10 @@ file = "kubejs/data/dune/tags/worldgen/structure/smugglers_hollow.json"
 hash = "d0373c742cbef78e4e779349ff763ae94be385e49b25f5535a960a6eb0ecd2e8"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/smugglers_village.json"
+hash = "78e4c24a71f0c79f2c600d1e6ec91965ea7869b566a5fb6d684feb883a6bd28f"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/solid_footing.json"
 hash = "81b042193e39361d7630dc499421b70fc0b881b83d15edcc0d6f70f7287e9122"
 
@@ -19187,6 +20551,10 @@ hash = "f19abb8abe2a1b4d0e82753df54aa3a7afa04972fa76059be444e8888e0bd77e"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/wallach_places.json"
 hash = "cbd22f90543a2f60a236a904b1ef3a5ef98f17b04d7a3230c85039e31865cbc9"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/wallach_village.json"
+hash = "26d5395b1f925abfba4fcd1e00032a597c8f9462924e4de57691b99aa64a59ae"
 
 [[files]]
 file = "kubejs/data/dune/weapon_attributes/lame_atreides.json"
@@ -19530,7 +20898,7 @@ hash = "82f721c4e871a196ffc95dd3de3baa0568a2ebc23003ce93f8f0f00787ed29a1"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/giedi_trees.json"
-hash = "9d0812316df338e549503efc3d6f0e77fecc349bdbc73d1c5b7793ffed7a6b64"
+hash = "e6c3b2dc3ddc91ae5ad469bbcd2c443848714dfde5f9a557c1374dfb1e613f60"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/ore_buried_ice.json"
@@ -19751,6 +21119,90 @@ hash = "92ef99d1143dc4ce85ace78dae4e896dda97233d218cb4ec534a32687e4af9b3"
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/chk_keep.json"
 hash = "c0b814f7d0f473d134602b781670ed01a3ad9564b2bcd12debd2f354ef55df8a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_atreides_1.json"
+hash = "91be1845fe44a72a72a5c5186ec0f738daf73f0192f5d0454f49553b8c7a3d85"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_atreides_2.json"
+hash = "20d08526990b5a61697e1629c815bf8aac0b3cc7c7ea2b0496161b393aafef75"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_atreides_3.json"
+hash = "438b4f13b076af4ef0de7fdb808c99c78f9458139f365f340ef4efafb306c3b7"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_bene_gesserit_1.json"
+hash = "1adcaec51ced1973d355ead1ab340fde1ee5584730783e1ff144a28a1fe5b79c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_bene_gesserit_2.json"
+hash = "2c82aa38b23f584b41d76fa54e2df2c59bfe55ddf72e69a4c86d177ac6868326"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_bene_gesserit_3.json"
+hash = "b4d61e89fc177e0cf935feba8f6c5b98c5acc1961aef30bb3d11cb65c0c07b75"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_corrino_1.json"
+hash = "4a10f7e6caa86bf97f9fb5af139fb576114253a8f1dac29ced380d9e8cf794cb"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_corrino_2.json"
+hash = "dbb81b1b289595b80329812f257d7e6cfc20376491e111948cd993b448199cb2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_corrino_3.json"
+hash = "fa0eeb95b4d3614d87004d1c92e85334e19c56d27cfabd42e0ed0fd134e73f3f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_fremen_1.json"
+hash = "336f84f46f221ae679e6087d669812d4fd57c564842e3f090cb40723d8a5b508"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_fremen_2.json"
+hash = "6a5f743897aff0a3548d0495e452e2b90b0ce60abbcdacd8a9c9aade152f994e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_fremen_3.json"
+hash = "7aaf6a08750a7af8e5396b8b6422065ae3e5a4df7cb165fcee0410a6cbf33f85"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_harkonnen_1.json"
+hash = "29ee49af54d275717206b2fe6dec886c352582bf88a97b80ed4ffd6e497a1a2a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_harkonnen_2.json"
+hash = "37df070f816500da523c0d670aedac37fe5727c0c20939f35c5acb68fbc3193c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_harkonnen_3.json"
+hash = "077732411637dd898527b356e693ceeadaec557b2c4060ea8f5c0456512ae14d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_salusa_1.json"
+hash = "bb2853845600a3d734264520e07efa0d4a9217caf269ef055da43fc8123363f4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_salusa_2.json"
+hash = "10256056eacd9320b7a409f4d6b65347b530cc3fec4bcba34bc98b1c006ec599"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_salusa_3.json"
+hash = "01f3f587eb42fd8719fe601b7ba0d3de645dc80b50abaa4b41df14e8e64fa8d6"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_smugglers_1.json"
+hash = "f4b90392da026c418b6aa5e4d18abfbb3d9c26b0df8cc3909e5ab96fb9caf852"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_smugglers_2.json"
+hash = "942ad34b1a206277ba1e815eef34226435e1eed138d0e5f16301eb2ed1090dcd"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/colony_smugglers_3.json"
+hash = "3272956bbb65265a7dad4656b3612c3dfb729a1f55e2d12871d6f722662ad93b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/crashed_ornithopter.json"
@@ -19998,15 +21450,15 @@ hash = "4e7e25f7acbb751c9ec54cd8e73f4951c6abd98aa0c0f51e5624228249e4ab18"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/arrakis_sites.json"
-hash = "93ff86d104aad1e453438c8b142a8915b340322e47cad4de07a4a29c063951db"
+hash = "f156e283b36e3843b1d4df7fca64317e66ac87b6ce6a4878cefc4a34086b3c6a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_citadel.json"
-hash = "a4ce88eefe5433c8fa5294f02ccbf290672496a459901f2bbe50e0e83883b47f"
+hash = "724ee274a111beccd522dbcf9ef83a97301ee02b26466654f8a5941a662b0877"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_goygoa.json"
-hash = "f144afbd0f441e571aa72e0b967a035f4c36bee1dfc8e6ed6f0ba2f4445d6675"
+hash = "7dc4a81e1fb213d09ac29ce59d23c0ad7f258272b7a230f221e497c775c9f7e1"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_ix.json"
@@ -20018,7 +21470,7 @@ hash = "3fd80709b1de405eacd705c2f54b72b9af0bee5895e7bacffee81bdd8fbe338c"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_shuloch.json"
-hash = "fa5be95be1002d77e53ab0dfd1dc322056e30e446b42df7babb2749e218906db"
+hash = "5f1a6d2cc22a6b48f9261dc5b56552ac9287200dfc0f94506286a8afd2bc9dd0"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/buzzell_rock.json"
@@ -20026,7 +21478,7 @@ hash = "e48c2eafb5ba99969c28688c1b9ae2b6c8a6de50f29fc4a2c465e2474df970fa"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_hamlet.json"
-hash = "793530043eb69b32a9f42aa5e0571328a6b34241986b5281eebf1863b8ba3a63"
+hash = "905947cc7b461cea881384d84f28a834a2c7c13ab6fac94d8ed3d46cbe9729ce"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_keep.json"
@@ -20034,11 +21486,15 @@ hash = "fecce9872e64a3851b92900cb36c691941da7b5a53cf66ce0a8315a786b681e5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_seats.json"
-hash = "e47a5d836ec525f9c0e1fe3ada8bfa14c0c7431ae4387bfa5a8bf7530f10dd25"
+hash = "c09eecb6da7cd586656a5d0b2ef9b4bf99172c9d98ee6c2d148d2e3391c30f86"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/caladan_village.json"
+hash = "80155b4af554bb5e261f27015a34e50b071f20f03dea9b55c6ed88718261c0f9"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carryall_drop.json"
-hash = "7aea4a9e556a851f3cc0884f2e1b9cbdcd72018e81883c1b58144f85b29c312e"
+hash = "1b8fd9955ec332eab7cd786a94bd3e05091f6b01b0d081f5a1ed2bbd03f49d08"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carthag.json"
@@ -20050,7 +21506,7 @@ hash = "95a705c798ebe8b246823b59693634d0758ce240e3d3e981108d36d3e186019f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/crashed_ornithopter.json"
-hash = "d76e149ef6f5c05939ad8bf1fda6beb05aa232f1c79d186b574bb091d1d58ac0"
+hash = "b878f508d60ebd45def173450148b7f7c182e0912d3ee76636e8195f16ec11bb"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/desert_watch.json"
@@ -20062,31 +21518,31 @@ hash = "662c68260af95041aed6c77dc0c8f9ef7934c2fb86a7ebe310b00d2cce3468d1"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/fremen_ruins.json"
-hash = "1c817635de9bca38cef2dc364135f8ea0935547b1e174c114e5665bc89c2ecc7"
+hash = "6d9b0162e828f26f50aabec8ae41c9bdd7c4df4632d253e1b12acb799c22043b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/fremen_village.json"
-hash = "f261851df88500e0f753fb74c26e58369701db39fc980f5c533634d8e563c286"
+hash = "30dfe0af08dc7d7e9fa9f249be53aa5a261893d060ac8241b7c4113b8fa0292a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/gammu_keep.json"
-hash = "0b2b3ea1bf7c474c1142314f348c08970ff6a17599ddf57f3d1bbd1c32863c01"
+hash = "8eac9c6a72002271e0ece905656195e5f441b0764ca82045f7a4483378db0d0a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_dome_large.json"
-hash = "b970aa67f3e2945ff46f0a8ecfca2319da02260c057278e2ea4fc85432b01b4a"
+hash = "a963fb3ba705fac87d0bd3472823d232286ebe04be0f81e367edd19c80025426"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_dome_small.json"
-hash = "3e6ff10e1db6d2c5ebcf3dda2562c11b1c3ffcb15440c78ba6853f1276e5a1e4"
+hash = "163f10736264ef288a7074b5c17e1152377f0b2f88c2b7481ffa01bb3ccc0f54"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_outpost.json"
-hash = "a6ef11a030fe7f76ebb50c17d3b09b333e51924b49e77655ad638123d8749b8b"
+hash = "a3ac630fe23cec00cc8e1d51e0fd5447abe2f5221156c82b8bf74254b80ee134"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_seats.json"
-hash = "b25dfabe3f1ac1c9b25b02cdda40e66a28c92bb4221af7d61424b8d7fef4dcd9"
+hash = "b94cdcfe578d4401ea5e8d44d1ff238c8f8f51b28e27ac74bce494255135f671"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_sites.json"
@@ -20094,23 +21550,27 @@ hash = "bec50fe9aae83d2456c745d8bdb5442ca073639c48a0d90fbee834bf712495d2"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_tram.json"
-hash = "41dd69ac6a76165ae1d20831682bd270e4496b054e2e343cd6ab4d16a1505f80"
+hash = "833dd08094036d0798835c335f00784e1a89d67ee233fa291a9f4ff2d802d082"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/giedi_village.json"
+hash = "f2ecfe353290152652c16df39f4748cd3e081bab8242f4fefe543742aa25b844"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/guild_house.json"
-hash = "0187b1ec9d574063f973226aef32dd67df3c802cc0f4d1914f47f86161c57107"
+hash = "4145edcca5b2d118d6ad306fc46e5d3a6789511f44ece0e3ff7ca5354e90f10e"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/harvester_harkonnen.json"
-hash = "52aa7b31d756644951989eea4b8f7ad343b94efa273273fe595a38299f139d61"
+hash = "cc0696094c5612613d2670a5fde21b044074bbd23b93c0b6c09968cb843406ae"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/harvester_smugglers.json"
-hash = "3c90c9ee84072d933ccef586a9f533bbf0ae54e26b5b64541334c0a708252451"
+hash = "3a5d557a66cb22050b3c20469620e005e941ff555936f778cc17d65857596b1d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/harvester_wreck.json"
-hash = "4c6ab2db56d169480df47191fccc81351d32f1bf2b2bee377762d601b960222f"
+hash = "0f0b329350ec0f9423eb8413e6eca60ddf5b25ce17330ac668d2f1e191f95ae6"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/imperial_hutment.json"
@@ -20125,8 +21585,12 @@ file = "kubejs/data/dune/worldgen/structure_set/kaitain_sites.json"
 hash = "33d975bcbd21bcf5f7918b90a36e24ee127f09c54495b34985ca253cd92b4422"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure_set/kaitain_village.json"
+hash = "3fedbe6c738a7a7f1bdc68ea485d20a9c1727a50d25715f6cbcdc9d8ccd68c22"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure_set/no_chamber.json"
-hash = "853a996c3459eebb8b0c587ce6347098cebdecc13821b7e1da30384b68802d22"
+hash = "aa9464d31b62a9023b7a4ffe91d3bfac820a3f3b30bdb15b24b54fdda27ee5b8"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/no_ship.json"
@@ -20138,35 +21602,39 @@ hash = "d81ecf9445ce0231e91b3307b09c4dda2db05bfb9f3361c5cc86e2dfcdb223cc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/onn_square.json"
-hash = "458bbf9eed46d8a18d4b2a68078155a7063df2648d65aab0227f7ea70758d2a1"
+hash = "fb51f1a57d852454c2f56655ab614851d88dbbcfc793cd9ed0cb0c4928e4ccfb"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/osc_ginaz.json"
-hash = "3923384cf3d251ee6d33dfbeed82a5a5095712e91a07614044e63f545146558f"
+hash = "bde2daefd34a90faa5265f1db931aef1a8579ef1e484a43b9165c01f289a81b7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/osc_wood.json"
-hash = "1bd0bf2991e9c83d1f79835ee227180a569b231609fa27c3a142d0c1579dcfe0"
+hash = "fdd2aa1ec7b28a03ce9b5731d8a9b265bc82577535e65bd990dee64e8d2e48f7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/qanat_ring.json"
-hash = "8f0d4797ef2e7693d5a5101e7023f973e0134f66c4a1e5ad291149d79a3ab54b"
+hash = "2e78340a218ac04aa05c122f0f04d0fb131ed1142bec05dd17a08186640cffed"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rbr_bridge.json"
-hash = "89f1e21e963fb3911d40fd86f30f1bc10afa98d875cce79f82a2681a93e3cd02"
+hash = "955852b94728976f26e77e5c1b46fe31129bbbf52637831c0ff9bbd030322388"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rock_arches.json"
-hash = "4fd242ead7ee582b298b5eb621006f453b454d4c4b014f0c25361ecdda0ff3ec"
+hash = "1e6d5f40e9f3aef8cb262ec9d2d738c14824d17ace72cf109cb69a1b7e9ed2c5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rsd_dar_es_balat.json"
-hash = "4e0c4e411703ff412d59a7bab91e5494adc8d9ab71542428da431082bf46f97c"
+hash = "66be8480c8769c55c0eba173148ce82bd4aafa1bb04673de3d9c23d8ddccfc40"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/salusa_sites.json"
 hash = "637294d522bc55a43f27c106c05c85ea8ddb99cf8a6c4c3763e8ec612493a877"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/salusa_village.json"
+hash = "95b70efa68f91afdf5627356e9af26138bc0d3a689595c11316fbc12160f5b6a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/salusa_workshop.json"
@@ -20178,39 +21646,43 @@ hash = "feec4a91af1638cf5ac3af0c308a214db2238edc2f11c92cef0dc87e4719efcb"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sietch_cistern.json"
-hash = "1f09323b6e4846f3828a87e44e2d11239cab4b8d64269ba5e28c34871d019bdf"
+hash = "3bbf17d8ee8e566b1a71ff160fdf2808d1c9e2206c968fe844c3c9ad32967c65"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sietch_jacurutu.json"
-hash = "af9ec4bc6033bcf8c82b98bf90da2cfd2bb7913ff563fb01d0748596f974819d"
+hash = "9edca3467134f38b14aa3ccfce0b1a6c9ce5462403fcb08d90593e792a28671f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sietch_tabr.json"
-hash = "f3d02b3e3b444fe07ce00db6192eea5ff799fc6520303671d11a252cf18e8d0d"
+hash = "36f7695eaeddace205215379444fe01e07c7837226a0886a86fed32999c7467d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/skull_tomb.json"
-hash = "f9221a593e5ce2c2d2a4b2e44e636fa62e402aaa814a98fbe2716aa17b65b52b"
+hash = "ff3de0bfe8a6768d6b0dca6de3a6dd6595f08403f588c53ae500fdce131cf105"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/smugglers_hollow.json"
-hash = "95c300943007944c515138ad9e7649672889066513cbf841089feb0277ee99e1"
+hash = "5dc4098bcafc6282a8bc64fa0928cab010529df88a1a6618501038ce61891b66"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/smugglers_village.json"
+hash = "587dcf2307f3d46be0bca42a98e6910952575cc7e245860537af632c98dc6e40"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/terraformer.json"
-hash = "8941a826530ee83a9fdf0d4906cbb9da8133cd27fa8e932196873f914a9180a8"
+hash = "69913c70a43a83feef23e850c21538ca1a5a65564680f9e44303d19d7a359d37"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/thopter_landing.json"
-hash = "7437df296c20e8e375b9322f103e7904560835c31dae71d1926155c62d81baf3"
+hash = "2f081d328ee81a37a6b8a02624a9df506d73ba225b7e0e4eaccd1b67b119b264"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/tleilax_lab.json"
-hash = "f2ea7f67cdd39fee65ea8281ecdb4bda9d672dd6102718188595a5180e51a923"
+hash = "a430991ea96e12f50a5694b32cf5cfd7fba42ee6251db38cb8b3444a31861f30"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/troop_carrier.json"
-hash = "5b38b4419990b0fcceec19eb1843b86226b7db77d441319856e87930b4a99615"
+hash = "4c9760d3b89fd1bdf80cee3119579d88848b5d2a8dbc407e4e8bbba8d48fef8a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/veterans_district.json"
@@ -20223,6 +21695,10 @@ hash = "21bac7615b41c29fe0723d7581a929de644bfccdfb5d206155aed9c5069b31c2"
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/wallach_school.json"
 hash = "7996f9fb36e549afe7e0071569ec41f30b9dd79045a54c18e7a57183b640d221"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/wallach_village.json"
+hash = "37558e975f772343b4abcf42605de7edd139c58acbc6440aadf9652189aaaa47"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/alia_temple/start.json"
@@ -20275,6 +21751,1014 @@ hash = "286c17d47100c0b5f784ba1436d7130f618da3098160284ac3f759e5d359a4ba"
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/chk_keep/start.json"
 hash = "3921c98ebf611aa4a3cd2fb4bb48581e446a8abc4bbb4fa4d5d4b41215210b27"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/cook_1.json"
+hash = "1eec059dd2c7942cbfe9bfb6840b75f8f6656dd5f4b23b4b560d610d22523ab3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/cook_2.json"
+hash = "1eec059dd2c7942cbfe9bfb6840b75f8f6656dd5f4b23b4b560d610d22523ab3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/cook_3.json"
+hash = "1ec420424c374b786a926a4f1959b4d2d3ba4c1c175a9c5f407a240b3a67377d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/guard_2.json"
+hash = "6f2c02e0c38d73e6b071d8afccf11cf575569ee9025fcb7b5c907fb5c290f344"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/guard_3.json"
+hash = "2c8aae06d69f3e75409af95b0a81dd17a561bc840a325e92e7a3283a4b358d32"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/home_1.json"
+hash = "36bc70ec8cfa109deb12462333ccd8096b4d9c75a3878a682f866ab1d2af1758"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/home_2.json"
+hash = "019c2b82ba42798bcd7b0fd88d5aaf567134fa694052ff22627edc9976fba01b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/home_3.json"
+hash = "2cfc6da3debebae3205a3d26451eb081b8bfd6a9fca7cae764e2cd3add60a257"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/learn_3.json"
+hash = "47ffb35914f4d4b2c18d6cc1b70c5f555f041a3fd53df198295a77e08b194a86"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_1a_e.json"
+hash = "e5640a62a1ebde26ec15e096c58354ef290077c70868cb9376d4a0ddb489c481"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_1a_w.json"
+hash = "27b6565e3501ceb1098f8ebedc153d1a4da49ca96f507e1ae6c8783bd1df2e23"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_1b_e.json"
+hash = "792c9c309351ed2f9860a92c433e7ceec58f6e2d30ae8c0230bc00784e0f3d4c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_1b_w.json"
+hash = "d0f2866882a4fde63c5a42102d437a64187a493458ab49e5bcfa61a44d68badc"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_1c_e.json"
+hash = "74c8f1a546e7598f58398dc0a1da8fb5804b68ab95aaca8e0a1d70c31708bfe5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_1c_w.json"
+hash = "08494346a7005d41f7a53a760bc69110f5cec4260e419552fcbf5e625c014fc2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_2a_e.json"
+hash = "de921c323acc4f317b921e68fa3cd8000f07bf300d892643b2f79b866273af18"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_2a_w.json"
+hash = "ce30088ea065744b37ff3b99e6db7255128c39b507bc0c0b8592be8508a83b6d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_2b_e.json"
+hash = "e3fe35a56671c593a936b81ff19d879fc63aa6b3070676ac6f1691cd6fad1437"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_2b_w.json"
+hash = "1505156c2e0499f592c6b5af1692d07e1acdb5dcf0fb5844891846b07e17fa22"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_2c_e.json"
+hash = "640c81c0bdd6bc9e3ac31d6b1844cfac17ef89f98bfcbcc63f8c5b8a710a62fa"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_2c_w.json"
+hash = "2dc9d6500f1ff4eadba07078329e2ac87364a1c6d1c804eb994ee8c589dac9cd"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_3a_e.json"
+hash = "627ee2ce60a42ff7d0e8d0051b62af88c83077e4b6e8a1d16432d1fc17d2c8c8"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_3a_w.json"
+hash = "d32905ba9bccfecaaea02e831decd8d1410d705c25e5d2f5ad7b5bf6da8b5685"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_3b_e.json"
+hash = "d124c2463eb699e11002e8e9a99193e9d6bb3ccd2e07fe5f1533707402c3933a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/square_3b_w.json"
+hash = "6c7bbd23d72424ad9ac2a1f3ab0a9191aecf754667c6804678f53e13723318da"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/start_1.json"
+hash = "c6a6eba4301429c8632ed3ba1b4f933dce22d407dbd81319a83b8a5f2ec10d12"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/start_2.json"
+hash = "f9f1d3bec5a53ca9dc6fe1ea03dbd2025ef2374f738aa4ad0ab310c19f8624b7"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/start_3.json"
+hash = "b9b2a04e87fbf3e929ce03e9ff09c4c2f734b2b3786b2a3c449de9c7081d6431"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/tavern_2.json"
+hash = "30f224d71c5e2ab6c4b034fe52f5e0808e5ce88e7b43ad6d9afedac8786c67cc"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/tavern_3.json"
+hash = "30f224d71c5e2ab6c4b034fe52f5e0808e5ce88e7b43ad6d9afedac8786c67cc"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/townhall_1.json"
+hash = "24008b26c8ebe8b1c8039fef27c2bb1b27094f4a4bc4e4853c3328faaaf58d3b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/townhall_2.json"
+hash = "7e56363ed4a84726d40d05f58a81b299c59b23027744ab64428a9ce9b33241a2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/townhall_3.json"
+hash = "f0ad5c53d9f2340bac81698c44862f05e155b66b7ee8a2946e7ac91b09058cef"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/work_1.json"
+hash = "3d61866074d757f3874997f582494c82e0322094a8c8c7655f40100b6a4a1428"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/work_2.json"
+hash = "3d61866074d757f3874997f582494c82e0322094a8c8c7655f40100b6a4a1428"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/atreides/work_3.json"
+hash = "3f94de4a25559629955f51cb8849d7c188951d1b67aab9d2214f722af1f0a1f3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/cook_1.json"
+hash = "9cb4a33a5985a3f928559448e898d29093461ce982aaa9d329e7c4d6475f4740"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/cook_2.json"
+hash = "9cb4a33a5985a3f928559448e898d29093461ce982aaa9d329e7c4d6475f4740"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/cook_3.json"
+hash = "d49cb38d28237a85ca91ca265d06a913c09f6e8641ea2b961b030ea8750faa2b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/guard_2.json"
+hash = "adc7fe5ec5776490315239582ede6be62751225cba7720b2cf4e9127af6f0f1b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/guard_3.json"
+hash = "4df38f42e8b2312fd8479ffe88562abd933555d5a535f001fb02496886497166"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/home_1.json"
+hash = "0dcc7e8b85a7f6cae1b260a7494061d4f30198c18c056f78c2615c4a6100b181"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/home_2.json"
+hash = "933ab7f93ef5d251b3c19012454722148fd419d0cf4666da9e3dc5656ddb1542"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/home_3.json"
+hash = "762592771e45c11284b7a8f098de65c51e761b666ac131ce37a4e61518c612bc"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/learn_3.json"
+hash = "b4bcb5cbecd0a7a103a45a96b64d62297f572e423e8616a39b02e03ec292afec"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_1a_e.json"
+hash = "7ea0ba89e58431a95372e5409e8b4c99ca36e3fa543d12be9e44171c2e342bc3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_1a_w.json"
+hash = "9a9f93f59fa527b0eb39b889aa6c501bb7b51264679e1c57400fcabbfebf6c2e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_1b_e.json"
+hash = "1431e27b1c2e5641d48009a70b31cf0597c2a7b17f425bb7f5ec44862d773f30"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_1b_w.json"
+hash = "57fc107a749685ca9fc6aff3bb11471cb11da42de43a6d9823c8d909ff3dfb33"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_1c_e.json"
+hash = "cc19b5a1308cacc6bf4ee4b3ff14b5ca2eb2ce8f704c8d27a02aa7d1598b66a5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_1c_w.json"
+hash = "a027207c083981bb8d57873378efe97b93bc5eaef46d61b1fd7d937c9d973003"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_2a_e.json"
+hash = "b6f8023ed205aa9bd06ab35faee8b67f22f898577d5c087407cb99dffa109ea8"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_2a_w.json"
+hash = "4a96ab558362e4c15c752e23f0ad884d356e8434a33afc4af88d658dbe261c01"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_2b_e.json"
+hash = "cedd01017d62014de32eb52c0d8d532ff4c4ccf54c1c10093158a1b0ddd8ca2b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_2b_w.json"
+hash = "8811ffdbae0c5cd47b79aa0acd3af6abf79c1b59cf9800c801b72f06a6872468"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_2c_e.json"
+hash = "71043d4812bc0476b1c5d482be12ef39a20924ae509b48cb3026ae7b98f27176"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_2c_w.json"
+hash = "fdfbd26f6614bbbd9da3e74b336cf45983f6399b0168de819e273a3415d1abe9"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_3a_e.json"
+hash = "e98fa610b2efe8497047079ab2b0adb912283a7a5a380e609471c9231c65a019"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_3a_w.json"
+hash = "772a4cd76ca87bf0e7dcf2c446f27a63893f017d95d3d73a61cfd5f829e02106"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_3b_e.json"
+hash = "31e37e478d1e048011a578259ee50b5f4bac4402ed46af560afe5267b9e94932"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/square_3b_w.json"
+hash = "16299179b2c90cda4b2c3c0745d7292ca8d56159c08c9739f60cc3ae5f408809"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/start_1.json"
+hash = "4d98666bce65e7d92f2fff201e89fca3acb49d5645f4adde1b53a6440d5044f0"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/start_2.json"
+hash = "f24a0856f5e28b9a35e713b63a9ca1dd2a8c0a60169fdc77ecf9750601e8984c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/start_3.json"
+hash = "00cfbb4a2bb658e7115d020fca3c2fcef98f3287d6e986848966c18504230389"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/tavern_2.json"
+hash = "131e89c1c9861fc53911eea5e8270b3b7669bd727b5070624e1ceff79bc9e518"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/tavern_3.json"
+hash = "131e89c1c9861fc53911eea5e8270b3b7669bd727b5070624e1ceff79bc9e518"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/townhall_1.json"
+hash = "e2a545444f62dc01789d0e78bf363c93e2d60f4d97178306ebed129c2a6a53e6"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/townhall_2.json"
+hash = "6b93b93adf64ba1e812626b0e12acb01da90d88a7602eb8fe08cc1680af46d7b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/townhall_3.json"
+hash = "9e96daf3e32842ff1f47852a207e3b13ecccb5733e59623bd173cde0be2d9540"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/work_1.json"
+hash = "729562b4df7b5357bfc47a79c0681b5809e1fbbaa0236fb2796e66da6b4b0d55"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/work_2.json"
+hash = "729562b4df7b5357bfc47a79c0681b5809e1fbbaa0236fb2796e66da6b4b0d55"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/bene_gesserit/work_3.json"
+hash = "ae9002ffd997143cdbea85f0051a770dff0f80c911d95e64235569575e58a91b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/cook_1.json"
+hash = "fdbdae1c33ac96e48fbf07368ab4d2e1cf69473ae513dfa90f4146809c425f32"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/cook_2.json"
+hash = "fdbdae1c33ac96e48fbf07368ab4d2e1cf69473ae513dfa90f4146809c425f32"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/cook_3.json"
+hash = "6f80aea661919f0aa7bb80037f14f339dadd40a0ea8fb7917ea22bf64e142526"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/guard_2.json"
+hash = "76b5bd3cdd45d84b82ee18f325d9519103718a2eb52328e3e4dbf49fb79abb48"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/guard_3.json"
+hash = "585b50445cafa45fd715508e4c7be90679051b8f7631a13f8fa16a6cb04a2db1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/home_1.json"
+hash = "27dc86796ee9568a2dd67550321072b64b87534ad8d31a247eaef473668901b5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/home_2.json"
+hash = "ab585283d1ac0b951a91f318c9939b5a9f23231d33f391b0ad283677987d53fd"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/home_3.json"
+hash = "98b2eaf6ed3b96d1a06f8e6bed9f29f543994ad1220c0ebe653d1a617dd54382"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/learn_3.json"
+hash = "ff63145aabc732972b740c30f6853caa19107e5bf678b6b46381e932bfa70a8c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_1a_e.json"
+hash = "e4b0162f95ea85b56dc7f62c3650d09e0ec08c0b9d484adea71efa36f663142d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_1a_w.json"
+hash = "d92788b66aa19d085f27f7fc90b1bb72886399a9c5affe8756898d4594bec7bc"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_1b_e.json"
+hash = "7caf860842de78604e3f1d3d0dc3e0ade342dd2c56fb07ae73feff8e7fef65ac"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_1b_w.json"
+hash = "4cb901dc3dae94a1133ee8a2faacf8720f42361a7726df4d9a5a83219981294c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_1c_e.json"
+hash = "91efb9f35ba748859096846e17ef69b736123dfcb3921b5c305ececcca897e98"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_1c_w.json"
+hash = "ab675d0fd99a135b1d6f1ead558b6885ed24696aef9e92cba01a05387d8f0648"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_2a_e.json"
+hash = "c3bd560d6c429efca52527cff0929e8f391e995a9e3f9ad6adf4521305fd97d5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_2a_w.json"
+hash = "b74b3cc8be225904e55297ba3d62c6427abf96c7da7e61b750ac353f87a672bd"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_2b_e.json"
+hash = "ca4b91c1a3987659c3a6ad79f27f93f12a2d93d98fc0805e1a98c0c23891a11c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_2b_w.json"
+hash = "3d58e59a6a52c0643eb0a6390d6f5c016fc6ac67d5b92952f43c84a70bbf0093"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_2c_e.json"
+hash = "346618bc7207f1ae0a11fb6561c84ff710f5ec1776663f56765dd874f8264fe2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_2c_w.json"
+hash = "fafcf49354ae8655b5181fc8c1ab908d3533d47b880d7e8bad4350ee692696df"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_3a_e.json"
+hash = "047cb78f73ff61544c47484dc685cb9fee18e501080d15e6ca4126abbeeed8e7"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_3a_w.json"
+hash = "9be4cb2c639f09c77031b3e28ee7404e26d6afd75695ab8a4ae04a028d73c446"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_3b_e.json"
+hash = "2e5251597e2ad449fe37b9ef9f478a76985f55e8be789ce87b9b3eb24739b686"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/square_3b_w.json"
+hash = "0397b2145141c5c904e9e4c9e4ad7997b4be0900bd92a868c814e6f941980c5a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/start_1.json"
+hash = "3da17acb46060bcdec0ce67abd144b0cc24ef358a08c6148c76ff983e9c1241c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/start_2.json"
+hash = "543e50e4fb9dddf513af52ed4b9718f565fb31a4f99071b7af8c03ee75d581d8"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/start_3.json"
+hash = "98a96e3d25fc14260e018020e50a14bb52d9b47a474df4e12ffebaffbe111559"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/tavern_2.json"
+hash = "c8949142b326d78be2b40d896c65d0a2d062fcf574326739822f241f23ed68c6"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/tavern_3.json"
+hash = "c8949142b326d78be2b40d896c65d0a2d062fcf574326739822f241f23ed68c6"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/townhall_1.json"
+hash = "9cc18cff366abb41cc46cef25c93a19a3355021fc10b5fbb3cde624adb678121"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/townhall_2.json"
+hash = "6f583c3d5906a3be1c3fcae5c3d6e5163fd889ab1ad0aa220e31fe29b8fa01d4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/townhall_3.json"
+hash = "5d184eb0ed1e481390a3ff379814cbf4fed87679504b4de78d74aece30ba098c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/work_1.json"
+hash = "5b7ebb2fde68c2107fa5dae371ff9b84582b8e701e8e344a4f1058e93359ca94"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/work_2.json"
+hash = "5b7ebb2fde68c2107fa5dae371ff9b84582b8e701e8e344a4f1058e93359ca94"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/corrino/work_3.json"
+hash = "fedba5e4bc9023dd27acef10f8895c01617cc22f4dde7f7dceeeec65fc09b218"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/cook_1.json"
+hash = "6850420980c56acdab707dd85e1fe66855134f026064139b405a8af911c8c207"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/cook_2.json"
+hash = "6850420980c56acdab707dd85e1fe66855134f026064139b405a8af911c8c207"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/cook_3.json"
+hash = "c9ecd40098239f2a2810bcb80384a2aa61d146cd3dbbdfe85f33d84633d1a69d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/guard_2.json"
+hash = "573e0c13ad329bfbc255ee3139dead82939283525361397759758f570fa1b79d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/guard_3.json"
+hash = "7d8a53026655b625b82ee325ed901c7212ec8a7d4287a0f17ea8e5c76fb04f86"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/home_1.json"
+hash = "c55af15be5d60da97860a5457bb84f10df1c44f0ece757ae12ac391bede66a5f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/home_2.json"
+hash = "da85bbe89ae357c4430e5073f519c1a8294d796a72801f0f97be7143a033540d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/home_3.json"
+hash = "18c67f91065f552fb6848923149ca5c2a70a0e6081f8100e49e8ce296c3f5596"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/learn_3.json"
+hash = "dcd05c89aed550618d784ae6ca94bf50b8da98e737d57c2fda03f083bb1006dc"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_1a_e.json"
+hash = "e0614feb39a7de62aa0106829a910de5fd36f5e23780d5d7e7124f609475b940"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_1a_w.json"
+hash = "1c429cca2ae97e22ff5f3fb6cc4032590b3929aaa4ac31860f7389a33fb69845"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_1b_e.json"
+hash = "d1a876bfd29b79cf1e0312c2335007f7fa25ec21eb62bb233eae6e23e35412fa"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_1b_w.json"
+hash = "735fb60feea477bd0d473935288561249c48659c9986e8dab60ed824cc5aba68"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_1c_e.json"
+hash = "ddc949d742d05b6977d21ab0df56566b3764070274bcb66b6ae85d394aa56f2b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_1c_w.json"
+hash = "d673fb771466553f355d643952a522eb59ff8e062492e09eb03909c090b6b2c5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_2a_e.json"
+hash = "9e557036bed4d61ffa36f810bf55bfc2dcdc30e0762378ea483374244f342e7f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_2a_w.json"
+hash = "22a7450443b95333c491d5c200e7af9b8ccc1e55b8d8ab62d6bc0a52e795865e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_2b_e.json"
+hash = "22c937a2c67cc27c99e8df24095763073ba523931cf4e435eb9948ee6d41584d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_2b_w.json"
+hash = "f363122cd489ba2fee606471a4bf55f88df083a13c5ac61ba071c4cdf4f17992"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_2c_e.json"
+hash = "f1248079cf2ae9b55c182edc47ef243deb74bb7b722306d12312de8344569b0e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_2c_w.json"
+hash = "96ac26550cfd1b89e5aaf0fe4caaeeab2ba544fdad78ee63baebd63617593903"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_3a_e.json"
+hash = "138c0a3c2d4afc2a832d8fad6244a65b4c9b12f166b7cb01a90f5f908c3d88c1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_3a_w.json"
+hash = "b833f1638b427858a70dd6c524bdb75898927c147e98f05dbd224ce9ce0169b4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_3b_e.json"
+hash = "3f16a90fe1757fb38d4843132e6086fc43ade8cfe713bd1b1d3318e58a713864"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/square_3b_w.json"
+hash = "8f19854acd0230867075f90568752b9758a759e70372bb3d1fd093ef182098e9"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/start_1.json"
+hash = "f78f1b6d1455817a7733b460943f40a8e23fc86d9ab8305f5a1127a9148ef2d2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/start_2.json"
+hash = "855899de5e25651754a6f071622a8c1b5614816d555cfceb57032ca9fe51dc1d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/start_3.json"
+hash = "1d303cf56135642950be8bd3ba496839200ad510658050431cbf6aeaeb953d12"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/tavern_2.json"
+hash = "964928b31bfaaeed2c123e037d9b550a8ef2e4df371df9e2a368f2cb0dea1f0d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/tavern_3.json"
+hash = "964928b31bfaaeed2c123e037d9b550a8ef2e4df371df9e2a368f2cb0dea1f0d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/townhall_1.json"
+hash = "dae81d83e4a64c2c553df2547e8c72d4e67f8d3717551ec1ec4344597f0996e5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/townhall_2.json"
+hash = "aa4bcf4ee65f34c3fde9b5527ba73407456834279e2f6ad36dd943f1ebd8d808"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/townhall_3.json"
+hash = "dc98a6cdff47169c30e74203b43cc5891b77e8e5a13e6f1945f2c463d9ea5561"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/work_1.json"
+hash = "cc7b858803d9437ea2f307b7db6bc44d27922ebd436146d62eddc1b996efec5a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/work_2.json"
+hash = "cc7b858803d9437ea2f307b7db6bc44d27922ebd436146d62eddc1b996efec5a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/fremen/work_3.json"
+hash = "2f3c5c85372293a00f43463f089fceab709f32779b1e99c2dda52e738056ca8c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/cook_1.json"
+hash = "d9bdd8abec693959923d454077641cf74d91cef0aa47efb19de329c14a221bd4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/cook_2.json"
+hash = "d9bdd8abec693959923d454077641cf74d91cef0aa47efb19de329c14a221bd4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/cook_3.json"
+hash = "198e8735c6da1ed86eddd858de39c7d4b4aa51399c2017853a0eaca12bf29d93"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/guard_2.json"
+hash = "24b7574eab81470cb02167942929e6a605fe7e7f2add34a7e276fcf2c76b6b1e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/guard_3.json"
+hash = "789036dae19b4c1c42bed207a574af6e0cf67f7b995299046e0de2fdeac3d136"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/home_1.json"
+hash = "9a1cb8b1a935801cd7b55ade3d34d52e29e8b9f5f36dbecb217cd3123e89d2a2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/home_2.json"
+hash = "706444b45fe36ba791caf3afe41de76b0f84f542ae5db15779f61695fa7d21c8"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/home_3.json"
+hash = "1d4975fdc17a500ecafff4f0d5b947a28048e107f2aad3b49a62b2f2a1ae9af5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/learn_3.json"
+hash = "36177460fc692b6edd5456f9a8bf3932fdc8a91d90eb1137658e9f22c024ea32"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_1a_e.json"
+hash = "7a3b968562e01cf3e21d5cb35c723cf93cf3df940e04453513c591be901f9b00"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_1a_w.json"
+hash = "aea2f73fe87253763f6c977978197ae03434deac99adfba1a9ada4d637a6948a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_1b_e.json"
+hash = "cd3f5f8277e8083c226decdaf2ca5d85e05c31edfb6687b215174a2619deb6fd"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_1b_w.json"
+hash = "9facc7cb8d8dbd492ee894d866baf4c1b068394a44fe54488504b7e2f856e33d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_1c_e.json"
+hash = "127b5bc7b31844bccfd0d7c2362284b850cb807f3c086171c32ea9e1e5da62ee"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_1c_w.json"
+hash = "f773cd48982af5db3ea438a7afe43e4262cc0cf7353723658a78be7d1b9b2f5e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_2a_e.json"
+hash = "09ac3ec87cb93efd8935aa11378ffb5292e339c1767d0ed9a374ecc06b5a00e1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_2a_w.json"
+hash = "a513f23c5ef4eb4699d056b8382813b5ac922dc14805d101283329ae54febb8c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_2b_e.json"
+hash = "0baece316d25458c3d34e917d42102c92919e43ccef1600bedcabe0a102f88da"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_2b_w.json"
+hash = "fbf4850242708827dac7722b65d3845a1c9ec848c2f6fb4e408889b73de8ea51"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_2c_e.json"
+hash = "b1a1b5696dc4bc59e3d94338e3f50486d0d9711d975bd00c4d2ac12bea0b4464"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_2c_w.json"
+hash = "a80726a441bcae812a822f7d834393ba4ae197169d9f9be3e443b86dde50a2f2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_3a_e.json"
+hash = "5e3c892b7e1bde549f2c1e6e4635548463dde672cd7524d8bd696973570693bf"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_3a_w.json"
+hash = "d15b35b5b41b4a9de1d91b3195a4d31f96d3636284303ead9224e22f0b93e9e2"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_3b_e.json"
+hash = "3af4b8a19df01ba311eafd27eb3b39bde02987564e36e1e76eaca57c6f318571"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/square_3b_w.json"
+hash = "e6265807a65a694fac16928c2c1a3102567ab7485d66edd2fe42e71df9ce8d0d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/start_1.json"
+hash = "f5b82e2e0a0e19794d4cfa2207548c5782a8d3f6e46a72416ccd5d31c4e9ec5a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/start_2.json"
+hash = "0797b4ced940ddabe0a919d2b3acb606a64f0b345b29bc9d15492ca2747bca7a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/start_3.json"
+hash = "7cc4dbfeb1e592635a347f8e3c49ed70b8b8a302f7493045494321fd0036ca44"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/tavern_2.json"
+hash = "c1f2671e00fc8439abda73db3e5187692b1894d9c5c3ea9666fc039f6d2a215c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/tavern_3.json"
+hash = "c1f2671e00fc8439abda73db3e5187692b1894d9c5c3ea9666fc039f6d2a215c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/townhall_1.json"
+hash = "07c245ab96bc0a579f180a363ab0e3ee4e50e6023954778d0d1455a1df3e0cfd"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/townhall_2.json"
+hash = "2630130403a7c0412f9078f73f36af5ea5a4ae584d317c098dcfd2d74e5be218"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/townhall_3.json"
+hash = "4ca9691fd6ca8c9e5f288b64f8072a2f3ab66284db1c979248b4c265448cf1ee"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/work_1.json"
+hash = "f9d4a97a013b5a3d009dccf3e1d0da4d11c0b5f1c345ef085e579cabbb30cda0"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/work_2.json"
+hash = "f9d4a97a013b5a3d009dccf3e1d0da4d11c0b5f1c345ef085e579cabbb30cda0"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/harkonnen/work_3.json"
+hash = "ffc6da7741b5247d9818e469b7267f23ded9eef1a9d46d9e9653759e736dd11f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/cook_1.json"
+hash = "aff82aeb4669d606f5589e306a5e77dd7a749ed745e477f1b4c674cc3b2bde7c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/cook_2.json"
+hash = "aff82aeb4669d606f5589e306a5e77dd7a749ed745e477f1b4c674cc3b2bde7c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/cook_3.json"
+hash = "4f3fa9d185517996a89aef2461acc004b5098aa798b2e478527982f000fc9a38"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/guard_2.json"
+hash = "63192175e8ac28c2d12bd0b3d6b5694fcf51512197a7e7a4e94eb299374d5706"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/guard_3.json"
+hash = "b61e9fcd098a3968f725622bd70ceca274ec535d398ed94d24387b01d2714a4e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/home_1.json"
+hash = "40e4bcfc22d42b0ada35ffa63982d83aaed7eaeb239ebd0309a4035e00e2c510"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/home_2.json"
+hash = "209f7fc22a08847fb726cb29964b8e423edee9d02a2d12696ec1da237abdae6a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/home_3.json"
+hash = "b9b4aaced2ff6c7bc0c8bff0cc2a8285b16bde71ed6e616d8b5edc9eab2e8f6c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/learn_3.json"
+hash = "fa6cec68e1139a90a104fe1e9c2aa517fd4c41e4ed85abfd918622768db6d5ae"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_1a_e.json"
+hash = "2f867fcd35c340b2f3444203b6e000d8eb65a11e6d3d66563d9aaba150e06d7c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_1a_w.json"
+hash = "04e2f4539a1ab2b75c1299894bf2ae5ec99ce15286e889481bc727c635905d2d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_1b_e.json"
+hash = "1ca1e2fac6bfc0d4284898c87b62b535db7b0765ec2a297cc6a4e0c53db8db07"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_1b_w.json"
+hash = "e7bdafd7f2ee4fb86af720334f62dd4337dc671e30fde63e10e15c7454fd10d9"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_1c_e.json"
+hash = "78eaac35f1a58337f1fbf901e1dbb7ea4309be3af3b44f9957efb1fff6071ad5"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_1c_w.json"
+hash = "7c521690f879f023afe33f7530f69e275320a80b2e9c54b10995fbcfdaadf935"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_2a_e.json"
+hash = "319f1b38a61609441423cde88434be91b96bb49c41426f4cbe8a565964267772"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_2a_w.json"
+hash = "4bcb5cbc9fc6fe749549ec8d943926abdcc70a982ca532fd0fbf66e729e4a80a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_2b_e.json"
+hash = "1153d7e118d82444c088a77eb487de38c274798989efd7dd1b338f551de4c406"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_2b_w.json"
+hash = "e4bf1be64ead0c625d6d2620edd0255dd38ada5a2f916164410be4eb81bcdf15"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_2c_e.json"
+hash = "40ed11cc4888391913de54bf869a94aab60c4757d9e2c87b4a842fb6f70decb0"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_2c_w.json"
+hash = "3c06db1dac65cb2a5b3d76a33333fb633e67402ed472fbd442cce6ffc0d4503c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_3a_e.json"
+hash = "6265a7bcb07ed972d7bec0901a2ff652a37d8cc9c1215f3c8a0b14c5fef65fb1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_3a_w.json"
+hash = "1186a64be1b6665952135cc161436e58f1a30cb731abb5435c1d70b3409db756"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_3b_e.json"
+hash = "3b5955eef1df697a278b41d868d3fe22891378abb19f00fc93fb8962fd482726"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/square_3b_w.json"
+hash = "35365c3aaaf3ae89219f31f54fb0f2fe1535c9f8246bb299a1479e37700d971a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/start_1.json"
+hash = "1fc74c979952252e90466bd5d538f90dbb155740bb1c5e5af6d36de3b7a55e6b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/start_2.json"
+hash = "9f7bfe3b2367892ff1234649e405a3fcdef7b28390879aac4b63e5486fc83333"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/start_3.json"
+hash = "60cf8f044e6c0ecb2d5fbf0aaf9b0e67c62949eff3861208256ad9e680f8880d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/tavern_2.json"
+hash = "19eda898f34b083d02d5b855f4422e586b6d7749d0a01048687ef4e3b5256278"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/tavern_3.json"
+hash = "19eda898f34b083d02d5b855f4422e586b6d7749d0a01048687ef4e3b5256278"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/townhall_1.json"
+hash = "888836255f9c39937655b6610f43afa9ff39759ff2aa79f232360ac9eae5f267"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/townhall_2.json"
+hash = "79bf99b0e058e865955b0489a2fee59a9b9ac6082bdebe8b223a67ff5c03dda4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/townhall_3.json"
+hash = "8f7c398d472ad0bbd366763e0fdf1a1f1fe5c07edc4accbcfeb538cb7624ee27"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/work_1.json"
+hash = "494bd6f0dd9ca2bbb42655b09f1b8f7a7ede954c206b8d22254561813993fb90"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/work_2.json"
+hash = "494bd6f0dd9ca2bbb42655b09f1b8f7a7ede954c206b8d22254561813993fb90"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/salusa/work_3.json"
+hash = "a65e8b625ce5a610736ed2c7a3440e3b4d414e03b7c8700a36f9d653f6fd13fa"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/cook_1.json"
+hash = "61b8d14c002d91606c5ebc01f501011027155e272741f7632d18249611262da1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/cook_2.json"
+hash = "61b8d14c002d91606c5ebc01f501011027155e272741f7632d18249611262da1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/cook_3.json"
+hash = "fefb0665c99d08ac2ca7d265828d962a63c12743cb0ed83a544488b3f5385b34"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/guard_2.json"
+hash = "c09bef92c2b1aaca7339fef9a718ef0d0dcd08f609b0bf987036653b25f452b3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/guard_3.json"
+hash = "083c21cb35d95a55ea0c48549ef0321a32d190ede620386346c4f59458477bd7"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/home_1.json"
+hash = "f487c3d84b6467473c385c01edd71fa5207d73ed42999b00268b4cb4b2aa1334"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/home_2.json"
+hash = "4fe1baecc6cfadbd282c621a6ef32838a2c0727eab0d49e5beacfffe043b7ee6"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/home_3.json"
+hash = "d7984242a206cd09c3af5c745d11b37c46e5d1f852a474a410737fe150e54437"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/learn_3.json"
+hash = "dba1fc964ed62fcb81e52fa461a050dcd3392b47fa3b1987034c720ce36cd607"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_1a_e.json"
+hash = "254f36de9f69811813ea57f9203bef189046070a4e0dc24f4e60a1790073e0db"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_1a_w.json"
+hash = "69cc86e4c35d922190ec120eb098be4d2fd22342f63556ac472f344dfe061865"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_1b_e.json"
+hash = "b76c518ad5a1cdb646bb2518d58d8a973afe106ea9c8597b03e151964e89542b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_1b_w.json"
+hash = "b93103e21427c00315c7b4a444082fded2bfce1690fb2b0b3bd347b7dc7f2082"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_1c_e.json"
+hash = "c1c6f22ccd87ce2860020c271a29032b4750393a82d1b84673656d0d72cfb4fe"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_1c_w.json"
+hash = "deb105e92750381d9baa84b222923536309bea14520d6050d11c63369bcb51b3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_2a_e.json"
+hash = "5f57d488d9864728114bf83963fd8cb92dfc5800dd6453dad3735d2ea0f168a9"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_2a_w.json"
+hash = "fe5bdb9fbb2be7dcd1110b27ca6b11ab4ef2e8d3f669cb9ecd65081a82c91265"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_2b_e.json"
+hash = "4256a114569f3f08b47d626a7cf46a9904b855ac007d2b429c031f472d2ad034"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_2b_w.json"
+hash = "3795f87020221fe90c1ab24e49cad991be78ec9c4197d055c091e9ee15d36a85"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_2c_e.json"
+hash = "0c49fc0ffff7add927b159881e9cdb11acbc27b72cefad2511dd5cd6179d6c2d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_2c_w.json"
+hash = "6cb502560ecd16c5c89cd22e5b8b1c997eae69e82d69ae3a038c5114723f4358"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_3a_e.json"
+hash = "533ee031a400edd8f84fa11baa15db1a494ad5322f935c319d4da249c8e20909"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_3a_w.json"
+hash = "d1a704ec1b25870080442b086f886f48a7cee542b8adf393afb991b85798c294"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_3b_e.json"
+hash = "40d62acff70d21056f3e1e5b59939b892babbbe2c8c759cb41fa4f25ff0ead8d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/square_3b_w.json"
+hash = "62506735ac5fba00d6e2a9b650ddcee86203e7632b127a8e1f08c25e35c9865c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/start_1.json"
+hash = "c7e1a2041670264ad2761fd7db0a00b0817548ae49fd350bdc2048e23c0442a3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/start_2.json"
+hash = "7cd4afe392072520c7e354411bb22d39e78c4d1cf4302acac1b1236f32bd855e"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/start_3.json"
+hash = "296edb73176b2b6559897cef82c512b3ee9013f8cf07ff60fdc46cbed0fed879"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/tavern_2.json"
+hash = "7a4d6c4b03a91f29d14e6b1834a9b6cdb0eff13370d0bf2907ae4881c2a2598b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/tavern_3.json"
+hash = "7a4d6c4b03a91f29d14e6b1834a9b6cdb0eff13370d0bf2907ae4881c2a2598b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/townhall_1.json"
+hash = "5a6575e9e79bf5def3936fb087a8444c4b0dfb4d893afe352f8ae0c1d0b1da18"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/townhall_2.json"
+hash = "b88a453d7194f1a72c52653e84641cab8b3024206360ccf662c074acbfba2022"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/townhall_3.json"
+hash = "b7c47b5f7d12559c0d950f7b03e4eb4ae5f63c3d1c96081ecd426dadfefc0952"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/work_1.json"
+hash = "f00182030e9113e16a9d284a835f139ebe865dd8f8ee854ffe225228d88736f7"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/work_2.json"
+hash = "f00182030e9113e16a9d284a835f139ebe865dd8f8ee854ffe225228d88736f7"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/colony/smugglers/work_3.json"
+hash = "c7238cc3d9965973b9737cee63fae2a7888573c35c3d78ff808514a2cf00821a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/crashed_ornithopter/start.json"
@@ -20601,6 +23085,10 @@ file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/chz_luthier.npc.snbt"
 hash = "79931f66753cdc6e7a2127dd6c16d98edb67f33b08ecc2606b3652277b22a156"
 
 [[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/corrino_bailiff.npc.snbt"
+hash = "67fffde2ac37c3c1e9d9c2bf0d37303c7c5f0a7ae8b6cce1139010176b3372b5"
+
+[[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/farok.npc.snbt"
 hash = "46589adee93ac6913525dd63f4f5fc679175a68b596553ee740af87e317555ce"
 
@@ -20657,6 +23145,10 @@ file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/reverend_mother.npc.sn
 hash = "d4e741b7a7efa95af18f78bcac9e0fbf3b22897fa022308052d8fadc9e8f72f1"
 
 [[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/salusa_warden.npc.snbt"
+hash = "579cae9671079641a846fcc2754e479db0a9832b974b4826f278b6b5d24f0493"
+
+[[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/sand_watcher.npc.snbt"
 hash = "ddd8b7bc2260c7f15cf46f5c37d1b0febbbf4bcb16ed051e26d87e9dd6b8ae7f"
 
@@ -20685,8 +23177,16 @@ file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/smuggler_boss.npc.snbt
 hash = "9331fb48a19e769e4e3bd4857069543f18a625faac238c479832ffcf20559f08"
 
 [[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/smuggler_captain.npc.snbt"
+hash = "30797d68f8e43c094eef6bc9179dc98054724a01fb5fe4cc02035de0480fdd06"
+
+[[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/smuggler_contact.npc.snbt"
 hash = "361191446eb92239b6c7b69f27dac7b80858b975d36560e4ddf39ec53430c424"
+
+[[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/wallach_proctor.npc.snbt"
+hash = "e57043b936a60db298926b485447e510428e8f1924ce440203b537e481a9986c"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/water_seller.npc.snbt"
@@ -20946,6 +23446,10 @@ hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
 [[files]]
 file = "kubejs/data/minecolonies/damage_type/dune.vil.champion.json"
+hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
+
+[[files]]
+file = "kubejs/data/minecolonies/damage_type/dune.vil.corrino.trial.json"
 hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
 [[files]]
@@ -21373,6 +23877,14 @@ file = "kubejs/server_scripts/dune_atomics.js"
 hash = "60392faba85a1f627bbbcb993bceeebec036b44eee169f1a5419177aa0e5d2fc"
 
 [[files]]
+file = "kubejs/server_scripts/dune_banners.js"
+hash = "25e43f5bb048de70c05090d9dddabb1cba3a3b13915b4d7ec85671e4bef1fcbf"
+
+[[files]]
+file = "kubejs/server_scripts/dune_banners_engine.js"
+hash = "618caecd6064e244c626bd8d7dc10d9e5661b014bf27061638ff006725a062e8"
+
+[[files]]
 file = "kubejs/server_scripts/dune_banquet.js"
 hash = "23017cc7344869261a5765f7934e9afeb447c2e44e1b3995ca082ceec37713f6"
 
@@ -21678,7 +24190,7 @@ hash = "2f0dc488b71693f462a83dbb659420c9ae3c4d0d5eed219a23d76903c8ceac08"
 
 [[files]]
 file = "kubejs/server_scripts/dune_duel.js"
-hash = "95be9936da88a5acbe53bb63ae9bc5bc85dbe812f58c24d056b3c6464bc689ec"
+hash = "c0403473069adf39b39ddfdd4809bb30285a67fa1b3b01bf6b608cbdc5a45e04"
 
 [[files]]
 file = "kubejs/server_scripts/dune_edric.js"
@@ -22086,7 +24598,7 @@ hash = "d0d9a679a207cc5a6556b36e547a2b0db0c1c8d5634969127342c31d2a531149"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "ea34cb6a80dc9b5272e24d79bf7fc4b57bbb868df64e5cd9354ba6cabae3599b"
+hash = "5d3fd337272c24805d16a3a995f11ad173ebd222113c1b82f33d04803a8b4140"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"
@@ -22766,11 +25278,15 @@ hash = "d9402280ad610ecbeb2c12509264bef4a1f99e8d84290b4e512a5f74ac5045c5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages.js"
-hash = "745cafe3fd4e7869041dd545b94535e05c43a3ccec5cfa4eda394911f684203d"
+hash = "b54d22ab005253ea8fb7b6c79957596e3d1aad2212b2d7dd883e35f50897221a"
+
+[[files]]
+file = "kubejs/server_scripts/dune_villages_colonies.js"
+hash = "e2b1b57f046ad91a42f551e18089b5332b751c8fc699dd0a66c552860e7fb6c4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_engine.js"
-hash = "e6257b15a7668a05dddf949ff888dfb4a0a0b94844ac9fa0792167a823c8b456"
+hash = "7aae023fc09f492e55a8cca08274e0aec75a4226d3b184b11fe95b4ffd9a031e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_harkonnen.js"
@@ -22778,19 +25294,27 @@ hash = "ea677aa5e67b0c36011228bf2ef429d15febdc66a3a968725373c73aaab66e24"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_houses.js"
-hash = "134628afd9085917f58c24f17f1cff91d8dc169058ee4c2e69229a87a7ab60d3"
+hash = "89e675b0524990a629e6f1a43ba243b6b35f3baef2bd3ac419bc9ef97549c181"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_mercy.js"
 hash = "87c70f0582909840889ec6b5a38baea06517ba1795e070885daa43cca7f0991d"
 
 [[files]]
+file = "kubejs/server_scripts/dune_villages_others.js"
+hash = "5aadc0aa877eaab84f5c9977241b1b72714f7b82c2e35ade2177674fe9ae7873"
+
+[[files]]
 file = "kubejs/server_scripts/dune_villages_people.js"
-hash = "df9ed89dc9420d6a1ae97b81951f24d067979a8c70468f34e2e0d90117e1f3eb"
+hash = "405d6cef86f1ebfca231fecd51a12a27376b54f72c3fe43615bd48f3339e1f7e"
+
+[[files]]
+file = "kubejs/server_scripts/dune_villages_roads.js"
+hash = "ae3c1dad63df83fba3aca786552ed37b01d766f8ffd3c4493787b2d3346c0087"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_town.js"
-hash = "b519ec3ce626799bd1fa2e78641d36d668f6bd1ca929ae298246e0858f6c6ad9"
+hash = "8dd16b8a9f4a6e497532e6dfab65c8c86fd5d27fd2a458d5c9e3032394eba0e1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voice_ready.js"
