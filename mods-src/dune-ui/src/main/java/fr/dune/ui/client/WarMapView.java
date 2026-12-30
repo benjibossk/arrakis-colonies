@@ -280,7 +280,9 @@ final class WarMapView {
     private static List<String> wrap(Canvas c, String text, boolean title, int room) {
         List<String> out = new ArrayList<>();
         String line = "";
-        for (String word : text.split(" ")) {
+        // French spaces its ":" ; ! ? and quotes: such a space never ends a line. It stays a plain space, our font
+        // has no other
+        for (String word : text.split("(?<!«) (?![:;!?»])")) {
             String longer = line.isEmpty() ? word : line + " " + word;
             if (c.width(longer, title) <= room) {
                 line = longer;
