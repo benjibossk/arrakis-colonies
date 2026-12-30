@@ -7,6 +7,7 @@ const VIL_HOUSES = {
   // the steward of a fishing hamlet: an affair to settle, then the word of the Duke. No fight
   atreides: {
     npc: 'dune_npc_caladan_steward', hand: 'steward', preset: 'caladan_steward', dim: 'dune:caladan', anchor: 'caladan', folk: 'fisher', guard: 'atreides/knight',
+    town: 'town_atreides_caladan_2',   // dune_villages_town.js
     places: ['caladan_hamlet', 'seat_atreides_caladan_1', 'seat_atreides_caladan_2', 'seat_atreides_caladan_3'],
     officer: 'dune_npc_atreides_officer', foes: ['harkonnen', 'corrino'], eras: [1, 3], rep: 'atreides', rumours: 4,
     look: { naib: 'dune:atreides/aristocrat', keeper: 'dune:atreides/aristocrat' },
@@ -14,7 +15,7 @@ const VIL_HOUSES = {
     share: [['minecraft:cooked_cod', 8], ['minecraft:oak_log', 16]], prize: ['dune:solari', 40],
     seats: ['Orsa', 'Tevin', 'Marrec', 'Calder', 'Ysolt', 'Brannoc', 'Penhal', 'Dunmor'],
     heads: ['Aldren', 'Corvane', 'Maelis', 'Tobren', 'Ysane', 'Perrow', 'Lorcan', 'Edrin'], heirs: ['Senna', 'Halvor', 'Brisen', 'Odran'],
-    own: ['naib_of', 'card', 'duty', 'rules', 'price', 'claim_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4', 'won.trust', 'won.retrust']
+    own: ['naib_of', 'card', 'duty', 'rules', 'price', 'no.rest', 'claim_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4', 'won.trust', 'won.retrust']
   },
   // the overseer of a works on Giedi Prime: a quota, a false ledger, then the knife. Asleep once the House has fallen
   harkonnen: {
@@ -28,16 +29,16 @@ const VIL_HOUSES = {
     share: [['minecraft:iron_ingot', 8], ['create:andesite_alloy', 8]], prize: ['dune:solari', 40],
     seats: ['Korvash', 'Harn', 'Drevik', 'Ulmok', 'Skarn', 'Vostek', 'Brannik', 'Tolgar'],
     heads: ['Drasko', 'Morvan', 'Veska', 'Gorun', 'Tarkh', 'Ilvek'], heirs: ['Radek', 'Sorva', 'Kelm', 'Yurga'],
-    own: ['naib_of', 'keeper', 'card', 'need', 'duty', 'rules', 'rules_champ', 'price', 'claim_button', 'retake_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4',
+    own: ['naib_of', 'keeper', 'card', 'need', 'duty', 'rules', 'rules_champ', 'price', 'no.rest', 'claim_button', 'retake_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4',
       'won.yield', 'won.death', 'won.champ', 'witness', 'witness_champ']
   }
 }
 // kind of a place (its structure, or the word for a person placed by hand) -> House
 const VIL_KINDS = {}
-Object.keys(VIL_HOUSES).forEach(h => (VIL_HOUSES[h].places || []).concat([VIL_HOUSES[h].hand]).forEach(kind => { VIL_KINDS[kind] = h }))
-// 1 a village, 2 a town, 3 a capital: the seats of the chiefs (tools/colony_seats.py). 0 for the older places
+Object.keys(VIL_HOUSES).forEach(h => (VIL_HOUSES[h].places || []).concat([VIL_HOUSES[h].hand, VIL_HOUSES[h].town || VIL_HOUSES[h].hand]).forEach(kind => { VIL_KINDS[kind] = h }))
+// 1 a village, 2 a town, 3 a capital: the seats of the chiefs (tools/colony_seats.py) and the real towns. 0 for the older places
 function vilSize(v) {
-  const m = /^seat_.+_([123])$/.exec(vilKind(v))
+  const m = /^(?:seat|town)_.+_([123])$/.exec(vilKind(v))
   return m ? Number(m[1]) : 0
 }
 // said the same way by every House but the Fremen, whose words name the sietch and its naib

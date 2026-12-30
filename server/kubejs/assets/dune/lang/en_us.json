@@ -13670,6 +13670,7 @@
   "dune.vil.atreides.duty": "Here one leads by serving. When your team has brought the need of the day, take your share of the catch.",
   "dune.vil.atreides.rules": "Nobody fights for a village of Caladan. Settle a matter that troubles it, and earn the word of the Duke.",
   "dune.vil.atreides.price": "Accuse the wrong person and you lose %s points here, and wait %s days.",
+  "dune.vil.atreides.no.rest": "You accused an honest person. You must wait before you accuse anyone again. Days left: %s.",
   "dune.vil.atreides.claim_button": "[Ask what troubles the village]",
   "dune.vil.atreides.greet.0": "Welcome to the shore. We do not know you yet, but the Duke taught us to open the door first.",
   "dune.vil.atreides.greet.1": "There you are. The kettle is hot and the nets are nearly dry. Sit down.",
@@ -13887,6 +13888,7 @@
   "dune.vil.harkonnen.rules": "Here a place is taken, not given. Find what the overseer hides, then choose: the knife, or a word to the Baron.",
   "dune.vil.harkonnen.rules_champ": "A hired blade stands for the one who leads here. The fight ends when one yields. No shield, no stillsuit.",
   "dune.vil.harkonnen.price": "Name the wrong shift and you lose %s points here, and wait %s days.",
+  "dune.vil.harkonnen.no.rest": "The overseer will not hear you again yet. Days left: %s.",
   "dune.vil.harkonnen.claim_button": "[Ask to see the ledger]",
   "dune.vil.harkonnen.retake_button": "[Fight the blade of the works]",
   "dune.vil.harkonnen.greet.0": "You are not on my list. Whoever is not on my list carries something, or leaves.",
@@ -13914,5 +13916,14 @@
   "dune.vil.harkonnen.sold": "Good. Go back to %s and draw your knife. Do not wait too long: the cup is already on its way.",
   "dune.vil.harkonnen.no.officer": "Stand near the Harkonnen officer to hand over the ledger.",
   "dune.vil.harkonnen.seal": "The Baron has agreed. The cup is empty, and the overseer can hardly stand. This fight is to the death.",
-  "dune.vil.harkonnen.end_button": "[Finish it]"
+  "dune.vil.harkonnen.end_button": "[Finish it]",
+  "dune.vil.town.work": "The ground of the town is being made ready.",
+  "dune.vil.town.done": "The town of %s is founded. Its people arrive while somebody is there.",
+  "dune.vil.town.steep": "The ground is too uneven here: %s blocks of difference, %s at most.",
+  "dune.vil.town.wet": "There is water on this site. Choose dry ground.",
+  "dune.vil.town.near": "Another colony is too close.",
+  "dune.vil.town.had": "This world already has its town.",
+  "dune.vil.town.world": "No town is planned on this world.",
+  "dune.vil.town.failed": "The town was not founded. The server log tells why.",
+  "dune.vil.town.officer": "You are an officer of this town: build, open its stores and give work. The House keeps the ownership."
 }

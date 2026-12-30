@@ -13670,6 +13670,7 @@
   "dune.vil.atreides.duty": "Aqui liderar é servir. Quando sua equipe trouxer o que falta no dia, pegue sua parte da pesca.",
   "dune.vil.atreides.rules": "Ninguém luta por uma aldeia de Caladan. Resolva um caso que a aflige e conquiste a palavra do Duque.",
   "dune.vil.atreides.price": "Se acusar sem razão, você perde %s pontos aqui e espera %s dias.",
+  "dune.vil.atreides.no.rest": "Você acusou uma pessoa honesta. Precisa esperar antes de acusar de novo. Dias restantes: %s.",
   "dune.vil.atreides.claim_button": "[Perguntar o que aflige a aldeia]",
   "dune.vil.atreides.greet.0": "Boas-vindas à costa. Ainda não conhecemos você, mas o Duque nos ensinou a abrir a porta primeiro.",
   "dune.vil.atreides.greet.1": "Que bom ver você. A água está quente e as redes quase secas. Sente-se.",
@@ -13887,6 +13888,7 @@
   "dune.vil.harkonnen.rules": "Aqui um posto se toma, não se ganha. Descubra o que a fábrica esconde e escolha: a faca, ou uma palavra ao Barão.",
   "dune.vil.harkonnen.rules_champ": "Uma lâmina paga luta por quem manda aqui. A luta acaba quando alguém se rende. Sem escudo, sem trajestilador.",
   "dune.vil.harkonnen.price": "Se apontar o turno errado, você perde %s pontos aqui e espera %s dias.",
+  "dune.vil.harkonnen.no.rest": "O capataz ainda não quer ouvir você de novo. Dias restantes: %s.",
   "dune.vil.harkonnen.claim_button": "[Pedir o registro]",
   "dune.vil.harkonnen.retake_button": "[Enfrentar a lâmina da fábrica]",
   "dune.vil.harkonnen.greet.0": "Você não está na minha lista. Quem não está na minha lista carrega algo, ou vai embora.",
@@ -13914,5 +13916,14 @@
   "dune.vil.harkonnen.sold": "Ótimo. Volte a %s e puxe a faca. Não demore: a taça já está a caminho.",
   "dune.vil.harkonnen.no.officer": "Fique perto do oficial Harkonnen para entregar o registro.",
   "dune.vil.harkonnen.seal": "O Barão concordou. A taça está vazia, e seu rival mal fica em pé. Esta luta é até a morte.",
-  "dune.vil.harkonnen.end_button": "[Acabar com isso]"
+  "dune.vil.harkonnen.end_button": "[Acabar com isso]",
+  "dune.vil.town.work": "O terreno da cidade está sendo preparado.",
+  "dune.vil.town.done": "A cidade de %s foi fundada. Os moradores chegam enquanto alguém estiver lá.",
+  "dune.vil.town.steep": "O terreno aqui é irregular demais: %s blocos de diferença, no máximo %s.",
+  "dune.vil.town.wet": "Há água neste terreno. Escolha um solo seco.",
+  "dune.vil.town.near": "Outra colônia está perto demais.",
+  "dune.vil.town.had": "Este mundo já tem sua cidade.",
+  "dune.vil.town.world": "Nenhuma cidade está prevista neste mundo.",
+  "dune.vil.town.failed": "A cidade não foi fundada. O registro do servidor diz o motivo.",
+  "dune.vil.town.officer": "Você é oficial desta cidade: construa, abra os depósitos e distribua trabalho. A Casa continua dona."
 }

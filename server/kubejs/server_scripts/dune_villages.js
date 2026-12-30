@@ -12,7 +12,14 @@ function vilOn(s) {
   return String(s.persistentData.getString('vil_on')) == '1'
 }
 const vilLoad = s => vilRead(longLoad(s.persistentData, VIL_KEY))
-const vilSave = (s, st) => longSave(s.persistentData, VIL_KEY, JSON.stringify(st))
+function vilSave(s, st) {
+  longSave(s.persistentData, VIL_KEY, JSON.stringify(st))
+  vilRanks(s, st)
+}
+// who leads a real town is an officer of its colony. A colony that fails must not stop a village
+function vilRanks(s, st) {
+  try { townRank(s, st) } catch (err) { console.error('[dune] the rank in a town was not given: ' + err) }   // dune_villages_town.js
+}
 const vilDay = s => Math.floor(Number(s.overworld().time) / 24000) + 1
 const vilEra = s => (typeof eraLoad == 'function' ? eraLoad(s).era : 1)   // dune_eras.js
 const vilThing = id => Text.translate(String(Item.of(id).getDescriptionId()))
@@ -125,6 +132,7 @@ function vilCard(s, p) {
   }
   if (mine) {
     p.tell(vilSay(v, 'duty').color('gray'))
+    if (v.chief == id && townHouse(v)) p.tell(TR('vil.town.officer').color('aqua'))
     if (!vilAwake(v, era)) p.tell(TR('vil.no.era').color('gray'))
     else if (v.s != day) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
     if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, 'leave_button'), 'dark_gray', '/dune_village leave')])
@@ -167,7 +175,7 @@ function vilParcel(s, p, h, need) {
 const vilSayTo = (p, key, a) => { p.tell(TR(key, a).color('gray')); return false }
 function vilSayNo(p, v, why, who) {
   const left = vilLeft(v, who, why)
-  if (left) return vilNo(p, 'no.' + why, left)
+  if (left) return vilNo(p, vilWord(v, 'no.' + why), left)   // a wrong name is not a lost challenge
   if (why == 'many') return vilNo(p, 'no.many', VIL.led)
   if (why == 'own') return vilNo(p, 'no.own', VIL.own, vilOwn(v, String(p.uuid)))
   if (why == 'team') return vilNo(p, 'no.team', vilTeam(v, planTeam(p)))
@@ -328,6 +336,7 @@ ServerEvents.commandRegistry(e => {
   const gate = value => c => {
     const s = c.source.server
     s.persistentData.putString('vil_on', value)
+    vilRanks(s, vilLoad(s))
     s.tell(TR(value == '1' ? 'vil.on' : 'vil.off').color('gold'))
     return 1
   }
@@ -355,6 +364,7 @@ ServerEvents.commandRegistry(e => {
   }))))
   e.register(C.literal('dune_villages').requires(src => src.hasPermission(2))
     .then(C.literal('on').executes(gate('1'))).then(C.literal('off').executes(gate('0'))).then(rule)
+    .then(C.literal('town').executes(later(townFound)))   // dune_villages_town.js
     .then(C.literal('state').executes(later((s, p) => {
       const list = vilLoad(s).list
       p.tell(TR('vil.state', list.length, list.filter(v => v.chief).length).color('gold'))

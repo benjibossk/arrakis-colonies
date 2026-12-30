@@ -34,8 +34,8 @@ function boot(change) {
     }
     return t
   }
-  const on = { touch: [], tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [] }
-  const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0 }
+  const on = { touch: [], tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [], loaded: [] }
+  const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0, cols: {}, ground: () => 64, sea: () => 0 }
   const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0), getBoolean: k => !!d[k] } }
   const tags = list => { const set = new Set(list); return { contains: t => set.has(t) } }
   const entity = over => {
@@ -49,7 +49,8 @@ function boot(change) {
   // a world and who stands in it. built: { tag, x, z, r }, the structures the scripts look for by their tag
   const land = dim => {
     const here = () => w.entities.filter(e => (e.level || level) === l)
-    const l = { dimension: dim, getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }),
+    const l = { dimension: dim, getChunk() {}, registryAccess: () => null, hutAt: {}, setBlockAndUpdate(pos, b) { this.hutAt[[pos.x, pos.y, pos.z]] = { pos, setRotationMirror() {}, setPackName(n) { this.pack = n }, setBlueprintPath(f) { this.file = f } } }, getBlockEntity(pos) { return this.hutAt[[pos.x, pos.y, pos.z]] },
+      getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }),
       structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (at, tag) => {
         const b = w.built.find(o => 'dune:' + o.tag == tag && Math.abs(o.x - at.x) <= o.r && Math.abs(o.z - at.z) <= o.r)
         return b ? { isValid: () => true, getPieces: () => ({ get: () => ({ getRotation: () => b.turn || 'NONE' }) }), getChunkPos: () => ({ x: b.x >> 4, z: b.z >> 4 }), getBoundingBox: () => ({ minX: () => b.x - b.r, maxX: () => b.x + b.r, minY: () => 63, minZ: () => b.z - b.r, maxZ: () => b.z + b.r }) } : null
@@ -58,10 +59,12 @@ function boot(change) {
   }
   const level = land(OPS), lands = { [OPS]: level }
   const world = dim => { if (!lands[dim]) { lands[dim] = land(dim); lands[dim].server = s } return lands[dim] }
-  const s = { persistentData: store(), players: w.players, tickCount: 0, getTickCount() { return this.tickCount }, overworld: () => ({ time: w.time }), getAllLevels: () => Object.values(lands),
+  const s = { persistentData: store(), players: w.players, tickCount: 0, getTickCount() { return this.tickCount }, overworld: () => ({ time: w.time }), getLevel: dim => world(dim), getAllLevels: () => Object.values(lands),
     tell: m => w.ran.push('all ' + m), scheduleInTicks: (n, f) => w.later.push(f),
     runCommandSilent: cmd => {
       w.ran.push(cmd)
+      const gone = /run minecolonies colony delete (\d+) /.exec(cmd)
+      if (gone) delete w.cols[gone[1]]
       let m = /summon (\S+) (\S+) (\S+) (\S+) \{.*Tags:\[([^\]]*)\].*Health:(\d+)f/.exec(cmd)
       if (m) w.entities.push(Object.assign(entity({ type: m[1], x: +m[2], y: +m[3], z: +m[4], hp: +m[6], max: +m[6], tags: tags(m[5].replace(/"/g, '').split(',')) }), { level: world((/^execute in (\S+) /.exec(cmd) || [])[1] || OPS) }))
       m = /^execute in (\S+) run easy_npc preset import data dune_peuples:(\S+) (\S+) (\S+) (\S+)$/.exec(cmd)
@@ -86,11 +89,38 @@ function boot(change) {
       if (m) w.players.find(p => p.username == m[1]).shown.push(...JSON.parse(m[2]).filter(o => o.clickEvent))
     } }
   level.server = s
+  // a small MineColonies: what dune_villages_town.js asks of it
+  const colony = (id, name, centre) => {
+    const ranks = {}, subs = [], huts = [], ppl = []
+    const perm = { ranks, off: [], raids: true, getOwner: () => Object.keys(ranks).find(u => ranks[u] == 'owner'), getRankOwner: () => 'owner', getRankOfficer: () => Object.assign(new String('officer'), { setColonyManager(v) { perm.manager = v } }), getRankNeutral: () => 'neutral', getPlayers: () => ({ containsKey: u => u in ranks }),
+      setPlayerRank(u, r) { ranks[u] = String(r) }, addPlayer(u, n, r) { ranks[u] = String(r) }, 'addPlayer(java.util.UUID,java.lang.String,com.minecolonies.api.colony.permissions.Rank)'(u, n, r) { ranks[u] = String(r) }, setPermission(r, a, v) { if (!v) this.off.push(r + ' ' + a) } }
+    return { id, name, centre, perm, subs, huts, ppl, state: 'ACTIVE', getID: () => id, getState() { return this.state }, setStructurePack(n) { this.pack = n }, setName(n) { this.name = n }, getCenter: () => centre, getPermissions: () => perm,
+      getRaiderManager: () => ({ setCanHaveRaiderEvents(v) { perm.raids = v } }), getPackageManager: () => ({ getCloseSubscribers: () => ({ contains: p => subs.includes(p) }), addCloseSubscriber: p => subs.push(p) }),
+      getCitizenManager: () => ({ getCitizens: () => ({ size: () => ppl.length }), getMaxCitizens: () => 14, spawnOrCreateCivilian: () => ppl.push(1) }),
+      getServerBuildingManager: () => ({ getTownHall: () => ({ getID: () => 0 }), getBuildings: () => ({ forEach: f => huts.forEach((b, i) => f(i, b)) }),   // a Java map: key, then value
+        addNewBuilding(hut) {
+          if (w.broken == huts.length) return null
+          const box = {}, b = { hut, box, asked: [], setStructurePack() {}, setBlueprintPath() {}, setRotationMirror() {}, setBuildingLevel(n) { this.level = n }, onUpgradeComplete() {}, getSchematicName: () => hut.file.split('/').pop().replace(/\d.*/, ''), overruleNextOpenRequestWithStack(i) { this.asked.push(i.id) },
+            getItemHandlerCap: () => ({ box, getSlots: () => Object.keys(box).length, getStackInSlot: i => ({ id: Object.keys(box)[i], count: Object.values(box)[i] }) }) }
+          huts.push(b)
+          return b
+        } }) }
+  }
+  const none = { NONE: 'none' }, mc = {
+    'com.minecolonies.api.colony.IColonyManager': { getInstance: () => ({ getColonyByWorld: id => w.cols[id] || null, isFarEnoughFromColonies: () => !w.close, getColonyByPosFromWorld: () => Object.values(w.cols)[0] || null }) },
+    'com.minecolonies.api.colony.savedata.IServerColonySaveData': { getOrComputeSaveData: () => ({ createColony: (l, name, at) => { const id = 5 + Object.keys(w.cols).length; w.founded = (w.founded || 0) + 1; return (w.cols[id] = colony(id, name, at)) } }) },
+    'com.ldtteam.structurize.storage.StructurePacks': { 'getBlueprint(java.lang.String,java.lang.String,boolean,net.minecraft.core.HolderLookup$Provider)': (pack, f) => (w.noPlan ? null : { getBlockState: () => f, getPrimaryBlockOffset: () => 0 }) },
+    'com.ldtteam.structurize.api.RotationMirror': none, 'com.minecolonies.api.colony.permissions.Action': { BREAK_HUTS: 'BREAK_HUTS' }, 'com.minecolonies.core.util.ChunkDataHelper': { claimColonyChunks() {} },
+    'com.minecolonies.api.util.CreativeBuildingStructureHandler': { loadAndPlaceStructureWithRotation() { w.laid = (w.laid || 0) + 1 } }, 'java.util.concurrent.CompletableFuture': { completedFuture: o => o },
+    'java.util.UUID': { fromString: u => u }, 'java.util.Collections': { singletonList: o => [o] },
+    'net.neoforged.neoforge.items.ItemHandlerHelper': { insertItemStacked(inv, i) { inv.box[i.id] = (inv.box[i.id] || 0) + i.count } }
+  }
   const ctx = vm.createContext({
+    Java: { loadClass: n => mc[n] || assert.fail('no class ' + n) }, BlockPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, duneHabiller: (c, h) => { c.dressed = h },
     console: { log() {}, warn: m => { throw Error(m) }, error: m => { throw Error(m) } },
     Text: { translate: (k, a) => new Comp(k, a), of: t => new Comp(null, null, String(t)) },
     Item: { of: (id, n) => ({ id, count: n || 1, getDescriptionId: () => 'item.' + id.replace(':', '.') }) },
-    ServerEvents: { tick: f => on.tick.push(f), commandRegistry: f => on.commands.push(f) },
+    ServerEvents: { tick: f => on.tick.push(f), commandRegistry: f => on.commands.push(f), loaded: f => on.loaded.push(f) },
     EntityEvents: { death: (f, g) => (g ? on.fall.push(g) : on.death.push(f)), beforeHurt: f => on.hurt.push(f) },
     // a Create parcel: { address, box: [[id, n]] }
     ClPackage: { isPackage: i => !!i.box, getAddress: i => i.address, getContents: i => ({ getSlots: () => 9, getStackInSlot: n => (i.box[n] ? { id: i.box[n][0], isEmpty: () => false, getCount: () => i.box[n][1] } : { isEmpty: () => true }) }) },
@@ -114,9 +144,9 @@ function boot(change) {
     .concat([cut('dune_storyplaces.js', 'stpAt')])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => vm.runInContext(t, ctx))
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
+  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
-    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger })`, ctx)
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, VIL_TOWNS, TOWN_STOCK, townSite, townGrows, townChief, townGround, townLoad })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -165,7 +195,10 @@ function boot(change) {
   }
   const foe = p => x.duels[p.uuid] && x.duels[p.uuid].ents[0]
   const heard = (p, key) => p.said.some(m => m.key == 'dune.' + key || m.more.some(o => o.key == 'dune.' + key))   // after the name of who speaks
-  return Object.assign(x, { w, s, on, touch, put, world, run, player, naib, tick, slay, fell, foe, entity, heard, drain,
+  // what the scripts complain about, when a test breaks something on purpose
+  const quiet = () => { const said = []; ctx.console.warn = ctx.console.error = m => said.push(m); return said }
+  const edit = f => { const st = x.vilLoad(s); f(st); x.vilSave(s, st) }
+  return Object.assign(x, { w, s, on, quiet, edit, touch, put, world, run, player, naib, tick, slay, fell, foe, entity, heard, drain,
     open: () => s.persistentData.putString('vil_on', '1'), list: () => x.vilLoad(s).list,
     button: (p, key) => p.shown.some(o => o.translate == 'dune.' + key),
     join: p => { w.players.push(p); p.said.length = 0; on.login.forEach(f => f({ server: s, player: p })); drain() },
@@ -477,7 +510,7 @@ test('the affair of Caladan', b => {
 test('a wrong name on Caladan', b => {
   const t = hamlet(b), { p } = t; t.known(p, 80)
   const n = solve(t); t.run(p, 'dune_village name ' + ((n + 1) % 3 + 1)); assert(t.heard(p, 'vil.v.cost'))
-  assert.strictEqual(t.v().folk[p.uuid].p, 70); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.rest'))
+  assert.strictEqual(t.v().folk[p.uuid].p, 70); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.atreides.no.rest'))
   t.w.time += 3 * 24000; t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.atreides.open'))
 })
 test('who answers the letter', b => {
@@ -558,7 +591,7 @@ test('the knife', b => {
   assert.deepEqual([d.x, d.z], [0, 14], 'not on the floor of the duels'); assert.deepEqual(Array.from(d.last), [0, 64, 14])
   // a defeat: spared, and the proof is still worth something after the rest
   t.fell(p); t.tick(); assert(p.hp > 0); assert.strictEqual(t.v().folk[p.uuid].p, 70); p.x = 0; p.z = -7
-  t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.rest')); assert(!t.foe(p))
+  t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.harkonnen.no.rest')); assert(!t.foe(p))
   t.w.time += 3 * 24000; t.run(p, 'dune_village claim'); assert.strictEqual(t.duels[p.uuid].key, 'overseer_yield', 'the proof was lost'); p.z = 14
   t.foe(p).hp = 9; t.tick(); assert(t.heard(p, 'vil.harkonnen.won.yield')); assert.strictEqual(t.v().chief, p.uuid); assert.strictEqual(t.v().lives, true); assert.strictEqual(t.vilNaib(t.v()), old)
   assert.strictEqual(p.got['dune:solari'], 40); assert.strictEqual(p.repTo, 'harkonnen')
@@ -587,7 +620,7 @@ test('a wrong shift', b => {
   const t = works(b), { p } = t; t.known(p, 80); t.run(p, 'dune_village claim')
   t.run(p, 'dune_village name 9'); assert(t.vilCase(t.v(), p.uuid), 'a shift that does not exist')
   t.run(p, 'dune_village name ' + (odd(t, p) % 4 + 1)); assert(t.heard(p, 'vil.harkonnen.wrong')); assert(t.heard(p, 'vil.v.cost'))
-  assert.strictEqual(t.v().folk[p.uuid].p, 70); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.rest'))
+  assert.strictEqual(t.v().folk[p.uuid].p, 70); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.harkonnen.no.rest'))
 })
 test('the word of the Baron', b => {
   const t = works(b), { p } = t, officer = t.put('easy_npc:humanoid', ['dune_npc_harkonnen_officer'], 600, 0, SOOT); t.known(p, 80)
@@ -604,9 +637,87 @@ test('the House has fallen', b => {
   const t = works(b), { p } = t; t.known(p, 80); t.w.era = 2; t.run(p, 'dune_village claim'); assert(!t.vilCase(t.v(), p.uuid)); assert(!t.foe(p))
 })
 
+// ---------- a town with a real colony ----------
+function town(b, over) {
+  const t = boot(b), p = t.player('Ann', Object.assign({ level: t.world(SEA), x: 32, z: 13, blockPosition: () => 0 }, over))
+  t.found = () => { t.open(); t.run(p, 'dune_villages town', true); return Object.values(t.w.cols)[0] }
+  t.v = () => t.list().find(v => v.k == 'town_atreides_caladan_2:0,0')
+  t.crown = u => t.edit(st => { t.vilGet(st, 'town_atreides_caladan_2:0,0').chief = u })
+  return Object.assign(t, { p })
+}
+test('a town is founded by an operator only, on a good site', b => {
+  let t = town(b); const none = why => { assert(t.heard(t.p, 'vil.' + why), why); assert.strictEqual(Object.keys(t.w.cols).length, 0); assert(!t.w.ran.some(c => / run fill /.test(c)), why + ': the ground was touched') }
+  t.run(t.p, 'dune_villages town', true); none('off')
+  t.open(); assert.strictEqual(t.run(t.p, 'dune_villages town', false), false, 'a player founds a town'); t.tick(400); assert.strictEqual(Object.keys(t.w.cols).length, 0, 'a town by itself')
+  t = town(b); t.w.sea = x => (x > 50 ? 3 : 0); t.found(); none('town.wet')
+  t = town(b); t.w.ground = x => 64 + Math.floor(x / 4); t.found(); none('town.steep')
+  t = town(b); t.w.close = true; t.found(); none('town.near')
+  t = town(b, { level: undefined }); t.p.level = t.world(OPS); t.found(); none('town.world')
+  // a pond is not the sea, and a few trees are not a slope
+  t = town(b); t.w.sea = (x, z) => (x == 0 && z < 10 ? 3 : 0); assert(t.found())
+  t = town(b); t.w.ground = (x, z) => (x == 0 && z == 13 - 13 ? 75 : 64); assert(t.found())
+})
+test('the town: ten huts, the House owns it, the steward speaks for it', b => {
+  const t = town(b), col = t.found()
+  assert(t.heard(t.p, 'vil.town.done')); assert.strictEqual(col.huts.length, 10); assert.strictEqual(t.w.laid, 10); assert.strictEqual(col.dressed, 'atreides'); assert.strictEqual(col.perm.raids, false)
+  assert.deepEqual(col.perm.ranks, { [t.VIL_TOWNS.atreides.owner]: 'owner' }); assert.deepEqual(col.perm.off, ['officer BREAK_HUTS']); assert.strictEqual(col.perm.manager, false, 'an officer may type setowner')
+  assert.strictEqual(t.vilSize(t.v()), 2); assert.strictEqual(t.vilHouse(t.v()), 'atreides')
+  const forced = t.w.ran.filter(c => /forceload/.test(c)); assert(/ add /.test(forced[0]) && / remove /.test(forced[forced.length - 1]), 'chunks forced for ever')
+  t.run(t.p, 'dune_villages town', true); assert(t.heard(t.p, 'vil.town.had')); assert.strictEqual(t.w.founded, 1)
+  // a crowd of new villages does not push it out of the register
+  t.edit(st => { for (let i = 0; i < 80; i++) t.vilAdd(st, 'sietch:' + i + ',9', OPS, i * 900, 64, 0) }); assert(t.v(), 'the town was forgotten')
+})
+test('the chief of the town is an officer, never the owner', b => {
+  const t = town(b), col = t.found(), r = () => col.perm.ranks, house = t.VIL_TOWNS.atreides.owner
+  t.crown('u-Ann'); assert.strictEqual(r()['u-Ann'], 'officer'); t.crown('u-Bob'); assert.strictEqual(r()['u-Ann'], 'neutral'); assert.strictEqual(r()['u-Bob'], 'officer')
+  t.run(t.p, 'dune_villages off', true); assert.strictEqual(r()['u-Bob'], 'neutral', 'the gate is shut'); t.run(t.p, 'dune_villages on', true); assert.strictEqual(r()['u-Bob'], 'officer')
+  t.crown(''); assert.strictEqual(r()['u-Bob'], 'neutral'); assert.strictEqual(r()[house], 'owner')
+  // the real way: the affair of Caladan
+  t.fish = [t.put('minecraft:villager', ['caladan'], 20, 0, SEA), t.put('minecraft:villager', ['caladan'], 24, 0, SEA)]; t.fish.forEach((en, i) => { en.uuid = 'fisher-000' + i })
+  Object.assign(t.p, { x: 17, z: -1 }); t.tick(600); t.known(t.p, 80); solve(t)
+  t.run(t.p, 'dune_village name ' + (t.vilThief(t.vilCase(t.v(), 'u-Ann')) + 1)); t.touch(t.p, t.put('easy_npc:humanoid', ['dune_npc_atreides_officer'], 30, 0, SEA)); t.run(t.p, 'dune_village claim')
+  assert.strictEqual(t.v().chief, 'u-Ann'); assert.strictEqual(r()['u-Ann'], 'officer')
+  t.run(t.p, 'dune_village'); assert(t.heard(t.p, 'vil.town.officer'))
+  t.run(t.p, 'dune_village leave yes'); assert.strictEqual(r()['u-Ann'], 'neutral')
+})
+test('the town lives when somebody is there, and only then', b => {
+  const t = town(b), col = t.found(), tools = () => col.huts.find(h => h.getSchematicName() == 'lumberjack').box
+  t.p.x = 900; t.w.ran.length = 0; t.tick(1000); assert.strictEqual(col.ppl.length, 0); assert.strictEqual(col.subs.length, 0); assert.strictEqual(t.w.ran.length, 0, 'it works for nobody')
+  t.p.x = 32; t.tick(200); assert.strictEqual(col.subs.length, 1); assert.strictEqual(col.ppl.length, 1, 'one arrives at a time')
+  t.tick(200); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_caladan_steward')).length, 1); t.tick(5000)
+  assert.strictEqual(col.ppl.length, 14); assert.strictEqual(col.subs.length, 1); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_caladan_steward')).length, 1, 'two stewards')
+  assert.strictEqual(tools()['minecraft:stone_axe'], 2); assert(col.huts.find(h => h.getSchematicName() == 'lumberjack').asked.includes('minecraft:stone_hoe'))
+  // the dead: one replaced a day. The stores: filled up again, once a day, never above the mark
+  col.ppl.length = 10; tools()['minecraft:stone_axe'] = 0; t.tick(1000); assert.strictEqual(col.ppl.length, 10); assert.strictEqual(tools()['minecraft:stone_axe'], 0)
+  t.w.time += 24000; t.tick(1000); assert.strictEqual(col.ppl.length, 11); assert.strictEqual(tools()['minecraft:stone_axe'], 2); assert.strictEqual(tools()['minecraft:oak_sapling'], 16)
+  // deleted by an operator: forgotten, and the place is free. The colony of a player may have taken its number
+  const warn = t.quiet(); col.perm.getOwner = () => 'u-Bob'; col.ppl.length = 5; t.w.time += 24000; t.crown('u-Ann'); t.tick(200); assert.strictEqual(col.ppl.length, 5, 'the colony of a player is taken for the town')
+  assert(warn.length); assert.deepEqual(Object.keys(t.townLoad(t.s)), [])
+})
+test('a founding that breaks leaves nothing behind', b => {
+  for (const how of [{ noPlan: true }, { broken: 4 }]) {
+    const t = town(b); Object.assign(t.w, how); const said = t.quiet(); t.found()
+    assert(t.heard(t.p, 'vil.town.failed')); assert(said.length); assert.deepEqual(Object.keys(t.w.cols), []); assert.deepEqual(Object.keys(t.townLoad(t.s)), []); assert(!t.v(), 'a village without a town')
+    assert(/forceload remove/.test(t.w.ran.filter(c => /forceload/.test(c)).pop()))
+    // and it can be tried again
+    delete t.w.noPlan; delete t.w.broken; assert(t.found())
+  }
+  // a stop of the server in the middle: the chunks are let go at the next start
+  const t = town(b); t.found(); const all = t.townLoad(t.s); all.atreides.hold = 1; t.s.persistentData.putString('vil_towns', JSON.stringify(all)); t.w.ran.length = 0
+  t.on.loaded.forEach(f => f({ server: t.s })); assert(/forceload remove/.test(t.w.ran[0])); assert(!t.townLoad(t.s).atreides.hold)
+})
+test('the ground of the town: inside its bounds, small enough for one command', b => {
+  const t = town(b), law = t.VIL_TOWNS.atreides, cmds = t.townGround(law, { x: 0, y: 64, z: 0 })
+  cmds.filter(c => c.startsWith('fill')).forEach(c => { const n = c.split(' ').slice(1, 7).map(Number); assert((n[3] - n[0] + 1) * (n[4] - n[1] + 1) * (n[5] - n[2] + 1) <= 32768, c) })
+  assert(cmds.filter(c => c.startsWith('fill')).every(c => { const n = c.split(' ').slice(1, 7).map(Number); return n[0] >= t.TOWN.x[0] && n[3] <= t.TOWN.x[1] && n[2] >= t.TOWN.z[0] && n[5] <= t.TOWN.z[1] }))
+  // the fisher finds water in every town: 5 by 5 and 2 deep, under no street
+  const w = cmds.find(c => c.endsWith('minecraft:water')).split(' ').slice(1, 7).map(Number); assert(w[3] - w[0] >= 4 && w[5] - w[2] >= 4 && w[4] - w[1] >= 1 && w[1] > 60 && w[4] == 64)
+  law.streets.forEach(r => assert(r[2] < w[0] || r[0] > w[3] || r[3] < w[2] || r[1] > w[5], 'a street in the pond'))
+  law.huts.forEach(h => assert(Object.keys(t.TOWN_STOCK).concat('townhall', 'residence', 'tavern').includes(h[0]) && h[1].split('/').pop().startsWith(h[0]), h[0]))
+})
 // ---------- texts ----------
 function checkTexts() {
-  const code = read('dune_villages.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
+  const code = read('dune_villages.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
   const keys = Object.keys(EN).filter(k => k.startsWith('dune.vil.')).concat('dune.why.village')
   const seen = new Set(['dune.why.village']), add = k => seen.add('dune.vil.' + k), t = boot()
   for (const m of code.matchAll(/["'](?:dune\.)?(vil\.[a-z0-9_.]+)["']/g)) if (!m[1].endsWith('.')) seen.add('dune.' + m[1])
@@ -623,7 +734,8 @@ function checkTexts() {
   ;['steward', 'duke', 'orders', 'gurney'].forEach(k => add('atreides.' + k))
   Object.keys(t.VIL_HOUSES).forEach(h => (t.VIL_HOUSES[h].own || []).forEach(k => add(h + '.' + k)))
   vm.runInNewContext(/^const VIL_COMMON = .*$/m.exec(read('dune_villages_houses.js'))[0].replace('const VIL_COMMON =', '')).forEach(k => add('v.' + k))
-  seen.delete('dune.vil_on')
+  ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k))
+  seen.delete('dune.vil_on'); seen.delete('dune.vil_towns')
   assert.deepEqual([keys.filter(k => !seen.has(k)), [...seen].filter(k => !keys.includes(k))], [[], []], 'texts nobody says, words without text')
   const files = fs.readdirSync(LANGS).filter(f => f.endsWith('.json'))
   assert.strictEqual(files.length, 11)
@@ -641,8 +753,9 @@ tests.forEach(([name, f]) => { try { f() } catch (err) { err.message = name + ':
 checkTexts()
 
 // ---------- defects: each one must be seen ----------
-const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js', K = 'dune_villages_harkonnen.js'
+const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js', K = 'dune_villages_harkonnen.js', T = 'dune_villages_town.js'
 const defects = [
+  [G, "vilNo(p, vilWord(v, 'no.' + why), left)", "vilNo(p, 'no.' + why, left)", 'a wrong name is called a challenge'],
   [G, "getString('vil_on')) == '1'", "getString('vil_on')) != '0'", 'open by default'],
   [R, 'if (vilGave(v, id, day)) return false', '', 'gifts without end'],
   [R, 'if (m.kn >= VIL.kills) return 0', '', 'kills without end'],
@@ -701,7 +814,29 @@ const defects = [
   [K, " || !vilAwake({ k: 'overseer:' }, vilEra(s))", '', 'the officer still writes to a dead Baron'],
   [G, "(vilLaw(v).prey == 'brigands' && !BRIGANDS.includes(id)) || ", '', 'praised for killing the soldiers of the House'],
   [G, "  if (ring) duels[id].last = [ring.x, ring.y, ring.z]", '', 'the claimant is brought back outside the ring'],
-  [R, "vilLaw(v).champ || 'sietch_champ'", "'sietch_champ'", 'a Fremen fights for the Harkonnens']
+  [R, "vilLaw(v).champ || 'sietch_champ'", "'sietch_champ'", 'a Fremen fights for the Harkonnens'],
+  [T, "if (!vilOn(s)) return vilNo(p, 'off')", '', 'a town while the villages are closed'],
+  [T, '&& String(col.getPermissions().getOwner()) == VIL_TOWNS[h].owner', '', 'the colony of a player is taken for the town'],
+  [T, '${c.y - 2} ${c.z + law.pond[1]}', '${c.y} ${c.z + law.pond[1]}', 'a puddle for the fisher'],
+  [T, 'if (wet > all.length / 10)', 'if (wet > 99)', 'a town in the sea'],
+  [T, 'wet > all.length / 10', 'wet > 0', 'a pond stops a town'],
+  [T, 'at(0.9) - at(0.1) > TOWN.steep', 'false', 'a town on a cliff'],
+  [T, "if (all[h] && townCol(s, h, all[h])) return vilNo(p, 'town.had')", '', 'two towns'],
+  [T, "return v.name || id, perm.getRankOfficer()".slice(7), "v.name || id, perm.getRankOwner()", 'the chief owns the colony'],
+  [T, "if (t.officer) perm.setPlayerRank(UUID.fromString(t.officer), perm.getRankNeutral(), level)", '', 'an old chief keeps the rank'],
+  [T, 'const townChief = (on, v) => (on && v', 'const townChief = (on, v) => (v', 'an officer behind a closed gate'],
+  [T, "perm.getRankOfficer().setColonyManager(false)", '', 'an officer takes the colony with a command'],
+  [T, "perm.setPermission(perm.getRankOfficer()", "perm.setPermission(perm.getRankNeutral()", 'the officer takes down the huts'],
+  [T, 'if (!near.length) return', '', 'the town works for nobody'],
+  [T, '(!t.full || fresh)', 'true', 'the dead come back at once'],
+  [T, 'if (had < g[1]) H', 'H', 'the stores overflow'],
+  [T, "      townUndo(s, h)\n", '', 'half a colony left behind'],
+  [T, "townForce(s, h, c, 'remove'); return vilNo", 'return vilNo', 'chunks forced after a failure'],
+  [T, 'if (VIL_TOWNS[h]) townRelease(s, h)', '', 'chunks forced after a stop'],
+  [T, '&& !seen.contains(p)', '', 'the player is counted again at each look'],
+  [T, '|| 0) + 1) >= 2)', '|| 0) + 1) >= 1e9)', 'a town without its steward'],
+  [R, " && vilKind(v).indexOf('town_') != 0", '', 'the town falls out of the register'],
+  [G, '    vilRanks(s, vilLoad(s))\n', '', 'the gate leaves the rank']
 ]
 let missed = []
 defects.forEach(([file, from, to, name]) => {
