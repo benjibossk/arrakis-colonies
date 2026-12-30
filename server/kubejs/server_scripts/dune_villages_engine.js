@@ -6,7 +6,7 @@ const VIL = {
   give: 8, kill: 1, kills: 4,       // points: the need of the day, an enemy killed nearby (at most so many a day)
   crate: 12, bulk: 2,               // the need of the day sent in a Create parcel: the points instead of `give`, for so many times the goods
   tiers: [0, 15, 40, 70],
-  most: 80, folk: 40,               // villages kept, people kept in each
+  most: 200, folk: 40,               // villages kept, people kept in each
   near: 48, guard: 96,              // blocks: the same village; close enough to defend it
   lose: 10, rest: 3,                // a challenge lost: points, and days before the next one
   safe: 7, again: 7,                // days: protected after a taking; between two attempts to take a village from its chief

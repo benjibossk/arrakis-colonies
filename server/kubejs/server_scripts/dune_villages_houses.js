@@ -36,11 +36,13 @@ const VIL_HOUSES = {
 // kind of a place (its structure, or the word for a person placed by hand) -> House
 const VIL_KINDS = {}
 Object.keys(VIL_HOUSES).forEach(h => (VIL_HOUSES[h].places || []).concat([VIL_HOUSES[h].hand, VIL_HOUSES[h].town || VIL_HOUSES[h].hand]).forEach(kind => { VIL_KINDS[kind] = h }))
-// 1 a village, 2 a town, 3 a capital: the seats of the chiefs (tools/colony_seats.py) and the real towns. 0 for the older places
+// 1 a village, 2 a town, 3 a capital: the seats of the chiefs (tools/colony_seats.py), the real towns and the villages of colonists. 0 for the older places
 function vilSize(v) {
-  const m = /^(?:seat|town)_.+_([123])$/.exec(vilKind(v))
+  const m = /^(?:seat|town|colony)_.+_([123])$/.exec(vilKind(v))
   return m ? Number(m[1]) : 0
 }
+// the two older kinds have markers for their people and a floor for the duel (dune_villages_people.js)
+const vilSeat = v => vilSize(v) > 0 && vilKind(v).indexOf('colony_') != 0
 // said the same way by every House but the Fremen, whose words name the sietch and its naib
 const VIL_COMMON = ['button', 'sworn_to', 'need', 'thanks', 'defended', 'news', 'taken', 'share', 'share_first', 'not_chief', 'leave_button', 'leave_ask', 'left', 'side', 'no.held']
 const vilHouse = v => VIL_KINDS[vilKind(v)] || 'fremen'
