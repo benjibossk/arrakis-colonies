@@ -51,6 +51,86 @@ class Seat(cs.Plan):
         return {'id': [8, 'minecolonies:decorationcontroller'], 'Item': [8, ''], 'path': [8, path], 'pack': [8, pack], 'name': [8, name], 'level': [3, s.n], 'facing': [3, 2], 'blueprintDataProvider': [10, prov]}
 
 
+# ---------------------------------------------------------------- built halls: masses, rooms dug in them, then a skin on every bare face
+SIX = ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0))
+
+
+class Shell:
+    """mass[cell] = part name, room[cell] = room name. A room cell named 'open' is a hole to the outside: no wall is built round it."""
+    def __init__(s, p): s.p, s.mass, s.room = p, {}, {}
+
+    def box(s, x1, y1, z1, x2, y2, z2, part='wall'):
+        for x in range(max(0, x1), min(SX - 1, x2) + 1):
+            for z in range(max(0, z1), min(SZ - 1, z2) + 1):
+                for y in range(y1, y2 + 1): s.mass[(x, y, z)] = part
+
+    def batter(s, x1, z1, x2, z2, y1, y2, k=(3, 3, 3, 3), part='wall'):
+        """Leaning mass: k = layers per block of setback, north, south, west, east (99 = upright)."""
+        for y in range(y1, y2 + 1):
+            n, so, w, e = ((y - y1) // q for q in k); s.box(x1 + w, y, z1 + n, x2 - e, y, z2 - so, part)
+
+    def where(s, f, part='wall', top=30):
+        for x in range(SX):
+            for z in range(SZ):
+                for y in range(1, top):
+                    if f(x, y, z): s.mass[(x, y, z)] = part
+
+    def dig(s, x1, y1, z1, x2, y2, z2, room):
+        for x in range(x1, x2 + 1):
+            for y in range(y1, y2 + 1):
+                for z in range(z1, z2 + 1): s.room[(x, y, z)] = room
+
+    def carve(s, f, room, y1=2, top=30):
+        for x in range(SX):
+            for z in range(SZ):
+                for y in range(y1, top):
+                    if f(x, y, z): s.room[(x, y, z)] = room
+
+    def skin(s, outer, inner, floor, stair=None):
+        """outer(part, x, y, z, free) and inner(room, x, y, z, way) give a block; way points from the wall to the room. stair: block -> stair laid on slopes."""
+        p, mass, room = s.p, s.mass, s.room
+        for (x, y, z), r in list(room.items()):         # two blocks of wall round every room
+            if r == 'open': continue
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1):
+                    for c in (-1, 0, 1):
+                        q = (x + a, y + b, z + c)
+                        if q not in room and q not in mass and q[1] > 0 and 0 <= q[0] < SX and 0 <= q[2] < SZ: mass[q] = 'wall'
+        for (x, y, z), part in mass.items():
+            if (x, y, z) in room or y < 1: continue
+            near = [(a, b, c) for a, b, c in SIX if (x + a, y + b, z + c) in room]
+            ins = [d for d in near if room[(x + d[0], y + d[1], z + d[2])] != 'open']
+            if (0, 1, 0) in near: p.set(x, y, z, floor(room[(x, y + 1, z)], x, y, z)); continue
+            if ins: p.set(x, y, z, inner(room[(x + ins[0][0], y + ins[0][1], z + ins[0][2])], x, y, z, ins[0])); continue
+            free = [(a, b, c) for a, b, c in SIX if (q := (x + a, y + b, z + c)) not in mass or q in room]
+            if y == 1: free = [d for d in free if d[1] == 0]
+            if not free and y > 1: p.set(x, y, z, SOLID); continue
+            st = outer(part, x, y, z, free)
+            if stair and st in stair and (0, 1, 0) in free and y > 1:
+                for f, (a, b) in DIR.items():
+                    if (-a, 0, -b) in free and (x + a, y + 1, z + b) in mass and (x + a, y + 1, z + b) not in room and (a, 0, b) not in free:
+                        st = f'{stair[st]}[facing={f},half=bottom,shape=straight,waterlogged=false]'; break
+            p.set(x, y, z, st)
+        for c in room: p.set(*c, AIR)
+
+
+def seal(p, st):
+    """No filling may show: the cells behind a slot, a pane or a stair get a real block."""
+    for (x, y, z), b in list(p.b.items()):
+        if b == SOLID and y > 0 and any(THIN.search((q := p.get(x + a, y + b_, z + c)).split('[')[0]) and q not in (SUB, SOLID) for a, b_, c in SIX): p.set(x, y, z, st)
+
+
+def step(st, facing, top=False, shape='straight'): return f"{st}[facing={facing},half={'top' if top else 'bottom'},shape={shape},waterlogged=false]"
+
+
+def grounds(p, pave, tall=12):
+    """The rest of the site: a ground and free air above it."""
+    for x in range(SX):
+        for z in range(SZ):
+            if p.get(x, 1, z) == SUB: p.set(x, 1, z, pave(x, z))
+            for y in range(2, tall + 1): p.b.setdefault((x, y, z), AIR)
+
+
 # ---------------------------------------------------------------- checks
 def reach(p):
     """Feet positions one can walk to from the street, and the light every one of them gets from the lamps alone."""
@@ -111,7 +191,7 @@ def check(p):
         for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
             k = (c[0] + d[0], c[1] + d[1], c[2] + d[2])
             if v > 7 and sky.get(k, 0) < v and 0 <= k[0] < SX and 0 <= k[2] < SZ and k[1] > 1 and p.get(*k) in (AIR, SUB): sky[k] = v; q.append(k)
-    cover = lambda c: sky.get(c, 0) < 8
+    cover = lambda c: max(sky.get(c, 0), sky.get((c[0], c[1] + 1, c[2]), 0)) < 8
     for c in seen:
         if light.get(c, 0) < 1 and cover(c): bad.append(f'dark {c}')
     for (x, y, z), st in p.b.items():                   # a closed pocket where a monster could appear
