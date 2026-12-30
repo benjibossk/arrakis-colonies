@@ -13984,6 +13984,7 @@
   "dune.csl.say.self": "당신에 대해 이야기합시다.",
   "dune.csl.say.purse": "당신의 지갑과 각 세력의 평판입니다.",
   "dune.csl.purse": "소지: %1$s 솔라리, 스파이스 %2$s개. 초암 지분: %3$s.",
+  "dune.csl.rep": "%1$s: %2$s — %3$s",
   "dune.csl.page.purse": "[지갑과 평판]",
   "dune.csl.page.war": "[전쟁]",
   "dune.csl.page.troops": "[병력과 보급]",

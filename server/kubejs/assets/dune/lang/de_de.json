@@ -13984,6 +13984,7 @@
   "dune.csl.say.self": "Sprechen wir über dich.",
   "dune.csl.say.purse": "Dein Geldbeutel, und was jede Macht von dir hält.",
   "dune.csl.purse": "Bei dir: %1$s Solari, %2$s Maß Spice. CHOAM-Anteile: %3$s.",
+  "dune.csl.rep": "%1$s: %2$s — %3$s",
   "dune.csl.page.purse": "[Geld und Ansehen]",
   "dune.csl.page.war": "[Krieg]",
   "dune.csl.page.troops": "[Truppen und Nachschub]",

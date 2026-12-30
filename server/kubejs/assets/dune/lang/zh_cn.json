@@ -13984,6 +13984,7 @@
   "dune.csl.say.self": "来谈谈你自己。",
   "dune.csl.say.purse": "你的钱袋，以及各方势力对你的看法。",
   "dune.csl.purse": "随身：%1$s 索拉里，香料 %2$s 份。宇联商会股份：%3$s。",
+  "dune.csl.rep": "%1$s：%2$s — %3$s",
   "dune.csl.page.purse": "[钱袋与声望]",
   "dune.csl.page.war": "[战争]",
   "dune.csl.page.troops": "[部队与补给]",

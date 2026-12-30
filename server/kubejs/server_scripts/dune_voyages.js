@@ -400,7 +400,7 @@ function dvQuietly(fn) {
 function dvTellraw(server, p, parts) {
   if (typeof dvHush != 'undefined' && dvHush.on) {
     parts = parts.filter(c => typeof c == 'string' || !c.clickEvent)
-    if (parts.every(c => typeof c == 'string' && /^[\s-]*$/.test(c))) return
+    if (parts.every(c => typeof c == 'string' && /^[\s\[\]-]*$/.test(c))) return   // brackets left without their button
   }
   let from = 0
   while (from < parts.length - 1 && typeof parts[from] == 'string' && /^[\s-]*$/.test(parts[from])) from++

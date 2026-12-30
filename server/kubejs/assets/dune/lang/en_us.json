@@ -13984,6 +13984,7 @@
   "dune.csl.say.self": "Let us speak of you.",
   "dune.csl.say.purse": "Your purse, and what each power thinks of you.",
   "dune.csl.purse": "On you: %1$s solaris, %2$s measures of spice. CHOAM shares: %3$s.",
+  "dune.csl.rep": "%1$s: %2$s — %3$s",
   "dune.csl.page.purse": "[Purse and reputations]",
   "dune.csl.page.war": "[War]",
   "dune.csl.page.troops": "[Troops and supplies]",

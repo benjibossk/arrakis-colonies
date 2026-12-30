@@ -68,7 +68,7 @@ function boot() {
     councilNext: () => ({ why: state.council ? 'later' : '' }), councilCycle: () => 0, councilAge: () => 0, warGet: () => ({ orders: { fremen: {} } }), warToday: () => state.today, frontLive: () => state.front,
     pathMissing: () => ({ end: state.end, lines: state.lacks || [] }), pathList: (p, l) => l.forEach(x => p.tell(T(x))),
     joueurs: () => server.players, landAll: () => ({}), dvStored: () => null, duneOrigin: () => ({ x: 9000, y: 70, z: 9000 }), frontHigh: () => 64, LAND_DIM: 'dune:arrakis', FrontPos: function () {},
-    dvSafe: (l, x, y, z) => y == 64, playerNamed: (s, n) => server.players.find(p => p.username == n), repPage: p => p.tell(T('reps')), defectOffers() {}, dvCount: () => 3
+    dvSafe: (l, x, y, z) => y == 64, playerNamed: (s, n) => server.players.find(p => p.username == n), REP: { fremen: {}, harkonnen: {} }, getRep: () => 12, rankKey: (r, f) => 'rank.' + f + '.0', landsraadInfo: p => p.tell(T('reps')), defectOffers() {}, dvCount: () => 3
   })
   ctx.FIRST_COLONY = vm.runInNewContext(read('dune_first_colony.js').match(/const FIRST_COLONY = (\[[\s\S]*?\n\])/)[1])
   vm.runInContext(src + '\nthis.X = { cslStep, cslCard, cslPage, CSL_PAGES, CSL_COLOR, cslMem, cslPeople, cslTry }', ctx)
@@ -134,7 +134,7 @@ if (shut) {
   row[3] = () => true; ana.buttons.length = 0; X.cslPage(server, ana, shut[0]); ok(ana.buttons.some(b => b.key == row[1]), 'an open system is hidden')
 }
 ana.told.length = 0; X.cslPage(server, ana, 'purse')
-ok(ana.told.some(t => t.key == 'csl.purse' && t.args.length == 3) && ana.told.some(t => t.key == 'reps'), 'purse and reputations on one page')
+ok(ana.told.some(t => t.key == 'csl.purse' && t.args.length == 3) && ana.told.some(t => t.key == 'reps') && ana.told.filter(t => t.key == 'csl.rep').length == 2, 'purse and reputations on one page')
 
 // ---------- the texts ----------
 const keys = ['entity.dune.npc_counsellor'].concat(['ask', 'back', 'hello', 'purse', 'reach', 'lands'].map(k => 'dune.csl.' + k),
@@ -178,7 +178,7 @@ const sent = [], q = vm.createContext({ s: { runCommandSilent: l => sent.push(l)
 vm.runInContext('const dvHush = { on: false }\n' + cut('dvQuietly') + '\n' + cut('dvTellraw') + '\nthis.Q = { dvQuietly, dvTellraw, dvHush }', q)
 const button = { translate: 'dune.x', clickEvent: { action: 'run_command', value: '/dune_war' } }, talk = parts => q.Q.dvTellraw(q.s, { username: 'Ana' }, parts)
 talk([button]); eq(sent.length, 1, 'a button asked for is sent')
-q.Q.dvQuietly(() => { talk([{ translate: 'dune.news' }, ' ', button]); talk([button, ' ', button]) })
+q.Q.dvQuietly(() => { talk([{ translate: 'dune.news' }, ' ', button]); talk([button, ' ', button]); talk(['[', button, '] ', button]) })
 eq(sent.length, 2, 'a line of buttons alone is not sent'); ok(!/clickEvent/.test(sent[1]) && /dune\.news/.test(sent[1]), 'the news itself is sent, without its button')
 assert.throws(() => q.Q.dvQuietly(() => { throw new Error('x') })); eq(q.Q.dvHush.on, false, 'an error does not leave the buttons off')
 // and those who speak without being asked go through it

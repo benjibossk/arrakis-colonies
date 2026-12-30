@@ -34,7 +34,7 @@ const CSL_PAGES = {
     ['dune_vet', 'csl.go.vet', 'gold'],
     ['dune_convoy', 'csl.go.convoy', 'gold'],
     ['dune_outpost', 'csl.go.outpost', 'gold'],
-    ['dune_fieldorders', 'lor.title', 'gold'],
+    ['dune_fieldorders', 'lor.title', 'gold', (s, p) => landsLive(s) || !!landsMine(s, p)],
     ['dune_tactics', 'pord.title', 'gold', s => pordOpen(s)],
     ['dune_supply', 'sup.title', 'gold', s => supOn(s)],
     ['dune_appuis', 'csl.go.appuis', 'gold', s => apuOn(s)],
@@ -68,7 +68,7 @@ const CSL_PAGES = {
     ['dune_fort', 'csl.go.fort', 'gold'],
     ['dune_case', 'case.title', 'gold', s => cseLoad(s).open],
     ['dune_arbiter', 'csl.go.arbiter', 'gold'],
-    ['dune_landsraad', 'csl.go.landsraad', 'gold'],
+    ['dune_landsraad', 'csl.go.landsraad', 'gold', s => lctOpen(s)],
     ['dune_salusa', 'salusa.title', 'gold', (s, p) => slsLoad(s).open || !!slsRunOf(slsLoad(s), p)],
     ['dune_fall', 'fall.title', 'red', s => fallLoad(s).on || !!fallLoad(s).run],
     ['dune_rakis', 'rks.title', 'red', s => { const x = fallLoad(s); return x.ron || !!(x.run && x.run.ch == 'r') }],
@@ -192,7 +192,11 @@ function cslPage(s, p, page) {
 function cslPurse(s, p) {
   cslHello(p, 'csl.say.purse')
   p.tell(TR('csl.purse', String(dvCount(p, 'dune:solari')), String(dvCount(p, 'dunemm:spice')), String(p.persistentData.getInt('choam_shares'))).color('yellow'))
-  repPage(p)   // dune_factions.js
+  // said with keys of the counsellor and never in red: dune_ui leaves the "rep" lines and the red ones out of the window
+  Object.keys(REP).forEach(f => {   // dune_factions.js
+    p.tell(TR('csl.rep', TR('faction.' + f), String(getRep(p, f)), TR(rankKey(getRep(p, f), f))).color('white'))
+  })
+  landsraadInfo(p)
   dvTellraw(s, p, [dvButton('csl.back', 'gray', '/dune_counsel')])
 }
 

@@ -13984,6 +13984,7 @@
   "dune.csl.say.self": "Porozmawiajmy o tobie.",
   "dune.csl.say.purse": "Twoja sakiewka i to, co myśli o tobie każda z potęg.",
   "dune.csl.purse": "Przy sobie: %1$s solari, miar przyprawy: %2$s. Udziały w CHOAM: %3$s.",
+  "dune.csl.rep": "%1$s: %2$s — %3$s",
   "dune.csl.page.purse": "[Sakiewka i reputacja]",
   "dune.csl.page.war": "[Wojna]",
   "dune.csl.page.troops": "[Wojsko i zaopatrzenie]",

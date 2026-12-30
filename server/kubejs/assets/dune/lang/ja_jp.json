@@ -13984,6 +13984,7 @@
   "dune.csl.say.self": "あなた自身の話をしましょう。",
   "dune.csl.say.purse": "あなたの財布と、諸勢力からの評判です。",
   "dune.csl.purse": "所持：%1$sソラリ、スパイス%2$s個。CHOAMの株：%3$s。",
+  "dune.csl.rep": "%1$s:%2$s — %3$s",
   "dune.csl.page.purse": "[財布と評判]",
   "dune.csl.page.war": "[戦争]",
   "dune.csl.page.troops": "[兵と補給]",
