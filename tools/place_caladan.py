@@ -17,6 +17,7 @@ SPR, OAK = fam(M + 'spruce_planks', M + 'spruce_stairs', M + 'spruce_slab'), fam
 RUST, GRA = fam(M + 'acacia_planks', M + 'acacia_stairs', M + 'acacia_slab'), fam(M + 'granite')
 VERD = fam(M + 'waxed_weathered_cut_copper'); MUDB = fam(M + 'mud_bricks'); TUF = TB
 PANE = 'create:ornate_iron_window_pane'
+FULL = {PANE: 'create:ornate_iron_window'}
 LEAF = '_leaves[distance=1,persistent=true,waterlogged=false]'
 
 
@@ -520,6 +521,7 @@ def caladan_keep():
 
     v.mark(HX, y0, 0, 'caladan_fort')
     for x, y, z in ((-14, y0, -8), (-17, y0, -21), (9, y0, -7), (8, y0, 6), (16, y0, 6), (16, y0, 11), (TX + 1, 31, TZ), (13, 19, -8)): v.mark(x, y, z, 'atreides', 'atreides_g')
+    structlib.tight_windows(v.b, FULL, whole=False)   # the corner posts of the greenhouse
     return v
 
 
@@ -753,6 +755,7 @@ def caladan_hamlet():
     v.mark(0, 1, 3, 'caladan_hameau')
     for x, z in ((-3, -2), (4, -1), (-3, 9), (10, 7), (-9, 5), (-1, -14)): v.mark(x, 1, z, 'caladan_pecheur')
     v.mark(3, 1, 2, 'atreides', 'atreides_g')
+    structlib.tight_windows(v.b, FULL)
     return v
 
 

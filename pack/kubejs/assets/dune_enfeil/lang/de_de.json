@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "Schild wird durchbohrt: %s%%",
   "dune.enfeil.pierced": "Ein Durchdringer ist fertig: %s von 3",
   "dune.enfeil.case.take": "%s trägt den Steinbrenner. Gebt Deckung!",
-  "dune.enfeil.case.lost": "Der Steinbrenner ist verloren. Ein neuer ist unterwegs.",
+  "dune.enfeil.case.lost": "Niemand trägt den Steinbrenner. Kehrt sein Träger nicht zurück, kommt in 30 Sekunden ein neuer.",
   "dune.enfeil.case.back": "Ein neuer Steinbrenner wartet im Graben.",
   "dune.enfeil.case.hands": "Mit dem Steinbrenner in den Händen kannst du nicht kämpfen.",
   "dune.enfeil.arm": "Schärfen: %s",

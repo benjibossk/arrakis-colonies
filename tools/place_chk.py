@@ -119,20 +119,17 @@ def _put_w(v, side, fixed, u, y, st):
 
 def slit(v, side, fixed, u, y, tall=3):
     for i in range(tall): _put_w(v, side, fixed, u, y + i, GLASS)
-    _put_w(v, side, fixed, u, y - 1, slab(LSLAB, True))
-    _put_w(v, side, fixed, u, y + tall, slab(LSLAB))
+    # whole blocks round the glass: a pane touches neither a half slab nor a stair, and the sky shows beside it
+    _put_w(v, side, fixed, u, y - 1, LIME)
+    _put_w(v, side, fixed, u, y + tall, LIME)
 
 
 def bay(v, side, fixed, u, y, wide=6, tall=2):
-    """Long horizontal bay with rounded corners: stairs turned into the four corners."""
-    a, b = ('east', 'west') if side in ('north', 'south') else ('south', 'north')
+    """Long horizontal bay, glazed from end to end in a frame of whole blocks."""
     for i in range(wide):
-        for j in range(tall):
-            _put_w(v, side, fixed, u + i, y + j, GLASS)
-        _put_w(v, side, fixed, u + i, y - 1, slab(LSLAB, True))
-        _put_w(v, side, fixed, u + i, y + tall, slab(LSLAB))
-    _put_w(v, side, fixed, u, y, stair(LSTAIR, OPP[a])); _put_w(v, side, fixed, u + wide - 1, y, stair(LSTAIR, OPP[b]))
-    _put_w(v, side, fixed, u, y + tall - 1, stair(LSTAIR, OPP[a], 'top')); _put_w(v, side, fixed, u + wide - 1, y + tall - 1, stair(LSTAIR, OPP[b], 'top'))
+        for j in range(tall): _put_w(v, side, fixed, u + i, y + j, GLASS)
+        _put_w(v, side, fixed, u + i, y - 1, LIME)
+        _put_w(v, side, fixed, u + i, y + tall, LIME)
 
 
 def door(v, side, fixed, u, y, wide=2, tall=3):
@@ -544,12 +541,12 @@ def keep():
     v.set(54, G + 35, 11, M + 'daylight_detector[inverted=false,power=0]'); v.set(47, G + 35, 18, M + 'composter[level=0]')
     v.chest(46, G + 28, 11, 'east', 'wallach')
     # windows: slits and long bays, never the same row twice
-    for u, y in ((48, G + 15), (52, G + 15), (50, G + 21), (47, G + 29), (54, G + 29)): slit(v, 'north', 8 if y < G + 27 else 9, u, y, 4)
-    bay(v, 'south', 20, 48, G + 22, 6, 2); bay(v, 'east', 57, 11, G + 9, 6, 2)
+    for u, y in ((48, G + 15), (52, G + 15), (50, G + 21), (48, G + 29), (53, G + 29)): slit(v, 'north', 8 if y < G + 27 else 9, u, y, 4)
+    bay(v, 'south', 20, 48, G + 22, 6, 2); bay(v, 'east', 57, 12, G + 9, 6, 2)
     for u, y in ((12, G + 14), (16, G + 29)): slit(v, 'east', 57 if y < G + 27 else 56, u, y, 4)
     for u, y in ((9, G + 14), (13, G + 15)): slit(v, 'north', 8, u, y, 4)
     for u, y in ((9, G + 23), (14, G + 28)): slit(v, 'north', 9, u, y, 3)
-    bay(v, 'south', 21, 8, G + 28, 7, 2); bay(v, 'west', 5, 12, G + 23, 6, 2)
+    bay(v, 'south', 21, 9, G + 28, 6, 2); bay(v, 'west', 5, 13, G + 23, 5, 2)
     spurs(v, 50.5, 14.5, weather, ('north', 'east'), (G + 33, G + 24, G + 30, G + 38), G + 1)
     spurs(v, 50.5, 14.5, weather, ('south',), (G + 25, G + 34), G + 19)
     spurs(v, 11.5, 15, archive, ('north', 'west'), (G + 18, G + 26, G + 23, G + 15), G + 1)

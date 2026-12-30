@@ -206,6 +206,7 @@ def main():
         [sys.executable, 'tools/check_rhino_const.py'],
         [sys.executable, 'tools/check_kubejs_names.py'],
         [sys.executable, 'tools/check_weapon_relief.py'],
+        [sys.executable, 'tools/check_windows.py'],
         [sys.executable, 'tools/sync_pack_kubejs.py', '--check'],
         [sys.executable, 'tools/build_quests.py', '--check'],
         [sys.executable, 'tools/build_house_skills.py', '--check'],

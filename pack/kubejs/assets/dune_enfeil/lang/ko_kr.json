@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "방어막 관통 중: %s%%",
   "dune.enfeil.pierced": "관통기가 임무를 마쳤습니다: %s / 3",
   "dune.enfeil.case.take": "%s 님이 스톤 버너를 옮깁니다. 엄호하세요!",
-  "dune.enfeil.case.lost": "스톤 버너를 잃었습니다. 다른 하나가 오고 있습니다.",
+  "dune.enfeil.case.lost": "스톤 버너를 옮기는 사람이 없습니다. 운반자가 돌아오지 않으면 30초 뒤에 다른 하나가 옵니다.",
   "dune.enfeil.case.back": "새 스톤 버너가 참호에 있습니다.",
   "dune.enfeil.case.hands": "스톤 버너를 든 채로는 싸울 수 없습니다.",
   "dune.enfeil.arm": "작동까지: %s",

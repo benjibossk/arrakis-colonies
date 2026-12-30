@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "Przebijanie tarczy: %s%%",
   "dune.enfeil.pierced": "Przebijak skończył pracę: %s z 3",
   "dune.enfeil.case.take": "%s niesie spalacz kamieni. Osłaniajcie!",
-  "dune.enfeil.case.lost": "Spalacz kamieni przepadł. Następny jest w drodze.",
+  "dune.enfeil.case.lost": "Nikt nie niesie spalacza kamieni. Jeśli niosący nie wróci, za 30 sekund dotrze następny.",
   "dune.enfeil.case.back": "Nowy spalacz kamieni czeka w okopie.",
   "dune.enfeil.case.hands": "Nie możesz walczyć ze spalaczem kamieni w rękach.",
   "dune.enfeil.arm": "Uzbrajanie: %s",

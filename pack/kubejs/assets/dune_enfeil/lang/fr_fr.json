@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "Percée du bouclier : %s%%",
   "dune.enfeil.pierced": "Un perceur a fini son travail : %s sur 3",
   "dune.enfeil.case.take": "%s porte le brûle-pierre. Couvrez sa marche !",
-  "dune.enfeil.case.lost": "Le brûle-pierre est perdu. Un autre arrive.",
+  "dune.enfeil.case.lost": "Personne ne porte le brûle-pierre. Si son porteur ne revient pas, un autre arrive dans 30 secondes.",
   "dune.enfeil.case.back": "Un nouveau brûle-pierre attend dans la tranchée.",
   "dune.enfeil.case.hands": "Impossible de se battre avec le brûle-pierre dans les mains.",
   "dune.enfeil.arm": "Armement : %s",

@@ -226,6 +226,7 @@ def ecological_station():
         f = Rock([(-3, rad + .5, 0, 0), (h, rad * .55, 0, 0)], [(2, TERRA, 0), (2, DRIP, 0), (1, SCO, .4), (2, MUD, 0), (3, OCH, 0)], -3, centre=(cx, cz), seed=int(cz) + 3, faces=((20, 1), (95, 1), (165, 1), (240, 1), (310, 1)), top=h)
         v.sculpt(f, (int(cx) - 4 if cx < 0 else 10, -3, cz - 4, -10 if cx < 0 else 13, 6, cz + 4), f.pal, keep=True)
     for k in [k for k in v.b if not (-13 <= k[0] <= 13 and -3 <= k[1] <= 11 and -19 <= k[2] <= 15)]: del v.b[k]
+    structlib.tight_windows(v.b, {M + 'orange_stained_glass_pane': M + 'orange_stained_glass'})
     v.mark(0, 0, -10, 'eco_station')
     return v
 

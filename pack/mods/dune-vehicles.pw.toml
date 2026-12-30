@@ -1,13 +1,13 @@
 name = "Dune - Vehicles"
-filename = "dune-vehicles-1.2.1.jar"
+filename = "dune-vehicles-1.3.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "7d5f1477086af8b2090c5695cd25f9f527db9a9c"
+hash = "a320531c8228b31b12a6c67e20c5606a0b0fd676"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10721895
+file-id = 10728057
 project-id = 1899753

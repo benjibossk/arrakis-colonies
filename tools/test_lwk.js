@@ -121,6 +121,7 @@ const checks = {
     p.shield = false
     a.click(p)
     assert(a.g.duels[p.uuid] && a.w.master == 'marked' && a.g.lwkSparring(), 'the bout did not start, or the master still stands there')
+    assert(p.told.includes('dune.lwk.master.start') && !p.told.some(t => /duel\.start$/.test(t)), 'the lesson is announced as a duel to the death')
   },
   win(d) {
     const a = open(d), p = a.player('A')

@@ -41,7 +41,7 @@
   "dune.enfeil.pierce": "Пробиваем щит: %s%%",
   "dune.enfeil.pierced": "Пробойник сделал своё дело: %s из 3",
   "dune.enfeil.case.take": "%s несёт камнежог. Прикройте!",
-  "dune.enfeil.case.lost": "Камнежог потерян. Другой уже в пути.",
+  "dune.enfeil.case.lost": "Камнежог никто не несёт. Если носильщик не вернётся, через 30 секунд прибудет другой.",
   "dune.enfeil.case.back": "Новый камнежог ждёт в траншее.",
   "dune.enfeil.case.hands": "С камнежогом в руках нельзя сражаться.",
   "dune.enfeil.arm": "Взвод: %s",

@@ -89,7 +89,7 @@ function duelStart(s, p, key, won, at) {
   s.runCommandSilent(`bossbar set ${bar} value ${k.hp * ents.length}`)
   s.runCommandSilent(`bossbar set ${bar} color ${k.color == 'gold' ? 'yellow' : k.color}`)
   s.runCommandSilent(`bossbar set ${bar} players ${p.username}`)
-  p.tell(TR('duel.start').color('gold'))
+  if (!k.spar) p.tell(TR('duel.start').color('gold'))
   p.tell(TR(k.bare ? 'duel.rules_bare' : 'duel.rules').color('gray'))
   soundAt(level, p.x, p.y, p.z, 'minecraft:item.trident.return', 'hostile', 1, 0.6)
   musicTell(p)
