@@ -52,6 +52,10 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
         if (glow != null) {
             model.root.render(poseStack, buffers.getBuffer(RenderType.eyes(glow)), light, OverlayTexture.NO_OVERLAY);
         }
+        if (model.glass != null) {
+            model.glass.render(poseStack, buffers.getBuffer(GlassLayer.of(getTextureLocation(entity))), light,
+                    OverlayTexture.NO_OVERLAY);
+        }
         poseStack.popPose();
         super.render(entity, yaw, partialTick, poseStack, buffers, light);
     }
