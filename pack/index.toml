@@ -318,47 +318,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "227ad02663efde117cfbb5b18ac6bb253db32b4c06b287b2868e2f3f776c204c"
+hash = "425b77feef8e52fae434c695afa4fb4d172d7925e6e780d79a87ab80ea724c7b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "a4d206a22170c3f5b8ab94633ecf8e4fa1df9e0a2a8a66497130795b59a58b0a"
+hash = "bebc6608abe0c51e2b279ff59f369184a0c51b82b7e2177e5c28f771677ef58d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "0c3eb749cb1f9e9d65be7db8c08d2da6f08f76079dcf0b9ebe013ecafe0341ca"
+hash = "b9aea8665922ab7729e2dc4f1f35ebd91d33407e6012aa1e9df1eea86c47a410"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "64f780242dd5ac954db5d76bb1d246711201dd2cf4657502f5aa6d483cb63de3"
+hash = "87e954f64e26b63dd6b71fc436858358cfc5c8825d5ba0d58cd4b1fdf2d83fb9"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "044251928ed0257c750e85ca77b060352edf53e7a2652e0b59a849a9709a201f"
+hash = "8f474705cb7ba0465baae468a3849652e35356fdf46ffcb4df00d82e003a1b7f"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "7ff61e4eeddf17a2c464e893980727ad44366bccc0269b98cfbb23dc3fa07ad1"
+hash = "c4b5184ab6032f5448370a7559b5821a4185dba6018a1e788f7a3a81b9da7d94"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "48fedb15a86605dc659f3f821ad52436cfe348cfbd15751ea554d9adcdc8fe4f"
+hash = "09c21ca78fd4445ed8603fa602af6ec8af08c8f8002700e5e4b54a3f538927da"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "b536c0cb94b974517be85bac1d94a079aa4a8c2ab7c7b5d70c42e323d74c9142"
+hash = "459c478f718354878173eea89eb787776b3d6c47c48129f78df3102bf0ffc165"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "2be38f3137ccc2aca652740ae85ff11b95e210daec0e246a40220958693854b8"
+hash = "760dcabe62005a2152a6452f6acb4af93113ee457f6ae4df8f6fc87a762af19b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "263016af09bad7de395df83ac9f5a62e8310cf6331893e1c26abca495381af30"
+hash = "a67af883030c1ea91ba779067905f8d8851d44140a7844b5e05a8cb942538139"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "7b3f744661260deb092dbcb0c1f0f07321751cd48ce3750717c2b287af373d32"
+hash = "f37f39ec17b41b2232634ded3b34e819295155dd316c56466c403448fa0d4c75"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -17497,6 +17497,18 @@ file = "kubejs/data/dune/structure/rakis_apron_transport.nbt"
 hash = "07d264f9a8e1e6d3c92e095539b530c1947fb2da47651e56e5ed4bca3685e7fe"
 
 [[files]]
+file = "kubejs/data/dune/structure/rbr_bridge.nbt"
+hash = "0e172549c65af488eed1ecba027b9f6517c65de70dad75acc38d820fb35d1ca1"
+
+[[files]]
+file = "kubejs/data/dune/structure/rbr_span.nbt"
+hash = "ab902aa6504998216dd2388897e378f6ac007ea19313e35dc816f28e15a5f197"
+
+[[files]]
+file = "kubejs/data/dune/structure/rbr_span_broken.nbt"
+hash = "3dccba378c795802a037d32757b15ea1d0a7aa20f8b3625c271330d206abfb6d"
+
+[[files]]
 file = "kubejs/data/dune/structure/rsd_dar_es_balat.nbt"
 hash = "9849660a163c5e32f48f838dd2587fb6ab80db71f452f6825862cce89d6c76c9"
 
@@ -18145,6 +18157,10 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/qanat_ring.json"
 hash = "2fdcb3072d2d3cfaae64368b0734f58034e30f8c7120ab5e169dffa36e8aebc6"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/rbr_bridge.json"
+hash = "08cb90f56a73cc6c9843d59ebd1d121bb18d3718d2c926b9875d8d093cc3bb6c"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/rock_arch_gate.json"
 hash = "543e257b48c4ebde39da49dc315b119b0c2169bf23fab4902f5c6e0de16af7cf"
 
@@ -18383,6 +18399,10 @@ hash = "fe5a380480bdfe417d2f15e2708b34adece39878123a90e5868c0a844d05ca52"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/qanat_ring.json"
 hash = "65d89cf11912253fe912907bfc8ef17d729535a2d182a0b657f78d588c3f8a35"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/rbr_bridge.json"
+hash = "692a24e7417432e6759c59fb1ab00d5d30b887c7b686364c3778a89c1d1867bf"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/rsd_dar_es_balat.json"
@@ -19149,6 +19169,10 @@ file = "kubejs/data/dune/worldgen/structure/qanat_ring.json"
 hash = "d53ea8527214f50f844eda8a8f6e709aefb7288230f12242954f03139d2191e6"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure/rbr_bridge.json"
+hash = "0f5e5f1e1c0965c65cae781a71c595fe660226712576e2736389fe1ffe78d760"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure/rock_arch_gate.json"
 hash = "3000e66b1fb0972232ab4591b0053de16d26f457d9a20fb110f9ba98c3cba29f"
 
@@ -19389,8 +19413,12 @@ file = "kubejs/data/dune/worldgen/structure_set/qanat_ring.json"
 hash = "b0460ac544ad93c0f5fbc5e0ed0fe450b41941b08c66d47e0090575ace1fc0bd"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure_set/rbr_bridge.json"
+hash = "ab4664eb3f91efd70d4d98c5435cbbf0b7ab53d3ef657113ba527667afe8e72a"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rock_arches.json"
-hash = "08608cb556e5b43f3aa761bed773398527ffe31e5aa71d295dc79533c4c7e083"
+hash = "8a8dd1b71c842377796df4070da89e03372d1bda28fe7d9c39f1ef09aafb0b90"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rsd_dar_es_balat.json"
@@ -19671,6 +19699,10 @@ hash = "8de909dccfb977651bcbb4b4af7056034971cc1c8d53519c0e4b0a0d10d0a971"
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/qanat_ring/start.json"
 hash = "005f0ba2366f664223fe15df73bd4a31ccb97aa902407283790cdf00d3c140ad"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/rbr_bridge/start.json"
+hash = "cca559ff699f33278356a93f824693f9bb0a380750bf328b035bbf9d18873b6e"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/rock_arch_gate/1.json"
@@ -21066,7 +21098,7 @@ hash = "c6f3d45fcf1576d3a7f0e996ecd6129794d00bbe39a8414435c8143c85877278"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands.js"
-hash = "d41b78ed7394e18fa0c842824694eaa2ca6f522e156a5d8cd676c498178cf046"
+hash = "ebf07a22ffa053b5c6c43aed506d6aee6472a31786a58af0d2a8d9c541b02089"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_build.js"
@@ -21258,7 +21290,7 @@ hash = "1975025cb6f8248b41b3656c46009cf9f8f33d130d4e014b327eb3bf6818e820"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "4811543297e7ba6e793b81cc64b30c327bad56a06d6590a31603e11415f851d1"
+hash = "ed03c6313ac6a779946374886b33ee729d3e6eb5e3440c0931cd6f86c1517fd1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
@@ -21282,7 +21314,7 @@ hash = "3fda59343ac09c08f87234b4780b814591f4b68c06ca9cebb9da818f3f1f88cc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_cart.js"
-hash = "194b8bb11829218b75ecc3f2254c87853745490ee0cc67792e7cb31d6c4cfc4c"
+hash = "1b502f5a30b981471a43cbaecd8735d3ec32b3afd83694e00f3b0895587d7d64"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
@@ -21423,6 +21455,14 @@ hash = "63ae8c64b9369c10b855122d08a87561ece91bc557be2e1cbd5f2670734a57e7"
 [[files]]
 file = "kubejs/server_scripts/dune_ranks_engine.js"
 hash = "c37dfb27b663318a01680913193edfd8a47684b039b4a44bef79528936aaa503"
+
+[[files]]
+file = "kubejs/server_scripts/dune_rbr.js"
+hash = "c83a597a293447669a17f1ff08a51643508df1788aab80b500f5f5c918fe9f99"
+
+[[files]]
+file = "kubejs/server_scripts/dune_rbr_engine.js"
+hash = "042249aa2b5fd1534765e51ed289a8c616d8b3dde452eea2f5599dcf72ce27e3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recettes_armures.js"
@@ -21946,7 +21986,7 @@ hash = "9542b4857cc04e8f0b9ffa546830b05d485be89ae148c2df6dff4074a4b6866d"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
-hash = "f930e14fcd582a9e7287f4de67a240374a26e7dd6e604c3d950a30741df545fd"
+hash = "e844b06b7426d4fdb6f380eedc0064adfe659bd54306b3c793b30b41e1c1e727"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_armures.js"
