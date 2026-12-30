@@ -53,6 +53,7 @@ function companyLevy(s, p) {
   Object.keys(COMPANY_FOOD).forEach(k => dvTake(p, FRONT_NEEDS[k].item, COMPANY_FOOD[k]))
   if (!FRONT_SQUADS[house]) house = 'mercenary' // the Sisterhood has no soldiers
   p.give(Item.of('dune:muster_' + house, 1))
+  if (typeof pathNote == 'function') pathNote(s, p.uuid, 'squads', 1) // dune_paths.js
   if (!freed) p.tell(TR('company.raised', companyLeft(d, c.id, c.level, day)).color('green'))
 }
 

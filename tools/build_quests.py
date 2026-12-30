@@ -82,8 +82,31 @@ def war(f, icon):
             Q('war_trusted', ['custom:dune:mat_' + icon], [('dune:solari', 48), rep(10, f)], ['war_first'], 2, 5, icon='dune:mat_' + icon),
             Q('last', ['custom:' + LAST[f]], [('dune:solari', 64), ('dunemm:plasteel_block', 4), rep(10, f)], ['war_trusted'], 4, 7,
               icon=LAST[f], size=1.5),
-            Q('war_aim', ['custom:dune:etendard_' + icon], [('dune:solari', 128), ('dunemm:plasteel_block', 8)], ['war_trusted'], 4, 5,
-              icon='dune:etendard_' + icon, size=1.5)]
+            Q('war_aim', ['custom:dune:etendard_' + icon], [('dune:solari', 128), ('dunemm:plasteel_block', 8)], ['last'], 6, 7,
+              icon='dune:etendard_' + icon, size=1.5)] + path(f)
+
+
+# Icons of the three acts of each House: its building and its machine (docs/HOUSE_PATHS.md)
+PATH_ICONS = {'fremen': (('farmer', 'mechanical_pump'), ('farmer', 'encased_fan'), ('plantation', 'hose_pulley')),
+              'atreides': (('cook', 'millstone'), ('hospital', 'mechanical_saw'), ('school', 'mechanical_crafter')),
+              'harkonnen': (('miner', 'mechanical_press'), ('smeltery', 'crushing_wheel'), ('blacksmith', 'mechanical_drill')),
+              'corrino': (('citizen', 'deployer'), ('university', 'mechanical_press'), ('citizen', 'mechanical_crafter')),
+              'smugglers': (('warehouse', 'mechanical_mixer'), ('tavern', 'weighted_ejector'), ('warehouse', 'track_station')),
+              'bene_gesserit': (('university', 'millstone'), ('library', 'deployer'), ('school', 'cuckoo_clock'))}
+
+
+def path(f):
+    """Town, force and machines of the three acts, completed by dune_paths.js. Each act needs the whole act before."""
+    out, deps = [], ['c00s/o_' + f]
+    muster = 'dune:muster_' + ('mercenary' if f == 'bene_gesserit' else f)
+    for n, (hut, machine) in enumerate(PATH_ICONS[f]):
+        steps = [('town', MC + 'blockhut' + hut, ('create:andesite_alloy', 16 * (n + 1))),
+                 ('army', muster, ('dunemm:plasteel_ingot', 2 * (n + 1))),
+                 ('make', 'create:' + machine, ('create:brass_ingot', 4 * (n + 1)))]
+        for i, (part, icon, gift) in enumerate(steps):
+            out.append(Q('p%d_%s' % (n + 1, part), ['custom:' + icon], [('dune:solari', 16 + 8 * n), gift], deps, 2 * i, 9 + 2 * n, icon=icon))
+        deps = ['p%d_%s' % (n + 1, part) for part in ('town', 'army', 'make')]
+    return out
 
 
 # (chapter key, icon, [quests])
@@ -327,7 +350,8 @@ CH = [
           ['cf_fremen/muaddib', 'cf_atreides/orni', 'cf_harkonnen/giedi', 'cf_corrino/throne',
            'cf_smugglers/hoard', 'cf_bene_gesserit/agony'], 0, 0, any_dep=1, icon='dunemm:spice_block'),
         Q('chronicle', [('dunemm:spice_block', 32)], [('dune:solari', 128), ('dunemm:paul_dream_music_disc', 1)],
-          ['gather', 'c09/home'], 2, 0, consume=1),
+          ['gather', 'c09/home', 'reign'], 2, 0, consume=1),
+        Q('reign', ['check'], [('dune:solari', 32)], ['cf_%s/war_aim' % f for f in FACTIONS], 0, -2, any_dep=1, icon='dune:etendard_fremen'),
         Q('warden', ['custom:dune:holtzman_shield'], [('dune:solari', 64), '/dune_style {p} muaddib'], ['gather'], 0, 2, icon='dune:lame_kindjal'),
     ]),
 ]

@@ -269,7 +269,7 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["3EC145A33A0C4A61"]
+			dependencies: ["77C06F25524262ED"]
 			icon: { count: 1, id: "dune:etendard_atreides" }
 			id: "654A7FD5B9305082"
 			rewards: [
@@ -280,8 +280,134 @@
 			tasks: [
 				{ icon: { count: 1, id: "dune:etendard_atreides" }, id: "53BA1C77D5F644B0", type: "custom" }
 			]
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["35335908BEAF13D9"]
+			icon: { count: 1, id: "minecolonies:blockhutcook" }
+			id: "3AF1072EF11DA71E"
+			rewards: [
+				{ count: 16, id: "3F0BF3754514527A", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 16, id: "2C932AABC1735F62", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutcook" }, id: "4E0165492B9479B4", type: "custom" }
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["35335908BEAF13D9"]
+			icon: { count: 1, id: "dune:muster_atreides" }
+			id: "395936BEFE94C15A"
+			rewards: [
+				{ count: 16, id: "2CFADB1624AEDE9D", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 2, id: "518F9FB89B9A2AF8", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:muster_atreides" }, id: "5EEFC9EDB160471E", type: "custom" }
+			]
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["35335908BEAF13D9"]
+			icon: { count: 1, id: "create:millstone" }
+			id: "61E27E5D330DF0D1"
+			rewards: [
+				{ count: 16, id: "78BBBA4A4679FF0D", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "5DA4DEF5E4FE6F63", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "create:millstone" }, id: "64B85A10F0142924", type: "custom" }
+			]
 			x: 4.0d
-			y: 5.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["3AF1072EF11DA71E", "395936BEFE94C15A", "61E27E5D330DF0D1"]
+			icon: { count: 1, id: "minecolonies:blockhuthospital" }
+			id: "0E698A3A017FBFA9"
+			rewards: [
+				{ count: 24, id: "14AA0F1EB9EE3447", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 32, id: "1AA0BA04863248FB", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhuthospital" }, id: "36BA024DE73031F1", type: "custom" }
+			]
+			x: 0.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["3AF1072EF11DA71E", "395936BEFE94C15A", "61E27E5D330DF0D1"]
+			icon: { count: 1, id: "dune:muster_atreides" }
+			id: "37701AA751E90766"
+			rewards: [
+				{ count: 24, id: "0809B5312D646676", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "0B964EFE13E464F6", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:muster_atreides" }, id: "36DF18A02DF891E0", type: "custom" }
+			]
+			x: 2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["3AF1072EF11DA71E", "395936BEFE94C15A", "61E27E5D330DF0D1"]
+			icon: { count: 1, id: "create:mechanical_saw" }
+			id: "252BE430CE0AD1BE"
+			rewards: [
+				{ count: 24, id: "19CFA4ED9E573A96", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "1E941073480422B4", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "create:mechanical_saw" }, id: "477207055E37352C", type: "custom" }
+			]
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["0E698A3A017FBFA9", "37701AA751E90766", "252BE430CE0AD1BE"]
+			icon: { count: 1, id: "minecolonies:blockhutschool" }
+			id: "73E3AC942E610398"
+			rewards: [
+				{ count: 32, id: "66B85133CA44F205", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 48, id: "637DC2B9D2EC5B94", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutschool" }, id: "16A191442B6ED5D4", type: "custom" }
+			]
+			x: 0.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["0E698A3A017FBFA9", "37701AA751E90766", "252BE430CE0AD1BE"]
+			icon: { count: 1, id: "dune:muster_atreides" }
+			id: "112AEF490DE1111E"
+			rewards: [
+				{ count: 32, id: "17BEFAEFE6FD33EC", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 6, id: "194F1BEE69ED88AC", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:muster_atreides" }, id: "03B593B5CCE4A135", type: "custom" }
+			]
+			x: 2.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["0E698A3A017FBFA9", "37701AA751E90766", "252BE430CE0AD1BE"]
+			icon: { count: 1, id: "create:mechanical_crafter" }
+			id: "515B0E0B63096314"
+			rewards: [
+				{ count: 32, id: "41FDEDFDA7068FBB", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 12, id: "5AD6F36ED6107C1B", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "create:mechanical_crafter" }, id: "581EB529874F86BC", type: "custom" }
+			]
+			x: 4.0d
+			y: 13.0d
 		}
 	]
 }
