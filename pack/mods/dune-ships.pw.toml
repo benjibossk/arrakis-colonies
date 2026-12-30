@@ -1,13 +1,13 @@
 name = "Dune - Ships"
-filename = "dune-ships-1.1.1.jar"
+filename = "dune-ships-1.1.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "fa2286f037d3c5ee1fea4695164371594c869287"
+hash = "f4e37f35bc028093298bd39a6bc650edaffb0132"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10725582
+file-id = 10730221
 project-id = 1915589
