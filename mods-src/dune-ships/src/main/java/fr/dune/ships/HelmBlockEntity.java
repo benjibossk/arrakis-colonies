@@ -177,7 +177,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
 
     void hook(ServerSubLevel craft, ServerSubLevel load) {
         unhook();
-        take(Cargo.of(craft, load, ""), load);
+        take(Cargo.level(craft, load, ""), load);
     }
 
     /** Pulls the load up to its place under the hull; the ship keeps still meanwhile. */

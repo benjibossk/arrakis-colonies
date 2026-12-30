@@ -27,6 +27,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniond;
+import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -56,6 +57,8 @@ final class Cargo {
     private PhysicsConstraintHandle tie;
     /** Still coming up to its place. */
     private boolean winching;
+    /** Left where it is until the carrier stands upright. */
+    private boolean waiting;
     private double hoisted;
     private double startY = Double.NaN;
 
@@ -74,6 +77,30 @@ final class Cargo {
         return new Cargo(load.getUniqueId(), key, over.transformPositionInverse(under.position(), new Vector3d()),
                 new Vector3d(under.rotationPoint()),
                 new Quaterniond(over.orientation()).conjugate().mul(under.orientation()));
+    }
+
+    /**
+     * Takes the cargo where it is now, but level: a carrier always rights itself, and a load tied to a leaning one would
+     * lean for good. Until then the load waits.
+     */
+    static Cargo level(ServerSubLevel carrier, ServerSubLevel load, String key) {
+        Pose3dc under = load.logicalPose();
+        Pose3dc over = carrier.logicalPose();
+        Quaterniond back = new Quaterniond().rotateY(-heading(over.orientation()));
+        Vector3d at = back.transform(new Vector3d(under.position()).sub(over.position())).add(over.rotationPoint());
+        Cargo cargo = new Cargo(load.getUniqueId(), key, at, new Vector3d(under.rotationPoint()),
+                back.rotateY(heading(under.orientation())));
+        cargo.winching = lean(over.orientation()) > CargoRules.UPRIGHT || lean(under.orientation()) > CargoRules.UPRIGHT;
+        cargo.waiting = cargo.winching;
+        return cargo;
+    }
+
+    private static double heading(Quaterniondc turn) {
+        return CargoRules.heading(turn.x(), turn.y(), turn.z(), turn.w());
+    }
+
+    private static double lean(Quaterniondc turn) {
+        return CargoRules.lean(turn.x(), turn.y(), turn.z(), turn.w());
     }
 
     /**
@@ -136,18 +163,31 @@ final class Cargo {
         return winching;
     }
 
-    /** Turns the blocks of a box into a craft of their own, but not the ground; null when nothing is left. */
+    /** How far the load is from the place it is tied to, in blocks. */
+    double off(ServerSubLevel carrier, ServerSubLevel load) {
+        return carrier.logicalPose().transformPosition(at, new Vector3d())
+                .distance(load.logicalPose().transformPosition(own, new Vector3d()));
+    }
+
+    /**
+     * Turns the machine in a box into a craft of its own, but not the ground, nor what stands apart from the machine:
+     * that stays in the world. Null when nothing is left.
+     */
     @Nullable
     static ServerSubLevel lift(ServerLevel level, BoundingBox box) {
-        List<BlockPos> blocks = new ArrayList<>();
+        List<int[]> found = new ArrayList<>();
         for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(),
                 box.maxZ())) {
             BlockState state = level.getBlockState(pos);
             boolean ground = pos.getY() < box.minY() + GROUND && (state.is(BlockTags.SAND) || state.is(BlockTags.DIRT)
                     || state.is(Tags.Blocks.SANDSTONE_BLOCKS) || state.is(BlockTags.BASE_STONE_OVERWORLD));
             if (!state.isAir() && !ground) {
-                blocks.add(pos.immutable());
+                found.add(new int[] {pos.getX(), pos.getY(), pos.getZ()});
             }
+        }
+        List<BlockPos> blocks = new ArrayList<>();
+        for (int[] block : CargoRules.largest(found)) {
+            blocks.add(new BlockPos(block[0], block[1], block[2]));
         }
         if (blocks.isEmpty()) {
             return null;
@@ -176,12 +216,20 @@ final class Cargo {
     void carry(ServerSubLevel carrier, ServerSubLevel load, Vector3dc speed, Vector3dc spin, Vector3dc weight, double step) {
         Vector3d hoist = new Vector3d();
         Vector3d swing = new Vector3d();
-        if (winching) {
+        waiting = waiting && CargoRules.waits(lean(carrier.logicalPose().orientation()), hoisted, HOIST_LIMIT);
+        if (waiting) {
+            hoisted += step;
+        } else if (winching) {
             hoist(carrier, load, hoist, swing, step);
         }
         tie(carrier, load);
         RigidBodyHandle handle = RigidBodyHandle.of(load);
         if (handle == null || !handle.isValid()) {
+            return;
+        }
+        if (waiting) {
+            handle.addLinearAndAngularVelocity(handle.getLinearVelocity(new Vector3d()).add(weight).negate(),
+                    handle.getAngularVelocity(new Vector3d()).negate());
             return;
         }
         Vector3d arm = new Vector3d(load.logicalPose().position()).sub(carrier.logicalPose().position());
