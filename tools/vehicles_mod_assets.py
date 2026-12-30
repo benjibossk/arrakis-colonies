@@ -2,6 +2,7 @@
 
 Usage: python tools/vehicles_mod_assets.py [preview_dir]
 """
+import copy
 import json, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -28,6 +29,8 @@ BASE = {
     'royal_cart': {'hull': (120, 96, 68), 'accent': (190, 152, 78)},
     'suspensor_sled': {'bronze': (72, 55, 44), 'accent': (108, 86, 62), 'seat': (90, 58, 36), 'deck': (68, 60, 54),
                        'blue': (34, 50, 92), 'gold': (188, 154, 78), 'screen': (18, 22, 30), 'glow': (250, 214, 140)},
+    'suspensor_scarab': {'shell': (47, 40, 36), 'oiled': (122, 88, 52), 'sandstone': (178, 146, 98), 'wood': (60, 42, 30), 'joint': (22, 18, 16), 'vent': (14, 11, 10),
+                         'leather': (166, 118, 78), 'smoke': (36, 30, 28), 'glow': (255, 196, 112)},
 }
 FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
          'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
@@ -93,6 +96,8 @@ def paint_face(rng, mat, face, w, h, pal):
         if face not in ('top', 'bottom') and h >= 4:
             m = (yy >= h - 2) & (rng.random((h, w)) < 0.25)
             img[..., :3][m] = img[..., :3][m] * 0.6 + np.array((196, 164, 108)) * 0.4
+    elif mat == 'vent':                     # thin upright blades over a dark intake
+        img[..., :3][:, 1::2] = np.array(pal['oiled'], float) * 0.85
     elif mat == 'metal':
         img[..., :3][edge] *= 0.75
         img[..., :3][(yy == 1) & ~edge] *= 1.3
@@ -121,6 +126,20 @@ def paint_face(rng, mat, face, w, h, pal):
     elif mat == 'eye':
         img[..., :3][(xx + yy) % 2 == 0] *= 0.8
         img[0, 0, :3] = (255, 236, 190)
+    elif mat in ('shell', 'oiled', 'sandstone', 'joint'):
+        img[..., :3] = color * shade + (img[..., :3] - color * shade) * 0.5    # half the grain of the others
+        # one calm surface: no rivets or frame, only a thin catch of light where a step begins
+        if face not in ('top', 'bottom') and h > 1:
+            img[0, :, :3] *= 1.22 if mat == 'shell' else 1.12
+        elif mat == 'shell' and face == 'top':
+            img[..., :3][edge] *= 1.08
+    elif mat == 'leather':
+        img[..., :3][edge] *= 0.68
+    elif mat == 'smoke':
+        img[..., :3] = color
+        img[..., 3] = 76
+        if face not in ('top', 'bottom') and h > 4:     # one reflection, high above the eyes
+            img[1, :, :3] = (150, 138, 124)
     elif mat == 'glass':
         img[..., :3] = color
         img[..., 3] = 90
@@ -288,7 +307,8 @@ def render(qs, tex, yaw, pitch, size=600, scale=None, bg=(214, 188, 140, 255)):
 
 def icon(model, name, tex):
     rots = vm.pose(name, name == 'ornithopter', 1.2)
-    big = render(quads(model, rots), tex, 140 if name == 'ornithopter' else 125, 28, size=256, bg=(0, 0, 0, 0))
+    yaw, pitch = ICON_VIEW.get(name, (140 if name == 'ornithopter' else 125, 28))
+    big = render(quads(model, rots), tex, yaw, pitch, size=256, bg=(0, 0, 0, 0))
     small = np.array(big.resize((30, 30), Image.LANCZOS))
     out = np.zeros((32, 32, 4), np.uint8)
     out[1:31, 1:31] = small
@@ -299,6 +319,44 @@ def icon(model, name, tex):
         grown |= np.roll(np.roll(solid, dx, 1), dy, 0)
     out[grown & ~solid] = (40, 28, 20, 255)
     return Image.fromarray(out, 'RGBA')
+
+
+# A dark body with dark glass reads as a loaf at 32 pixels: its icon alone gets clearer panes and light.
+ICON_TINT = {'suspensor_scarab': {'smoke': (132, 160, 168, 255), 'glow': (255, 206, 122, 255), 'lamp': (255, 232, 170, 255)}}
+
+
+def icon_texture(model, name, tex):
+    tints = ICON_TINT.get(name)
+    if not tints:
+        return tex
+    out = tex.copy()
+    for bone in model.bones:
+        for c in bone['cubes']:
+            if c['mat'] in tints:
+                for u, v, w, h in faces_uv(c).values():
+                    if w > 0 and h > 0:
+                        out.paste(tints[c['mat']], (u, v, u + w, v + h))
+    return out
+
+
+# Icons seen from another angle than the usual one: (yaw, pitch).
+ICON_VIEW = {'suspensor_scarab': (32, 18)}
+
+
+def icon_for(model, name, pal, size, tex):
+    """The icon of a model; the scarab's is drawn with thicker headlights and intake blades, or they vanish at 32 px."""
+    if name not in ICON_TINT:
+        return icon(model, name, tex)
+    bold = copy.deepcopy(model)
+    for bone in bold.bones:
+        for c in bone['cubes']:
+            front = c['min'][2] > 0
+            if c['mat'] == 'lamp' and front:
+                c['min'][1] -= 1
+                c['size'][1] += 2
+                c['size'][2] += 0.6
+    size = pack_uv(bold)
+    return icon(bold, name, icon_texture(bold, name, paint(bold, size, pal, 7)))
 
 
 def save_json(path, data):
@@ -323,7 +381,7 @@ def main():
             tex = paint(model, size, pal, 7)
             suffix = '_' + variant if i else ''
             tex.save(os.path.join(ASSETS, 'textures', 'entity', name + suffix + '.png'))
-            if name == 'suspensor_sled':   # lit texels, drawn again at full brightness by the renderer
+            if name in ('suspensor_sled', 'suspensor_scarab'):   # lit texels, drawn again at full brightness by the renderer
                 lit = Image.new('RGBA', tex.size)
                 for bone in model.bones:
                     for c in bone['cubes']:
@@ -333,7 +391,7 @@ def main():
                                     lit.paste(tex.crop((u, v, u + w, v + h)), (u, v))
                 lit.save(os.path.join(ASSETS, 'textures', 'entity', name + '_glow.png'))
             if name not in STORY:
-                ic = icon(model, name, tex)
+                ic = icon_for(model, name, pal, size, tex)
                 ic.save(os.path.join(ASSETS, 'textures', 'item', name + suffix + '.png'))
             if preview:
                 shots = []

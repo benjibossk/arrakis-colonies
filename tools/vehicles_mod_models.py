@@ -6,6 +6,8 @@ numerically the same as the ModelPart xRot/yRot/zRot used by the game.
 """
 import math
 
+import vehicles_mod_scarab as scarab
+
 BONES = {}
 
 
@@ -400,6 +402,12 @@ def suspensor_sled():
     return m
 
 
+def suspensor_scarab():
+    m = Model()
+    scarab.build(m, cube)
+    return m
+
+
 MODELS = {'sandbike': sandbike, 'buggy': buggy, 'ornithopter': ornithopter,
           'groundcar': groundcar, 'royal_cart': royal_cart,
-          'suspensor_sled': suspensor_sled}
+          'suspensor_sled': suspensor_sled, 'suspensor_scarab': suspensor_scarab}

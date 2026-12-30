@@ -13327,5 +13327,8 @@
   "dune.flm.full": "雪橇已装满。",
   "dune.flm.sled_taken": "雪橇已收回。",
   "dune.flm.switched_on": "余烬耙已开放。",
-  "dune.flm.switched_off": "余烬耙已关闭。"
+  "dune.flm.switched_off": "余烬耙已关闭。",
+  "item.dune.schematic_suspscarab": "设计图：悬浮器圣甲虫",
+  "dune.scarab.on": "悬浮器圣甲虫：走私者现在出售它的设计图。",
+  "dune.scarab.off": "悬浮器圣甲虫：设计图不再出售。"
 }

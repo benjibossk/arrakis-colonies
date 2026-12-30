@@ -423,11 +423,11 @@ public class VehicleEntity extends Entity {
             }
         }
         if (player.isSecondaryUseActive()) {
-            if (kind != VehicleKind.BUGGY && kind != VehicleKind.GROUNDCAR) {
+            if (kind != VehicleKind.BUGGY && kind != VehicleKind.GROUNDCAR && kind != VehicleKind.SUSPENSOR_SCARAB) {
                 return InteractionResult.PASS;
             }
             if (!level().isClientSide) {
-                // The groundcar has a small boot (one row), the buggy a trunk (two rows).
+                // The groundcar has a small boot (one row), the buggy and the scarab a trunk (two rows).
                 int rows = kind == VehicleKind.GROUNDCAR ? 1 : 2;
                 MenuType<ChestMenu> menu = rows == 1 ? MenuType.GENERIC_9x1 : MenuType.GENERIC_9x2;
                 player.openMenu(new SimpleMenuProvider(
@@ -611,6 +611,13 @@ public class VehicleEntity extends Entity {
         } else if (powered && inputBack) {
             target = -Math.min(max, kind.slowSpeed) * 0.5F;
         }
+        if (kind == VehicleKind.SUSPENSOR_SCARAB) {
+            // It hangs over sand, rock and fords, never over deep water.
+            if (target != 0 && deepWaterAhead(Math.signum(target))) {
+                target = ScarabRules.throttle(target, true);
+                speed = 0;
+            }
+        }
         float rate;
         if (kind.flies()) {
             rate = inputBack && speed > 0 ? 0.035F : 0.018F;
@@ -653,6 +660,17 @@ public class VehicleEntity extends Entity {
             double moved = Math.sqrt(Mth.square(getX() - beforeX) + Mth.square(getZ() - beforeZ));
             speed = (float) Math.min(Math.abs(speed), moved + 0.05) * Math.signum(speed);
         }
+    }
+
+    /** Is there deep water just beyond the nose (way 1) or the tail (way -1)? */
+    private boolean deepWaterAhead(float way) {
+        Vec3 ahead = position().add(Vec3.directionFromRotation(0, getYRot()).scale(way * (kind.width / 2.0 + 0.8)));
+        BlockPos pos = BlockPos.containing(ahead.x, getY() + 0.1, ahead.z);
+        return ScarabRules.deep(isWater(pos), isWater(pos.below()), isWater(pos.below(2)));
+    }
+
+    private boolean isWater(BlockPos pos) {
+        return level().getFluidState(pos).is(FluidTags.WATER);
     }
 
     private static double approach(double value, double target, double step) {
@@ -712,7 +730,7 @@ public class VehicleEntity extends Entity {
             return;
         }
         if (fuel() > 0) {
-            setFuel(fuel() - (flying ? 2 : 1));
+            setFuel(fuel() - (kind == VehicleKind.SUSPENSOR_SCARAB ? ScarabRules.burn(tickCount) : flying ? 2 : 1));
             if (fuel() == 0) {
                 driver.displayClientMessage(Component.translatable("hud.dune_vehicles.no_fuel"), true);
             }

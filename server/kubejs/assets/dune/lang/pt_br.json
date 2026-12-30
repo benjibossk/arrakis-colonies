@@ -13327,5 +13327,8 @@
   "dune.flm.full": "O trenó está cheio.",
   "dune.flm.sled_taken": "Trenó recolhido.",
   "dune.flm.switched_on": "Ancinho de brasa liberado.",
-  "dune.flm.switched_off": "Ancinho de brasa fechado."
+  "dune.flm.switched_off": "Ancinho de brasa fechado.",
+  "item.dune.schematic_suspscarab": "Esquema: escaravelho de suspensores",
+  "dune.scarab.on": "Escaravelho de suspensores: os contrabandistas já vendem o esquema.",
+  "dune.scarab.off": "Escaravelho de suspensores: o esquema não é mais vendido."
 }

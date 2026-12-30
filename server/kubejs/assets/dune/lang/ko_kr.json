@@ -13327,5 +13327,8 @@
   "dune.flm.full": "썰매가 가득 찼습니다.",
   "dune.flm.sled_taken": "썰매를 회수했습니다.",
   "dune.flm.switched_on": "잉걸 갈퀴를 열었습니다.",
-  "dune.flm.switched_off": "잉걸 갈퀴를 닫았습니다."
+  "dune.flm.switched_off": "잉걸 갈퀴를 닫았습니다.",
+  "item.dune.schematic_suspscarab": "설계도: 서스펜서 스카라베",
+  "dune.scarab.on": "서스펜서 스카라베: 밀수업자들이 이제 설계도를 판다.",
+  "dune.scarab.off": "서스펜서 스카라베: 설계도는 더 이상 팔지 않는다."
 }

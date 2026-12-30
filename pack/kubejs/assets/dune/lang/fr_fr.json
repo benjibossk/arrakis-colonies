@@ -13327,5 +13327,8 @@
   "dune.flm.full": "Le traîneau est plein.",
   "dune.flm.sled_taken": "Traîneau repris.",
   "dune.flm.switched_on": "Râteau de braise ouvert.",
-  "dune.flm.switched_off": "Râteau de braise fermé."
+  "dune.flm.switched_off": "Râteau de braise fermé.",
+  "item.dune.schematic_suspscarab": "Schéma : scarabée à suspenseurs",
+  "dune.scarab.on": "Scarabée à suspenseurs : les contrebandiers vendent son schéma.",
+  "dune.scarab.off": "Scarabée à suspenseurs : son schéma n’est plus vendu."
 }

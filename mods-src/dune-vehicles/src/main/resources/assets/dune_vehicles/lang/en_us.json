@@ -22,5 +22,7 @@
  "entity.dune_vehicles.groundcar": "Groundcar",
  "entity.dune_vehicles.royal_cart": "Royal Cart",
  "item.dune_vehicles.suspensor_sled": "Suspensor Sled",
- "entity.dune_vehicles.suspensor_sled": "Suspensor Sled"
+ "entity.dune_vehicles.suspensor_sled": "Suspensor Sled",
+ "item.dune_vehicles.suspensor_scarab": "Suspensor Scarab",
+ "entity.dune_vehicles.suspensor_scarab": "Suspensor Scarab"
 }

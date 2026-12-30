@@ -13327,5 +13327,8 @@
   "dune.flm.full": "Sanie są pełne.",
   "dune.flm.sled_taken": "Sanie zabrane.",
   "dune.flm.switched_on": "Żarowe grabie włączone.",
-  "dune.flm.switched_off": "Żarowe grabie wyłączone."
+  "dune.flm.switched_off": "Żarowe grabie wyłączone.",
+  "item.dune.schematic_suspscarab": "Schemat: skarabeusz na dryfach",
+  "dune.scarab.on": "Skarabeusz na dryfach: przemytnicy sprzedają już jego schemat.",
+  "dune.scarab.off": "Skarabeusz na dryfach: jego schemat nie jest już sprzedawany."
 }

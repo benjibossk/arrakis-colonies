@@ -13327,5 +13327,8 @@
   "dune.flm.full": "The sled is full.",
   "dune.flm.sled_taken": "Sled taken up.",
   "dune.flm.switched_on": "Cinder Rake open.",
-  "dune.flm.switched_off": "Cinder Rake closed."
+  "dune.flm.switched_off": "Cinder Rake closed.",
+  "item.dune.schematic_suspscarab": "Schematic: suspensor scarab",
+  "dune.scarab.on": "Suspensor scarab: the smugglers now sell its plan.",
+  "dune.scarab.off": "Suspensor scarab: its plan is no longer sold."
 }

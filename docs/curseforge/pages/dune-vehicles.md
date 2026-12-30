@@ -1,9 +1,10 @@
 ![Dune - Vehicles](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-vehicles.jpg)
 
-**Desert vehicles for Minecraft: a sandbike, a dune buggy, a closed groundcar, a suspensor sled for troops and an ornithopter that flies with flapping wings.**
+**Desert vehicles for Minecraft: a sandbike, a dune buggy, a closed groundcar, a suspensor car, a suspensor sled for troops and an ornithopter that flies with flapping wings.**
 
 - **Sandbike** (1 seat), **dune buggy** (4 seats) and flapping-wing **ornithopter** (2 seats).
 - **Groundcar:** a closed four-seater, quick on rock and road, slow in the sand.
+- **Suspensor scarab:** the closed car of a noble House, four seats behind smoked glass and a trunk. It crosses fords, not deep water, and does not fly.
 - **Suspensor sled:** an open troop sled held low over the ground, one pilot and six standing soldiers. Slow up slopes, it cannot fly or climb a cliff, and it crosses water.
 - With **Dune - Creatures**, soldiers under follow orders (given by the scripts of the modpack) step aboard the sled.
 - The **Royal Cart** is a scenery prop for one story mission of the modpack. It cannot be driven.
@@ -12,7 +13,7 @@
 - With Dune - Sandworms installed, driving on sand draws worms.
 - Gamepad controls exist but have never been tried with a real pad.
 
-**Outside the modpack:** the sandbike, buggy and ornithopter recipes need plasteel sheets, an item of the pack, and this mod has no recipe for the groundcar or the sled. Here you get the machines from the creative menu or with commands. In the modpack the plans of the groundcar and the sled are closed until an operator opens them (`/dune_groundcars on`, `/dune_sled on`).
+**Outside the modpack:** the sandbike, buggy and ornithopter recipes need plasteel sheets, an item of the pack, and this mod has no recipe for the groundcar, the scarab or the sled. Here you get the machines from the creative menu or with commands. In the modpack the plans of the groundcar, the scarab and the sled are closed until an operator opens them (`/dune_groundcars on`, `/dune_scarab on`, `/dune_sled on`).
 
 ![Sandbike, buggy and ornithopter, model renders](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/dune-vehicles_1.jpg)
 

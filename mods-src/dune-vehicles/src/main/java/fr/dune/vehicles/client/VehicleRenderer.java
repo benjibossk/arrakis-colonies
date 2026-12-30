@@ -31,7 +31,7 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
             String suffix = kind.flies() && i > 0 ? "_" + VehicleEntity.VARIANTS[i] : "";
             textures[i] = DuneVehicles.id("textures/entity/" + kind.id + suffix + ".png");
         }
-        glow = kind.floats() ? DuneVehicles.id("textures/entity/" + kind.id + "_glow.png") : null;
+        glow = kind.lit() ? DuneVehicles.id("textures/entity/" + kind.id + "_glow.png") : null;
         shadowRadius = kind.width * 0.45F;
     }
 

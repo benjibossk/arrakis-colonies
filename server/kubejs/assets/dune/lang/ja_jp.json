@@ -13327,5 +13327,8 @@
   "dune.flm.full": "そりは満杯です。",
   "dune.flm.sled_taken": "そりを回収しました。",
   "dune.flm.switched_on": "残り火の熊手を有効にしました。",
-  "dune.flm.switched_off": "残り火の熊手を無効にしました。"
+  "dune.flm.switched_off": "残り火の熊手を無効にしました。",
+  "item.dune.schematic_suspscarab": "設計図：サスペンサー・スカラベ",
+  "dune.scarab.on": "サスペンサー・スカラベ：密輸業者が設計図を売り始めた。",
+  "dune.scarab.off": "サスペンサー・スカラベ：設計図の販売は終了した。"
 }

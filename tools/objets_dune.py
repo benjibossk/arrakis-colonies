@@ -517,6 +517,10 @@ BLUEPRINTS = {
         d.polygon([(2, 13), (10, 9), (28, 9), (38, 14), (28, 18), (10, 18), (2, 13)], outline=c),
         [(d.ellipse((x, 6, x + 2, 8), fill=c), d.line((x + 1, 8, x + 1, 13), fill=c)) for x in (12, 18, 24)],
         [d.ellipse((x, 21, x + 6, 24), outline=c) for x in (7, 17, 27)])),
+    'suspscarab': ((214, 176, 110), lambda d, c: (
+        d.polygon([(3, 17), (4, 14), (9, 12), (13, 7), (27, 7), (32, 12), (37, 14), (37, 17), (33, 19), (7, 19), (3, 17)], outline=c),
+        d.line((14, 9, 26, 9, 29, 12, 12, 12, 14, 9), fill=c), d.line((19, 4, 19, 6), fill=c),
+        [d.ellipse((x, 21, x + 9, 24), outline=c) for x in (7, 24)])),
     'groundcar': ((214, 196, 150), lambda d, c: (
         d.polygon([(3, 19), (5, 13), (11, 12), (13, 6), (26, 6), (29, 12), (37, 16), (37, 19)], outline=c),
         d.rectangle((15, 8, 19, 11), fill=c), d.rectangle((21, 8, 25, 11), fill=c),

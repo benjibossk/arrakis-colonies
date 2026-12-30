@@ -13327,5 +13327,8 @@
   "dune.flm.full": "La slitta è piena.",
   "dune.flm.sled_taken": "Slitta ripresa.",
   "dune.flm.switched_on": "Rastrello di brace aperto.",
-  "dune.flm.switched_off": "Rastrello di brace chiuso."
+  "dune.flm.switched_off": "Rastrello di brace chiuso.",
+  "item.dune.schematic_suspscarab": "Schema: scarabeo a sospensori",
+  "dune.scarab.on": "Scarabeo a sospensori: i contrabbandieri ora ne vendono lo schema.",
+  "dune.scarab.off": "Scarabeo a sospensori: lo schema non è più in vendita."
 }

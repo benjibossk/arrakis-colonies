@@ -94,9 +94,9 @@ test('climbs a bank straight from the water', () => {
 test('side, order and leader are only read', () => {
   assert.ok(!/frontOrder\(|putString\("Dune|putUUID\("Dune|load\(tag\)/.test(entity))
 })
-test('version 1.2.1 in both places', () => {
-  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.2.1'"))
-  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.2.1"'))
+test('version 1.3.0 in both places', () => {
+  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.3.0'"))
+  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.3.0"'))
 })
 
 test('the rules of the mod, compiled alone', () => {
