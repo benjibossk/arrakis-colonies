@@ -198,7 +198,8 @@ function pathTell(s, p) {
   const h = getFaction(p), lacks = pathLacks(s, p, {}), keys = Object.keys(lacks)
   if (!keys.length) return
   const lines = []
-  keys.forEach(k => lacks[k].forEach(l => lines.push(l)))
+  // the town and the army may lack the same thing: say it once
+  keys.forEach(k => lacks[k].forEach(l => { if (!lines.some(x => x[0] == l[0] && x[3] == l[3] && x[2] == l[2])) lines.push(l) }))
   if (!lines.length) return
   sietchSays(p, PATH_GUIDES[h], TR(lacks.end ? 'path.ask_end' : 'path.ask'))
   lines.forEach(l => p.tell(Text.of('- ').append(pathLine(l)).color('yellow')))
