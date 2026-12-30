@@ -1,0 +1,47 @@
+{
+ "structures": [
+  {
+   "structure": "dune:colony_atreides_1",
+   "weight": 5
+  },
+  {
+   "structure": "dune:colony_atreides_2",
+   "weight": 4
+  },
+  {
+   "structure": "dune:colony_atreides_3",
+   "weight": 2
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 28,
+  "separation": 10,
+  "salt": 51190,
+  "clear_of": [
+   {
+    "set": "dune:caladan_keep",
+    "chunks": 8
+   }
+  ],
+  "ground": {
+   "radius": 40,
+   "max_rise": 16,
+   "min_y": 64,
+   "footprint": {
+    "width": 17,
+    "depth": 17,
+    "x1": -51,
+    "z1": -18,
+    "x2": 62,
+    "z2": 43
+   }
+  },
+  "apart": {
+   "area": [-51, -18, 62, 43],
+   "from": [
+    { "set": "dune:caladan_keep", "chunks": 1, "box": [0, 0, 70, 69] }
+   ]
+  }
+ }
+}

@@ -3,7 +3,7 @@
 // Houses through the people of dune_villages_people.js; what changes between Houses is in dune_villages_houses.js.
 // No tick here: everything happens on a word to the naib, a command or a death.
 const VIL_KEY = 'dune_villages'
-const VIL_FOE = { naib: 1, naib_yield: 1, sietch_champ: 1, overseer: 1, overseer_yield: 1, overseer_champ: 1 }   // the duels of dune_duel.js which take a village
+const VIL_FOE = { naib: 1, naib_yield: 1, sietch_champ: 1, overseer: 1, overseer_yield: 1, overseer_champ: 1, patent_trial: 1 }   // the duels of dune_duel.js which take a village
 const vilFights = {}                         // uuid of the claimant -> key of the village; true only while their duel lives
 const VIL_OWN = 'vil_rules'                  // what an operator changed (/dune_villages rule)
 let vilRuled = false                         // the changed numbers are read once, also after a reload of the scripts
@@ -112,13 +112,13 @@ function vilCard(s, p) {
   vilSave(s, h.st)
   p.tell(vilSay(v, 'card', vilSietch(v), v.chief && !v.lives ? v.name : vilNaib(v)).color('gold'))
   const who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight'), mine = !!v.chief && team.indexOf(v.chief) >= 0
-  const calm = vilHouse(v) == 'atreides' || (vilHouse(v) == 'harkonnen' && !v.chief)   // an affair to settle first
+  const calm = vilHouse(v) == 'atreides' || (vilHouse(v) == 'harkonnen' && !v.chief) || !!vilLaw(v).shares   // an affair to settle first, or a price to pay
   const ready = !mine && !vilCase(v, id) && total >= VIL.team && vilOwn(v, id) >= VIL.own && ['place', 'era', 'many', 'safe', 'week', 'rest'].indexOf(why) < 0
   // what is at stake comes first, where the window never scrolls it away. Never in red: a red line is a warning for
   // dune_ui, which takes it out of the window and leaves it to the journal
   if (ready) {
-    p.tell(vilSay(v, calm ? 'rules' : v.chief ? 'rules_champ' : era >= 2 ? 'rules_yield' : 'rules').color('yellow'))
-    p.tell((calm ? vilSay(v, 'price', VIL.lose, VIL.rest) : TR('vil.price', VIL.lose, VIL.rest)).color('gray'))
+    p.tell(vilSay(v, calm ? 'rules' : v.chief ? 'rules_champ' : era >= 2 && vilHouse(v) == 'fremen' ? 'rules_yield' : 'rules').color('yellow'))
+    p.tell((vilLaw(v).shares ? vilSay(v, 'price', smgPrice(v)) : calm ? vilSay(v, 'price', VIL.lose, VIL.rest) : TR('vil.price', VIL.lose, VIL.rest)).color('gray'))
   }
   if (vilSize(v)) p.tell(TR('vil.size.' + vilSize(v)).color('gray'))
   if (v.chief && v.lives) p.tell(vilSay(v, 'sworn_to', v.name).color('yellow'))
@@ -139,6 +139,8 @@ function vilCard(s, p) {
     if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, 'leave_button'), 'dark_gray', '/dune_village leave')])
     return
   }
+  if (vilLaw(v).never) p.tell(vilSay(v, 'never').color('gray'))
+  else if (why == 'era' && vilLaw(v).sleeps) p.tell(TR('vil.no.era').color('gray'))
   if (['place', 'era'].indexOf(why) >= 0) return
   const q = vilCase(v, id)
   if (q) return vilCaseCard(s, p, h, q)   // dune_villages_people.js
@@ -160,6 +162,7 @@ function vilDeliver(s, p) {
   vilGive(h.v, id, day)
   vilSave(s, h.st)
   p.tell(vilSay(h.v, 'thanks', vilOwn(h.v, id), vilTeam(h.v, planTeam(p))).color('green'))
+  sisLesson(p, h.v)
 }
 // the need of the day in the hand as a Create parcel (dune_createlife.js), twice the goods, more points. It is the gift
 // of the day like the other: one or the other. A parcel which is refused stays in the hand
@@ -172,6 +175,7 @@ function vilParcel(s, p, h, need) {
   vilGive(v, id, vilDay(s), VIL.crate)
   vilSave(s, h.st)
   p.tell(vilSay(v, 'thanks', vilOwn(v, id), vilTeam(v, planTeam(p))).color('green'))
+  sisLesson(p, v)
 }
 const vilSayTo = (p, key, a) => { p.tell(TR(key, a).color('gray')); return false }
 function vilSayNo(p, v, why, who) {
@@ -233,6 +237,8 @@ function vilClaim(s, p) {
   if (!h) return
   if (vilHouse(h.v) == 'atreides') return atrClaim(s, p, h)   // dune_villages_people.js
   if (vilHouse(h.v) == 'harkonnen' && !h.v.chief) return hakClaim(s, p, h)   // dune_villages_harkonnen.js
+  if (vilLaw(h.v).shares) return smgClaim(s, p, h)   // dune_villages_others.js
+  if (vilLaw(h.v).words == 'corrino' || vilHouse(h.v) == 'corrino') return patClaim(s, p, h)
   const key = vilDuel(h.v, vilEra(s))
   vilFight(s, p, h, key, h.v.chief ? 'champ' : key == 'naib_yield' ? 'yield' : 'death')
 }

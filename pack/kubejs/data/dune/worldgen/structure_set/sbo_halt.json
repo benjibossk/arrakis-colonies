@@ -42,7 +42,8 @@
    "from": [
     { "set": "dune:kaitain_sites", "chunks": 1, "box": [0, 0, 88, 89] },
     { "set": "dune:bks_junction", "chunks": 1, "box": [0, 0, 60, 65] },
-    { "set": "dune:bks_ix", "chunks": 1, "box": [0, 0, 38, 34] }
+    { "set": "dune:bks_ix", "chunks": 1, "box": [0, 0, 38, 34] },
+    { "set": "dune:kaitain_village", "chunks": 1, "box": [-53, -18, 62, 43] }
    ]
   }
  }

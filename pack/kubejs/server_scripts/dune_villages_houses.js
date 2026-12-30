@@ -8,29 +8,78 @@ const VIL_HOUSES = {
   atreides: {
     npc: 'dune_npc_caladan_steward', hand: 'steward', preset: 'caladan_steward', dim: 'dune:caladan', anchor: 'caladan', folk: 'fisher', guard: 'atreides/knight',
     town: 'town_atreides_caladan_2',   // dune_villages_town.js
-    places: ['caladan_hamlet', 'seat_atreides_caladan_1', 'seat_atreides_caladan_2', 'seat_atreides_caladan_3'],
+    places: ['caladan_hamlet', 'seat_atreides_caladan_1', 'seat_atreides_caladan_2', 'seat_atreides_caladan_3', 'colony_atreides_1', 'colony_atreides_2', 'colony_atreides_3'],
     officer: 'dune_npc_atreides_officer', foes: ['harkonnen', 'corrino'], eras: [1, 3], rep: 'atreides', rumours: 4,
     look: { naib: 'dune:atreides/aristocrat', keeper: 'dune:atreides/aristocrat' },
     needs: [['minecraft:barrel', 4], ['create:shaft', 12], ['minecraft:string', 16], ['create:andesite_alloy', 12], ['minecraft:lantern', 4], ['create:fluid_pipe', 6], ['create:cogwheel', 6]],
     share: [['minecraft:cooked_cod', 8], ['minecraft:oak_log', 16]], prize: ['dune:solari', 40],
-    seats: ['Orsa', 'Tevin', 'Marrec', 'Calder', 'Ysolt', 'Brannoc', 'Penhal', 'Dunmor'],
+    seats: ['Orsa', 'Tevin', 'Marrec', 'Calder', 'Ysolt', 'Brannoc', 'Penhal', 'Dunmor',
+      'Carrow', 'Wenlock', 'Aldmere', 'Kerris', 'Tolvan', 'Rosmer', 'Pellin', 'Harrec', 'Morvane', 'Sennet', 'Cadwyn', 'Istrel', 'Lorne', 'Gwennor', 'Trevane', 'Ashlin'],
     heads: ['Aldren', 'Corvane', 'Maelis', 'Tobren', 'Ysane', 'Perrow', 'Lorcan', 'Edrin'], heirs: ['Senna', 'Halvor', 'Brisen', 'Odran'],
     own: ['naib_of', 'card', 'duty', 'rules', 'price', 'no.rest', 'claim_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4', 'won.trust', 'won.retrust']
   },
   // the overseer of a works on Giedi Prime: a quota, a false ledger, then the knife. Asleep once the House has fallen
   harkonnen: {
     npc: 'dune_npc_giedi_overseer', hand: 'overseer', preset: 'giedi_overseer', dim: 'dune:giedi_prime', folk: 'worker', guard: 'harkonnen/knight',
-    places: ['giedi_factory', 'seat_harkonnen_giedi_prime_1', 'seat_harkonnen_giedi_prime_2', 'seat_harkonnen_giedi_prime_3'],
+    places: ['giedi_factory', 'seat_harkonnen_giedi_prime_1', 'seat_harkonnen_giedi_prime_2', 'seat_harkonnen_giedi_prime_3', 'colony_harkonnen_1', 'colony_harkonnen_2', 'colony_harkonnen_3'],
     spots: { giedi_factory: [31, 1, 35] },   // where the structure has no marker: a clear floor of the template, inside the gate
     officer: 'dune_npc_harkonnen_officer', foes: ['atreides', 'fremen'], eras: [1, 1], sleeps: true, rep: 'harkonnen', rumours: 4, champ: 'overseer_champ',
     prey: 'brigands',   // the only kills that count here: nobody is praised for killing the soldiers of the House
     look: { naib: 'dune:harkonnen/aristocrat', keeper: 'dune:harkonnen/mechanist' },
     needs: [['create:iron_sheet', 12], ['create:andesite_alloy', 16], ['create:cogwheel', 8], ['create:shaft', 16], ['create:large_cogwheel', 6], ['create:copper_sheet', 8], ['create:fluid_pipe', 8]],
     share: [['minecraft:iron_ingot', 8], ['create:andesite_alloy', 8]], prize: ['dune:solari', 40],
-    seats: ['Korvash', 'Harn', 'Drevik', 'Ulmok', 'Skarn', 'Vostek', 'Brannik', 'Tolgar'],
+    seats: ['Korvash', 'Harn', 'Drevik', 'Ulmok', 'Skarn', 'Vostek', 'Brannik', 'Tolgar',
+      'Grusk', 'Morgrad', 'Varkun', 'Szorn', 'Krevik', 'Dolgar', 'Rusk', 'Hadrak', 'Zegrim', 'Barkov', 'Stolgun', 'Nargis', 'Uldrek', 'Kragen', 'Vulgrad', 'Torvask'],
     heads: ['Drasko', 'Morvan', 'Veska', 'Gorun', 'Tarkh', 'Ilvek'], heirs: ['Radek', 'Sorva', 'Kelm', 'Yurga'],
     own: ['naib_of', 'keeper', 'card', 'need', 'duty', 'rules', 'rules_champ', 'price', 'no.rest', 'claim_button', 'retake_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4',
       'won.yield', 'won.death', 'won.champ', 'witness', 'witness_champ']
+  },
+  // the bailiff of an Imperial village: a good name at the court, then the trial of the patent against a Sardaukar.
+  // Asleep once the Emperor has lost Kaitain: the villages of Salusa Secundus are still his
+  corrino: {
+    npc: 'dune_npc_corrino_bailiff', hand: 'bailiff', preset: 'corrino_bailiff', dim: 'dune:kaitain',
+    places: ['colony_corrino_1', 'colony_corrino_2', 'colony_corrino_3'],
+    foes: ['atreides', 'fremen', 'smugglers'], eras: [1, 1], sleeps: true, rep: 'corrino', champ: 'patent_trial', prey: 'brigands', rumours: 3,
+    look: { naib: 'dune:corrino/aristocrat', keeper: 'dune:corrino/noble' },
+    needs: [['minecraft:gold_ingot', 6], ['minecraft:candle', 8], ['create:brass_sheet', 8], ['minecraft:white_wool', 12], ['minecraft:glass_pane', 16], ['create:shaft', 12]],
+    share: [['minecraft:gold_ingot', 4], ['minecraft:bread', 8]], prize: ['dune:solari', 40],
+    seats: ['Corrath', 'Velisar', 'Ausonne', 'Merrant', 'Solenne', 'Tarquel', 'Isaure', 'Valmery', 'Ostrane', 'Cassarel', 'Junoy', 'Auriac', 'Perceval', 'Lisandre', 'Montvar', 'Selune', 'Ardenay', 'Vaucerre', 'Orsenne', 'Talmire', 'Belisar', 'Hautrive', 'Clarenne', 'Amberieu'],
+    heads: ['Aurelan', 'Cassine', 'Theobar', 'Livane', 'Marsel', 'Octave', 'Seraine', 'Valdor'], heirs: ['Ismene', 'Corvin', 'Delphe', 'Ansgar'],
+    own: ['naib_of', 'keeper', 'card', 'duty', 'rules', 'rules_champ', 'claim_button', 'retake_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'won.yield', 'won.champ', 'witness', 'witness_champ']
+  },
+  salusa: {
+    npc: 'dune_npc_salusa_warden', hand: 'warden', preset: 'salusa_warden', dim: 'dune:salusa_secundus',
+    places: ['colony_salusa_1', 'colony_salusa_2', 'colony_salusa_3'],
+    foes: ['atreides', 'fremen', 'smugglers'], eras: [1, 3], words: 'corrino', rep: 'corrino', champ: 'patent_trial', prey: 'brigands', rumours: 3,
+    look: { naib: 'dune:corrino/knight', keeper: 'dune:corrino/noble' },
+    needs: [['minecraft:iron_ingot', 12], ['create:andesite_alloy', 12], ['minecraft:leather', 8], ['minecraft:arrow', 32], ['create:iron_sheet', 10], ['minecraft:bread', 16]],
+    share: [['minecraft:iron_ingot', 8], ['minecraft:bread', 8]], prize: ['dune:solari', 40],
+    seats: ['Karsk', 'Vorrun', 'Ashgar', 'Drumm', 'Stahl', 'Morghast', 'Ruskar', 'Teshk', 'Grimmar', 'Oskarn', 'Velgrad', 'Harrud', 'Brakka', 'Cindrel', 'Tormach', 'Urgath', 'Skarrow', 'Varn', 'Kholm', 'Drezna', 'Ferrak', 'Gantz', 'Holmgar', 'Zherin'],
+    heads: ['Hargan', 'Brenna', 'Uskar', 'Velda', 'Dromund', 'Katrin'], heirs: ['Rurik', 'Sigra', 'Osten', 'Marga'],
+    own: ['naib_of', 'keeper', 'card', 'duty', 'rules', 'rules_champ', 'claim_button', 'retake_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'won.yield', 'won.champ', 'witness', 'witness_champ']
+  },
+  // a cave of free traders on Arrakis: it is not won, it is bought. The shares change hands, and their captain stays
+  smugglers: {
+    npc: 'dune_npc_smuggler_captain', hand: 'captain', preset: 'smuggler_captain', dim: 'dune:arrakis',
+    places: ['colony_smugglers_1', 'colony_smugglers_2', 'colony_smugglers_3'],
+    foes: ['harkonnen', 'corrino'], eras: [1, 3], rep: 'smugglers', shares: [200, 350], rumours: 3,
+    look: { naib: 'dune:contrebande/knight', keeper: 'dune:contrebande/knight' },
+    needs: [['create:fluid_pipe', 8], ['create:cogwheel', 10], ['minecraft:barrel', 4], ['minecraft:leather', 8], ['create:iron_sheet', 10], ['minecraft:string', 16]],
+    share: [['dunemm:spice', 6], ['dune:literjon', 1]], prize: ['dunemm:spice', 16],
+    seats: ['Karrab', 'Dusk', 'Sahrel', 'Marrow', 'Tamrin', 'Lowgate', 'Vesh', 'Quarrel', 'Ombra', 'Latchkey', 'Rahim', 'Undertow', 'Kessab', 'Threewells', 'Moonscar', 'Zubair', 'Hollin', 'Nightfall', 'Yarrim', 'Sallow', 'Breaker', 'Qadesh', 'Farrow', 'Ember'],
+    heads: ['Dessa', 'Marek', 'Tovek', 'Yamila', 'Corso', 'Rennic', 'Jalil', 'Vanda'], heirs: ['Nadir', 'Shiel', 'Bastan', 'Orla'],
+    own: ['naib_of', 'card', 'duty', 'rules', 'price', 'claim_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'won.trust', 'won.retrust']
+  },
+  // a village round a chapter house of the Sisterhood: nobody takes it, in any era. It teaches those who help
+  bene_gesserit: {
+    npc: 'dune_npc_wallach_proctor', hand: 'proctor', preset: 'wallach_proctor', dim: 'dune:wallach_ix',
+    places: ['colony_bene_gesserit_1', 'colony_bene_gesserit_2', 'colony_bene_gesserit_3'],
+    foes: [], eras: [0, 0], never: true, rep: 'bene_gesserit', gift: ['minecraft:experience_bottle', 4], prey: 'brigands', rumours: 3,
+    look: { naib: 'dune:benegesserit/noble', keeper: 'dune:benegesserit/noble' },
+    needs: [['minecraft:paper', 16], ['minecraft:book', 4], ['minecraft:candle', 8], ['minecraft:white_wool', 12], ['minecraft:glass_bottle', 8], ['create:shaft', 12]],
+    seats: ['Ansel', 'Wyrdale', 'Thessaly', 'Corvenna', 'Maristell', 'Hallow', 'Ysmere', 'Quillan', 'Ravenmoor', 'Lethe', 'Sorrel', 'Ashdown', 'Merewyn', 'Calloway', 'Vesper', 'Tarnholt', 'Elspeth', 'Dunmere', 'Orlaith', 'Fenwick', 'Isolde', 'Wintermark', 'Selwyn', 'Harrowgate'],
+    heads: ['Amarie', 'Theodra', 'Celisse', 'Morwen', 'Ilsabet', 'Rhosyn'], heirs: ['Verity', 'Nerys', 'Oriel', 'Damaris'],
+    own: ['naib_of', 'card', 'never', 'gift', 'greet.0', 'greet.1', 'rumour.1', 'rumour.2', 'rumour.3']
   }
 }
 // kind of a place (its structure, or the word for a person placed by hand) -> House
@@ -51,7 +100,7 @@ const vilLaw = v => VIL_HOUSES[vilHouse(v)]
 function vilWord(v, key) {
   const h = vilHouse(v)
   if (h == 'fremen') return key
-  return VIL_HOUSES[h].own.indexOf(key) >= 0 ? h + '.' + key : VIL_COMMON.indexOf(key) >= 0 ? 'v.' + key : key
+  return VIL_HOUSES[h].own.indexOf(key) >= 0 ? (VIL_HOUSES[h].words || h) + '.' + key : VIL_COMMON.indexOf(key) >= 0 ? 'v.' + key : key
 }
 // a House that is gone from its world: its villages wait, and count for nobody
 const vilAwake = (v, era) => !vilLaw(v).sleeps || (era >= vilLaw(v).eras[0] && era <= vilLaw(v).eras[1])

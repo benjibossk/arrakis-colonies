@@ -151,6 +151,7 @@
     { "set": "dune:bks_shuloch", "chunks": 1, "box": [0, 0, 39, 35] },
     { "set": "dune:bks_goygoa", "chunks": 1, "box": [0, 0, 45, 44] },
     { "set": "dune:bks_citadel", "chunks": 1, "box": [0, 0, 68, 60] },
+    { "set": "dune:smugglers_village", "chunks": 1, "box": [-53, -18, 62, 43] },
     { "set": "dune:harvester_harkonnen", "chunks": 1, "box": [0, 0, 34, 52] },
     { "set": "dune:harvester_smugglers", "chunks": 1, "box": [0, 0, 26, 52] },
     { "set": "dune:harvester_wreck", "chunks": 1, "box": [0, 0, 16, 10] },

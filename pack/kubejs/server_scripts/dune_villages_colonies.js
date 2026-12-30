@@ -10,9 +10,15 @@ const VCO = {
   people: [0, 5, 8, 14], folk: [0, 2, 3, 4], awake: 100,  // by size: citizens, other people; citizens grown over all the villages awake
   memo: 6000                                              // chunks known to hold no village
 }
-// one people for each world; the first word of the key of the place is the name of its structure
+// the peoples and their worlds, two of them on Arrakis; the first word of the key of the place is the name of its structure
 const VCO_PEOPLES = {
-  fremen: { house: 'fremen', dim: 'dune:arrakis', pack: 'Fremen - Sietch', dress: 'fremen', owner: 'a7e1de50-0000-4000-8000-00000f4e3e40', name: 'Fremen', preset: 'fremen_naib', folk: ['fremen', 'fremen/citizen'] }
+  fremen: { house: 'fremen', dim: 'dune:arrakis', pack: 'Fremen - Sietch', dress: 'fremen', owner: 'a7e1de50-0000-4000-8000-00000f4e3e40', name: 'Fremen', preset: 'fremen_naib', folk: ['fremen', 'fremen/citizen'] },
+  atreides: { house: 'atreides', dim: 'dune:caladan', pack: 'House Atreides - Caladan', dress: 'atreides', owner: 'a7e1de50-0000-4000-8000-00000f4e3e41', name: 'House Atreides', preset: 'caladan_steward', folk: ['atreides', 'atreides/citizen'] },
+  harkonnen: { house: 'harkonnen', dim: 'dune:giedi_prime', pack: 'House Harkonnen - Giedi Prime', dress: 'harkonnen', owner: 'a7e1de50-0000-4000-8000-00000f4e3e42', name: 'House Harkonnen', preset: 'giedi_overseer', folk: ['harkonnen', 'harkonnen/citizen'] },
+  corrino: { house: 'corrino', dim: 'dune:kaitain', pack: 'House Corrino - Kaitain', dress: 'corrino', owner: 'a7e1de50-0000-4000-8000-00000f4e3e43', name: 'House Corrino', preset: 'corrino_bailiff', folk: ['corrino', 'corrino/citizen'] },
+  salusa: { house: 'salusa', dim: 'dune:salusa_secundus', pack: 'House Corrino - Kaitain', dress: 'corrino', owner: 'a7e1de50-0000-4000-8000-00000f4e3e44', name: 'Salusa Secundus', preset: 'salusa_warden', folk: ['salusa', 'corrino/citizen'] },
+  bene_gesserit: { house: 'bene_gesserit', dim: 'dune:wallach_ix', pack: 'Bene Gesserit - Wallach IX', dress: 'bene_gesserit', owner: 'a7e1de50-0000-4000-8000-00000f4e3e45', name: 'Bene Gesserit', preset: 'wallach_proctor', folk: ['bene_gesserit', 'benegesserit/citizen'] },
+  smugglers: { house: 'smugglers', dim: 'dune:arrakis', pack: 'Smugglers - Canyon Town', dress: 'smugglers', owner: 'a7e1de50-0000-4000-8000-00000f4e3e46', name: 'Smugglers', preset: 'smuggler_captain', folk: ['smugglers', 'contrebande/citizen'] }
 }
 const VCO_KINDS = {}   // name of a structure -> { people, size }
 Object.keys(VCO_PEOPLES).forEach(h => [1, 2, 3].forEach(i => { VCO_KINDS['colony_' + h + '_' + i] = { h: h, size: i } }))

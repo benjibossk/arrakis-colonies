@@ -19,7 +19,22 @@ const VRO = {
 const VRO_WORLDS = {
   fremen: { set: 'dune:fremen_village', way: ['minecraft:packed_mud', 'minecraft:packed_mud', 'minecraft:smooth_sandstone'], full: 0.4, fill: 'minecraft:sandstone',
     post: ['dunemm:mesquite_fence', 'dunemm:mesquite_fence', 'minecraft:lantern'], posts: 2,
-    ground: ['minecraft:sand', 'minecraft:sandstone', 'minecraft:terracotta', 'minecraft:brown_terracotta', 'minecraft:light_gray_terracotta', 'minecraft:white_concrete_powder', 'minecraft:calcite', 'dunemm:rocksand'] }
+    ground: ['minecraft:sand', 'minecraft:sandstone', 'minecraft:terracotta', 'minecraft:brown_terracotta', 'minecraft:light_gray_terracotta', 'minecraft:white_concrete_powder', 'minecraft:calcite', 'dunemm:rocksand'] },
+  atreides: { set: 'dune:caladan_village', way: ['minecraft:cobblestone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'], full: 0.4, fill: 'minecraft:cobblestone',
+    post: ['minecraft:spruce_fence', 'minecraft:spruce_fence', 'minecraft:lantern'], posts: 2,
+    ground: ['minecraft:andesite', 'minecraft:coarse_dirt', 'minecraft:dirt', 'minecraft:grass_block', 'minecraft:gravel', 'minecraft:moss_block', 'minecraft:podzol', 'minecraft:sand', 'minecraft:stone', 'minecraft:tuff'] },
+  harkonnen: { set: 'dune:giedi_village', way: ['minecraft:polished_deepslate', 'minecraft:deepslate_tiles', 'minecraft:deepslate_bricks'], full: 0.4, fill: 'minecraft:cobbled_deepslate',
+    post: ['minecraft:nether_brick_fence', 'minecraft:nether_brick_fence', 'minecraft:lantern'], posts: 2,
+    ground: ['minecraft:basalt', 'minecraft:black_concrete_powder', 'minecraft:blackstone', 'minecraft:gravel', 'minecraft:gray_concrete_powder', 'minecraft:smooth_basalt', 'minecraft:tuff'] },
+  corrino: { set: 'dune:kaitain_village', way: ['minecraft:smooth_stone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'], full: 0.4, fill: 'minecraft:stone',
+    post: ['minecraft:birch_fence', 'minecraft:birch_fence', 'minecraft:lantern'], posts: 2,
+    ground: ['minecraft:calcite', 'minecraft:diorite', 'minecraft:dirt', 'minecraft:grass_block', 'minecraft:sand', 'minecraft:white_terracotta'] },
+  salusa: { set: 'dune:salusa_village', way: ['minecraft:cobblestone', 'minecraft:deepslate_bricks', 'minecraft:polished_deepslate'], full: 0.4, fill: 'minecraft:cobbled_deepslate',
+    post: ['minecraft:dark_oak_fence', 'minecraft:dark_oak_fence', 'minecraft:lantern'], posts: 2,
+    ground: ['minecraft:coarse_dirt', 'minecraft:cobbled_deepslate', 'minecraft:gravel', 'minecraft:mud', 'minecraft:packed_mud', 'minecraft:smooth_basalt', 'minecraft:tuff'] },
+  bene_gesserit: { set: 'dune:wallach_village', way: ['minecraft:stone_bricks', 'minecraft:cobblestone', 'minecraft:smooth_stone'], full: 0.4, fill: 'minecraft:cobblestone',
+    post: ['minecraft:spruce_fence', 'minecraft:spruce_fence', 'minecraft:lantern'], posts: 2,
+    ground: ['minecraft:andesite', 'minecraft:clay', 'minecraft:coarse_dirt', 'minecraft:dirt', 'minecraft:grass_block', 'minecraft:gravel', 'minecraft:moss_block', 'minecraft:mud', 'minecraft:packed_mud', 'minecraft:stone', 'minecraft:tuff'] }
 }
 
 // loose rock: a road goes round it when it can, and through a small one when it must

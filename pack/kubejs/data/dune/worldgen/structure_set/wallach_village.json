@@ -1,0 +1,51 @@
+{
+ "structures": [
+  {
+   "structure": "dune:colony_bene_gesserit_1",
+   "weight": 5
+  },
+  {
+   "structure": "dune:colony_bene_gesserit_2",
+   "weight": 4
+  },
+  {
+   "structure": "dune:colony_bene_gesserit_3",
+   "weight": 2
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 28,
+  "separation": 10,
+  "salt": 51194,
+  "clear_of": [
+   {
+    "set": "dune:wallach_school",
+    "chunks": 8
+   }
+  ],
+  "ground": {
+   "radius": 40,
+   "max_rise": 16,
+   "min_y": 64,
+   "footprint": {
+    "width": 17,
+    "depth": 17,
+    "x1": -51,
+    "z1": -18,
+    "x2": 66,
+    "z2": 43
+   }
+  },
+  "apart": {
+   "area": [-51, -18, 66, 43],
+   "from": [
+    { "set": "dune:wallach_school", "chunks": 1, "box": [0, 0, 90, 95] },
+    { "set": "dune:wallach_domes", "chunks": 1, "box": [0, 0, 89, 114] },
+    { "set": "dune:no_ship", "chunks": 1, "box": [0, 0, 40, 28] },
+    { "set": "dune:desert_watch", "chunks": 1, "box": [0, 0, 25, 25] },
+    { "set": "dune:chk_keep", "chunks": 1, "box": [0, 0, 95, 111] }
+   ]
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "structures": [
+  {
+   "structure": "dune:colony_harkonnen_1",
+   "weight": 5
+  },
+  {
+   "structure": "dune:colony_harkonnen_2",
+   "weight": 4
+  },
+  {
+   "structure": "dune:colony_harkonnen_3",
+   "weight": 2
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 28,
+  "separation": 10,
+  "salt": 51191,
+  "clear_of": [
+   {
+    "set": "dune:giedi_sites",
+    "chunks": 8
+   }
+  ],
+  "ground": {
+   "radius": 40,
+   "max_rise": 16,
+   "min_y": -64,
+   "footprint": {
+    "width": 17,
+    "depth": 17,
+    "x1": -53,
+    "z1": -18,
+    "x2": 62,
+    "z2": 43
+   }
+  },
+  "apart": {
+   "area": [-53, -18, 62, 43],
+   "from": [
+    { "set": "dune:giedi_sites", "chunks": 1, "box": [0, 0, 92, 89] }
+   ]
+  }
+ }
+}
