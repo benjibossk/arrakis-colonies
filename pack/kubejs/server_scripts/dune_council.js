@@ -171,7 +171,7 @@ function councilShowCard(s, p, c, col) {
     }
     let parts = []
     if (cur.work.type === 'give') parts.push(dvButton('council.button.give', 'green', '/dune_council give'))
-    parts.push(dvButton('council.button.reconsider', 'gray', '/dune_council reconsider'))
+    parts.push(dvButton('council.button.reconsider', 'gray', '/dune_council reconsider'), ' ', dvButton('csl.pick', 'dark_red', '/dune_council stop', TO('csl.do.council_stop')))
     dvTellraw(s, p, parts)
     return
   }

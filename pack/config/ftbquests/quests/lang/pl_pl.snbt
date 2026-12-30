@@ -37,7 +37,7 @@
 	quest.04F5C5CAE47AF635.title: "Cena Yuego"
 	quest.052E6DA19AC80268.quest_desc: ["Żniwiarka twojego Rodu wyruszyła. Pozostań przy niej co najmniej sześć minut i dopilnuj, by odjechała z żywym kapitanem."]
 	quest.052E6DA19AC80268.title: "Norma"
-	quest.059E34D2A9A70384.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.059E34D2A9A70384.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
 	quest.059E34D2A9A70384.title: "Pierwszy rozkaz"
 	quest.06B8CC66C6FD9EEC.quest_desc: ["Najwyższy cel: marzenie Lieta, zielona Arrakis bez obcych panów. Pomóż Fremenom zdobyć w wojnie 100 punktów wpływu."]
 	quest.06B8CC66C6FD9EEC.title: "Woda dla Arrakis"
@@ -75,7 +75,7 @@
 	quest.11BB28ACE300213D.title: "Przysięga: Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Przenieś wodę z łapacza wiatru do upraw."]
 	quest.1231C0C63144D523.title: "Pompa i zbiornik"
-	quest.1233C43CDA124143.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.1233C43CDA124143.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
 	quest.1233C43CDA124143.title: "Pierwszy rozkaz"
 	quest.1241D7318840245A.quest_desc: ["Ostatni akt. Gdy Fremeni zdobędą w wojnie 60 punktów wpływów, posadźcie pod otwartym niebem Arrakis sadzonkę mesquite i utrzymajcie ziemię wokół niej. Harkonnenowie i Sardaukarzy przyjdą po to drzewo. Jeśli przetrwa, sen Lieta zacznie się spełniać. Sadzonka zakorzenia się tylko w Rocksand, który przecinarka do kamienia wycina z piaskowca."]
 	quest.1241D7318840245A.title: "Pierwsza zielona ziemia"
@@ -237,9 +237,9 @@
 	quest.46A2113649BA3F89.title: "Łapacz wiatru"
 	quest.46C23584AD4D3127.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: ostrze Sardaukarów; karawany Harkonnenów i Bene Gesserit", "Wady: Atreidzi, Fremeni i przemytnicy są dla ciebie zamknięci", "Twój Ród: 60 solari na start; połowa daniny, grzywna zamiast Sardaukarów", "Dla kogo: dla tych, którzy lubią władzę i dwór", "", "Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atreidzi, Fremeni i Przemytnicy to wrogowie."]
 	quest.46C23584AD4D3127.title: "Przysięga: ród Corrino"
-	quest.4758DDA3355E1CB9.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.4758DDA3355E1CB9.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
 	quest.4758DDA3355E1CB9.title: "Pierwszy rozkaz"
-	quest.480D0AA4B438102E.quest_desc: ["Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę (/dune_suit)."]
+	quest.480D0AA4B438102E.quest_desc: ["Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę."]
 	quest.480D0AA4B438102E.title: "Filtry filtrfraka"
 	quest.4AA5E6285201C4B0.quest_desc: ["Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz."]
 	quest.4AA5E6285201C4B0.title: "Arena na Giedi Prime"
@@ -257,9 +257,9 @@
 	quest.4C803F6E0D511780.title: "Harkonnen na tronie"
 	quest.4D86A801E9B36E3B.quest_desc: ["Stare, starannie zasiane legendy otwierają drzwi siczy. Zapalcie lampy z przepowiedni."]
 	quest.4D86A801E9B36E3B.title: "Missionaria Protectiva"
-	quest.4E3938C254E0F246.quest_desc: ["Wystawcie drużynę (/dune_company) i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. /dune_vet pokazuje waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."]
+	quest.4E3938C254E0F246.quest_desc: ["Wystawcie drużynę i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. Wasz doradca (klawisz Z) zna waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."]
 	quest.4E3938C254E0F246.title: "Imię wśród ludzi"
-	quest.4E3CAF1B17296CDA.quest_desc: ["Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Wpisz /dune_front, aby przeczytać plan."]
+	quest.4E3CAF1B17296CDA.quest_desc: ["Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Twój doradca (klawisz Z) odczyta ci plan."]
 	quest.4E3CAF1B17296CDA.title: "Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.4E713A32DE4618B1.title: "Statek na Arrakis"
@@ -319,7 +319,7 @@
 	quest.5E11622046C85FDD.title: "Kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["Matka Wielebna, która poddała Paula Atrydę próbie gom dżabbaru, chce teraz osądzić was. Porozmawiajcie z nią na Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
-	quest.5EC0F7929B428790.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.5EC0F7929B428790.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
 	quest.5EC0F7929B428790.title: "Pierwszy rozkaz"
 	quest.602E083BF31E7A25.quest_desc: ["Przyprawa napędza całe Imperium. Trzy przyprawy i jeden węgiel w podgrzewanym mikserze dają cztery. Karawany sprzedają palnik płomyka."]
 	quest.602E083BF31E7A25.title: "Paliwo z przyprawy"
@@ -377,7 +377,7 @@
 	quest.713ABFDFE87F8EA6.title: "Warunki Tueka"
 	quest.71414565686EA83E.quest_desc: ["Droga Szaddama: złamcie fedajkinów, nim poznają własną siłę. Wybierzcie tę drogę albo drugą."]
 	quest.71414565686EA83E.title: "Żelazny rozkaz"
-	quest.7195BBF3993FE80E.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.7195BBF3993FE80E.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
 	quest.7195BBF3993FE80E.title: "Pierwszy rozkaz"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Każda potęga ma swój obóz z własnymi barwami i strażą. Weźcie lunetę i patrzcie na czat: obozy są zgłaszane, gdy się zbliżacie."]
 	quest.71FB8C94ECAB12CA.title: "Zwiad"
@@ -385,9 +385,9 @@
 	quest.725A56BBAD98EFCF.title: "Łazik wydmowy"
 	quest.736808AB58194CBD.quest_desc: ["Kaladan ma nowego pana: Imperator oddał go hrabiemu Fenringowi, który rządzi nim z daleka. Wzgórza się nie zmieniły. Wróćcie tam przez port kosmiczny i przywieźcie sadzonki na Arrakis."]
 	quest.736808AB58194CBD.title: "Zielone wzgórza Kaladanu"
-	quest.7369394739AAADDE.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.7369394739AAADDE.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
 	quest.7369394739AAADDE.title: "Pierwszy rozkaz"
-	quest.7408232F611588FB.quest_desc: ["Otwórzcie kantor CHOAM (/dune_choam) i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."]
+	quest.7408232F611588FB.quest_desc: ["Otwórzcie u doradcy (klawisz Z) kantor CHOAM i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."]
 	quest.7408232F611588FB.title: "Rozjemca"
 	quest.7430BDEA390E016B.quest_desc: ["Metal Imperium. Rafinujcie rudę wspólnie — to trochę trwa."]
 	quest.7430BDEA390E016B.title: "Plastal"
