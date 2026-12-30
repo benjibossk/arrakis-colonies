@@ -14,7 +14,7 @@ const lotsPut = (s, st) => s.persistentData.putString(LOTS_KEY, JSON.stringify(s
 // The switches that do more than write their key: documents kept in memory, or something to put away when it closes.
 // The second argument stands for the operator the switch answers to
 const LOTS_SWITCH = {
-  belt: (s, q, on) => bltSwitch(s, q, on), blade: (s, q, on) => bladeSwitch(s, q, on), buriedrig: (s, q, on) => brgSwitch(s, q, on),
+  appuis: (s, q, on) => apuSwitch(s, q, on), belt: (s, q, on) => bltSwitch(s, q, on), blade: (s, q, on) => bladeSwitch(s, q, on), buriedrig: (s, q, on) => brgSwitch(s, q, on),
   case: (s, q, on) => cseSwitch(s, q, on), createlife: (s, q, on) => clSwitch(s, q, on), freight: (s, q, on) => cldSwitch(s, q, on),
   giedi: (s, q, on) => gdiSwitch(s, q, on), industry: (s, q, on) => indSwitch(s, q, on), ixian: (s, q, on) => ixnSwitch(s, q, on),
   lostsietch: (s, q, on) => lsiSwitch(s, q, on), missionaria: (s, q, on) => mprSwitch(s, q, on), network: (s, q, on) => netSwitch(s, q, on),
