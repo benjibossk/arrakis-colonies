@@ -263,6 +263,9 @@ def main(PROPS=PROPS):
     ap.add_argument('--dry', action='store_true', help='preview or check without writing the assets')
     a = ap.parse_args()
     props = [f() for f in PROPS]
+    for p in props:
+        if p.name in ('sur_worm', 'sur_fish'):                    # wall trophies: in front of the back of an item frame
+            p.display['fixed'] = {'rotation': [0, 0, 0], 'translation': [0, 0, -3], 'scale': [.5] * 3}
     bad = 0
     for p in props:
         fit(p)

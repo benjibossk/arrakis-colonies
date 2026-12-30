@@ -260,7 +260,7 @@ const DEFECTS = [
   [SIEGE, 'if (!st.bait && !st.only) add(', 'add(', 'stake'],
   [GAME, "if (st.phase != 'build' || sgeMem.arm) return sgeNo(p, 'phase')", '', 'held'], [GAME, 'if (s.getWorldData().getDifficulty().getId() == 0)', 'if (false)', 'held'],
   [GAME, 'if (st.calm && Date.now() < st.calm)', 'if (false)', 'held'], [GAME, 'st.num = Math.floor(Math.random() * 1e6)', '', 'held'], [GAME, "  st.phase = 'mend'\n", '\n', 'held'],
-  [SIEGE, 'if (st.bait) n = prvMen(st.bait.size, n)', '', 'held'], [SIEGE, 'if (!st.robot && !bait) {', 'if (!st.robot) {', 'held'], [SIEGE, '&& !report.kept && !bait)', '&& !report.kept)', 'held'],
+  [SIEGE, 'if (st.bait) n = prvMen(st.bait.size, sgeHost(all))', '', 'held'], [SIEGE, 'if (!st.robot && !bait) {', 'if (!st.robot) {', 'held'], [SIEGE, '&& !report.kept && !bait)', '&& !report.kept)', 'held'],
   [SIEGE, 'if (bait) prvPay(s, st, bait)\n  else if', 'if', 'held'],
   [GAME, " && !gone[i] && Math", ' && Math', 'stolen'], [SIEGE, "st.bait ? 'prv.stolen' : 'sge.store.lost'", "'sge.store.lost'", 'stolen'],
   [SIEGE, 'if (st.bait) prvOff(st, sgeMem.live)', '', 'left'], [SIEGE, 'if (st.bait && around.length) live.stolen', 'live.stolenx', 'left'], [GAME, 'st.bait.n = left', '', 'left'],

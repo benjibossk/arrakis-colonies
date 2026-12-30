@@ -294,8 +294,8 @@ function sgeStart(s, st) {
   if (!sgeStand(m, sgeAt(SGE_HEART, SGE_HEART), sgeHeartOf(low).y)) return 'shut'
   if (st.posts.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'badpost'
   if (sgeHas(st.doctrine, 'blockade') && st.stores.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'store'
-  let near = sgeClose(s, st, SGE_AT_HAND), n = sgeMen(sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]), sgePast(s)[st.owner])
-  if (st.bait) n = prvMen(st.bait.size, n) // dune_siege_stake_engine.js
+  let near = sgeClose(s, st, SGE_AT_HAND), all = sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]), n = sgeMen(all, sgePast(s)[st.owner])
+  if (st.bait) n = prvMen(st.bait.size, sgeHost(all)) // dune_siege_stake_engine.js: the stake sets the number, not the first sieges
   if (opsRoom(s, FRONT_DIM, n + st.posts.length) < n + st.posts.length) return 'room'
   sgeForce(s, st, true)
   sgeMem.arm = { st: st, stage: 'walk', job: sgeSearch(m, sgeHeartOf(low), false), m: m, walls: walls, n: n, walk: null, dig: null, live: null, queue: [], total: 0, ticks: 0, worst: 0, checks: Date.now() - from }
