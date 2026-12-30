@@ -66,11 +66,13 @@ The books give the frame. Pardot Kynes planted in an order: poverty grass, then 
 | --- | --- | --- | --- | --- | --- |
 | Biomass line, **built** | Press plants into pellets, burn them instead of coal | It is the fuel of the workshop | Easy | one line / one builds, one plants | 0.5 to 1.75 |
 | Fertiliser line, **built** | Mix biomass, bone and poverty grass | Trees and crops under glass grow faster | Medium | same | 0.5 to 1.25 |
-| Sealed sietch farm, **idea** | Harvester on a bearing over farm sand, water from windtraps, dew collectors at the edge | Bread, dates and cotton for the colony, the army and the villages | Medium | small ring / two floors | 1 to 2.5, once |
+| Sealed sietch farm, **built** | A harvester or plough on a contraption over a covered field, bread and fertiliser sent in a parcel to the naib, water taken from the common cistern | The tribe eats 16 rations a game day; thanks after 3, 7 and 14 fed days | Medium | small ring / four hands on one farm | 1 to 2.5 to build, then 0.1 per fed day |
 | Order of Kynes, **idea** | Fix a dune, then plant each step; a step opens only when the last one lives | Each new dune gives a different crop | Medium | one dune / one each | 1 to 2, then new dunes only |
 | Caladan fields, **idea** | Rice in water, fish, wine; shipped to Arrakis as parcels | Goods Arrakis cannot grow | Easy | | 0.5 to 1.5 |
 | Kulon yard, **idea** | Water and feed the kulons bought from smugglers; they carry parcels | Freight where no vehicle dares to go | Easy | | 0.3 to 0.8 |
 | Spice cracking, **exists** | Harvester, carryall, refinery | See industry and freight | Hard | | counted elsewhere |
+
+**The sietch farm** (`/dune_sietchfarm`, closed until an operator types `/dune_sietchfarm on`). The game looks at the machine, not at a promise: every five seconds, a harvester or a plough that has really moved on a field within 24 blocks of the packager is worth one ration of work. A parcel is taken only when the work, the soil (one tree fertiliser for 8 rations), the water (one bucket of the cistern for 8 rations), the day (32 rations for a farm) and the store of the sietch (128) all allow it; a refused parcel stays in the hand. It pays no solaris, and nothing the sietch gives back is a ration, so there is no loop. What it does not prove: that the bread was baked from this very field.
 
 ## 4. Exploration
 
@@ -79,10 +81,12 @@ The books give the frame. Pardot Kynes planted in an order: poverty grass, then 
 | The wing and the survey, **built** | Make a glider wing, fly past four marks | The glider stays: the fastest way off a cliff | Medium | same | 0.6 to 1.5 |
 | Sensors, **built** | Grow crystals, make optical sensors | They stop doors, lifts and airships by themselves | Medium | same | 0.5 to 1 |
 | Rails, **built** | Automate tracks and casings | First stock for a real line | Medium | same | 0.5 to 1.25 |
-| The rock line, **idea** | A train between two rock shelves; the order is a cargo that no person could carry | Each colony is another line, and worms cannot reach rock | Hard | short line / a whole one | 2 to 5, once per line |
+| The rock line, **built** | A train between two rock shelves; the order is a cargo that no person could carry | Each colony is another line, and worms cannot reach rock | Hard | short line / a whole one | 2 to 5, once per line |
 | Lost botanical stations, **exists in part** (network) | Find a station, repair its pump and its fan with your parts | Each holds another seed or plan | Medium | | 0.5 each, the first time |
 | Buried machines, **idea** | Drill out the wreck of an old harvester with an auger between two worms | An engine part that has no recipe | Hard | hard alone / one watches the sand | 0.5 each, the first time |
 | Airship freight, **idea** | Dock at a sietch in the deep desert with the docking connector | The only way to supply it | Hard | small ship / crew | 1 to 3 |
+
+**The rock line** (`/dune_rockline`, closed until an operator types `/dune_rockline on`). The player builds a real line and names its two stations. Both must stand on the rock of the Shield Wall or of the polar cap, at least 160 blocks apart, with open sand on a third of the way. The smugglers ask for 2,560 of one raw good (cobblestone, red sand, gravel, andesite, in turn), one order a game day at most. Only what stood on the train at the departure counts, and only the order leaves the train at the arrival. On every second delivery, once a day at most, raiders come, but only if a player of the line is near the arrival, away from colonies and not in peaceful. They hold the cargo, not the train: a lost raid (3 minutes, or nobody left) costs a quarter of that cargo. No solaris: three presents, given once, after 3, 7 and 14 orders.
 
 ## 5. Combat
 

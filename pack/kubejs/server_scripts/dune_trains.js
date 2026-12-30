@@ -78,7 +78,8 @@ function trnBuild(s, key) {
   line.cars.forEach(car => car.blocks.forEach(c => {
     // only the missing blocks: a chest keeps what it holds, and what a player put there stays
     let p = trnAt(start, c)
-    if (trnIdAt(level, p) == 'minecraft:air') trnSet(s, rec.dim, p, trnState(rec.rot, c[3]))
+    // the desks are laid again in any case: a tram generated before 30/12 has a single one, turned the wrong way
+    if (trnIdAt(level, p) == 'minecraft:air' || c[3].indexOf('create:controls') == 0) trnSet(s, rec.dim, p, trnState(rec.rot, c[3]))
   }))
   let station = trnAt(start, line.station.at), aim = trnVec(rec.rot, line.station.target), way = trnVec(rec.rot, line.station.way)
   trnSet(s, rec.dim, station, 'minecraft:air')
