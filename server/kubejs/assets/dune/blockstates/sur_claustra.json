@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"dune:block/sur_claustra"},"facing=east":{"model":"dune:block/sur_claustra","y":90},"facing=south":{"model":"dune:block/sur_claustra","y":180},"facing=west":{"model":"dune:block/sur_claustra","y":270}}}

@@ -201,7 +201,10 @@ function sghOrder(s, p, order) {
   if (!all.length) return sghNo(p, 'guards')
   heard.forEach(g => sghGive(F, st, p, g.i, order))
   p.tell(TR('sgf.order.' + order, heard.length, all.length).color(heard.length < all.length ? 'yellow' : 'green'))
-  if (heard.length < all.length) p.tell(TR('sgf.order.jammed').color('yellow'))
+  if (heard.length < all.length) {
+    p.tell(TR('sgf.order.jammed').color('yellow'))
+    dvPick(s, p, [['csl.do.messenger', '/dune_siege messenger ' + order]])
+  }
   return true
 }
 // One of those within earshot runs from man to man with the word
@@ -330,7 +333,12 @@ function sghUse(s, p, n) {
 }
 function sghList(s, p) {
   let mine = sghPlans(s)[frontId(p)] || {}
-  for (let n = 1; n <= SGH_SLOTS; n++) p.tell(mine[n] ? TR('sgf.plan.slot', n, mine[n].posts.length).color('aqua') : TR('sgf.plan.free', n).color('gray'))
+  for (let n = 1; n <= SGH_SLOTS; n++) {
+    p.tell(mine[n] ? TR('sgf.plan.slot', n, mine[n].posts.length).color('aqua') : TR('sgf.plan.free', n).color('gray'))
+    let row = [[TO('csl.do.plan_save', n), '/dune_siege plan save ' + n]]
+    if (mine[n]) row.unshift([TO('csl.do.plan_use', n), '/dune_siege plan use ' + n])
+    dvPick(s, p, row)
+  }
 }
 
 // ---------- the card and the commands ----------

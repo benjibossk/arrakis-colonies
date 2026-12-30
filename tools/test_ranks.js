@@ -37,7 +37,7 @@ function boot() {
     getFaction: p => p.house, getRep: p => p.rep, joueurs: () => w.players.slice(),
     getCamps: () => w.camps, campsFinis: () => [], duneCampOf: en => en.camp,
     warGet: () => w.war, warPut: (_, st) => { w.war = st },
-    dvButton: key => ({ button: key }), dvTellraw: (_, p, parts) => p.shown.push(parts), eraLoad: () => ({ era: w.era || 1 })
+    dvPick: () => {}, dvButton: key => ({ button: key }), dvTellraw: (_, p, parts) => p.shown.push(parts), eraLoad: () => ({ era: w.era || 1 })
   })
   // in the order KubeJS reads them
   vm.runInContext(read('dune_ranks.js'), ctx)

@@ -123,6 +123,7 @@ function duelEnd(s, id, why) {
     // dune_hlm.js: a blade remembers a duel, not a lesson of the ladder
     if (typeof hlmWin == 'function' && !DUELS[d.key].spar && d.key.indexOf('blade_') != 0) hlmWin(p, 'duel', d.key, DUELS[d.key].name)
     d.won(s, p)
+    if (typeof ttlDeed == 'function') ttlDeed(p, 'duel') // dune_titles.js
   } else if (!d.told) p.tell(TR('duel.lost').color('red'))   // told: whoever opened the duel says it (dune_villages.js)
 }
 

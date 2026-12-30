@@ -148,6 +148,7 @@ function champPay(s, p) {
     let plan = !!o.plan && planGift(s, p, Object.keys(PLANS)), sum = CHAMP.solari + (o.plan && !plan ? CHAMP.plain : 0)
     routesPay(p, sum)
     if (o.trophy) p.give('dune:trophy_' + o.k)
+    if (o.trophy && typeof thrOn == 'function' && thrOn(s)) p.tell(TR('thr.hint').color('aqua'))   // dune_trophyhall.js
     p.tell(TR('champ.paid', String(sum), champName(o.k)).color('green'))
   })
 }

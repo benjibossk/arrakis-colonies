@@ -172,6 +172,7 @@ function d5xCard(s, p) {
   p.tell(TR('d5x.title').color('gold'))
   if (!d5xRead(s).open) { p.tell(TR('d5x.closed').color('gray')); return }
   p.tell(TR(d5xDrunk(s) ? 'd5x.ready' : 'd5x.need_water').color('gray'))
+  if (d5xDrunk(s)) dvPick(s, p, [['csl.do.mission', '/dune_mission']], 'gold')
 }
 
 ServerEvents.commandRegistry(e => {

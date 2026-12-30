@@ -242,6 +242,24 @@ function cldCard(s, p) {
   Object.keys(CLD_SITES).forEach(g => p.tell(me.sites[g] ? TR('cld.card.site', TR('cld.good.' + g), String(me.sites[g].x), String(me.sites[g].z)) : TR('cld.card.nosite', TR('cld.good.' + g))))
   Object.keys(me.treaty).forEach(r => p.tell(TR('cld.card.treaty', TR('cld.route.' + r)).color('green')))
   if (me.hold) Object.keys(me.hold.load).forEach(k => p.tell(TR('cld.card.crate', String(me.hold.load[k]), cldCrateName(k), String(Math.floor(me.hold.q[k]))).color('yellow')))
+  cldButtons(s, p, me)
+}
+// The buttons follow what is known and carried; the fields are on Caladan, the hold in a port
+function cldButtons(s, p, me) {
+  const name = g => TO('cld.good.' + g), home = String(p.level.dimension) == CLD_DIM, goods = Object.keys(CLD_SITES)
+  if (home) {
+    dvPick(s, p, goods.map(g => [TO('csl.do.cld_site', name(g)), '/dune_freight site ' + g]))
+    dvPick(s, p, goods.filter(g => me.sites[g]).map(g => [TO('csl.do.cld_harvest', name(g)), '/dune_freight harvest ' + g]), 'green')
+    if (Object.keys(me.sites).length && !(me.season && me.season.era == cldEra(s))) dvPick(s, p, ['fields', 'fishers'].map(k => ['csl.do.cld_' + k, '/dune_freight season ' + k]), 'yellow')
+  }
+  const kind = cldPick(p)
+  if (kind && home) {
+    let routes = me.hold ? [me.hold.route] : Object.keys(CLD_ROUTES)
+    Object.keys(CLD_CRATES).filter(k => dvCount(p, 'dune:cld_crate_' + k) > 0).forEach(k => dvPick(s, p, routes.map(r =>
+      [TO('csl.do.cld_load', { translate: 'item.dune.cld_crate_' + k }, TO('cld.route.' + r)), '/dune_freight load ' + r + ' ' + k]), 'gold'))
+  }
+  if (me.hold) dvPick(s, p, home ? [['csl.do.cld_unload', '/dune_freight unload']] : [['csl.do.cld_deliver', '/dune_freight deliver']], 'gold')
+  if (kind && !home) dvPick(s, p, Object.keys(CLD_USES).map(u => ['csl.do.cld_' + u, '/dune_freight use ' + u]))
 }
 function cldSwitch(s, p, open) {
   const st = cldLoadState(s)

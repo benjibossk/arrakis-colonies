@@ -43,7 +43,7 @@
 	quest.04F5C5CAE47AF635.title: "Yueh's Price"
 	quest.052E6DA19AC80268.quest_desc: ["A harvester of your House is out. Stand by it for at least six minutes and make sure it leaves with its captain alive."]
 	quest.052E6DA19AC80268.title: "The Quota"
-	quest.059E34D2A9A70384.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.059E34D2A9A70384.quest_desc: ["Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."]
 	quest.059E34D2A9A70384.title: "The Naib's Word"
 	quest.06AE3A6C105D9507.quest_desc: ["One of the six Houses has written its ending. The last delivery can leave."]
 	quest.06AE3A6C105D9507.title: "A House Has Won"
@@ -95,7 +95,7 @@
 	quest.11BB28ACE300213D.title: "Oath: The Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Move the water from the windtrap to the crops."]
 	quest.1231C0C63144D523.title: "Pump and Tank"
-	quest.1233C43CDA124143.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.1233C43CDA124143.quest_desc: ["Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."]
 	quest.1233C43CDA124143.title: "The Baron's Order"
 	quest.1241D7318840245A.quest_desc: ["Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun. The sapling only takes root in Rocksand, which a stonecutter cuts from sandstone.", "The last act opens once the town, the force and the machines of act III are ready."]
 	quest.1241D7318840245A.title: "The First Green Land"
@@ -293,11 +293,11 @@
 	quest.46A2113649BA3F89.title: "The Windtrap"
 	quest.46C23584AD4D3127.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a Sardaukar blade; caravans from the Harkonnen and the Bene Gesserit", "Handicaps: the Atreides, the Fremen and the Smugglers are closed to you", "Your House: 60 solari at the start; half the tribute, a fine instead of the Sardaukar", "For whom: those who like power and the court", "", "The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies."]
 	quest.46C23584AD4D3127.title: "Oath: House Corrino"
-	quest.4758DDA3355E1CB9.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.4758DDA3355E1CB9.quest_desc: ["Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."]
 	quest.4758DDA3355E1CB9.title: "The First Job"
 	quest.47F96D67C5410738.quest_desc: ["In one colony, and by the whole team: Guards: 5; Barracks (level 1); Squads raised at the barracks: 1."]
 	quest.47F96D67C5410738.title: "A Troop of Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice (/dune_suit)."]
+	quest.480D0AA4B438102E.quest_desc: ["Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice."]
 	quest.480D0AA4B438102E.title: "Stillsuit Filters"
 	quest.4AA5E6285201C4B0.quest_desc: ["Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield.", "The last act opens once the town, the force and the machines of act III are ready."]
 	quest.4AA5E6285201C4B0.title: "The Arena of Giedi Prime"
@@ -317,9 +317,9 @@
 	quest.4D65D353637D340A.title: "The Court's Scholars"
 	quest.4D86A801E9B36E3B.quest_desc: ["Old legends, carefully seeded, open sietch doors. Light the lamps the prophecy speaks of."]
 	quest.4D86A801E9B36E3B.title: "The Missionaria Protectiva"
-	quest.4E3938C254E0F246.quest_desc: ["Raise a squad (/dune_company) and lead it in a front battle to its end. What a man really does there can earn him a name. /dune_vet shows your named men: hear their stories and decide what becomes of them."]
+	quest.4E3938C254E0F246.quest_desc: ["Raise a squad and lead it in a front battle to its end. What a man really does there can earn him a name. Your counsellor (Z key) knows your named men: hear their stories and decide what becomes of them."]
 	quest.4E3938C254E0F246.title: "A Name Among the Men"
-	quest.4E3CAF1B17296CDA.quest_desc: ["When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Type /dune_front to read the plan."]
+	quest.4E3CAF1B17296CDA.quest_desc: ["When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Your counsellor (Z key) reads you the plan."]
 	quest.4E3CAF1B17296CDA.title: "The Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
 	quest.4E713A32DE4618B1.title: "The Ship to Arrakis"
@@ -393,7 +393,7 @@
 	quest.5E11622046C85FDD.title: "The Kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
-	quest.5EC0F7929B428790.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.5EC0F7929B428790.quest_desc: ["Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."]
 	quest.5EC0F7929B428790.title: "The Sisterhood's Order"
 	quest.602E083BF31E7A25.quest_desc: ["Spice fuels the entire Imperium. Three spice and one coal in a heated mixer give four. Caravans sell the blaze burner."]
 	quest.602E083BF31E7A25.title: "Spice Fuel"
@@ -471,7 +471,7 @@
 	quest.713ABFDFE87F8EA6.title: "Tuek's Terms"
 	quest.71414565686EA83E.quest_desc: ["Shaddam's way: break the Fedaykin before they learn their own strength. Choose this road, or the other."]
 	quest.71414565686EA83E.title: "The Iron Order"
-	quest.7195BBF3993FE80E.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.7195BBF3993FE80E.quest_desc: ["Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."]
 	quest.7195BBF3993FE80E.title: "The Duke's Order"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Each power has its own camp, with its colours and its guards. Carry a spyglass and watch the chat: camps are reported when you come near."]
 	quest.71FB8C94ECAB12CA.title: "Scouting"
@@ -481,11 +481,11 @@
 	quest.726AEE23B85C6854.title: "The Sardaukar Legion"
 	quest.736808AB58194CBD.quest_desc: ["Caladan has a new master: the Emperor gave it to Count Fenring, who rules it from afar. The hills have not changed. Fly back through the spaceport and bring saplings home to Arrakis."]
 	quest.736808AB58194CBD.title: "Green Hills of Caladan"
-	quest.7369394739AAADDE.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.7369394739AAADDE.quest_desc: ["Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."]
 	quest.7369394739AAADDE.title: "The Emperor's Order"
 	quest.73E3AC942E610398.quest_desc: ["The desert power Leto wanted takes shape: a school, an army and a line that builds parts for ornithopters.", "In one colony of your team: Town Hall (level 4); Citizens: 24; School (level 1)."]
 	quest.73E3AC942E610398.title: "The Children of Arrakeen"
-	quest.7408232F611588FB.quest_desc: ["Open the CHOAM counter (/dune_choam) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."]
+	quest.7408232F611588FB.quest_desc: ["Open the CHOAM counter with your counsellor (Z key) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."]
 	quest.7408232F611588FB.title: "The Arbiter"
 	quest.7430BDEA390E016B.quest_desc: ["The metal of the Imperium. Refine the ore as a group, it takes a while."]
 	quest.7430BDEA390E016B.title: "Plasteel"
