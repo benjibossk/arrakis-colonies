@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"dune:block/sur_runner"},"facing=east":{"model":"dune:block/sur_runner","y":90},"facing=south":{"model":"dune:block/sur_runner","y":180},"facing=west":{"model":"dune:block/sur_runner","y":270}}}

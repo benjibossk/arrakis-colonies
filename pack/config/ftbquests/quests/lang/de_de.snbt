@@ -43,7 +43,7 @@
 	quest.04F5C5CAE47AF635.title: "Der Preis Yuehs"
 	quest.052E6DA19AC80268.quest_desc: ["Ein Ernter deines Hauses ist unterwegs. Bleib mindestens sechs Minuten bei ihm und sorge dafür, dass sein Hauptmann lebend abzieht."]
 	quest.052E6DA19AC80268.title: "Die Quote"
-	quest.059E34D2A9A70384.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.059E34D2A9A70384.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
 	quest.059E34D2A9A70384.title: "Das Wort des Naib"
 	quest.06AE3A6C105D9507.quest_desc: ["Eines der sechs Häuser hat sein Ende geschrieben. Die letzte Lieferung kann aufbrechen."]
 	quest.06AE3A6C105D9507.title: "Ein Haus hat gesiegt"
@@ -95,7 +95,7 @@
 	quest.11BB28ACE300213D.title: "Eid: Die Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Leite das Wasser von der Windfalle zu den Feldern."]
 	quest.1231C0C63144D523.title: "Pumpe und Tank"
-	quest.1233C43CDA124143.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.1233C43CDA124143.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
 	quest.1233C43CDA124143.title: "Der Befehl des Barons"
 	quest.1241D7318840245A.quest_desc: ["Letzter Akt. Wenn die Fremen im Krieg 60 Punkte Einfluss erreichen, pflanze unter dem freien Himmel von Arrakis einen Mesquite-Setzling und halte den Boden um ihn herum. Die Harkonnen und die Sardaukar werden wegen des Baumes kommen. Überlebt er, so hat Liets Traum begonnen. Der Setzling wurzelt nur in Rocksand, den eine Steinsäge aus Sandstein schneidet.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.1241D7318840245A.title: "Das erste grüne Land"
@@ -293,11 +293,11 @@
 	quest.46A2113649BA3F89.title: "Die Windfalle"
 	quest.46C23584AD4D3127.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Sardaukar-Klinge; Karawanen der Harkonnen und der Bene Gesserit", "Nachteile: Atreides, Fremen und Schmuggler bleiben dir verschlossen", "Dein Haus: 60 Solari zu Beginn; halber Tribut, eine Geldstrafe statt der Sardaukar", "Für wen: alle, die Macht und den Hof mögen", "", "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."]
 	quest.46C23584AD4D3127.title: "Eid: Haus Corrino"
-	quest.4758DDA3355E1CB9.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.4758DDA3355E1CB9.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
 	quest.4758DDA3355E1CB9.title: "Der erste Auftrag"
 	quest.47F96D67C5410738.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."]
 	quest.47F96D67C5410738.title: "Ein Trupp Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an (/dune_suit)."]
+	quest.480D0AA4B438102E.quest_desc: ["Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an."]
 	quest.480D0AA4B438102E.title: "Destillanzug-Filter"
 	quest.4AA5E6285201C4B0.quest_desc: ["Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.4AA5E6285201C4B0.title: "Die Arena von Giedi Prime"
@@ -317,9 +317,9 @@
 	quest.4D65D353637D340A.title: "Die Gelehrten des Hofes"
 	quest.4D86A801E9B36E3B.quest_desc: ["Alte, sorgsam gesäte Legenden öffnen die Türen der Sietche. Entzündet die Lampen der Prophezeiung."]
 	quest.4D86A801E9B36E3B.title: "Die Missionaria Protectiva"
-	quest.4E3938C254E0F246.quest_desc: ["Hebt einen Trupp aus (/dune_company) und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. /dune_vet zeigt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."]
+	quest.4E3938C254E0F246.quest_desc: ["Hebt einen Trupp aus und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. Euer Berater (Taste Z) kennt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."]
 	quest.4E3938C254E0F246.title: "Ein Name unter den Männern"
-	quest.4E3CAF1B17296CDA.quest_desc: ["Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Mit /dune_front lest ihr den Plan."]
+	quest.4E3CAF1B17296CDA.quest_desc: ["Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Euer Berater (Taste Z) liest euch den Plan vor."]
 	quest.4E3CAF1B17296CDA.title: "Die Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
 	quest.4E713A32DE4618B1.title: "Das Schiff nach Arrakis"
@@ -393,7 +393,7 @@
 	quest.5E11622046C85FDD.title: "Der Kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["Die Ehrwürdige Mutter, die Paul Atreides der Prüfung des Gom Jabbar unterzog, will nun über dich urteilen. Sprich mit ihr auf Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
-	quest.5EC0F7929B428790.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.5EC0F7929B428790.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
 	quest.5EC0F7929B428790.title: "Der Befehl der Schwestern"
 	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an. Drei Spice und eine Kohle in einem beheizten Mixer ergeben vier. Karawanen verkaufen den Lohenbrenner."]
 	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
@@ -471,7 +471,7 @@
 	quest.713ABFDFE87F8EA6.title: "Tueks Bedingungen"
 	quest.71414565686EA83E.quest_desc: ["Shaddams Weg: Brecht die Fedaykin, bevor sie ihre Stärke erkennen. Wählt diesen Weg oder den anderen."]
 	quest.71414565686EA83E.title: "Der eiserne Befehl"
-	quest.7195BBF3993FE80E.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.7195BBF3993FE80E.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
 	quest.7195BBF3993FE80E.title: "Der Befehl des Herzogs"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Jede Macht hat ihr Lager mit eigenen Farben und Wachen. Nehmt ein Fernrohr mit und achtet auf den Chat: Lager werden gemeldet, wenn ihr euch nähert."]
 	quest.71FB8C94ECAB12CA.title: "Aufklärung"
@@ -481,11 +481,11 @@
 	quest.726AEE23B85C6854.title: "Die Legion der Sardaukar"
 	quest.736808AB58194CBD.quest_desc: ["Caladan hat einen neuen Herrn: Der Imperator hat es dem Grafen Fenring gegeben, der es aus der Ferne regiert. Die Hügel haben sich nicht verändert. Kehre über den Raumhafen zurück und bring Setzlinge heim nach Arrakis."]
 	quest.736808AB58194CBD.title: "Die grünen Hügel von Caladan"
-	quest.7369394739AAADDE.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.7369394739AAADDE.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
 	quest.7369394739AAADDE.title: "Der Befehl des Imperators"
 	quest.73E3AC942E610398.quest_desc: ["Die Wüstenmacht, die Leto wollte, nimmt Gestalt an: eine Schule, eine Armee und eine Fertigung für Ornithopter-Teile.", "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Schule (Stufe 1)."]
 	quest.73E3AC942E610398.title: "Die Kinder von Arrakeen"
-	quest.7408232F611588FB.quest_desc: ["Öffnet den CHOAM-Schalter (/dune_choam) und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."]
+	quest.7408232F611588FB.quest_desc: ["Öffnet über euren Berater (Taste Z) den CHOAM-Schalter und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."]
 	quest.7408232F611588FB.title: "Der Schiedsrichter"
 	quest.7430BDEA390E016B.quest_desc: ["Das Metall des Imperiums. Raffiniert das Erz gemeinsam, es dauert eine Weile."]
 	quest.7430BDEA390E016B.title: "Plasstahl"

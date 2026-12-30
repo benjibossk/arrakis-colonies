@@ -279,7 +279,7 @@ function dffRecover(s, p, data) {
 }
 function dffTry(s, p, id) {
   const data = digLoad(s)
-  if (digLive(data)) { p.tell('A dig is open: /dune_dig leave or reset first.'); return }
+  if (digLive(data)) { p.tell('A dig is open: leave it or reset it first.'); return }
   data.next = id
   digStart(s, p)
 }

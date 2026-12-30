@@ -81,6 +81,7 @@ function dmuShown(p) {
 }
 function dmuVisit(s, p) {
   const data = dmuLoad(s), name = String(p.username), shown = dmuShown(p), now = Number(s.overworld().time)
+  dvPick(s, p, [['csl.do.museum', '/dune_museum claim']])
   const world = Object.keys(DMU_HALLS).filter(w => DMU_HALLS[w].pieces.every(q => shown.indexOf(w + '.' + q[0]) >= 0) === true)
   if (!world.length) {
     // the hall that is closest to whole is the one that is named

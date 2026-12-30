@@ -68,7 +68,7 @@ function boot(open) {
     getFaction: p => p.persistentData.getString('faction'), getRep: (p, f) => p.persistentData.getInt('rep_' + f),
     noteOath: p => s.persistentData.getCompound('dune_oaths').putString(p.uuid, p.persistentData.getString('faction')),
     storyWon: (p, k) => p.persistentData.getBoolean('story_' + p.persistentData.getString('faction') + '_' + k),
-    joueurs: () => w.players.slice(), musicMoment: () => {}, dvButton: () => '', dvTellraw: () => {},
+    joueurs: () => w.players.slice(), musicMoment: () => {}, dvButton: () => '', dvPick: () => {}, dvTellraw: () => {},
     warGet: () => w.war, warPut: () => {}, DUNE_SIDES: { atreides: { enemies: ['harkonnen'] }, harkonnen: { enemies: ['atreides'] } },
     campsFinis: () => [], getCamps: () => [], duneCampOf: () => '',
     frontId: p => String(p.uuid), sgeLoad: () => w.siege, sgeMine: (st, p) => !!st && !st.robot && st.owner == p.uuid,

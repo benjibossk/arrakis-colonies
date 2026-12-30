@@ -277,7 +277,7 @@ function gdiAnswer(s, p, target) {
   if (D.found.every(v => v >= 0)) {
     gdiStep(s, st, D, 'hold')
     p.tell(TR('gdi.hint.' + D.key).color('yellow'))
-    if (D.variant) p.tell(TR('gdi.var.hold').color('yellow'))
+    if (D.variant) { p.tell(TR('gdi.var.hold').color('yellow')); gdiButtons(s, p, st, D) }
   }
   gdiSave(s, st)
   return true
@@ -535,6 +535,24 @@ function gdiRead(s, p, D, who) {
     D.planting.clues.forEach(c => p.tell(TR('gdi.never', TR('block.minecraft.' + GDI_SAPLINGS[c.s] + '_sapling'), TR('gdi.ground.' + GDI_GROUNDS[c.g])).color('white')))
   }
 }
+// what the player can answer now, as buttons
+function gdiButtons(s, p, st, D) {
+  let go = (word, list, label) => dvPick(s, p, list.map(k => [label(k), '/dune_giedi ' + word + ' ' + k]))
+  let site = k => 'gdi.d.' + k, who = g => TO('csl.do.gdi_' + g), left = GDI_ORDER.filter(k => !st.d[k])
+  if (!D) return go('survey', left, site)
+  if (D.step == 'survey') return go('name', GDI_TARGETS, t => 'gdi.t.' + t)
+  if (D.step == 'hold' && D.variant && !D.side) return go('side', ['owners', 'slaves'], v => 'csl.do.gdi_' + v)
+  if (D.step == 'apart' && D.machine.done && D.scrap <= 0) return go('choose', ['apart', 'heart'], v => 'csl.do.gdi_' + v)
+  if (D.step == 'settle' && !D.groups.length) {
+    let all = Object.keys(GDI_GROUPS), two = []
+    all.forEach((a, i) => all.slice(i + 1).forEach(b => two.push([a, b])))
+    go('settle', all, who)
+    return dvPick(s, p, two.map(t => [TO('csl.two', who(t[0]), who(t[1])), '/dune_giedi settle ' + t.join(' ')]))
+  }
+  if (D.step != 'done') return
+  if (!D.name) go('call', GDI_NAMES, v => 'gdi.name.' + v)
+  go('survey', left, site)
+}
 // TR prefixes "dune.": names of the game itself go through Text
 function gdiCard(s, p) {
   let st = gdiLoad(s)
@@ -546,7 +564,7 @@ function gdiCard(s, p) {
     p.tell(line.color(key == st.active ? 'yellow' : D && D.step == 'done' ? 'green' : 'gray'))
   })
   let D = st.d[st.active]
-  if (!D) { p.tell(TR('gdi.how.none').color('white')); return true }
+  if (!D) { p.tell(TR('gdi.how.none').color('white')); gdiButtons(s, p, st, D); return true }
   p.tell(TR('gdi.where', String(D.x), String(D.z)).color('dark_gray'))
   p.tell(TR('gdi.how.' + D.step).color('white'))
   if (gdiEra(s) >= 5) p.tell(TR('gdi.gammu', String(gdiForests(st.d).length)).color('dark_green'))
@@ -558,6 +576,7 @@ function gdiCard(s, p) {
   }
   if (D.step == 'settle' && D.groups.length) gdiAsk(p, D)
   if (D.step == 'done' && !D.name) p.tell(TR('gdi.how.name').color('yellow'))
+  gdiButtons(s, p, st, D)
   return true
 }
 

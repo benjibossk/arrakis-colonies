@@ -83,6 +83,7 @@ ItemEvents.entityInteracted(e => {
   if (homePlanet(p) === '' || getFaction(p) !== f) {
     // the Bashar also collects the tribute (dune_imperium.js)
     if (f !== 'corrino') sietchSays(p, HOME_PEOPLE[f].officer, TR(getFaction(p) === f ? 'home.known' : 'home.stranger'))
+    if (getFaction(p) === f) cslButton(e.server, p)   // dune_counsel.js
     return
   }
   sietchSays(p, HOME_PEOPLE[f].officer, TR('home.brief_' + f))

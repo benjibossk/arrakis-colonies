@@ -6,9 +6,9 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts'), read = f =>
 const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
-const OPEN = ('front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
+const OPEN = ('errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
   'groundcars line case lct breakers chz sea campaign flm betrayal fall crusade').split(' ')
-const WAVES = { 1: 'villages sietchfarm rockline supply appuis banners', 2: 'createlife buriedrig smugbase scarab spicerun', 3: 'ranks blade lostsietch siege salusa',
+const WAVES = { 1: 'villages sietchfarm rockline supply appuis titles banners', 2: 'createlife buriedrig smugbase scarab spicerun prisoner', 3: 'ranks blade lostsietch banner trophies siege provoke salusa',
   4: 'industry freight network ixian giedi', 5: 'dfive evening rakis lands' }
 // switches that are not a lot: the trial mode of an operator
 const NOT_LOTS = { dune_guerrilla_test: 'trial', dune_campaign_test: 'trial', dune_crus_test: 'trial', dune_tactics_test: 'trial', dune_lne_test: 'trial' }
@@ -115,8 +115,9 @@ function game(R, eng) {
   assert.deepStrictEqual(w.opened(), ['front'], 'nobody online, nothing opens')
   Object.assign(w.group, { online: 1, mission: 0, colony: 0 }); w.minutes(1)
   assert.deepStrictEqual(w.opened().sort(), ['chk', 'emperor', 'front', 'oldschools', 'sbo', 'signet'], 'the oath'); assert.deepStrictEqual(w.told, ['lots.news.house'])
+  w.minutes(60); assert(w.said('errands') === true && w.said('titles') !== true, 'the requests come in their turn, the titles stay shut')
   assert.strictEqual(w.data.emp_used, 1, 'the camp of the emperor may be put away again')
-  w.group.mission = 1; w.minutes(5); assert.strictEqual(w.told.length, 1, 'one word at a time'); w.minutes(60)
+  const words = w.told.length; w.group.mission = 1; w.minutes(5); assert(w.told.length <= words + 1, 'one word at a time'); w.minutes(60)
   assert.deepStrictEqual(w.opened().filter(id => ['trail', 'sled', 'belt', 'ambush'].includes(id)), ['trail', 'sled'])
   // everything is done: all the lots of the default, and none of a wave, never two words within the rest
   w = world({}, FULL, eng)

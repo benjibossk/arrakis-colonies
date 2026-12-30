@@ -145,6 +145,7 @@ function sgnUse(s, p, stack) {
     sgnPut(s, sgnPurge(reg, sgnNow(s)))
     stack.count--
     p.tell(TR('sgn.siege', rec.name).color('gold'))
+    dvPick(s, p, [['csl.do.sge_order', '/dune_siege order']])
     return true
   }
   if (!rnkOn(s)) { p.tell(TR('rnk.no.off').color('red')); return false }
@@ -187,6 +188,8 @@ function sgnCard(s, p) {
   const open = Object.keys(reg.orders).filter(k => reg.orders[k].by === String(p.uuid)).length
   p.tell(TR('sgn.card', String(open)).color('gold'))
   p.tell(TR('sgn.how').color('gray'))
+  dvPick(s, p, SGN_KINDS.map(k => ['sgn.kind.' + k, '/dune_signet seal ' + k]))
+  if (open > 0) dvPick(s, p, [['csl.do.sgn_revoke', '/dune_signet revoke']], 'red')
 }
 function sgnTakeBack(s, p) {
   if (!sgnOn(s)) return sgnNo(p, 'off')

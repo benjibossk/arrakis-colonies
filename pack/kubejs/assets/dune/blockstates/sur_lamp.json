@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"dune:block/sur_lamp"},"facing=east":{"model":"dune:block/sur_lamp","y":90},"facing=south":{"model":"dune:block/sur_lamp","y":180},"facing=west":{"model":"dune:block/sur_lamp","y":270}}}

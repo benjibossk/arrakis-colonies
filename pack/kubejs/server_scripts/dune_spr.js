@@ -69,6 +69,10 @@ function sprAskShow(s, run, p, i) {
   dvTellraw(s, p, [TO('spr.join_ask', sprName(run, id)), ' ', dvButton('spr.btn_accept', 'green', '/dune_spicerun accept ' + (i + 1))])
 }
 
+// one more man at a post; those of the machine move first (sprAssign)
+function sprPosts(s, p, run) {
+  dvPick(s, p, SPR.posts.filter(w => run.posts[w] < sprMen(run)).map(w => [TO('csl.do.spr_more', TO('spr.post_' + w)), '/dune_spicerun post ' + w + ' ' + Math.min(6, run.posts[w] + 1)]))
+}
 const sprCrew = (s, run) => stormPlayers(s).filter(p => run.crew.indexOf(frontId(p)) >= 0)
 const sprHere = (s, run, site, far) => sprCrew(s, run).filter(p => p.isAlive() && !p.isSpectator() && sprGap(site, p.x, p.z) < far)
 function sprHearers(s, run, site) {
@@ -94,6 +98,7 @@ function sprShowOffer(s, p) {
       String(f.spice), String(Math.round(f.sign / 60 * 10) / 10), String(f.waves.length)), ' ',
       dvButton('spr.btn_hire', 'green', '/dune_spicerun hire ' + (i + 1))])
   })
+  dvPick(s, p, [['csl.do.spr_depot', '/dune_spicerun depot']])
 }
 
 // Refusals are said in the chat; returns true when the lease is signed
@@ -152,6 +157,7 @@ function sprInstall(s, lvl, run, site) {
   sprCrew(s, run).forEach(p => {
     p.tell(TR('spr.ready', String(Math.round(mid.x)), String(Math.round(mid.z)), String(SPR.men)).color('gold'))
     if (frontId(p) == sprChief(run)) dvTellraw(s, p, [TO('spr.ready_how'), ' ', dvButton('spr.btn_go', 'green', '/dune_spicerun go')])
+    if (frontId(p) == sprChief(run)) sprPosts(s, p, run)
   })
 }
 
@@ -477,7 +483,12 @@ function sprDepotSet(s, p) {
 // ---------- commands ----------
 // Only the state changes here; soldiers, sand and worm move with the clock
 function sprCommand(s, p, verb, arg, n) {
-  let no = why => { p.tell(TR('spr.' + why).color('red')); return 0 }
+  let no = why => {
+    p.tell(TR('spr.' + why).color('red'))
+    let next = { busy: ['csl.do.spr_join', 'join'], not_crew: ['csl.do.spr_join', 'join'], none: ['csl.do.spr_offer', 'offer'], use_lift: ['csl.do.spr_lift', 'lift'] }[why]
+    if (next) dvPick(s, p, [[next[0], '/dune_spicerun ' + next[1]]])
+    return 0
+  }
   let run = sprRun(s), site = sprSite(s)
   if (verb == 'offer' || verb == 'status' && run == null) {
     if (!sprOpen(s)) return no('closed')
@@ -527,6 +538,13 @@ function sprCommand(s, p, verb, arg, n) {
     if (frontId(p) == chief && !run.signed && run.eta === null) run.asked.forEach((id, i) => {
       if (run.crew.indexOf(id) < 0 && frontOnline(s, id)) sprAskShow(s, run, p, i)
     })
+    if (frontId(p) == chief && run.phase != 'new') {
+      sprPosts(s, p, run)
+      let act = run.phase == 'ready' ? [['csl.do.spr_go', '/dune_spicerun go']] : run.signed ? [['csl.do.spr_lift', '/dune_spicerun lift']]
+        : [['csl.do.spr_circle', '/dune_spicerun carry circle'], ['csl.do.spr_ground', '/dune_spicerun carry ground'], ['csl.do.spr_lift', '/dune_spicerun lift']]
+      if (run.phase == 'ready' || !run.signed) act.push(['csl.do.spr_stop', '/dune_spicerun stop'])
+      dvPick(s, p, act, 'yellow')
+    }
     return 1
   }
   if (frontId(p) != chief) return only()
@@ -536,6 +554,7 @@ function sprCommand(s, p, verb, arg, n) {
     if (got < 0) return no('bad_post')
     sprKeep(s, run)
     p.tell(TR('spr.stands', TR('spr.post_' + arg), String(got)).color('green'))
+    sprPosts(s, p, run)
     return 1
   }
   if (verb == 'go') {

@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtry filtrfraka",
-  "Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę (/dune_suit)."
+  "Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę."
  ],
  "c01/desertplants": [
   "Utrwalić piasek",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "Front",
-  "Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Wpisz /dune_front, aby przeczytać plan."
+  "Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Twój doradca (klawisz Z) odczyta ci plan."
  ],
  "c08/envoys": [
   "Przyjaciele na pustyni",
@@ -618,10 +618,6 @@
   "Znajdź fortecę Harkonnenów na głębokiej pustyni lub na solniskach i zabij jej Strażnika. Jego tarcza zatrzymuje strzały i szybkie ciosy: skradaj się, by uderzać powoli. Pięć powolnych ciosów wyłącza tarczę na dziesięć sekund. Przyjdźcie drużyną."
  ],
  "c10/warden/task": "Strażnik Głębokiej Pustyni",
- "c10/reign": [
-  "Jeden Ród zwyciężył",
-  "Jeden z sześciu Rodów napisał swoje zakończenie. Ostatnia dostawa może wyruszyć."
- ],
  "c11": "Koła i skrzydła",
  "c11/rubber": [
   "Guma z pustyni",
@@ -736,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "Rozkaz Księcia",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_atreides/war_trusted": [
   "Zaufanie Księcia",
@@ -751,7 +747,7 @@
  ],
  "cf_harkonnen/war_first": [
   "Rozkaz Barona",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_harkonnen/war_trusted": [
   "Przydatność dla Barona",
@@ -766,7 +762,7 @@
  ],
  "cf_fremen/war_first": [
   "Słowo naiba",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_fremen/war_trusted": [
   "Krew plemienia",
@@ -781,7 +777,7 @@
  ],
  "cf_corrino/war_first": [
   "Rozkaz Imperatora",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_corrino/war_trusted": [
   "Zaufanie Imperatora",
@@ -796,7 +792,7 @@
  ],
  "cf_smugglers/war_first": [
   "Pierwsza robota",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_smugglers/war_trusted": [
   "Część załogi",
@@ -811,7 +807,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "Rozkaz Sióstr",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_bene_gesserit/war_trusted": [
   "Zaufanie Sióstr",
@@ -853,6 +849,108 @@
   ]
  ],
  "cf_fremen/last/task": "Posadź mesquite i obroń je",
+ "cf_atreides/betrayal": [
+  "Noc, gdy padło Arrakin",
+  "Przy wraku leży pakunek, którego nikt nie zgubił: fremkit, a w nim książęcy sygnet i list od doktora Yuego. Otwórzcie go, gdy będziecie gotowi: łowcy są tuż za wami. Stawcie im czoło albo uciekajcie na pustynię jak Paul i Jessika: tak czy inaczej opowieść potoczy się dalej."
+ ],
+ "cf_atreides/betrayal/task": "Otwórz fremkit i przeżyj noc",
+ "cf_atreides/halleck": [
+  "Wojownik trubadur",
+  "Gurney znalazł schronienie u przemytników Stabana Tueka i czeka tam na zemstę na Rabbanie. Szukajcie człowieka z blizną po atramentowym pnączu i z balisetem, u boku herszta przemytników, w porcie kosmicznym na Arrakis."
+ ],
+ "cf_atreides/halleck/task": "Odnajdź Gurneya Hallecka wśród przemytników",
+ "cf_atreides/last": [
+  "Kanly",
+  [
+   "Ostatni akt. Gdy Ród Atrydów zdobędzie w wojnie 60 punktów wpływów, Feyd-Rautha, dziedzic Barona, odpowie na wezwanie kanly. Porozmawiajcie z oficerem w wielkiej sali Arrakin i stańcie z Feydem do walki: jeden krąg, same ostrza, żadnych tarcz. Strzeżcie się zatrutej ostrogi przy jego biodrze.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
+ ],
+ "cf_atreides/last/task": "Pokonaj Feyda-Rauthę w pojedynku",
+ "cf_harkonnen/baron": [
+  "Plan w planie",
+  "Baron chce was widzieć na Giedi Prime. Znajdźcie go u boku jego oficera, w porcie kosmicznym, i posłuchajcie, czego naprawdę oczekuje po Arrakis."
+ ],
+ "cf_harkonnen/baron/task": "Porozmawiaj z Baronem na Giedi Prime",
+ "cf_harkonnen/last": [
+  "Arena na Giedi Prime",
+  [
+   "Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
+ ],
+ "cf_harkonnen/last/task": "Zwycięż na arenie",
+ "cf_corrino/fenring": [
+  "Przyjaciel Imperatora",
+  "Hrabia Hasimir Fenring rządził Arrakis między panowaniem dwóch Rodów i wie, o czym Imperator wolałby zapomnieć. Stoi przy baszarze w porcie kosmicznym na Kaitain. Wsłuchajcie się w to, czego nie mówi."
+ ],
+ "cf_corrino/fenring/task": "Porozmawiaj z hrabią Fenringiem na Kaitain",
+ "cf_corrino/last": [
+  "Cena milczenia",
+  [
+   "Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
+ ],
+ "cf_corrino/last/task": "Kup pięć głosów w Landsraadzie",
+ "cf_smugglers/staban": [
+  "Syn Esmara",
+  "Staban Tuek nie przyjmuje nikogo, komu nie spojrzał w oczy. Idźcie się przedstawić w porcie kosmicznym na Arrakis."
+ ],
+ "cf_smugglers/staban/task": "Porozmawiaj ze Stabanem Tuekiem",
+ "cf_smugglers/last": [
+  "Przyprawa Nawigatora",
+  [
+   "Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
+ ],
+ "cf_smugglers/last/task": "Dostarcz ukryty ładunek Gildii",
+ "cf_bene_gesserit/mohiam": [
+  "Gaius Helen Mohiam",
+  "Matka Wielebna, która poddała Paula Atrydę próbie gom dżabbaru, chce teraz osądzić was. Porozmawiajcie z nią na Wallach IX."
+ ],
+ "cf_bene_gesserit/mohiam/task": "Porozmawiaj z Matką Wielebną Mohiam",
+ "cf_bene_gesserit/last": [
+  "Woda Życia",
+  [
+   "Ostatni akt. Gdy Zgromadzenie zdobędzie w wojnie 60 punktów wpływów, Matka Wielebna poda wam Wodę Życia, żółć utopionego czerwia. Najpierw odłóżcie swój dobytek: zła odpowiedź zabija. Trucizna zapyta pięć razy, a na każdą odpowiedź będziecie mieć osiemnaście sekund.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
+ ],
+ "cf_bene_gesserit/last/task": "Przetrwaj agonię przyprawową",
+ "c03/projector": [
+  "Tarcza Domu",
+  "Stwórzcie projektor. Przystawcie obracający się wał z Create do jednej ściany i kliknijcie: pole zatrzymuje strzały i pociski w obie strony; powolne ostrza przechodzą. Laser nie może go dotknąć. Na piasku jego szum przyzywa czerwia."
+ ],
+ "c03/cutteray": [
+  "Tnący promień",
+  "Zrób go z plastali i precyzyjnego mechanizmu; noś ze sobą kondensatory. Wycina płat skały za jednym razem. W przykucnięciu tylko wygładza ścianę."
+ ],
+ "c03/solido": [
+  "Projektor solido",
+  "Zrób go ze szkła, plastali i precyzyjnego mechanizmu. Obraz żołnierzy odciąga wrogów, dopóki któryś nie podejdzie za blisko."
+ ],
+ "c045/arbiter": [
+  "Rozjemca",
+  "Otwórzcie u doradcy (klawisz Z) kantor CHOAM i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."
+ ],
+ "c045/ixdamper": [
+  "Ixański tłumik",
+  "Zrób go z odłamka ametystu, żelaznych blach i precyzyjnego mechanizmu; wymaga kondensatora. Gdy działa, nikt nie słyszy twoich interesów z przemytnikami i nie ma zasadzki."
+ ],
+ "c08/veteran": [
+  "Imię wśród ludzi",
+  "Wystawcie drużynę i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. Wasz doradca (klawisz Z) zna waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."
+ ],
+ "c08/seeker": [
+  "Wytropić operatora",
+  "Upadłą igłę Harkonnenów można podnieść jako przechwyconego łowcę-poszukiwacza. Użyj go na Arrakis, mając wykrywacz trucizn, i idź śladem do tego, kto nimi kieruje."
+ ],
+ "c10/reign": [
+  "Jeden Ród zwyciężył",
+  "Jeden z sześciu Rodów napisał swoje zakończenie. Ostatnia dostawa może wyruszyć."
+ ],
  "cf_fremen/p1_town": [
   "Sicz, która ma co jeść",
   [
@@ -907,24 +1005,6 @@
  "cf_fremen/p3_town/task": "Miasto",
  "cf_fremen/p3_army/task": "Siły zbrojne",
  "cf_fremen/p3_make/task": "Maszyny",
- "cf_atreides/betrayal": [
-  "Noc, gdy padło Arrakin",
-  "Przy wraku leży pakunek, którego nikt nie zgubił: fremkit, a w nim książęcy sygnet i list od doktora Yuego. Otwórzcie go, gdy będziecie gotowi: łowcy są tuż za wami. Stawcie im czoło albo uciekajcie na pustynię jak Paul i Jessika: tak czy inaczej opowieść potoczy się dalej."
- ],
- "cf_atreides/betrayal/task": "Otwórz fremkit i przeżyj noc",
- "cf_atreides/halleck": [
-  "Wojownik trubadur",
-  "Gurney znalazł schronienie u przemytników Stabana Tueka i czeka tam na zemstę na Rabbanie. Szukajcie człowieka z blizną po atramentowym pnączu i z balisetem, u boku herszta przemytników, w porcie kosmicznym na Arrakis."
- ],
- "cf_atreides/halleck/task": "Odnajdź Gurneya Hallecka wśród przemytników",
- "cf_atreides/last": [
-  "Kanly",
-  [
-   "Ostatni akt. Gdy Ród Atrydów zdobędzie w wojnie 60 punktów wpływów, Feyd-Rautha, dziedzic Barona, odpowie na wezwanie kanly. Porozmawiajcie z oficerem w wielkiej sali Arrakin i stańcie z Feydem do walki: jeden krąg, same ostrza, żadnych tarcz. Strzeżcie się zatrutej ostrogi przy jego biodrze.",
-   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
-  ]
- ],
- "cf_atreides/last/task": "Pokonaj Feyda-Rauthę w pojedynku",
  "cf_atreides/p1_town": [
   "Stół Księcia",
   [
@@ -979,19 +1059,6 @@
  "cf_atreides/p3_town/task": "Miasto",
  "cf_atreides/p3_army/task": "Siły zbrojne",
  "cf_atreides/p3_make/task": "Maszyny",
- "cf_harkonnen/baron": [
-  "Plan w planie",
-  "Baron chce was widzieć na Giedi Prime. Znajdźcie go u boku jego oficera, w porcie kosmicznym, i posłuchajcie, czego naprawdę oczekuje po Arrakis."
- ],
- "cf_harkonnen/baron/task": "Porozmawiaj z Baronem na Giedi Prime",
- "cf_harkonnen/last": [
-  "Arena na Giedi Prime",
-  [
-   "Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz.",
-   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
-  ]
- ],
- "cf_harkonnen/last/task": "Zwycięż na arenie",
  "cf_harkonnen/p1_town": [
   "Pierwsza kopalnia",
   [
@@ -1046,19 +1113,6 @@
  "cf_harkonnen/p3_town/task": "Miasto",
  "cf_harkonnen/p3_army/task": "Siły zbrojne",
  "cf_harkonnen/p3_make/task": "Maszyny",
- "cf_corrino/fenring": [
-  "Przyjaciel Imperatora",
-  "Hrabia Hasimir Fenring rządził Arrakis między panowaniem dwóch Rodów i wie, o czym Imperator wolałby zapomnieć. Stoi przy baszarze w porcie kosmicznym na Kaitain. Wsłuchajcie się w to, czego nie mówi."
- ],
- "cf_corrino/fenring/task": "Porozmawiaj z hrabią Fenringiem na Kaitain",
- "cf_corrino/last": [
-  "Cena milczenia",
-  [
-   "Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród.",
-   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
-  ]
- ],
- "cf_corrino/last/task": "Kup pięć głosów w Landsraadzie",
  "cf_corrino/p1_town": [
   "Pod Złotym Lwem",
   [
@@ -1113,19 +1167,6 @@
  "cf_corrino/p3_town/task": "Miasto",
  "cf_corrino/p3_army/task": "Siły zbrojne",
  "cf_corrino/p3_make/task": "Maszyny",
- "cf_smugglers/staban": [
-  "Syn Esmara",
-  "Staban Tuek nie przyjmuje nikogo, komu nie spojrzał w oczy. Idźcie się przedstawić w porcie kosmicznym na Arrakis."
- ],
- "cf_smugglers/staban/task": "Porozmawiaj ze Stabanem Tuekiem",
- "cf_smugglers/last": [
-  "Przyprawa Nawigatora",
-  [
-   "Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów.",
-   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
-  ]
- ],
- "cf_smugglers/last/task": "Dostarcz ukryty ładunek Gildii",
  "cf_smugglers/p1_town": [
   "Drzwi, których nikt nie widzi",
   [
@@ -1180,19 +1221,6 @@
  "cf_smugglers/p3_town/task": "Miasto",
  "cf_smugglers/p3_army/task": "Siły zbrojne",
  "cf_smugglers/p3_make/task": "Maszyny",
- "cf_bene_gesserit/mohiam": [
-  "Gaius Helen Mohiam",
-  "Matka Wielebna, która poddała Paula Atrydę próbie gom dżabbaru, chce teraz osądzić was. Porozmawiajcie z nią na Wallach IX."
- ],
- "cf_bene_gesserit/mohiam/task": "Porozmawiaj z Matką Wielebną Mohiam",
- "cf_bene_gesserit/last": [
-  "Woda Życia",
-  [
-   "Ostatni akt. Gdy Zgromadzenie zdobędzie w wojnie 60 punktów wpływów, Matka Wielebna poda wam Wodę Życia, żółć utopionego czerwia. Najpierw odłóżcie swój dobytek: zła odpowiedź zabija. Trucizna zapyta pięć razy, a na każdą odpowiedź będziecie mieć osiemnaście sekund.",
-   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
-  ]
- ],
- "cf_bene_gesserit/last/task": "Przetrwaj agonię przyprawową",
  "cf_bene_gesserit/p1_town": [
   "Dom nauki",
   [
@@ -1246,33 +1274,5 @@
  ],
  "cf_bene_gesserit/p3_town/task": "Miasto",
  "cf_bene_gesserit/p3_army/task": "Siły zbrojne",
- "cf_bene_gesserit/p3_make/task": "Maszyny",
- "c03/projector": [
-  "Tarcza Domu",
-  "Stwórzcie projektor. Przystawcie obracający się wał z Create do jednej ściany i kliknijcie: pole zatrzymuje strzały i pociski w obie strony; powolne ostrza przechodzą. Laser nie może go dotknąć. Na piasku jego szum przyzywa czerwia."
- ],
- "c03/cutteray": [
-  "Tnący promień",
-  "Zrób go z plastali i precyzyjnego mechanizmu; noś ze sobą kondensatory. Wycina płat skały za jednym razem. W przykucnięciu tylko wygładza ścianę."
- ],
- "c03/solido": [
-  "Projektor solido",
-  "Zrób go ze szkła, plastali i precyzyjnego mechanizmu. Obraz żołnierzy odciąga wrogów, dopóki któryś nie podejdzie za blisko."
- ],
- "c045/arbiter": [
-  "Rozjemca",
-  "Otwórzcie kantor CHOAM (/dune_choam) i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."
- ],
- "c045/ixdamper": [
-  "Ixański tłumik",
-  "Zrób go z odłamka ametystu, żelaznych blach i precyzyjnego mechanizmu; wymaga kondensatora. Gdy działa, nikt nie słyszy twoich interesów z przemytnikami i nie ma zasadzki."
- ],
- "c08/veteran": [
-  "Imię wśród ludzi",
-  "Wystawcie drużynę (/dune_company) i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. /dune_vet pokazuje waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."
- ],
- "c08/seeker": [
-  "Wytropić operatora",
-  "Upadłą igłę Harkonnenów można podnieść jako przechwyconego łowcę-poszukiwacza. Użyj go na Arrakis, mając wykrywacz trucizn, i idź śladem do tego, kto nimi kieruje."
- ]
+ "cf_bene_gesserit/p3_make/task": "Maszyny"
 }
