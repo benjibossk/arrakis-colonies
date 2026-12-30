@@ -143,6 +143,7 @@ const keys = ['entity.dune.npc_counsellor'].concat(['ask', 'back', 'hello', 'pur
 fs.readdirSync(LANGS).forEach(f => {
   const lang = JSON.parse(fs.readFileSync(path.join(LANGS, f), 'utf8'))
   keys.forEach(k => ok(lang[k], f + ': missing ' + k))
+  Object.values(X.CSL_PAGES).forEach(g => g.forEach(r => ok(!/%/.test(lang['dune.' + r[1]] || ''), f + ': the button of ' + r[0] + ' shows a text with holes')))
 })
 
 // ---------- one person per place ----------
