@@ -15,7 +15,7 @@ function m7Man(s, run, st, i) {
 function m7Call(s, run, st, i, troop, key, side, x, y, z) {
   const tags = ['dop', OPS_SESSION, opsRunTag(run), 'dop_m7', 'dop_m7s' + run.step, 'dop_m7_' + i], kind = troop.split('@')
   opsCmd(s, st.dim, `summon dune_creatures:${kind[0]} ${x} ${y} ${z} {Tags:[${tags.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"hold",DunePost:[I;${x},${y},${z}],` +
-    `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${opsDressed(key, kind[1])}'}`)
+    `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${opsDressed(key, kind[1])}'${opsHands(kind[1], true)}}`)
 }
 // People who wait in the place, one of each
 function m7People(s, run, st, step, at, keys) {

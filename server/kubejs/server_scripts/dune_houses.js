@@ -20,12 +20,21 @@ const HOUSE_KITS = {
 }
 const houseTraits = p => HOUSE_TRAITS[getFaction(p)] || HOUSE_NEUTRAL
 
+// The stillsuit is put on at once: carried in the bag, it does nothing. A slot already taken is left alone.
+const HOUSE_WORN = { helmet: 'head', chestplate: 'chest', leggings: 'legs', boots: 'feet' }
+function houseWear(p, id) {
+  const slot = id.indexOf(':stillsuit_') > 0 ? HOUSE_WORN[id.split('_').pop()] : null
+  if (!slot || !p.getItemBySlot(slot).isEmpty()) return false
+  p.setItemSlot(slot, Item.of(id))
+  return true
+}
+
 // Given with the oath, once per player and never again, whatever the House
 function houseKit(p) {
   const kit = HOUSE_KITS[getFaction(p)]
   if (!kit || p.persistentData.getBoolean('dune_house_kit')) return
   p.persistentData.putBoolean('dune_house_kit', true)
-  kit.forEach(k => p.give(Item.of(k[0], k[1])))
+  kit.forEach(k => houseWear(p, k[0]) || p.give(Item.of(k[0], k[1])))
   p.tell(TR('oath.kit').color('gold'))
 }
 

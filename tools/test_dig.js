@@ -642,6 +642,13 @@ FIELDS.forEach(id => {
   // worked before: half the price, no trust; and the other two choices
   g = field(id, { done: { [id]: 1 } })
   solve[id](g)
+  // somebody far away and outside the team does not decide for it by /dune_dig show
+  const team = g.w.state().run.who.join(), spot = g.q.x
+  assert(team.indexOf(String(g.q.username)) < 0 && g.w.server.players.indexOf(g.q) >= 0)
+  g.q.x = g.d.site.x + 500
+  g.c.dffChoose(g.w.server, g.q, 'show')
+  assert(g.w.state().run.phase == 'choose' && g.w.state().run.who.join() == team, id + ': a stranger decided for the team')
+  g.q.x = spot
   g.c.dffChoose(g.w.server, g.p, 'show')
   assert(Object.keys(g.p.rep).every(h => g.p.rep[h] < 0) && g.p.items['dune:solari'] > 0 && g.w.c.plans == 0)
   g = field(id)

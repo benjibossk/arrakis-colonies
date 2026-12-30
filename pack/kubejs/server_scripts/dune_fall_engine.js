@@ -28,7 +28,7 @@ function fallAt(table, n) {
 // free: companies the fall of Arrakeen saved (b only); stock: what was brought before the battle
 function fallNew(ch, n, free, stock) {
   if (FALL_CHAPTERS.indexOf(ch) < 0) return null
-  const b = { ch: ch, n: n, t: 0, army0: 0, army: 0, sectors: [], companies: [], reserve: [], depot: {}, result: '',
+  const b = { ch: ch, n: n, t: 0, army0: 0, army: 0, raised: 0, sectors: [], companies: [], reserve: [], depot: {}, result: '',
     civ: { total: 60, safe: 0, lost: 0 }, shown: 0, jacks: 0, crusher: -1, charge: 0, breach: false, worms: 0, door: 0,
     exits: [0, 0, 0], gone: [false, false, false], escort: 0 }
   for (let i = 0; i < 3; i++) b.sectors.push({ foe: 0, line: 0, lost: false, player: false, stock: { water: 8, bread: 8, powder: 8, sheet: 8 } })

@@ -226,6 +226,7 @@ function dffAsk(s, p, run) {
 function dffChoose(s, p, choice) {
   const data = digLoad(s), run = data.run
   if (!dffIs(run) || run.phase != 'choose') { p.tell(TR('dig.not_now').color('gray')); return false }
+  if (digStranger(s, run, p, 'dune:arrakis', data.site)) return false   // /dune_dig show comes straight here
   digJoinTeam(run, p)
   const again = data.done[run.site] > 0
   let reward = dfmReward(run, choice)

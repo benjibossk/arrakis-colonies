@@ -10,7 +10,7 @@ const m8Mine = (s, run, st, tag) => opsSoldiers(s, st.dim, tag).filter(en => en.
 function m8Call(s, run, st, troop, key, side, tags, x, y, z, more) {
   const all = ['dop', OPS_SESSION, opsRunTag(run), M8_TAG, 'dop_m8s' + run.step].concat(tags), kind = troop.split('@')
   opsCmd(s, st.dim, `summon dune_creatures:${kind[0]} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"hold",DunePost:[I;${x},${y},${z}],` +
-    `PersistenceRequired:1b,CustomNameVisible:1b,CustomName:'${opsDressed(key, kind[1])}'${more || ''}}`)
+    `PersistenceRequired:1b,CustomNameVisible:1b,CustomName:'${opsDressed(key, kind[1])}'${opsHands(kind[1], true)}${more || ''}}`)
 }
 // Those of a step that is no longer played (those of a finished mission go with opsSweep)
 function m8Sweep(s, data) {

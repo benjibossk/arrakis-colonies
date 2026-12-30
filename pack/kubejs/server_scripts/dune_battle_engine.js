@@ -100,7 +100,7 @@ function battleRaise(b, add) {
   }
   c.n += add
   b.army += add
-  b.raised += add
+  b.raised = (b.raised || 0) + add
 }
 const battleOurs = (b, i) => b.companies.reduce((s, c) => s + (c.sector == i && c.order != 'follow' ? c.n : 0), 0)
 const battleArmy = b => b.companies.reduce((s, c) => s + c.n, 0)

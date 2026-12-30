@@ -36,7 +36,8 @@ const FallId = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const fallMem = { live: true, run: false, soldiers: 0, summoning: false, last: null, posts: {}, gov: null, carry: {}, woke: false }
 
 const fallLoad = s => {
-  const x = JSON.parse(longLoad(s.persistentData, 'dune_fall') || '{}')
+  // Rhino writes NaN as it is, and cannot read it back: up to 0.1.0 a battle begun with orders of muster saved one
+  const x = JSON.parse((longLoad(s.persistentData, 'dune_fall') || '{}').replace(/:NaN\b/g, ':0'))
   return Object.assign({ on: false, treason: false, a: null, c: null, won: false, free: 0, last: {}, stock: {}, raised: 0,
     run: null, clean: [], back: {}, owed: {}, paid: {} }, x)
 }

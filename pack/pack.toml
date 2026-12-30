@@ -1,12 +1,12 @@
 name = "Arrakis Colonies"
 author = "Arrakis Colonies team"
-version = "0.1.0"
+version = "0.1.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "c439734cd037809caf7ceda0661b3091f269a5da2cdda6935fdd93e765c17bc7"
+hash = "0faae9d9512b31b4b84c8c8d99f548951bd8708cee5233a13c2a6b5f4533dc2d"
 
 [versions]
 minecraft = "1.21.1"

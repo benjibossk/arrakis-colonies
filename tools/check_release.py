@@ -207,7 +207,7 @@ def check_own_jars(client, server, mods, folder):
     from the mods folder. The others are embedded."""
     jars = {n.rsplit("/", 1)[1]: d for n, d in client.items() if n.startswith("overrides/mods/")}
     server_jars = {n.rsplit("/", 1)[1]: d for n, d in server.items() if n.startswith("mods/")}
-    built = dict([build.guide_jar(), build.world_jar(build.read_toml(ROOT / "pack" / "pack.toml")["version"])])
+    built = dict([build.guide_jar(), build.world_jar(build.world_version())])
     published = {m["slug"]: m for m in mods}
     for filename, data in built.items():
         if filename.rsplit("-", 1)[0] not in published and jars.get(filename) != data:
