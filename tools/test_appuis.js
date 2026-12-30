@@ -6,7 +6,7 @@ const { makeWorld, Entity, boot, player, seconds, restart, GROUND } = require('.
 const FILES = ['dune_leaders_engine.js', 'dune_war_engine.js', 'dune_front_engine.js', 'dune_front.js', 'dune_battle_engine.js', 'dune_battle.js',
   'dune_appuis_engine.js', 'dune_appuis.js']
 const NAMES = ['APU', 'APU_KINDS', 'apuFix', 'apuAsk', 'apuLand', 'apuBack', 'apuRewind', 'apuStore', 'apuShots', 'apuRoom', 'apuLeft', 'apuMem', 'apuState', 'apuCall', 'apuGive', 'apuCard', 'apuBaton',
-  'apuSwitch', 'apuSave', 'frontForceOpen', 'frontSite', 'frontMem', 'frontBegin', 'frontReopen', 'frontEnd', 'frontNow', 'warGet', 'warPut', 'battleMend', 'battlePlace', 'battleSite', 'battleTest', 'battleAttack',
+  'apuSwitch', 'apuSave', 'apuBlinds', 'frontForceOpen', 'frontSite', 'frontMem', 'frontBegin', 'frontReopen', 'frontEnd', 'frontNow', 'warGet', 'warPut', 'battleMend', 'battlePlace', 'battleSite', 'battleTest', 'battleAttack',
   'battleJoin', 'battleMem', 'battleSectorAt', 'battleNeeds', 'BATTLE_COMPANY', 'FRONT_SESSION']
 const WATER = 'legendarysurvivaloverhaul:purified_water_bottle'
 
@@ -167,12 +167,16 @@ const TESTS = {
     const foe = men(t, 1, 'dune_front_theirs', t.site.x + 30, t.site.z)[0], other = men(t, 1, 'dune_front_theirs', t.site.x + 60, t.site.z)[0]
     t.aim(t.a, 30); t.g.apuCall(t.s, t.a, 'smoke'); wait(t, 5)
     assert.deepStrictEqual([foe.blind, !!other.blind], [true, false])
+    assert.deepStrictEqual([t.g.apuBlinds(foe), t.g.apuBlinds(other)], [true, false], 'what the war goods ask')
+    const goods = fs.readFileSync(require('path').join(__dirname, '../server/kubejs/server_scripts/dune_wargoods.js'), 'utf8')
+    assert(goods.split('.frontNoShot(').length == 2 && /frontNoShot\(blind \|\| [^\n]*apuBlinds\(en\)\)/.test(goods), 'the war goods lift the smoke of a support')
     foe.x += 20; wait(t, 1)
     assert.strictEqual(foe.blind, false, 'out of the smoke it shoots again')
     foe.x -= 20; wait(t, 2)
     assert.strictEqual(foe.blind, true)
     wait(t, 22)
     assert.strictEqual(foe.blind, false, 'the smoke lifts')
+    assert.strictEqual(t.g.apuBlinds(foe), false)
     const boxes = t.w.boxes
     t.aim(t.a, 30); t.g.apuCall(t.s, t.a, 'flare'); wait(t, 4)
     assert(t.w.log.some(c => /minecraft:glowing 20/.test(c)))
@@ -360,6 +364,7 @@ const DEFECTS = [
   [G, 'if (!apuOn(s)) { p.tell(TR(\'apu.closed\').color(\'gray\')); return }\n  const st = apuState(s), field', 'const st = apuState(s), field', 'open though closed'],
   [G, 'Math.max(0, count[kind] - apuKept(s, w, APU[kind].item, count[kind]))', 'count[kind]', 'it takes what the operation waits for'],
   [G, 'left -= apuStore(st, kind, n)', 'left -= n', 'goods lost at the barrel'],
+  ['dune_wargoods.js', ' && apuBlinds(en)', '', 'the war goods lift the smoke of a support'],
   [G, 'm.blind = inside', 'm.blind = []', 'enemies blind for ever'],
   [G, "there.length) return\n", "false) return\n", 'a quartermaster every five seconds'],
   [G, "  e.cancel()\n", "", 'the trade window opens'],

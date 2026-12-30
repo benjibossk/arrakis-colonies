@@ -148,6 +148,8 @@ function apuSmoke(s, field) {
   if (on) frontRun(s, `particle minecraft:campfire_signal_smoke ${m.at.x} ${m.at.y + 1} ${m.at.z} 4 1 4 0.005 30 force`)
   else apuMem.smoke = null
 }
+// Asked by the war goods (dune_wargoods.js), which let the enemies shoot again each second once their own smoke is gone
+const apuBlinds = en => !!apuMem.smoke && apuMem.smoke.blind.some(o => String(o.uuid) == String(en.uuid))
 
 // ---------- the clock ----------
 // The support on its way will not land: told once, given back once
