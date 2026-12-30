@@ -74,6 +74,7 @@ function ixnDebtCmd(s, p) {
   ixnPerson(s, st, p, 'debt', IXN_DEBT_LOOKS[d], 'ixn.debt.' + d + '.name')
   p.tell(TR('ixn.debt.' + d + '.story').color('yellow'))
   p.tell(TR('ixn.debt.' + d + '.terms').color('gray'))
+  dvPick(s, p, (d == 'clerk' ? ['take'] : ['pay', 'half']).map(a => ['csl.do.ixn_d_' + a, '/dune_ixian debt ' + a]))
   return true
 }
 const IXN_DEBT_PRICE = { tech: { 'dune:literjon': [4, 2] }, runner: { 'dune:solari': [60, 30] }, clerk: {} }
@@ -103,9 +104,10 @@ function ixnSettle(s, p, how) {
 
 // ---------- the workers who saw too much ----------
 const ixnColony = (s, p) => typeof companyBarracks == 'function' && companyBarracks(s, p).length > 0
-function ixnCaseTell(p, o) {
+function ixnCaseTell(s, p, o) {
   p.tell(TR('ixn.worker.' + o.worker.id + '.says', ixnName(o.worker.k)).color('yellow'))
   p.tell(TR('ixn.worker.answers').color('gray'))
+  if (s) dvPick(s, p, IXN_ANSWERS.map(a => ['csl.do.ixn_a_' + a, '/dune_ixian worker ' + a]))
 }
 // once a second, for an owner who is here
 function ixnCaseTick(s, st, p, o, day) {
@@ -122,14 +124,14 @@ function ixnCaseTick(s, st, p, o, day) {
   if (!id || !ixnColony(s, p)) return
   ixnCaseOpen(o, id, day)
   p.tell(TR('ixn.worker.come').color('gold'))
-  ixnCaseTell(p, o)
+  ixnCaseTell(null, p, o) // news: the answers wait on the card
 }
 function ixnWorkerCmd(s, p) {
   let st = ixnLoad(s), o = ixnMine(st, p)
   if (!st.open) return ixnNo(p, 'closed')
   if (!o.worker) return ixnNo(p, 'worker')
   ixnPerson(s, st, p, 'worker', IXN_WORKER_LOOKS[o.worker.id], 'ixn.worker.' + o.worker.id + '.name')
-  ixnCaseTell(p, o)
+  ixnCaseTell(s, p, o)
   return true
 }
 function ixnAnswer(s, p, how) {

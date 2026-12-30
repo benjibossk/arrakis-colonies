@@ -644,6 +644,7 @@ function slsCard(s, p) {
     p.tell(TR('salusa.begin', TR('salusa.law.' + run.law)).color('white'))
     if (run.leg) p.tell(TR(run.leg.rules ? 'salusa.how.' + run.leg.piece : 'salusa.guardian.' + run.guardian).color('gray'))
     else slsRoadCard(s, p, run)
+    dvPick(s, p, (run.law == 'carry' && run.m[0] != slsId(p) ? [['csl.do.sls_carry', '/dune_salusa carry']] : []).concat([['csl.do.leave', '/dune_salusa leave']]), 'gray')
     return
   }
   if (!st.open) { slsNo(p, 'closed'); return }

@@ -134,7 +134,6 @@ function battleMove(s, p) {
   battleStore(s, d)
   const found = battlePlace(s)
   s.tell(TR(found ? 'battle.moved' : 'battle.no_field').color('red'))
-  if (found) joueurs(s).forEach(q => dvTellraw(s, q, [dvButton('front.button.way', 'gray', '/dune_battle way')]))
 }
 
 // ---------- the guns: two blocks, placed only in air, removed only if still ours ----------
@@ -741,6 +740,7 @@ function battleCard(s, p) {
     if (picks.length) batonOpen(s, p, TO('battle.picks'), picks)
     dvTellraw(s, p, battleRow([dvButton('front.button.join', 'green', '/dune_battle join'), dvButton('battle.button.charge', 'gold', '/dune_battle charge'),
       dvButton('battle.button.hire', 'aqua', '/dune_battle hire')]))
+    if (!dvCount(p, 'dune:command_baton')) dvPick(s, p, [['front.button.baton', '/dune_battle baton']], 'gray')
     return
   }
   const d = battleChoose(s, p)

@@ -35,6 +35,9 @@ function pordCard(s, p) {
   buttons.push(' ', dvButton('pord.button.go', 'gold', '/dune_tactics go'), ' ', dvButton('pord.button.signal', 'yellow', '/dune_tactics signal'),
     ' ', dvButton('pord.button.stop', 'red', '/dune_tactics stop'), ' ', dvButton('pord.button.drills', 'aqua', '/dune_tactics drill'))
   dvTellraw(s, p, buttons)
+  // a copy goes to a friend who stands near
+  if (!pordEmpty(plan)) dvPick(s, p, joueurs(s).filter(q => q != p && String(q.level.dimension) == String(p.level.dimension) && Math.hypot(q.x - p.x, q.z - p.z) < 48).slice(0, 7)
+    .map(q => [TO('csl.do.pord_give', String(q.username)), '/dune_tactics give ' + q.username]))
 }
 // The three questions of a step, one window each, all the answers in one message
 function pordAsk(s, p, g, when, order) {

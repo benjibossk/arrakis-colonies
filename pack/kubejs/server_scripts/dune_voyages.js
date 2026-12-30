@@ -380,9 +380,28 @@ function dvButton(key, color, command) {
   o.clickEvent = { action: 'run_command', value: command }
   return o
 }
+// A row of choices: [[lang key without "dune." (or a text object), command], ...]. A card shows only what can be done now
+function dvPick(server, p, choices, color) {
+  const parts = []
+  choices.forEach(c => parts.push('  ', dvButton('csl.pick', color || 'aqua', c[1], typeof c[0] == 'string' ? TO(c[0]) : c[0])))
+  if (parts.length) dvTellraw(server, p, parts)
+}
+// News nobody asked for (the dawn of the war, the words at login) is read, never answered: a line with a button opens the
+// window of dune_ui in the middle of the game. While dvQuietly runs, the buttons are left out; the player finds them again
+// with the counsellor (dune_counsel.js).
+const dvHush = { on: false }
+function dvQuietly(fn) {
+  const was = dvHush.on
+  dvHush.on = true
+  try { fn() } finally { dvHush.on = was }
+}
 // The window (dune_ui) knows a message of ours by its first text: a dash or spaces before it would leave the
 // buttons in the chat only.
 function dvTellraw(server, p, parts) {
+  if (typeof dvHush != 'undefined' && dvHush.on) {
+    parts = parts.filter(c => typeof c == 'string' || !c.clickEvent)
+    if (parts.every(c => typeof c == 'string' && /^[\s\[\]-]*$/.test(c))) return   // brackets left without their button
+  }
   let from = 0
   while (from < parts.length - 1 && typeof parts[from] == 'string' && /^[\s-]*$/.test(parts[from])) from++
   server.runCommandSilent(`tellraw ${p.username} ${JSON.stringify([''].concat(parts.slice(from)))}`)
@@ -537,6 +556,7 @@ function dvStartRescue(server, p) {
   if (dvInCombat(server, p)) { p.tell(TR('voyage.combat').color('red')); return }
   dvRescue[id] = 30
   p.tell(TR('voyage.rescue.start', 30).color('aqua'))
+  dvPick(server, p, [['csl.do.cancel', '/dune_voyage cancel']], 'gray')
 }
 
 function dvTickRescue(server) {
@@ -582,6 +602,7 @@ function dvStartHome(server, p) {
   if (p.isPassenger()) { p.tell(TR('voyage.riding').color('red')); return }
   dvHome[id] = { key: key, sec: 10 }
   p.tell(TR('voyage.home.start', dvName(key), 10).color('aqua'))
+  dvPick(p.server, p, [['csl.do.cancel', '/dune_voyage cancel']], 'gray')
 }
 function dvTickHome(server) {
   Object.keys(dvHome).forEach(id => {

@@ -34,6 +34,7 @@ function addRep(p, n, why, f) {
   if (!REP[f] || n == 0) return
   const before = getRep(p, f), after = Math.max(-100, Math.min(100, before + n))
   p.persistentData.putInt('rep_' + f, after)
+  if (n > 0 && typeof bnrDeed == 'function') bnrDeed(p, n, why, f)   // dune_standard.js
   const c = n >= 0 ? 'green' : 'red'
   p.server.runCommandSilent(`title ${p.username} actionbar ${TJ('rep.change', c, TO('faction.' + f), (n >= 0 ? '+' : '') + n, TO('why.' + why), String(after))}`)
   if (rank(after, f) != rank(before, f)) p.tell(TR('rep.rank_up', TR('faction.' + f), TR(rankKey(after, f))).color(REP[f].couleur))
@@ -119,10 +120,8 @@ function rideRep(p) {
   if (now - last > 12000 || last == 0 || last > now) { p.persistentData.putLong('rep_worm', now); addRep(p, 3, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
 }
 
-// Show your reputation: sneak + right-click with the Arrakis Guide
-ItemEvents.rightClicked('patchouli:guide_book', e => {
-  const p = e.player
-  if (!p.isShiftKeyDown()) return
+// Every reputation of the player, and the week of the Landsraad: the Arrakis Guide and the counsellor (dune_counsel.js)
+function repPage(p) {
   const f0 = getFaction(p)
   p.tell((f0 ? TR('rep.header_oath', TR('house.' + f0)) : TR('rep.header')).color('gold'))
   Object.keys(REP).forEach(f => {
@@ -132,6 +131,13 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
                  : TR('rep.line', TR('faction.' + f), r, TR(rankKey(r, f)))).color(REP[f].couleur))
   })
   landsraadInfo(p)
+}
+// Sneak + right-click with the Arrakis Guide
+ItemEvents.rightClicked('patchouli:guide_book', e => {
+  const p = e.player
+  if (!p.isShiftKeyDown()) return
+  repPage(p)
+  cslButton(p.server, p)   // the counsellor, from anywhere
   e.cancel()
 })
 

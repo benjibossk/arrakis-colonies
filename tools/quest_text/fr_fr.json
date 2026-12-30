@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtres de distille",
-  "Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre de l'épice (/dune_suit)."
+  "Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre de l'épice."
  ],
  "c01/desertplants": [
   "Fixer le sable",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "Le front",
-  "Quand une Maison prépare une attaque, un dépôt attend dans le désert. Remplissez-le, placez des soldats avec des ordres de levée, puis attaquez et gagnez une bataille. Tapez /dune_front pour lire le plan."
+  "Quand une Maison prépare une attaque, un dépôt attend dans le désert. Remplissez-le, placez des soldats avec des ordres de levée, puis attaquez et gagnez une bataille. Votre conseiller (touche Z) vous lit le plan."
  ],
  "c08/envoys": [
   "Des amis dans le désert",
@@ -618,10 +618,6 @@
   "Trouvez une forteresse Harkonnen dans le désert profond ou sur les plaines de sel et tuez son Gardien. Son bouclier arrête les flèches et les coups rapides : accroupissez-vous pour frapper lentement. Cinq coups lents font tomber le bouclier pendant dix secondes. Venez en équipe."
  ],
  "c10/warden/task": "Gardien du désert profond",
- "c10/reign": [
-  "Une Maison a gagné",
-  "L'une des six Maisons a écrit sa fin. La dernière livraison peut partir."
- ],
  "c11": "Roues et ailes",
  "c11/rubber": [
   "Le caoutchouc du désert",
@@ -736,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "L'ordre du Duc",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_atreides/war_trusted": [
   "La confiance du Duc",
@@ -751,7 +747,7 @@
  ],
  "cf_harkonnen/war_first": [
   "L'ordre du Baron",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_harkonnen/war_trusted": [
   "Utile au Baron",
@@ -766,7 +762,7 @@
  ],
  "cf_fremen/war_first": [
   "La parole du Naib",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_fremen/war_trusted": [
   "Le sang de la tribu",
@@ -781,7 +777,7 @@
  ],
  "cf_corrino/war_first": [
   "L'ordre de l'Empereur",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_corrino/war_trusted": [
   "La confiance de l'Empereur",
@@ -796,7 +792,7 @@
  ],
  "cf_smugglers/war_first": [
   "Le premier travail",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_smugglers/war_trusted": [
   "De l'équipage",
@@ -811,7 +807,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "L'ordre des Sœurs",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_bene_gesserit/war_trusted": [
   "La confiance des Sœurs",
@@ -853,6 +849,108 @@
   ]
  ],
  "cf_fremen/last/task": "Planter un mesquite et le défendre",
+ "cf_atreides/betrayal": [
+  "La nuit où Arrakeen est tombée",
+  "Un paquetage que personne n'a perdu vous attend près de l'épave : un fremkit, avec l'anneau ducal et une lettre du docteur Yueh. Ouvrez-le quand vous serez prêts : les chasseurs ne sont pas loin. Tenez bon, ou fuyez dans le désert comme Paul et Jessica : l'histoire continue dans les deux cas."
+ ],
+ "cf_atreides/betrayal/task": "Ouvrir le fremkit et survivre à la nuit",
+ "cf_atreides/halleck": [
+  "Le guerrier troubadour",
+  "Gurney a trouvé refuge chez les contrebandiers de Staban Tuek, où il attend sa revanche sur Rabban. Cherchez l'homme à la cicatrice de vinencre et à la balisette près du chef des contrebandiers, au spatioport d'Arrakis."
+ ],
+ "cf_atreides/halleck/task": "Retrouver Gurney Halleck chez les contrebandiers",
+ "cf_atreides/last": [
+  "Kanly",
+  [
+   "Dernier acte. Quand la Maison Atréides atteint 60 points d'influence dans la guerre, Feyd-Rautha, héritier du Baron, répond à l'appel du kanly. Parlez à l'officier de la grande salle d'Arrakeen et affrontez-le : un cercle, des lames, pas de bouclier. Méfiez-vous de l'éperon empoisonné à sa hanche.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
+ ],
+ "cf_atreides/last/task": "Vaincre Feyd-Rautha en duel",
+ "cf_harkonnen/baron": [
+  "Un plan dans le plan",
+  "Le Baron veut vous voir sur Giedi Prime. Trouvez-le près de son officier, au spatioport, et apprenez ce qu'il attend vraiment d'Arrakis."
+ ],
+ "cf_harkonnen/baron/task": "Parler au Baron sur Giedi Prime",
+ "cf_harkonnen/last": [
+  "L'arène de Giedi Prime",
+  [
+   "Dernier acte. Quand la Maison Harkonnen atteint 60 points d'influence dans la guerre, le Baron ouvre l'arène en votre honneur. Le gladiateur est un soldat des Atréides, et cette fois personne ne l'a drogué. Gagnez devant la foule : des lames, pas de bouclier.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
+ ],
+ "cf_harkonnen/last/task": "Vaincre dans l'arène",
+ "cf_corrino/fenring": [
+  "L'ami de l'Empereur",
+  "Le comte Hasimir Fenring a gouverné Arrakis entre deux Maisons, et il sait ce que l'Empereur préférerait oublier. Il se tient près du Bashar, au spatioport de Kaitain. Écoutez ce qu'il ne dit pas."
+ ],
+ "cf_corrino/fenring/task": "Parler au comte Fenring sur Kaitain",
+ "cf_corrino/last": [
+  "Le prix du silence",
+  [
+   "Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
+ ],
+ "cf_corrino/last/task": "Acheter cinq voix au Landsraad",
+ "cf_smugglers/staban": [
+  "Le fils d'Esmar",
+  "Staban Tuek n'engage personne sans l'avoir regardé dans les yeux. Allez vous présenter au spatioport d'Arrakis."
+ ],
+ "cf_smugglers/staban/task": "Parler à Staban Tuek",
+ "cf_smugglers/last": [
+  "L'épice du Navigateur",
+  [
+   "Dernier acte. Aucun vaisseau ne traverse l'espace sans Navigateur, et aucun Navigateur ne vit sans épice. Quand les Contrebandiers atteignent 60 points d'influence dans la guerre, Staban vous donne l'emplacement d'une cargaison cachée. Récupérez-la sur Arrakis et portez-la à l'agent de la Guilde en vingt minutes, avec les patrouilles harkonnen derrière vous.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
+ ],
+ "cf_smugglers/last/task": "Porter la cargaison cachée à la Guilde",
+ "cf_bene_gesserit/mohiam": [
+  "Gaius Helen Mohiam",
+  "La Révérende Mère qui a soumis Paul Atréides à l'épreuve du gom jabbar veut vous juger à votre tour. Parlez-lui sur Wallach IX."
+ ],
+ "cf_bene_gesserit/mohiam/task": "Parler à la Révérende Mère Mohiam",
+ "cf_bene_gesserit/last": [
+  "L'Eau de Vie",
+  [
+   "Dernier acte. Quand le Bene Gesserit atteint 60 points d'influence dans la guerre, la Révérende Mère vous offre l'Eau de Vie, la bile d'un ver noyé. Rangez d'abord vos affaires : une mauvaise réponse tue. Cinq fois le poison interrogera, et vous aurez dix-huit secondes à chaque fois.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
+ ],
+ "cf_bene_gesserit/last/task": "Survivre à l'agonie de l'épice",
+ "c03/projector": [
+  "Le bouclier de Maison",
+  "Fabriquez le projecteur. Collez un arbre Create en rotation contre une face et cliquez dessus : le champ arrête flèches et obus, dans les deux sens ; les lames lentes passent. Aucun lasgun ne doit le toucher. Sur le sable, son bourdonnement appelle le ver."
+ ],
+ "c03/cutteray": [
+  "Découpeur laser",
+  "Fabriquez-le avec du plastacier et un mécanisme de précision ; emportez des condensateurs. Il découpe un pan de roche d'un coup. Accroupi, il lisse seulement la paroi."
+ ],
+ "c03/solido": [
+  "Projecteur solido",
+  "Fabriquez-le avec du verre, du plastacier et un mécanisme de précision. Son image de soldats attire les ennemis loin de vous, tant qu'aucun ne s'en approche trop."
+ ],
+ "c045/arbiter": [
+  "L'arbitre",
+  "Ouvrez le comptoir de la CHOM par votre conseiller (touche Z) et appuyez sur [Arbitrage]. Prenez une affaire entre deux Maisons sur le sable libre, lisez le registre, observez le terrain, interrogez les gens, puis tranchez. Un jugement juste est payé, une fois par affaire."
+ ],
+ "c045/ixdamper": [
+  "Amortisseur ixien",
+  "Fabriquez-le avec un éclat d'améthyste, des plaques de fer et un mécanisme de précision ; il lui faut un condensateur. Tant qu'il fonctionne, vos marchés avec les contrebandiers ne sont pas entendus et n'attirent aucune embuscade."
+ ],
+ "c08/veteran": [
+  "Un nom parmi les hommes",
+  "Levez une escouade et menez-la dans une bataille du front jusqu'au bout. Ce qu'un homme y fait vraiment peut lui valoir un nom. Votre conseiller (touche Z) connaît vos hommes nommés : écoutez leur histoire et décidez de leur avenir."
+ ],
+ "c08/seeker": [
+  "Remonter à l'opérateur",
+  "Une aiguille Harkonnen tombée peut être ramassée : un chercheur-tueur capturé. Utilisez-le sur Arrakis avec un goûte-poison sur vous, puis suivez la piste jusqu'à celui qui les guide."
+ ],
+ "c10/reign": [
+  "Une Maison a gagné",
+  "L'une des six Maisons a écrit sa fin. La dernière livraison peut partir."
+ ],
  "cf_fremen/p1_town": [
   "Un sietch qui mange",
   [
@@ -907,24 +1005,6 @@
  "cf_fremen/p3_town/task": "La ville",
  "cf_fremen/p3_army/task": "La force",
  "cf_fremen/p3_make/task": "Les machines",
- "cf_atreides/betrayal": [
-  "La nuit où Arrakeen est tombée",
-  "Un paquetage que personne n'a perdu vous attend près de l'épave : un fremkit, avec l'anneau ducal et une lettre du docteur Yueh. Ouvrez-le quand vous serez prêts : les chasseurs ne sont pas loin. Tenez bon, ou fuyez dans le désert comme Paul et Jessica : l'histoire continue dans les deux cas."
- ],
- "cf_atreides/betrayal/task": "Ouvrir le fremkit et survivre à la nuit",
- "cf_atreides/halleck": [
-  "Le guerrier troubadour",
-  "Gurney a trouvé refuge chez les contrebandiers de Staban Tuek, où il attend sa revanche sur Rabban. Cherchez l'homme à la cicatrice de vinencre et à la balisette près du chef des contrebandiers, au spatioport d'Arrakis."
- ],
- "cf_atreides/halleck/task": "Retrouver Gurney Halleck chez les contrebandiers",
- "cf_atreides/last": [
-  "Kanly",
-  [
-   "Dernier acte. Quand la Maison Atréides atteint 60 points d'influence dans la guerre, Feyd-Rautha, héritier du Baron, répond à l'appel du kanly. Parlez à l'officier de la grande salle d'Arrakeen et affrontez-le : un cercle, des lames, pas de bouclier. Méfiez-vous de l'éperon empoisonné à sa hanche.",
-   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
-  ]
- ],
- "cf_atreides/last/task": "Vaincre Feyd-Rautha en duel",
  "cf_atreides/p1_town": [
   "La table du Duc",
   [
@@ -979,19 +1059,6 @@
  "cf_atreides/p3_town/task": "La ville",
  "cf_atreides/p3_army/task": "La force",
  "cf_atreides/p3_make/task": "Les machines",
- "cf_harkonnen/baron": [
-  "Un plan dans le plan",
-  "Le Baron veut vous voir sur Giedi Prime. Trouvez-le près de son officier, au spatioport, et apprenez ce qu'il attend vraiment d'Arrakis."
- ],
- "cf_harkonnen/baron/task": "Parler au Baron sur Giedi Prime",
- "cf_harkonnen/last": [
-  "L'arène de Giedi Prime",
-  [
-   "Dernier acte. Quand la Maison Harkonnen atteint 60 points d'influence dans la guerre, le Baron ouvre l'arène en votre honneur. Le gladiateur est un soldat des Atréides, et cette fois personne ne l'a drogué. Gagnez devant la foule : des lames, pas de bouclier.",
-   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
-  ]
- ],
- "cf_harkonnen/last/task": "Vaincre dans l'arène",
  "cf_harkonnen/p1_town": [
   "La première fosse",
   [
@@ -1046,19 +1113,6 @@
  "cf_harkonnen/p3_town/task": "La ville",
  "cf_harkonnen/p3_army/task": "La force",
  "cf_harkonnen/p3_make/task": "Les machines",
- "cf_corrino/fenring": [
-  "L'ami de l'Empereur",
-  "Le comte Hasimir Fenring a gouverné Arrakis entre deux Maisons, et il sait ce que l'Empereur préférerait oublier. Il se tient près du Bashar, au spatioport de Kaitain. Écoutez ce qu'il ne dit pas."
- ],
- "cf_corrino/fenring/task": "Parler au comte Fenring sur Kaitain",
- "cf_corrino/last": [
-  "Le prix du silence",
-  [
-   "Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.",
-   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
-  ]
- ],
- "cf_corrino/last/task": "Acheter cinq voix au Landsraad",
  "cf_corrino/p1_town": [
   "Sous le Lion d'or",
   [
@@ -1113,19 +1167,6 @@
  "cf_corrino/p3_town/task": "La ville",
  "cf_corrino/p3_army/task": "La force",
  "cf_corrino/p3_make/task": "Les machines",
- "cf_smugglers/staban": [
-  "Le fils d'Esmar",
-  "Staban Tuek n'engage personne sans l'avoir regardé dans les yeux. Allez vous présenter au spatioport d'Arrakis."
- ],
- "cf_smugglers/staban/task": "Parler à Staban Tuek",
- "cf_smugglers/last": [
-  "L'épice du Navigateur",
-  [
-   "Dernier acte. Aucun vaisseau ne traverse l'espace sans Navigateur, et aucun Navigateur ne vit sans épice. Quand les Contrebandiers atteignent 60 points d'influence dans la guerre, Staban vous donne l'emplacement d'une cargaison cachée. Récupérez-la sur Arrakis et portez-la à l'agent de la Guilde en vingt minutes, avec les patrouilles harkonnen derrière vous.",
-   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
-  ]
- ],
- "cf_smugglers/last/task": "Porter la cargaison cachée à la Guilde",
  "cf_smugglers/p1_town": [
   "Une porte que personne ne voit",
   [
@@ -1180,19 +1221,6 @@
  "cf_smugglers/p3_town/task": "La ville",
  "cf_smugglers/p3_army/task": "La force",
  "cf_smugglers/p3_make/task": "Les machines",
- "cf_bene_gesserit/mohiam": [
-  "Gaius Helen Mohiam",
-  "La Révérende Mère qui a soumis Paul Atréides à l'épreuve du gom jabbar veut vous juger à votre tour. Parlez-lui sur Wallach IX."
- ],
- "cf_bene_gesserit/mohiam/task": "Parler à la Révérende Mère Mohiam",
- "cf_bene_gesserit/last": [
-  "L'Eau de Vie",
-  [
-   "Dernier acte. Quand le Bene Gesserit atteint 60 points d'influence dans la guerre, la Révérende Mère vous offre l'Eau de Vie, la bile d'un ver noyé. Rangez d'abord vos affaires : une mauvaise réponse tue. Cinq fois le poison interrogera, et vous aurez dix-huit secondes à chaque fois.",
-   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
-  ]
- ],
- "cf_bene_gesserit/last/task": "Survivre à l'agonie de l'épice",
  "cf_bene_gesserit/p1_town": [
   "La maison d'étude",
   [
@@ -1246,33 +1274,5 @@
  ],
  "cf_bene_gesserit/p3_town/task": "La ville",
  "cf_bene_gesserit/p3_army/task": "La force",
- "cf_bene_gesserit/p3_make/task": "Les machines",
- "c03/projector": [
-  "Le bouclier de Maison",
-  "Fabriquez le projecteur. Collez un arbre Create en rotation contre une face et cliquez dessus : le champ arrête flèches et obus, dans les deux sens ; les lames lentes passent. Aucun lasgun ne doit le toucher. Sur le sable, son bourdonnement appelle le ver."
- ],
- "c03/cutteray": [
-  "Découpeur laser",
-  "Fabriquez-le avec du plastacier et un mécanisme de précision ; emportez des condensateurs. Il découpe un pan de roche d'un coup. Accroupi, il lisse seulement la paroi."
- ],
- "c03/solido": [
-  "Projecteur solido",
-  "Fabriquez-le avec du verre, du plastacier et un mécanisme de précision. Son image de soldats attire les ennemis loin de vous, tant qu'aucun ne s'en approche trop."
- ],
- "c045/arbiter": [
-  "L'arbitre",
-  "Ouvrez le comptoir de la CHOAM (/dune_choam) et appuyez sur [Arbitrage]. Prenez une affaire entre deux Maisons sur le sable libre, lisez le registre, observez le terrain, interrogez les gens, puis tranchez. Un jugement juste est payé, une fois par affaire."
- ],
- "c045/ixdamper": [
-  "Amortisseur ixien",
-  "Fabriquez-le avec un éclat d'améthyste, des plaques de fer et un mécanisme de précision ; il lui faut un condensateur. Tant qu'il fonctionne, vos marchés avec les contrebandiers ne sont pas entendus et n'attirent aucune embuscade."
- ],
- "c08/veteran": [
-  "Un nom parmi les hommes",
-  "Levez une escouade (/dune_company) et menez-la dans une bataille du front jusqu'au bout. Ce qu'un homme y fait vraiment peut lui valoir un nom. /dune_vet montre vos hommes nommés : écoutez leur histoire et décidez de leur avenir."
- ],
- "c08/seeker": [
-  "Remonter à l'opérateur",
-  "Une aiguille Harkonnen tombée peut être ramassée : un chercheur-tueur capturé. Utilisez-le sur Arrakis avec un goûte-poison sur vous, puis suivez la piste jusqu'à celui qui les guide."
- ]
+ "cf_bene_gesserit/p3_make/task": "Les machines"
 }
