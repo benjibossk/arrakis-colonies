@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "Skrzynia na paczki: Enfeil",
   "block.dune.survey_beacon": "Znacznik pomiarowy",
   "block.dune.seed_box": "Fremeńska skrzynka na nasiona",
-  "item.dune.breaching_tool": "Harkonneńskie narzędzie wyłomowe"
+  "item.dune.breaching_tool": "Harkonneńskie narzędzie wyłomowe",
+  "dune.cl.yard": "Warsztat: aplikator w trybie użycia, z żelaznymi sztabkami lub płytami plastalowymi, naprawia pojazd stojący dwa bloki przed nim."
 }

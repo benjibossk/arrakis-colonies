@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "Parcel Crate: Enfeil",
   "block.dune.survey_beacon": "Survey Beacon",
   "block.dune.seed_box": "Fremen Seed Box",
-  "item.dune.breaching_tool": "Harkonnen Breaching Tool"
+  "item.dune.breaching_tool": "Harkonnen Breaching Tool",
+  "dune.cl.yard": "Repair yard: a deployer set to use, filled with iron ingots or plasteel sheets, mends the vehicle parked two blocks in front of it."
 }

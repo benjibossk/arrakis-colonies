@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "Paketkiste: Enfeil",
   "block.dune.survey_beacon": "Vermessungsbake",
   "block.dune.seed_box": "Fremen-Saatkasten",
-  "item.dune.breaching_tool": "Harkonnen-Brechwerkzeug"
+  "item.dune.breaching_tool": "Harkonnen-Brechwerkzeug",
+  "dune.cl.yard": "Werkstatt: Ein Einsatzgerät im Modus „Benutzen“ mit Eisenbarren oder Plasstahl-Platten repariert das Fahrzeug, das zwei Blöcke davor steht."
 }

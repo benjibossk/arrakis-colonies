@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "Caixa de pacotes: Enfeil",
   "block.dune.survey_beacon": "Baliza de levantamento",
   "block.dune.seed_box": "Caixa de sementes Fremen",
-  "item.dune.breaching_tool": "Ferramenta de brecha Harkonnen"
+  "item.dune.breaching_tool": "Ferramenta de brecha Harkonnen",
+  "dune.cl.yard": "Oficina: um implantador no modo usar, com barras de ferro ou chapas de plasteel, conserta o veículo parado dois blocos à frente."
 }

@@ -65,6 +65,7 @@ function clCard(s, p) {
       else dvTellraw(s, p, [dvButton('cl.button.' + o.kind, 'green', '/dune_works ' + o.kind)])
     })
   })
+  p.tell(TR('cl.yard').color('gray'))   // dune_repairyard.js
   dvTellraw(s, p, [dvButton('cl.button.give', 'green', '/dune_works give')])
 }
 // the button at the port's terminal (dune_voyages.js)

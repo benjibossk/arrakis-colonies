@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "Caisse de colis : Enfeil",
   "block.dune.survey_beacon": "Balise de relevé",
   "block.dune.seed_box": "Boîte à graines fremen",
-  "item.dune.breaching_tool": "Outil de brèche harkonnen"
+  "item.dune.breaching_tool": "Outil de brèche harkonnen",
+  "dune.cl.yard": "Atelier : un déployeur réglé sur « utiliser », garni de lingots de fer ou de tôles de plastacier, répare le véhicule garé deux blocs devant lui."
 }

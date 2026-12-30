@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "荷箱（エンフェイル）",
   "block.dune.survey_beacon": "測量ビーコン",
   "block.dune.seed_box": "フレメンの種箱",
-  "item.dune.breaching_tool": "ハルコンネンの破城具"
+  "item.dune.breaching_tool": "ハルコンネンの破城具",
+  "dune.cl.yard": "修理場：使用モードのデプロイヤーに鉄インゴットかプラスチールの板を入れると、2ブロック前に停めた乗り物を直す。"
 }

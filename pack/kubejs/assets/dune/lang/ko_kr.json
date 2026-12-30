@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "소포 상자 (엔페일)",
   "block.dune.survey_beacon": "측량 신호기",
   "block.dune.seed_box": "프레멘 씨앗 상자",
-  "item.dune.breaching_tool": "하코넨 돌파 도구"
+  "item.dune.breaching_tool": "하코넨 돌파 도구",
+  "dune.cl.yard": "정비소: 사용 모드의 기계 손에 철 주괴나 플라스틸 판을 넣으면 두 블록 앞에 세운 탈것을 수리합니다."
 }

@@ -97,7 +97,7 @@ The books give the frame. Pardot Kynes planted in an order: poverty grass, then 
 | Steel, rounds, shells, armour, **built** | Cast steel, press rounds, fill shells, roll sturdy sheets | The same lines supply your own cannons | Hard | same lines / one line each | 2 to 5.5 |
 | Hold the works, **built** | Call raiders on your packager and hold two waves | Once; it teaches how to place turrets | Medium | 7 raiders alone, 4 more per extra player | 0.2 to 0.75 |
 | Wargoods, **exists** | Munition lines asked by the House war | Each front asks for other goods | Hard | | counted elsewhere |
-| Repair yard, **idea** | A deployer line puts sheets back on a damaged vehicle | After each battle | Medium | | 0.5 to 1.25 |
+| Repair yard, **built** | A deployer set to use, with iron ingots or plasteel sheets, mends the vehicle two blocks in front of it, a quarter a stroke | After each battle | Medium | | 0.5 to 1.25 |
 | Supply under fire, **built** | Parcels sent to a front by hand, train or aircraft; the front loses a wave of guards without them | Every operation has another place | Hard | one load / convoy | 0.5 per new place |
 | Diving copper set against gas, **idea** | A tank of air for the poison attacks of the assassins | Prepares a known danger | Easy | | 0.2 to 0.5 |
 
@@ -126,6 +126,7 @@ They work even when the works are closed. Address: the village's short name, com
 
 ## 8. Limits
 
+- Not yet seen in game, repair yard: the vehicle already took the sheets; `dune_repairyard.js` only stops a deployer from climbing into a vehicle that is whole. It has no switch of its own. The reach was read in the code of Create, not measured. A `dune_vehicles` vehicle only: Aeronautics ships are not concerned.
 - Not yet seen in game, the buried harvester: the real speed of a drill on fused sand (computed: about 9 seconds a block at 64 turns a minute), how the wreck sits in the dune, and the sound of the worm. Tested on a model of the game only (`tools/test_buriedrig.js`).
 - Not yet seen in game, supply under fire: a train that unloads into the depot barrel, a parcel dropped from an aircraft, and how hard the ambush is. The amounts and the number of soldiers are our choice. Tested on a model of the game only (`tools/test_supply.js`).
 - Nothing here has been played yet. To see first: reading a parcel held in the hand, the height test on an Aeronautics airship (the player stands on a moving structure), and whether the raiders attack at once.

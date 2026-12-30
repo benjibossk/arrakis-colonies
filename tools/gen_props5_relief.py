@@ -4,7 +4,7 @@
 The old harvester engine of the buried wreck. No film or book page shows an engine: its shapes are those of the
 thumper of Dune: Part Two (ribbed dark barrel, notched collar, steel shaft, threaded end), lying in a cradle, and
 the whole is the pack's own drawing. Nothing is copied from a mod or a picture.
-The parcel crate: the dark ribbed case with metal corners two soldiers carry in a trailer, and the roofed coffers of
+The parcel crate: a dark ribbed carrying case seen in a film image, and the roofed coffers of
 Dune (2021); on its front and lid, the mark of a House from the pack's own banners. The survey beacon: the thumper again,
 standing, with a lamp and vanes of our own. The breaching tool: the loop grip, ribbed black barrel and barbs of the
 Harkonnen weapons in pictures of the game Dune: Awakening. The seed box: the racks of flasks of Dune: Prophecy in a

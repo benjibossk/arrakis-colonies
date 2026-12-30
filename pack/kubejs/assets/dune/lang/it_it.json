@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "Cassa per pacchi: Enfeil",
   "block.dune.survey_beacon": "Faro di rilevamento",
   "block.dune.seed_box": "Scatola di semi Fremen",
-  "item.dune.breaching_tool": "Attrezzo da breccia Harkonnen"
+  "item.dune.breaching_tool": "Attrezzo da breccia Harkonnen",
+  "dune.cl.yard": "Officina: un utilizzatore in modalità uso, con lingotti di ferro o lastre di plasteel, ripara il veicolo fermo due blocchi davanti."
 }

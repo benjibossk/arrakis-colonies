@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "Caja de paquetes: Enfeil",
   "block.dune.survey_beacon": "Baliza de reconocimiento",
   "block.dune.seed_box": "Caja de semillas fremen",
-  "item.dune.breaching_tool": "Herramienta de brecha Harkonnen"
+  "item.dune.breaching_tool": "Herramienta de brecha Harkonnen",
+  "dune.cl.yard": "Taller: un desplegador en modo usar, con lingotes de hierro o láminas de plasacero, repara el vehículo aparcado dos bloques delante."
 }

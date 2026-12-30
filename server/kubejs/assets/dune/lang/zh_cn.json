@@ -13970,5 +13970,6 @@
   "block.dune.parcel_crate_synoche": "包裹箱（恩菲尔）",
   "block.dune.survey_beacon": "勘测信标",
   "block.dune.seed_box": "弗雷曼种子盒",
-  "item.dune.breaching_tool": "哈克南破墙工具"
+  "item.dune.breaching_tool": "哈克南破墙工具",
+  "dune.cl.yard": "修理场：把机械手设为使用模式，装上铁锭或塑钢板，即可修理停在它前方两格的载具。"
 }
