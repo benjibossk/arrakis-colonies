@@ -1861,3 +1861,19 @@ One place on Arrakis, generated once: `dune:imperial_hutment`. A low and wide me
 **The mission** (`emp_audience`, era of the war for Arrakis, started from Arrakis): two roads to the throne. *Bring the tribute under guard*: gather spice and water, watch the road, break the raiders, carry the crates, escort the bearers. *Plead your cause with proofs*: give water to the witnesses, find the ledgers, wall a shelter, carry the proofs, break the hunters, win the CHOAM factor. What is seen on the watch, or who was given water in full, makes one later step lighter. It pays 260 solari and standing with Corrino; a failed audience costs 10 standing with Corrino. The first win gives the Corrino court coat, once for each player (kept for who is away or held as an enemy).
 
 **The mod.** The relief of Shaddam's clothes needs dune-pillards 1.0.9.
+
+## The ducal signet (seen in a solo game; report, war order, siege order and two players not seen yet)
+
+Closed by default; an operator opens it with `/dune_signet on` and closes it with `/dune_signet off`. The charges of the guard,
+the report and the war order also need `/dune_ranks on`.
+
+Each House hands its own ring to a player who has earned it in the story. The ring goes into a ring slot. It is not drawn on
+the hand. It comes back to its owner after death, and a lost ring is replaced with `/dune_signet`: the old one no longer seals.
+
+With a sheet of paper and the ring, `/dune_signet seal guard|report|order|siege` makes a sealed order. Another player of the same
+House right-clicks it and carries it out in the name of the one who sealed it. An order is refused by its own author, by another
+House, after one game day, or once its author has left the House. `/dune_signet revoke` cancels the orders still out.
+
+Bene Gesserit rings seal siege orders only, since the Sisterhood has no ranks here.
+
+Test: `tools/test_signet.js`.
