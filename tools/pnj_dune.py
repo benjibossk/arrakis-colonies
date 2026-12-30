@@ -430,16 +430,16 @@ def chz_luthier(r):
     for x in (-1.6, -.4): r.b('body', x, 4.6, -4.1, .7, 1.8, .6, p['n'])
     r.b('body', 1, 4.2, -4.1, .6, 2.2, .6, p['m']); r.b('body', .5, 3.8, -4.1, 1.6, .6, .6, p['m'])
 def chz_envoy(r):
-    p = P['ez']; tete(r, p, 'ez'); T.coupe(r, 1, 'cheveu')
+    p = P['ez']; tete(r, p, 'ez'); T.coupe(r, 0, 'cheveu')  # flat cut: the noble one rises through the cloth
     # head cloth, tied low
-    r.b('head', -4.9, -9.3, -4.7, 9.8, 2.2, 9.8, p['b']); r.b('head', -4.7, -7.4, 3.9, 9.4, 6.6, 1.2, p['b'], bord=p['m'])
+    r.b('head', -4.9, -9.3, -4.7, 9.8, 2.2, 9.8, p['b']); r.b('head', -4.7, -7.4, 4, 9.4, 6.6, 1.4, p['b'], bord=p['m'])
     # high collar, long under-robe
     r.b('body', -3.2, -1.4, -2.8, 6.4, 1.7, 5.6, p['t'])
     r.b('body', -4.3, 0, -2.5, 8.6, 10, .5, p['a']); r.b('body', -4.3, 0, 2.1, 8.6, 10, .5, p['a'])
     r.lr('right_leg', -2.6, 0, -2.6, 5.2, 7, 5.2, p['a']); r.lr('right_leg', -2.8, 6.6, -2.8, 5.6, 5.4, 5.6, p['a'], bord=p['s'])
     r.lr('right_arm', -3.5, -2.3, -2.5, 5, 6.6, 5, p['a']); r.lr('right_arm', -3.9, 4.2, -2.9, 5.8, 3.4, 5.8, p['a'], bord=p['m'])
     # the drape: over the left shoulder, across the breast, gathered on the right hip, falling behind
-    r.b('body', -1.7, -.8, -3.4, 3.4, 12.4, .8, p['b'], (0, 0, 38), (0, 5.4, -3), bord=p['m'])
+    r.b('body', -1.7, -.8, -3.8, 3.4, 11.6, 1, p['b'], (0, 0, 38), (0, 5.4, -3), bord=p['m'])
     r.b('body', 2.2, -2.2, -3.1, 3, 2, 6.4, p['b'], bord=p['m']); r.b('body', -4.9, 8.4, -3.2, 3, 3.2, 6.4, p['c'])
     r.b('body', -1.2, -1.4, 2.7, 6, 19, .8, p['b'], (5, 0, 0), (1.8, -1, 2.8), 'cape', bord=p['m'])
     # pale apron under a narrow belt
