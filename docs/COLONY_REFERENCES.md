@@ -36,7 +36,7 @@ A separate late-game style: Atreides stone with Fremen carving, unlocked by the 
 - **Screens:** full-height lattice of small irregular squares, like a maze.
 - **Colours:** pale stone, ochre and brick-red floor; dark green only on the throne.
 - **Landmarks:** throne room (stepped dais, tall split throne, huge disc behind and above it), garden gate, corridor of rings, truncated pyramid tribune with one steep stair, speaking balcony over the square, giant statue, blue round council chamber with ring-cut floor, bare hall with one line of light.
-- **Sun throne room (built in `imperial_keep`):** striped floor, stair as wide as the carpet and pale sides up to a dais, tall split dark throne seen against the lower part of a huge golden disc with one pale ring, lattice screens with a warm glow between massive pale piers. The disc is the subject: smooth, one hue, a true circle.
+- **Sun throne room (built in `imperial_keep`):** striped floor, stair as wide as the carpet and pale sides up to a dais, tall split dark throne seen against a great golden half sun rising behind it with one pale ring (the film shows the lower arc; in the keep the dais hides that and the ceiling leaves seven rows, so the upper half is built), lattice screens with a warm glow between massive pale piers. The disc is the subject: smooth, one hue, a true circle.
 - **Council chamber (built in `imperial_keep`):** round, blue-grey, floor cut in concentric rings, round table in the middle, curved ribbed wall with tall oval niches lit blue-white.
 
 ## Harkonnen, Giedi Prime
