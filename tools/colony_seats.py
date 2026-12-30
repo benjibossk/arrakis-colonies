@@ -239,7 +239,7 @@ if __name__ == '__main__':
     sys.modules.setdefault('colony_seats', sys.modules[__name__])
     errors, H, table = 0, cs.houses(), {}
     for style, draw in seats().items():
-        if len(sys.argv) > 3 and sys.argv[3] != style: continue
+        if len(sys.argv) > 3 and sys.argv[3] not in (style, '--points'): continue
         old = None
         for n in (1, 2, 3):
             p = draw(n); bad = check(p); errors += len(bad)
