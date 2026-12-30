@@ -53,6 +53,7 @@ const LOTS = [
   { id: 'smugbase', cmd: 'dune_smugbase', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'smugglers', key: 'dune_smb_open', t: 'b' },
   { id: 'scarab', cmd: 'dune_scarab', wave: 2, open: false, when: { oath: 1, mission: 4 }, says: 'smugglers', key: 'dune_scarab', t: 'b' },
   { id: 'spicerun', cmd: 'dune_spicerun', wave: 2, open: false, when: { colony: 1, mission: 5 }, says: 'colony', key: 'spr_on', t: 'b' },
+  { id: 'pilots', cmd: 'dune_hop', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'desert', key: 'hop_on', t: 'b' },
   // wave 3: trials and war
   { id: 'ranks', cmd: 'dune_ranks', wave: 3, open: false, when: { oath: 1, mission: 2 }, says: 'house', key: 'rnk_on', t: 's' },
   { id: 'blade', cmd: 'dune_blade', wave: 3, open: false, when: { oath: 1, mission: 3 }, says: 'house', doc: 'dune_blade', f: 'open' },
