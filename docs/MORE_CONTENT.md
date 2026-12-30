@@ -1847,3 +1847,17 @@ Three landmarks of bare rock on the open sand, in the beds of the massifs and in
 - Art: `tools/gen_tumbleweed.py`. Test: `tools/test_tumbleweed.js` (physics run by Java).
 
 **Dry bushes.** Half of the `minecraft:dead_bush` keep the vanilla look, the others have four shapes in relief, picked and turned by position (resource files only: the block, its drops and its uses are unchanged, and existing worlds show them too). The potted bush and the item are vanilla. About 60 faces for a bush in relief, against 4 for vanilla.
+
+## The Emperor's camp on Arrakis (built, never seen in game)
+
+One place on Arrakis, generated once: `dune:imperial_hutment`. A low and wide metal hut with four spread wings and broken edges, and the Emperor's sphere hanging above it with open air between the two. The audience hall is dark, with a cross of light in the ceiling and the floor that leads to the throne. That the Emperor comes down on Arrakis with his court and his Sardaukar is from the wiki; the rooms, the lift, the mission and the reward are *Ours*. Nothing names a year. It only appears in chunks generated after the update.
+
+**The lift.** Right click the lodestone in the hall to stand in the sphere, and the one up there to come back. A player cannot break them and an explosion leaves them whole.
+
+**Closed by default.** `/dune_emperor on|off` (operator). Closed: the place is there, empty, with no person and no mission.
+
+**The court** (when open): Shaddam IV, Princess Irulan, a Reverend Mother, Count Fenring, the Sardaukar bashar and the Sardaukar guard. Shaddam is an original figure, not the face of any actor. They never attack. A player whose standing with House Corrino is -20 or lower is refused the audience in words, without a fight.
+
+**The mission** (`emp_audience`, era of the war for Arrakis, started from Arrakis): two roads to the throne. *Bring the tribute under guard*: gather spice and water, watch the road, break the raiders, carry the crates, escort the bearers. *Plead your cause with proofs*: give water to the witnesses, find the ledgers, wall a shelter, carry the proofs, break the hunters, win the CHOAM factor. What is seen on the watch, or who was given water in full, makes one later step lighter. It pays 260 solari and standing with Corrino; a failed audience costs 10 standing with Corrino. The first win gives the Corrino court coat, once for each player (kept for who is away or held as an enemy).
+
+**The mod.** The relief of Shaddam's clothes needs dune-pillards 1.0.9.
