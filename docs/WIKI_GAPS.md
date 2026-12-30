@@ -2,7 +2,7 @@
 
 Written 2026-12-24. We compared 123 exported pages of the Dune fandom wiki, `GAMEPLAY_DESIGN.md`, `GAPS.md` and the code. `GAPS.md` lists the state per House; this page lists **ideas from the source that nobody had written down, or that exist only as text**.
 
-How sure is it: the state of each line comes from reading and searching the code, not from playing. Descriptions are in our own words; the wiki pages used are named in the "Source" column. Pages that were not in the export and would help next: Gom jabbar, Voice, Guild Navigator, Suk Medical School, Holtzman Effect, Suspensors, Ghola, Face Dancer, Atomics, Spice addiction, Eyes of Ibad.
+How sure is it: the state of each line comes from reading and searching the code, not from playing. Descriptions are in our own words; the wiki pages used are named in the "Source" column. The export now holds 215 pages, Guild Navigator, Ghola and Face Dancer among them. Still without a text of their own (a redirect or nothing): Gom jabbar, Voice, Suk Medical School, Holtzman Effect, Suspensors, Atomics, Spice addiction, Eyes of Ibad.
 
 Effort: S = an evening, M = a few sessions, L = a project of its own.
 
@@ -76,6 +76,7 @@ Fixed with this page, in the 11 languages:
 - Sardaukar who fight for the Baron wear Harkonnen livery; "no colours" was wrong (English text only).
 - The Mentat who gives an order after the fall of Arrakeen is Thufir Hawat, taken by the Baron. Piter de Vries dies that night.
 - Guild exports are interstellar, not intergalactic.
+- The ice pumps of the Polar Cap belong to Staban Tuek (2026-12-30). Esmar, his father, is dead when the game begins; the polar base was his (page Esmar Tuek).
 - The Bene Gesserit receive the team at the Mother School (Wallach IX); Chapter House belongs to a much later time.
 
 To decide or to do:
@@ -83,6 +84,26 @@ To decide or to do:
 - Arrakeen and Carthag behind the Shield Wall (#249): Done (seen in game with one player). Both stand in the `shield_wall` biome only, at the nearest fitting spot to where their ring stood (placement `dune_creatures:one_site`, so the rebuilt dune-creatures jar is needed on server and clients). New worlds only.
 - "Build the rocket engine" after the Guild licence: in the books only the Guild leaves a system. It stays because Ad Astra needs it.
 - Bene Gesserit start on Kaitain (issue #43).
+- The people of the first era never leave: line 1 of the table below.
+- The friends of Siona are counted twice. "The stolen journals" says eleven young people left the Citadel, "Eleven Names" says eleven friends besides Siona. The wiki does not agree with itself: page Siona Atreides gives ten lost companions, page Forbidden Forest eleven who left. Ten friends and Siona, eleven in all, fits both pages; it changes the title, the texts and the stones of `q4_wood` in 11 languages.
+
+## Second audit: what is left, most useful first
+
+Written 2026-12-30, from the English texts, the scripts and the 215 pages. Each absence was searched in the code; nothing was tried in game. A name with no hit in the export is not proposed as a fact: Hagal is only named on the page Poison snooper, Tarahell only on the pages Otheym and Muad'Dib's Jihad.
+
+| # | Gap | Wiki page | Where | Proposal | Effort |
+|---|---|---|---|---|---|
+| 1 | The Baron, Feyd-Rautha, Rabban and Jamis are placed beside the officers in every era, long after their deaths; nothing takes Mohiam (Wallach IX) or Farok away either | Vladimir Harkonnen, Feyd-Rautha Harkonnen, Gaius Helen Mohiam, Farok | `dune_acts.js` (`ACT_PEOPLE`, `actPeople`), which does not read the era | A last era for each of them. A player whose story still needs one meets a "memory" of him, as Jamis already is after the Amtal | M |
+| 2 | No sietch changes its naib | Naib, Stilgar, Jamis | nothing in `dune_sietch.js`, `dune_challenge.js` | One usually had to kill the last naib; Stilgar took Sietch Tabr that way. Standing first, then the call before the tribe, then a duel without shield. Living villages are being written on their own branch | L |
+| 3 | Personal shields still work under Leto II | Leto Atreides II | `dune_shield.js`, `dune_quota_engine.js` | The fourth era forbids them: a worn shield raises the suspicion of the Fish Speakers. Written in LIVING_STORY.md, not in the code | S |
+| 4 | The other naibs have no name | Naib | names of sietches and camps, `dune_camps.js` | Ghadhean al-Fali, Rajifiri, Saajid, Tasmin, Bikouros, Hobars and others, one for each sietch | S |
+| 5 | The Amtal gives two rings and no duty | Jamis | `dune_acts.js` (`actAmtal`) | The winner inherits the household: Harah, Kaleff, Orlop, a coffee service. A home in the sietch to feed for some days, then a friend there | M |
+| 6 | The sietch does not share the Water of Life | Water of Life, Sietch | `dune_acts.js` (last act of the Sisterhood), `dune_sietchrooms.js` | After a successful rite the changed water is shared: a night feast in the sietch, a short vision for all who are there | S |
+| 7 | Wensicia is only spoken of, in three texts | Wensicia Corrino | `dune_salusa.js`, chapter of the third era | Meet her at Salusa, then see Farad'n banish her | S |
+| 8 | Edric has a name and few words, no body | Edric, Guild Navigator | `dune_story_d2b.js`, `dune_navigator_model.js` | Show him in his tank of orange gas in the second era: oracles hardly see one another, so whoever stands near him is hidden from Paul | M |
+| 9 | Lady Fenring's warning is one line, without the room | Margot Fenring | mission `c1_house` | A closed wet garden in the Residency of Arrakeen, with her note to find | S |
+| 10 | The Great Spice War is not told: no Beakkal, no Korona, no Zanovar | Great Spice War (expanded books) | `dune_d5x.js` (memories) | One more "memory": spice hoards seized by Sardaukar before the game begins | M |
+
 
 ## Carryall lift: the plan it was built from (#232, done)
 
