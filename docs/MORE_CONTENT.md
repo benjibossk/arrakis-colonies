@@ -1877,3 +1877,24 @@ House, after one game day, or once its author has left the House. `/dune_signet 
 Bene Gesserit rings seal siege orders only, since the Sisterhood has no ranks here.
 
 Test: `tools/test_signet.js`.
+
+## Chusuk and Ecaz (built, never seen in game)
+
+Two people wait at the spaceports: a luthier of Chusuk on Caladan, an envoy of Ecaz on Kaitain. That Chusuk is known for its
+instruments, and that fogwood, the hufuf vine and krimskell fiber come from Ecaz, is from the wiki; both people, their orders,
+the airs and the prices are *Ours*.
+
+- **The baliset.** Wood through a Create workshop, then three strings tuned by ear beside the luthier. Written answers say too
+  low, too high or right, so it can be played without sound. Four orders, then one a day. Each air learned gives a short effect
+  to those who listen, once a day.
+- **The vine.** It climbs a trellis and is harvested, washed and pressed into fiber, for ropes, instrument strings and a snare
+  that tightens when the prey runs. The snare never holds a player, a boss or a peaceful animal.
+- **Fogwood.** A young tree in a box takes one of four shapes from what its keeper does nearby: music, fighting, harvest or
+  building. The finished sculpture can be kept or offered to a House.
+
+Time asked: 40 to 75 minutes (E), never timed.
+
+**Closed by default.** `/dune_chz open|status|close` (operator). Closed: nobody at the spaceports, nothing can be planted, and
+what is already planted stays protected.
+
+Test: `tools/test_chz.js`.
