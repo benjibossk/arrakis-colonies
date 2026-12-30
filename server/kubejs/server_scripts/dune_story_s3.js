@@ -71,14 +71,14 @@ Object.assign(OPS, {
     lose: { aim: { atreides: -2 }, pool: {} },
     ways: {
       openly: [
-        opsStep('sister', 'escort', 'e6_citadel', ['explorer', 'fighter', 'colony'], 6, { from: 'wx_court', people: WX_SISTER, radius: 20, wounded: 3, friends: 1, ambush: 3, troops: [WX_MATRES] }),
+        opsStep('sister', 'escort', 'e6_citadel', ['explorer', 'fighter', 'colony'], 6, { from: 'wx_court', people: WX_SISTER, lead: 'dune.era.who.e6_dortujla', radius: 20, wounded: 3, friends: 1, ambush: 3, troops: [WX_MATRES] }),
         opsStep('dais', 'build', 'e6_citadel', ['builder'], 3, { block: '_slab', count: 12 }),
         opsStep('offer', 'terms', 'e6_citadel', ['colony'], 5, { people: WX_MATRES }),
         opsStep('knife', 'judge', 'e6_citadel', ['explorer', 'colony'], 5, { spread: 24, ambush: 3, troops: [WX_MATRES] })
       ],
       tail: [
         opsStep('officer', 'tail', 'wx_court', ['explorer', 'fighter'], 6, { from: 'e6_citadel', people: WX_MATRES, ambush: 3, troops: M3_THIEVES }),
-        opsStep('sister', 'escort', 'e6_citadel', ['explorer', 'fighter', 'colony'], 6, { from: 'wx_court', people: WX_SISTER, radius: 20, wounded: 3, friends: 1, ambush: 3, troops: [WX_MATRES] }),
+        opsStep('sister', 'escort', 'e6_citadel', ['explorer', 'fighter', 'colony'], 6, { from: 'wx_court', people: WX_SISTER, lead: 'dune.era.who.e6_dortujla', radius: 20, wounded: 3, friends: 1, ambush: 3, troops: [WX_MATRES] }),
         opsStep('dais', 'build', 'e6_citadel', ['builder'], 3, { block: '_wall', count: 12 }),
         opsStep('offer', 'terms', 'e6_citadel', ['colony'], 5, { people: WX_MATRES })
       ]

@@ -560,7 +560,7 @@ One tester has tried all three in game, and two players the Polar Cap; not every
 
 | | Funeral Plain | Southern Ergs | Polar Cap |
 | --- | --- | --- | --- |
-| The rule | Both sides harvest; what shakes the sand calls the worm (crawler, blows, shield, thumper) | No wheels hold; the storm keeps its hour | Esmar Tuek's ice pumps must not be broken |
+| The rule | Both sides harvest; what shakes the sand calls the worm (crawler, blows, shield, thumper) | No wheels hold; the storm keeps its hour | Staban Tuek's ice pumps must not be broken |
 | Plans | The harvest / their crews / the ground | Before / inside / after the storm | Treat with Tuek / draw the guard out / shut the valves |
 | Hidden fact | Drum sand under ours / a fast carryall / theirs on rock | The storm runs early / a great storm / they dig in | Debt inside the ring / a wary guard / charges |
 | What prepares it | Iron sheets, water or muster orders; thumpers | Come by ornithopter or worm, or pay a rider | Solari, muster orders or iron sheets |
@@ -727,7 +727,7 @@ Data in `dune_story_c6.js`; the quota in `dune_quota_engine.js` (rules) and `dun
 - **The desert.** Green land keeps the spice one stage further away. A desert kept in era 3 makes up for it.
 - **When the era ends** every effect reads the era and becomes neutral; the tribute of the present game stood still and goes on from the same day. A new cycle forgets the watch, but never the spice of the reserve, which can be taken back in any era.
 - **Leto on the stage.** No model was made. A closed cart of about fifty plain blocks floats near the lantern in the steps where he is present; he speaks as "a voice from the cart", and Moneo, Hwi Noree and Nayla carry his word. The cart is placed only in the air and taken away with the mission.
-- **Not done from the plan:** no worms left but Leto; no shields and no private atomics; Houses without power and one ruler who sets the orders of the war; the walled Sareer. They would take things from players or change the war for everybody. The Citadel now stands as a place, with a stretch of the wall of the Sareer (`tools/place_booksites.py`, `dune_booksites.js`; not yet seen in game).
+- **Not done from the plan:** no worms left but Leto; no private atomics; shields are only frowned upon (`dune_shield_ban.js`: a Fish Speaker who sees one lit warns first, then the suspicion of the quota goes up by one, once a day for the group, never as far as the hunt; the shield is not taken); Houses without power and one ruler who sets the orders of the war; the walled Sareer. They would take things from players or change the war for everybody. The Citadel now stands as a place, with a stretch of the wall of the Sareer (`tools/place_booksites.py`, `dune_booksites.js`; not yet seen in game).
 
 **Hours (calculated, not measured).** Same method as 6.5.
 
@@ -959,7 +959,7 @@ Two free missions an era again, in `dune_story_q1.js` (eras 1 to 3) and `dune_st
 | 2 | Fighter | `q2_threes` They Walk in Threes | Break the threes; or: Cut the road in the pass |
 | 3 | Explorer | `q3_marks` The Marks of the Thieves | Follow the marks; or: Catch the man who sells nothing |
 | 3 | Fighter | `q3_column` The Night Column | Wait for the column; or: Open the prison |
-| 4 | Explorer | `q4_wood` Eleven Names | Find where they fell; or: Catch the informer |
+| 4 | Explorer | `q4_wood` Ten Names | Find where they fell; or: Catch the informer |
 | 4 | Fighter | `q4_levy` The Borrowed Faces | Lie in wait on the road; or: Face the false guards |
 | 5 | Explorer | `q5_charts` The Blank on the Chart | Walk the blank; or: Catch the one who draws |
 | 5 | Fighter | `q5_hunters` Hunters Hunted | Lie in wait for the hunters; or: Break their circle |

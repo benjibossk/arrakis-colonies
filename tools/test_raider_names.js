@@ -25,7 +25,7 @@ const WRITTEN = [
   // the master in his house and the pupil: NoAI and invulnerable, nobody dies by them
   ['dune_blade_after.js', '${name}', () => []],
   ['dune_champions.js', 'dune.champ.name.${k}', src => Object.keys(table(src, 'dune_champions_engine.js', 'CHAMPIONS')).map(k => 'dune.champ.name.' + k)],
-  ['dune_duel.js', '${k.name}', src => Object.values(table(src, 'dune_duel.js', 'DUELS')).map(d => d.name).concat(added(src))],
+  ['dune_duel.js', '${title}', src => Object.values(table(src, 'dune_duel.js', 'DUELS')).map(d => d.name).concat(added(src))],
   ['dune_imperium.js', 'entity.dune.sardaukar_${m.rank}', src => table(src, 'dune_imperium.js', 'SARDAUKAR_SQUAD').map(m => 'entity.dune.sardaukar_' + m.rank)]
 ]
 // opponents added to DUELS by another script: DUELS[...] = { name: 'a' } or { name: x ? 'a' : 'b' }

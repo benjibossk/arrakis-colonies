@@ -65,7 +65,8 @@ function trialRideEnd(p, st) {
 
 // ---------- talk ----------
 function sietchSays(p, who, text) {
-  p.tell(Text.translate('entity.dune.npc_' + who).color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
+  const name = typeof memKey == 'function' ? memKey(memEra(p.server), who) : 'entity.dune.npc_' + who   // dune_memory.js: the dead
+  p.tell(Text.translate(name).color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
   npcVoice(p, who, text)
 }
 function naibTalk(p) {
