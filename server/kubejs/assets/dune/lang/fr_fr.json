@@ -13654,7 +13654,7 @@
   "dune.vil.v.need": "Besoin du jour : %s x %s.",
   "dune.vil.v.thanks": "C'est reçu, avec nos remerciements. Votre renom ici : %s. Avec votre équipe : %s.",
   "dune.vil.v.defended": "On vous a vu combattre pour %s. Votre renom là-bas : %s.",
-  "dune.vil.v.news": "Nouvelle d'un autre monde : %s dirige désormais %s.",
+  "dune.vil.v.news": "Nouvelle : %s dirige désormais %s.",
   "dune.vil.v.taken": "%s dirige désormais %s à votre place. Votre renom et vos cadeaux restent à vous. Vous pourrez réessayer dans %s jours.",
   "dune.vil.v.share": "La part du jour : %s %s, %s %s.",
   "dune.vil.v.share_first": "Apportez d'abord le besoin du jour.",

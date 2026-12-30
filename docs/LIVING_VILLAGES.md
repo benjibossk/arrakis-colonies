@@ -1,6 +1,6 @@
 # Living villages: towns that know you, and how each House lets you rule one
 
-Status: design. Only the part marked **built** in section 9 exists, and it is closed until it has been seen in game.
+Status: the part marked **built** in section 9 is in the game and open since 31 December 2026. The rest is design.
 Facts come from the local wiki export. **[INV]** marks what we invent because the books say nothing.
 
 ## 1. The idea
