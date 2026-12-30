@@ -20918,7 +20918,7 @@ hash = "71a3bcfe7ae8e942c4aacfb6809edbf00c7234583941be1a1ec78ff7162b1ac4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_battle_engine.js"
-hash = "a974c35ca9c5683b2be65bbc6aa0209262c8f0be72cf62e7f7e529d9693efbcc"
+hash = "9a6e4fedda1c6b4f72feb4b1ee70bf256dbb8a9407610585417d1e53227c295e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_belt.js"
@@ -21226,11 +21226,11 @@ hash = "f605ec59897ac439a01b837d8a558be6901f0671e8ed81730d0e7e6343c2bb0b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall.js"
-hash = "2f87235bd85a79ea5647418e28e1652fce1030e874db57f1663e07f4764491fc"
+hash = "b2903f6a84ba9bd75c90bcb086337375401166fc5936ab141e117791f740c952"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall_engine.js"
-hash = "514d57591c4ef200003b6f97375589c16c07c83a49fffbaf62bdb277dfdfe74b"
+hash = "429e26ab0179da0f4639c8d9329f604c40ccc3d4b9f62b79fe4f1b89ffb72a27"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fence.js"
