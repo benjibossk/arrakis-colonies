@@ -65,17 +65,20 @@ function trialRideEnd(p, st) {
 
 // ---------- talk ----------
 function sietchSays(p, who, text) {
+  const other = typeof vilSpeaker == 'function' ? vilSpeaker(p, who) : null   // dune_villages.js: the naib is not always the naib
   const name = typeof memKey == 'function' ? memKey(memEra(p.server), who) : 'entity.dune.npc_' + who   // dune_memory.js: the dead
-  p.tell(Text.translate(name).color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
+  p.tell((other || Text.translate(name)).color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
   npcVoice(p, who, text)
 }
 function naibTalk(p) {
+  if (typeof vilGreet == 'function') vilGreet(p)   // dune_villages.js: each sietch has its own naib
   const key = p.persistentData.getInt('dune_trial') === 3 ? 'naib_rider' : getRep(p, 'fremen') >= TRIAL_REP ? 'naib_known' : 'naib_stranger'
   sietchSays(p, 'fremen_naib', TR('sietch.' + key))
   if (key != 'naib_stranger') templeTold(p)   // dune_temple.js
   agonyOffer(p)   // dune_agony.js
   if (sietchGuest(p) && getRep(p, 'fremen') >= SIETCH_ROOMS.workshop) dvTellraw(p.server, p, [dvButton('sietch.rooms_button', 'gold', '/dune_sietch rooms')])
   sroomTalk(p)   // dune_sietchrooms.js: the common cistern
+  if (typeof vilTalk == 'function') vilTalk(p)   // dune_villages.js
 }
 function masterTalk(server, p) {
   const state = p.persistentData.getInt('dune_trial'), rep = getRep(p, 'fremen')

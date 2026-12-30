@@ -11,6 +11,9 @@ const DUELS = {
   jamis: { name: 'entity.dune.npc_jamis', color: 'gold', look: 'pnj/jamis', blade: 'dune:lame_crys', hp: 36, hit: 4, armor: 4, bare: true },
   slave: { name: 'dune.duel.slave', color: 'green', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 60, hit: 6, armor: 8, bare: true },
   feyd: { name: 'entity.dune.npc_feyd', color: 'red', look: 'pnj/feyd', blade: 'dune:lame_kindjal', hp: 80, hit: 7, armor: 10, bare: true, spur: true },
+  // the naib called out for the sietch (dune_villages.js): to the death, or in the later eras until one yields
+  naib: { name: 'dune.vil.naib', color: 'gold', look: 'fremen/knight', blade: 'dune:lame_crys', hp: 70, hit: 6, armor: 6, bare: true },
+  naib_yield: { name: 'dune.vil.naib', color: 'gold', look: 'fremen/knight', blade: 'dune:lame_crys', hp: 70, hit: 6, armor: 6, bare: true, yields: 0.15 },
   // the waves of the arena (dune_arena.js). drugged: the elacca drug makes him slow and deaf to pain, until half health,
   // where it shows that he was given less than the crowd was told
   pit1: { name: 'dune.duel.pit_slave', color: 'green', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 20, hit: 3, armor: 2, bare: true, count: 2 },
