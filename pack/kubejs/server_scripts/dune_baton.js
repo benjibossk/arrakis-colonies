@@ -5,7 +5,7 @@ const BATON_WAIT = 15                       // ticks: a held button repeats its 
 const BATON_LIST = 8
 const batonMem = { last: {} }
 
-const batonOpen = (s, p, title, buttons) => dvTellraw(s, p, [title].concat(buttons.reduce((out, b) => out.concat([' ', b]), []), typeof pordBaton == 'function' ? pordBaton(p) : [])) // dune_plan_orders.js
+const batonOpen = (s, p, title, buttons) => dvTellraw(s, p, [title].concat(buttons.reduce((out, b) => out.concat([' ', b]), []), typeof pordBaton == 'function' ? pordBaton(p) : [], typeof apuBaton == 'function' ? apuBaton(s) : [])) // dune_plan_orders.js, dune_appuis.js
 // who listens to p: his own groups first, then those without a leader online
 const batonHeard = (s, p, list) => {
   const me = frontId(p), heard = list.filter(q => q.owner == me || !q.owner || !frontOnline(s, q.owner))
@@ -55,4 +55,5 @@ ItemEvents.rightClicked('dune:command_baton', e => {
   const mine = fight ? batonCompanies(s, p, battleMem.run.b) : batonSquads(s, p)
   if (mine.length == 1) { if (fight) batonCompany(s, p, mine[0].id); else batonSquad(s, p, mine[0].id); return }
   if (mine.length) batonOpen(s, p, TO(fight ? 'battle.picks' : 'front.picks'), fight ? batonBattlePicks(s, p, battleMem.run.b) : batonFrontPicks(s, p))
+  else if (typeof apuBaton == 'function' && apuBaton(s).length) batonOpen(s, p, TO('apu.title'), [])   // nobody to lead: the supports alone
 })

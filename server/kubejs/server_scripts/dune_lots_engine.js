@@ -46,6 +46,7 @@ const LOTS = [
   { id: 'sietchfarm', cmd: 'dune_sietchfarm', wave: 1, open: false, when: { colony: 1, mission: 1 }, says: 'desert', doc: 'dune_sietchfarm', f: 'open' },
   { id: 'rockline', cmd: 'dune_rockline', wave: 1, open: false, when: { colony: 1, mission: 3 }, says: 'colony', doc: 'dune_rockline', f: 'open' },
   { id: 'supply', cmd: 'dune_supply', wave: 1, open: false, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_supply', t: 'b' },
+  { id: 'appuis', cmd: 'dune_appuis', wave: 1, open: false, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_appuis', t: 'b' },
   // wave 2: work and danger in the desert
   { id: 'createlife', cmd: 'dune_works', wave: 2, open: false, when: { colony: 1, mission: 2 }, says: 'colony', doc: 'dune_works', f: 'open' },
   { id: 'buriedrig', cmd: 'dune_buriedrig', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_buriedrig', f: 'open' },

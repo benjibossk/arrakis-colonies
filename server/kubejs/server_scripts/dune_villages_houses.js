@@ -7,6 +7,7 @@ const VIL_HOUSES = {
   // the steward of a fishing hamlet: an affair to settle, then the word of the Duke. No fight
   atreides: {
     npc: 'dune_npc_caladan_steward', hand: 'steward', preset: 'caladan_steward', dim: 'dune:caladan', anchor: 'caladan', folk: 'fisher', guard: 'atreides/knight',
+    town: 'town_atreides_caladan_2',   // dune_villages_town.js
     places: ['caladan_hamlet', 'seat_atreides_caladan_1', 'seat_atreides_caladan_2', 'seat_atreides_caladan_3'],
     officer: 'dune_npc_atreides_officer', foes: ['harkonnen', 'corrino'], eras: [1, 3], rep: 'atreides', rumours: 4,
     look: { naib: 'dune:atreides/aristocrat', keeper: 'dune:atreides/aristocrat' },
@@ -14,12 +15,13 @@ const VIL_HOUSES = {
     share: [['minecraft:cooked_cod', 8], ['minecraft:oak_log', 16]], prize: ['dune:solari', 40],
     seats: ['Orsa', 'Tevin', 'Marrec', 'Calder', 'Ysolt', 'Brannoc', 'Penhal', 'Dunmor'],
     heads: ['Aldren', 'Corvane', 'Maelis', 'Tobren', 'Ysane', 'Perrow', 'Lorcan', 'Edrin'], heirs: ['Senna', 'Halvor', 'Brisen', 'Odran'],
-    own: ['naib_of', 'card', 'duty', 'rules', 'price', 'claim_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4', 'won.trust', 'won.retrust']
+    own: ['naib_of', 'card', 'duty', 'rules', 'price', 'no.rest', 'claim_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4', 'won.trust', 'won.retrust']
   },
   // the overseer of a works on Giedi Prime: a quota, a false ledger, then the knife. Asleep once the House has fallen
   harkonnen: {
     npc: 'dune_npc_giedi_overseer', hand: 'overseer', preset: 'giedi_overseer', dim: 'dune:giedi_prime', folk: 'worker', guard: 'harkonnen/knight',
     places: ['giedi_factory', 'seat_harkonnen_giedi_prime_1', 'seat_harkonnen_giedi_prime_2', 'seat_harkonnen_giedi_prime_3'],
+    spots: { giedi_factory: [31, 1, 35] },   // where the structure has no marker: a clear floor of the template, inside the gate
     officer: 'dune_npc_harkonnen_officer', foes: ['atreides', 'fremen'], eras: [1, 1], sleeps: true, rep: 'harkonnen', rumours: 4, champ: 'overseer_champ',
     prey: 'brigands',   // the only kills that count here: nobody is praised for killing the soldiers of the House
     look: { naib: 'dune:harkonnen/aristocrat', keeper: 'dune:harkonnen/mechanist' },
@@ -27,16 +29,16 @@ const VIL_HOUSES = {
     share: [['minecraft:iron_ingot', 8], ['create:andesite_alloy', 8]], prize: ['dune:solari', 40],
     seats: ['Korvash', 'Harn', 'Drevik', 'Ulmok', 'Skarn', 'Vostek', 'Brannik', 'Tolgar'],
     heads: ['Drasko', 'Morvan', 'Veska', 'Gorun', 'Tarkh', 'Ilvek'], heirs: ['Radek', 'Sorva', 'Kelm', 'Yurga'],
-    own: ['naib_of', 'keeper', 'card', 'need', 'duty', 'rules', 'rules_champ', 'price', 'claim_button', 'retake_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4',
+    own: ['naib_of', 'keeper', 'card', 'need', 'duty', 'rules', 'rules_champ', 'price', 'no.rest', 'claim_button', 'retake_button', 'greet.0', 'greet.1', 'greet.2', 'rumour.1', 'rumour.2', 'rumour.3', 'rumour.4',
       'won.yield', 'won.death', 'won.champ', 'witness', 'witness_champ']
   }
 }
 // kind of a place (its structure, or the word for a person placed by hand) -> House
 const VIL_KINDS = {}
-Object.keys(VIL_HOUSES).forEach(h => (VIL_HOUSES[h].places || []).concat([VIL_HOUSES[h].hand]).forEach(kind => { VIL_KINDS[kind] = h }))
-// 1 a village, 2 a town, 3 a capital: the seats of the chiefs (tools/colony_seats.py). 0 for the older places
+Object.keys(VIL_HOUSES).forEach(h => (VIL_HOUSES[h].places || []).concat([VIL_HOUSES[h].hand, VIL_HOUSES[h].town || VIL_HOUSES[h].hand]).forEach(kind => { VIL_KINDS[kind] = h }))
+// 1 a village, 2 a town, 3 a capital: the seats of the chiefs (tools/colony_seats.py) and the real towns. 0 for the older places
 function vilSize(v) {
-  const m = /^seat_.+_([123])$/.exec(vilKind(v))
+  const m = /^(?:seat|town)_.+_([123])$/.exec(vilKind(v))
   return m ? Number(m[1]) : 0
 }
 // said the same way by every House but the Fremen, whose words name the sietch and its naib
@@ -53,14 +55,16 @@ function vilWord(v, key) {
 const vilAwake = (v, era) => !vilLaw(v).sleeps || (era >= vilLaw(v).eras[0] && era <= vilLaw(v).eras[1])
 
 // ---------- the affair of a claimant ----------
-// Kept with their standing: { s: step, o: the chief it was opened against, n: a number that decides the answer }.
+// Kept with their standing: { s: step, o: who led when it was opened (vilHead), n: a number that decides the answer }.
 // It is worth nothing once somebody else leads.
+// Who leads now, a player since such a day or the heir of such a rank: the same player back in the chair is another chief
+const vilHead = v => (v.chief ? v.chief + '@' + v.took : v.turn ? '#' + v.turn : '')
 function vilCase(v, id) {
   const q = v.folk[id] ? v.folk[id].q : null
-  return q && q.o == (v.chief || '') ? q : null
+  return q && q.o == vilHead(v) ? q : null
 }
 function vilOpen(v, id, day) {
-  const q = { s: 'open', o: v.chief || '', n: vilHash(v.k + id + day) }
+  const q = { s: 'open', o: vilHead(v), n: vilHash(v.k + id + day) }
   vilMan(v, id).q = q
   if (v.chief) v.tried = day
   return q
