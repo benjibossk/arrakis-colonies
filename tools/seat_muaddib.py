@@ -129,7 +129,7 @@ def draw(n):
         for x in range(x1, x2 + 1):
             for z in range(1, 6):
                 if x in (x1, x2) or z in (1, 5): p.set(x, 1, z, TRIM if (x + z) % 4 == 0 else FOOT); p.set(x, 2, z, STAIR.replace('_stairs', '_slab') + '[type=bottom,waterlogged=false]')
-                else: p.set(x, 0, z, SOLID); p.set(x, 1, z, WATER); (x * 5 + z * 3) % 7 == 0 and p.set(x, 2, z, M + 'lily_pad')
+                else: p.set(x, 0, z, SOLID); p.set(x, 1, z, WATER)
     for x, z, h in ((3, 3, 6), (41, 3, 6), (17, 3, 5), (27, 3, 5)):
         if abs(x - CX) == 5: p.set(x, 2, z, FOOT); p.set(x, 3, z, LAMP); continue
         for y in range(2, 2 + h): p.set(x, y, z, TRUNK)
