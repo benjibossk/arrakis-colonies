@@ -37,6 +37,7 @@ const CSL_PAGES = {
     ['dune_fieldorders', 'lor.title', 'gold'],
     ['dune_tactics', 'pord.title', 'gold', s => pordOpen(s)],
     ['dune_supply', 'sup.title', 'gold', s => supOn(s)],
+    ['dune_appuis', 'csl.go.appuis', 'gold', s => apuOn(s)],
     ['dune_wargoods', 'wg_title', 'gold']
   ],
   town: [
