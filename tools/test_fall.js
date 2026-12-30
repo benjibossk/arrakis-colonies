@@ -303,6 +303,7 @@ const scenarios = {
     t.api.g.fallStart(t.api.s, p, 'a')
     assert.strictEqual(t.state().run.b.depot.bread, 320)
     assert.strictEqual(t.state().raised, 0)
+    assert.strictEqual(t.state().run.b.raised, 6, 'the men raised are counted, never NaN')
     t.run(2)
     t.api.g.fallJoin(t.api.s, p)
     Object.assign(p, { x: 0, z: -60 })
@@ -313,6 +314,21 @@ const scenarios = {
     t.run(1)
     assert.ok(stock() > had, 'and set down at a post')
     assert.ok(!t.api.g.fallMem.carry['id-ana'])
+  },
+  'a battle saved by 0.1.0 with men raised is read again': () => {
+    const t = world(['ana'])
+    const p = t.people[0]
+    t.open()
+    t.treason()
+    p.items = { 'dune:muster_mercenary': 2 }
+    t.api.g.fallSupply(t.api.s, p)
+    t.api.g.fallStart(t.api.s, p, 'a')
+    const raw = JSON.stringify(t.state()), broken = raw.replace('"raised":6', '"raised":NaN')
+    assert.notStrictEqual(broken, raw)
+    t.api.s.persistentData.putString('dune_fall', broken)
+    assert.strictEqual(t.state().run.b.raised, 0)
+    assert.strictEqual(JSON.stringify(t.state()), raw.replace('"raised":6', '"raised":0'), 'nothing else is lost')
+    t.run(2)
   },
   'the field is not to be dug or built': () => {
     const t = world(['ana'])
@@ -386,6 +402,7 @@ const DEFECTS = [
   ['orders kept after leaving', "    fallLeft(x.run.b, frontId(p))\n", ""],
   ['the base can be dug', "BlockEvents.broken(e => { if (String(e.level.dimension) == FALL_DIM && ", "BlockEvents.broken(e => { if ("],
   ['op command open to all', "root.then(C.literal('clean').requires(op)", "root.then(C.literal('clean')"],
+  ['a broken save is not mended', ".replace(/:NaN\\b/g, ':0')", ''],
   ['crates not taken from the stores', "  x.stock = {}\n  x.raised = 0\n", "  x.raised = 0\n  x.stock = {}\n  b.depot.bread = 120\n"],
   ['TO given to TR', "const fallSide = i => TR('battle.sector.'", "const fallSide = i => TO('battle.sector.'"]
 ]
