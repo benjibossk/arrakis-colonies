@@ -67,6 +67,7 @@ function duelStart(s, p, key, won, at) {
   if (k.bare && BOUCLIER.isOn(p)) return refuse('shield_off')
   if (p.isPassenger()) return refuse('on_foot')
   const mid = at || p, ents = []
+  const dead = typeof memKey != 'function' ? null : Object.keys(MEM_DEAD).find(w => k.name == 'entity.dune.npc_' + w), title = dead ? memKey(memEra(s), dead) : k.name   // dune_memory.js
   for (let i = 0; i < (k.count || 1); i++) {
     // several foes come from different sides
     let turn = i * 2 * Math.PI / (k.count || 1)
@@ -74,7 +75,7 @@ function duelStart(s, p, key, won, at) {
     if (!spot) { ents.forEach(en => en.discard()); return refuse('no_room') }
     let mark = 'duel_' + Math.floor(Math.random() * 1e9)
     s.runCommandSilent(`execute in ${dim} run summon ${DUEL_TYPE} ${spot.x} ${spot.y} ${spot.z} ` +
-    `{CustomName:'{"translate":"${k.name}","color":"${k.color}","bold":true,"insertion":"dune:${k.look}"}',CustomNameVisible:1b,` +
+    `{CustomName:'{"translate":"${title}","color":"${k.color}","bold":true,"insertion":"dune:${k.look}"}',CustomNameVisible:1b,` +
     `Tags:["dune_duel","${DUEL_SESSION}","${mark}"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
     `HandItems:[{id:"${k.blade}",count:1},{}],HandDropChances:[0f,0f],Health:${k.hp}f,` +
     `attributes:[${attribut('minecraft:generic.max_health', k.hp)},${attribut('minecraft:generic.armor', k.armor)},` +
@@ -89,7 +90,7 @@ function duelStart(s, p, key, won, at) {
     x: mid.x, y: mid.y, z: mid.z, last: [p.x, p.y, p.z], won: won }
   ents.forEach(en => foeAim(en, p))
   const bar = duelBar(p)
-  s.runCommandSilent(`bossbar add ${bar} {"translate":"${k.name}","color":"${k.color}"}`)
+  s.runCommandSilent(`bossbar add ${bar} {"translate":"${title}","color":"${k.color}"}`)
   s.runCommandSilent(`bossbar set ${bar} max ${k.hp * ents.length}`)
   s.runCommandSilent(`bossbar set ${bar} value ${k.hp * ents.length}`)
   s.runCommandSilent(`bossbar set ${bar} color ${k.color == 'gold' ? 'yellow' : k.color}`)

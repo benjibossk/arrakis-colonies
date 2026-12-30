@@ -29,6 +29,7 @@ function wkpSukHire(s, p) {
   s.runCommandSilent(`execute in ${p.level.dimension} run summon minecraft:villager ${p.x} ${p.y} ${p.z} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,` +
     `VillagerData:{profession:"minecraft:nitwit",level:5,type:"minecraft:desert"},CustomName:'${JSON.stringify(sukName)}',CustomNameVisible:1b,Tags:["dune_wkp_suk","wkp_${id}","wkpg${gen}"]}`)
   p.tell(TR('wkp.suk.hired').color('green'))
+  if (typeof duneQuestMark == 'function') duneQuestMark(s, p, 'suk')   // dune_quest_marks.js
   p4KitGive(p)   // dune_props4.js
 }
 

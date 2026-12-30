@@ -118,6 +118,18 @@
   "Filtrfrak",
   "Kombinezon odzyskuje wodę z ciała, a bez niego otwarta pustynia zabija za dnia. Przyprawa i dwie nici dają cztery włókna plastikowe, a kaktus daje nić. Pełny kombinezon wymaga 24 włókien. Pierwszy pełny strój otwiera też darmowy przelot twojego Rodu."
  ],
+ "c01/suitfilters": [
+  "Filtry filtrfraka",
+  "Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę (/dune_suit)."
+ ],
+ "c01/desertplants": [
+  "Utrwalić piasek",
+  "Sadź ubogą trawę na piasku, aż grunt stwardnieje, potem kreozot, aż zmieni się w ziemię. W tej ziemi posadź pestkę daktyla i podlej literjonem: wyrośnie palma, która cię nakarmi."
+ ],
+ "c01/cistern": [
+  "Cysterna plemienia",
+  "Porozmawiaj z naibem, otwórz drogę i wlewaj wodę do cysterny pod siczą. Przy 24, 48 i 96 wiadrach otwiera się komnata. Porozmawiaj z naibem, co każda daje."
+ ],
  "c02": "Pierwszy obóz",
  "c02/alloy": [
   "Stop andezytowy",
@@ -138,6 +150,10 @@
  "c02/brass": [
   "Mosiądz",
   "Odblokowuje zaawansowaną automatyzację."
+ ],
+ "c02/suk": [
+  "Lekarz Suk",
+  "Po opłaconym zamówieniu z lecznicy przyjmij ofertę i najmij lekarza przy łóżku za 200 solari. Leczy i usuwa trucizny. Mimo to noś przy sobie wykrywacz trucizn."
  ],
  "c025": "Pierwsza kolonia",
  "c025/camp": [
@@ -205,6 +221,10 @@
  "c04/hook": [
   "Haki Twórcy",
   "Ostateczna próba Fremenów: ujeżdżanie czerwia."
+ ],
+ "c04/spicecoffee": [
+  "Kawa z przyprawą",
+  "Łam ręcznie uschłe krzaki po jagody akarso, uwędź je i wymieszaj z przyprawą w ogrzewanej misie. Pij dla szybkości i wzroku albo podaj gospodarzowi raz dziennie, by zyskać uznanie."
  ],
  "c045": "Danina dla Imperatora",
  "c045/decree": [
@@ -526,6 +546,22 @@
   "Umarli są wodą",
   "Osiem wodnych pierścieni: każdy przypomina o kimś. Pustynia niczego nie oddaje, więc plemię prowadzi rachunek."
  ],
+ "c07/paracompass": [
+  "Parakompas",
+  "Zrób go z kompasu, miedzi, redstone i włókien plastikowych. Wskazuje zakopaną skrytkę na Arrakis. Stań nad nią pod gołym niebem i użyj ponownie."
+ ],
+ "c07/baradye": [
+  "Pistolet baradye",
+  "Zrób go z żelaza, redstone, miedzi i skóry; trzymaj barwnik w drugiej ręce. Strzel w piasek, by wzbić kolorowy pył: inni odczytają ostrzeżenie z daleka."
+ ],
+ "c07/waterbarrier": [
+  "Bariera z wody",
+  "Wykop zamknięty kanał, napełnij go wodą i ustaw przy nim zasilaną pompę mechaniczną. Czerwie stają na brzegu. Wodowskazem sprawdzisz pętlę i znajdziesz wyrwę."
+ ],
+ "c07/shielddecoy": [
+  "Wabik tarczowy",
+  "Połącz tarczę Holtzmana ze sztabką miedzi i żelaza. Zakop go z dala od bazy i odejdź: czerw przyjdzie po niego, nie po ciebie."
+ ],
  "c08": "Obozy wojenne",
  "c08/scout": [
   "Zwiad",
@@ -598,6 +634,10 @@
  "c11/ornithopter": [
   "Ornitopter",
   "Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia. Schemat ornitoptera wkłada się do siatki rzemieślniczej i nie znika."
+ ],
+ "c11/kulon": [
+  "Kulon",
+  "Raz dziennie szef lub łącznik przemytników oferuje kulona za 150 solari. Niesie ładunek i idzie na smyczy. Gdy zwalnia, daj mu literjon."
  ],
  "cf_fremen/subtitle": "Historia: Fremeni. Przyjaciele mogą pomóc.",
  "cf_atreides/subtitle": "Historia: Ród Atreidów. Przyjaciele mogą pomóc.",
@@ -847,12 +887,28 @@
   "Tarcza Domu",
   "Stwórzcie projektor. Przystawcie obracający się wał z Create do jednej ściany i kliknijcie: pole zatrzymuje strzały i pociski w obie strony; powolne ostrza przechodzą. Laser nie może go dotknąć. Na piasku jego szum przyzywa czerwia."
  ],
+ "c03/cutteray": [
+  "Tnący promień",
+  "Zrób go z plastali i precyzyjnego mechanizmu; noś ze sobą kondensatory. Wycina płat skały za jednym razem. W przykucnięciu tylko wygładza ścianę."
+ ],
+ "c03/solido": [
+  "Projektor solido",
+  "Zrób go ze szkła, plastali i precyzyjnego mechanizmu. Obraz żołnierzy odciąga wrogów, dopóki któryś nie podejdzie za blisko."
+ ],
  "c045/arbiter": [
   "Rozjemca",
   "Otwórzcie kantor CHOAM (/dune_choam) i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."
  ],
+ "c045/ixdamper": [
+  "Ixański tłumik",
+  "Zrób go z odłamka ametystu, żelaznych blach i precyzyjnego mechanizmu; wymaga kondensatora. Gdy działa, nikt nie słyszy twoich interesów z przemytnikami i nie ma zasadzki."
+ ],
  "c08/veteran": [
   "Imię wśród ludzi",
   "Wystawcie drużynę (/dune_company) i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. /dune_vet pokazuje waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."
+ ],
+ "c08/seeker": [
+  "Wytropić operatora",
+  "Upadłą igłę Harkonnenów można podnieść jako przechwyconego łowcę-poszukiwacza. Użyj go na Arrakis, mając wykrywacz trucizn, i idź śladem do tego, kto nimi kieruje."
  ]
 }

@@ -21,7 +21,7 @@ One turn every 20 minutes of play. The clock stops when nobody is online: no lan
 | Harkonnen | Buy the throne with spice | Spice of the lands held | The Baron's plan for Feyd-Rautha |
 | Corrino | No House outgrows the throne | Faster while no rival holds more than three lands | Shaddam's fear of Leto |
 | Fremen | Make Arrakis green | Lands held; the greener, the less spice for everybody | Liet-Kynes |
-| Smugglers | Own the trade the Guild does not see | Lands held, and every day of battle | Esmar Tuek, Gurney |
+| Smugglers | Own the trade the Guild does not see | Lands held, and every day of battle | Staban Tuek, Gurney |
 | Bene Gesserit | A sister beside every ruler | Sisters in place; they never hold land nor fight | The breeding program |
 
 ## The last act of a House

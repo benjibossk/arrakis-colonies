@@ -118,6 +118,18 @@
   "Tuta distillante",
   "La tuta ricicla l'acqua del corpo, e senza di essa il deserto aperto uccide di giorno. Spezia e due fili danno quattro fibre plastiche, e il cactus dà filo. Una tuta completa richiede 24 fibre. La prima tuta completa apre anche il passaggio gratuito della tua Casa."
  ],
+ "c01/suitfilters": [
+  "Filtri per tuta distillante",
+  "Costruiscili con fibre plastiche e carbonella, poi usali indossando la tuta completa. Un naib che si fida di te può adattarti la tuta in cambio di spezia (/dune_suit)."
+ ],
+ "c01/desertplants": [
+  "Fermare la sabbia",
+  "Pianta erba povera sulla sabbia finché il suolo si rassoda, poi creosoto finché diventa terra. Su quella terra pianta un nocciolo di dattero e annaffialo con un literjon: una palma che ti nutre."
+ ],
+ "c01/cistern": [
+  "La cisterna della tribù",
+  "Parla con un naib, apri la via e versa acqua nella cisterna sotto il sietch. A 24, 48 e 96 secchi si apre una sala. Riparla col naib per ciò che ciascuna offre."
+ ],
  "c02": "Il primo accampamento",
  "c02/alloy": [
   "Lega di andesite",
@@ -138,6 +150,10 @@
  "c02/brass": [
   "Ottone",
   "Sblocca l'automazione avanzata."
+ ],
+ "c02/suk": [
+  "Il medico Suk",
+  "Dopo un ordine d'infermeria pagato, accetta l'offerta e assumi il medico vicino a un letto, per 200 solari. Cura e toglie i veleni. Tieni comunque un fiutaveleni con te."
  ],
  "c025": "La prima colonia",
  "c025/camp": [
@@ -205,6 +221,10 @@
  "c04/hook": [
   "Gli uncini del Creatore",
   "La prova suprema dei Fremen: cavalcare il verme."
+ ],
+ "c04/spicecoffee": [
+  "Caffè di spezia",
+  "Rompi a mano i cespugli secchi per le bacche di akarso, affumicale e mescolale con spezia in un bacino riscaldato. Bevilo per velocità e vista, o servilo a un ospite una volta al giorno per guadagnarne la stima."
  ],
  "c045": "Il tributo dell'Imperatore",
  "c045/decree": [
@@ -526,6 +546,22 @@
   "I morti sono acqua",
   "Otto anelli d'acqua: ognuno ricorda qualcuno. Il deserto non restituisce nulla, così la tribù tiene il conto."
  ],
+ "c07/paracompass": [
+  "Parabussola",
+  "Costruiscila con bussola, rame, redstone e fibre plastiche. Indica un nascondiglio sepolto su Arrakis. Mettiti sopra a cielo aperto e usala di nuovo."
+ ],
+ "c07/baradye": [
+  "Pistola baradye",
+  "Costruiscila con ferro, redstone, rame e cuoio; tieni una tintura nella mano secondaria. Spara sulla sabbia per sollevare polvere colorata: gli altri leggono il tuo avviso da lontano."
+ ],
+ "c07/waterbarrier": [
+  "Una barriera d'acqua",
+  "Scava un canale chiuso, riempilo d'acqua e collocaci una pompa meccanica alimentata. I vermi si fermano al bordo. Costruisci un indicatore d'acqua per controllare l'anello e trovare falle."
+ ],
+ "c07/shielddecoy": [
+  "Esca a scudo",
+  "Unisci uno scudo Holtzman a un lingotto di rame e uno di ferro. Seppelliscilo lontano dalla base e allontanati: un verme verrà per lui e non per te."
+ ],
  "c08": "Accampamenti di guerra",
  "c08/scout": [
   "Ricognizione",
@@ -598,6 +634,10 @@
  "c11/ornithopter": [
   "L'ornitottero",
   "Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda. Lo schema dell'ornitottero va nella griglia di fabbricazione e resta tuo."
+ ],
+ "c11/kulon": [
+  "Il kulon",
+  "Una volta al giorno, il capo o il contatto dei contrabbandieri offre un kulon per 150 solari. Porta il tuo carico e segue al guinzaglio. Dagli un literjon quando rallenta."
  ],
  "cf_fremen/subtitle": "Storia: Fremen. I tuoi amici possono aiutare.",
  "cf_atreides/subtitle": "Storia: Casa Atreides. I tuoi amici possono aiutare.",
@@ -847,12 +887,28 @@
   "Lo scudo di Casata",
   "Fabbricate il proiettore. Mettete un albero Create in rotazione contro una faccia e cliccatelo: il campo ferma frecce e proiettili, nei due sensi; le lame lente passano. Nessun laser deve toccarlo. Sulla sabbia il suo ronzio chiama il verme."
  ],
+ "c03/cutteray": [
+  "Raggio da taglio",
+  "Costruiscilo con plastacciaio e un meccanismo di precisione; porta dei condensatori. Taglia una sezione di roccia in un colpo. Accovacciato leviga soltanto la parete."
+ ],
+ "c03/solido": [
+  "Proiettore solido",
+  "Costruiscilo con vetro, plastacciaio e un meccanismo di precisione. La sua immagine di soldati attira i nemici lontano da te, finché uno non si avvicina troppo."
+ ],
  "c045/arbiter": [
   "L'arbitro",
   "Aprite il banco della CHOAM (/dune_choam) e premete [Arbitrato]. Prendete sulla sabbia aperta un caso tra due Casate, leggete il registro, studiate il terreno, interrogate la gente e poi giudicate. Un giudizio giusto è pagato, una volta per caso."
  ],
+ "c045/ixdamper": [
+  "Smorzatore ixiano",
+  "Costruiscilo con un frammento di ametista, lastre di ferro e un meccanismo di precisione; richiede un condensatore. Finché ronza, i tuoi affari coi contrabbandieri restano inascoltati e non attirano imboscate."
+ ],
  "c08/veteran": [
   "Un nome tra gli uomini",
   "Arruolate una squadra (/dune_company) e guidatela in una battaglia al fronte fino in fondo. Ciò che un uomo fa davvero laggiù può valergli un nome. /dune_vet mostra i vostri uomini: ascoltate le loro storie e decidete il loro futuro."
+ ],
+ "c08/seeker": [
+  "Risalire all'operatore",
+  "Un ago Harkonnen caduto si può raccogliere come cacciatore-cercatore catturato. Usalo su Arrakis con un fiutaveleni addosso e segui la traccia fino a chi li guida."
  ]
 }

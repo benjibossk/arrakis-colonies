@@ -115,6 +115,9 @@ CH = [
         Q('cactus', [('minecraft:cactus', 16)], [('minecraft:bucket', 1)], ['literjon'], 2, 0),
         Q('windtrap', [('dune:windtrap', 1)], [('create:fluid_tank', 4)], ['cactus'], 4, 0),
         Q('still', [('minecraft:glass_bottle', 8)], [('minecraft:copper_ingot', 8)], ['literjon'], 2, 2),
+        Q('suitfilters', [('dune:wkd_filter', 1)], [('dunemm:plastic_fibers', 4)], ['still'], 2, 4),
+        Q('desertplants', [('dune:wkd_grass', 8)], [('minecraft:bone_meal', 8)], ['windtrap'], 4, 4),
+        Q('cistern', ['custom:minecraft:water_bucket'], [('dune:literjon', 2)], ['windtrap'], 6, 4, icon='minecraft:water_bucket'),
         Q('suit', [('dunemm:stillsuit_helmet', 1), ('dunemm:stillsuit_chestplate', 1),
                    ('dunemm:stillsuit_leggings', 1), ('dunemm:stillsuit_boots', 1)],
           [('dune:literjon', 2)], ['windtrap', 'still'], 6, 1),
@@ -124,6 +127,7 @@ CH = [
         Q('press', [('create:mechanical_press', 1)], [('create:shaft', 16)], ['alloy'], 2, 0),
         Q('pump', [('create:mechanical_pump', 1), ('create:fluid_tank', 2)], [('create:fluid_pipe', 16)], ['press'], 4, 0),
         Q('farm', [('dunemm:farmsand', 16)], [('minecraft:wheat_seeds', 16)], ['pump'], 6, 0),
+        Q('suk', ['custom:minecraft:golden_apple'], [('minecraft:golden_apple', 2)], ['press'], 2, 2, icon='minecraft:golden_apple'),
         Q('brass', [('create:brass_ingot', 16)], [('create:electron_tube', 4)], ['press'], 4, 2),
     ]),
     # Completed by dune_first_colony.js, which reads the state of the colony
@@ -142,6 +146,8 @@ CH = [
         Q('plasteel', [('dunemm:plasteel_ingot', 8)], [('dune:plasteel_sheet', 4)], ['iron'], 2, 0),
         Q('armor', [('dunemm:plasteel_chestplate', 1)], [('dunemm:plasteel_sword', 1)], ['plasteel'], 4, -1),
         Q('projector', [('dune:house_shield', 1)], [('dune:plasteel_sheet', 4)], ['shield'], 6, 1),
+        Q('cutteray', [('dune:cutteray', 1)], [('createaddition:capacitor', 2)], ['plasteel'], 4, 3),
+        Q('solido', [('dune:solido', 1)], [('minecraft:redstone', 16)], ['plasteel'], 2, 3),
         Q('shield', [('dune:holtzman_shield', 1)], [('dune_worms:thumper', 1)], ['plasteel'], 4, 1),
     ]),
     ('c04', 'dunemm:spice', [
@@ -149,6 +155,7 @@ CH = [
         Q('spice', [('dunemm:spice', 32)], [('dunemm:spiced_ration', 8)], ['thumper'], 2, 0),
         Q('fuel', [('dunemm:spice_fuel', 8)], [('dunemm:spice_lamp', 4)], ['spice'], 4, -1),
         Q('teeth', [('dunemm:wormteeth', 1)], [('dune:maker_hook', 2)], ['spice'], 4, 1),
+        Q('spicecoffee', [('dune:spice_coffee', 1)], [('dunemm:spice', 8)], ['spice'], 2, 2),
         Q('hook', [('dune:maker_hook', 2)], [('dunemm:spice_block', 4)], ['teeth'], 6, 1),
     ]),
     ('c045', 'dunemm:emperor_assignment', [
@@ -157,6 +164,7 @@ CH = [
         Q('s_harv', [('dunemm:spice', 128)], [('dune:schematic_harvester', 1)], ['c04/hook'], 2, 1, consume=1, repeat=1),
         Q('s_carry', [('dunemm:spice_block', 16)], [('dune:schematic_carryall', 1)], ['c04/hook'], 4, 1, consume=1, repeat=1),
         Q('arbiter', ['custom:minecraft:lectern'], [('dune:solari', 16)], ['c04/spice'], 0, 2, icon='minecraft:lectern'),
+        Q('ixdamper', [('dune:ix_damper', 1)], [('createaddition:capacitor', 2)], ['arbiter'], 2, 3),
         # Asks for what the deliveries give, not for the deliveries: they are repeatable (see unstable)
         Q('quota1', [('dune:schematic_ornithopter', 1), ('dune:schematic_harvester', 1), ('dune:schematic_carryall', 1),
                      ('dunemm:emperor_assignment', 1)],
@@ -283,6 +291,10 @@ CH = [
         Q('d_brush', [('minecraft:packed_ice', 16)], [('dunemm:spiced_ration', 8)], ['d_eye'], 2, 0),
         Q('d_neck', [('dunemm:spice_lamp', 8)], [('dune:holtzman_shield', 1)], ['d_brush'], 4, 0),
         Q('d_boss', ['custom:dunemm:crysknife'], [('dunemm:spice_block', 4), ('dune:solari', 32)], ['d_neck'], 6, 0, icon='dunemm:crysknife'),
+        Q('paracompass', [('dune:wkd_paracompass', 1)], [('minecraft:torch', 16)], ['d_eye'], 0, 2),
+        Q('baradye', [('dune:baradye_pistol', 1)], [('minecraft:orange_dye', 16)], ['d_eye'], 2, 2),
+        Q('waterbarrier', [('dune:water_gauge', 1)], [('create:fluid_pipe', 16)], ['d_eye'], 4, 2),
+        Q('shielddecoy', [('dune:shield_decoy', 1)], [('minecraft:copper_ingot', 16)], ['c03/shield'], 6, 2),
         Q('d_relic', [('dune:water_ring', 8)], [('dunemm:spice', 64), ('dune:solari', 32)], ['d_boss'], 8, 0),
     ]),
     ('c08', 'minecraft:spyglass', [
@@ -292,6 +304,7 @@ CH = [
         Q('front', ['custom:dune:command_baton'], [('dune:solari', 32)], OATHS, 6, 0, any_dep=1, icon='dune:command_baton'),
         Q('veteran', ['custom:dune:command_baton'], [('dune:literjon', 1), ('dunemm:spiced_ration', 8)], ['front'], 8, 0,
           icon='dune:command_baton'),
+        Q('seeker', [('dune:seeker_captured', 1)], [('dunemm:spiced_ration', 8)], ['scout'], 0, 2),
         Q('envoys', ['custom:dune:solari'], [('dune:literjon', 2), ('dune:solari', 16)], ['clear'], 4, 0, icon='dune:solari'),
     ]),
     ('c09', 'minecraft:compass', [
@@ -306,6 +319,7 @@ CH = [
         Q('rubber', [('minecraft:dried_kelp_block', 4)], [('create:precision_mechanism', 1)], ['c03/plasteel'], 0, 0),
         Q('sandbike', [('dune_vehicles:sandbike', 1)], [('minecraft:coal', 16), ('dunemm:spiced_ration', 8)], ['rubber'], 2, 0),
         Q('buggy', [('dune_vehicles:buggy', 1)], [('minecraft:coal', 32), ('dune:literjon', 2)], ['sandbike'], 4, -1),
+        Q('kulon', ['custom:minecraft:lead'], [('dune:literjon', 1)], ['c04/spice'], 0, 2, icon='minecraft:lead'),
         Q('ornithopter', [('dune_vehicles:ornithopter', 1)], [('dunemm:spice', 16), ('dune:solari', 32)], ['sandbike'], 4, 1),
     ]),
     ('c10', 'dunemm:spice_block', [

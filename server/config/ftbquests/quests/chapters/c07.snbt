@@ -61,6 +61,54 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["6968BE64830C5B6D"]
+			id: "226406C55AA5D548"
+			rewards: [
+				{ count: 16, id: "0FB3DEC0D7E819D6", item: { count: 1, id: "minecraft:torch" }, type: "item" }
+			]
+			tasks: [
+				{ id: "2EAE9814EBCA944F", item: { count: 1, id: "dune:wkd_paracompass" }, type: "item" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6968BE64830C5B6D"]
+			id: "6A7CBCDB798DC923"
+			rewards: [
+				{ count: 16, id: "39B478BBB486DF13", item: { count: 1, id: "minecraft:orange_dye" }, type: "item" }
+			]
+			tasks: [
+				{ id: "0E2071C011784B0D", item: { count: 1, id: "dune:baradye_pistol" }, type: "item" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6968BE64830C5B6D"]
+			id: "6BC0EEB45574AAF4"
+			rewards: [
+				{ count: 16, id: "6E8FDADB4FC80ABB", item: { count: 1, id: "create:fluid_pipe" }, type: "item" }
+			]
+			tasks: [
+				{ id: "3A1BCE304183077E", item: { count: 1, id: "dune:water_gauge" }, type: "item" }
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1C571F1A6C925D18"]
+			id: "0DC8D985D07DDBD4"
+			rewards: [
+				{ count: 16, id: "431858A95BC93301", item: { count: 1, id: "minecraft:copper_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ id: "119DCFBA9107EFD9", item: { count: 1, id: "dune:shield_decoy" }, type: "item" }
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
 			dependencies: ["31D8F4ED2DC1FAFE"]
 			id: "7F8E70B9B8C389CE"
 			rewards: [

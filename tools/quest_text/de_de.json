@@ -118,6 +118,18 @@
   "Destillanzug",
   "Der Anzug bereitet das Körperwasser wieder auf, und ohne ihn tötet die offene Wüste bei Tag. Spice und zwei Fäden ergeben vier Plastikfasern, und Kakteen ergeben Fäden. Ein ganzer Anzug braucht 24 Fasern. Der erste vollständige Anzug öffnet auch die freie Passage deines Hauses."
  ],
+ "c01/suitfilters": [
+  "Destillanzug-Filter",
+  "Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an (/dune_suit)."
+ ],
+ "c01/desertplants": [
+  "Den Sand halten",
+  "Pflanze Armengras auf Sand, bis der Boden fest wird, dann Kreosot darauf, bis er zu Erde wird. Setze auf diese Erde einen Dattelkern und gieße ihn mit einem Literjon: eine Palme, die dich nährt."
+ ],
+ "c01/cistern": [
+  "Die Zisterne des Stammes",
+  "Sprich mit einem Naib, öffne den Weg und gieße Wasser in die Zisterne unter dem Sietch. Bei 24, 48 und 96 Eimern öffnet sich ein Raum. Sprich erneut mit dem Naib über sein Angebot."
+ ],
  "c02": "Das erste Lager",
  "c02/alloy": [
   "Andesitlegierung",
@@ -138,6 +150,10 @@
  "c02/brass": [
   "Messing",
   "Schaltet fortgeschrittene Automatisierung frei."
+ ],
+ "c02/suk": [
+  "Der Suk-Arzt",
+  "Nach einem bezahlten Krankenstationsauftrag nimm das Angebot an und heuere den Arzt nahe einem Bett für 200 Solari an. Er heilt und entfernt Gifte. Trage dennoch einen Giftschnüffler bei dir."
  ],
  "c025": "Die erste Kolonie",
  "c025/camp": [
@@ -205,6 +221,10 @@
  "c04/hook": [
   "Die Maker-Haken",
   "Die höchste Prüfung der Fremen: den Wurm reiten."
+ ],
+ "c04/spicecoffee": [
+  "Gewürzkaffee",
+  "Brich tote Büsche von Hand für Akarso-Beeren, räuchere sie und mische sie im beheizten Becken mit Gewürz. Trink ihn für Tempo und Sicht, oder reiche ihn einem Gastgeber einmal am Tag für mehr Ansehen."
  ],
  "c045": "Der Tribut des Imperators",
  "c045/decree": [
@@ -526,6 +546,22 @@
   "Die Toten sind Wasser",
   "Acht Wasserringe: Jeder erinnert an jemanden. Die Wüste gibt nichts zurück, also zählt der Stamm mit."
  ],
+ "c07/paracompass": [
+  "Parakompass",
+  "Stelle ihn aus Kompass, Kupfer, Redstone und Plastikfasern her. Er weist auf ein vergrabenes Versteck auf Arrakis. Stell dich unter freiem Himmel darauf und nutze ihn erneut."
+ ],
+ "c07/baradye": [
+  "Baradye-Pistole",
+  "Stelle sie aus Eisen, Redstone, Kupfer und Leder her; halte Farbstoff in der Zweithand. Schieße auf Sand, um farbigen Staub aufzuwirbeln: andere lesen deine Warnung von weitem."
+ ],
+ "c07/waterbarrier": [
+  "Eine Wasserbarriere",
+  "Grabe einen geschlossenen Kanal, fülle ihn mit Wasser und setze eine angetriebene Pumpe daran. Würmer halten am Rand. Mit dem Wasserpegel prüfst du den Ring und findest ein Leck."
+ ],
+ "c07/shielddecoy": [
+  "Schildköder",
+  "Verbinde einen Holtzman-Schild mit einem Kupfer- und einem Eisenbarren. Vergrabe ihn fern deiner Basis und geh weg: ein Wurm holt ihn statt dich."
+ ],
  "c08": "Kriegslager",
  "c08/scout": [
   "Aufklärung",
@@ -598,6 +634,10 @@
  "c11/ornithopter": [
   "Der Ornithopter",
   "Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde. Der Ornithopter-Bauplan kommt ins Handwerksfeld und bleibt erhalten."
+ ],
+ "c11/kulon": [
+  "Der Kulon",
+  "Einmal am Tag bietet der Schmugglerchef oder Kontaktmann einen Kulon für 150 Solari an. Er trägt deine Last und folgt an der Leine. Gib ihm einen Literjon, wenn er langsam wird."
  ],
  "cf_fremen/subtitle": "Geschichte: Fremen. Deine Freunde dürfen helfen.",
  "cf_atreides/subtitle": "Geschichte: Haus Atreides. Deine Freunde dürfen helfen.",
@@ -847,12 +887,28 @@
   "Der Hausschild",
   "Stellt den Projektor her. Setzt eine drehende Create-Welle an eine Seite und klickt ihn an: Das Feld stoppt Pfeile und Granaten, in beide Richtungen; langsame Klingen kommen durch. Kein Lasgun darf ihn treffen. Auf Sand ruft sein Summen den Wurm."
  ],
+ "c03/cutteray": [
+  "Schneidstrahler",
+  "Stelle ihn aus Plaststahl und einem Präzisionsmechanismus her; nimm Kondensatoren mit. Er schneidet ein ganzes Felsstück auf einmal. Geduckt glättet er nur die Wand."
+ ],
+ "c03/solido": [
+  "Solido-Projektor",
+  "Stelle ihn aus Glas, Plaststahl und einem Präzisionsmechanismus her. Sein Bild von Soldaten lockt Feinde fort, bis einer zu nahe kommt."
+ ],
  "c045/arbiter": [
   "Der Schiedsrichter",
   "Öffnet den CHOAM-Schalter (/dune_choam) und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."
  ],
+ "c045/ixdamper": [
+  "Ixianischer Dämpfer",
+  "Stelle ihn aus Amethystscherbe, Eisenblechen und Präzisionsmechanismus her; er braucht einen Kondensator. Solange er summt, hört niemand deine Geschäfte mit den Schmugglern, und es folgt kein Hinterhalt."
+ ],
  "c08/veteran": [
   "Ein Name unter den Männern",
   "Hebt einen Trupp aus (/dune_company) und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. /dune_vet zeigt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."
+ ],
+ "c08/seeker": [
+  "Den Lenker aufspüren",
+  "Eine gefallene Harkonnen-Nadel lässt sich als erbeuteter Jäger-Sucher aufheben. Nutze ihn auf Arrakis mit einem Giftschnüffler im Gepäck und folge der Spur zu seinem Lenker."
  ]
 }

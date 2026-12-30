@@ -77,6 +77,18 @@
 			y: 2.0d
 		}
 		{
+			dependencies: ["7408232F611588FB"]
+			id: "521D4AA9BFD4CB0A"
+			rewards: [
+				{ count: 2, id: "5CF016AC021FF28D", item: { count: 1, id: "createaddition:capacitor" }, type: "item" }
+			]
+			tasks: [
+				{ id: "63BF78B38860DB96", item: { count: 1, id: "dune:ix_damper" }, type: "item" }
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
 			dependencies: ["7D1570970CDE3302"]
 			id: "3F7644FB24B56E86"
 			rewards: [

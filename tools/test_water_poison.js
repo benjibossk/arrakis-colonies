@@ -7,12 +7,12 @@ const read = f => fs.readFileSync(path.join(dir, f), 'utf8')
 function world() {
   const w = { day: 3, time: 1000, told: [], run: [], rites: 0, called: 0, rep: [], offered: [], on: {}, near: true }
   const tr = key => ({ key: key, color() { return this } })
-  const server = { overworld: () => ({ dayTime: () => w.day * 24000 + 6000 }), runCommandSilent: c => w.run.push(c), players: null }
+  const server = { overworld: () => ({ dayTime: () => w.day * 24000 + 6000 }), runCommandSilent: c => w.run.push(c), players: null, scheduleInTicks: () => 0 }
   const event = name => new Proxy({}, { get: (t, k) => (id, fn) => { if (typeof id == 'function') return; w.on[name + ' ' + k + ' ' + id] = fn } })
   const g = vm.createContext({
     TR: tr, TJ: () => '', ItemEvents: event('item'), BlockEvents: event('block'), ServerEvents: { tick() {}, commandRegistry() {} },
     actAgonies: {}, actAgonyBegin: () => w.rites++, wormRiders: {}, onSand: () => true, wormSand: () => undefined,
-    getFaction: p => p.faction, smugNear: () => w.near, dvTellraw: (s, p, parts) => w.offered.push(parts[0]), dvButton: key => key,
+    getFaction: p => p.faction, eraLoad: () => ({ era: 1 }), smugNear: () => w.near, dvTellraw: (s, p, parts) => w.offered.push(parts[0]), dvButton: key => key,
     dvCount: (p, id) => p.inv[id] || 0, dvTake: (p, id, n) => { p.inv[id] -= n }, addRep: (p, n) => w.rep.push(n), soundAt() {}, musicMoment() {}
   })
   vm.runInContext(read('dune_water_poison.js') + read('dune_agony.js') + ';this.g = { agonyOffer, agonyFeast, wpOffers, wpMayDraw, wpDrawn, WP }', g)

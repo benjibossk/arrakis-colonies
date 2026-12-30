@@ -63,6 +63,8 @@
 	quest.0D2DD25D966F7080.title: "The Golden Lion Throne"
 	quest.0D6B95299309870D.quest_desc: ["Unlocks advanced automation."]
 	quest.0D6B95299309870D.title: "Brass"
+	quest.0DC8D985D07DDBD4.quest_desc: ["Combine a Holtzman shield with a copper and an iron ingot. Bury it in the sand far from your base and walk away: a worm comes for it instead of you."]
+	quest.0DC8D985D07DDBD4.title: "Shield Lure"
 	quest.0EA1515E4F7708DF.quest_desc: ["Pick an enemy camp, defeat its guard and captain, then loot it. The quest completes when the captain falls."]
 	quest.0EA1515E4F7708DF.title: "Break a Camp"
 	quest.0F7BF1D797C09909.quest_desc: ["Rain, sea and green cliffs: the home the Atreides left. The Guild's terminal there gives the way: enter one of its buildings."]
@@ -127,8 +129,12 @@
 	quest.20EDC41CD8F85DAF.title: "Feyd-Rautha's Trophy"
 	quest.22318B66A6B61D20.quest_desc: ["Supreme aim: spice that no throne controls. Help the Smugglers reach 100 points of influence in the war."]
 	quest.22318B66A6B61D20.title: "Everyone Buys From Us"
+	quest.226406C55AA5D548.quest_desc: ["Craft it from a compass, copper, redstone and plastic fibres. It points to a buried cache on Arrakis. Stand on it under open sky and use it again."]
+	quest.226406C55AA5D548.title: "Paracompass"
 	quest.22A5BE318EFC4AD5.quest_desc: ["A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."]
 	quest.22A5BE318EFC4AD5.title: "The Night Arrakeen Fell"
+	quest.22CC688D023A7C10.quest_desc: ["Craft it with plasteel and a precision mechanism; carry charged capacitors. It cuts a slab of rock at once. Crouch to smooth the wall instead."]
+	quest.22CC688D023A7C10.title: "Cutteray"
 	quest.22D0E7757C13A35C.quest_desc: ["The Fremen call Glossu Rabban « Mudir Nahya », the Demon Ruler. The Baron lets him be hated: the worse the nephew, the sweeter the one who will replace him. Meanwhile, extort the spice, all of it."]
 	quest.22D0E7757C13A35C.title: "Rabban, the Beast"
 	quest.23D0C1DE685A4008.quest_desc: ["Yield above all: the harvester never stops, even when the worm arrives."]
@@ -169,6 +175,10 @@
 	quest.3000D969C4183DD9.title: "The Stolen Spice"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spend a whole night together in the deep desert, without walls. The quest ends by itself at dawn, if everyone online in the team stayed out there, awake and alive."]
 	quest.31D8F4ED2DC1FAFE.title: "A Night in the Open"
+	quest.326EEB76C73FF311.quest_desc: ["Plant poverty grass on sand until the ground turns firm, then creosote on it until it turns to earth. On that earth, plant a date stone and water it with a literjon: a palm that feeds you."]
+	quest.326EEB76C73FF311.title: "Holding the Sand"
+	quest.336EB58839D85DE3.quest_desc: ["Speak to a naib, open the way, and pour water into the cistern below the sietch. At 24, 48 and 96 buckets a new room opens. Speak to the naib again for what each one offers."]
+	quest.336EB58839D85DE3.title: "The Tribe's Cistern"
 	quest.33DB1A10198DB701.quest_desc: ["Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."]
 	quest.33DB1A10198DB701.title: "The Navigator's Spice"
 	quest.341A8F633D394AB8.quest_desc: ["Your faction's story is told. Gather the whole team at base and check this off together."]
@@ -177,10 +187,14 @@
 	quest.348B242C56F9003D.title: "No Atreides Left"
 	quest.35335908BEAF13D9.quest_desc: ["Difficulty: 1 of 5, easy", "Advantages: a sword; caravans from the Fremen, the Smugglers and the Bene Gesserit", "Handicaps: the Harkonnen and the Emperor attack you", "Your House: a windtrap and bread at the start; you bear the heat a little better", "For whom: a first game, alone or in a group", "", "Duke Leto received Arrakis from the Emperor: a poisoned gift. With Thufir Hawat, Gurney Halleck and Duncan Idaho, hold Arrakeen and win the trust of the Fremen."]
 	quest.35335908BEAF13D9.title: "Oath: House Atreides"
+	quest.358A1FB07496C401.quest_desc: ["After a paid infirmary order, accept the offer and hire the doctor near a bed, for 200 solari. The doctor heals and removes poisons. Keep a poison snooper with you all the same."]
+	quest.358A1FB07496C401.title: "The Suk Doctor"
 	quest.368A167CC8FAEC64.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
 	quest.368A167CC8FAEC64.title: "A Trusted Hand"
 	quest.3777A45EDA08D365.quest_desc: ["Duncan had lived among the Fremen and won their respect. He died holding a door against the Sardaukar: nineteen of them fell before he did. Keep his promise of friendship: offer water to the Fremen."]
 	quest.3777A45EDA08D365.title: "The Promise of Duncan Idaho"
+	quest.38AB19DD87B66731.quest_desc: ["A Harkonnen needle that falls can be picked up as a captured hunter-seeker. Use it on Arrakis while carrying a poison snooper: follow the trail to the one who guides them."]
+	quest.38AB19DD87B66731.title: "Trace the Operator"
 	quest.39CF562036BCF985.quest_desc: ["Supreme aim: a Sister in every court, and the Kwisatz Haderach under her guidance. Help the Sisterhood reach 100 points of influence in the war."]
 	quest.39CF562036BCF985.title: "The Hand Behind Every Throne"
 	quest.3AC9CBD833F8F361.quest_desc: ["The Sisterhood forgets nothing. Build a small archive with a lectern and shelves."]
@@ -207,6 +221,8 @@
 	quest.4090B42DAB67E5A2.title: "Intergalactic Export"
 	quest.4106348254AC6E83.quest_desc: ["The suit recycles the body's water, and without it the open desert kills by day. Spice and two strings make four plastic fibers, and cactus makes string. A full suit takes 24 fibers. The first full suit also opens the free passage of your House."]
 	quest.4106348254AC6E83.title: "Stillsuit"
+	quest.42488B4EF7C3B2A5.quest_desc: ["Break dead bushes by hand for akarso berries, smoke them, then mix with spice in a heated basin. Drink it for speed and sight, or serve it to a host once a day to be better regarded."]
+	quest.42488B4EF7C3B2A5.title: "Spice Coffee"
 	quest.425BB8760A4BAAF3.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
 	quest.425BB8760A4BAAF3.title: "A Trusted Hand"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus and dead bush make dried kelp, and kelp blocks make tyres. Bring four to the workshop and the smith adds a precision mechanism."]
@@ -223,6 +239,8 @@
 	quest.46C23584AD4D3127.title: "Oath: House Corrino"
 	quest.4758DDA3355E1CB9.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
 	quest.4758DDA3355E1CB9.title: "First Order"
+	quest.480D0AA4B438102E.quest_desc: ["Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice (/dune_suit)."]
+	quest.480D0AA4B438102E.title: "Stillsuit Filters"
 	quest.4AA5E6285201C4B0.quest_desc: ["Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield."]
 	quest.4AA5E6285201C4B0.title: "The Arena of Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["The worm follows vibrations. A thumper draws it away from you."]
@@ -261,6 +279,8 @@
 	quest.51A2472A4034B7E4.title: "The Ornithopter"
 	quest.51F87DD7698FA7A6.quest_desc: ["The world of the Bene Gesserit: mud flats, dark cliffs, a cold sky. The Guild terminal there points to the Mother School. The Sisters let visitors in."]
 	quest.51F87DD7698FA7A6.title: "Wallach IX"
+	quest.521D4AA9BFD4CB0A.quest_desc: ["Craft it with an amethyst shard, iron sheets and a precision mechanism; it needs a capacitor. While it hums, deals with the smugglers go unheard and draw no ambush."]
+	quest.521D4AA9BFD4CB0A.title: "Ixian Damper"
 	quest.5221E0609FC927F2.quest_desc: ["Unlocks smart propellers and the physics assembler. Apply the schematic with a Create deployer on a propeller or a precision mechanism: the schematic is not consumed. Smugglers sell it to those they trust (reputation 25)."]
 	quest.5221E0609FC927F2.title: "Schematic: Ornithopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Show the captains a full purse. They only follow someone who can pay."]
@@ -269,6 +289,8 @@
 	quest.523846F6787FE0E2.title: "Supply Camp"
 	quest.524461CDE1B45518.quest_desc: ["They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."]
 	quest.524461CDE1B45518.title: "Gurney Halleck's Lessons"
+	quest.524E1C29CD830618.quest_desc: ["Craft it with glass, plasteel and a precision mechanism. Its image of soldiers draws enemies away from you, until one of them comes too close."]
+	quest.524E1C29CD830618.title: "Solido Projector"
 	quest.52EC49A887FDB1B3.quest_desc: ["Six powers fight for Arrakis: Fremen, Atreides, Harkonnen, Corrino, Smugglers and Bene Gesserit. You chose yours on the banner screen when you first arrived. That was your oath, and it opened your story.", "Atreides, Harkonnen, Corrino and Bene Gesserit first see their home world; Fremen and Smugglers start on Arrakis. These pages recall what each House brings.", "There is nothing to tick here. An oath is final: ticking another House is refused."]
 	quest.52EC49A887FDB1B3.title: "Six Paths"
 	quest.534BE495F6FD660B.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
@@ -293,6 +315,8 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.5B3D085C40627C77.quest_desc: ["Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."]
 	quest.5B3D085C40627C77.title: "The Emperor's Friend"
+	quest.5E11622046C85FDD.quest_desc: ["Once a day, the smuggler chief or contact offers a kulon for 150 solari. It carries your load and follows on a lead. Give it a literjon when it slows."]
+	quest.5E11622046C85FDD.title: "The Kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
 	quest.5EC0F7929B428790.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
@@ -325,10 +349,14 @@
 	quest.6A05E5321C3EEB75.title: "Contract: Water for the Sietch"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam stands behind the throne of Shaddam IV and hears every lie told before it. Return to Kaitain through the spaceport and report what Arrakis hides."]
 	quest.6A6B31FE0A4075C8.title: "The Truthsayer"
+	quest.6A7CBCDB798DC923.quest_desc: ["Craft it from iron, redstone, copper and leather; hold a dye in your off hand. Shoot at sand to raise coloured dust: others read your warning from far away."]
+	quest.6A7CBCDB798DC923.title: "Baradye Pistol"
 	quest.6B54F8183AA8A2CA.quest_desc: ["Unlocks the cutting wheel and the drill bearing (deployer on a drill or a mechanical bearing). Capturing a harvester also gives it."]
 	quest.6B54F8183AA8A2CA.title: "Schematic: Harvester"
 	quest.6BA6F925F3DA7668.quest_desc: ["Set up the team's first chest. This is your base: store water, iron and spice here and build around it."]
 	quest.6BA6F925F3DA7668.title: "The First Cache"
+	quest.6BC0EEB45574AAF4.quest_desc: ["Dig a closed canal, fill it with water and set a powered mechanical pump on it. Worms stop at its edge. Craft a water gauge to check the loop and find a breach."]
+	quest.6BC0EEB45574AAF4.title: "A Barrier of Water"
 	quest.6BE17DC831B78417.quest_desc: ["Repeatable. Spice out, Solari in, no questions."]
 	quest.6BE17DC831B78417.title: "Contract: Night Run"
 	quest.6CDE29D3B9723201.quest_desc: ["Far below, old ice survives. Kynes would have given anything for it: bring some up."]

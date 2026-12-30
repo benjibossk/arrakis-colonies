@@ -245,7 +245,8 @@ const opsHands = (job, calm) => job && (job.indexOf('pnj/') == 0 || (calm && job
 // height of the soldiers who are not of the common size
 const OPS_SIZE = { facedancer: .92, tleilaxu: .84 }
 // to: where the order leads, its own place without it. troop "<entity>@<job>": the same soldier in the dress of a wanderer (tools/errants_dune.py)
-function opsSummon(s, run, troop, side, at, order, tags, to) {
+// who: the key of a name of his own, above the head
+function opsSummon(s, run, troop, side, at, order, tags, to, who) {
   let x = Math.floor(at.x + Math.random() * 9 - 4), z = Math.floor(at.z + Math.random() * 9 - 4)
   let y = opsHigh(s, at, x, z)
   if (typeof stpBeside == 'function') {
@@ -263,7 +264,7 @@ function opsSummon(s, run, troop, side, at, order, tags, to) {
     z = spot[2]
   }
   let px = to ? Math.floor(to.x) : x, pz = to ? Math.floor(to.z) : z, py = to ? opsHigh(s, at, px, pz) : y
-  let kind = troop.split('@'), look = opsLook(kind[1]) + opsHands(kind[1], tags.indexOf('dop_hurt') >= 0)
+  let kind = troop.split('@'), look = (who ? `,CustomNameVisible:1b,CustomName:'${opsDressed(who, kind[1])}'` : opsLook(kind[1])) + opsHands(kind[1], tags.indexOf('dop_hurt') >= 0)
   if (OPS_SIZE[kind[1]]) look += `,attributes:[{id:"minecraft:generic.scale",base:${OPS_SIZE[kind[1]]}d}]`
   let all = ['dop', OPS_SESSION, opsRunTag(run)].concat(tags)
   opsCmd(s, at.dim, `summon dune_creatures:${kind[0]} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"${order}",DunePost:[I;${px},${py},${pz}],PersistenceRequired:1b${look}}`)
@@ -387,7 +388,11 @@ const opsOrigin = step => step.from || 'cave'
 function opsWounded(s, run, step) {
   let at = run.places.hurt || run.places[opsOrigin(step)]
   if (!opsLoaded(s, at)) return
-  for (let i = run.lost; i < step.wounded; i++) opsSummon(s, run, step.people || 'atreides_trooper', 'ours', at, 'hold', ['dop_hurt'])
+  // step.lead: the first of them has a name. The step is lost with that one, so the lead is always among those called again
+  for (let i = run.lost; i < step.wounded; i++) {
+    let lead = i == run.lost && step.lead ? step.lead : null
+    opsSummon(s, run, step.people || 'atreides_trooper', 'ours', at, 'hold', lead ? ['dop_hurt', 'dop_lead'] : ['dop_hurt'], null, lead)
+  }
   if (!opsSoldiers(s, at.dim, 'dop_friend').length) for (let i = 0; i < (step.friends || 0); i++) opsSummon(s, run, 'fremen_warrior', 'ours', at, 'hold', ['dop_friend'])
   s.runCommandSilent(`effect give @e[tag=dop_hurt] minecraft:slowness infinite 0 true`)
   opsMem.ready.hurt = true
@@ -465,7 +470,20 @@ function opsEscort(s, run, players) {
   players.filter(p => String(p.level.dimension) == dim).forEach(p => {
     followHelp(s, p, column.filter(en => followGap(p, en) <= 40 && !players.some(q => q != p && opsFar(q, { dim: dim, x: en.x, z: en.z }) < opsFar(p, { dim: dim, x: en.x, z: en.z }))), foes)
   })
-  hurt.forEach(en => { if (Math.hypot(en.x - goal.x, en.z - goal.z) <= step.radius) arrived++ })
+  const inside = en => Math.hypot(en.x - goal.x, en.z - goal.z) <= step.radius
+  hurt.forEach(en => { if (inside(en)) arrived++ })
+  // the others do not arrive in the place of the lead
+  if (step.lead && hurt.length) {
+    let leads = hurt.filter(en => en.getTags().contains('dop_lead') == true)
+    if (!leads.some(inside)) arrived = 0
+    leads.slice(1).forEach(en => en.discard())
+    // left behind on ground that is not loaded: called again beside the others after half a minute, never waited for in vain
+    opsMem.leadGone = leads.length ? 0 : (opsMem.leadGone || 0) + 1
+    if (opsMem.leadGone >= 30) {
+      opsMem.leadGone = 0
+      opsSummon(s, run, step.people, 'ours', { dim: dim, x: Math.floor(hurt[0].x), z: Math.floor(hurt[0].z) }, 'hold', ['dop_hurt', 'dop_lead'], null, step.lead)
+    }
+  }
   if (!hurt.length) return arrived
   let first = hurt[0]
   run.places.hurt = { dim: dim, x: Math.floor(first.x), z: Math.floor(first.z) }
@@ -555,6 +573,7 @@ function opsDetail(p, run) {
   if (step.kind == 'calm') p.tell(TR('op.calm.rule', Item.of(step.item).getHoverName(), String(run.spawned || !step.guards ? Math.max(0, run.spawned - run.dead - run.calm) : opsGuards(step, run.n, 'standard'))).color('gray'))
   if (step.limit) p.tell(TR('op.limit', opsTime(opsLeft(run))).color('red'))
   if (step.kind == 'escort') p.tell(TR(step.people ? 'op.people' : 'op.wounded', String(opsWoundedAlive(run)), String(opsWoundedNeed(step))).color('gray'))
+  if (step.kind == 'escort' && step.lead) p.tell(TR('op.lead', TR(step.lead)).color('yellow'))
   if (typeof m3Detail == 'function') m3Detail(p, run) // dune_ops_acts.js
   if (run.lor) lorDetail(p, run) // dune_landorders.js
 }
@@ -888,6 +907,12 @@ EntityEvents.death(e => {
   }
   else if (tags.contains('dop_hurt') && opsLeads(run)) {
     run.lost++
+    let lead = opsNow(run).lead
+    if (lead && tags.contains('dop_lead')) {
+      s.tell(TR('op.lead_down', TR(lead)).color('red'))
+      opsLose(s, data, true)
+      return
+    }
     s.tell(TR(opsNow(run).people ? 'op.people_down' : 'op.wounded_down').color('red'))
     if (opsEscortLost(run)) { opsLose(s, data, true); return }
   } else return

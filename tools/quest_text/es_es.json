@@ -118,6 +118,18 @@
   "Destiltraje",
   "El traje recicla el agua del cuerpo, y sin él el desierto abierto mata de día. Especia y dos hilos dan cuatro fibras plásticas, y el cactus da hilo. Un traje completo requiere 24 fibras. El primer traje completo abre también el pasaje gratis de tu Casa."
  ],
+ "c01/suitfilters": [
+  "Filtros de destiltraje",
+  "Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de especia (/dune_suit)."
+ ],
+ "c01/desertplants": [
+  "Sujetar la arena",
+  "Planta hierba pobre en la arena hasta que el suelo se afirme, luego creosota hasta que se vuelva tierra. En esa tierra planta un hueso de dátil y riégalo con un literjon: una palmera que te alimenta."
+ ],
+ "c01/cistern": [
+  "La cisterna de la tribu",
+  "Habla con un naib, abre el camino y vierte agua en la cisterna bajo el sietch. Con 24, 48 y 96 cubos se abre una sala. Vuelve a hablar con el naib para ver lo que ofrece."
+ ],
  "c02": "El primer campamento",
  "c02/alloy": [
   "Aleación de andesita",
@@ -138,6 +150,10 @@
  "c02/brass": [
   "Latón",
   "Desbloquea la automatización avanzada."
+ ],
+ "c02/suk": [
+  "El médico Suk",
+  "Tras un encargo de enfermería pagado, acepta la oferta y contrata al médico junto a una cama por 200 solaris. Cura y quita venenos. Aun así, lleva un detector de venenos."
  ],
  "c025": "La primera colonia",
  "c025/camp": [
@@ -205,6 +221,10 @@
  "c04/hook": [
   "Los ganchos de hacedor",
   "La prueba fremen definitiva: montar el gusano."
+ ],
+ "c04/spicecoffee": [
+  "Café de especia",
+  "Rompe arbustos secos a mano para obtener bayas de akarso, ahúmalas y mézclalas con especia en una cuba caliente. Bébelo para ganar rapidez y visión, o sírvelo a un anfitrión una vez al día para ganar su estima."
  ],
  "c045": "El tributo del Emperador",
  "c045/decree": [
@@ -526,6 +546,22 @@
   "Los muertos son agua",
   "Ocho anillos de agua: cada uno recuerda a alguien. El desierto no devuelve nada, así que la tribu lleva la cuenta."
  ],
+ "c07/paracompass": [
+  "Parabrújula",
+  "Fabrícala con una brújula, cobre, redstone y fibras plásticas. Señala un alijo enterrado en Arrakis. Ponte encima a cielo abierto y úsala otra vez."
+ ],
+ "c07/baradye": [
+  "Pistola baradye",
+  "Fabrícala con hierro, redstone, cobre y cuero; lleva un tinte en la otra mano. Dispara a la arena para alzar polvo de color: los demás leen tu aviso desde lejos."
+ ],
+ "c07/waterbarrier": [
+  "Una barrera de agua",
+  "Cava un canal cerrado, llénalo de agua y coloca una bomba mecánica con energía. Los gusanos se detienen en el borde. Fabrica un medidor de agua para revisar el anillo y hallar brechas."
+ ],
+ "c07/shielddecoy": [
+  "Señuelo de escudo",
+  "Combina un escudo Holtzman con un lingote de cobre y uno de hierro. Entiérralo lejos de tu base y aléjate: un gusano irá a por él y no a por ti."
+ ],
  "c08": "Campamentos de guerra",
  "c08/scout": [
   "Exploración",
@@ -598,6 +634,10 @@
  "c11/ornithopter": [
   "El ornitóptero",
   "Cuero e hilo dan una membrana de ala. Saltar sube, correr baja. Vuela sobre Arrakis, nunca entre mundos: para eso está la Cofradía. El esquema del ornitóptero va en la cuadrícula de fabricación y no se gasta."
+ ],
+ "c11/kulon": [
+  "El kulon",
+  "Una vez al día, el jefe o el contacto de los contrabandistas ofrece un kulon por 150 solaris. Lleva tu carga y sigue con rienda. Dale un literjon cuando vaya lento."
  ],
  "cf_fremen/subtitle": "Historia: Fremen. Tus amigos pueden ayudar.",
  "cf_atreides/subtitle": "Historia: Casa Atreides. Tus amigos pueden ayudar.",
@@ -847,12 +887,28 @@
   "El escudo de la Casa",
   "Fabricad el proyector. Poned un eje de Create girando contra una cara y haced clic en él: el campo detiene flechas y proyectiles, en ambos sentidos; las hojas lentas pasan. Que ningún fusil láser lo toque. Sobre la arena, su zumbido llama al gusano."
  ],
+ "c03/cutteray": [
+  "Cortarrayos",
+  "Fabrícalo con plastiacero y un mecanismo de precisión; lleva condensadores. Corta un paño de roca de una vez. Agachado solo alisa la pared."
+ ],
+ "c03/solido": [
+  "Proyector sólido",
+  "Fabrícalo con vidrio, plastiacero y un mecanismo de precisión. Su imagen de soldados atrae a los enemigos lejos de ti, hasta que uno se acerque demasiado."
+ ],
  "c045/arbiter": [
   "El árbitro",
   "Abrid el mostrador de la CHOAM (/dune_choam) y pulsad [Arbitraje]. Aceptad en arena abierta un caso entre dos Casas, leed el registro, examinad el terreno, preguntad a la gente y dictad sentencia. Un fallo acertado se paga, una vez por caso."
  ],
+ "c045/ixdamper": [
+  "Amortiguador ixiano",
+  "Fabrícalo con un fragmento de amatista, chapas de hierro y un mecanismo de precisión; necesita un condensador. Mientras funciona, nadie oye tus tratos con los contrabandistas y no hay emboscada."
+ ],
  "c08/veteran": [
   "Un nombre entre los hombres",
   "Reclutad una escuadra (/dune_company) y dirigidla en una batalla del frente hasta el final. Lo que un hombre hace allí de verdad puede darle un nombre. /dune_vet muestra vuestros hombres: escuchad su historia y decidid qué será de ellos."
+ ],
+ "c08/seeker": [
+  "Rastrear al operador",
+  "Una aguja Harkonnen caída puede recogerse como cazador-buscador capturado. Úsalo en Arrakis llevando un detector de venenos y sigue el rastro hasta quien los guía."
  ]
 }

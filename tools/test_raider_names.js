@@ -25,7 +25,7 @@ const WRITTEN = [
   // the master in his house and the pupil: NoAI and invulnerable, nobody dies by them
   ['dune_blade_after.js', '${name}', () => []],
   ['dune_champions.js', 'dune.champ.name.${k}', src => Object.keys(table(src, 'dune_champions_engine.js', 'CHAMPIONS')).map(k => 'dune.champ.name.' + k)],
-  ['dune_duel.js', '${k.name}', src => Object.values(table(src, 'dune_duel.js', 'DUELS')).map(d => d.name).concat(added(src))],
+  ['dune_duel.js', '${title}', src => Object.values(table(src, 'dune_duel.js', 'DUELS')).map(d => d.name).concat(added(src))],
   ['dune_imperium.js', 'entity.dune.sardaukar_${m.rank}', src => table(src, 'dune_imperium.js', 'SARDAUKAR_SQUAD').map(m => 'entity.dune.sardaukar_' + m.rank)]
 ]
 // opponents added to DUELS by another script: DUELS[...] = { name: 'a' } or { name: x ? 'a' : 'b' }
@@ -39,7 +39,7 @@ const added = src => {
   return out
 }
 // where a raider is called, and how many times in each script
-const PLACES = { 'dune_blade.js': 1, 'dune_blade_after.js': 1, 'dune_ixian.js': 1, 'dune_jihad.js': 1, 'dune_ixian_sources.js': 1, 'dune_network.js': 1, 'dune_network_after.js': 1, 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_freight.js': 1, 'dune_imperium.js': 1, 'dune_industry.js': 1, 'dune_lostsietch.js': 1, 'dune_salusa.js': 1, 'dune_sea.js': 1, 'dune_dig_rivals.js': 1 }
+const PLACES = { 'dune_rockline.js': 1, 'dune_blade.js': 1, 'dune_blade_after.js': 1, 'dune_ixian.js': 1, 'dune_jihad.js': 1, 'dune_ixian_sources.js': 1, 'dune_network.js': 1, 'dune_network_after.js': 1, 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_freight.js': 1, 'dune_imperium.js': 1, 'dune_industry.js': 1, 'dune_lostsietch.js': 1, 'dune_salusa.js': 1, 'dune_sea.js': 1, 'dune_dig_rivals.js': 1, 'dune_createlife.js': 1 }
 // a call: the body written out, or any top-level constant of any script which holds a MineColonies body (or DUEL_TYPE)
 const raider = src => {
   const consts = ['DUEL_TYPE']

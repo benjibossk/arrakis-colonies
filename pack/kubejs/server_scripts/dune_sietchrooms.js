@@ -209,6 +209,7 @@ function sroomTankUse(server, p, block) {
   sroomPour(st, SROOM.bucket)
   soundAt(p.level, block.x, block.y, block.z, 'minecraft:item.bucket.empty', 'block', 1, 1)
   p.tell(TR('str.poured', sroomBuckets(st), SROOM.cap).color('aqua'))
+  if (typeof duneQuestMark == 'function') duneQuestMark(server, p, 'cistern')   // dune_quest_marks.js
   sroomAfter(server, st)
   return true
 }
@@ -231,6 +232,7 @@ function sroomTalk(p) {
   const site = naib && sroomSiteAt(st, naib.x, naib.z)
   if (site) p.tell(TR('str.already', site.x, site.y, site.z).color('gray'))
   else dvTellraw(server, p, [dvButton('str.dig_button', 'gold', '/dune_cistern dig')])
+  if (typeof sfRow == 'function') sfRow(server, p)   // dune_sietchfarm.js
   if (st.decided >= st.opened) return
   p.tell(TR('str.ask').color('gold'))
   const n = st.decided

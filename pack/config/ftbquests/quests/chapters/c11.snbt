@@ -48,6 +48,19 @@
 			y: -1.0d
 		}
 		{
+			dependencies: ["794853A4E5854B35"]
+			icon: { count: 1, id: "minecraft:lead" }
+			id: "5E11622046C85FDD"
+			rewards: [
+				{ id: "2BCEA9FB1D8902BA", item: { count: 1, id: "dune:literjon" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:lead" }, id: "3F29E7281F428402", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
 			dependencies: ["0AEDCF96C0EEF774"]
 			id: "51A2472A4034B7E4"
 			rewards: [
