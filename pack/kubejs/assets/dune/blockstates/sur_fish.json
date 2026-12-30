@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"dune:block/sur_fish"},"facing=east":{"model":"dune:block/sur_fish","y":90},"facing=south":{"model":"dune:block/sur_fish","y":180},"facing=west":{"model":"dune:block/sur_fish","y":270}}}
