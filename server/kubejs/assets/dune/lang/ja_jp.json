@@ -947,6 +947,7 @@
   "dune.temple.refused": "棺は暗いままだ。この場所は、あなたが誰に仕えているかを知っている。",
   "dune.temple.where": "砂漠の神殿：x %s、z %s。聖廟は瞑想の間の下にある。",
   "dune.camp.veterans": "古参兵の街区。家々が通りに覆いかぶさり、戦から戻った者たちが日陰に暮らしている。",
+  "dune.camp.oath_field": "誓いの原。戦から戻った兵たちが旗の下、杯を持つ座像の足元で見張りに立つ。",
   "dune.camp.terraformer": "テラフォーマー。アラキスの大気から水を集め、砂の上に雨を降らせる。その下で、カインズの夢はもう緑に芽吹いている。",
   "dune.temple.veterans": "古参兵の街区: x %s, z %s。戦から戻った者たちが住んでいる。ファロークを訪ねよ。",
   "dune.farok.stranger": "わしの戸は、部族に知られた者には開いている。おまえはまだ違う。安らかに去れ。わしの水には触れるな。",
@@ -13326,5 +13327,8 @@
   "dune.flm.full": "そりは満杯です。",
   "dune.flm.sled_taken": "そりを回収しました。",
   "dune.flm.switched_on": "残り火の熊手を有効にしました。",
-  "dune.flm.switched_off": "残り火の熊手を無効にしました。"
+  "dune.flm.switched_off": "残り火の熊手を無効にしました。",
+  "item.dune.schematic_suspscarab": "設計図：サスペンサー・スカラベ",
+  "dune.scarab.on": "サスペンサー・スカラベ：密輸業者が設計図を売り始めた。",
+  "dune.scarab.off": "サスペンサー・スカラベ：設計図の販売は終了した。"
 }

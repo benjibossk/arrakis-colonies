@@ -31,6 +31,7 @@ final class VehicleSound extends AbstractTickableSoundInstance {
             case GROUNDCAR -> SoundEvents.MINECART_RIDING;
             case ROYAL_CART -> SoundEvents.BEACON_AMBIENT;
             case SUSPENSOR_SLED -> SoundEvents.BEACON_AMBIENT;
+            case SUSPENSOR_SCARAB -> SoundEvents.BEACON_AMBIENT;
         };
     }
 

@@ -45,6 +45,9 @@ ServerEvents.recipes(e => {
     // the suspensor sled, held up by a Holtzman field: its plan (dune_sled.js) stays in the grid
     planned('dune:suspensor_sled_vehicle', 'dune_vehicles:suspensor_sled', 'suspsled', ['PGP', 'HZH', 'CEC'],
       { P: 'dune:plasteel_sheet', G: 'dune:glowglobe', H: 'dune:holtzman_shield', E: 'create:precision_mechanism', C: 'create:cogwheel' })
+    // the suspensor scarab, the noble House's closed car: its plan (dune_scarab.js) stays in the grid
+    planned('dune:suspensor_scarab_vehicle', 'dune_vehicles:suspensor_scarab', 'suspscarab', ['PGP', 'AHA', 'LZE'],
+      { P: 'dune:plasteel_sheet', G: 'minecraft:glass', A: 'minecraft:gold_ingot', H: 'dune:holtzman_shield', L: 'dune:glowglobe', E: 'create:precision_mechanism' })
   }
   // block-built ships (mods-src/dune-ships): a kit unfolds into the ship; the shield is its Holtzman lift
   if (Platform.isLoaded('dune_ships')) {

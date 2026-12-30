@@ -22,6 +22,7 @@ S = [  # name, template, biomes, adaptation
     ('alia_temple', 'alia_temple', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('imperial_keep', 'imperial_keep', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('veterans_district', 'veterans_district', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
+    ('oath_field', 'oath_field', ['salt_flats', 'erg', 'deep_desert', 'shield_wall'], 'beard_box'),
     ('terraformer', 'terraformer', ['erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('guild_house', 'guild_house', ['shield_wall', 'erg', 'salt_flats'], 'beard_box'),
     ('fremen_ruins', 'fremen_ruins', ['erg', 'deep_desert'], 'none'),   # brings its own rock, dug into the sand
@@ -68,7 +69,10 @@ SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one s
 SEAT_RISE = 14
 SEATS = {k: (d, salt, {'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, **more}, (46, SEAT_RISE, -64))
          for k, d, salt, more in (('arrakeen', 12, 51004, {}), ('carthag', 28, 51011, {'arrakeen': 16}))}
-CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8}
+# Oath Field, one per world as the seats: it stays clear of them, none of them looks back at it. 12 chunks: two 96 wide
+# places turned away from each other cannot touch. Rise 10: all 24 seeds of the site probe still find level ground.
+SEATS['oath_field'] = (16, 51101, {k: 12 for k in ('arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district')}, (46, 10, -64))
+CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, 'oath_field': 8}
 SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_ruins': 7, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
 # name: ({structure: weight}, spacing, separation, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y) of flat dry ground). Never let two sets avoid each other.
@@ -123,6 +127,7 @@ FOOTPRINT = {
     'alia_temple': (89, 93, 0, 0, 88, 92),
     'imperial_keep': (86, 96, 0, 0, 85, 95),
     'veterans_district': (67, 84, 0, 0, 66, 83),
+    'oath_field': (93, 96, 0, 0, 92, 95),
 }
 # The Cursed Pyramid of Cataclysm stands on the same sands. The five seats are in its own avoid tag; every other place of Arrakis
 # avoids it instead: the tag may not name a set that avoids the pyramid, or the two would ask each other forever.

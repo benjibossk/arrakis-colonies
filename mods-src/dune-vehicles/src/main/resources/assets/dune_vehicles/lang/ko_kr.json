@@ -22,5 +22,7 @@
  "entity.dune_vehicles.groundcar": "지상차",
  "entity.dune_vehicles.royal_cart": "왕의 수레",
  "item.dune_vehicles.suspensor_sled": "서스펜서 썰매",
- "entity.dune_vehicles.suspensor_sled": "서스펜서 썰매"
+ "entity.dune_vehicles.suspensor_sled": "서스펜서 썰매",
+ "item.dune_vehicles.suspensor_scarab": "서스펜서 스카라베",
+ "entity.dune_vehicles.suspensor_scarab": "서스펜서 스카라베"
 }

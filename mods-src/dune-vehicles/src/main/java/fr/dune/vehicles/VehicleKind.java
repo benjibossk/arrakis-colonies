@@ -21,6 +21,10 @@ public enum VehicleKind {
             new Vec3(-0.5, 1.25, 0.75), new Vec3(0.5, 1.25, 0.75),
             new Vec3(-0.5, 1.25, -0.375), new Vec3(0.5, 1.25, -0.375),
             new Vec3(-0.5, 1.25, -1.5), new Vec3(0.5, 1.25, -1.5)),
+    /** Closed four-seater held up by suspensors, the car of a noble House: all seated behind smoked glass. */
+    SUSPENSOR_SCARAB("suspensor_scarab", 2.75F, 2.5F, 45F, ScarabRules.SPEED, ScarabRules.ROAD_SPEED, 3.5F, 0F, 5,
+            new Vec3(-0.5, 0.75, 0.375), new Vec3(0.5, 0.75, 0.375),
+            new Vec3(-0.5, 0.75, -0.625), new Vec3(0.5, 0.75, -0.625)),
     /** Prop of the story: empty, not an item, never driven. The quest script places and removes it. */
     ROYAL_CART("royal_cart", 2.6F, 2.5F, 20F, 0F, 0F, 0F, 0F, 0);
 
@@ -60,6 +64,11 @@ public enum VehicleKind {
     /** Held up by suspensors: riders stand, it crosses water and labours uphill. */
     public boolean floats() {
         return this == SUSPENSOR_SLED;
+    }
+
+    /** Model parts that shine at full light, from a second texture. */
+    public boolean lit() {
+        return this == SUSPENSOR_SLED || this == SUSPENSOR_SCARAB;
     }
 
     /** Scenery of a mission: no item, no rider, no damage, no physics. */

@@ -13326,5 +13326,9 @@
   "dune.flm.full": "Der Schlitten ist voll.",
   "dune.flm.sled_taken": "Schlitten aufgenommen.",
   "dune.flm.switched_on": "Glutrechen freigegeben.",
-  "dune.flm.switched_off": "Glutrechen gesperrt."
+  "dune.flm.switched_off": "Glutrechen gesperrt.",
+  "dune.camp.oath_field": "Das Feld der Schwüre. Heimgekehrte Soldaten wachen unter den Bannern, zu Füßen der sitzenden Gestalt und ihrer Schale.",
+  "item.dune.schematic_suspscarab": "Bauplan: Suspensorkäfer",
+  "dune.scarab.on": "Suspensorkäfer: Die Schmuggler verkaufen nun seinen Bauplan.",
+  "dune.scarab.off": "Suspensorkäfer: Sein Bauplan wird nicht mehr verkauft."
 }

@@ -947,6 +947,7 @@
   "dune.temple.refused": "Gablota pozostaje ciemna. To miejsce wie, komu służysz.",
   "dune.temple.where": "Świątynia pustyni: x %s, z %s. Sanktuarium leży pod salą medytacji.",
   "dune.camp.veterans": "Dzielnica weteranów. Domy pochylają się nad ulicą, a ci, którzy wrócili z wojny, żyją w cieniu.",
+  "dune.camp.oath_field": "Pole Przysiąg. Żołnierze, którzy wrócili z wojny, czuwają pod sztandarami u stóp siedzącej postaci z czarą.",
   "dune.camp.terraformer": "Terraformer. Czerpie wodę z powietrza Arrakis i zrasza nią piasek. Pod nim marzenie Kynesa już się zieleni.",
   "dune.temple.veterans": "Dzielnica weteranów: x %s, z %s. Mieszkają tam ci, którzy wrócili z wojny. Pytaj o Faroka.",
   "dune.farok.stranger": "Moje drzwi są otwarte dla tych, których znają plemiona. Ty jeszcze do nich nie należysz. Idź w pokoju i zostaw moją wodę tam, gdzie stoi.",
@@ -13326,5 +13327,8 @@
   "dune.flm.full": "Sanie są pełne.",
   "dune.flm.sled_taken": "Sanie zabrane.",
   "dune.flm.switched_on": "Żarowe grabie włączone.",
-  "dune.flm.switched_off": "Żarowe grabie wyłączone."
+  "dune.flm.switched_off": "Żarowe grabie wyłączone.",
+  "item.dune.schematic_suspscarab": "Schemat: skarabeusz na dryfach",
+  "dune.scarab.on": "Skarabeusz na dryfach: przemytnicy sprzedają już jego schemat.",
+  "dune.scarab.off": "Skarabeusz na dryfach: jego schemat nie jest już sprzedawany."
 }

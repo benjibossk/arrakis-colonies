@@ -947,6 +947,7 @@
   "dune.temple.refused": "함은 어두운 채로 있다. 이곳은 당신이 누구를 섬기는지 안다.",
   "dune.temple.where": "사막의 신전: x %s, z %s. 성소는 명상실 아래에 있다.",
   "dune.camp.veterans": "참전 용사의 거리. 집들이 길 위로 기울고, 전쟁에서 돌아온 이들이 그늘에서 살아간다.",
+  "dune.camp.oath_field": "맹세의 광장. 전쟁에서 돌아온 병사들이 깃발 아래, 잔을 든 좌상 발치에서 파수를 선다.",
   "dune.camp.terraformer": "테라포머. 아라키스의 공기에서 물을 모아 모래 위에 비로 뿌린다. 그 아래에서 카인즈의 꿈은 이미 푸르다.",
   "dune.temple.veterans": "참전 용사의 거리: x %s, z %s. 전쟁에서 돌아온 이들이 그곳에 산다. 파로크를 찾아라.",
   "dune.farok.stranger": "내 문은 부족들이 아는 이에게 열려 있다. 너는 아직 아니다. 평안히 가라. 내 물은 그대로 두고.",
@@ -13326,5 +13327,8 @@
   "dune.flm.full": "썰매가 가득 찼습니다.",
   "dune.flm.sled_taken": "썰매를 회수했습니다.",
   "dune.flm.switched_on": "잉걸 갈퀴를 열었습니다.",
-  "dune.flm.switched_off": "잉걸 갈퀴를 닫았습니다."
+  "dune.flm.switched_off": "잉걸 갈퀴를 닫았습니다.",
+  "item.dune.schematic_suspscarab": "설계도: 서스펜서 스카라베",
+  "dune.scarab.on": "서스펜서 스카라베: 밀수업자들이 이제 설계도를 판다.",
+  "dune.scarab.off": "서스펜서 스카라베: 설계도는 더 이상 팔지 않는다."
 }

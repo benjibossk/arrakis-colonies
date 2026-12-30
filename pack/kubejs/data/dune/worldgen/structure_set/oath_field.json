@@ -1,0 +1,48 @@
+{
+ "structures": [
+  {
+   "structure": "dune:oath_field",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 16,
+  "salt": 51101,
+  "clear_of": [
+   {
+    "set": "dune:arrakeen",
+    "chunks": 12
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 12
+   },
+   {
+    "set": "dune:alia_temple",
+    "chunks": 12
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 12
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 12
+   }
+  ],
+  "ground": {
+   "radius": 46,
+   "max_rise": 10,
+   "min_y": -64,
+   "footprint": {
+    "width": 93,
+    "depth": 96,
+    "x1": 0,
+    "z1": 0,
+    "x2": 92,
+    "z2": 95
+   }
+  }
+ }
+}

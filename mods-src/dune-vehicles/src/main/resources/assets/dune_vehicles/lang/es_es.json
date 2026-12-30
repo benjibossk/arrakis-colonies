@@ -22,5 +22,7 @@
  "entity.dune_vehicles.groundcar": "Coche terrestre",
  "entity.dune_vehicles.royal_cart": "Carro real",
  "item.dune_vehicles.suspensor_sled": "Trineo de suspensores",
- "entity.dune_vehicles.suspensor_sled": "Trineo de suspensores"
+ "entity.dune_vehicles.suspensor_sled": "Trineo de suspensores",
+ "item.dune_vehicles.suspensor_scarab": "Escarabajo de suspensores",
+ "entity.dune_vehicles.suspensor_scarab": "Escarabajo de suspensores"
 }

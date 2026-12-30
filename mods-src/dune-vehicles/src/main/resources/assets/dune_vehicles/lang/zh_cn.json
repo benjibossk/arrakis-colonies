@@ -22,5 +22,7 @@
  "entity.dune_vehicles.groundcar": "地面车",
  "entity.dune_vehicles.royal_cart": "皇家御车",
  "item.dune_vehicles.suspensor_sled": "悬浮器滑橇",
- "entity.dune_vehicles.suspensor_sled": "悬浮器滑橇"
+ "entity.dune_vehicles.suspensor_sled": "悬浮器滑橇",
+ "item.dune_vehicles.suspensor_scarab": "悬浮器圣甲虫",
+ "entity.dune_vehicles.suspensor_scarab": "悬浮器圣甲虫"
 }

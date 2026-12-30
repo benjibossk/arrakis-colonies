@@ -13326,5 +13326,9 @@
   "dune.flm.full": "El trineo está lleno.",
   "dune.flm.sled_taken": "Trineo recogido.",
   "dune.flm.switched_on": "Rastrillo de ascuas abierto.",
-  "dune.flm.switched_off": "Rastrillo de ascuas cerrado."
+  "dune.flm.switched_off": "Rastrillo de ascuas cerrado.",
+  "dune.camp.oath_field": "El Campo de los Juramentos. Soldados vueltos de la guerra velan bajo los estandartes, a los pies de la figura sentada y su copa.",
+  "item.dune.schematic_suspscarab": "Esquema: escarabajo de suspensores",
+  "dune.scarab.on": "Escarabajo de suspensores: los contrabandistas ya venden su esquema.",
+  "dune.scarab.off": "Escarabajo de suspensores: su esquema ya no se vende."
 }

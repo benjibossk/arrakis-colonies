@@ -190,7 +190,7 @@ const battleOnField = (site, x, z) => {
   return u >= -10 && u <= 185 && Math.abs(v) <= 80
 }
 const battleHit = (s, at, radius, amount, spare) => frontRun(s, `execute as @e[x=${at.x},y=${at.y},z=${at.z},distance=..${radius},` +
-  `type=!minecraft:item,type=!dune_vehicles:sandbike,type=!dune_vehicles:buggy,type=!dune_vehicles:ornithopter,type=!dune_vehicles:groundcar,type=!dune_vehicles:suspensor_sled,type=!dune_vehicles:royal_cart] at @s ` +
+  `type=!minecraft:item,type=!dune_vehicles:sandbike,type=!dune_vehicles:buggy,type=!dune_vehicles:ornithopter,type=!dune_vehicles:groundcar,type=!dune_vehicles:suspensor_sled,type=!dune_vehicles:suspensor_scarab,type=!dune_vehicles:royal_cart] at @s ` +
   `unless entity @s[tag=${spare || 'dune_battle_boss'}] run damage @s ${amount} minecraft:explosion`)
 const battleBoom = (s, at, size) => {
   frontRun(s, `particle minecraft:explosion_emitter ${at.x} ${at.y + 1} ${at.z} ${size} 0 ${size} 0 3 force`)

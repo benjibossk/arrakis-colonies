@@ -947,6 +947,7 @@
   "dune.temple.refused": "匣子依旧黯淡。此地知道你为谁效力。",
   "dune.temple.where": "沙漠神殿：x %s，z %s。圣所就在冥想室下方。",
   "dune.camp.veterans": "老兵街区。房屋俯身探向街道，从战争中归来的人住在阴影里。",
+  "dune.camp.oath_field": "誓言广场。从战场归来的士兵在旗帜下守望，身后是手捧杯盏的坐像。",
   "dune.camp.terraformer": "一座地形改造机。它从厄拉科斯的空气中取水，化作雨水洒在沙上。在它下方，凯恩斯的梦想已经一片翠绿。",
   "dune.temple.veterans": "老兵街区：x %s，z %s。从战争中归来的人住在那里。去找法罗克。",
   "dune.farok.stranger": "我的门向各部落认识的人敞开。你还不是。平安地走吧，别动我的水。",
@@ -13326,5 +13327,8 @@
   "dune.flm.full": "雪橇已装满。",
   "dune.flm.sled_taken": "雪橇已收回。",
   "dune.flm.switched_on": "余烬耙已开放。",
-  "dune.flm.switched_off": "余烬耙已关闭。"
+  "dune.flm.switched_off": "余烬耙已关闭。",
+  "item.dune.schematic_suspscarab": "设计图：悬浮器圣甲虫",
+  "dune.scarab.on": "悬浮器圣甲虫：走私者现在出售它的设计图。",
+  "dune.scarab.off": "悬浮器圣甲虫：设计图不再出售。"
 }

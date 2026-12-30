@@ -190,6 +190,16 @@
     ]
    },
    {
+    "set": "dune:oath_field",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     92,
+     95
+    ]
+   },
+   {
     "set": "dune:onn_square",
     "chunks": 2,
     "box": [

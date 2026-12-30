@@ -13326,5 +13326,9 @@
   "dune.flm.full": "The sled is full.",
   "dune.flm.sled_taken": "Sled taken up.",
   "dune.flm.switched_on": "Cinder Rake open.",
-  "dune.flm.switched_off": "Cinder Rake closed."
+  "dune.flm.switched_off": "Cinder Rake closed.",
+  "dune.camp.oath_field": "The Oath Field. Soldiers back from the war keep watch under the banners, below the seated figure and its cup.",
+  "item.dune.schematic_suspscarab": "Schematic: suspensor scarab",
+  "dune.scarab.on": "Suspensor scarab: the smugglers now sell its plan.",
+  "dune.scarab.off": "Suspensor scarab: its plan is no longer sold."
 }

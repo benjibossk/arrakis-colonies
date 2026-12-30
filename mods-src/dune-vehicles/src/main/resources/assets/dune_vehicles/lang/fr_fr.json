@@ -22,5 +22,7 @@
  "entity.dune_vehicles.groundcar": "Voiture de sol",
  "entity.dune_vehicles.royal_cart": "Chariot royal",
  "item.dune_vehicles.suspensor_sled": "Traîneau à suspenseurs",
- "entity.dune_vehicles.suspensor_sled": "Traîneau à suspenseurs"
+ "entity.dune_vehicles.suspensor_sled": "Traîneau à suspenseurs",
+ "item.dune_vehicles.suspensor_scarab": "Scarabée à suspenseurs",
+ "entity.dune_vehicles.suspensor_scarab": "Scarabée à suspenseurs"
 }

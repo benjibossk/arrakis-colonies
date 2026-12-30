@@ -12,7 +12,7 @@ Heat and thirst matter, and shade is worth fighting for. Weekly Coriolis storms 
 
 ![Your colony](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/band_colony.jpg)
 
-With MineColonies you recruit citizens and guards, in one of eight building styles. Create and Create Aeronautics give you machines and craft of your own. To get around there are a sandbike, a dune buggy, a groundcar, a suspensor troop sled, ornithopters and ships you can walk inside.
+With MineColonies you recruit citizens and guards, in one of eight building styles. Create and Create Aeronautics give you machines and craft of your own. To get around there are a sandbike, a dune buggy, a groundcar, a suspensor car, a suspensor troop sled, ornithopters and ships you can walk inside.
 
 ![Found a colony](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/card_colony.jpg)
 
@@ -72,7 +72,7 @@ Screenshots from the game, taken on test worlds.
 - Server load was measured with four simulated players, not with real ones.
 - **Never played:** two real players at once, the colony war with a real colony, a raid from start to end on a fort, a harvest front, a merchant voyage without operator commands, and most steps of the 66 newest missions.
 - **Rarely tried:** the late game (greening Arrakis, atomics, the spice agony, the Jihad, gholas). The battle of Enfeil has so far been won by a single player.
-- **Closed by default:** the hold of the Guild Heighliner and the battle for Habbanya are off until the server owner turns them on, and so are the plans of the groundcar and of the suspensor sled.
+- **Closed by default:** the hold of the Guild Heighliner and the battle for Habbanya are off until the server owner turns them on, and so are the plans of the groundcar, of the suspensor car and of the suspensor sled.
 - **Rough:** balance, Sardaukar helmets that look too much alike, and a gamepad that was never tried with a real pad.
 - Worlds from this beta may not carry over to later versions. Back up before updating.
 
