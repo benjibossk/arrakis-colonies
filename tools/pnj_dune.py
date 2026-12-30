@@ -439,8 +439,8 @@ def chz_envoy(r):
     r.lr('right_leg', -2.6, 0, -2.6, 5.2, 7, 5.2, p['a']); r.lr('right_leg', -2.8, 6.6, -2.8, 5.6, 5.4, 5.6, p['a'], bord=p['s'])
     r.lr('right_arm', -3.5, -2.3, -2.5, 5, 6.6, 5, p['a']); r.lr('right_arm', -3.9, 4.2, -2.9, 5.8, 3.4, 5.8, p['a'], bord=p['m'])
     # the drape: over the left shoulder, across the breast, gathered on the right hip, falling behind
-    r.b('body', -1.7, -.8, -3.8, 3.4, 11.6, 1, p['b'], (0, 0, 38), (0, 5.4, -3), bord=p['m'])
-    r.b('body', 2.2, -2.2, -3.1, 3, 2, 6.4, p['b'], bord=p['m']); r.b('body', -4.9, 8.4, -3.2, 3, 3.2, 6.4, p['c'])
+    r.b('body', -1.8, -.6, -3.05, 3.6, 12, .7, p['b'], (0, 0, 38), (0, 5.2, -2.7)); r.b('body', -.5, -.4, -3.25, .8, 11.6, .4, p['c'], (0, 0, 38), (0, 5.2, -2.7))
+    r.b('body', 1.5, -.7, -3.2, 3.9, 2.9, 6.4, p['b']); r.b('body', -4.9, 8.4, -3.2, 3, 3.2, 6.4, p['c'])
     r.b('body', -1.2, -1.4, 2.7, 6, 19, .8, p['b'], (5, 0, 0), (1.8, -1, 2.8), 'cape', bord=p['m'])
     # pale apron under a narrow belt
     r.b('body', -4.6, 9.2, -3, 9.2, 1.2, 6, p['m'])
