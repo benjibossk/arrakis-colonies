@@ -1,0 +1,6 @@
+# Chronicle Caravans. In version 2.1.0 everything of this mod runs in the overworld only,
+# which is closed in this pack: nothing spawns. These values only matter if that changes.
+maxActiveCaravans = 2
+announcements = false
+ambushChance = 0.01
+merchantTowns = false
