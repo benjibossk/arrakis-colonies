@@ -11,7 +11,7 @@ AS = fam(C + 'cut_asurine'); PAS = fam(C + 'polished_cut_asurine'); ASB = fam(C 
 PRS = fam(C + 'polished_cut_crimsite'); SAND = fam(M + 'cut_sandstone', M + 'sandstone_stairs', M + 'cut_sandstone_slab')
 AND = fam(M + 'polished_andesite'); COPPER = fam(M + 'waxed_cut_copper'); DARK = fam(M + 'polished_blackstone'); PRI = fam(M + 'dark_prismarine'); DS = fam(M + 'polished_deepslate')
 OR = M + 'orange_terracotta'; YE = M + 'yellow_terracotta'
-RIM = M + 'smooth_quartz'; SUNLOW = M + 'yellow_concrete'; SUNHIGH = M + 'yellow_terracotta'
+RIM = M + 'smooth_quartz'; SUNGOLD = M + 'yellow_concrete'
 GLOW = M + 'ochre_froglight[axis=y]'; WHITE = M + 'pearlescent_froglight[axis=y]'; BLUE = M + 'light_blue_stained_glass'
 MESH = 'createdeco:industrial_iron_bars'; LANT = M + 'lantern[hanging=false]'
 
@@ -23,8 +23,9 @@ ZONES = [(-18, 22, -38, 18, 37, -7),      # throne room
          (-27, 5, -41, -20, 8, -37)]      # the cue at the foot of the stair
 
 FL, TOPAIR = 22, 36                       # floor block and highest air of the throne room
-SUN = (50.0, 19.5)                        # height of the centre and radius of the sun disc, centred on x = 0
+SUN = (27.5, 10.5)                        # height of the centre and radius of the sun disc, centred on the throne
 CC, CZ, CY = 28, -12, 18                  # council: centre and floor base
+CT = CY + 8                               # its ceiling: seven rows of air over the sunk middle
 
 def stair(f, face, half='bottom'): return f'{f[1]}[facing={face},half={half}]'
 def slab(f, half='bottom'): return f'{f[2]}[type={half}]'
@@ -62,23 +63,38 @@ def floor(v):
     for x in range(-18, 19):              # solid under the recess of the disc
         v.fill(x, FL + 1, -37, x, 27, -33, PALE[0])
 
-def ring(x):
-    """Row of the bright ring in column x: one block per column, on the circle of the sun."""
-    cy, r = SUN
-    return int(np.floor(cy - np.sqrt(r * r - x * x)))
+def shaped(f, x, y, r):
+    """What stands in the cell (x, y) of a wall pierced by the circle of the sun, of radius r: the full block, slab or
+    stair closest to what the circle leaves of the cell, or air. That rounds the edge in half blocks."""
+    n = (np.arange(8) + .5) / 8
+    u, w = np.meshgrid(n, n)                           # across and up inside the cell
+    stone = np.hypot(x + u - .5, y + w - SUN[0]) >= r
+    top, east = w >= .5, u >= .5
+    shapes = [(AIR, stone & False), (f[0], stone | True), (slab(f), ~top), (slab(f, 'top'), top)]
+    for face, side in (('east', east), ('west', ~east)):
+        shapes += [(stair(f, face), ~top | side), (stair(f, face, 'top'), top | side)]
+    return min(shapes, key=lambda s: (s[1] != stone).sum())[0]
 
 def disc(v):
-    """The lower part of the sun, cut off by the ceiling: a smooth golden face two blocks back, one pale ring around
-    it lit by unseen lamps, a pale lip stepping back one block at a time."""
-    for x in range(-18, 19):
-        y0 = ring(x) if abs(x) < 17 else 99
-        for y in range(28, 37):
-            v.set(x, y, -33, AIR if y >= y0 - 1 else wallpale(x, y, -33))
-            v.set(x, y, -34, AIR if y >= y0 else wallpale(x, y, -34))
-            gold = SUNLOW if y <= 33 or (y == 34 and x % 2) else SUNHIGH
-            face = wallpale(x, y, -35) if y < y0 else RIM if y == y0 else gold
-            for z in (-35, -36, -37): v.set(x, y, z, face if z == -35 else PALE[0])
-        if y0 <= 36: v.set(x, y0, -34, light(15))        # in front of the ring, behind the lip
+    """The upper half of a great sun rising behind the throne, its crown just cut by the ceiling: a golden face two blocks
+    back, one pale ring around it lit by unseen lamps, and a dark wall pierced by a slightly wider circle in front. The
+    whole circle cannot show: the dais hides what is under it and the ceiling leaves seven rows."""
+    r = SUN[1]
+    cells = [(x, y) for x in range(-18, 19) for y in range(28, 37)]
+    front = {(x, y): shaped(DB, x, y, r) for x, y in cells}
+    ringed = {(x, y): shaped(fam(RIM), x, y, r - 1) for x, y in cells}
+    for x, y in cells:
+        for z, layer in ((-33, front), (-34, ringed)):
+            s = layer[x, y]
+            if s == PALE[0]: s = wallpale(x, y, z)
+            v.set(x, y, z, s)
+        v.set(x, y, -35, SUNGOLD if np.hypot(x, y + .5 - SUN[0]) < r else wallpale(x, y, -35))
+        for z in (-36, -37): v.set(x, y, z, PALE[0])
+    for z, layer in ((-33, front), (-34, ringed)):     # unseen lamps in the open cells along both edges
+        for x, y in cells:
+            if layer[x, y] != AIR: continue
+            if any(layer.get((x + i, y + j), AIR) != AIR for i, j in ((1, 0), (-1, 0), (0, 1))):
+                v.set(x, y, z, light(15 if z == -33 else 13))
 
 def throne(v):
     v.fill(-1, 28, -31, 1, 29, -31, DARK[0]); v.fill(0, 30, -31, 0, 33, -31, DARK[0])     # the split back: a dark slab
@@ -169,32 +185,33 @@ def council(v):
             r, a = polar(x, z)
             if r >= 9.2 or x > 36: continue
             solid(v, x, CY, z, DS[0])
-            v.set(x, 28, z, PAS[0])
+            for y in range(CT, 29): v.set(x, y, z, PAS[0] if y == CT else DS[0])
             if r < 7.5:                   # the floor in rings, half a block down and up again
-                for y in range(CY + 2, 28): v.set(x, y, z, AIR)
+                for y in range(CY + 2, CT): v.set(x, y, z, AIR)
                 col = AND if 3.2 <= r < 4.4 or r >= 6.4 else AS if r >= 4.4 else PAS
                 if r >= 6.4: v.set(x, CY + 1, z, col[0])
                 elif 5.4 <= r or 3.2 <= r < 4.4: v.set(x, CY + 1, z, slab(col))
                 elif r >= 4.4: v.set(x, CY + 1, z, AIR); v.set(x, CY, z, DS[0])
                 else: v.set(x, CY + 1, z, AIR); v.set(x, CY, z, PAS[0] if r < 2.6 else DS[0])
-                if 6.4 <= r: v.set(x, 27, z, slab(PAS, 'top'))
+                if 6.4 <= r: v.set(x, CT - 1, z, slab(PAS, 'top'))
             else:                         # the curved wall, in upright ribs of asurine
                 i = int((a + 180) // 7.5)
                 f = (AS, PAS, ASB, PAS)[i % 4]
-                for y in range(CY + 1, 28): v.set(x, y, z, f[0])
+                for y in range(CY + 1, CT): v.set(x, y, z, f[0])
     for x in range(cx - 8, cx + 8):       # ribs that stand out above head height, and two ledges
         for z in range(cz - 8, cz + 8):
             r, a = polar(x, z)
             if 6.7 <= r < 7.5:
-                if int((a + 180) // 7.5) % 4 == 0:
-                    for y in range(CY + 5, 28): v.set(x, y, z, AS[0])
+                before_niche = abs(x - cx) <= 3 or (x > cx and abs(z - cz) <= 3)     # no rib hangs across a niche
+                if int((a + 180) // 7.5) % 4 == 0 and not before_niche:
+                    for y in range(CY + 5, CT): v.set(x, y, z, AS[0])
                 else:
-                    v.set(x, 27, z, slab(PAS, 'top'))
+                    v.set(x, CT - 1, z, slab(PAS, 'top'))
     def niche(at, back):
         """A tall oval of blue light: `at(t)` the glass column t, `back(t)` the lamp behind it, both (x, z)."""
         for t in range(-2, 3):
-            for y in range(CY + 3, CY + 10):
-                e = (abs(t) / 2.3) ** 3 + (abs(y - CY - 6) / 3.4) ** 2.6
+            for y in range(CY + 2, CT):
+                e = (abs(t) / 2.15) ** 3 + (abs(y - CY - 4.5) / 3.1) ** 2.6
                 x, z = at(t)
                 if e < 1: v.set(x, y, z, BLUE); v.set(*((back(t)[0]), y, back(t)[1]), WHITE)
                 elif e < 2.0: v.set(x, y, z, PAS[0])
@@ -212,7 +229,7 @@ def council(v):
             if 6.2 <= r < 7.3 and v.get(x, CY + 2, z) == AIR and x > cx - 4 and abs(x - cx) > 2 and abs(z - cz) > 2:
                 face = ('east' if x > cx else 'west') if abs(x - cx) > abs(z - cz) else ('south' if z > cz else 'north')
                 v.set(x, CY + 2, z, stair(DARK, face))
-    for x, z in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)): v.set(cx + x, 28, cz + z, WHITE)
+    for x, z in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)): v.set(cx + x, CT, cz + z, WHITE)
     for z in range(cz - 2, cz + 3):       # the steps from the throne room, between their walls
         for x in (19, 20, 21):
             f = FL - (x - 19)             # floor block of this step

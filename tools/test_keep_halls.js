@@ -1,5 +1,5 @@
 // The halls upstairs of the Keep of Muad'Dib (tools/place_keep_halls.py): a player walks from the court to the throne and
-// on to the council without a jump or a ladder, two blocks of head room, and no floor of the way is in the dark.
+// on to the council without a jump or a ladder, two blocks of head room, no floor of the way is in the dark, and the sun is in sight.
 // node tools/test_keep_halls.js
 const assert = require('assert'), structure = require('./structure_blocks')
 const t = structure('dune:imperial_keep')
@@ -80,6 +80,46 @@ assert.strictEqual(leak(), null, `the halls are open to the outside or the void 
 // and the check bites: a shaft left to the world through the roof of the nave is seen
 assert(leak((x, y, z) => x == 0 && z == -20 && y >= 37), 'a hole in the roof goes unnoticed')
 
+// the sun behind the throne reads as a half sun from the door of the hall and from the foot of the stair: rays from eye
+// height, through the real shapes, find its pale ring on both sides of the throne, curving in as it rises
+function inside(s, u, v, w) {                         // is the point (u, v, w) of a cell in the stone of its block?
+  if (!s || /(^minecraft:(air|light)$|_wall$|_bars$|_pane$|carpet|lantern|chain|candle)/.test(s.Name)) return false
+  const p = s.Properties || {}
+  if (/_slab$/.test(s.Name)) return p.type == 'double' || (p.type == 'top') == (v >= .5)
+  if (!/_stairs$/.test(s.Name)) return true
+  const [dx, dz] = DIRS[p.facing]
+  return (p.half == 'top') == (v >= .5) || (dx ? (u - .5) * dx : (w - .5) * dz) >= 0
+}
+function sun(eye, plug) {
+  const at = (x, y, z) => plug && plug(x, y, z) ? { Name: 'minecraft:stone' } : t.state(x + O[0], y + O[1], z + O[2])
+  const ring = [], gold = []
+  for (let tx = -15; tx <= 16; tx += .125) for (let ty = 28; ty < 37; ty += .125) {
+    const d = [tx - eye[0], ty - eye[1], -34 - eye[2]], len = Math.hypot(...d)
+    for (let l = 1; l < len + 3; l += .04) {
+      const q = d.map((v, i) => eye[i] + v * l / len), c = q.map(Math.floor), s = at(...c)
+      if (!inside(s, ...q.map((v, i) => v - c[i]))) continue
+      if (/smooth_quartz/.test(s.Name)) ring.push(q)
+      else if (s.Name == 'minecraft:yellow_concrete') gold.push(q)
+      break
+    }
+  }
+  const faults = []
+  for (const [side, keep] of [['left', q => q[0] < .5], ['right', q => q[0] >= .5]]) {
+    const r = ring.filter(keep), ys = r.map(q => q[1]), low = Math.min(...ys), high = Math.max(...ys)
+    const out = a => a.reduce((n, q) => n + Math.abs(q[0] - .5), 0) / a.length
+    if (!(high - low >= 4)) faults.push(`${side}: ring seen over ${(high - low).toFixed(1)} rows only`)
+    else if (!(out(r.filter(q => q[1] < low + 1.5)) - out(r.filter(q => q[1] > high - 1.5)) >= 3)) faults.push(`${side}: ring does not curve in`)
+    if (gold.filter(keep).length < 500) faults.push(`${side}: gold hidden (${gold.filter(keep).length} rays)`)
+  }
+  return faults
+}
+for (const eye of [[.5, 24.62, -7.3], [.5, 24.62, -15.5]]) {
+  assert.deepStrictEqual(sun(eye), [], `the sun does not read from ${eye}`)
+  // and the check bites: a beam hiding its crown, or a taller dais hiding its foot, is seen
+  assert(sun(eye, (x, y, z) => y >= 32 && z == -30 && Math.abs(x) <= 14).length, 'a hidden crown goes unnoticed')
+  assert(sun(eye, (x, y, z) => y <= 31 && z == -30 && Math.abs(x) <= 14).length, 'a hidden foot goes unnoticed')
+}
+
 // block light: full blocks stop it, everything else lets it through (slabs and stairs too, a little generous)
 const light = new Map(), queue = Array.from({ length: 16 }, () => [])
 const lets = s => s && /(^minecraft:(air|light)$|_slab$|_stairs?$|_wall$|_bars$|_pane$|glass|carpet|lantern|chain|pot|candle|fence|rod|froglight)/.test(s.Name)
@@ -101,4 +141,4 @@ const upstairs = all.cells.filter(([x, y, z]) => y >= 18 && z > -47 && x >= -22)
 const lit = upstairs.map(([x, y, z]) => light.get([x + O[0], y + 1 + O[1], z + O[2]].join()) || 0)
 const dark = upstairs.filter((c, i) => !lit[i])
 assert.strictEqual(dark.length, 0, `dark floors: ${dark.slice(0, 8).join(' ; ')} (${dark.length})`)
-console.log(`OK: halls closed, throne and council reached on foot, ${upstairs.length} floors upstairs, block light ${Math.min(...lit)} at least`)
+console.log(`OK: halls closed, throne and council reached on foot, sun in sight, ${upstairs.length} floors upstairs, block light ${Math.min(...lit)} at least`)
