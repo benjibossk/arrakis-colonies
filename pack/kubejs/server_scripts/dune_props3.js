@@ -81,9 +81,10 @@ ServerEvents.tick(e => {
 
 function p3Lesson(p, m) {
   const s = p.server
-  if (String(getFaction(p)) == m.foe || getRep(p, m.side) < 0) { sietchSays(p, m.who, TR('props3.arms.refuse')); return }
+  const blade = typeof hlmTalk == 'function' && hlmTalk(p, m.who)   // dune_hlm.js: a blade in hand is looked at first
+  if (String(getFaction(p)) == m.foe || getRep(p, m.side) < 0) { if (!blade) sietchSays(p, m.who, TR('props3.arms.refuse')); return }
   const day = Math.floor(Number(s.overworld().dayTime()) / 24000) + 1
-  if (p.persistentData.getInt('p3_day') == day) { sietchSays(p, m.who, TR('props3.arms.tomorrow')); return }
+  if (p.persistentData.getInt('p3_day') == day) { if (!blade) sietchSays(p, m.who, TR('props3.arms.tomorrow')); return }
   p.persistentData.putInt('p3_day', day)
   const n = p.persistentData.getInt('p3_lessons') + 1
   p.persistentData.putInt('p3_lessons', n)

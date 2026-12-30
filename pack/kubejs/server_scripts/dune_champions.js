@@ -133,7 +133,7 @@ function champEnd(s, why) {
     joueurs(s).forEach(q => q.tell(TR('champ.won', champName(run.f.k)).color('gold')))
   }
   champSay(s, run, q => {
-    if (why == 'won') { musicMoment(q, 'victory'); champPay(s, q) } else q.tell(TR('champ.lost.' + why, champName(run.f.k)).color('gray'))
+    if (why == 'won') { musicMoment(q, 'victory'); champPay(s, q); if (typeof hlmWin == 'function') hlmWin(q, 'champ', run.f.k, 'dune.champ.name.' + run.f.k) } else q.tell(TR('champ.lost.' + why, champName(run.f.k)).color('gray'))
     musicTell(q)
   })
   champNext(s)
