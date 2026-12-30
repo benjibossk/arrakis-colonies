@@ -132,7 +132,10 @@ def cabin():
         put(2, DECK + 3, u, SHEET)
     for u in (3, 5):
         for y in (DECK + 1, DECK + 2): put(2, y, u, IRON)
-    put(0, DECK + 1, 8, f'{C}controls[facing=north,open=false,virtual=false,waterlogged=false]')
+    # One desk per end, each facing the middle of the car: a desk faces its driver, who looks past it at the near end, and
+    # Create pushes the car that way. The one at the front is also the one Create asks for before it assembles a train
+    # (facing == assembly direction, else train_assembly.no_controls): turning the rear desk alone would not do.
+    for u, face in ((0, 'north'), (8, 'south')): put(0, DECK + 1, u, f'{C}controls[facing={face},open=false,virtual=false,waterlogged=false]')
     for u in (2, 3, 5, 6): put(-1, DECK + 1, u, C + 'black_seat')                           # seats along the far side
     for u in (2, 6): put(0, DECK + 3, u, LANTERN)
     for u in range(2, 7):                                                                   # the hump of the roof

@@ -6,7 +6,7 @@ const { spawnSync } = require('child_process')
 const kjs = path.join(__dirname, '../server/kubejs'), read = f => fs.readFileSync(path.join(kjs, f), 'utf8').replace(/\r/g, '')
 const SRC = read('server_scripts/dune_trains.js'), DATA = read('server_scripts/dune_trains_data.js'), STP = read('server_scripts/dune_storyplaces.js')
 const cut = (src, name) => { const a = src.indexOf('function ' + name + '('); assert(a >= 0, name); return src.slice(a, src.indexOf('\n}\n', a) + 3) }
-const swap = (src, defect) => { if (!defect) return src; assert(src.includes(defect[0]), 'defect not found: ' + defect[0]); return src.replace(defect[0], () => defect[1]) }
+const swap = (src, defect) => { if (!defect) return src; if (!src.includes(defect[0])) throw new Error('defect not found: ' + defect[0]); return src.replace(defect[0], () => defect[1]) }
 const caught = (what, fn) => { let failed = false; try { fn() } catch (e) { if (!(e instanceof assert.AssertionError)) throw e; failed = true } assert(failed, 'the test does not see: ' + what) }
 const LINES = JSON.parse(DATA.split('const TRN_LINES = ')[1])
 
@@ -78,9 +78,28 @@ function checkLine(line, blocks) {
   })
   const front = bogies.map(c => [0, 1, 2].reduce((d, i) => d + (c[i] - aim[i]) * way[i], 0))
   assert.strictEqual(Math.min(...front), 1, line.name + ': the front bogey is not right after the station target')
-  const controls = line.cars.flatMap(c => c.blocks).filter(c => c[3].startsWith('create:controls'))
-  assert.strictEqual(controls.length, 1, line.name + ': one set of controls')
-  assert(controls[0][3].includes('facing=' + facing[way.join()]), line.name + ': the controls look the other way')
+  checkDesks(line, way)
+}
+// Create 6.0.10, read in the jar: CarriageContraption.capture calls a desk "forward" when its facing is the assembly
+// direction, StationBlockEntity.assemble refuses a train without one, and CarriageContraptionEntity.control turns the keys
+// round for every other desk. The front of the train is the station side, so with W the car always leaves AWAY from
+// `facing`. The driver must then be on the side of `facing`, with the near end of the car behind the desk.
+function checkDesks(line, way) {
+  const dirs = Object.fromEntries(Object.entries(facing).map(([v, n]) => [n, v.split(',').map(Number)]))
+  const ends = []
+  line.cars.forEach(car => car.blocks.filter(c => c[3].startsWith('create:controls')).forEach(c => {
+    const name = /facing=(\w+)/.exec(c[3])[1], to = dirs[name], own = new Set(car.blocks.map(b => b.slice(0, 3).join()))
+    const axis = to[0] ? 0 : 2, sign = to[axis]
+    const room = sign > 0 ? car.box[axis + 3] - c[axis] : c[axis] - car.box[axis], ahead = car.box[axis + 3] - car.box[axis] - room
+    assert.strictEqual(Math.abs(way[axis]), 1, line.name + ': a desk across the rail')
+    assert(ahead < room, line.name + ': forward and back are the wrong way round for the driver, desk ' + c)
+    ;[0, 1].forEach(up => assert(!own.has([c[0] + to[0], c[1] + up, c[2] + to[2]].join()), line.name + ': no place for the driver, desk ' + c))
+    ends.push(name == facing[way.join()] ? 'front' : 'back')
+  }))
+  assert(ends.includes('front'), line.name + ': Create does not assemble a train without a forward desk')
+  assert.strictEqual(new Set(ends).size, ends.length, line.name + ': two desks for one end')
+  // the tram goes to and fro with a terminal at each end; the engine of the ore train has one cab
+  assert.strictEqual(ends.length, line.name == 'giedi_tram' ? 2 : 1, line.name + ': desks')
 }
 assert.deepStrictEqual(LINES.map(l => l.name), ['giedi_tram', 'sbo_halt'])
 const T = Object.fromEntries(LINES.map(l => [l.name, template(l.name)]))
@@ -90,6 +109,12 @@ const spoil = (i, change) => { const l = JSON.parse(JSON.stringify(LINES[i])); c
 caught('a station target beside the rail', spoil(0, l => l.station.target[2] += 3))
 caught('a glue box too small', spoil(1, l => l.cars[0].box[4] -= 1))
 caught('a glue box that takes the platform', spoil(1, l => l.cars[1].box[5] += 1))
+const desk = (l, face, to) => l.cars.forEach(c => c.blocks.forEach(b => { if (b[3].startsWith('create:controls[facing=' + face)) b[3] = b[3].replace(face, to) }))
+const turned = (i, change) => { const l = JSON.parse(JSON.stringify(LINES[i])); change(l); return () => checkDesks(l, l.station.way) }
+// the car as it was until 30/12: one desk at the rear, facing north
+caught('the old desk of the tram', turned(0, l => { l.cars[0].blocks = l.cars[0].blocks.filter(b => !b[3].startsWith('create:controls[facing=north')); desk(l, 'south', 'north') }))
+caught('the desk turned, but no forward one', turned(0, l => { l.cars[0].blocks = l.cars[0].blocks.filter(b => !b[3].startsWith('create:controls[facing=north')) }))
+caught('the desk of the ore train turned', turned(1, l => desk(l, 'east', 'west')))
 caught('the assembly the wrong way', spoil(1, l => l.station.way = [-1, 0, 0]))
 
 // ---------- the script on a mock world ----------
@@ -149,9 +174,13 @@ function behaves(defect) {
     const chest = w.place(w.line.cars[1].blocks.find(c => c[3].startsWith('minecraft:chest')))
     const gap = w.line.cars[0].blocks.find(c => c[3].includes('glass'))
     w.cells.set(w.place(gap), 'minecraft:dirt')
+    // the desk of a place generated before 30/12 stands there, turned the other way
+    const desk = w.line.cars[0].blocks.find(c => c[3].startsWith('create:controls'))
+    w.cells.set(w.place(desk), 'create:controls[facing=up]')
     w.data.trn_open = 1
     w.on.tick({ server: w.server }); w.run()
     assert.strictEqual(w.rec().train, 't1', 'the train is assembled')
+    assert.strictEqual(w.cells.get(w.place(desk)), w.ctx.trnState(rot, desk[3]), 'the desk is turned to its driver')
     assert(!w.commands.some(c => c.includes('setblock ' + chest.replace(/,/g, ' ') + ' ')), 'a chest is never set again')
     assert.strictEqual(w.cells.get(w.place(gap)), 'minecraft:dirt', 'the block of a player stays')
     const station = w.ctx.trnAt(w.start, w.line.station.at), aim = w.cells.get(station.join()).match(/I;(-?\d+),(-?\d+),(-?\d+)/).slice(1).map(Number)
@@ -190,7 +219,8 @@ function behaves(defect) {
 behaves()
 caught('open by default', () => behaves(["s.persistentData.getInt('trn_open') == 1", "s.persistentData.getInt('trn_open') != 2"]))
 caught('no operator level', () => behaves(['src.hasPermission(2)', 'true']))
-caught('a car set over what stands there', () => behaves(["if (trnIdAt(level, p) == 'minecraft:air') trnSet", 'trnSet']))
+caught('a car set over what stands there', () => behaves(["if (trnIdAt(level, p) == 'minecraft:air' || c[3].indexOf('create:controls') == 0) trnSet", 'trnSet']))
+caught('the desk of an old place left as it was', () => behaves([" || c[3].indexOf('create:controls') == 0", '']))
 caught('a train taken apart anywhere', () => behaves(["train.getCurrentStation() != null && String(train.getCurrentStation().id) == String(be.getStation().id)", 'true']))
 caught('an old place built anyway', () => behaves(['* 2 < rails.length', '* 2 < 0']))
 caught('the station offset not turned', () => behaves(['trnVec(rec.rot, line.station.target)', 'line.station.target']))
