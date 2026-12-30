@@ -49,11 +49,11 @@ function vilRules(raw) {
 }
 // days left of a wait of n days begun on day from. A clock set back frees everybody
 const vilWait = (from, n, day) => (from === undefined || from > day ? 0 : Math.max(0, from + n - day))
-// the closest known village within r blocks
-function vilNear(st, dim, x, z, r) {
+// the closest known village within r blocks, of any House or of this one
+function vilNear(st, dim, x, z, r, house) {
   let best = null, far = r
   st.list.forEach(v => {
-    const d = v.dim == dim ? Math.sqrt((v.x - x) * (v.x - x) + (v.z - z) * (v.z - z)) : Infinity
+    const d = v.dim == dim && (!house || vilHouse(v) == house) ? Math.sqrt((v.x - x) * (v.x - x) + (v.z - z) * (v.z - z)) : Infinity
     if (d <= far) { best = v; far = d }
   })
   return best
@@ -67,8 +67,9 @@ function vilAdd(st, k, dim, x, y, z) {
     if (!poor) return null
     st.list = st.list.filter(v => v !== poor)
   }
+  const house = vilHouse({ k: k })
   let n = 0
-  while (st.list.some(v => v.n == n)) n++
+  while (st.list.some(v => v.n == n && vilHouse(v) == house)) n++   // its number, and so its names, among those of its House
   const v = { k: k, dim: dim, x: Math.floor(x), y: Math.floor(y), z: Math.floor(z), n: n, turn: 0, folk: {} }
   st.list.push(v)
   return v
@@ -76,14 +77,15 @@ function vilAdd(st, k, dim, x, y, z) {
 function vilSietch(v) {
   const own = VIL.held[vilKind(v)]
   if (own) return own[0]
-  const round = Math.floor(v.n / VIL.seats.length)
-  return VIL.seats[v.n % VIL.seats.length][0] + (round ? ' ' + (round + 1) : '')
+  const seats = vilLaw(v).seats || VIL.seats.map(l => l[0]), round = Math.floor(v.n / seats.length)
+  return seats[v.n % seats.length] + (round ? ' ' + (round + 1) : '')
 }
 // the naib of the sietch when no player leads it, or the one who swore
 function vilNaib(v) {
   const own = VIL.held[vilKind(v)]
   if (own) return own[1]
-  return v.turn ? VIL.heirs[(v.n + v.turn - 1) % VIL.heirs.length] : VIL.seats[v.n % VIL.seats.length][1]
+  const heirs = vilLaw(v).heirs || VIL.heirs, heads = vilLaw(v).heads || VIL.seats.map(l => l[1])
+  return v.turn ? heirs[(v.n + v.turn - 1) % heirs.length] : heads[v.n % heads.length]
 }
 function vilMan(v, id) {
   if (v.folk[id]) return v.folk[id]
@@ -98,8 +100,9 @@ function vilMan(v, id) {
 const vilOwn = (v, id) => (v.folk[id] ? v.folk[id].p : 0)
 const vilTeam = (v, team) => Math.min(100, team.reduce((n, id) => n + vilOwn(v, id), 0))
 const vilTier = n => VIL.tiers.filter(t => n >= t).length - 1
-const vilNeed = (v, day) => VIL.needs[(vilHash(v.k) + day) % VIL.needs.length]
-const vilRumour = (v, day) => 1 + (vilHash(v.k + 'r') + day) % VIL.rumours
+const vilNeeds = v => vilLaw(v).needs || VIL.needs
+const vilNeed = (v, day) => vilNeeds(v)[(vilHash(v.k) + day) % vilNeeds(v).length]
+const vilRumour = (v, day) => 1 + (vilHash(v.k + 'r') + day) % (vilLaw(v).rumours || VIL.rumours)
 const vilGave = (v, id, day) => !!v.folk[id] && v.folk[id].g == day
 function vilRaise(m, n) {
   const was = m.p
@@ -125,7 +128,8 @@ function vilKill(v, id, day) {
 // who: { id, team, era, guest, day, busy, suit, led }, led: the villages this team holds or fights for elsewhere. The reason of a refusal, or '' when the claim is open. way: 'fight' or 'oath'
 function vilRefuse(v, who, way) {
   if (VIL.held[vilKind(v)]) return 'place'
-  if (who.era > 3 || (way == 'oath' && who.era < 2)) return 'era'
+  const law = vilLaw(v)
+  if (who.era < law.eras[0] || who.era > law.eras[1] || (way == 'oath' && (who.era < 2 || vilHouse(v) != 'fremen'))) return 'era'
   if (!who.guest) return 'side'
   // a chief may be challenged by another team, never by their own, and never by the oath
   if (v.chief && (way == 'oath' || who.team.indexOf(v.chief) >= 0)) return 'held'
@@ -142,8 +146,8 @@ function vilRefuse(v, who, way) {
 // the days the refusal still lasts, 0 for the others
 const vilLeft = (v, who, why) => (why == 'safe' ? vilWait(v.took, VIL.safe, who.day) : why == 'week' ? vilWait(v.tried, VIL.again, who.day)
   : why == 'rest' ? vilWait(v.folk[who.id].t, VIL.rest, who.day) : 0)
-// the villages led by this team, but not k
-const vilLed = (st, team, k) => st.list.filter(v => v.k != k && !!v.chief && team.indexOf(v.chief) >= 0).length
+// the villages led by this team, but not k, nor those which sleep in this era
+const vilLed = (st, team, k, era) => st.list.filter(v => v.k != k && !!v.chief && team.indexOf(v.chief) >= 0 && vilAwake(v, era)).length
 // The duel: to the death, or until one yields in the later eras. A chief who is a player is never fought in person:
 // the champion of the sietch stands for them, and yields
 const vilDuel = (v, era) => (v.chief ? 'sietch_champ' : era >= 2 ? 'naib_yield' : 'naib')
@@ -161,6 +165,7 @@ function vilWin(v, id, name, lives, day, over) {
   v.chief = id
   v.name = name
   v.took = day
+  if (v.folk[id]) delete v.folk[id].q
   delete v.tried
   const due = !v.paid
   v.paid = true

@@ -1,0 +1,53 @@
+{
+ "structures": [
+  {
+   "structure": "dune:seat_atreides_caladan_1",
+   "weight": 5
+  },
+  {
+   "structure": "dune:seat_atreides_caladan_2",
+   "weight": 3
+  },
+  {
+   "structure": "dune:seat_atreides_caladan_3",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 28,
+  "separation": 12,
+  "salt": 51180,
+  "clear_of": [
+   {
+    "set": "dune:caladan_keep",
+    "chunks": 7
+   },
+   {
+    "set": "dune:caladan_hamlet",
+    "chunks": 6
+   }
+  ],
+  "ground": {
+   "radius": 24,
+   "max_rise": 9,
+   "min_y": 64,
+   "footprint": {
+    "width": 45,
+    "depth": 47,
+    "x1": 0,
+    "z1": 0,
+    "x2": 44,
+    "z2": 46
+   }
+  },
+  "apart": {
+   "area": [0, 0, 44, 46],
+   "from": [
+    { "set": "dune:caladan_keep", "chunks": 1, "box": [0, 0, 70, 69] },
+    { "set": "dune:caladan_hamlet", "chunks": 1, "box": [0, 0, 44, 45] },
+    { "set": "dune:osc_ginaz", "chunks": 1, "box": [0, 0, 54, 51] }
+   ]
+  }
+ }
+}

@@ -1,5 +1,6 @@
 // Living villages in game (rules: dune_villages_engine.js, design: docs/LIVING_VILLAGES.md).
-// Closed by default: /dune_villages on|off (operators). First slice: the sietches, through their naib (dune_sietch.js).
+// Closed by default: /dune_villages on|off (operators). The sietches go through their naib (dune_sietch.js), the other
+// Houses through the people of dune_villages_people.js; what changes between Houses is in dune_villages_houses.js.
 // No tick here: everything happens on a word to the naib, a command or a death.
 const VIL_KEY = 'dune_villages'
 const VIL_FOE = { naib: 1, naib_yield: 1, sietch_champ: 1 }   // the duels of dune_duel.js which take a sietch
@@ -15,18 +16,30 @@ const vilSave = (s, st) => longSave(s.persistentData, VIL_KEY, JSON.stringify(st
 const vilDay = s => Math.floor(Number(s.overworld().time) / 24000) + 1
 const vilEra = s => (typeof eraLoad == 'function' ? eraLoad(s).era : 1)   // dune_eras.js
 const vilThing = id => Text.translate(String(Item.of(id).getDescriptionId()))
+const vilSay = (v, key, a, b, c, d) => TR('vil.' + vilWord(v, key), a, b, c, d)
 const vilNo = (p, why, a, b) => { p.tell(TR('vil.' + why, a, b).color('gray')); return false }
 const vilFighting = k => Object.keys(vilFights).some(id => vilFights[id] == k && !!duels[id] && !!VIL_FOE[duels[id].key])
 const vilSuit = p => ['head', 'chest', 'legs', 'feet'].some(slot => isStillsuit(p, slot))   // dune_survival.js
 
-const vilNpc = p => p.level.getEntities().find(en => en.tags.contains('dune_npc_fremen_naib') && en.distanceToSqr(p) < 64) || null
+const vilNaibNpc = p => p.level.getEntities().find(en => en.tags.contains('dune_npc_fremen_naib') && en.distanceToSqr(p) < 64) || null
+const vilNpcHouse = en => Object.keys(VIL_HOUSES).find(h => en.tags.contains(VIL_HOUSES[h].npc) == true) || ''
+// the closest person who speaks for a village
+function vilNpc(p) {
+  let best = null, far = 64
+  p.level.getEntities().forEach(en => {
+    const d = en.distanceToSqr(p)
+    if (d < far && vilNpcHouse(en) != '') { best = en; far = d }
+  })
+  return best
+}
+const vilGuest = (p, v) => (vilLaw(v).foes ? vilLaw(v).foes.indexOf(getFaction(p)) < 0 : sietchGuest(p))
 // the village of this naib, written down at the first word. A naib placed by hand has a place of their own
 function vilOf(st, p, npc) {
-  const dim = String(p.level.dimension), known = vilNear(st, dim, npc.x, npc.z, VIL.near)
+  const dim = String(p.level.dimension), house = vilNpcHouse(npc) || 'fremen', known = vilNear(st, dim, npc.x, npc.z, VIL.near, house)
   if (known) return known
   let at = null
-  try { at = mprPlaceAt(p.level, npc.x, npc.y, npc.z) } catch (err) { console.warn('[dune] the place of a village was not read: ' + err) }   // dune_missionaria.js
-  return vilAdd(st, at ? at.k : 'naib:' + dim.split(':')[1] + ',' + Math.floor(npc.x) + ',' + Math.floor(npc.z), dim, npc.x, npc.y, npc.z)
+  try { at = house == 'fremen' ? mprPlaceAt(p.level, npc.x, npc.y, npc.z) : vilPlaceAt(p.level, npc.x, npc.y, npc.z, house) } catch (err) { console.warn('[dune] the place of a village was not read: ' + err) }   // dune_missionaria.js
+  return vilAdd(st, at ? at.k : VIL_HOUSES[house].hand + ':' + dim.split(':')[1] + ',' + Math.floor(npc.x) + ',' + Math.floor(npc.z), dim, npc.x, npc.y, npc.z)
 }
 // { st, v, npc } of the village the player stands in, or null with the reason told
 function vilHere(p) {
@@ -37,13 +50,13 @@ function vilHere(p) {
   return v ? { st: st, v: v, npc: npc } : vilNo(p, 'full') || null
 }
 // the villages of the team, and those one of them is fighting for right now
-function vilLedBy(st, team, k) {
+function vilLedBy(s, st, team, k) {
   const now = Object.keys(vilFights).filter(id => team.indexOf(id) >= 0 && vilFights[id] != k && vilFighting(vilFights[id]))
-  return vilLed(st, team, k) + now.length
+  return vilLed(st, team, k, vilEra(s)) + now.length
 }
 function vilWho(s, p, st, v) {
   const team = planTeam(p)
-  return { id: String(p.uuid), team: team, era: vilEra(s), guest: sietchGuest(p), day: vilDay(s), busy: vilFighting(v.k), suit: vilSuit(p), led: vilLedBy(st, team, v.k) }
+  return { id: String(p.uuid), team: team, era: vilEra(s), guest: vilGuest(p, v), day: vilDay(s), busy: vilFighting(v.k), suit: vilHouse(v) == 'fremen' && vilSuit(p), led: vilLedBy(s, st, team, v.k) }
 }
 
 // The person who stands there keeps the services of the sietch: the tag never changes, the name and the clothes do.
@@ -54,21 +67,21 @@ function vilFace(v) {
   if (!v || VIL.held[vilKind(v)]) return 'usual'
   return vilFighting(v.k) || (v.chief && !v.lives) ? 'keeper' : 'naib'
 }
-const vilFaceName = (v, face) => (face == 'keeper' ? TO('vil.keeper') : face == 'naib' ? TO('vil.naib_of', vilNaib(v)) : { translate: 'entity.dune.npc_fremen_naib' })
+const vilFaceName = (v, face) => (face == 'keeper' ? TO('vil.' + vilWord(v, 'keeper')) : face == 'naib' ? TO('vil.' + vilWord(v, 'naib_of'), vilNaib(v)) : { translate: 'entity.dune.npc_fremen_naib' })
 function vilDress(s, npc, v) {
-  const face = vilFace(v), name = JSON.stringify(Object.assign(vilFaceName(v, face), { insertion: VIL_LOOK[face] }))
+  const face = vilFace(v), name = JSON.stringify(Object.assign(vilFaceName(v, face), { insertion: ((v && vilLaw(v).look) || VIL_LOOK)[face] }))
   s.runCommandSilent(`data merge entity ${npc.uuid} {CustomName:'${name}'}`)
 }
-const vilAt = (p, npc) => vilNear(vilLoad(p.server), String(p.level.dimension), npc.x, npc.z, VIL.near)
+const vilAt = (p, npc) => vilNear(vilLoad(p.server), String(p.level.dimension), npc.x, npc.z, VIL.near, 'fremen')
 // dune_sietch.js, dune_lisan.js: the name before the words of the naib, or null for the usual one. near: this naib, when known
 function vilSpeaker(p, who, near) {
   if (who != 'fremen_naib' || !vilOn(p.server)) return null
-  const npc = near || vilNpc(p), v = npc ? vilAt(p, npc) : null, face = vilFace(v)
+  const npc = near || vilNaibNpc(p), v = npc ? vilAt(p, npc) : null, face = vilFace(v)
   return face == 'usual' ? null : face == 'keeper' ? TR('vil.keeper') : TR('vil.naib_of', vilNaib(v))
 }
 // dune_sietch.js: before the first word of the naib, so that the village has its name, and at the end of the talk
 function vilGreet(p) {
-  const npc = vilNpc(p)
+  const npc = vilNaibNpc(p)
   if (!npc) return
   if (!vilOn(p.server)) {   // closed again: the usual naib is back
     let now = npc.customName ? String(npc.customName.style.insertion) : ''
@@ -86,38 +99,43 @@ function vilTalk(p) {
 function vilCard(s, p) {
   const h = vilHere(p)
   if (!h) return
-  if (!sietchGuest(p)) return vilNo(p, 'side')
+  if (!vilGuest(p, h.v)) return vilNo(p, vilWord(h.v, 'side'))
   const v = h.v, id = String(p.uuid), team = planTeam(p), day = vilDay(s), era = vilEra(s), total = vilTeam(v, team), tier = vilTier(total)
   vilSave(s, h.st)
-  p.tell(TR('vil.card', vilSietch(v), v.chief && !v.lives ? v.name : vilNaib(v)).color('gold'))
-  if (v.chief && v.lives) p.tell(TR('vil.sworn_to', v.name).color('yellow'))
+  p.tell(vilSay(v, 'card', vilSietch(v), v.chief && !v.lives ? v.name : vilNaib(v)).color('gold'))
+  if (vilSize(v)) p.tell(TR('vil.size.' + vilSize(v)).color('gray'))
+  if (v.chief && v.lives) p.tell(vilSay(v, 'sworn_to', v.name).color('yellow'))
   p.tell(TR('vil.stand', vilOwn(v, id), total, TR('vil.tier.' + tier)).color('white'))
-  if (tier > 0) p.tell(TR('vil.rumour.' + vilRumour(v, day)).color('gray'))
+  if (tier > 0) p.tell(vilSay(v, 'rumour.' + vilRumour(v, day)).color('gray'))
   const need = vilNeed(v, day)
   if (vilGave(v, id, day)) p.tell(TR('vil.gave').color('gray'))
   else {
-    p.tell(TR('vil.need', need[1], vilThing(need[0])).color('aqua'))
+    p.tell(vilSay(v, 'need', need[1], vilThing(need[0])).color('aqua'))
     dvTellraw(s, p, ['  ', dvButton('vil.give_button', 'green', '/dune_village give')])
   }
   const who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight')
   if (v.chief && team.indexOf(v.chief) >= 0) {
-    p.tell(TR('vil.duty').color('gray'))
-    if (v.s != day) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
-    if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.leave_button', 'dark_gray', '/dune_village leave')])
+    p.tell(vilSay(v, 'duty').color('gray'))
+    if (!vilAwake(v, era)) p.tell(TR('vil.no.era').color('gray'))
+    else if (v.s != day) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
+    if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, 'leave_button'), 'dark_gray', '/dune_village leave')])
     return
   }
   if (['place', 'era'].indexOf(why) >= 0) return
+  const q = vilCase(v, id)
+  if (q) return vilCaseCard(s, p, h, q)   // dune_villages_people.js
   if (total < VIL.team || vilOwn(v, id) < VIL.own) { p.tell(TR('vil.goal', VIL.own, VIL.team).color('gray')); return }
   if (['many', 'safe', 'week', 'rest'].indexOf(why) >= 0) return vilSayNo(p, v, why, who)
-  p.tell(TR(v.chief ? 'vil.rules_champ' : era >= 2 ? 'vil.rules_yield' : 'vil.rules').color('red'))
-  p.tell(TR('vil.price', VIL.lose, VIL.rest).color('gray'))
-  dvTellraw(s, p, ['  ', dvButton(v.chief ? 'vil.retake_button' : 'vil.claim_button', 'red', '/dune_village claim')])
-  if (era >= 2 && !v.chief) dvTellraw(s, p, ['  ', dvButton('vil.oath_button', 'gold', '/dune_village oath', VIL.oath)])
+  const calm = vilHouse(v) == 'atreides'   // an affair to settle, whoever leads there
+  p.tell(vilSay(v, calm ? 'rules' : v.chief ? 'rules_champ' : era >= 2 ? 'rules_yield' : 'rules').color(calm ? 'yellow' : 'red'))
+  p.tell(vilSay(v, 'price', VIL.lose, VIL.rest).color('gray'))
+  dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, v.chief && !calm ? 'retake_button' : 'claim_button'), calm ? 'gold' : 'red', '/dune_village claim')])
+  if (era >= 2 && !v.chief && vilHouse(v) == 'fremen') dvTellraw(s, p, ['  ', dvButton('vil.oath_button', 'gold', '/dune_village oath', VIL.oath)])
 }
 function vilDeliver(s, p) {
   const h = vilHere(p)
   if (!h) return
-  if (!sietchGuest(p)) return vilNo(p, 'side')
+  if (!vilGuest(p, h.v)) return vilNo(p, vilWord(h.v, 'side'))
   const id = String(p.uuid), day = vilDay(s), need = vilNeed(h.v, day)
   if (vilGave(h.v, id, day)) return vilNo(p, 'gave')
   const have = dvCount(p, need[0])
@@ -125,7 +143,7 @@ function vilDeliver(s, p) {
   dvTake(p, need[0], need[1])
   vilGive(h.v, id, day)
   vilSave(s, h.st)
-  p.tell(TR('vil.thanks', vilOwn(h.v, id), vilTeam(h.v, planTeam(p))).color('green'))
+  p.tell(vilSay(h.v, 'thanks', vilOwn(h.v, id), vilTeam(h.v, planTeam(p))).color('green'))
 }
 function vilSayNo(p, v, why, who) {
   const left = vilLeft(v, who, why)
@@ -133,8 +151,8 @@ function vilSayNo(p, v, why, who) {
   if (why == 'many') return vilNo(p, 'no.many', VIL.led)
   if (why == 'own') return vilNo(p, 'no.own', VIL.own, vilOwn(v, String(p.uuid)))
   if (why == 'team') return vilNo(p, 'no.team', vilTeam(v, planTeam(p)))
-  if (why == 'held') return vilNo(p, 'no.held', v.name)
-  return vilNo(p, why == 'side' ? 'side' : 'no.' + why)
+  if (why == 'held') return vilNo(p, vilWord(v, 'no.held'), v.name)
+  return vilNo(p, why == 'side' ? vilWord(v, 'side') : 'no.' + why)
 }
 // over: the chief who is challenged, if any
 function vilCrown(s, p, k, lives, how, over) {
@@ -145,16 +163,17 @@ function vilCrown(s, p, k, lives, how, over) {
   if (gone && !there) vilTell(st, gone, String(p.username), k)
   vilSave(s, st)   // first, so that a crash never pays twice
   if (there) vilWarn(there, String(p.username), v)
-  p.tell(TR('vil.won.' + how, old, vilSietch(v)).color('gold'))
-  p.tell(TR('vil.duty').color('gray'))
+  p.tell(vilSay(v, 'won.' + how, old, vilSietch(v)).color('gold'))
+  p.tell(vilSay(v, 'duty').color('gray'))
   if (due) {
-    p.give(Item.of('dune:literjon', VIL.prize.water))
-    addRep(p, VIL.prize.rep, 'village', 'fremen')
+    let gift = vilLaw(v).prize || ['dune:literjon', VIL.prize.water]
+    p.give(Item.of(gift[0], gift[1]))
+    addRep(p, VIL.prize.rep, 'village', vilLaw(v).rep)
   }
-  joueurs(s).forEach(q => q.tell(TR('vil.news', String(p.username), vilSietch(v)).color('gold')))
+  joueurs(s).forEach(q => q.tell(vilSay(v, 'news', String(p.username), vilSietch(v)).color('gold')))
 }
 // the chief who lost the sietch: they keep their name and what they were given
-const vilWarn = (p, by, v) => p.tell(TR('vil.taken', by, vilSietch(v), VIL.safe).color('yellow'))
+const vilWarn = (p, by, v) => p.tell(vilSay(v, 'taken', by, vilSietch(v), VIL.safe).color('yellow'))
 PlayerEvents.loggedIn(e => {
   const s = e.server, p = e.player
   if (!vilOn(s)) return
@@ -178,6 +197,7 @@ function vilBeaten(s, p, k) {
 function vilClaim(s, p) {
   const h = vilHere(p)
   if (!h) return
+  if (vilHouse(h.v) == 'atreides') return atrClaim(s, p, h)   // dune_villages_people.js
   const v = h.v, id = String(p.uuid), k = v.k, era = vilEra(s), who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight')
   if (why) return vilSayNo(p, v, why, who)
   const key = vilDuel(v, era), old = vilNaib(v), name = vilSietch(v), over = v.chief
@@ -210,8 +230,16 @@ function vilTakeShare(s, p) {
   const h = vilHere(p)
   if (!h) return
   const why = vilShare(h.v, planTeam(p), vilDay(s))
-  if (why) return vilNo(p, why)
+  if (why) return vilNo(p, vilWord(h.v, why))
+  if (!vilAwake(h.v, vilEra(s))) return vilNo(p, 'no.era')
   vilSave(s, h.st)
+  const goods = vilLaw(h.v).share
+  if (goods) {
+    let big = Math.max(1, vilSize(h.v))   // a town gives twice the share of a village, a capital three times
+    goods.forEach(g => p.give(Item.of(g[0], g[1] * big)))
+    p.tell(vilSay(h.v, 'share', goods[0][1] * big, vilThing(goods[0][0]), goods[1][1] * big, vilThing(goods[1][0])).color('green'))
+    return
+  }
   p.give(Item.of('dunemm:spice', VIL.share.spice))
   p.give(Item.of('dune:literjon', VIL.share.water))
   p.tell(TR('vil.share', VIL.share.spice, VIL.share.water).color('green'))
@@ -219,16 +247,16 @@ function vilTakeShare(s, p) {
 function vilStepDown(s, p, sure) {
   const h = vilHere(p)
   if (!h) return
-  if (h.v.chief != String(p.uuid)) return vilNo(p, 'not_chief')
+  if (h.v.chief != String(p.uuid)) return vilNo(p, vilWord(h.v, 'not_chief'))
   if (!sure) {
-    p.tell(TR('vil.leave_ask').color('yellow'))
-    dvTellraw(s, p, ['  ', dvButton('vil.leave_button', 'red', '/dune_village leave yes')])
+    p.tell(vilSay(h.v, 'leave_ask').color('yellow'))
+    dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(h.v, 'leave_button'), 'red', '/dune_village leave yes')])
     return
   }
   vilLeave(h.v)
   vilSave(s, h.st)
   vilDress(s, h.npc, h.v)
-  p.tell(TR('vil.left', vilNaib(h.v)).color('gold'))
+  p.tell(vilSay(h.v, 'left', vilNaib(h.v)).color('gold'))
 }
 
 // an enemy killed near a village that knows somebody
@@ -238,11 +266,11 @@ EntityEvents.death(e => {
   const id = String(e.entity.type)
   if (!HARKONNEN.includes(id) && !SARDAUKAR.includes(id) && !BRIGANDS.includes(id)) return
   const s = p.server
-  if (!vilOn(s) || !sietchGuest(p)) return
+  if (!vilOn(s)) return
   const st = vilLoad(s), v = vilNear(st, String(p.level.dimension), e.entity.x, e.entity.z, VIL.guard)
-  if (!v || !vilKill(v, String(p.uuid), vilDay(s))) return
+  if (!v || !vilGuest(p, v) || !vilKill(v, String(p.uuid), vilDay(s))) return
   vilSave(s, st)
-  p.setStatusMessage(TR('vil.defended', vilSietch(v), vilOwn(v, String(p.uuid))).color('green'))
+  p.setStatusMessage(vilSay(v, 'defended', vilSietch(v), vilOwn(v, String(p.uuid))).color('green'))
 })
 
 ServerEvents.commandRegistry(e => {
@@ -257,6 +285,10 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('give').executes(later(vilDeliver)))
     .then(C.literal('claim').executes(later(vilClaim)))
     .then(C.literal('oath').executes(later(vilOath)))
+    .then(C.literal('name').then(C.argument('n', A.INTEGER.create(e)).executes(c => {
+      const n = Number(A.INTEGER.getResult(c, 'n'))
+      return later((s, p) => vilAnswer(s, p, n))(c)   // dune_villages_people.js
+    })))
     .then(C.literal('share').executes(later(vilTakeShare)))
     .then(C.literal('leave').executes(later((s, p) => vilStepDown(s, p, false)))
       .then(C.literal('yes').executes(later((s, p) => vilStepDown(s, p, true))))))
@@ -299,7 +331,7 @@ ServerEvents.commandRegistry(e => {
       if (v.chief) vilLeave(v)
       delete v.took
       delete v.tried
-      Object.keys(v.folk).forEach(id => { delete v.folk[id].t })
+      Object.keys(v.folk).forEach(id => { delete v.folk[id].t; delete v.folk[id].q })
     })))
     .then(C.literal('set').then(C.argument('points', A.INTEGER.create(e)).executes(c => {
       const n = A.INTEGER.getResult(c, 'points')

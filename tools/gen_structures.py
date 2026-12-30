@@ -40,6 +40,9 @@ S = [  # name, template, biomes, adaptation
     # the black domes of Barony, in pieces joined by jigsaw blocks (tools/place_giedi_domes.py)
     ('giedi_dome_large', 'giedi_dome_large_gate', ['giedi_industrial', 'giedi_wastes'], 'none'),
     ('giedi_dome_small', 'giedi_dome_small_gate', ['giedi_industrial', 'giedi_wastes'], 'none'),
+    # the seats of the chiefs, village, town and capital (tools/colony_seats.py): the living villages find their places by these tags
+    *[(f'seat_atreides_caladan_{n}', f'seat_atreides_caladan_{n}', ['caladan_coast'], 'beard_thin') for n in (1, 2, 3)],
+    *[(f'seat_harkonnen_giedi_prime_{n}', f'seat_harkonnen_giedi_prime_{n}', ['giedi_industrial', 'giedi_wastes'], 'beard_thin') for n in (1, 2, 3)],
     ('kaitain_pavilion', 'kaitain_pavilion', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
     ('kaitain_theatre', 'kaitain_theatre', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
     ('kaitain_banquet', 'kaitain_banquet', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
@@ -58,9 +61,10 @@ for k, pieces in (('large', ('mid', 'back', 'west', 'west_back', 'east', 'east_b
 # (depth of the jigsaw chain, max_distance_from_center) where 1 and 80 or 112 are too little; 128 is the limit without adaptation
 REACH = {'giedi_dome_large': (3, 128)}
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
+CHIEFS = [x[0] for x in S if x[0].startswith('seat_')]   # five layers up to the paving, the ground of the street
 # templates with layers under the ground that the game must not dig round: name -> ground_level_delta (dune_creatures:sunk_pool_element)
-SUNK = {'ecological_station': 16, 'imperial_hutment': 5}    # the ray dome of tools/place_ray_dome.py; place_emperor.py DEEP + 1
-GROUND = {'ecological_station': 0, 'imperial_hutment': 0, 'giedi_dome_large': -4, 'giedi_dome_small': -4, 'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+SUNK = {'ecological_station': 16, 'imperial_hutment': 5, **{k: 6 for k in CHIEFS}}    # the ray dome of tools/place_ray_dome.py; place_emperor.py DEEP + 1
+GROUND = {'ecological_station': 0, 'imperial_hutment': 0, 'giedi_dome_large': -4, 'giedi_dome_small': -4, 'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11, **{k: 0 for k in CHIEFS}}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
 RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one site on level ground instead of a ring
@@ -104,6 +108,10 @@ SETS = {
     'giedi_dome_small': ({'giedi_dome_small': 1}, 22, 10, 51072,
                          {'giedi_sites': (1, (0, 0, 92, 92)), 'giedi_outpost': (1, (0, 0, 20, 20)), 'giedi_tram': (1, (0, 0, 62, 62)),
                           'giedi_dome_large': (1, (-23, -71, 71, 129))}, (24, 4, -64)),
+    # a chief over a village more often than over a town, a capital now and then
+    'caladan_seats': ({'seat_atreides_caladan_1': 5, 'seat_atreides_caladan_2': 3, 'seat_atreides_caladan_3': 1}, 28, 12, 51180, {'caladan_keep': 7, 'caladan_hamlet': 6}, (24, 9, 64)),
+    'giedi_seats': ({'seat_harkonnen_giedi_prime_1': 5, 'seat_harkonnen_giedi_prime_2': 3, 'seat_harkonnen_giedi_prime_3': 1}, 28, 12, 51181,
+                    {'giedi_sites': 8, 'giedi_outpost': 5, 'giedi_tram': 6, 'giedi_dome_large': (1, (-23, -71, 71, 129)), 'giedi_dome_small': (1, (0, -23, 46, 32))}, (24, 8, -64)),
     'kaitain_sites': ({'kaitain_pavilion': 3, 'kaitain_theatre': 2, 'kaitain_banquet': 2}, 24, 11, 51010, {}, (36, 14, 32)),
     'salusa_sites': ({'salusa_parade': 2, 'salusa_prison': 3}, 24, 11, 51016, {}, (32, 14, 58)),
     'wallach_school': ({'wallach_school': 1}, 26, 12, 51017, {}, (38, 14, 64)),
@@ -124,6 +132,8 @@ FOOTPRINT = {
     'kaitain_sites': (89, 90, 0, 0, 88, 89),     # the pavilion (the banquet is 41 x 55, the theatre 49 x 49)
     'salusa_sites': (65, 57, 0, 0, 64, 56),      # the parade ground (the prison is 49 x 52)
     'arrakis_sites': (73, 71, 0, 0, 72, 70),     # the ray dome east of the station, and the sietch in depth
+    'caladan_seats': (45, 47, 0, 0, 44, 46),
+    'giedi_seats': (45, 47, 0, 0, 44, 46),
     # the five seats: measured round the corner of their chunk before, so half of a city could hang over a cliff on its pad
     'arrakeen': (91, 91, 0, 0, 90, 90),
     'carthag': (90, 87, 0, 0, 89, 86),
@@ -150,7 +160,7 @@ def spread(sp, sep, salt, clear, ground, foot=None):
 # Open ground too wide to light: no monster is born there at night.
 QUIET = {'oath_field', 'imperial_hutment'}
 for name, tpl, biomes, adapt in S:
-    if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
+    if name in RING or name in SOUGHT or name in CHIEFS or name == 'giedi_factory': w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
         **({'element_type': 'dune_creatures:sunk_pool_element', 'ground_level_delta': SUNK[name]} if name in SUNK else {'element_type': 'minecraft:single_pool_element'}),
