@@ -144,9 +144,9 @@ function boot(change) {
     .concat([cut('dune_storyplaces.js', 'stpAt')])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => vm.runInContext(t, ctx))
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
+  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
-    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, VIL_TOWNS, TOWN_STOCK, townSite, townGrows, townChief, townGround, townLoad })`, ctx)
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, VIL_TOWNS, TOWN_STOCK, townSite, townGrows, townChief, townGround, townLoad, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -717,9 +717,54 @@ test('the ground of the town: inside its bounds, small enough for one command', 
   law.streets.forEach(r => assert(r[2] < w[0] || r[0] > w[3] || r[3] < w[2] || r[1] > w[5], 'a street in the pond'))
   law.huts.forEach(h => assert(Object.keys(t.TOWN_STOCK).concat('townhall', 'residence', 'tavern').includes(h[0]) && h[1].split('/').pop().startsWith(h[0]), h[0]))
 })
+// ---------- the colony villages of the other peoples (dune_villages_others.js) ----------
+// a village which is already a colony: its place in the register and its chief, in its own world
+function hold(b, house, dim, tag, over) {
+  const t = boot(b); t.open()
+  const p = t.player('Ann', Object.assign({ level: t.world(dim), house, z: -7 }, over)), st = t.vilRead('')
+  t.vilAdd(st, 'colony_' + house + '_2:0,0', dim, 0, 64, 0); t.s.persistentData.putString('dune_villages', JSON.stringify(st))
+  t.put('easy_npc:humanoid', [tag], 1, -9, dim)
+  return Object.assign(t, { p, v: () => t.list()[0] })
+}
+test('the patent of an Imperial village', b => {
+  [['corrino', 'dune:kaitain', 'dune_npc_corrino_bailiff'], ['salusa', 'dune:salusa_secundus', 'dune_npc_salusa_warden']].forEach(([h, dim, tag]) => {
+    const t = hold(b, h, dim, tag, { rep: 4 }), { p } = t
+    t.known(p, 80); assert(t.button(p, 'vil.corrino.claim_button'), h); assert(t.heard(p, 'vil.corrino.rules'))
+    t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.corrino.favour')); assert(!t.foe(p), 'a stranger is tried')
+    p.rep = 10; t.run(p, 'dune_village claim'); assert.strictEqual(t.duels[p.uuid].key, 'patent_trial'); assert(t.foe(p))
+    t.foe(p).hp = 9; t.tick(); assert(t.heard(p, 'vil.corrino.won.yield')); assert.strictEqual(t.v().chief, p.uuid); assert.strictEqual(t.v().lives, true, 'the bailiff is dead')
+    assert.strictEqual(p.got['dune:solari'], 40); assert.strictEqual(p.repTo, 'corrino')
+    const q = t.player('Bob', { level: p.level, house: 'corrino', rep: 40, x: 0, z: -7 }); t.w.time += 8 * 24000
+    t.known(q, 80); assert(t.button(q, 'vil.corrino.retake_button')); assert(t.heard(q, 'vil.corrino.rules_champ')); t.run(q, 'dune_village claim')
+    t.foe(q).hp = 9; t.tick(); assert(t.heard(q, 'vil.corrino.won.champ')); assert.strictEqual(t.v().chief, q.uuid); assert(!q.got['dune:solari'], 'the prize twice')
+  })
+})
+test('the fallen Emperor', b => {
+  const t = hold(b, 'corrino', 'dune:kaitain', 'dune_npc_corrino_bailiff'), { p } = t
+  t.w.era = 2; t.known(p, 80); assert(t.heard(p, 'vil.no.era')); assert(!t.button(p, 'vil.corrino.claim_button')); t.run(p, 'dune_village claim'); assert(!t.foe(p))
+})
+test('the shares of a cave', b => {
+  const t = hold(b, 'smugglers', OPS, 'dune_npc_smuggler_captain'), { p } = t
+  p.bag['dune:solari'] = 199; t.known(p, 30); t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.no.own'))
+  t.known(p, 80); assert(t.button(p, 'vil.smugglers.claim_button')); assert(t.heard(p, 'vil.smugglers.price')); assert(String(t.heard(p, 'vil.smugglers.price') && p.said.map(String).join()).includes('200'))
+  t.run(p, 'dune_village claim'); assert(t.heard(p, 'vil.short')); assert.strictEqual(p.bag['dune:solari'], 199); assert(!t.v().chief)
+  p.bag['dune:solari'] = 210; t.run(p, 'dune_village claim'); assert.strictEqual(p.bag['dune:solari'], 10); assert.strictEqual(t.v().chief, p.uuid); assert.strictEqual(t.v().lives, true)
+  assert(!t.foe(p), 'a fight for a cave'); assert(t.heard(p, 'vil.smugglers.won.trust')); assert.strictEqual(p.got['dunemm:spice'], 16)
+  const q = t.player('Bob', { level: p.level, house: 'smugglers', x: 0, z: -7 }); q.bag['dune:solari'] = 340; t.w.time += 8 * 24000
+  t.known(q, 80); t.run(q, 'dune_village claim'); assert.strictEqual(t.v().chief, p.uuid, 'the price of the first'); q.bag['dune:solari'] = 350; t.run(q, 'dune_village claim')
+  assert.strictEqual(t.v().chief, q.uuid); assert.strictEqual(q.bag['dune:solari'], 0); assert(t.heard(q, 'vil.smugglers.won.retrust')); assert(!q.got['dunemm:spice'], 'the prize twice')
+})
+test('a village of the Sisterhood', b => {
+  [1, 2, 3, 4].forEach(era => {
+    const t = hold(b, 'bene_gesserit', 'dune:wallach_ix', 'dune_npc_wallach_proctor'), { p } = t
+    t.w.era = era; t.known(p, 100); assert(t.heard(p, 'vil.bene_gesserit.never')); t.run(p, 'dune_village claim'); assert(!t.foe(p)); assert(!t.v().chief, 'taken')
+    const need = t.vilNeed(t.v(), Math.floor(t.w.time / 24000) + 1); p.bag[need[0]] = need[1]; t.run(p, 'dune_village give')
+    assert.strictEqual(p.got['minecraft:experience_bottle'], 4); assert(t.heard(p, 'vil.bene_gesserit.gift')); p.bag[need[0]] = need[1]; t.run(p, 'dune_village give'); assert.strictEqual(p.got['minecraft:experience_bottle'], 4, 'lessons without end')
+  })
+})
 // ---------- texts ----------
 function checkTexts() {
-  const code = read('dune_villages.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
+  const code = read('dune_villages.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
   const keys = Object.keys(EN).filter(k => k.startsWith('dune.vil.')).concat('dune.why.village')
   const seen = new Set(['dune.why.village']), add = k => seen.add('dune.vil.' + k), t = boot()
   for (const m of code.matchAll(/["'](?:dune\.)?(vil\.[a-z0-9_.]+)["']/g)) if (!m[1].endsWith('.')) seen.add('dune.' + m[1])
@@ -734,11 +779,12 @@ function checkTexts() {
   for (let i = 1; i <= 3; i++) ['size.', 'atreides.face.', 'atreides.who.'].forEach(k => add(k + i))
   ;['night', 'day', 'boat', 'foot'].forEach(k => add('atreides.clue.' + k))
   ;['steward', 'duke', 'orders', 'gurney'].forEach(k => add('atreides.' + k))
-  Object.keys(t.VIL_HOUSES).forEach(h => (t.VIL_HOUSES[h].own || []).forEach(k => add(h + '.' + k)))
+  Object.keys(t.VIL_HOUSES).forEach(h => (t.VIL_HOUSES[h].own || []).forEach(k => add((t.VIL_HOUSES[h].words || h) + '.' + k)))
   vm.runInNewContext(/^const VIL_COMMON = .*$/m.exec(read('dune_villages_houses.js'))[0].replace('const VIL_COMMON =', '')).forEach(k => add('v.' + k))
   ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k))
-  add('folk.fremen')   // one word for each people of VCO_PEOPLES
-  seen.delete('dune.vil_on'); seen.delete('dune.vil_towns')
+  t.peoples.forEach(h => add('folk.' + h))
+  ;['corrino.bailiff', 'smugglers.captain', 'bene_gesserit.proctor'].forEach(add)   // the presets of their chiefs
+  ;['vil_on', 'vil_towns', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k))
   assert.deepEqual([keys.filter(k => !seen.has(k)), [...seen].filter(k => !keys.includes(k))], [[], []], 'texts nobody says, words without text')
   const files = fs.readdirSync(LANGS).filter(f => f.endsWith('.json'))
   assert.strictEqual(files.length, 11)
@@ -756,7 +802,7 @@ tests.forEach(([name, f]) => { try { f() } catch (err) { err.message = name + ':
 checkTexts()
 
 // ---------- defects: each one must be seen ----------
-const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js', K = 'dune_villages_harkonnen.js', T = 'dune_villages_town.js'
+const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js', K = 'dune_villages_harkonnen.js', T = 'dune_villages_town.js', O = 'dune_villages_others.js'
 const defects = [
   [G, "vilNo(p, vilWord(v, 'no.' + why), left)", "vilNo(p, 'no.' + why, left)", 'a wrong name is called a challenge'],
   [G, "getString('vil_on')) != '0'", "getString('vil_on')) == '1'", 'closed by default'],
@@ -839,7 +885,15 @@ const defects = [
   [T, '&& !seen.contains(p)', '', 'the player is counted again at each look'],
   [T, '|| 0) + 1) >= 2)', '|| 0) + 1) >= 1e9)', 'a town without its steward'],
   [R, " && vilKind(v).indexOf('town_') != 0", '', 'the town falls out of the register'],
-  [G, '    vilRanks(s, vilLoad(s))\n', '', 'the gate leaves the rank']
+  [G, '    vilRanks(s, vilLoad(s))\n', '', 'the gate leaves the rank'],
+  [O, "if (rep < PAT_FAVOUR)", 'if (false)', 'a stranger gets the patent'],
+  [O, "if (have < price)", 'if (false)', 'shares without money'],
+  [O, "  dvTake(p, 'dune:solari', price)\n", '', 'free shares'],
+  [O, 'shares[v.chief ? 1 : 0]', 'shares[0]', 'one price for all'],
+  [O, "  p.give(Item.of(gift[0], gift[1]))\n", '', 'the Sisters teach nothing'],
+  [H, 'eras: [0, 0], never', 'eras: [1, 4], never', 'the Sisterhood can be taken'],
+  [H, "VIL_HOUSES[h].words || h) + '.' + key", "h) + '.' + key", 'the warden has no words'],
+  [G, "if (vilLaw(h.v).shares) return smgClaim(s, p, h)", '', 'a duel for a cave']
 ]
 let missed = []
 defects.forEach(([file, from, to, name]) => {
