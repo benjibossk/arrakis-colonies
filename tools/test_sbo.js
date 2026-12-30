@@ -57,8 +57,8 @@ function halt(blocks) {
   const chests = [...blocks].filter(([, n]) => n == 'chest').map(([p]) => p.split(',').map(Number))
   assert(chests.length >= 2, 'two chests')
   chests.forEach(c => assert(beside(...c), 'a chest nobody reaches: ' + c))
-  // inside the car, behind its door, and on both sides of the platform
-  assert([...walked].some(k => { const [x, y, z] = k.split(',').map(Number); return y == DECK && z <= 13 && x >= 9 && x <= 26 }), 'the car cannot be entered')
+  // inside the cab of the engine, behind its door, and on both sides of the platform
+  assert([...walked].some(k => { const [x, y, z] = k.split(',').map(Number); return y == DECK && z == 13 && x >= 15 && x <= 17 }), 'the cab cannot be entered')
   T.marks.forEach(m => assert(walked.has(m.at.join()), 'a marker nobody reaches: ' + m.at))
   assert(![...blocks.values()].some(n => n.endsWith('_pane')), 'a pane: this place uses full glass only')
   return walked
@@ -66,11 +66,11 @@ function halt(blocks) {
 const walked = halt(T.blocks)
 assert.deepStrictEqual([...new Set(T.marks.flatMap(m => m.tags))].sort(), ['sbo', 'sbo_captain', 'sbo_foreman', 'sbo_halt', 'sbo_worker'])
 assert(T.marks.every(m => !m.tags.includes('dune_spawn')), 'dune_camps.js would sweep the markers away')
-assert(T.blocks.get('18,5,12') == 'air', 'the room of the car is not saved as air')
+assert(T.blocks.get('16,5,13') == 'air', 'the room of the cab is not saved as air')
 const broken = change => { const b = new Map(T.blocks); change(b); return () => halt(b) }
 caught('the stairs down filled in', broken(b => { for (let x = 17; x <= 22; x++) for (let y = 4; y <= 9; y++) for (let z = 22; z <= 24; z++) b.set([x, y, z].join(), y <= 7 ? 'stone' : 'air'); for (let x = 26; x <= 30; x++) for (const y of [5, 6]) b.set([x, y, 21].join(), 'air') }))
-caught('a pane in the car', broken(b => b.set('12,7,13', 'glass_pane')))
-caught('a walled up chest', broken(b => [[26, 11], [28, 11], [27, 12]].forEach(([x, z]) => { b.set([x, 5, z].join(), 'stone'); b.set([x, 6, z].join(), 'stone') })))
+caught('a pane in the engine', broken(b => b.set('12,7,13', 'glass_pane')))
+caught('a walled up chest of an ore tub', broken(b => [5, 6].forEach(y => b.set([21, y, 15].join(), 'stone'))))
 
 // ---------- the switch, the placement and the people ----------
 function boot(world, defect) {

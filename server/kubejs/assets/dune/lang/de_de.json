@@ -13457,5 +13457,12 @@
   "dune.emp.say.sardaukar_guard": "Die Wache antwortet nicht.",
   "dune.emp.open": "Der Hof des Imperators ist geöffnet.",
   "dune.emp.closed": "Der Hof des Imperators ist geschlossen.",
-  "dune.emp.coat": "Durch kaiserliche Gunst gehört euch das Hofgewand des Hauses Corrino."
+  "dune.emp.coat": "Durch kaiserliche Gunst gehört euch das Hofgewand des Hauses Corrino.",
+  "dune.trn.open": "Züge geöffnet: Die Hängebahn von Giedi Primus und der Erzzug von Ix werden zusammengesetzt, wenn jemand in der Nähe ist.",
+  "dune.trn.closed": "Züge geschlossen. Ein Zug an seinem Bahnhof, in Spielernähe, wird wieder zu Blöcken.",
+  "dune.trn.built": "[Züge] %s: Der Zug ist zusammengesetzt.",
+  "dune.trn.removed": "[Züge] %s: Der Zug besteht wieder aus Blöcken.",
+  "dune.trn.failed": "[Züge] %s: Zusammensetzen fehlgeschlagen (%s).",
+  "dune.trn.away": "[Züge] %s: nicht am Bahnhof oder kein Spieler in der Nähe, der Zug bleibt, wie er ist.",
+  "dune.trn.old": "[Züge] %s: Dieser Ort hat kein Gleis (vor den Zügen erzeugt), nichts wurde geändert."
 }

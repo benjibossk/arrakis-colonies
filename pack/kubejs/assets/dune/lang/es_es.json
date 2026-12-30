@@ -13457,5 +13457,12 @@
   "dune.emp.say.sardaukar_guard": "El guardia no responde.",
   "dune.emp.open": "La corte del Emperador está abierta.",
   "dune.emp.closed": "La corte del Emperador está cerrada.",
-  "dune.emp.coat": "Por favor imperial, el traje de corte de la Casa Corrino es vuestro."
+  "dune.emp.coat": "Por favor imperial, el traje de corte de la Casa Corrino es vuestro.",
+  "dune.trn.open": "Trenes abiertos: el tranvía de Giedi Prime y el tren de mineral de Ix se montan cuando hay alguien cerca.",
+  "dune.trn.closed": "Trenes cerrados. Un tren parado en su estación, cerca de un jugador, vuelve a ser bloques.",
+  "dune.trn.built": "[trenes] %s: el tren está montado.",
+  "dune.trn.removed": "[trenes] %s: el tren vuelve a ser bloques.",
+  "dune.trn.failed": "[trenes] %s: el montaje ha fallado (%s).",
+  "dune.trn.away": "[trenes] %s: no está en su estación o no hay jugadores cerca, el tren se queda como está.",
+  "dune.trn.old": "[trenes] %s: este lugar no tiene vía (generado antes de los trenes), no se ha cambiado nada."
 }
