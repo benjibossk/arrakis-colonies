@@ -12,8 +12,13 @@ const LINES = JSON.parse(DATA.split('const TRN_LINES = ')[1])
 
 // ---------- the data file is the one the generators write ----------
 const py = spawnSync('python', ['-X', 'utf8', '-c', 'import sys; sys.path.insert(0, "tools"); import gen_trains; sys.stdout.write(gen_trains.text())'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' })
-assert.strictEqual(py.status, 0, py.stderr)
-assert.strictEqual(py.stdout.replace(/\r/g, ''), DATA, 'run python tools/gen_trains.py')
+// the generator needs nbtlib, which GitHub does not have: there, only this comparison is left out
+const bare = /No module named 'nbtlib'/.test(py.stderr)
+if (bare) console.log('test_trn: nbtlib missing, the data file is not compared with its generator')
+else {
+  assert.strictEqual(py.status, 0, py.stderr)
+  assert.strictEqual(py.stdout.replace(/\r/g, ''), DATA, 'run python tools/gen_trains.py')
+}
 
 // ---------- the data against the templates ----------
 function template(name) {
