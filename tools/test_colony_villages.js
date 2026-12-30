@@ -1,0 +1,99 @@
+// The villages generated with the world which become colonies: the rules, the places and what they need. node tools/test_colony_villages.js
+const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
+const root = path.join(__dirname, '..'), DATA = path.join(root, 'server/kubejs/data'), F = 'dune_villages_colonies.js'
+const CODE = fs.readFileSync(path.join(root, 'server/kubejs/server_scripts', F), 'utf8').replace(/\r/g, '')
+const WG = path.join(DATA, 'dune/worldgen'), json = f => JSON.parse(fs.readFileSync(f, 'utf8'))
+const STYLES = path.join(root, 'mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards')
+const EN = json(path.join(root, 'server/kubejs/assets/dune/lang/en_us.json'))
+const VIL_HOUSES = vm.runInNewContext(fs.readFileSync(path.join(root, 'server/kubejs/server_scripts/dune_villages_houses.js'), 'utf8') + ';({ VIL_HOUSES, vilSize, vilHouse })', { VIL: { seats: [] }, vilKind: v => String(v.k).split(':')[0] })
+
+function boot(code) {
+  const w = { store: {}, tick: null, cmds: [], errors: [], players: [], cols: {}, officers: [], saves: 0 }
+  const ctx = vm.createContext({ console: { info() {}, error: m => w.errors.push(m) }, ServerEvents: { tick: f => { w.tick = f } }, Java: { loadClass: n => { throw Error('no class ' + n) } },
+    longLoad: (d, k) => w.store[k], longSave: (d, k, v) => { w.store[k] = v; w.saves++ }, vilOn: () => !w.shut, joueurs: () => w.players,
+    townMgr: () => ({ getColonyByWorld: id => w.cols[id] || null }), townChief: (on, v) => (on && v && v.chief) || '', townOfficer: (c, l, was, now) => w.officers.push([was, now]), vilGet: (st, k) => st[k] || null })
+  vm.runInContext(code, ctx)
+  w.s = { persistentData: {}, getLevel: () => ({}), runCommandSilent: c => w.cmds.push(c), getTickCount: () => w.t }
+  return Object.assign(w, vm.runInContext('({ VCO, VCO_PEOPLES, VCO_KINDS, vcoRead, vcoNumber, vcoGrows, vcoRoom, vcoIs, vcoRanks, vcoCol, vcoLoad, vcoQueue })', ctx))
+}
+const tests = []
+const test = (name, f) => tests.push([name, f])
+
+test('a broken store is an empty one', t => ['', null, '{', '[]', '3', 'null'].forEach(raw => assert.strictEqual(Object.keys(t.vcoRead(raw)).length, 0)))
+test('a number for each village, kept for good', t => {
+  const all = { 'colony_fremen_1:0,0': { n: 0 }, 'colony_fremen_3:9,9': { n: 2 } }
+  assert.strictEqual(t.vcoNumber(all, 'colony_fremen_2:4,4', 0), 1, 'two villages with one name')
+  assert.strictEqual(t.vcoNumber(all, 'colony_fremen_3:9,9', 7), 2, 'a village changes its name')
+})
+test('a village grows to its size, then one a day', t => {
+  const g = (o, size, n, room, fresh, awake) => t.vcoGrows(o, size, n, room, fresh, awake)
+  assert(g({}, 1, 4, 10, false, 0)); assert(!g({}, 1, 5, 10, true, 0), 'a hamlet as big as a town'); assert(!g({}, 3, 6, 6, true, 0), 'people without beds')
+  assert(!g({ full: 1 }, 3, 6, 20, false, 0), 'the dead are back at once'); assert(g({ full: 1 }, 3, 6, 20, true, 0))
+  assert(!g({}, 3, 1, 20, true, t.VCO.awake), 'no limit for the villages awake')
+})
+test('a full store forgets a plain village, never a colony', t => {
+  const all = {}
+  for (let i = 0; i < t.VCO.most; i++) all['colony_fremen_1:' + i + ',0'] = i == 3 ? {} : { id: i + 1 }
+  assert(t.vcoRoom(all)); assert(!all['colony_fremen_1:3,0']); assert.strictEqual(Object.keys(all).length, t.VCO.most - 1)
+  all.more = { id: 999 }; assert.strictEqual(t.vcoRoom(all), false); assert.strictEqual(Object.keys(all).length, t.VCO.most)
+})
+test('the colony of somebody else is never taken', t => {
+  const own = u => ({ getPermissions: () => ({ getOwner: () => u }) })
+  t.cols[4] = own('a-player')
+  assert.strictEqual(t.vcoCol(t.s, 'colony_fremen_1:0,0', { id: 4 }), null)
+  t.cols[4] = own(t.VCO_PEOPLES.fremen.owner); assert(t.vcoCol(t.s, 'colony_fremen_1:0,0', { id: 4 }))
+})
+test('who leads is an officer, once', t => {
+  const k = 'colony_fremen_1:0,0'
+  t.cols[4] = { getPermissions: () => ({ getOwner: () => t.VCO_PEOPLES.fremen.owner }) }; t.vcoLoad(t.s)[k] = { id: 4 }
+  t.vcoRanks(t.s, { [k]: { k, chief: 'u1' } }); t.vcoRanks(t.s, { [k]: { k, chief: 'u1' } })
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(t.officers)), [['', 'u1']])
+  t.vcoRanks(t.s, { [k]: { k, chief: null } }); assert.deepStrictEqual(JSON.parse(JSON.stringify(t.officers[1])), ['u1', ''], 'the old chief keeps the rank')
+})
+test('nothing runs while the villages are closed, or on another world', t => {
+  let asked = 0
+  const p = { x: 0, z: 0, level: { dimension: 'dune:arrakis', getChunkSource() { asked++; return { getChunkNow: () => null } } } }
+  t.players.push(p); const tick = n => { t.t = n; t.tick({ server: t.s }) }
+  t.shut = true; tick(41); assert.strictEqual(asked, 0); t.shut = false
+  p.level.dimension = 'minecraft:the_nether'; tick(41); assert.strictEqual(asked, 0, 'every world is searched')
+  p.level.dimension = 'dune:arrakis'; for (let i = 0; i < 100; i++) tick(i); assert(asked > 0 && asked <= 9, 'looked at ' + asked + ' chunks in five seconds')
+  assert.deepStrictEqual(t.errors, [])
+})
+test('each people has its places, its chief and its words', t => {
+  const owners = new Set()
+  Object.keys(t.VCO_PEOPLES).forEach(h => {
+    const law = t.VCO_PEOPLES[h]
+    assert(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(law.owner) && !owners.has(law.owner), h + ': owner'); owners.add(law.owner)
+    assert(fs.existsSync(path.join(DATA, 'dune_peuples/easy_npc/preset/humanoid', law.preset + '.npc.snbt')), h + ': no chief')
+    assert(EN['dune.vil.folk.' + law.folk[0]], h + ': the people have no name')
+    assert(fs.readdirSync(STYLES).some(d => fs.existsSync(path.join(STYLES, d, 'pack.json')) && json(path.join(STYLES, d, 'pack.json')).name == law.pack), h + ': no style')
+    const sets = fs.readdirSync(path.join(WG, 'structure_set')).map(f => json(path.join(WG, 'structure_set', f)))
+    for (let i = 1; i <= 3; i++) {
+      const id = 'colony_' + h + '_' + i, st = json(path.join(WG, 'structure', id + '.json'))
+      assert(sets.some(s => s.structures.some(o => o.structure == 'dune:' + id && o.weight > 0)), id + ' is never placed')
+      assert(fs.existsSync(path.join(WG, 'template_pool', String(st.start_pool).replace('dune:', '') + '.json')), id + ': no start')
+      assert.strictEqual(VIL_HOUSES.vilSize({ k: id + ':0,0' }), i, id + ': size'); assert.strictEqual(VIL_HOUSES.vilHouse({ k: id + ':0,0' }), law.house, id + ': House')
+    }
+  })
+})
+
+const run = code => tests.forEach(([name, f]) => { try { f(boot(code)) } catch (err) { err.message = name + ': ' + err.message; throw err } })
+run(CODE)
+const defects = [
+  ['while (used[n]) n++', '', 'two villages with one name'],
+  ['if (all[k] && all[k].n !== undefined) return all[k].n', '', 'a village changes its name'],
+  ['Math.min(VCO.people[size], room)', 'room', 'a hamlet as big as a town'],
+  [' && awake < VCO.awake', '', 'no limit for the villages awake'],
+  [' && (!e.full || fresh)', '', 'the dead are back at once'],
+  ['.find(k => !all[k].id)', '[0]', 'a colony is forgotten'],
+  [' && String(col.getPermissions().getOwner()) == VCO_PEOPLES[vcoKind(k).h].owner', '', 'the colony of a player is taken'],
+  ["    if ((e.officer || '') == id) return\n", '', 'the rank is given at each save'],
+  ['t % VCO.scan == 41 && vilOn(s)', 't % VCO.scan == 41', 'searching while closed'],
+  ['t % VCO.scan == 41', 't % 10 == 1', 'searching all the time'],
+  ["fremen: { house: 'fremen'", "fremen: { house: 'atreides'", 'the wrong House']
+]
+defects.forEach(([from, to, why]) => {
+  assert(CODE.includes(from), 'the defect is out of date: ' + why)
+  assert.throws(() => run(CODE.replace(from, () => to)), undefined, 'not seen: ' + why)
+})
+console.log('colony villages: ' + tests.length + ' tests, ' + defects.length + ' defects seen')

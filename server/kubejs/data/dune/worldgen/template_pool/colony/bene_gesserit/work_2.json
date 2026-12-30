@@ -1,0 +1,35 @@
+{
+ "fallback": "minecraft:empty",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/bene_gesserit/builder1",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/bene_gesserit/lumberjack1",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "dune_creatures:sunk_pool_element",
+    "ground_level_delta": 2,
+    "location": "dune:colony/bene_gesserit/stonemason1",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  }
+ ]
+}

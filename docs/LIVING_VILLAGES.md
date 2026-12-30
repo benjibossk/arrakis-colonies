@@ -1,6 +1,6 @@
 # Living villages: towns that know you, and how each House lets you rule one
 
-Status: design. Only the part marked **built** in section 9 exists, and it is closed until it has been seen in game.
+Status: the part marked **built** in section 9 is in the game and open since 31 December 2026. The rest is design.
 Facts come from the local wiki export. **[INV]** marks what we invent because the books say nothing.
 
 ## 1. The idea
@@ -44,7 +44,28 @@ Target: two or three places that can be taken per world, not more. Fewer places 
 | Umbu Sietch, Hobars Gap, Tasmin Sink | Umbu, Hobars, Tasmin | same name, a fair guess |
 | Sietch Abbir, Sietch Makab, Coanua Sietch, Sietch of Alhen, Gara Rulen | Bikouros, Rajifiri, Takim, Saajid, Djedida | both names are real, the pairing is ours [INV] |
 
-## 3. MineColonies everywhere? No: a mix
+### Villages of colonists, on every world
+
+Like the villages of the base game, but each one is a real MineColonies colony owned by its House. Three sizes on each world: hamlet, village, town. All names of these villages and of their heads are **[INV]**.
+
+| World | People | Head | How it is taken |
+|---|---|---|---|
+| Arrakis | Fremen | naib | the challenge or the oath |
+| Arrakis | free traders | captain | the shares are bought |
+| Caladan | Atreides | steward | the affair |
+| Giedi Prime | Harkonnen | overseer | the ledger and the knife |
+| Kaitain | Corrino | bailiff | the patent, era 1 only |
+| Salusa Secundus | Corrino | warden | the patent, eras 1 to 3 |
+| Wallach IX | Bene Gesserit | proctor | never |
+
+- `tools/gen_colony_villages.py` turns our own MineColonies styles into the houses of these villages. The world lays them down with their hut blocks.
+- `dune_villages_colonies.js` founds the colony the first time a player comes near, one hut at a time. Far from players nothing is loaded.
+- `dune_villages_roads.js` links some close villages (44 chunks at most) by a road made for the world. It is laid near players only, on natural ground, and stops rather than cut a building, water or a cliff. No road between the caves of the free traders. On Caladan, Wallach IX and Kaitain, where villages are rarer, two squares of the grid that touch only by a corner are joined too.
+
+## 3. MineColonies everywhere? First a mix, then yes for new villages
+
+The table below was the first plan. Orsa and the measures on Arrakis showed that a founding spread over time is cheap, so new villages are now colonies too (section 2). Sietches, camps and the older villages stay as the table says.
+
 
 What we read in the code of MineColonies 1.1.1451:
 
@@ -148,14 +169,14 @@ An **overseer** [INV] runs a works of Giedi Prime and lives by numbers. The need
 
 After era 1 no Harkonnen rules anywhere: these villages wait, and count for nobody.
 
-### Corrino: the patent
-A **bailiff** holds a sealed patent from the Emperor. Win the Court's favour, pass a trial against a Sardaukar who yields, receive the patent. Rank counts more than love here: House reputation weighs more than standing. You owe a tax and a clean road for the couriers.
+### Corrino: the patent (built, not seen in game yet)
+A **bailiff** on Kaitain, a **warden** on Salusa Secundus. The usual standing is asked, plus 10 of reputation with House Corrino. Then a Sardaukar tries you, and yields in the end. Against a player who holds the patent, a Sardaukar answers for them. On Kaitain only in era 1. The tax and the couriers are not built.
 
-### Smugglers: the shares
-A hollow belongs to those who hold its **debts**. Buy shares with contracts and solari, then the crews vote. The rival captain may be bought, scared or fought. If they lose they leave with their ship and may come back as a client. You owe a share to every crew.
+### Smugglers: the shares (built, not seen in game yet)
+Nobody fights for a cave. The usual standing, then 200 solari paid at once, or 350 when a player holds the shares. The captain stays and works for you. Crew votes and rival captains are not built.
 
-### Bene Gesserit: the hand behind the chair
-You never rule. You choose who does. Pass the test of self-control, place an adviser near a chief of another House, and share what that village hears. If the chief is another player, nothing changes hands without their consent. If you are found out, you lose the place, not your standing elsewhere.
+### Bene Gesserit: the lesson (built, not seen in game yet)
+A village of the Sisterhood is never taken, in any era. The need of the day earns four bottles of experience, once a day. The hand behind the chair (an adviser placed near another chief) stays an idea: it needs the consent of players.
 
 ### An enemy village: siege or betrayal
 A village of an enemy House cannot learn to love you in the open. Two ways, only for villages made by the world and held by no player:
@@ -185,15 +206,15 @@ Afterwards the village starts from "stranger". A conquered place must still be w
 | Sietch | a title, one small share of spice and water a day | the day's need first |
 | Atreides hamlet | fish and wood | the day's need first |
 | Harkonnen works | iron and andesite alloy | the quota of the day |
-| Corrino town | silk, glass, a pass at Court | the tax |
-| Smugglers' hollow | cheap contraband | a share for the crews |
-| Bene Gesserit | secrets, one warning a day | silence |
+| Corrino village | gold and bread on Kaitain, iron and bread on Salusa | the day's need first |
+| Free traders' cave | spice and a literjon of water | the day's need first |
+| Bene Gesserit | no chief: experience for each need brought | nothing |
 
 No duty done, no share that day. That is the whole punishment. The share is small on purpose: never a farm. A town gives it twice, a capital three times.
 
 ## 9. What exists, and the order of work
 
-**Built, closed by default, never seen in game yet** (`tools/test_villages.js`):
+**Built, open by default** (`tools/test_villages.js`):
 
 | File | What it holds |
 |---|---|
@@ -203,6 +224,9 @@ No duty done, no share that day. That is the whole punishment. The share is smal
 | `dune_villages.js` | the card, gifts by hand or parcel, duels, the chief |
 | `dune_villages_people.js` | placing the steward and the overseer, the affair of Caladan |
 | `dune_villages_harkonnen.js` | the ledger, the knife, the word to the Baron |
+| `dune_villages_colonies.js` | villages of the world which become colonies |
+| `dune_villages_roads.js` | the roads between them |
+| `dune_villages_others.js` | the patent, the shares, the lesson of the Sisters |
 | `dune_villages_town.js` | one real MineColonies town, Orsa on Caladan, owned by House Atreides |
 
 **Seats.** Halls of three sizes (village, town, capital) stand on Caladan and Giedi Prime. Our script puts the chief, the guards and the folk there when a player comes near, and brings back a chief who is missing. They appear only in chunks made after this version. The fishing hamlets of Caladan and the factories of Giedi Prime are villages too.
@@ -216,9 +240,9 @@ Players use the buttons of the chief, or `/dune_village`. Operators: `/dune_vill
 Next, in this order:
 
 1. See the Fremen, Atreides and Harkonnen ways in game, then open them.
-2. Corrino, then the smugglers.
+2. See Corrino, the free traders and the Sisterhood in game.
 3. Measure the town of Orsa with 4 players, before making others.
-4. Bene Gesserit last: it needs villages held by others.
+4. The hand behind the chair for the Bene Gesserit: it needs villages held by others.
 
 **Proved on a throwaway dedicated server, with one test player and no game window:** a colony owned by a House is made without a player owner, our buildings are registered as its huts, citizens come, take jobs and work (fish caught, wood cut), and a restart keeps it all. A town works only while a player is close: loaded chunks alone are not enough. Average server tick: 2.6 ms with nothing, 5.7 with one player and an inactive town, 5.9 to 6.5 with one player and 14 citizens.
 

@@ -5,6 +5,7 @@ Village (home, works, store, farm huts): triangular timber huts whose roof runs 
 import re, zlib
 import colony_styles as cs
 import colony_huts as ch
+import panes
 from colony_huts import AIR, SUB, SOLID, DIR, OPP, Room
 
 M = 'minecraft:'
@@ -700,7 +701,9 @@ class Caladan(ch.Town, cs.Atreides):
             elif m == s.STAIR and y <= 3 and q < .6: out[(x, y, z)] = M + 'mossy_stone_brick_stairs' + b[len(m):]
             elif b == s.TILE and q < .15: out[(x, y, z)] = M + 'cracked_deepslate_tiles'
             elif b == s.PAVE and y == 1: out[(x, y, z)] = b if q < .5 else M + ('cobblestone' if q < .68 else 'mossy_cobblestone' if q < .86 else 'gravel')
-        p.b.update({k: v for k, v in out.items()}); return p
+        p.b.update({k: v for k, v in out.items()})
+        panes.tight_windows(p.b, {s.GLASS: 'create:ornate_iron_window'})                 # no pane with a gap beside it
+        return p
 
 
 def self_ridge(p, x, t): return next((z for z in range(p.sz) if p.b.get((x, t - 1, z), SUB) not in (AIR, SUB)), 0)
