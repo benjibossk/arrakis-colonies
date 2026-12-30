@@ -24,6 +24,6 @@ No licence change is proposed: keep GPL-3.0 for code and CC BY-SA 4.0 for our as
 
 - Desert Behemoths: Sandworms! by frozenhamburgers and JellyCarbonara (GPL-3.0), base of our fork `mods-src/dune-worms`: see its `NOTICE` and `pack/licenses/THIRD-PARTY.txt`.
 - [Trade Post for MineColonies](https://www.curseforge.com/minecraft/mc-mods/mc-trade-post) by Ayar and Alysar (GPL-3.0), unmodified, referenced.
-- [Chronicle Caravans](https://github.com/Loup0007A/chronicle-caravans) by Loup0007A (MIT), unmodified, referenced.
+- [Chronicle Caravans](https://github.com/Loup0007A/chronicle-caravans) by Loup0007A (MIT), referenced; its jar is not changed or redistributed, our Dune Pillards mod patches it in memory when the game loads so that it runs on Arrakis.
 - [Create: Rock & Stone](https://modrinth.com/mod/wy2arhik) (LGPL-3.0), unmodified, referenced.
 - All other mods and the two optional shaders are referenced, not redistributed. Authors are named on their own CurseForge pages, linked from the pack's dependencies.

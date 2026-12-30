@@ -217,7 +217,7 @@ Part of the code, scripts and generated assets was made with the help of an AI a
 - Our original assets: CC BY-SA 4.0, see `LICENSE-ASSETS`
 - NPC voice files: AI-generated, not covered by the two licences above, see `server/kubejs/assets/dune_voice/notice.txt`
 - Third-party mods: each keeps its own licence
-- **Trade and resources**, unmodified and downloaded from their own pages: [Trade Post for MineColonies](https://www.curseforge.com/minecraft/mc-mods/mc-trade-post) by Ayar and Alysar (GPL-3.0), [Chronicle Caravans](https://github.com/Loup0007A/chronicle-caravans) by Loup0007A (MIT) and [Create: Rock & Stone](https://modrinth.com/mod/wy2arhik) (LGPL-3.0).
+- **Trade and resources**, unmodified and downloaded from their own pages: [Trade Post for MineColonies](https://www.curseforge.com/minecraft/mc-mods/mc-trade-post) by Ayar and Alysar (GPL-3.0), [Chronicle Caravans](https://github.com/Loup0007A/chronicle-caravans) by Loup0007A (MIT, patched at load by our Dune Pillards mod to run on Arrakis) and [Create: Rock & Stone](https://modrinth.com/mod/wy2arhik) (LGPL-3.0).
 - **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT and [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
 - **Controller support**: [Controlify](https://modrinth.com/mod/controlify) and its library [YACL](https://modrinth.com/mod/yacl), by isXander, unmodified.
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.

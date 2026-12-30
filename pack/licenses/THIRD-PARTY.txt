@@ -14,6 +14,7 @@ Unmodified mods, downloaded from their own pages:
     https://www.curseforge.com/minecraft/mc-mods/mc-trade-post
   Chronicle Caravans, by Loup0007A, MIT
     https://github.com/Loup0007A/chronicle-caravans
+    (jar not changed; dune-pillards patches its classes in memory to run on Arrakis)
   Create: Rock & Stone, LGPL-3.0
     https://modrinth.com/mod/wy2arhik
 
