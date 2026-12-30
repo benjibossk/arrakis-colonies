@@ -215,4 +215,14 @@ HOUSES.forEach(h => {
 ;[['dune_acts.js', /storyWon\(p, 'war_trusted'\) &&\n[^\n]*pathReady\(p\)/], ['dune_war.js', /pathHonour\(s, p\)/], ['dune_war.js', /kind == 'sister'[^\n]*pathNote\(s, p\.uuid, 'sisters', 1\)/],
   ['dune_company.js', /pathNote\(s, p\.uuid, 'squads', 1\)/], ['dune_front.js', /pathNote\(s, p\.uuid, 'ops', f\.id\)/], ['dune_smugglers.js', /pathNote\(server, p\.uuid, 'runs', 1\)/]]
   .forEach(x => assert(x[1].test(read(x[0])), x[0] + ': ' + x[1]))
+// ---------- the lots that are still closed ----------
+// No step and no quest may wait for a lot nobody can enter (register: dune_lots_engine.js, once it is there)
+if (fs.existsSync(path.join(SCRIPTS, 'dune_lots_engine.js'))) {
+  const l = vm.createContext({})
+  vm.runInContext(read('dune_lots_engine.js') + ';this.L = LOTS', l)
+  const closed = l.L.filter(x => !x.open), files = fs.readdirSync(SCRIPTS).filter(f => f.endsWith('.js') && !/^dune_lots/.test(f)).map(f => [f, read(f)])
+  assert(closed.length)
+  closed.forEach(lot => files.filter(f => f[0].startsWith('dune_' + lot.id) || f[1].indexOf("'" + (lot.key || lot.doc) + "'") >= 0).forEach(f =>
+    assert(!/pathNote\(|storyStep\(|duneQuestMark\(|ftbquests change_progress/.test(f[1]), f[0] + ' completes a quest, but the lot ' + lot.id + ' is closed')))
+}
 console.log('house paths: ok (6 Houses, 3 acts, a town, an army and machines in each, 6 endings)')
