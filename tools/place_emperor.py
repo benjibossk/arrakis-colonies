@@ -31,6 +31,9 @@ PALE = {C + 'polished_cut_dripstone': C + 'polished_cut_limestone'}      # its b
 SEAM = M + 'pearlescent_froglight[axis=y]'; LAMP = M + 'sea_lantern'
 FOOT = M + 'smooth_sandstone'
 PAD = M + 'lodestone'
+QUARTZ = M + 'smooth_quartz'; CUSHION = M + 'purple_concrete'; ROD = M + 'end_rod[facing=up]'
+# the fine lines of light between the neck of the hutment and the belly of the sphere: spaced, none wall-like
+RODS = ((0, 0), (3, 1), (-1, 3), (-3, -1), (1, -3))
 
 
 def noise(x, y, z): return ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) % 101 / 101
@@ -43,17 +46,29 @@ def lerp(pts, x):
     return pts[-1][1]
 
 
+def plate(x, z):
+    """Four draws of the plate over (x, z): the plates are cut along the square contours, 4 deep and 5 long, so that
+    neighbours end at different lengths and stand at different heights."""
+    ax, az = abs(x), abs(z)
+    k = (x > 0, z > 0, ax > az, (max(ax, az) + 1) // 4, (min(ax, az) + (max(ax, az) + 1) // 4 * 2) // 5)
+    n = (k[0] * 7 + k[1] * 13 + k[2] * 29 + k[3] * 71 + k[4] * 113 + 5) * 2654435761 % 2 ** 32
+    return [(n >> s) % 97 for s in (4, 11, 18, 24)]
+
+
 def roof(x, z):
     """(height, band index, arris) of the metal over (x, z); height 0 where there is none."""
     ax, az = abs(x), abs(z)
     r = max(ax, az)                                  # the middle: a concave pyramid drawn up to a narrow neck
-    mid = lerp([(0, APEX), (4, APEX), (7, 18), (13, 13), (20, 9.5), (26, 6.5), (27, 5), (28, 0)], r) if r <= 28 else 0
+    d = plate(x, z)
+    front = z > 0 and ax <= 10                       # the door and its apron stay clean
+    # the flanks: here and there a plate runs past the edge of the pyramid
+    edge = 28 + (0 if front else (0, 0, 1, 3, 0, 2, 4)[d[0] % 7])
+    mid = lerp([(0, APEX), (4, APEX), (7, 18), (13, 13), (20, 9.5), (26, 6.5), (27, 5), (28, 3), (32, 2)], r) if r <= edge else 0
     u, w = (ax + az) / 1.414, abs(ax - az) / 1.414   # the four wings, along the diagonals
     wing = 0
-    if 18 <= u <= 64:
+    if 18 <= u <= 64 + (-9, -4, 0, 3, -6)[d[1] % 5]:       # no two plates of a tip end together
         half = lerp([(18, 12), (40, 10), (56, 7), (64, 4)], u)
-        # the broken edge: every plate of a wing ends where it ends, some short, some long
-        half -= (0, 1, 3, 0, 2)[(r // 3 * 7) % 5] * (w > 2)
+        half += (-4, -2, 0, 2, 3, -1)[d[0] % 6]                # the broken edge
         if w <= half:
             # heights and plate lines follow the square contours, as the body's: the plates stay straight
             wing = lerp([(13, 13), (20, 9.5), (28, 6), (37, 4), (45, 2)], r)
@@ -63,6 +78,8 @@ def roof(x, z):
     band = run % len(BANDS)
     arris = arris and band != 3
     if band == 0: h += .6                            # the lip of a plate stands proud of the next
+    if r > 5 and not (front and r > 22):             # plates that ride over their neighbours; the neck stays clean
+        h += (0, 0, 0, .5, .5, 1, 1.6)[d[2] % 7]
     return max(1, h), band, arris
 
 
@@ -78,6 +95,13 @@ def hutment(v):
             v.set(x, y, z, st if y == full else (IRON if y % 3 else JOINT[0]))
         if slab: v.set(x, full + 1, z, sl + '[type=bottom]')
         v.set(x, 0, z, TILES)
+    # the jutting plates: the lip of one plate in three sticks a block out over the drop
+    for (x, z), (h, band, arris) in cells.items():
+        if band != 0 or max(abs(x), abs(z)) <= 5 or plate(x, z)[3] % 3: continue
+        nx, nz = (x + (1 if x > 0 else -1), z) if abs(x) > abs(z) else (x, z + (1 if z > 0 else -1))
+        full = int(h)
+        if int(cells.get((nx, nz), (0,))[0]) >= full - 1 or (nz > 0 and abs(nx) <= 10) or max(abs(nx), abs(nz)) > 46: continue
+        v.set(nx, full, nz, M + 'smooth_stone_slab[type=top]')
     return cells
 
 
@@ -154,17 +178,21 @@ def throne(v):
         for x in range(-hw, hw + 1):
             for z in range(-15, zf + 1):
                 v.set(x, y, z, SEAM if x == 0 and z > -13 else (BRASS if z == zf and abs(x) == hw else TILES if z == zf else DEEPS))
-    v.set(0, 4, -14, M + 'polished_blackstone_stairs[facing=north,half=bottom,shape=straight]')
-    for x in (-1, 1):
-        v.set(x, 4, -14, GOLD); v.set(x, 5, -14, M + 'lantern[hanging=false]')
-    for y in range(1, 10):                                              # the tall back: dark, two gilt lines, two slits of light
+    chair = M + 'smooth_quartz_stairs[facing=north,half=bottom,shape=straight]'
+    for x in (-1, 0, 1):
+        v.set(x, 4, -13, chair)                                         # the seat
+        for y in range(4, 9): v.set(x, y, -14, CUSHION if x == 0 and y < 8 else QUARTZ)   # the high back, clear of the wall
+    v.set(0, 9, -14, GOLD)
+    for x in (-1, 1): v.set(x, 9, -14, M + 'smooth_quartz_slab[type=bottom]')
+    for x in (-2, 2):                                                   # the arms, capped with gold
+        v.set(x, 4, -14, QUARTZ); v.set(x, 4, -13, QUARTZ)
+        v.set(x, 5, -14, QUARTZ); v.set(x, 5, -13, GOLD)
+        v.set(x, 6, -14, M + 'smooth_quartz_slab[type=bottom]')
+        v.set(x * 2, 3, -13, M + 'lantern[hanging=false]')
+    for y in range(1, 11):                                              # the wall behind: dark, one thin frame
         for x in range(-4, 5):
-            st = TILES
-            if abs(x) == 4: st = BRASS
-            elif abs(x) == 2 and 4 <= y <= 8: st = LAMP
-            elif x == 0 and y >= 4: st = GOLD
-            elif y == 9 or (abs(x) == 1 and y == 7): st = GOLD
-            if y >= 4 or abs(x) > 2: v.set(x, y, -15, st)
+            rim = (abs(x) == 4 and 4 <= y <= 9) or y == 9
+            v.set(x, y, -16, GOLD if rim and y == 9 and abs(x) == 4 else M + 'chiseled_deepslate' if rim else TILES)
     for x in (-7, 7):
         for y in (1, 2, 3, 4): v.set(x, y, -15, IRON)
         v.banner(x, 5, -15, 'corrino', 0)
@@ -179,6 +207,7 @@ def lights(v):
         for z in range(-14, 13, 4):
             y = ceiling(x, z) - 1
             if v.get(x, y, z) == AIR: v.set(x, y, z, M + 'light[level=12]')
+    for x in (-3, 3): v.set(x, 8, -12, M + 'light[level=15]')              # on the seat
     for z in range(16, 28, 4): v.set(0, 5, z, M + 'light[level=12]')
 
 
@@ -211,6 +240,11 @@ def build():
         assert (x, y + DY, z) not in v.b, ('the sphere touches the hutment', x, y, z)
         v.b[(x, y + DY, z)] = st
     for (x, y, z), t in s.nbt.items(): v.nbt[(x, y + DY, z)] = t
+    for x, z in RODS:
+        low = max(y for y in range(0, DY) if v.b.get((x, y, z), AIR) != AIR)
+        y = low + 1
+        while v.b.get((x, y, z), AIR) == AIR: v.set(x, y, z, ROD); y += 1
+        assert y > APEX + 4, ('the line of light met something before the sphere', x, z, y)
     return v
 
 

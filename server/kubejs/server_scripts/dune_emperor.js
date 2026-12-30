@@ -5,9 +5,9 @@
 const EMP_RISE = 38          // gen: place_emperor.py LIFT
 const EMP_STRUCTURE = 'dune:imperial_hutment'
 
-function empInside(p, x, y, z) {
+function empInside(level, x, y, z) {
   try {
-    let found = p.level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](new ArkPos(x, y, z), ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse(EMP_STRUCTURE)))
+    let found = level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](new ArkPos(x, y, z), ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse(EMP_STRUCTURE)))
     return !!found && found.isValid() == true
   } catch (err) { console.error('[dune] the Emperor\'s column was not read: ' + err); return false }
 }
@@ -26,7 +26,7 @@ function empLanding(level, x, y, z) {
 BlockEvents.rightClicked('minecraft:lodestone', e => {
   let p = e.player, b = e.block
   if (!p || String(e.hand) != 'MAIN_HAND' || String(e.item.id) == 'minecraft:compass') return
-  if (!empInside(p, b.x, b.y, b.z)) return
+  if (!empInside(p.level, b.x, b.y, b.z)) return
   let to = empLanding(p.level, b.x, b.y, b.z)
   if (to === null) return
   p.fallDistance = 0
@@ -37,5 +37,9 @@ BlockEvents.rightClicked('minecraft:lodestone', e => {
 
 // the pads are not to be carried off: without them the ship could not be reached
 BlockEvents.broken('minecraft:lodestone', e => {
-  if (e.player && !e.player.creative && empInside(e.player, e.block.x, e.block.y, e.block.z)) e.cancel()
+  if (e.player && !e.player.creative && empInside(e.player.level, e.block.x, e.block.y, e.block.z)) e.cancel()
+})
+// nor blown up (a lodestone withstands no more than stone): nothing explodes inside the Emperor's camp
+LevelEvents.beforeExplosion(e => {
+  if (e.level.getServer() && empInside(e.level, Math.floor(e.x), Math.floor(e.y), Math.floor(e.z))) e.cancel()
 })
