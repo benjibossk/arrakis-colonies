@@ -731,76 +731,94 @@
   "Win the trust of two Houses that hate each other, such as Atreides and Harkonnen: 10 reputation with both."
  ],
  "cf_atreides/war_first": [
-  "First Order",
+  "The Duke's Order",
   "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_atreides/war_trusted": [
-  "A Trusted Hand",
+  "The Duke's Trust",
   "Carry out five orders. Your House now counts on you, and its rivals know your name."
  ],
  "cf_atreides/war_aim": [
   "The Name Restored",
-  "Supreme aim: justice for Leto, and Arrakis ruled with its people. Help House Atreides reach 100 points of influence in the war."
+  [
+   "Supreme aim: justice for Leto, and Arrakis ruled with its people. Help House Atreides reach 100 points of influence in the war.",
+   "The ending comes after the triumph, once the last act is won and one colony of your team shows: Happiness: 6; Fremen: reputation 25."
+  ]
  ],
  "cf_harkonnen/war_first": [
-  "First Order",
+  "The Baron's Order",
   "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_harkonnen/war_trusted": [
-  "A Trusted Hand",
+  "Useful to the Baron",
   "Carry out five orders. Your House now counts on you, and its rivals know your name."
  ],
  "cf_harkonnen/war_aim": [
   "A Harkonnen on the Throne",
-  "Supreme aim: squeeze Arrakis until its spice buys the Imperium. Help House Harkonnen reach 100 points of influence in the war."
+  [
+   "Supreme aim: squeeze Arrakis until its spice buys the Imperium. Help House Harkonnen reach 100 points of influence in the war.",
+   "The ending comes after the triumph, once the last act is won and one colony of your team shows: Guards: 12; Barracks (level 2)."
+  ]
  ],
  "cf_fremen/war_first": [
-  "First Order",
+  "The Naib's Word",
   "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_fremen/war_trusted": [
-  "A Trusted Hand",
+  "Blood of the Tribe",
   "Carry out five orders. Your House now counts on you, and its rivals know your name."
  ],
  "cf_fremen/war_aim": [
   "Water for Arrakis",
-  "Supreme aim: the dream of Liet, a green Arrakis with no master from another world. Help the Fremen reach 100 points of influence in the war."
+  [
+   "Supreme aim: the dream of Liet, a green Arrakis with no master from another world. Help the Fremen reach 100 points of influence in the war.",
+   "The ending comes after the triumph, once the last act is won and one colony of your team shows: Citizens who work the land: 4."
+  ]
  ],
  "cf_corrino/war_first": [
-  "First Order",
+  "The Emperor's Order",
   "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_corrino/war_trusted": [
-  "A Trusted Hand",
+  "The Emperor's Confidence",
   "Carry out five orders. Your House now counts on you, and its rivals know your name."
  ],
  "cf_corrino/war_aim": [
   "The Throne Unchallenged",
-  "Supreme aim: no House strong enough to refuse the Emperor. Help House Corrino reach 100 points of influence in the war."
+  [
+   "Supreme aim: no House strong enough to refuse the Emperor. Help House Corrino reach 100 points of influence in the war.",
+   "The ending comes after the triumph, once the last act is won and one colony of your team shows: Houses that trust you (10): 2."
+  ]
  ],
  "cf_smugglers/war_first": [
-  "First Order",
+  "The First Job",
   "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_smugglers/war_trusted": [
-  "A Trusted Hand",
+  "One of the Crew",
   "Carry out five orders. Your House now counts on you, and its rivals know your name."
  ],
  "cf_smugglers/war_aim": [
   "Everyone Buys From Us",
-  "Supreme aim: spice that no throne controls. Help the Smugglers reach 100 points of influence in the war."
+  [
+   "Supreme aim: spice that no throne controls. Help the Smugglers reach 100 points of influence in the war.",
+   "The ending comes after the triumph, once the last act is won and one colony of your team shows: Couriers: 3; Two enemy Houses that both trust you (10)."
+  ]
  ],
  "cf_bene_gesserit/war_first": [
-  "First Order",
+  "The Sisterhood's Order",
   "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_bene_gesserit/war_trusted": [
-  "A Trusted Hand",
+  "The Sisterhood's Trust",
   "Carry out five orders. Your House now counts on you, and its rivals know your name."
  ],
  "cf_bene_gesserit/war_aim": [
   "The Hand Behind Every Throne",
-  "Supreme aim: a Sister in every court, and the Kwisatz Haderach under her guidance. Help the Sisterhood reach 100 points of influence in the war."
+  [
+   "Supreme aim: a Sister in every court, and the Kwisatz Haderach under her guidance. Help the Sisterhood reach 100 points of influence in the war.",
+   "The ending comes after the triumph, once the last act is won and one colony of your team shows: Courts with a sister: 3."
+  ]
  ],
  "cf_atreides/signal": [
   "A Fire for the Survivors",
@@ -825,7 +843,10 @@
  "cf_fremen/amtal/task": "Win the Amtal against Jamis",
  "cf_fremen/last": [
   "The First Green Land",
-  "Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun. The sapling only takes root in Rocksand, which a stonecutter cuts from sandstone."
+  [
+   "Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun. The sapling only takes root in Rocksand, which a stonecutter cuts from sandstone.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
  ],
  "cf_fremen/last/task": "Plant a mesquite and defend it",
  "cf_atreides/betrayal": [
@@ -840,7 +861,10 @@
  "cf_atreides/halleck/task": "Find Gurney Halleck among the smugglers",
  "cf_atreides/last": [
   "Kanly",
-  "Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip."
+  [
+   "Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
  ],
  "cf_atreides/last/task": "Defeat Feyd-Rautha in a duel",
  "cf_harkonnen/baron": [
@@ -850,7 +874,10 @@
  "cf_harkonnen/baron/task": "Speak to the Baron on Giedi Prime",
  "cf_harkonnen/last": [
   "The Arena of Giedi Prime",
-  "Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield."
+  [
+   "Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
  ],
  "cf_harkonnen/last/task": "Win in the arena",
  "cf_corrino/fenring": [
@@ -860,7 +887,10 @@
  "cf_corrino/fenring/task": "Speak to Count Fenring on Kaitain",
  "cf_corrino/last": [
   "The Price of Silence",
-  "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay."
+  [
+   "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
  ],
  "cf_corrino/last/task": "Buy five votes in the Landsraad",
  "cf_smugglers/staban": [
@@ -870,7 +900,10 @@
  "cf_smugglers/staban/task": "Speak to Staban Tuek",
  "cf_smugglers/last": [
   "The Navigator's Spice",
-  "Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."
+  [
+   "Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
  ],
  "cf_smugglers/last/task": "Bring the hidden cargo to the Guild",
  "cf_bene_gesserit/mohiam": [
@@ -880,7 +913,10 @@
  "cf_bene_gesserit/mohiam/task": "Speak to the Reverend Mother Mohiam",
  "cf_bene_gesserit/last": [
   "The Water of Life",
-  "Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time."
+  [
+   "Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time.",
+   "The last act opens once the town, the force and the machines of act III are ready."
+  ]
  ],
  "cf_bene_gesserit/last/task": "Survive the spice agony",
  "c03/projector": [
@@ -910,5 +946,333 @@
  "c08/seeker": [
   "Trace the Operator",
   "A Harkonnen needle that falls can be picked up as a captured hunter-seeker. Use it on Arrakis while carrying a poison snooper: follow the trail to the one who guides them."
- ]
+ ],
+ "c10/reign": [
+  "A House Has Won",
+  "One of the six Houses has written its ending. The last delivery can leave."
+ ],
+ "cf_fremen/p1_town": [
+  "A Sietch That Eats",
+  [
+   "A sietch begins with bread, two watchers and water that rises by itself.",
+   "In one colony of your team: Town Hall (level 2); Citizens: 8; Farm (level 1)."
+  ]
+ ],
+ "cf_fremen/p1_army": [
+  "Two Watchers on the Rock",
+  "In one colony, and by the whole team: Guards: 2."
+ ],
+ "cf_fremen/p1_make": [
+  "The Water Rises",
+  "Turning at the same time in your colony, with you nearby: Mechanical Pump × 2."
+ ],
+ "cf_fremen/p1_town/task": "The town",
+ "cf_fremen/p1_army/task": "The force",
+ "cf_fremen/p1_make/task": "The machines",
+ "cf_fremen/p2_town": [
+  "Fields in the Shade",
+  [
+   "Stilgar wants fields, a first troop and moving air in the caves.",
+   "In one colony of your team: Town Hall (level 3); Citizens: 16; Farm (level 3)."
+  ]
+ ],
+ "cf_fremen/p2_army": [
+  "A Troop of Fedaykin",
+  "In one colony, and by the whole team: Guards: 5; Barracks (level 1); Squads raised at the barracks: 1."
+ ],
+ "cf_fremen/p2_make": [
+  "Wind in the Caves",
+  "Turning at the same time in your colony, with you nearby: Encased Fan × 2; Mechanical Bearing × 1."
+ ],
+ "cf_fremen/p2_town/task": "The town",
+ "cf_fremen/p2_army/task": "The force",
+ "cf_fremen/p2_make/task": "The machines",
+ "cf_fremen/p3_town": [
+  "Liet's Nursery",
+  [
+   "The dream of Liet needs a nursery, basins that fill and fighters to guard them.",
+   "In one colony of your team: Town Hall (level 4); Citizens: 24; Plantation (level 1)."
+  ]
+ ],
+ "cf_fremen/p3_army": [
+  "The Desert Fights",
+  "In one colony, and by the whole team: Guards: 9; Barracks (level 1); Squads raised at the barracks: 3; Operations won at the front: 2."
+ ],
+ "cf_fremen/p3_make": [
+  "The Basins Fill",
+  "Turning at the same time in your colony, with you nearby: Hose Pulley × 1; Mechanical Pump × 4."
+ ],
+ "cf_fremen/p3_town/task": "The town",
+ "cf_fremen/p3_army/task": "The force",
+ "cf_fremen/p3_make/task": "The machines",
+ "cf_atreides/p1_town": [
+  "The Duke's Table",
+  [
+   "The Duke feeds his people before he counts his spice.",
+   "In one colony of your team: Town Hall (level 2); Citizens: 8; Dining Hall (level 2)."
+  ]
+ ],
+ "cf_atreides/p1_army": [
+  "The Gate Guard",
+  "In one colony, and by the whole team: Guards: 2."
+ ],
+ "cf_atreides/p1_make": [
+  "Bread for Arrakeen",
+  "Turning at the same time in your colony, with you nearby: Millstone × 1; Encased Fan × 1."
+ ],
+ "cf_atreides/p1_town/task": "The town",
+ "cf_atreides/p1_army/task": "The force",
+ "cf_atreides/p1_make/task": "The machines",
+ "cf_atreides/p2_town": [
+  "Men Before Machines",
+  [
+   "The Duke saves men before machines: a hospital first, then the workshops and a squad trained by Gurney.",
+   "In one colony of your team: Town Hall (level 3); Citizens: 16; Hospital (level 1)."
+  ]
+ ],
+ "cf_atreides/p2_army": [
+  "Gurney's First Squad",
+  "In one colony, and by the whole team: Guards: 5; Barracks (level 1); Squads raised at the barracks: 1."
+ ],
+ "cf_atreides/p2_make": [
+  "The Duke's Workshops",
+  "Turning at the same time in your colony, with you nearby: Mechanical Saw × 2; Mechanical Press × 1."
+ ],
+ "cf_atreides/p2_town/task": "The town",
+ "cf_atreides/p2_army/task": "The force",
+ "cf_atreides/p2_make/task": "The machines",
+ "cf_atreides/p3_town": [
+  "The Children of Arrakeen",
+  [
+   "The desert power Leto wanted takes shape: a school, an army and a line that builds parts for ornithopters.",
+   "In one colony of your team: Town Hall (level 4); Citizens: 24; School (level 1)."
+  ]
+ ],
+ "cf_atreides/p3_army": [
+  "Desert Power",
+  "In one colony, and by the whole team: Guards: 9; Barracks (level 1); Squads raised at the barracks: 3; Operations won at the front: 2."
+ ],
+ "cf_atreides/p3_make": [
+  "The Ornithopter Line",
+  "Turning at the same time in your colony, with you nearby: Mechanical Crafter × 9; Mechanical Arm × 1."
+ ],
+ "cf_atreides/p3_town/task": "The town",
+ "cf_atreides/p3_army/task": "The force",
+ "cf_atreides/p3_make/task": "The machines",
+ "cf_harkonnen/p1_town": [
+  "The First Pit",
+  [
+   "Giedi Prime sees one thing on Arrakis: what it yields.",
+   "In one colony of your team: Town Hall (level 2); Citizens: 8; Mine (level 1)."
+  ]
+ ],
+ "cf_harkonnen/p1_army": [
+  "The Overseers",
+  "In one colony, and by the whole team: Guards: 2."
+ ],
+ "cf_harkonnen/p1_make": [
+  "The Presses of Giedi Prime",
+  "Turning at the same time in your colony, with you nearby: Mechanical Press × 2."
+ ],
+ "cf_harkonnen/p1_town/task": "The town",
+ "cf_harkonnen/p1_army/task": "The force",
+ "cf_harkonnen/p1_make/task": "The machines",
+ "cf_harkonnen/p2_town": [
+  "The Furnaces",
+  [
+   "The Baron wants furnaces that never cool and rock ground day and night.",
+   "In one colony of your team: Town Hall (level 3); Citizens: 16; Smeltery (level 1)."
+  ]
+ ],
+ "cf_harkonnen/p2_army": [
+  "Rabban's Fist",
+  "In one colony, and by the whole team: Guards: 6; Barracks (level 1); Squads raised at the barracks: 1."
+ ],
+ "cf_harkonnen/p2_make": [
+  "Crush the Rock",
+  "Turning at the same time in your colony, with you nearby: Crushing Wheel × 2; Mechanical Drill × 2."
+ ],
+ "cf_harkonnen/p2_town/task": "The town",
+ "cf_harkonnen/p2_army/task": "The force",
+ "cf_harkonnen/p2_make/task": "The machines",
+ "cf_harkonnen/p3_town": [
+  "The Forge of War",
+  [
+   "No shield stops the rock that falls on a cave. The Baron remembered the old cannons when everybody had forgotten them.",
+   "In one colony of your team: Town Hall (level 4); Citizens: 24; Blacksmith's Hut (level 2)."
+  ]
+ ],
+ "cf_harkonnen/p3_army": [
+  "The Baron's Legion",
+  "In one colony, and by the whole team: Guards: 10; Barracks (level 1); Squads raised at the barracks: 3; Operations won at the front: 2."
+ ],
+ "cf_harkonnen/p3_make": [
+  "The Old Artillery",
+  "Turning at the same time in your colony, with you nearby: Crushing Wheel × 4; Cannon Mount × 2."
+ ],
+ "cf_harkonnen/p3_town/task": "The town",
+ "cf_harkonnen/p3_army/task": "The force",
+ "cf_harkonnen/p3_make/task": "The machines",
+ "cf_corrino/p1_town": [
+  "Under the Golden Lion",
+  [
+   "The Emperor's coin needs a city to strike it and men to guard it.",
+   "In one colony of your team: Town Hall (level 2); Citizens: 8; Residence (level 2)."
+  ]
+ ],
+ "cf_corrino/p1_army": [
+  "The Emperor's Guard",
+  "In one colony, and by the whole team: Guards: 2."
+ ],
+ "cf_corrino/p1_make": [
+  "The Solari Mint",
+  "Turning at the same time in your colony, with you nearby: Mechanical Press × 1; Deployer × 1."
+ ],
+ "cf_corrino/p1_town/task": "The town",
+ "cf_corrino/p1_army/task": "The force",
+ "cf_corrino/p1_make/task": "The machines",
+ "cf_corrino/p2_town": [
+  "The Court's Scholars",
+  [
+   "The court sends its scholars, Salusa Secundus its discipline.",
+   "In one colony of your team: Town Hall (level 3); Citizens: 16; University (level 1)."
+  ]
+ ],
+ "cf_corrino/p2_army": [
+  "The Discipline of Salusa",
+  "In one colony, and by the whole team: Guards: 5; Barracks (level 1); Squads raised at the barracks: 2."
+ ],
+ "cf_corrino/p2_make": [
+  "The Imperial Arsenal",
+  "Turning at the same time in your colony, with you nearby: Mechanical Press × 2; Mechanical Mixer × 2."
+ ],
+ "cf_corrino/p2_town/task": "The town",
+ "cf_corrino/p2_army/task": "The force",
+ "cf_corrino/p2_make/task": "The machines",
+ "cf_corrino/p3_town": [
+  "A Palace on Arrakis",
+  [
+   "The Emperor is coming to Arrakis. He expects a palace, a legion and an arsenal that never stops.",
+   "In one colony of your team: Town Hall (level 4); Citizens: 24; Residence (level 4)."
+  ]
+ ],
+ "cf_corrino/p3_army": [
+  "The Sardaukar Legion",
+  "In one colony, and by the whole team: Guards: 9; Barracks (level 2); Squads raised at the barracks: 4; Operations won at the front: 2."
+ ],
+ "cf_corrino/p3_make": [
+  "The Machines of the Throne",
+  "Turning at the same time in your colony, with you nearby: Mechanical Crafter × 9; Deployer × 3."
+ ],
+ "cf_corrino/p3_town/task": "The town",
+ "cf_corrino/p3_army/task": "The force",
+ "cf_corrino/p3_make/task": "The machines",
+ "cf_smugglers/p1_town": [
+  "A Door Nobody Sees",
+  [
+   "A hideout is a warehouse nobody finds and a crew that does not talk.",
+   "In one colony of your team: Town Hall (level 2); Citizens: 8; Warehouse (level 1)."
+  ]
+ ],
+ "cf_smugglers/p1_army": [
+  "A Crew That Keeps Quiet",
+  "In one colony, and by the whole team: Guards and couriers: 2."
+ ],
+ "cf_smugglers/p1_make": [
+  "The Spice Mixers",
+  "Turning at the same time in your colony, with you nearby: Mechanical Mixer × 1."
+ ],
+ "cf_smugglers/p1_town/task": "The town",
+ "cf_smugglers/p1_army/task": "The force",
+ "cf_smugglers/p1_make/task": "The machines",
+ "cf_smugglers/p2_town": [
+  "Staban's Table",
+  [
+   "Staban pays those who drink at his table and deliver on time.",
+   "In one colony of your team: Town Hall (level 3); Citizens: 16; Tavern (level 2)."
+  ]
+ ],
+ "cf_smugglers/p2_army": [
+  "Two Cargoes in the Night",
+  "In one colony, and by the whole team: Guards and couriers: 5; Contraband runs delivered: 2."
+ ],
+ "cf_smugglers/p2_make": [
+  "The Launching Ramps",
+  "Turning at the same time in your colony, with you nearby: Weighted Ejector × 2; Encased Fan × 1."
+ ],
+ "cf_smugglers/p2_town/task": "The town",
+ "cf_smugglers/p2_army/task": "The force",
+ "cf_smugglers/p2_make/task": "The machines",
+ "cf_smugglers/p3_town": [
+  "The Great Depot",
+  [
+   "The Guild asks no question when the cargo is on time.",
+   "In one colony of your team: Town Hall (level 4); Citizens: 24; Warehouse (level 3)."
+  ]
+ ],
+ "cf_smugglers/p3_army": [
+  "The Free Fleet",
+  "In one colony, and by the whole team: Guards and couriers: 9; Barracks (level 1); Squads raised at the barracks: 2; Operations won at the front: 1; Contraband runs delivered: 4."
+ ],
+ "cf_smugglers/p3_make": [
+  "The Night Train",
+  "Turning at the same time in your colony, with you nearby: Elevator Pulley × 1; Train waiting at a station: 1."
+ ],
+ "cf_smugglers/p3_town/task": "The town",
+ "cf_smugglers/p3_army/task": "The force",
+ "cf_smugglers/p3_make/task": "The machines",
+ "cf_bene_gesserit/p1_town": [
+  "The House of Studies",
+  [
+   "A school of the Sisterhood opens with books, silence and a few herbs.",
+   "In one colony of your team: Town Hall (level 2); Citizens: 8; University (level 1)."
+  ]
+ ],
+ "cf_bene_gesserit/p1_army": [
+  "The First Sisters",
+  "In one colony, and by the whole team: Guards, researchers, students and teachers: 2."
+ ],
+ "cf_bene_gesserit/p1_make": [
+  "Herbs and Powders",
+  "Turning at the same time in your colony, with you nearby: Millstone × 1; Mechanical Mixer × 1."
+ ],
+ "cf_bene_gesserit/p1_town/task": "The town",
+ "cf_bene_gesserit/p1_army/task": "The force",
+ "cf_bene_gesserit/p1_make/task": "The machines",
+ "cf_bene_gesserit/p2_town": [
+  "The Archives",
+  [
+   "The archives fill, and a first sister leaves for a foreign court.",
+   "In one colony of your team: Town Hall (level 3); Citizens: 16; Library (level 1)."
+  ]
+ ],
+ "cf_bene_gesserit/p2_army": [
+  "A Sister at Court",
+  "In one colony, and by the whole team: Guards, researchers, students and teachers: 5; Sisters sent to a court: 1."
+ ],
+ "cf_bene_gesserit/p2_make": [
+  "Patient Hands",
+  "Turning at the same time in your colony, with you nearby: Deployer × 2; Encased Fan × 1."
+ ],
+ "cf_bene_gesserit/p2_town/task": "The town",
+ "cf_bene_gesserit/p2_army/task": "The force",
+ "cf_bene_gesserit/p2_make/task": "The machines",
+ "cf_bene_gesserit/p3_town": [
+  "The School of the Sisterhood",
+  [
+   "A clock for the hours of the Litany, hands that prepare the essence of spice, and sisters listening in three courts.",
+   "In one colony of your team: Town Hall (level 4); Citizens: 24; School (level 2)."
+  ]
+ ],
+ "cf_bene_gesserit/p3_army": [
+  "The Order in the Shadows",
+  "In one colony, and by the whole team: Guards, researchers, students and teachers: 9; Barracks (level 1); Squads raised at the barracks: 2; Sisters sent to a court: 3."
+ ],
+ "cf_bene_gesserit/p3_make": [
+  "The Hours of the Litany",
+  "Turning at the same time in your colony, with you nearby: Cuckoo Clock × 1; Mechanical Mixer × 2; Deployer × 4."
+ ],
+ "cf_bene_gesserit/p3_town/task": "The town",
+ "cf_bene_gesserit/p3_army/task": "The force",
+ "cf_bene_gesserit/p3_make/task": "The machines"
 }

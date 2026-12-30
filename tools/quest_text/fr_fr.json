@@ -731,76 +731,94 @@
   "Gagnez la confiance de deux Maisons qui se haïssent, comme les Atréides et les Harkonnen : 10 de réputation auprès des deux."
  ],
  "cf_atreides/war_first": [
-  "Premier ordre",
+  "L'ordre du Duc",
   "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_atreides/war_trusted": [
-  "Bras droit",
+  "La confiance du Duc",
   "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
  ],
  "cf_atreides/war_aim": [
   "Le nom rétabli",
-  "But suprême : justice pour Leto, et Arrakis gouvernée avec son peuple. Aidez la Maison Atréides à atteindre 100 points d'influence dans la guerre."
+  [
+   "But suprême : justice pour Leto, et Arrakis gouvernée avec son peuple. Aidez la Maison Atréides à atteindre 100 points d'influence dans la guerre.",
+   "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Bonheur : 6; Fremen : réputation 25."
+  ]
  ],
  "cf_harkonnen/war_first": [
-  "Premier ordre",
+  "L'ordre du Baron",
   "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_harkonnen/war_trusted": [
-  "Bras droit",
+  "Utile au Baron",
   "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
  ],
  "cf_harkonnen/war_aim": [
   "Un Harkonnen sur le trône",
-  "But suprême : presser Arrakis jusqu'à ce que son épice achète l'Imperium. Aidez la Maison Harkonnen à atteindre 100 points d'influence dans la guerre."
+  [
+   "But suprême : presser Arrakis jusqu'à ce que son épice achète l'Imperium. Aidez la Maison Harkonnen à atteindre 100 points d'influence dans la guerre.",
+   "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Gardes : 12; Casernes (niveau 2)."
+  ]
  ],
  "cf_fremen/war_first": [
-  "Premier ordre",
+  "La parole du Naib",
   "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_fremen/war_trusted": [
-  "Bras droit",
+  "Le sang de la tribu",
   "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
  ],
  "cf_fremen/war_aim": [
   "De l'eau pour Arrakis",
-  "But suprême : le rêve de Liet, une Arrakis verte et sans maître venu d'ailleurs. Aidez les Fremen à atteindre 100 points d'influence dans la guerre."
+  [
+   "But suprême : le rêve de Liet, une Arrakis verte et sans maître venu d'ailleurs. Aidez les Fremen à atteindre 100 points d'influence dans la guerre.",
+   "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Citoyens qui travaillent la terre : 4."
+  ]
  ],
  "cf_corrino/war_first": [
-  "Premier ordre",
+  "L'ordre de l'Empereur",
   "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_corrino/war_trusted": [
-  "Bras droit",
+  "La confiance de l'Empereur",
   "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
  ],
  "cf_corrino/war_aim": [
   "Un trône sans rival",
-  "But suprême : qu'aucune Maison ne soit assez forte pour refuser l'Empereur. Aidez la Maison Corrino à atteindre 100 points d'influence dans la guerre."
+  [
+   "But suprême : qu'aucune Maison ne soit assez forte pour refuser l'Empereur. Aidez la Maison Corrino à atteindre 100 points d'influence dans la guerre.",
+   "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Maisons qui vous font confiance (10) : 2."
+  ]
  ],
  "cf_smugglers/war_first": [
-  "Premier ordre",
+  "Le premier travail",
   "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_smugglers/war_trusted": [
-  "Bras droit",
+  "De l'équipage",
   "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
  ],
  "cf_smugglers/war_aim": [
   "Tout le monde achète chez nous",
-  "But suprême : une épice qu'aucun trône ne contrôle. Aidez les Contrebandiers à atteindre 100 points d'influence dans la guerre."
+  [
+   "But suprême : une épice qu'aucun trône ne contrôle. Aidez les Contrebandiers à atteindre 100 points d'influence dans la guerre.",
+   "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Coursiers : 3; Deux Maisons ennemies qui vous font confiance (10)."
+  ]
  ],
  "cf_bene_gesserit/war_first": [
-  "Premier ordre",
+  "L'ordre des Sœurs",
   "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_bene_gesserit/war_trusted": [
-  "Bras droit",
+  "La confiance des Sœurs",
   "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
  ],
  "cf_bene_gesserit/war_aim": [
   "La main derrière chaque trône",
-  "But suprême : une Sœur dans chaque cour, et le Kwisatz Haderach sous sa conduite. Aidez l'Ordre à atteindre 100 points d'influence dans la guerre."
+  [
+   "But suprême : une Sœur dans chaque cour, et le Kwisatz Haderach sous sa conduite. Aidez l'Ordre à atteindre 100 points d'influence dans la guerre.",
+   "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Cours avec une Sœur : 3."
+  ]
  ],
  "cf_atreides/signal": [
   "Un feu pour les survivants",
@@ -825,7 +843,10 @@
  "cf_fremen/amtal/task": "Gagner l'Amtal contre Jamis",
  "cf_fremen/last": [
   "La première terre verte",
-  "Dernier acte. Quand les Fremen atteignent 60 points d'influence dans la guerre, plantez une pousse de mesquite sous le ciel d'Arrakis et tenez le terrain autour d'elle. Les Harkonnen et les Sardaukar viendront pour l'arbre. S'il vit, le rêve de Liet a commencé. La pousse ne prend racine que dans le Sable Rocheux, taillé dans le grès au tailleur de pierre."
+  [
+   "Dernier acte. Quand les Fremen atteignent 60 points d'influence dans la guerre, plantez une pousse de mesquite sous le ciel d'Arrakis et tenez le terrain autour d'elle. Les Harkonnen et les Sardaukar viendront pour l'arbre. S'il vit, le rêve de Liet a commencé. La pousse ne prend racine que dans le Sable Rocheux, taillé dans le grès au tailleur de pierre.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
  ],
  "cf_fremen/last/task": "Planter un mesquite et le défendre",
  "cf_atreides/betrayal": [
@@ -840,7 +861,10 @@
  "cf_atreides/halleck/task": "Retrouver Gurney Halleck chez les contrebandiers",
  "cf_atreides/last": [
   "Kanly",
-  "Dernier acte. Quand la Maison Atréides atteint 60 points d'influence dans la guerre, Feyd-Rautha, héritier du Baron, répond à l'appel du kanly. Parlez à l'officier de la grande salle d'Arrakeen et affrontez-le : un cercle, des lames, pas de bouclier. Méfiez-vous de l'éperon empoisonné à sa hanche."
+  [
+   "Dernier acte. Quand la Maison Atréides atteint 60 points d'influence dans la guerre, Feyd-Rautha, héritier du Baron, répond à l'appel du kanly. Parlez à l'officier de la grande salle d'Arrakeen et affrontez-le : un cercle, des lames, pas de bouclier. Méfiez-vous de l'éperon empoisonné à sa hanche.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
  ],
  "cf_atreides/last/task": "Vaincre Feyd-Rautha en duel",
  "cf_harkonnen/baron": [
@@ -850,7 +874,10 @@
  "cf_harkonnen/baron/task": "Parler au Baron sur Giedi Prime",
  "cf_harkonnen/last": [
   "L'arène de Giedi Prime",
-  "Dernier acte. Quand la Maison Harkonnen atteint 60 points d'influence dans la guerre, le Baron ouvre l'arène en votre honneur. Le gladiateur est un soldat des Atréides, et cette fois personne ne l'a drogué. Gagnez devant la foule : des lames, pas de bouclier."
+  [
+   "Dernier acte. Quand la Maison Harkonnen atteint 60 points d'influence dans la guerre, le Baron ouvre l'arène en votre honneur. Le gladiateur est un soldat des Atréides, et cette fois personne ne l'a drogué. Gagnez devant la foule : des lames, pas de bouclier.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
  ],
  "cf_harkonnen/last/task": "Vaincre dans l'arène",
  "cf_corrino/fenring": [
@@ -860,7 +887,10 @@
  "cf_corrino/fenring/task": "Parler au comte Fenring sur Kaitain",
  "cf_corrino/last": [
   "Le prix du silence",
-  "Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer."
+  [
+   "Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
  ],
  "cf_corrino/last/task": "Acheter cinq voix au Landsraad",
  "cf_smugglers/staban": [
@@ -870,7 +900,10 @@
  "cf_smugglers/staban/task": "Parler à Staban Tuek",
  "cf_smugglers/last": [
   "L'épice du Navigateur",
-  "Dernier acte. Aucun vaisseau ne traverse l'espace sans Navigateur, et aucun Navigateur ne vit sans épice. Quand les Contrebandiers atteignent 60 points d'influence dans la guerre, Staban vous donne l'emplacement d'une cargaison cachée. Récupérez-la sur Arrakis et portez-la à l'agent de la Guilde en vingt minutes, avec les patrouilles harkonnen derrière vous."
+  [
+   "Dernier acte. Aucun vaisseau ne traverse l'espace sans Navigateur, et aucun Navigateur ne vit sans épice. Quand les Contrebandiers atteignent 60 points d'influence dans la guerre, Staban vous donne l'emplacement d'une cargaison cachée. Récupérez-la sur Arrakis et portez-la à l'agent de la Guilde en vingt minutes, avec les patrouilles harkonnen derrière vous.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
  ],
  "cf_smugglers/last/task": "Porter la cargaison cachée à la Guilde",
  "cf_bene_gesserit/mohiam": [
@@ -880,7 +913,10 @@
  "cf_bene_gesserit/mohiam/task": "Parler à la Révérende Mère Mohiam",
  "cf_bene_gesserit/last": [
   "L'Eau de Vie",
-  "Dernier acte. Quand le Bene Gesserit atteint 60 points d'influence dans la guerre, la Révérende Mère vous offre l'Eau de Vie, la bile d'un ver noyé. Rangez d'abord vos affaires : une mauvaise réponse tue. Cinq fois le poison interrogera, et vous aurez dix-huit secondes à chaque fois."
+  [
+   "Dernier acte. Quand le Bene Gesserit atteint 60 points d'influence dans la guerre, la Révérende Mère vous offre l'Eau de Vie, la bile d'un ver noyé. Rangez d'abord vos affaires : une mauvaise réponse tue. Cinq fois le poison interrogera, et vous aurez dix-huit secondes à chaque fois.",
+   "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
+  ]
  ],
  "cf_bene_gesserit/last/task": "Survivre à l'agonie de l'épice",
  "c03/projector": [
@@ -910,5 +946,333 @@
  "c08/seeker": [
   "Remonter à l'opérateur",
   "Une aiguille Harkonnen tombée peut être ramassée : un chercheur-tueur capturé. Utilisez-le sur Arrakis avec un goûte-poison sur vous, puis suivez la piste jusqu'à celui qui les guide."
- ]
+ ],
+ "c10/reign": [
+  "Une Maison a gagné",
+  "L'une des six Maisons a écrit sa fin. La dernière livraison peut partir."
+ ],
+ "cf_fremen/p1_town": [
+  "Un sietch qui mange",
+  [
+   "Un sietch commence par du pain, deux guetteurs et une eau qui monte toute seule.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Ferme (niveau 1)."
+  ]
+ ],
+ "cf_fremen/p1_army": [
+  "Deux guetteurs sur le rocher",
+  "Dans une colonie, et par toute l'équipe : Gardes : 2."
+ ],
+ "cf_fremen/p1_make": [
+  "L'eau monte",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Pompe mécanique × 2."
+ ],
+ "cf_fremen/p1_town/task": "La ville",
+ "cf_fremen/p1_army/task": "La force",
+ "cf_fremen/p1_make/task": "Les machines",
+ "cf_fremen/p2_town": [
+  "Des champs à l'ombre",
+  [
+   "Stilgar veut des champs, une première troupe et de l'air qui circule dans les grottes.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Ferme (niveau 3)."
+  ]
+ ],
+ "cf_fremen/p2_army": [
+  "Une troupe de Fedaykin",
+  "Dans une colonie, et par toute l'équipe : Gardes : 5; Casernes (niveau 1); Escouades levées à la caserne : 1."
+ ],
+ "cf_fremen/p2_make": [
+  "Du vent dans les grottes",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Ventilateur enchâssé × 2; Roulement mécanique × 1."
+ ],
+ "cf_fremen/p2_town/task": "La ville",
+ "cf_fremen/p2_army/task": "La force",
+ "cf_fremen/p2_make/task": "Les machines",
+ "cf_fremen/p3_town": [
+  "La pépinière de Liet",
+  [
+   "Le rêve de Liet demande une pépinière, des bassins qui se remplissent et des combattants pour les garder.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Plantation (niveau 1)."
+  ]
+ ],
+ "cf_fremen/p3_army": [
+  "Le désert se bat",
+  "Dans une colonie, et par toute l'équipe : Gardes : 9; Casernes (niveau 1); Escouades levées à la caserne : 3; Opérations gagnées au front : 2."
+ ],
+ "cf_fremen/p3_make": [
+  "Les bassins se remplissent",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Poulie à tuyau × 1; Pompe mécanique × 4."
+ ],
+ "cf_fremen/p3_town/task": "La ville",
+ "cf_fremen/p3_army/task": "La force",
+ "cf_fremen/p3_make/task": "Les machines",
+ "cf_atreides/p1_town": [
+  "La table du Duc",
+  [
+   "Le Duc nourrit son peuple avant de compter son épice.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Salle à manger (niveau 2)."
+  ]
+ ],
+ "cf_atreides/p1_army": [
+  "La garde de la porte",
+  "Dans une colonie, et par toute l'équipe : Gardes : 2."
+ ],
+ "cf_atreides/p1_make": [
+  "Du pain pour Arrakeen",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Meule × 1; Ventilateur enchâssé × 1."
+ ],
+ "cf_atreides/p1_town/task": "La ville",
+ "cf_atreides/p1_army/task": "La force",
+ "cf_atreides/p1_make/task": "Les machines",
+ "cf_atreides/p2_town": [
+  "Les hommes avant les machines",
+  [
+   "Le Duc sauve les hommes avant les machines : un hôpital d'abord, puis les ateliers et une escouade formée par Gurney.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Hôpital (niveau 1)."
+  ]
+ ],
+ "cf_atreides/p2_army": [
+  "La première escouade de Gurney",
+  "Dans une colonie, et par toute l'équipe : Gardes : 5; Casernes (niveau 1); Escouades levées à la caserne : 1."
+ ],
+ "cf_atreides/p2_make": [
+  "Les ateliers du Duc",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Scie mécanique × 2; Presse mécanique × 1."
+ ],
+ "cf_atreides/p2_town/task": "La ville",
+ "cf_atreides/p2_army/task": "La force",
+ "cf_atreides/p2_make/task": "Les machines",
+ "cf_atreides/p3_town": [
+  "Les enfants d'Arrakeen",
+  [
+   "La puissance du désert que voulait Leto prend forme : une école, une armée et une chaîne qui fabrique des pièces d'ornithoptère.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; École (niveau 1)."
+  ]
+ ],
+ "cf_atreides/p3_army": [
+  "La puissance du désert",
+  "Dans une colonie, et par toute l'équipe : Gardes : 9; Casernes (niveau 1); Escouades levées à la caserne : 3; Opérations gagnées au front : 2."
+ ],
+ "cf_atreides/p3_make": [
+  "La chaîne des ornithoptères",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Établi mécanique × 9; Bras mécanique × 1."
+ ],
+ "cf_atreides/p3_town/task": "La ville",
+ "cf_atreides/p3_army/task": "La force",
+ "cf_atreides/p3_make/task": "Les machines",
+ "cf_harkonnen/p1_town": [
+  "La première fosse",
+  [
+   "Giedi Prime ne voit qu'une chose sur Arrakis : ce qu'elle rapporte.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Mine (niveau 1)."
+  ]
+ ],
+ "cf_harkonnen/p1_army": [
+  "Les contremaîtres",
+  "Dans une colonie, et par toute l'équipe : Gardes : 2."
+ ],
+ "cf_harkonnen/p1_make": [
+  "Les presses de Giedi Prime",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Presse mécanique × 2."
+ ],
+ "cf_harkonnen/p1_town/task": "La ville",
+ "cf_harkonnen/p1_army/task": "La force",
+ "cf_harkonnen/p1_make/task": "Les machines",
+ "cf_harkonnen/p2_town": [
+  "Les fourneaux",
+  [
+   "Le Baron veut des fourneaux qui ne refroidissent jamais et de la roche broyée jour et nuit.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Fonderie (niveau 1)."
+  ]
+ ],
+ "cf_harkonnen/p2_army": [
+  "Le poing de Rabban",
+  "Dans une colonie, et par toute l'équipe : Gardes : 6; Casernes (niveau 1); Escouades levées à la caserne : 1."
+ ],
+ "cf_harkonnen/p2_make": [
+  "Broyer la roche",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Roue de concassage × 2; Perceuse mécanique × 2."
+ ],
+ "cf_harkonnen/p2_town/task": "La ville",
+ "cf_harkonnen/p2_army/task": "La force",
+ "cf_harkonnen/p2_make/task": "Les machines",
+ "cf_harkonnen/p3_town": [
+  "La forge de guerre",
+  [
+   "Aucun bouclier n'arrête la roche qui tombe sur une grotte. Le Baron s'est souvenu des vieux canons quand tous les avaient oubliés.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Hutte du Forgeron (niveau 2)."
+  ]
+ ],
+ "cf_harkonnen/p3_army": [
+  "La légion du Baron",
+  "Dans une colonie, et par toute l'équipe : Gardes : 10; Casernes (niveau 1); Escouades levées à la caserne : 3; Opérations gagnées au front : 2."
+ ],
+ "cf_harkonnen/p3_make": [
+  "La vieille artillerie",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Roue de concassage × 4; Support de Canon × 2."
+ ],
+ "cf_harkonnen/p3_town/task": "La ville",
+ "cf_harkonnen/p3_army/task": "La force",
+ "cf_harkonnen/p3_make/task": "Les machines",
+ "cf_corrino/p1_town": [
+  "Sous le Lion d'or",
+  [
+   "La monnaie de l'Empereur demande une ville pour la frapper et des hommes pour la garder.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Habitation (niveau 2)."
+  ]
+ ],
+ "cf_corrino/p1_army": [
+  "La garde de l'Empereur",
+  "Dans une colonie, et par toute l'équipe : Gardes : 2."
+ ],
+ "cf_corrino/p1_make": [
+  "La frappe des solari",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Presse mécanique × 1; Déployeur × 1."
+ ],
+ "cf_corrino/p1_town/task": "La ville",
+ "cf_corrino/p1_army/task": "La force",
+ "cf_corrino/p1_make/task": "Les machines",
+ "cf_corrino/p2_town": [
+  "Les savants de la cour",
+  [
+   "La cour envoie ses savants, Salusa Secundus sa discipline.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Université (niveau 1)."
+  ]
+ ],
+ "cf_corrino/p2_army": [
+  "La discipline de Salusa",
+  "Dans une colonie, et par toute l'équipe : Gardes : 5; Casernes (niveau 1); Escouades levées à la caserne : 2."
+ ],
+ "cf_corrino/p2_make": [
+  "L'arsenal impérial",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Presse mécanique × 2; Mixeur mécanique × 2."
+ ],
+ "cf_corrino/p2_town/task": "La ville",
+ "cf_corrino/p2_army/task": "La force",
+ "cf_corrino/p2_make/task": "Les machines",
+ "cf_corrino/p3_town": [
+  "Un palais sur Arrakis",
+  [
+   "L'Empereur vient sur Arrakis. Il attend un palais, une légion et un arsenal qui ne s'arrête jamais.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Habitation (niveau 4)."
+  ]
+ ],
+ "cf_corrino/p3_army": [
+  "La légion des Sardaukar",
+  "Dans une colonie, et par toute l'équipe : Gardes : 9; Casernes (niveau 2); Escouades levées à la caserne : 4; Opérations gagnées au front : 2."
+ ],
+ "cf_corrino/p3_make": [
+  "Les machines du trône",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Établi mécanique × 9; Déployeur × 3."
+ ],
+ "cf_corrino/p3_town/task": "La ville",
+ "cf_corrino/p3_army/task": "La force",
+ "cf_corrino/p3_make/task": "Les machines",
+ "cf_smugglers/p1_town": [
+  "Une porte que personne ne voit",
+  [
+   "Un repaire, c'est un entrepôt que personne ne trouve et un équipage qui ne parle pas.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Entrepôt (niveau 1)."
+  ]
+ ],
+ "cf_smugglers/p1_army": [
+  "Un équipage qui se tait",
+  "Dans une colonie, et par toute l'équipe : Gardes et coursiers : 2."
+ ],
+ "cf_smugglers/p1_make": [
+  "Les mélangeurs d'épice",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Mixeur mécanique × 1."
+ ],
+ "cf_smugglers/p1_town/task": "La ville",
+ "cf_smugglers/p1_army/task": "La force",
+ "cf_smugglers/p1_make/task": "Les machines",
+ "cf_smugglers/p2_town": [
+  "La table de Staban",
+  [
+   "Staban paie ceux qui boivent à sa table et livrent à l'heure.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Taverne (niveau 2)."
+  ]
+ ],
+ "cf_smugglers/p2_army": [
+  "Deux cargaisons dans la nuit",
+  "Dans une colonie, et par toute l'équipe : Gardes et coursiers : 5; Livraisons de contrebande : 2."
+ ],
+ "cf_smugglers/p2_make": [
+  "Les rampes de lancement",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Éjecteur × 2; Ventilateur enchâssé × 1."
+ ],
+ "cf_smugglers/p2_town/task": "La ville",
+ "cf_smugglers/p2_army/task": "La force",
+ "cf_smugglers/p2_make/task": "Les machines",
+ "cf_smugglers/p3_town": [
+  "Le grand dépôt",
+  [
+   "La Guilde ne pose aucune question quand la cargaison est à l'heure.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Entrepôt (niveau 3)."
+  ]
+ ],
+ "cf_smugglers/p3_army": [
+  "La flotte libre",
+  "Dans une colonie, et par toute l'équipe : Gardes et coursiers : 9; Casernes (niveau 1); Escouades levées à la caserne : 2; Opérations gagnées au front : 1; Livraisons de contrebande : 4."
+ ],
+ "cf_smugglers/p3_make": [
+  "Le train de nuit",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Poulie d'ascenseur × 1; Train en attente à une gare : 1."
+ ],
+ "cf_smugglers/p3_town/task": "La ville",
+ "cf_smugglers/p3_army/task": "La force",
+ "cf_smugglers/p3_make/task": "Les machines",
+ "cf_bene_gesserit/p1_town": [
+  "La maison d'étude",
+  [
+   "Une école de l'Ordre s'ouvre avec des livres, du silence et quelques herbes.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Université (niveau 1)."
+  ]
+ ],
+ "cf_bene_gesserit/p1_army": [
+  "Les premières Sœurs",
+  "Dans une colonie, et par toute l'équipe : Gardes, chercheurs, étudiants et enseignants : 2."
+ ],
+ "cf_bene_gesserit/p1_make": [
+  "Herbes et poudres",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Meule × 1; Mixeur mécanique × 1."
+ ],
+ "cf_bene_gesserit/p1_town/task": "La ville",
+ "cf_bene_gesserit/p1_army/task": "La force",
+ "cf_bene_gesserit/p1_make/task": "Les machines",
+ "cf_bene_gesserit/p2_town": [
+  "Les archives",
+  [
+   "Les archives se remplissent, et une première Sœur part pour une cour étrangère.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Bibliothèque (niveau 1)."
+  ]
+ ],
+ "cf_bene_gesserit/p2_army": [
+  "Une Sœur à la cour",
+  "Dans une colonie, et par toute l'équipe : Gardes, chercheurs, étudiants et enseignants : 5; Sœurs envoyées dans une cour : 1."
+ ],
+ "cf_bene_gesserit/p2_make": [
+  "Des mains patientes",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Déployeur × 2; Ventilateur enchâssé × 1."
+ ],
+ "cf_bene_gesserit/p2_town/task": "La ville",
+ "cf_bene_gesserit/p2_army/task": "La force",
+ "cf_bene_gesserit/p2_make/task": "Les machines",
+ "cf_bene_gesserit/p3_town": [
+  "L'école de l'Ordre",
+  [
+   "Une horloge pour les heures de la Litanie, des mains qui préparent l'essence d'épice, et des Sœurs qui écoutent dans trois cours.",
+   "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; École (niveau 2)."
+  ]
+ ],
+ "cf_bene_gesserit/p3_army": [
+  "L'Ordre dans l'ombre",
+  "Dans une colonie, et par toute l'équipe : Gardes, chercheurs, étudiants et enseignants : 9; Casernes (niveau 1); Escouades levées à la caserne : 2; Sœurs envoyées dans une cour : 3."
+ ],
+ "cf_bene_gesserit/p3_make": [
+  "Les heures de la Litanie",
+  "En marche en même temps dans votre colonie, avec vous à proximité : Horloge à coucou × 1; Mixeur mécanique × 2; Déployeur × 4."
+ ],
+ "cf_bene_gesserit/p3_town/task": "La ville",
+ "cf_bene_gesserit/p3_army/task": "La force",
+ "cf_bene_gesserit/p3_make/task": "Les machines"
 }

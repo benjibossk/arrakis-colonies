@@ -27,8 +27,14 @@
 	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["Historia: Ród Atreidów. Przyjaciele mogą pomóc."]
 	chapter.6ADD8CC0DB0289A8.title: "Atreidzi: Zatrute lenno"
 	chapter.7FFDF3A2223D8096.title: "Pierwszy obóz"
+	quest.00DA4BB22410F5B1.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczny stół rzemieślniczy × 9; Aplikator × 3."]
+	quest.00DA4BB22410F5B1.title: "Maszyny tronu"
 	quest.00FBE79AA2B45007.quest_desc: ["Atreidzi są rozbici, a Carthag znów jest stolicą Arrakis. Odbudujcie je: żelazo, żelazo i jeszcze więcej żelaza."]
 	quest.00FBE79AA2B45007.title: "Carthag"
+	quest.014A5EF14E03EF29.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy i kurierzy: 9; Koszary (poziom 1); Oddziały zebrane w koszarach: 2; Operacje wygrane na froncie: 1; Dostarczona kontrabanda: 4."]
+	quest.014A5EF14E03EF29.title: "Wolna flota"
+	quest.01776B7159E3DB93.quest_desc: ["Moneta Imperatora potrzebuje miasta, które ją wybije, i ludzi, którzy jej przypilnują.", "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Rezydencja (poziom 2)."]
+	quest.01776B7159E3DB93.title: "Pod Złotym Lwem"
 	quest.01B9F9FE7723AE67.quest_desc: ["Każda kropla, która opuszcza ciało, może wrócić do plemienia. Trzymajcie butelki na odzyskaną wodę."]
 	quest.01B9F9FE7723AE67.title: "Odzyskana woda"
 	quest.04031629292ED53D.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
@@ -37,18 +43,22 @@
 	quest.04F5C5CAE47AF635.title: "Cena Yuego"
 	quest.052E6DA19AC80268.quest_desc: ["Żniwiarka twojego Rodu wyruszyła. Pozostań przy niej co najmniej sześć minut i dopilnuj, by odjechała z żywym kapitanem."]
 	quest.052E6DA19AC80268.title: "Norma"
-	quest.059E34D2A9A70384.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
-	quest.059E34D2A9A70384.title: "Pierwszy rozkaz"
-	quest.06B8CC66C6FD9EEC.quest_desc: ["Najwyższy cel: marzenie Lieta, zielona Arrakis bez obcych panów. Pomóż Fremenom zdobyć w wojnie 100 punktów wpływu."]
+	quest.059E34D2A9A70384.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.059E34D2A9A70384.title: "Słowo naiba"
+	quest.06AE3A6C105D9507.quest_desc: ["Jeden z sześciu Rodów napisał swoje zakończenie. Ostatnia dostawa może wyruszyć."]
+	quest.06AE3A6C105D9507.title: "Jeden Ród zwyciężył"
+	quest.06B8CC66C6FD9EEC.quest_desc: ["Najwyższy cel: marzenie Lieta, zielona Arrakis bez obcych panów. Pomóż Fremenom zdobyć w wojnie 100 punktów wpływu.", "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Mieszkańcy uprawiający ziemię: 4."]
 	quest.06B8CC66C6FD9EEC.title: "Woda dla Arrakis"
 	quest.080B47911098D412.quest_desc: ["Przed świtem nie dotrze żaden konwój z wodą. Wytrwaj bez snu i przy życiu w miejscu lądowania przez pięć minut tej samej nocy."]
 	quest.080B47911098D412.title: "Noc w bunkrze"
 	quest.09541184933BFCC5.quest_desc: ["Wytwórz chatę budowniczego i postaw ją blisko ratusza. Otwórz blok i zleć budowę: budowniczy najpierw wznosi własną chatę. Przynieś to, o co prosi."]
 	quest.09541184933BFCC5.title: "Pierwszy budowniczy"
-	quest.0A33B79BB36F2325.quest_desc: ["Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród."]
+	quest.0A33B79BB36F2325.quest_desc: ["Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
 	quest.0A33B79BB36F2325.title: "Cena milczenia"
 	quest.0A71892E3C4E6F25.quest_desc: ["Porozmawiaj z oficerem Atreidów za ladą Gildii w porcie kosmicznym na Kaladanie."]
 	quest.0A71892E3C4E6F25.title: "Rozkazy z Kaladanu"
+	quest.0AB0F58E4D2986F6.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 5; Koszary (poziom 1); Oddziały zebrane w koszarach: 2."]
+	quest.0AB0F58E4D2986F6.title: "Dyscyplina Salusy"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Szybki, lekki, jedno miejsce. Prawy przycisk z węglem, by zatankować. Piasek niesie hałas silnika: nie zatrzymuj się, a postój rób na skale."]
 	quest.0AEDCF96C0EEF774.title: "Motocykl piaskowy"
 	quest.0B0C32145C64C61F.quest_desc: ["Aby zostać Matką Wielebną, Siostra wypija truciznę i przemienia ją w swoim wnętrzu. Wiele z nich już się nie budzi. Przygotujcie na to ciało: przynieście wielką ilość przyprawy."]
@@ -56,28 +66,38 @@
 	quest.0B5E556A5D121624.quest_desc: ["Dla wojownika drużyny."]
 	quest.0B5E556A5D121624.title: "Pancerz z plastalu"
 	quest.0C4BD52FE631BF91.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
-	quest.0C4BD52FE631BF91.title: "Prawa ręka"
+	quest.0C4BD52FE631BF91.title: "Zaufanie Sióstr"
 	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Dogadajcie się z Gildią: płaćcie przyprawą, a żaden satelita was nie zobaczy. Wybierzcie tę drogę albo drugą."]
 	quest.0C5ED7D4DEDEDB8E.title: "Łapówka dla Gildii"
 	quest.0D2DD25D966F7080.quest_desc: ["Dostarczcie skarbiec przyprawy. Kto ma przyprawę, zmusi do słuchania nawet Imperatora."]
 	quest.0D2DD25D966F7080.title: "Tron Złotego Lwa"
+	quest.0D63428C6F0CB8E7.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Młynek × 1; Mechaniczny mikser × 1."]
+	quest.0D63428C6F0CB8E7.title: "Zioła i proszki"
 	quest.0D6B95299309870D.quest_desc: ["Odblokowuje zaawansowaną automatyzację."]
 	quest.0D6B95299309870D.title: "Mosiądz"
 	quest.0DC8D985D07DDBD4.quest_desc: ["Połącz tarczę Holtzmana ze sztabką miedzi i żelaza. Zakop go z dala od bazy i odejdź: czerw przyjdzie po niego, nie po ciebie."]
 	quest.0DC8D985D07DDBD4.title: "Wabik tarczowy"
+	quest.0E698A3A017FBFA9.quest_desc: ["Książę ratuje ludzi przed maszynami: najpierw szpital, potem warsztaty i oddział wyszkolony przez Gurneya.", "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Szpital (poziom 1)."]
+	quest.0E698A3A017FBFA9.title: "Ludzie przed maszynami"
+	quest.0E7EC6A42B56003D.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 2."]
+	quest.0E7EC6A42B56003D.title: "Dwaj strażnicy na skale"
 	quest.0EA1515E4F7708DF.quest_desc: ["Wybierzcie wrogi obóz, pokonajcie straż i kapitana, a potem go złupcie. Zadanie zalicza się, gdy padnie kapitan."]
 	quest.0EA1515E4F7708DF.title: "Rozbić obóz"
+	quest.0EA920B66DBB4539.quest_desc: ["Gildia nie zadaje pytań, gdy ładunek jest na czas.", "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Magazyn (poziom 3)."]
+	quest.0EA920B66DBB4539.title: "Wielki skład"
 	quest.0F7BF1D797C09909.quest_desc: ["Deszcz, morze i zielone klify: dom, który opuścili Atreidzi. Terminal Gildii wskaże tam drogę: wejdź do jednego z budynków."]
 	quest.0F7BF1D797C09909.title: "Kaladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Zdobądź zaufanie dwóch Rodów, które się nienawidzą, jak Atreidzi i Harkonnenowie: 10 reputacji u obu."]
 	quest.10280A45C88C5BC9.title: "Dwa dwory, dwoje uszu"
+	quest.112AEF490DE1111E.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 9; Koszary (poziom 1); Oddziały zebrane w koszarach: 3; Operacje wygrane na froncie: 2."]
+	quest.112AEF490DE1111E.title: "Potęga pustyni"
 	quest.11BB28ACE300213D.quest_desc: ["Trudność: 3 z 5, trudna", "Zalety: brak wrogów; karawany Fremenów, Atreidów i Imperatora", "Wady: brak sojuszników", "Twój Ród: 2 literjony i przyprawa na start; dobrze znosisz upał; obozy rzadziej cię szukają; 2 serca mniej", "Dla kogo: dla tych, którzy unikają walki", "", "Zgromadzenie od pokoleń pracuje nad linią krwi i zasiało legendy wśród ludu pustyni. Bez wrogów i otwartej wojny: cierpliwość, głos i trucizna."]
 	quest.11BB28ACE300213D.title: "Przysięga: Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Przenieś wodę z łapacza wiatru do upraw."]
 	quest.1231C0C63144D523.title: "Pompa i zbiornik"
-	quest.1233C43CDA124143.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
-	quest.1233C43CDA124143.title: "Pierwszy rozkaz"
-	quest.1241D7318840245A.quest_desc: ["Ostatni akt. Gdy Fremeni zdobędą w wojnie 60 punktów wpływów, posadźcie pod otwartym niebem Arrakis sadzonkę mesquite i utrzymajcie ziemię wokół niej. Harkonnenowie i Sardaukarzy przyjdą po to drzewo. Jeśli przetrwa, sen Lieta zacznie się spełniać. Sadzonka zakorzenia się tylko w Rocksand, który przecinarka do kamienia wycina z piaskowca."]
+	quest.1233C43CDA124143.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.1233C43CDA124143.title: "Rozkaz Barona"
+	quest.1241D7318840245A.quest_desc: ["Ostatni akt. Gdy Fremeni zdobędą w wojnie 60 punktów wpływów, posadźcie pod otwartym niebem Arrakis sadzonkę mesquite i utrzymajcie ziemię wokół niej. Harkonnenowie i Sardaukarzy przyjdą po to drzewo. Jeśli przetrwa, sen Lieta zacznie się spełniać. Sadzonka zakorzenia się tylko w Rocksand, który przecinarka do kamienia wycina z piaskowca.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
 	quest.1241D7318840245A.title: "Pierwsza zielona ziemia"
 	quest.124266623C1F95C4.quest_desc: ["Na Arrakis nie ma otwartej wody. Kaktusy oddają jej trochę: zdobądźcie pierwsze sadzonki od karawan lub z obozów i hodujcie je."]
 	quest.124266623C1F95C4.title: "Rosa i kaktusy"
@@ -93,12 +113,18 @@
 	quest.14053DB756A0165B.title: "Wojownik trubadur"
 	quest.149C12B5C25760B9.quest_desc: ["Czarne niebo i dym: świat Harkonnenów. Terminal Gildii wskaże tam drogę: wejdź do jednego z budynków."]
 	quest.149C12B5C25760B9.title: "Giedi Prime"
+	quest.149F87D237EAD028.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 2."]
+	quest.149F87D237EAD028.title: "Nadzorcy"
+	quest.154D1DF25F235E63.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Koło kruszące × 4; Mocowanie armaty × 2."]
+	quest.154D1DF25F235E63.title: "Stara artyleria"
 	quest.1570CE2C1357D96B.quest_desc: ["Policz przyprawę przed innymi. Gdy usłyszysz o żniwiarce, stój przy niej minutę, nie atakując załogi."]
 	quest.1570CE2C1357D96B.title: "Oko Imperatora"
 	quest.157E8D33770C66A9.quest_desc: ["Harkonnenowie zajęli ładunek bandy Stabana Tueka. Idźcie do ich obozu go odzyskać."]
 	quest.157E8D33770C66A9.title: "Złe długi"
 	quest.1584014434D1AD92.quest_desc: ["Powtarzalny. Niewielka miarka przyprawy, dostarczona po cichu, płatna w solari."]
 	quest.1584014434D1AD92.title: "Kontrakt: sprawunek Matki"
+	quest.15B43D861E43F395.quest_desc: ["Archiwa się zapełniają, a pierwsza Siostra wyrusza na obcy dwór.", "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Biblioteka (poziom 1)."]
+	quest.15B43D861E43F395.title: "Archiwa"
 	quest.160E08873855F3CE.quest_desc: ["Dżamis nie chce was widzieć w oddziale i żąda amtalu: pojedynku na śmierć i życie, krysnóż przeciw krysnożowi, bez tarczy. Znajdźcie go w siczy, u boku Stilgara, i podejmijcie wyzwanie."]
 	quest.160E08873855F3CE.title: "Amtal"
 	quest.1721A481F93857B2.quest_desc: ["Za tron płaci się przyprawą. Wyślijcie daninę i prowadźcie czyste księgi."]
@@ -117,6 +143,8 @@
 	quest.1C571F1A6C925D18.title: "Tarcza Holtzmana"
 	quest.1CC93565678715DC.quest_desc: ["Tylko Gildia przemierza kosmos na pokładach swoich liniowców. Teraz przyjmuje wasze ładunki na orbicie: eksport międzygwiezdny został odblokowany. Schemat pozwala zbudować silnik rakietowy promów, które do niej lecą (aplikator na ramie silnika)."]
 	quest.1CC93565678715DC.title: "Schemat: licencja Gildii"
+	quest.1D696C8E820E2966.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Obudowany wiatrak × 2; Mechaniczne łożysko × 1."]
+	quest.1D696C8E820E2966.title: "Wiatr w jaskiniach"
 	quest.1DECA7254C70170D.quest_desc: ["Planeta Salusa Secundus hartuje Sardaukarów; ty nosisz ich barwy. Wykonaj sztandar Rodu Corrino."]
 	quest.1DECA7254C70170D.title: "Sztandar Imperium"
 	quest.1E6E21707B191CDB.quest_desc: ["Stary Mistrz Asasynów jest jeńcem Barona, który go otruł i po kropli wydziela mu odtrutkę. Zróbcie to, czego uczył: policzcie oczy wroga, a potem je zamknijcie. Uciszcie łuczników z obozu Harkonnenów."]
@@ -125,9 +153,11 @@
 	quest.1EB588F5431E9572.title: "Tarcza Domu"
 	quest.1F6A1C24986688C2.quest_desc: ["Złóżcie ornitopter z Create Aeronautics: potrzebne są inteligentne śmigła i asembler fizyczny, odblokowywane przez schematy. Jeden pilot, jeden pasażer."]
 	quest.1F6A1C24986688C2.title: "Ornitopter"
+	quest.20A8D898D6F937AA.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Krążek windowy × 1; Pociąg czekający na stacji: 1."]
+	quest.20A8D898D6F937AA.title: "Nocny pociąg"
 	quest.20EDC41CD8F85DAF.quest_desc: ["Bratanek Barona chce zwycięstwa do pokazania na Giedi Prime. Powalcie kapitana obozu Atreidów."]
 	quest.20EDC41CD8F85DAF.title: "Trofeum Feyda-Rauthy"
-	quest.22318B66A6B61D20.quest_desc: ["Najwyższy cel: przyprawa, której nie kontroluje żaden tron. Pomóż Przemytnikom zdobyć w wojnie 100 punktów wpływu."]
+	quest.22318B66A6B61D20.quest_desc: ["Najwyższy cel: przyprawa, której nie kontroluje żaden tron. Pomóż Przemytnikom zdobyć w wojnie 100 punktów wpływu.", "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Kurierzy: 3; Dwa wrogie Rody, które ci ufają (10)."]
 	quest.22318B66A6B61D20.title: "Wszyscy kupują u nas"
 	quest.226406C55AA5D548.quest_desc: ["Zrób go z kompasu, miedzi, redstone i włókien plastikowych. Wskazuje zakopaną skrytkę na Arrakis. Stań nad nią pod gołym niebem i użyj ponownie."]
 	quest.226406C55AA5D548.title: "Parakompas"
@@ -139,6 +169,8 @@
 	quest.22D0E7757C13A35C.title: "Rabban Bestia"
 	quest.23D0C1DE685A4008.quest_desc: ["Wydajność przede wszystkim: żniwiarka nigdy nie staje, nawet gdy nadciąga czerw."]
 	quest.23D0C1DE685A4008.title: "Żniwiarki Barona"
+	quest.252BE430CE0AD1BE.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna piła × 2; Mechaniczna prasa × 1."]
+	quest.252BE430CE0AD1BE.title: "Warsztaty Księcia"
 	quest.25380D764051B8AB.quest_desc: ["Baron chce cichych siczy i nie spyta, jak to zrobicie. Polujcie na fedajkinów w ich obozach."]
 	quest.25380D764051B8AB.title: "Czystka na pustyni"
 	quest.25ED37DA386A1716.quest_desc: ["Woda zmarłych staje się pierścieniami, które Fremeni noszą jak bogactwo. Wykuj swój pierwszy pierścień."]
@@ -155,6 +187,8 @@
 	quest.2837C0A74761E1D4.title: "Powrót na Diunę"
 	quest.2947441EF989F3A0.quest_desc: ["Porozmawiaj z baszarem Sardaukarów za ladą Gildii w porcie kosmicznym na Kaitain."]
 	quest.2947441EF989F3A0.title: "Wola Imperatora"
+	quest.296C38709A740A2A.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Krążek z wężem × 1; Mechaniczna pompa × 4."]
+	quest.296C38709A740A2A.title: "Baseny się napełniają"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Znajdź fortecę Harkonnenów na głębokiej pustyni lub na solniskach i zabij jej Strażnika. Jego tarcza zatrzymuje strzały i szybkie ciosy: skradaj się, by uderzać powoli. Pięć powolnych ciosów wyłącza tarczę na dziesięć sekund. Przyjdźcie drużyną."]
 	quest.2A6E41F09B7C35D8.title: "Strażnik"
 	quest.2B3718F6F2A6603F.quest_desc: ["Przemytnik bez wody umiera bogaty. Zróbcie zapasy dla załogi."]
@@ -163,6 +197,8 @@
 	quest.2CC47B99B3057B67.title: "Pod czarnym słońcem"
 	quest.2CF32AD678E85758.quest_desc: ["Żniwiarka zbiera piasek z przyprawą na swoich gąsienicach. Duży projekt dla całej drużyny."]
 	quest.2CF32AD678E85758.title: "Żniwiarka"
+	quest.2D1A302ECDD951E4.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 2."]
+	quest.2D1A302ECDD951E4.title: "Gwardia Imperatora"
 	quest.2E0EE629F934FF61.quest_desc: ["Słońce zabija. Zbierzcie piaskowiec i zbudujcie schronienie przy skale: otwarty piasek należy do czerwia."]
 	quest.2E0EE629F934FF61.title: "Schronić się przed słońcem"
 	quest.2E91C4B70D5A8F36.quest_desc: ["Znajdź ekologiczną stację doświadczalną na pustyni Arrakis. Wykonaj cztery zlecenia dla planetologa w środku, najwyżej jedno dziennie. Za czwarte otrzymasz łapacz wiatru."]
@@ -173,13 +209,15 @@
 	quest.2F7A90C31D5B6E84.title: "Rozkazy z Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["Żniwiarka Harkonnenów pracuje na piaskach Leto. Gdy usłyszysz o patrolu, pokonaj jego kapitana i trzymaj się blisko. Odejdź, zanim przyjdzie czerw."]
 	quest.3000D969C4183DD9.title: "Skradziona przyprawa"
+	quest.311B60D03FC2BC46.quest_desc: ["Imperator przybywa na Arrakis. Oczekuje pałacu, legionu i arsenału, który nigdy nie staje.", "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Rezydencja (poziom 4)."]
+	quest.311B60D03FC2BC46.title: "Pałac na Arrakis"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spędźcie razem całą noc na głębokiej pustyni, bez murów. Zadanie zaliczy się samo o świcie, jeśli wszyscy z drużyny, którzy są online, zostali na zewnątrz, przytomni i żywi."]
 	quest.31D8F4ED2DC1FAFE.title: "Noc pod gołym niebem"
 	quest.326EEB76C73FF311.quest_desc: ["Sadź ubogą trawę na piasku, aż grunt stwardnieje, potem kreozot, aż zmieni się w ziemię. W tej ziemi posadź pestkę daktyla i podlej literjonem: wyrośnie palma, która cię nakarmi."]
 	quest.326EEB76C73FF311.title: "Utrwalić piasek"
 	quest.336EB58839D85DE3.quest_desc: ["Porozmawiaj z naibem, otwórz drogę i wlewaj wodę do cysterny pod siczą. Przy 24, 48 i 96 wiadrach otwiera się komnata. Porozmawiaj z naibem, co każda daje."]
 	quest.336EB58839D85DE3.title: "Cysterna plemienia"
-	quest.33DB1A10198DB701.quest_desc: ["Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów."]
+	quest.33DB1A10198DB701.quest_desc: ["Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
 	quest.33DB1A10198DB701.title: "Przyprawa Nawigatora"
 	quest.341A8F633D394AB8.quest_desc: ["Historia waszej frakcji została opowiedziana. Zbierzcie całą drużynę w bazie i odhaczcie razem."]
 	quest.341A8F633D394AB8.title: "Narada"
@@ -189,16 +227,30 @@
 	quest.35335908BEAF13D9.title: "Przysięga: Ród Atreidów"
 	quest.358A1FB07496C401.quest_desc: ["Po opłaconym zamówieniu z lecznicy przyjmij ofertę i najmij lekarza przy łóżku za 200 solari. Leczy i usuwa trucizny. Mimo to noś przy sobie wykrywacz trucizn."]
 	quest.358A1FB07496C401.title: "Lekarz Suk"
+	quest.35DA3CA7BD00D9F0.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy i kurierzy: 2."]
+	quest.35DA3CA7BD00D9F0.title: "Załoga, która milczy"
+	quest.363E93DB5D8942B1.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna pompa × 2."]
+	quest.363E93DB5D8942B1.title: "Woda się wznosi"
 	quest.368A167CC8FAEC64.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
-	quest.368A167CC8FAEC64.title: "Prawa ręka"
+	quest.368A167CC8FAEC64.title: "Część załogi"
+	quest.37701AA751E90766.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 5; Koszary (poziom 1); Oddziały zebrane w koszarach: 1."]
+	quest.37701AA751E90766.title: "Pierwszy oddział Gurneya"
 	quest.3777A45EDA08D365.quest_desc: ["Duncan żył wśród Fremenów i zdobył ich szacunek. Zginął, broniąc drzwi przed Sardaukarami: dziewiętnastu padło, nim padł on sam. Dotrzymajcie jego obietnicy przyjaźni: ofiarujcie Fremenom wodę."]
 	quest.3777A45EDA08D365.title: "Obietnica Duncana Idaho"
+	quest.37AEBB2201AB31BC.quest_desc: ["Giedi Prime widzi na Arrakis jedno: ile przynosi.", "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Kopalnia (poziom 1)."]
+	quest.37AEBB2201AB31BC.title: "Pierwsza kopalnia"
+	quest.37F73C0B6E992769.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 6; Koszary (poziom 1); Oddziały zebrane w koszarach: 1."]
+	quest.37F73C0B6E992769.title: "Pięść Rabbana"
 	quest.38AB19DD87B66731.quest_desc: ["Upadłą igłę Harkonnenów można podnieść jako przechwyconego łowcę-poszukiwacza. Użyj go na Arrakis, mając wykrywacz trucizn, i idź śladem do tego, kto nimi kieruje."]
 	quest.38AB19DD87B66731.title: "Wytropić operatora"
-	quest.39CF562036BCF985.quest_desc: ["Najwyższy cel: Siostra na każdym dworze i Kwisatz Haderach pod jej opieką. Pomóż Zgromadzeniu zdobyć w wojnie 100 punktów wpływu."]
+	quest.395936BEFE94C15A.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 2."]
+	quest.395936BEFE94C15A.title: "Straż przy bramie"
+	quest.39CF562036BCF985.quest_desc: ["Najwyższy cel: Siostra na każdym dworze i Kwisatz Haderach pod jej opieką. Pomóż Zgromadzeniu zdobyć w wojnie 100 punktów wpływu.", "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Dwory z Siostrą: 3."]
 	quest.39CF562036BCF985.title: "Dłoń za każdym tronem"
 	quest.3AC9CBD833F8F361.quest_desc: ["Zgromadzenie niczego nie zapomina. Urządźcie małe archiwum z pulpitem i regałami."]
 	quest.3AC9CBD833F8F361.title: "Pamięć sióstr"
+	quest.3AF1072EF11DA71E.quest_desc: ["Książę karmi swój lud, zanim policzy przyprawę.", "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Jadłodajnia (poziom 2)."]
+	quest.3AF1072EF11DA71E.title: "Stół Księcia"
 	quest.3B6AEAD8FE7BCD38.quest_desc: ["Zleć rozbudowę chaty budowniczego, a potem ratusza, do poziomu 2. Pustynia nosi teraz twoje imię."]
 	quest.3B6AEAD8FE7BCD38.title: "Prawdziwe miasto"
 	quest.3C07A87C090885C8.quest_desc: ["Ukryta wśród Fremenów lady Jessika wciąż naucza tego, co przekazało jej Zgromadzenie: strach można obserwować, znieść i pozwolić mu przejść. Przygotujcie miejsce do nauki."]
@@ -207,12 +259,14 @@
 	quest.3C16BA786A2E6E41.title: "Ostatni wierni"
 	quest.3C1E1CC28FC13420.quest_desc: ["Sardaukar nigdy nie daje się zaskoczyć. Załóżcie swemu czempionowi napierśnik z plastali."]
 	quest.3C1E1CC28FC13420.title: "Zbroja legionu"
-	quest.3D8FA5BB9B39D016.quest_desc: ["Ostatni akt. Gdy Zgromadzenie zdobędzie w wojnie 60 punktów wpływów, Matka Wielebna poda wam Wodę Życia, żółć utopionego czerwia. Najpierw odłóżcie swój dobytek: zła odpowiedź zabija. Trucizna zapyta pięć razy, a na każdą odpowiedź będziecie mieć osiemnaście sekund."]
+	quest.3D8FA5BB9B39D016.quest_desc: ["Ostatni akt. Gdy Zgromadzenie zdobędzie w wojnie 60 punktów wpływów, Matka Wielebna poda wam Wodę Życia, żółć utopionego czerwia. Najpierw odłóżcie swój dobytek: zła odpowiedź zabija. Trucizna zapyta pięć razy, a na każdą odpowiedź będziecie mieć osiemnaście sekund.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
 	quest.3D8FA5BB9B39D016.title: "Woda Życia"
 	quest.3E2678E1AD8799E1.quest_desc: ["Przewieźcie ładunek przyprawy obok imperialnego spisu i odbierzcie zapłatę."]
 	quest.3E2678E1AD8799E1.title: "Pierwszy kurs"
 	quest.3EC145A33A0C4A61.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
-	quest.3EC145A33A0C4A61.title: "Prawa ręka"
+	quest.3EC145A33A0C4A61.title: "Zaufanie Księcia"
+	quest.3EFD0290640E0324.quest_desc: ["Baron chce pieców, które nigdy nie stygną, i skały mielonej dniem i nocą.", "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Huta (poziom 1)."]
+	quest.3EFD0290640E0324.title: "Piece hutnicze"
 	quest.3F7644FB24B56E86.quest_desc: ["Schematy zostały kupione: Gildia ci ufa. Teraz potrzebujesz żniwiarki, by sprostać kontyngentom."]
 	quest.3F7644FB24B56E86.title: "Łaska Imperatora"
 	quest.3FB368E30F84EE99.quest_desc: ["Powtarzalny. Przyprawa dla tronu, solari dla was."]
@@ -224,24 +278,28 @@
 	quest.42488B4EF7C3B2A5.quest_desc: ["Łam ręcznie uschłe krzaki po jagody akarso, uwędź je i wymieszaj z przyprawą w ogrzewanej misie. Pij dla szybkości i wzroku albo podaj gospodarzowi raz dziennie, by zyskać uznanie."]
 	quest.42488B4EF7C3B2A5.title: "Kawa z przyprawą"
 	quest.425BB8760A4BAAF3.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
-	quest.425BB8760A4BAAF3.title: "Prawa ręka"
+	quest.425BB8760A4BAAF3.title: "Zaufanie Imperatora"
 	quest.42BE5D6AA8624856.quest_desc: ["Kaktus i uschnięty krzew dają suszone wodorosty, a bloki wodorostów to opony. Przynieś cztery do warsztatu, a kowal dołoży mechanizm precyzyjny."]
 	quest.42BE5D6AA8624856.title: "Guma z pustyni"
 	quest.42FCBD586FCA80AC.quest_desc: ["Odwiedźcie obóz sojusznika: kapitan dzieli się wodą i racjami. Zadanie zalicza się po wizycie."]
 	quest.42FCBD586FCA80AC.title: "Przyjaciele na pustyni"
 	quest.43AB77D6BD67D68D.quest_desc: ["Igła przy szyi i dłoń w pudełku: czy jesteście ludźmi? Trzymajcie zatrutą igłę bez drżenia."]
 	quest.43AB77D6BD67D68D.title: "Próba"
+	quest.44634E8B9E0B3578.quest_desc: ["Szkoła Zgromadzenia zaczyna się od książek, ciszy i kilku ziół.", "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Uniwersytet (poziom 1)."]
+	quest.44634E8B9E0B3578.title: "Dom nauki"
 	quest.463F8001169ACF83.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.463F8001169ACF83.title: "Statek na Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Zbudujcie razem łapacz wiatru: skrapla wilgoć z powietrza. To serce obozu drużyny."]
 	quest.46A2113649BA3F89.title: "Łapacz wiatru"
 	quest.46C23584AD4D3127.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: ostrze Sardaukarów; karawany Harkonnenów i Bene Gesserit", "Wady: Atreidzi, Fremeni i przemytnicy są dla ciebie zamknięci", "Twój Ród: 60 solari na start; połowa daniny, grzywna zamiast Sardaukarów", "Dla kogo: dla tych, którzy lubią władzę i dwór", "", "Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atreidzi, Fremeni i Przemytnicy to wrogowie."]
 	quest.46C23584AD4D3127.title: "Przysięga: ród Corrino"
-	quest.4758DDA3355E1CB9.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
-	quest.4758DDA3355E1CB9.title: "Pierwszy rozkaz"
-	quest.480D0AA4B438102E.quest_desc: ["Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę."]
+	quest.4758DDA3355E1CB9.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.4758DDA3355E1CB9.title: "Pierwsza robota"
+	quest.47F96D67C5410738.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 5; Koszary (poziom 1); Oddziały zebrane w koszarach: 1."]
+	quest.47F96D67C5410738.title: "Oddział Fedaykinów"
+	quest.480D0AA4B438102E.quest_desc: ["Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę (/dune_suit)."]
 	quest.480D0AA4B438102E.title: "Filtry filtrfraka"
-	quest.4AA5E6285201C4B0.quest_desc: ["Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz."]
+	quest.4AA5E6285201C4B0.quest_desc: ["Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
 	quest.4AA5E6285201C4B0.title: "Arena na Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."]
 	quest.4BA1C86E8D1278FA.title: "Stukacz"
@@ -253,13 +311,15 @@
 	quest.4BEA34C5B4157D43.title: "Dekret imperialny"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Gdy nadciąga czerw, carryall unosi żniwiarkę. Potrzeba dwóch graczy: jeden zbiera, drugi jest w powietrzu."]
 	quest.4C0B0D9C67D8E9F0.title: "Carryall"
-	quest.4C803F6E0D511780.quest_desc: ["Najwyższy cel: wyciskać Arrakis, aż jej przyprawa kupi Imperium. Pomóż Rodowi Harkonnenów zdobyć w wojnie 100 punktów wpływu."]
+	quest.4C803F6E0D511780.quest_desc: ["Najwyższy cel: wyciskać Arrakis, aż jej przyprawa kupi Imperium. Pomóż Rodowi Harkonnenów zdobyć w wojnie 100 punktów wpływu.", "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Strażnicy: 12; Koszary (poziom 2)."]
 	quest.4C803F6E0D511780.title: "Harkonnen na tronie"
+	quest.4D65D353637D340A.quest_desc: ["Dwór przysyła uczonych, Salusa Secundus swoją dyscyplinę.", "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Uniwersytet (poziom 1)."]
+	quest.4D65D353637D340A.title: "Uczeni dworu"
 	quest.4D86A801E9B36E3B.quest_desc: ["Stare, starannie zasiane legendy otwierają drzwi siczy. Zapalcie lampy z przepowiedni."]
 	quest.4D86A801E9B36E3B.title: "Missionaria Protectiva"
-	quest.4E3938C254E0F246.quest_desc: ["Wystawcie drużynę i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. Wasz doradca (klawisz Z) zna waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."]
+	quest.4E3938C254E0F246.quest_desc: ["Wystawcie drużynę (/dune_company) i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. /dune_vet pokazuje waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."]
 	quest.4E3938C254E0F246.title: "Imię wśród ludzi"
-	quest.4E3CAF1B17296CDA.quest_desc: ["Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Twój doradca (klawisz Z) odczyta ci plan."]
+	quest.4E3CAF1B17296CDA.quest_desc: ["Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Wpisz /dune_front, aby przeczytać plan."]
 	quest.4E3CAF1B17296CDA.title: "Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.4E713A32DE4618B1.title: "Statek na Arrakis"
@@ -269,12 +329,16 @@
 	quest.4FA8172765CB0AA0.title: "Nikt cię nie widział"
 	quest.4FF492FF25387DB7.quest_desc: ["Dwór chce wiedzieć, ile warta jest Arrakis. Wróć na Kaitain przez port kosmiczny."]
 	quest.4FF492FF25387DB7.title: "Audiencja na Kaitain"
+	quest.505694123072B90B.quest_desc: ["Zegar na godziny Litanii, dłonie przygotowujące esencję przyprawy i Siostry nasłuchujące na trzech dworach.", "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Szkoła (poziom 2)."]
+	quest.505694123072B90B.title: "Szkoła Zgromadzenia"
 	quest.513D5FDD9760D000.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
-	quest.513D5FDD9760D000.title: "Prawa ręka"
+	quest.513D5FDD9760D000.title: "Przydatność dla Barona"
 	quest.5150DF55B07BFDEB.quest_desc: ["Ród Atreidów nie będzie się wiecznie ukrywać. Zabijcie kapitana obozu Harkonnenów."]
 	quest.5150DF55B07BFDEB.title: "Odpłacić Baronowi"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Powtarzalny. Ocalałym potrzeba funduszy: dostarczcie przyprawę za solari."]
 	quest.51565A6BAA8BEAD1.title: "Kontrakt: przyprawa dla rodu"
+	quest.515B0E0B63096314.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczny stół rzemieślniczy × 9; Mechaniczne ramię × 1."]
+	quest.515B0E0B63096314.title: "Linia ornitopterów"
 	quest.51A2472A4034B7E4.quest_desc: ["Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia. Schemat ornitoptera wkłada się do siatki rzemieślniczej i nie znika."]
 	quest.51A2472A4034B7E4.title: "Ornitopter"
 	quest.51F87DD7698FA7A6.quest_desc: ["Świat Bene Gesserit: błotniste równiny, ciemne klify, zimne niebo. Terminal Gildii wskazuje tam Szkołę Matkę. Siostry wpuszczają gości."]
@@ -295,14 +359,24 @@
 	quest.52EC49A887FDB1B3.title: "Sześć dróg"
 	quest.534BE495F6FD660B.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.534BE495F6FD660B.title: "Statek na Arrakis"
+	quest.53526C52FC5FDC11.quest_desc: ["Żadna tarcza nie zatrzyma skały spadającej na jaskinię. Baron przypomniał sobie o starych działach, gdy wszyscy o nich zapomnieli.", "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Kuźnia (poziom 2)."]
+	quest.53526C52FC5FDC11.title: "Kuźnia wojny"
 	quest.54F1CDF697D42CEB.quest_desc: ["Tej nocy, gdy padło Arrakin, legiony Sardaukarów walczyły w barwach Harkonnenów. To przebranie nie zwiedzie nikogo w siczach. Znajdźcie obóz Corrino, wybijcie straż i powalcie jej dowódcę."]
 	quest.54F1CDF697D42CEB.title: "Postrach Imperatora"
 	quest.551480956109B486.quest_desc: ["Dołącz do innych światów Imperium."]
 	quest.551480956109B486.title: "Daleka droga"
 	quest.55E77C75731F3640.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.55E77C75731F3640.title: "Statek na Arrakis"
+	quest.564132CF4EE59A7E.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy, badacze, studenci i nauczyciele: 5; Siostry wysłane na dwór: 1."]
+	quest.564132CF4EE59A7E.title: "Siostra na dworze"
+	quest.56779520DFB7C5AC.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Aplikator × 2; Obudowany wiatrak × 1."]
+	quest.56779520DFB7C5AC.title: "Cierpliwe dłonie"
 	quest.56D5645128D2468B.quest_desc: ["Missionaria Protectiva była tu przed tobą. W stacji, w której wylądowałeś, odczytaj pulpit, stół kartograficzny i statyw alchemiczny."]
 	quest.56D5645128D2468B.title: "Trzy znaki w stacji"
+	quest.5711D4600DDF6CDF.quest_desc: ["Kryjówka to magazyn, którego nikt nie znajdzie, i załoga, która nie gada.", "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Magazyn (poziom 1)."]
+	quest.5711D4600DDF6CDF.title: "Drzwi, których nikt nie widzi"
+	quest.57D6FC2AAACF3567.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Zegar z kukułką × 1; Mechaniczny mikser × 2; Aplikator × 4."]
+	quest.57D6FC2AAACF3567.title: "Godziny Litanii"
 	quest.5826790906A50705.quest_desc: ["Lieta-Kynesa, imperialnego planetologa i Arbitra Zmiany, Harkonnenowie porzucili na pustyni bez wody; zginął nad masą preprzyprawową. Jego sen go przeżył: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach siczy."]
 	quest.5826790906A50705.title: "Sen Kynesa"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Zamknij powłokę nad palnikiem i podłącz do niego dźwignię mocy. Inteligentne śmigła pchają tylko w górę: aby lecieć naprzód, użyj andezytowych śmigieł napędzanych silnikiem.", "Sklej wszystko superklejem: to, co nie jest sklejone, zostaje na ziemi. Stań na pokładzie i pociągnij dźwignię asemblera.", "Zwiększaj moc powoli i uważaj na płaskowyże. Aby wylądować, zmniejszaj ją stopniowo: nagłe odcięcie sprawi, że statek spadnie."]
@@ -319,22 +393,38 @@
 	quest.5E11622046C85FDD.title: "Kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["Matka Wielebna, która poddała Paula Atrydę próbie gom dżabbaru, chce teraz osądzić was. Porozmawiajcie z nią na Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
-	quest.5EC0F7929B428790.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
-	quest.5EC0F7929B428790.title: "Pierwszy rozkaz"
+	quest.5EC0F7929B428790.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.5EC0F7929B428790.title: "Rozkaz Sióstr"
 	quest.602E083BF31E7A25.quest_desc: ["Przyprawa napędza całe Imperium. Trzy przyprawy i jeden węgiel w podgrzewanym mikserze dają cztery. Karawany sprzedają palnik płomyka."]
 	quest.602E083BF31E7A25.title: "Paliwo z przyprawy"
+	quest.61359A2C8CC9C9B1.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Wyrzutnia odważnikowa × 2; Obudowany wiatrak × 1."]
+	quest.61359A2C8CC9C9B1.title: "Rampy startowe"
+	quest.615D67DAC0934C0E.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna prasa × 2; Mechaniczny mikser × 2."]
+	quest.615D67DAC0934C0E.title: "Imperialny arsenał"
+	quest.61774874DDD48DAF.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 10; Koszary (poziom 1); Oddziały zebrane w koszarach: 3; Operacje wygrane na froncie: 2."]
+	quest.61774874DDD48DAF.title: "Legion Barona"
 	quest.61923CE29F455CF7.quest_desc: ["Próba Fremenów: postaw stukacz, poczekaj na Twórcę, zaczep haki i przejedź 300 bloków bez puszczania. W siczy mistrz czerwia nagradza tych, których Fremeni szanują."]
 	quest.61923CE29F455CF7.title: "Ujeżdżaj Shai-Huluda"
+	quest.61E27E5D330DF0D1.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Młynek × 1; Obudowany wiatrak × 1."]
+	quest.61E27E5D330DF0D1.title: "Chleb dla Arrakeen"
 	quest.623632696D95576A.quest_desc: ["Mentat, którego Baron pojmał w Arrakin, chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."]
 	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.635D114EB0A9F0AD.quest_desc: ["Zleć budowę jadłodajni i dbaj o jej zapasy, inaczej osadnicy będą głodować. Postaw obok łapacz wiatru: kolonia bez wody długo nie przetrwa."]
 	quest.635D114EB0A9F0AD.title: "Jedzenie i woda"
 	quest.63857FF6B1E52720.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: pistolet od początku; karawany Imperatora", "Wady: Fremeni, Atreidzi i przemytnicy to twoi wrogowie", "Twój Ród: żelazo, węgiel i plastal na start; 2 serca więcej; mocniej cierpisz od upału i pragnienia, a czerw słyszy cię wcześniej", "Dla kogo: dla wojowników", "", "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."]
 	quest.63857FF6B1E52720.title: "Przysięga: Ród Harkonnenów"
+	quest.63863BFD420FBEB2.quest_desc: ["Sen Lieta wymaga szkółki drzew, pełnych basenów i wojowników, którzy ich strzegą.", "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Plantacja (poziom 1)."]
+	quest.63863BFD420FBEB2.title: "Szkółka Lieta"
+	quest.641C9C6F8CDA246B.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Koło kruszące × 2; Mechaniczne wiertło × 2."]
+	quest.641C9C6F8CDA246B.title: "Kruszyć skałę"
+	quest.648355819D967DC6.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna prasa × 2."]
+	quest.648355819D967DC6.title: "Prasy z Giedi Prime"
 	quest.648D47A06BC0E10A.quest_desc: ["Na Wallach IX wznosi się Szkoła Macierzysta, w której każda Siostra uczy się władać swoim ciałem, potem głosem, a wreszcie innymi. Odhaczcie to zadanie, gdy drużyna zbierze się w spokojnym miejscu, by wysłuchać swojej misji."]
 	quest.648D47A06BC0E10A.title: "Szkoła Macierzysta"
-	quest.654A7FD5B9305082.quest_desc: ["Najwyższy cel: sprawiedliwość dla Leto i Arrakis rządzona wraz z jej ludem. Pomóż Rodowi Atreidów zdobyć w wojnie 100 punktów wpływu."]
+	quest.654A7FD5B9305082.quest_desc: ["Najwyższy cel: sprawiedliwość dla Leto i Arrakis rządzona wraz z jej ludem. Pomóż Rodowi Atreidów zdobyć w wojnie 100 punktów wpływu.", "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Szczęście: 6; Fremeni: reputacja 25."]
 	quest.654A7FD5B9305082.title: "Przywrócone imię"
+	quest.65C8F4B68913A97E.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna prasa × 1; Aplikator × 1."]
+	quest.65C8F4B68913A97E.title: "Mennica solarów"
 	quest.667B754B2A705B5C.quest_desc: ["Ostrze do walki wręcz i pistolet maula na resztę. Interesy bywają kłopotliwe."]
 	quest.667B754B2A705B5C.title: "Zawsze uzbrojeni"
 	quest.66979308700560C5.quest_desc: ["Staban Tuek nie przyjmuje nikogo, komu nie spojrzał w oczy. Idźcie się przedstawić w porcie kosmicznym na Arrakis."]
@@ -345,6 +435,8 @@
 	quest.68FBCADA972C3C58.title: "Kontrakt: dola Barona"
 	quest.6968BE64830C5B6D.quest_desc: ["Pod piaskiem leżą blade żyły kalcytu, dno dawno zaginionych mórz. Wydobądźcie trochę. Ten rozdział jest opcjonalny."]
 	quest.6968BE64830C5B6D.title: "Białe pasma"
+	quest.698D927CAE708D8E.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczny mikser × 1."]
+	quest.698D927CAE708D8E.title: "Mieszalnie przyprawy"
 	quest.6A05E5321C3EEB75.quest_desc: ["Powtarzalny. Dostarczcie do siczy osiem literjonów za solari i uznanie."]
 	quest.6A05E5321C3EEB75.title: "Kontrakt: woda dla siczy"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam stoi za tronem Szaddama IV i słyszy każde kłamstwo, które przed nim pada. Wróćcie na Kaitain przez port kosmiczny i donieście, co ukrywa Arrakis."]
@@ -359,6 +451,8 @@
 	quest.6BC0EEB45574AAF4.title: "Bariera z wody"
 	quest.6BE17DC831B78417.quest_desc: ["Powtarzalny. Przyprawa wychodzi, solari wracają, bez pytań."]
 	quest.6BE17DC831B78417.title: "Kontrakt: nocny kurs"
+	quest.6C1675322F36F740.quest_desc: ["Staban płaci tym, którzy piją przy jego stole i dostarczają na czas.", "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Tawerna (poziom 2)."]
+	quest.6C1675322F36F740.title: "Stół Stabana"
 	quest.6CDE29D3B9723201.quest_desc: ["Głęboko w dole trwa stary lód. Kynes oddałby za niego wszystko: wydobądźcie go."]
 	quest.6CDE29D3B9723201.title: "Ukryta woda"
 	quest.6D511415EE25B728.quest_desc: ["Dogadajcie się z Fremenami: wodne pierścienie na znak zaufania, a przepuszczą was przez swoje piaski. Wybierzcie tę drogę albo drugą."]
@@ -377,31 +471,37 @@
 	quest.713ABFDFE87F8EA6.title: "Warunki Tueka"
 	quest.71414565686EA83E.quest_desc: ["Droga Szaddama: złamcie fedajkinów, nim poznają własną siłę. Wybierzcie tę drogę albo drugą."]
 	quest.71414565686EA83E.title: "Żelazny rozkaz"
-	quest.7195BBF3993FE80E.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
-	quest.7195BBF3993FE80E.title: "Pierwszy rozkaz"
+	quest.7195BBF3993FE80E.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.7195BBF3993FE80E.title: "Rozkaz Księcia"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Każda potęga ma swój obóz z własnymi barwami i strażą. Weźcie lunetę i patrzcie na czat: obozy są zgłaszane, gdy się zbliżacie."]
 	quest.71FB8C94ECAB12CA.title: "Zwiad"
 	quest.725A56BBAD98EFCF.quest_desc: ["Dwa miejsca i bagażnik: kucnij i kliknij prawym, by go otworzyć. Kucnij i uderz pustą ręką w pusty, zaparkowany pojazd, by go spakować."]
 	quest.725A56BBAD98EFCF.title: "Łazik wydmowy"
+	quest.726AEE23B85C6854.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 9; Koszary (poziom 2); Oddziały zebrane w koszarach: 4; Operacje wygrane na froncie: 2."]
+	quest.726AEE23B85C6854.title: "Legion Sardaukarów"
 	quest.736808AB58194CBD.quest_desc: ["Kaladan ma nowego pana: Imperator oddał go hrabiemu Fenringowi, który rządzi nim z daleka. Wzgórza się nie zmieniły. Wróćcie tam przez port kosmiczny i przywieźcie sadzonki na Arrakis."]
 	quest.736808AB58194CBD.title: "Zielone wzgórza Kaladanu"
-	quest.7369394739AAADDE.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."]
-	quest.7369394739AAADDE.title: "Pierwszy rozkaz"
-	quest.7408232F611588FB.quest_desc: ["Otwórzcie u doradcy (klawisz Z) kantor CHOAM i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."]
+	quest.7369394739AAADDE.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
+	quest.7369394739AAADDE.title: "Rozkaz Imperatora"
+	quest.73E3AC942E610398.quest_desc: ["Potęga pustyni, której chciał Leto, nabiera kształtu: szkoła, armia i linia, która wytwarza części ornitopterów.", "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Szkoła (poziom 1)."]
+	quest.73E3AC942E610398.title: "Dzieci Arrakeen"
+	quest.7408232F611588FB.quest_desc: ["Otwórzcie kantor CHOAM (/dune_choam) i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."]
 	quest.7408232F611588FB.title: "Rozjemca"
 	quest.7430BDEA390E016B.quest_desc: ["Metal Imperium. Rafinujcie rudę wspólnie — to trochę trwa."]
 	quest.7430BDEA390E016B.title: "Plastal"
 	quest.744BD355C84F3DB2.quest_desc: ["Zgromadźcie dużo przyprawy i wdychajcie ją razem."]
 	quest.744BD355C84F3DB2.title: "Przyprawowy trans"
-	quest.74D7E59DA7FB289E.quest_desc: ["Najwyższy cel: żaden Ród dość silny, by odmówić Imperatorowi. Pomóż Rodowi Corrino zdobyć w wojnie 100 punktów wpływu."]
+	quest.74D7E59DA7FB289E.quest_desc: ["Najwyższy cel: żaden Ród dość silny, by odmówić Imperatorowi. Pomóż Rodowi Corrino zdobyć w wojnie 100 punktów wpływu.", "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Rody, które ci ufają (10): 2."]
 	quest.74D7E59DA7FB289E.title: "Niezagrożony tron"
+	quest.76ED68F7C3D1E262.quest_desc: ["Sicz zaczyna się od chleba, dwóch strażników i wody, która sama się wznosi.", "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Farma (poziom 1)."]
+	quest.76ED68F7C3D1E262.title: "Sicz, która ma co jeść"
 	quest.771A6DE31AE81305.quest_desc: ["Trudność: 3 z 5, trudna", "Zalety: ostrze; karawany Fremenów", "Wady: ścigają cię Harkonnenowie i Imperator, niewielu przyjaciół", "Twój Ród: solari, przyprawa i luneta na start; karawany tańsze o jedną czwartą; lżejszy krok na piasku", "Dla kogo: na drugą grę, dla odkrywców", "", "Handlarze wodą i przewoźnicy przyprawy z biegunów i niecek, w tradycji Esmara Tueka. Bez sztandaru, tylko zysk i kodeks. Harkonnenowie i Imperator chcą waszych głów."]
 	quest.771A6DE31AE81305.title: "Przysięga: Przemytnicy"
 	quest.778CD27F3238C65D.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
-	quest.778CD27F3238C65D.title: "Prawa ręka"
+	quest.778CD27F3238C65D.title: "Krew plemienia"
 	quest.7797C6A7EF09050C.quest_desc: ["Kontyngent godny Wielkiego Rodu: żniwiarka, carryall i cała drużyna na piasku."]
 	quest.7797C6A7EF09050C.title: "Wielki konwój"
-	quest.77C06F25524262ED.quest_desc: ["Ostatni akt. Gdy Ród Atrydów zdobędzie w wojnie 60 punktów wpływów, Feyd-Rautha, dziedzic Barona, odpowie na wezwanie kanly. Porozmawiajcie z oficerem w wielkiej sali Arrakin i stańcie z Feydem do walki: jeden krąg, same ostrza, żadnych tarcz. Strzeżcie się zatrutej ostrogi przy jego biodrze."]
+	quest.77C06F25524262ED.quest_desc: ["Ostatni akt. Gdy Ród Atrydów zdobędzie w wojnie 60 punktów wpływów, Feyd-Rautha, dziedzic Barona, odpowie na wezwanie kanly. Porozmawiajcie z oficerem w wielkiej sali Arrakin i stańcie z Feydem do walki: jeden krąg, same ostrza, żadnych tarcz. Strzeżcie się zatrutej ostrogi przy jego biodrze.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
 	quest.77C06F25524262ED.title: "Kanly"
 	quest.783D684761EC5511.quest_desc: ["Dowód na Szej-huluda. Karawany czasem wożą zęby czerwia: pilnujcie ich towaru i kupcie jeden."]
 	quest.783D684761EC5511.title: "Zęby czerwia"
@@ -413,10 +513,16 @@
 	quest.796F10C802B821CE.title: "Ktoś na warcie"
 	quest.796F2F3377672667.quest_desc: ["Uciekli ornitopterem prosto w burzę, w którą nikt nie odważył się za nimi polecieć. Obierzcie tę samą drogę: lećcie na głęboką pustynię i dołączcie do Fremenów."]
 	quest.796F2F3377672667.title: "Droga Paula i Jessiki"
+	quest.7987A049B9E88104.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy, badacze, studenci i nauczyciele: 9; Koszary (poziom 1); Oddziały zebrane w koszarach: 2; Siostry wysłane na dwór: 3."]
+	quest.7987A049B9E88104.title: "Zakon w cieniu"
 	quest.7A9E5264B3593AC9.quest_desc: ["Święte ostrze wycięte z zęba Szej-huluda. Obnażone ostrze Fremenów musi zakosztować życia, nim wróci do pochwy."]
 	quest.7A9E5264B3593AC9.title: "Krysnóż"
 	quest.7BD3689460133B1C.quest_desc: ["Woda i kompas: nikt nie rusza nieprzygotowany. Gildia zabiera tych, którzy mają jej licencję."]
 	quest.7BD3689460133B1C.title: "Pakowanie do gwiazd"
+	quest.7C4B1340630E994F.quest_desc: ["Stilgar chce pól, pierwszego oddziału i ruchu powietrza w jaskiniach.", "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Farma (poziom 3)."]
+	quest.7C4B1340630E994F.title: "Pola w cieniu"
+	quest.7C89DF95B13623AB.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy i kurierzy: 5; Dostarczona kontrabanda: 2."]
+	quest.7C89DF95B13623AB.title: "Dwa ładunki w nocy"
 	quest.7CF9AE62F8854F7A.quest_desc: ["Miłość przeciw programowi eugenicznemu: stańcie po stronie ludu pustyni i dajcie mu wodę. Wybierzcie tę drogę albo drugą."]
 	quest.7CF9AE62F8854F7A.title: "Wybór Jessiki"
 	quest.7D1570970CDE3302.quest_desc: ["Ostateczna próba Fremenów: ujeżdżanie czerwia."]
@@ -429,8 +535,12 @@
 	quest.7F0349AA996F6BAF.title: "Rozkazy z Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Znajdź Carthag: agent Gildii na Arrakis podaje współrzędne. Wykonaj cztery rozkazy oficera z cytadeli, najwyżej jeden dziennie. Za czwarty otrzymasz karabin Harkonnenów."]
 	quest.7F24C1E83A6D0B95.title: "Rozkazy z Carthag"
+	quest.7F789FBC5BEBC6D4.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 9; Koszary (poziom 1); Oddziały zebrane w koszarach: 3; Operacje wygrane na froncie: 2."]
+	quest.7F789FBC5BEBC6D4.title: "Pustynia walczy"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Osiem wodnych pierścieni: każdy przypomina o kimś. Pustynia niczego nie oddaje, więc plemię prowadzi rachunek."]
 	quest.7F8E70B9B8C389CE.title: "Umarli są wodą"
+	quest.7FCB8CF0E514C284.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy, badacze, studenci i nauczyciele: 2."]
+	quest.7FCB8CF0E514C284.title: "Pierwsze Siostry"
 	quest.7FD12B09A3C27A69.quest_desc: ["Fundament całego przemysłu Create."]
 	quest.7FD12B09A3C27A69.title: "Prasa mechaniczna"
 	reward.03767B5A61BC0509.title: "Styl budynków: Imperator Paul"
@@ -508,20 +618,74 @@
 	reward.7A09675FEBD7F25B.title: "Przysięga: Fremeni"
 	reward.7A74E1CE1176EC1A.title: "Zgromadzenie Bene Gesserit +10 (Reputacja)"
 	reward.7B855EDD9415A4BE.title: "Ród Corrinów +3 (Reputacja)"
+	task.0181688380850174.title: "Miasto"
+	task.01D1186BE5B5D48B.title: "Siły zbrojne"
+	task.02C5A18C623168BC.title: "Maszyny"
+	task.03763D34AE6B9355.title: "Maszyny"
+	task.03B593B5CCE4A135.title: "Siły zbrojne"
+	task.0B18B844E35F98A7.title: "Maszyny"
+	task.0E2F2F6AC912B4F5.title: "Miasto"
+	task.0F3745C07AD48455.title: "Maszyny"
 	task.135CB4E0497BBBD8.title: "Porozmawiaj ze Stabanem Tuekiem"
 	task.14E998C2C7C4F3F2.title: "Posadź mesquite i obroń je"
 	task.168A0BF8D86057E7.title: "Porozmawiaj z hrabią Fenringiem na Kaitain"
+	task.16A191442B6ED5D4.title: "Miasto"
+	task.16A657E83DB90662.title: "Maszyny"
+	task.19E7CD95E4517827.title: "Maszyny"
 	task.1A28C1E66CA56983.title: "Zwycięż na arenie"
+	task.1A6ED3F196FCB192.title: "Siły zbrojne"
+	task.1A99F8D98C1EDA8F.title: "Siły zbrojne"
+	task.1AAFCD890E4F637D.title: "Siły zbrojne"
 	task.1B0AE04D39B68525.title: "Odnajdź Gurneya Hallecka wśród przemytników"
+	task.1CC08E9D6CD4C9AB.title: "Maszyny"
+	task.2210B1CB76BA409A.title: "Siły zbrojne"
+	task.23A9902DC96B3D2C.title: "Maszyny"
+	task.23C2B3707F5E3F23.title: "Maszyny"
+	task.2ECF793547098CA2.title: "Miasto"
+	task.2FE39CB071721BD9.title: "Miasto"
 	task.313E24E77CE092A0.title: "Otwórz fremkit i przeżyj noc"
+	task.3293442B9FC422C8.title: "Maszyny"
+	task.3567710B951CDDF0.title: "Miasto"
+	task.36BA024DE73031F1.title: "Miasto"
+	task.36DF18A02DF891E0.title: "Siły zbrojne"
+	task.37E3E7A298BE1A26.title: "Maszyny"
+	task.38A7B530DCFEAFB8.title: "Miasto"
+	task.38D776E28E2C2BBB.title: "Siły zbrojne"
 	task.3AC52B1D6173F90E.title: "Przejedź na czerwiu 300 bloków"
+	task.3BD7FE7161E35BFB.title: "Maszyny"
 	task.4026D8CDC606367A.title: "Wygraj amtal z Dżamisem"
 	task.413E20204EF7D4A3.title: "Przetrwaj agonię przyprawową"
+	task.41EE92BBA5D1BA3D.title: "Siły zbrojne"
+	task.42CDF0B3556B1505.title: "Siły zbrojne"
+	task.43C4C6B12A7FE898.title: "Miasto"
+	task.453BD4D48C502C95.title: "Maszyny"
+	task.477207055E37352C.title: "Maszyny"
 	task.4820D19430DB1FDA.title: "Porozmawiaj z Matką Wielebną Mohiam"
+	task.4A84C3064D94413D.title: "Miasto"
+	task.4A9C8079265CB455.title: "Miasto"
 	task.4DEA36C96A7DA594.title: "Kup pięć głosów w Landsraadzie"
+	task.4E0165492B9479B4.title: "Miasto"
+	task.4E757DB600719214.title: "Maszyny"
+	task.5029F82A4EAA9F00.title: "Siły zbrojne"
+	task.50DF1E0B97C1234C.title: "Maszyny"
+	task.5806914A2D259AF5.title: "Miasto"
+	task.581EB529874F86BC.title: "Maszyny"
+	task.5A27D6C8A6A75541.title: "Siły zbrojne"
 	task.5B1D7E0A94C2F368.title: "Dostarcz zapieczętowaną skrzynię"
 	task.5C0E9A7714D2B863.title: "Strażnik Głębokiej Pustyni"
+	task.5C2314E45B2F2067.title: "Miasto"
+	task.5EEFC9EDB160471E.title: "Siły zbrojne"
+	task.62D8C5F555D617F9.title: "Siły zbrojne"
+	task.64B85A10F0142924.title: "Maszyny"
+	task.651782A0BC946221.title: "Siły zbrojne"
+	task.6591D6592D248616.title: "Miasto"
 	task.67576F60144E963D.title: "Porozmawiaj z Baronem na Giedi Prime"
 	task.6892E031233F9C8E.title: "Pokonaj Feyda-Rauthę w pojedynku"
+	task.6BB9A4397F6B3C18.title: "Miasto"
+	task.70600D3880FCAF34.title: "Miasto"
+	task.727AB7A1FFA9DFF7.title: "Miasto"
+	task.72DFE95FFD11B6D5.title: "Siły zbrojne"
 	task.74A8D8C5E5097730.title: "Dostarcz ukryty ładunek Gildii"
+	task.7B6A7E5EBFD41368.title: "Siły zbrojne"
+	task.7C2C4B8CF4696B07.title: "Siły zbrojne"
 }

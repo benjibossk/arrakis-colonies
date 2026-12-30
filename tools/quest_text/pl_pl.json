@@ -731,76 +731,94 @@
   "Zdobądź zaufanie dwóch Rodów, które się nienawidzą, jak Atreidzi i Harkonnenowie: 10 reputacji u obu."
  ],
  "cf_atreides/war_first": [
-  "Pierwszy rozkaz",
+  "Rozkaz Księcia",
   "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_atreides/war_trusted": [
-  "Prawa ręka",
+  "Zaufanie Księcia",
   "Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."
  ],
  "cf_atreides/war_aim": [
   "Przywrócone imię",
-  "Najwyższy cel: sprawiedliwość dla Leto i Arrakis rządzona wraz z jej ludem. Pomóż Rodowi Atreidów zdobyć w wojnie 100 punktów wpływu."
+  [
+   "Najwyższy cel: sprawiedliwość dla Leto i Arrakis rządzona wraz z jej ludem. Pomóż Rodowi Atreidów zdobyć w wojnie 100 punktów wpływu.",
+   "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Szczęście: 6; Fremeni: reputacja 25."
+  ]
  ],
  "cf_harkonnen/war_first": [
-  "Pierwszy rozkaz",
+  "Rozkaz Barona",
   "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_harkonnen/war_trusted": [
-  "Prawa ręka",
+  "Przydatność dla Barona",
   "Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."
  ],
  "cf_harkonnen/war_aim": [
   "Harkonnen na tronie",
-  "Najwyższy cel: wyciskać Arrakis, aż jej przyprawa kupi Imperium. Pomóż Rodowi Harkonnenów zdobyć w wojnie 100 punktów wpływu."
+  [
+   "Najwyższy cel: wyciskać Arrakis, aż jej przyprawa kupi Imperium. Pomóż Rodowi Harkonnenów zdobyć w wojnie 100 punktów wpływu.",
+   "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Strażnicy: 12; Koszary (poziom 2)."
+  ]
  ],
  "cf_fremen/war_first": [
-  "Pierwszy rozkaz",
+  "Słowo naiba",
   "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_fremen/war_trusted": [
-  "Prawa ręka",
+  "Krew plemienia",
   "Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."
  ],
  "cf_fremen/war_aim": [
   "Woda dla Arrakis",
-  "Najwyższy cel: marzenie Lieta, zielona Arrakis bez obcych panów. Pomóż Fremenom zdobyć w wojnie 100 punktów wpływu."
+  [
+   "Najwyższy cel: marzenie Lieta, zielona Arrakis bez obcych panów. Pomóż Fremenom zdobyć w wojnie 100 punktów wpływu.",
+   "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Mieszkańcy uprawiający ziemię: 4."
+  ]
  ],
  "cf_corrino/war_first": [
-  "Pierwszy rozkaz",
+  "Rozkaz Imperatora",
   "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_corrino/war_trusted": [
-  "Prawa ręka",
+  "Zaufanie Imperatora",
   "Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."
  ],
  "cf_corrino/war_aim": [
   "Niezagrożony tron",
-  "Najwyższy cel: żaden Ród dość silny, by odmówić Imperatorowi. Pomóż Rodowi Corrino zdobyć w wojnie 100 punktów wpływu."
+  [
+   "Najwyższy cel: żaden Ród dość silny, by odmówić Imperatorowi. Pomóż Rodowi Corrino zdobyć w wojnie 100 punktów wpływu.",
+   "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Rody, które ci ufają (10): 2."
+  ]
  ],
  "cf_smugglers/war_first": [
-  "Pierwszy rozkaz",
+  "Pierwsza robota",
   "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_smugglers/war_trusted": [
-  "Prawa ręka",
+  "Część załogi",
   "Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."
  ],
  "cf_smugglers/war_aim": [
   "Wszyscy kupują u nas",
-  "Najwyższy cel: przyprawa, której nie kontroluje żaden tron. Pomóż Przemytnikom zdobyć w wojnie 100 punktów wpływu."
+  [
+   "Najwyższy cel: przyprawa, której nie kontroluje żaden tron. Pomóż Przemytnikom zdobyć w wojnie 100 punktów wpływu.",
+   "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Kurierzy: 3; Dwa wrogie Rody, które ci ufają (10)."
+  ]
  ],
  "cf_bene_gesserit/war_first": [
-  "Pierwszy rozkaz",
+  "Rozkaz Sióstr",
   "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_bene_gesserit/war_trusted": [
-  "Prawa ręka",
+  "Zaufanie Sióstr",
   "Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."
  ],
  "cf_bene_gesserit/war_aim": [
   "Dłoń za każdym tronem",
-  "Najwyższy cel: Siostra na każdym dworze i Kwisatz Haderach pod jej opieką. Pomóż Zgromadzeniu zdobyć w wojnie 100 punktów wpływu."
+  [
+   "Najwyższy cel: Siostra na każdym dworze i Kwisatz Haderach pod jej opieką. Pomóż Zgromadzeniu zdobyć w wojnie 100 punktów wpływu.",
+   "Zakończenie nadchodzi po triumfie, gdy ostatni akt jest wygrany, a jedna kolonia twojej drużyny ma: Dwory z Siostrą: 3."
+  ]
  ],
  "cf_atreides/signal": [
   "Ogień dla ocalałych",
@@ -825,7 +843,10 @@
  "cf_fremen/amtal/task": "Wygraj amtal z Dżamisem",
  "cf_fremen/last": [
   "Pierwsza zielona ziemia",
-  "Ostatni akt. Gdy Fremeni zdobędą w wojnie 60 punktów wpływów, posadźcie pod otwartym niebem Arrakis sadzonkę mesquite i utrzymajcie ziemię wokół niej. Harkonnenowie i Sardaukarzy przyjdą po to drzewo. Jeśli przetrwa, sen Lieta zacznie się spełniać. Sadzonka zakorzenia się tylko w Rocksand, który przecinarka do kamienia wycina z piaskowca."
+  [
+   "Ostatni akt. Gdy Fremeni zdobędą w wojnie 60 punktów wpływów, posadźcie pod otwartym niebem Arrakis sadzonkę mesquite i utrzymajcie ziemię wokół niej. Harkonnenowie i Sardaukarzy przyjdą po to drzewo. Jeśli przetrwa, sen Lieta zacznie się spełniać. Sadzonka zakorzenia się tylko w Rocksand, który przecinarka do kamienia wycina z piaskowca.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
  ],
  "cf_fremen/last/task": "Posadź mesquite i obroń je",
  "cf_atreides/betrayal": [
@@ -840,7 +861,10 @@
  "cf_atreides/halleck/task": "Odnajdź Gurneya Hallecka wśród przemytników",
  "cf_atreides/last": [
   "Kanly",
-  "Ostatni akt. Gdy Ród Atrydów zdobędzie w wojnie 60 punktów wpływów, Feyd-Rautha, dziedzic Barona, odpowie na wezwanie kanly. Porozmawiajcie z oficerem w wielkiej sali Arrakin i stańcie z Feydem do walki: jeden krąg, same ostrza, żadnych tarcz. Strzeżcie się zatrutej ostrogi przy jego biodrze."
+  [
+   "Ostatni akt. Gdy Ród Atrydów zdobędzie w wojnie 60 punktów wpływów, Feyd-Rautha, dziedzic Barona, odpowie na wezwanie kanly. Porozmawiajcie z oficerem w wielkiej sali Arrakin i stańcie z Feydem do walki: jeden krąg, same ostrza, żadnych tarcz. Strzeżcie się zatrutej ostrogi przy jego biodrze.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
  ],
  "cf_atreides/last/task": "Pokonaj Feyda-Rauthę w pojedynku",
  "cf_harkonnen/baron": [
@@ -850,7 +874,10 @@
  "cf_harkonnen/baron/task": "Porozmawiaj z Baronem na Giedi Prime",
  "cf_harkonnen/last": [
   "Arena na Giedi Prime",
-  "Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz."
+  [
+   "Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
  ],
  "cf_harkonnen/last/task": "Zwycięż na arenie",
  "cf_corrino/fenring": [
@@ -860,7 +887,10 @@
  "cf_corrino/fenring/task": "Porozmawiaj z hrabią Fenringiem na Kaitain",
  "cf_corrino/last": [
   "Cena milczenia",
-  "Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród."
+  [
+   "Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
  ],
  "cf_corrino/last/task": "Kup pięć głosów w Landsraadzie",
  "cf_smugglers/staban": [
@@ -870,7 +900,10 @@
  "cf_smugglers/staban/task": "Porozmawiaj ze Stabanem Tuekiem",
  "cf_smugglers/last": [
   "Przyprawa Nawigatora",
-  "Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów."
+  [
+   "Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
  ],
  "cf_smugglers/last/task": "Dostarcz ukryty ładunek Gildii",
  "cf_bene_gesserit/mohiam": [
@@ -880,7 +913,10 @@
  "cf_bene_gesserit/mohiam/task": "Porozmawiaj z Matką Wielebną Mohiam",
  "cf_bene_gesserit/last": [
   "Woda Życia",
-  "Ostatni akt. Gdy Zgromadzenie zdobędzie w wojnie 60 punktów wpływów, Matka Wielebna poda wam Wodę Życia, żółć utopionego czerwia. Najpierw odłóżcie swój dobytek: zła odpowiedź zabija. Trucizna zapyta pięć razy, a na każdą odpowiedź będziecie mieć osiemnaście sekund."
+  [
+   "Ostatni akt. Gdy Zgromadzenie zdobędzie w wojnie 60 punktów wpływów, Matka Wielebna poda wam Wodę Życia, żółć utopionego czerwia. Najpierw odłóżcie swój dobytek: zła odpowiedź zabija. Trucizna zapyta pięć razy, a na każdą odpowiedź będziecie mieć osiemnaście sekund.",
+   "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
+  ]
  ],
  "cf_bene_gesserit/last/task": "Przetrwaj agonię przyprawową",
  "c03/projector": [
@@ -910,5 +946,333 @@
  "c08/seeker": [
   "Wytropić operatora",
   "Upadłą igłę Harkonnenów można podnieść jako przechwyconego łowcę-poszukiwacza. Użyj go na Arrakis, mając wykrywacz trucizn, i idź śladem do tego, kto nimi kieruje."
- ]
+ ],
+ "c10/reign": [
+  "Jeden Ród zwyciężył",
+  "Jeden z sześciu Rodów napisał swoje zakończenie. Ostatnia dostawa może wyruszyć."
+ ],
+ "cf_fremen/p1_town": [
+  "Sicz, która ma co jeść",
+  [
+   "Sicz zaczyna się od chleba, dwóch strażników i wody, która sama się wznosi.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Farma (poziom 1)."
+  ]
+ ],
+ "cf_fremen/p1_army": [
+  "Dwaj strażnicy na skale",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 2."
+ ],
+ "cf_fremen/p1_make": [
+  "Woda się wznosi",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna pompa × 2."
+ ],
+ "cf_fremen/p1_town/task": "Miasto",
+ "cf_fremen/p1_army/task": "Siły zbrojne",
+ "cf_fremen/p1_make/task": "Maszyny",
+ "cf_fremen/p2_town": [
+  "Pola w cieniu",
+  [
+   "Stilgar chce pól, pierwszego oddziału i ruchu powietrza w jaskiniach.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Farma (poziom 3)."
+  ]
+ ],
+ "cf_fremen/p2_army": [
+  "Oddział Fedaykinów",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 5; Koszary (poziom 1); Oddziały zebrane w koszarach: 1."
+ ],
+ "cf_fremen/p2_make": [
+  "Wiatr w jaskiniach",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Obudowany wiatrak × 2; Mechaniczne łożysko × 1."
+ ],
+ "cf_fremen/p2_town/task": "Miasto",
+ "cf_fremen/p2_army/task": "Siły zbrojne",
+ "cf_fremen/p2_make/task": "Maszyny",
+ "cf_fremen/p3_town": [
+  "Szkółka Lieta",
+  [
+   "Sen Lieta wymaga szkółki drzew, pełnych basenów i wojowników, którzy ich strzegą.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Plantacja (poziom 1)."
+  ]
+ ],
+ "cf_fremen/p3_army": [
+  "Pustynia walczy",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 9; Koszary (poziom 1); Oddziały zebrane w koszarach: 3; Operacje wygrane na froncie: 2."
+ ],
+ "cf_fremen/p3_make": [
+  "Baseny się napełniają",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Krążek z wężem × 1; Mechaniczna pompa × 4."
+ ],
+ "cf_fremen/p3_town/task": "Miasto",
+ "cf_fremen/p3_army/task": "Siły zbrojne",
+ "cf_fremen/p3_make/task": "Maszyny",
+ "cf_atreides/p1_town": [
+  "Stół Księcia",
+  [
+   "Książę karmi swój lud, zanim policzy przyprawę.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Jadłodajnia (poziom 2)."
+  ]
+ ],
+ "cf_atreides/p1_army": [
+  "Straż przy bramie",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 2."
+ ],
+ "cf_atreides/p1_make": [
+  "Chleb dla Arrakeen",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Młynek × 1; Obudowany wiatrak × 1."
+ ],
+ "cf_atreides/p1_town/task": "Miasto",
+ "cf_atreides/p1_army/task": "Siły zbrojne",
+ "cf_atreides/p1_make/task": "Maszyny",
+ "cf_atreides/p2_town": [
+  "Ludzie przed maszynami",
+  [
+   "Książę ratuje ludzi przed maszynami: najpierw szpital, potem warsztaty i oddział wyszkolony przez Gurneya.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Szpital (poziom 1)."
+  ]
+ ],
+ "cf_atreides/p2_army": [
+  "Pierwszy oddział Gurneya",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 5; Koszary (poziom 1); Oddziały zebrane w koszarach: 1."
+ ],
+ "cf_atreides/p2_make": [
+  "Warsztaty Księcia",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna piła × 2; Mechaniczna prasa × 1."
+ ],
+ "cf_atreides/p2_town/task": "Miasto",
+ "cf_atreides/p2_army/task": "Siły zbrojne",
+ "cf_atreides/p2_make/task": "Maszyny",
+ "cf_atreides/p3_town": [
+  "Dzieci Arrakeen",
+  [
+   "Potęga pustyni, której chciał Leto, nabiera kształtu: szkoła, armia i linia, która wytwarza części ornitopterów.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Szkoła (poziom 1)."
+  ]
+ ],
+ "cf_atreides/p3_army": [
+  "Potęga pustyni",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 9; Koszary (poziom 1); Oddziały zebrane w koszarach: 3; Operacje wygrane na froncie: 2."
+ ],
+ "cf_atreides/p3_make": [
+  "Linia ornitopterów",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczny stół rzemieślniczy × 9; Mechaniczne ramię × 1."
+ ],
+ "cf_atreides/p3_town/task": "Miasto",
+ "cf_atreides/p3_army/task": "Siły zbrojne",
+ "cf_atreides/p3_make/task": "Maszyny",
+ "cf_harkonnen/p1_town": [
+  "Pierwsza kopalnia",
+  [
+   "Giedi Prime widzi na Arrakis jedno: ile przynosi.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Kopalnia (poziom 1)."
+  ]
+ ],
+ "cf_harkonnen/p1_army": [
+  "Nadzorcy",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 2."
+ ],
+ "cf_harkonnen/p1_make": [
+  "Prasy z Giedi Prime",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna prasa × 2."
+ ],
+ "cf_harkonnen/p1_town/task": "Miasto",
+ "cf_harkonnen/p1_army/task": "Siły zbrojne",
+ "cf_harkonnen/p1_make/task": "Maszyny",
+ "cf_harkonnen/p2_town": [
+  "Piece hutnicze",
+  [
+   "Baron chce pieców, które nigdy nie stygną, i skały mielonej dniem i nocą.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Huta (poziom 1)."
+  ]
+ ],
+ "cf_harkonnen/p2_army": [
+  "Pięść Rabbana",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 6; Koszary (poziom 1); Oddziały zebrane w koszarach: 1."
+ ],
+ "cf_harkonnen/p2_make": [
+  "Kruszyć skałę",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Koło kruszące × 2; Mechaniczne wiertło × 2."
+ ],
+ "cf_harkonnen/p2_town/task": "Miasto",
+ "cf_harkonnen/p2_army/task": "Siły zbrojne",
+ "cf_harkonnen/p2_make/task": "Maszyny",
+ "cf_harkonnen/p3_town": [
+  "Kuźnia wojny",
+  [
+   "Żadna tarcza nie zatrzyma skały spadającej na jaskinię. Baron przypomniał sobie o starych działach, gdy wszyscy o nich zapomnieli.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Kuźnia (poziom 2)."
+  ]
+ ],
+ "cf_harkonnen/p3_army": [
+  "Legion Barona",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 10; Koszary (poziom 1); Oddziały zebrane w koszarach: 3; Operacje wygrane na froncie: 2."
+ ],
+ "cf_harkonnen/p3_make": [
+  "Stara artyleria",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Koło kruszące × 4; Mocowanie armaty × 2."
+ ],
+ "cf_harkonnen/p3_town/task": "Miasto",
+ "cf_harkonnen/p3_army/task": "Siły zbrojne",
+ "cf_harkonnen/p3_make/task": "Maszyny",
+ "cf_corrino/p1_town": [
+  "Pod Złotym Lwem",
+  [
+   "Moneta Imperatora potrzebuje miasta, które ją wybije, i ludzi, którzy jej przypilnują.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Rezydencja (poziom 2)."
+  ]
+ ],
+ "cf_corrino/p1_army": [
+  "Gwardia Imperatora",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 2."
+ ],
+ "cf_corrino/p1_make": [
+  "Mennica solarów",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna prasa × 1; Aplikator × 1."
+ ],
+ "cf_corrino/p1_town/task": "Miasto",
+ "cf_corrino/p1_army/task": "Siły zbrojne",
+ "cf_corrino/p1_make/task": "Maszyny",
+ "cf_corrino/p2_town": [
+  "Uczeni dworu",
+  [
+   "Dwór przysyła uczonych, Salusa Secundus swoją dyscyplinę.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Uniwersytet (poziom 1)."
+  ]
+ ],
+ "cf_corrino/p2_army": [
+  "Dyscyplina Salusy",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 5; Koszary (poziom 1); Oddziały zebrane w koszarach: 2."
+ ],
+ "cf_corrino/p2_make": [
+  "Imperialny arsenał",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczna prasa × 2; Mechaniczny mikser × 2."
+ ],
+ "cf_corrino/p2_town/task": "Miasto",
+ "cf_corrino/p2_army/task": "Siły zbrojne",
+ "cf_corrino/p2_make/task": "Maszyny",
+ "cf_corrino/p3_town": [
+  "Pałac na Arrakis",
+  [
+   "Imperator przybywa na Arrakis. Oczekuje pałacu, legionu i arsenału, który nigdy nie staje.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Rezydencja (poziom 4)."
+  ]
+ ],
+ "cf_corrino/p3_army": [
+  "Legion Sardaukarów",
+  "W jednej kolonii i przez całą drużynę: Strażnicy: 9; Koszary (poziom 2); Oddziały zebrane w koszarach: 4; Operacje wygrane na froncie: 2."
+ ],
+ "cf_corrino/p3_make": [
+  "Maszyny tronu",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczny stół rzemieślniczy × 9; Aplikator × 3."
+ ],
+ "cf_corrino/p3_town/task": "Miasto",
+ "cf_corrino/p3_army/task": "Siły zbrojne",
+ "cf_corrino/p3_make/task": "Maszyny",
+ "cf_smugglers/p1_town": [
+  "Drzwi, których nikt nie widzi",
+  [
+   "Kryjówka to magazyn, którego nikt nie znajdzie, i załoga, która nie gada.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Magazyn (poziom 1)."
+  ]
+ ],
+ "cf_smugglers/p1_army": [
+  "Załoga, która milczy",
+  "W jednej kolonii i przez całą drużynę: Strażnicy i kurierzy: 2."
+ ],
+ "cf_smugglers/p1_make": [
+  "Mieszalnie przyprawy",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Mechaniczny mikser × 1."
+ ],
+ "cf_smugglers/p1_town/task": "Miasto",
+ "cf_smugglers/p1_army/task": "Siły zbrojne",
+ "cf_smugglers/p1_make/task": "Maszyny",
+ "cf_smugglers/p2_town": [
+  "Stół Stabana",
+  [
+   "Staban płaci tym, którzy piją przy jego stole i dostarczają na czas.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Tawerna (poziom 2)."
+  ]
+ ],
+ "cf_smugglers/p2_army": [
+  "Dwa ładunki w nocy",
+  "W jednej kolonii i przez całą drużynę: Strażnicy i kurierzy: 5; Dostarczona kontrabanda: 2."
+ ],
+ "cf_smugglers/p2_make": [
+  "Rampy startowe",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Wyrzutnia odważnikowa × 2; Obudowany wiatrak × 1."
+ ],
+ "cf_smugglers/p2_town/task": "Miasto",
+ "cf_smugglers/p2_army/task": "Siły zbrojne",
+ "cf_smugglers/p2_make/task": "Maszyny",
+ "cf_smugglers/p3_town": [
+  "Wielki skład",
+  [
+   "Gildia nie zadaje pytań, gdy ładunek jest na czas.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Magazyn (poziom 3)."
+  ]
+ ],
+ "cf_smugglers/p3_army": [
+  "Wolna flota",
+  "W jednej kolonii i przez całą drużynę: Strażnicy i kurierzy: 9; Koszary (poziom 1); Oddziały zebrane w koszarach: 2; Operacje wygrane na froncie: 1; Dostarczona kontrabanda: 4."
+ ],
+ "cf_smugglers/p3_make": [
+  "Nocny pociąg",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Krążek windowy × 1; Pociąg czekający na stacji: 1."
+ ],
+ "cf_smugglers/p3_town/task": "Miasto",
+ "cf_smugglers/p3_army/task": "Siły zbrojne",
+ "cf_smugglers/p3_make/task": "Maszyny",
+ "cf_bene_gesserit/p1_town": [
+  "Dom nauki",
+  [
+   "Szkoła Zgromadzenia zaczyna się od książek, ciszy i kilku ziół.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Uniwersytet (poziom 1)."
+  ]
+ ],
+ "cf_bene_gesserit/p1_army": [
+  "Pierwsze Siostry",
+  "W jednej kolonii i przez całą drużynę: Strażnicy, badacze, studenci i nauczyciele: 2."
+ ],
+ "cf_bene_gesserit/p1_make": [
+  "Zioła i proszki",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Młynek × 1; Mechaniczny mikser × 1."
+ ],
+ "cf_bene_gesserit/p1_town/task": "Miasto",
+ "cf_bene_gesserit/p1_army/task": "Siły zbrojne",
+ "cf_bene_gesserit/p1_make/task": "Maszyny",
+ "cf_bene_gesserit/p2_town": [
+  "Archiwa",
+  [
+   "Archiwa się zapełniają, a pierwsza Siostra wyrusza na obcy dwór.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 3); Mieszkańcy: 16; Biblioteka (poziom 1)."
+  ]
+ ],
+ "cf_bene_gesserit/p2_army": [
+  "Siostra na dworze",
+  "W jednej kolonii i przez całą drużynę: Strażnicy, badacze, studenci i nauczyciele: 5; Siostry wysłane na dwór: 1."
+ ],
+ "cf_bene_gesserit/p2_make": [
+  "Cierpliwe dłonie",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Aplikator × 2; Obudowany wiatrak × 1."
+ ],
+ "cf_bene_gesserit/p2_town/task": "Miasto",
+ "cf_bene_gesserit/p2_army/task": "Siły zbrojne",
+ "cf_bene_gesserit/p2_make/task": "Maszyny",
+ "cf_bene_gesserit/p3_town": [
+  "Szkoła Zgromadzenia",
+  [
+   "Zegar na godziny Litanii, dłonie przygotowujące esencję przyprawy i Siostry nasłuchujące na trzech dworach.",
+   "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Szkoła (poziom 2)."
+  ]
+ ],
+ "cf_bene_gesserit/p3_army": [
+  "Zakon w cieniu",
+  "W jednej kolonii i przez całą drużynę: Strażnicy, badacze, studenci i nauczyciele: 9; Koszary (poziom 1); Oddziały zebrane w koszarach: 2; Siostry wysłane na dwór: 3."
+ ],
+ "cf_bene_gesserit/p3_make": [
+  "Godziny Litanii",
+  "Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Zegar z kukułką × 1; Mechaniczny mikser × 2; Aplikator × 4."
+ ],
+ "cf_bene_gesserit/p3_town/task": "Miasto",
+ "cf_bene_gesserit/p3_army/task": "Siły zbrojne",
+ "cf_bene_gesserit/p3_make/task": "Maszyny"
 }

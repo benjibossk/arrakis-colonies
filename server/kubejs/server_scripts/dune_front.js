@@ -543,6 +543,7 @@ function frontSettle(s, st, result) {
   })
   if (result == 'won') joueurs(s).filter(p => by[frontId(p)] || fighters.indexOf(frontId(p)) >= 0).forEach(p => {
     addRep(p, 3, 'front', f.house)
+    if (typeof pathNote == 'function') pathNote(s, p.uuid, 'ops', f.id) // dune_paths.js
     s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${FRONT_TASK}`)
   })
   const n = frontNames(f.house, f.land), foe = TR('house.' + f.foe).color(WAR_TONES[f.foe])

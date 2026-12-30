@@ -4,17 +4,29 @@
 // Task ids come from tools/build_quests.py; its --check fails when one of them is missing here.
 const STORY_TASKS = {
   fremen: { harvester: '065D077BA1FCB99A', war_first: '10067BA814689F56', war_trusted: '18C279506C640AC5', war_aim: '3BE6C148E5A5C660',
-    amtal: '4026D8CDC606367A', last: '14E998C2C7C4F3F2' },
+    amtal: '4026D8CDC606367A', last: '14E998C2C7C4F3F2',
+    // path of the House, dune_paths.js
+    p1_town: '4A84C3064D94413D', p1_army: '2210B1CB76BA409A', p1_make: '50DF1E0B97C1234C', p2_town: '3567710B951CDDF0', p2_army: '41EE92BBA5D1BA3D', p2_make: '16A657E83DB90662', p3_town: '6BB9A4397F6B3C18', p3_army: '38D776E28E2C2BBB', p3_make: '03763D34AE6B9355' },
   atreides: { signal: '0595BD504B3562E1', home: '00419F0646CF0D2A', harvester: '15AC31B2B936DF68', war_first: '58F24387EF50B2C3', war_trusted: '7DDA649DD3383C5B', war_aim: '53BA1C77D5F644B0',
-    betrayal: '313E24E77CE092A0', halleck: '1B0AE04D39B68525', last: '6892E031233F9C8E' },
+    betrayal: '313E24E77CE092A0', halleck: '1B0AE04D39B68525', last: '6892E031233F9C8E',
+    // path of the House, dune_paths.js
+    p1_town: '4E0165492B9479B4', p1_army: '5EEFC9EDB160471E', p1_make: '64B85A10F0142924', p2_town: '36BA024DE73031F1', p2_army: '36DF18A02DF891E0', p2_make: '477207055E37352C', p3_town: '16A191442B6ED5D4', p3_army: '03B593B5CCE4A135', p3_make: '581EB529874F86BC' },
   harkonnen: { bunker: '5AB4BBE2D951878E', home: '0B5EE45A91B7567E', quota: '7EBD3B8A5A6983E2', war_first: '71C8F667288E02CB', war_trusted: '69CFF8B497166A8E', war_aim: '257483CAEA7A7207',
-    baron: '67576F60144E963D', last: '1A28C1E66CA56983' },
+    baron: '67576F60144E963D', last: '1A28C1E66CA56983',
+    // path of the House, dune_paths.js
+    p1_town: '43C4C6B12A7FE898', p1_army: '7C2C4B8CF4696B07', p1_make: '02C5A18C623168BC', p2_town: '727AB7A1FFA9DFF7', p2_army: '5A27D6C8A6A75541', p2_make: '19E7CD95E4517827', p3_town: '2ECF793547098CA2', p3_army: '62D8C5F555D617F9', p3_make: '37E3E7A298BE1A26' },
   corrino: { audience: '7B522EBC22F494B8', inspect: '7898B18568D3D066', war_first: '50FA85B58B8E8776', war_trusted: '48A265A424B21107', war_aim: '2D3C2FCDE526E7F4',
-    fenring: '168A0BF8D86057E7', last: '4DEA36C96A7DA594' },
+    fenring: '168A0BF8D86057E7', last: '4DEA36C96A7DA594',
+    // path of the House, dune_paths.js
+    p1_town: '70600D3880FCAF34', p1_army: '72DFE95FFD11B6D5', p1_make: '3293442B9FC422C8', p2_town: '2FE39CB071721BD9', p2_army: '7B6A7E5EBFD41368', p2_make: '1CC08E9D6CD4C9AB', p3_town: '6591D6592D248616', p3_army: '1A99F8D98C1EDA8F', p3_make: '0B18B844E35F98A7' },
   smugglers: { unseen: '3D6A6003F94F4B24', run_giedi: '0198A762729F3D0F', run_kaitain: '6C070611AB8E2F27', cargo: '5DBEAE0D0E426CB7', war_first: '20FAEAFCE8578E7D', war_trusted: '52286DB3CA4BCF14', war_aim: '444135F17A796C63',
-    staban: '135CB4E0497BBBD8', last: '74A8D8C5E5097730' },
+    staban: '135CB4E0497BBBD8', last: '74A8D8C5E5097730',
+    // path of the House, dune_paths.js
+    p1_town: '0E2F2F6AC912B4F5', p1_army: '42CDF0B3556B1505', p1_make: '3BD7FE7161E35BFB', p2_town: '5C2314E45B2F2067', p2_army: '1A6ED3F196FCB192', p2_make: '23A9902DC96B3D2C', p3_town: '4A9C8079265CB455', p3_army: '651782A0BC946221', p3_make: '453BD4D48C502C95' },
   bene_gesserit: { signs: '6600CCA1F5B0CAF9', truthsayer: '5E50BBFFE8C8F6DD', trance: '19095210F84D4FEF', webs: '57F2C9E5C1854853', war_first: '76D60D7A4214D10B', war_trusted: '49D639B32A36AD70', war_aim: '407227AA29C4F561',
-    mohiam: '4820D19430DB1FDA', last: '413E20204EF7D4A3' }
+    mohiam: '4820D19430DB1FDA', last: '413E20204EF7D4A3',
+    // path of the House, dune_paths.js
+    p1_town: '0181688380850174', p1_army: '5029F82A4EAA9F00', p1_make: '23C2B3707F5E3F23', p2_town: '5806914A2D259AF5', p2_army: '01D1186BE5B5D48B', p2_make: '0F3745C07AD48455', p3_town: '38A7B530DCFEAFB8', p3_army: '1AAFCD890E4F637D', p3_make: '4E757DB600719214' }
 }
 // Going back to the planet of the House, once the prologue is over
 const STORY_HOME = {
@@ -41,7 +53,7 @@ function storyStep(s, p, key) {
   if (typeof sgnStory == 'function') sgnStory(s, p, key) // dune_signet.js
   houseSkills(p)
   const mark = 'dune_story_' + h + '_' + key
-  if (key.indexOf('war_') == 0 || key == 'last' || s.persistentData.getBoolean(mark)) return
+  if (key.indexOf('war_') == 0 || key == 'last' || /^p\d_/.test(key) || s.persistentData.getBoolean(mark)) return
   s.persistentData.putBoolean(mark, true)
   const st = warGet(s)
   warAim(st, h, STORY_AIM)

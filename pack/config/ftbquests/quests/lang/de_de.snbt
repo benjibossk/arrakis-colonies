@@ -27,8 +27,14 @@
 	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["Geschichte: Haus Atreides. Deine Freunde dürfen helfen."]
 	chapter.6ADD8CC0DB0289A8.title: "Atreides: Das vergiftete Lehen"
 	chapter.7FFDF3A2223D8096.title: "Das erste Lager"
+	quest.00DA4BB22410F5B1.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Handwerkseinheit × 9; Einsatzgerät × 3."]
+	quest.00DA4BB22410F5B1.title: "Die Maschinen des Throns"
 	quest.00FBE79AA2B45007.quest_desc: ["Die Atreides sind gebrochen, und Carthag ist wieder der Sitz von Arrakis. Baut es neu auf: Eisen, Eisen und noch mehr Eisen."]
 	quest.00FBE79AA2B45007.title: "Carthag"
+	quest.014A5EF14E03EF29.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen und Kuriere: 9; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 2; An der Front gewonnene Operationen: 1; Gelieferte Schmuggelware: 4."]
+	quest.014A5EF14E03EF29.title: "Die freie Flotte"
+	quest.01776B7159E3DB93.quest_desc: ["Die Münze des Imperators braucht eine Stadt, die sie prägt, und Männer, die sie bewachen.", "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Wohnhaus (Stufe 2)."]
+	quest.01776B7159E3DB93.title: "Unter dem Goldenen Löwen"
 	quest.01B9F9FE7723AE67.quest_desc: ["Jeder Tropfen, der einen Körper verlässt, kann zum Stamm zurückkehren. Haltet Flaschen für das zurückgewonnene Wasser bereit."]
 	quest.01B9F9FE7723AE67.title: "Zurückgewonnenes Wasser"
 	quest.04031629292ED53D.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
@@ -37,18 +43,22 @@
 	quest.04F5C5CAE47AF635.title: "Der Preis Yuehs"
 	quest.052E6DA19AC80268.quest_desc: ["Ein Ernter deines Hauses ist unterwegs. Bleib mindestens sechs Minuten bei ihm und sorge dafür, dass sein Hauptmann lebend abzieht."]
 	quest.052E6DA19AC80268.title: "Die Quote"
-	quest.059E34D2A9A70384.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
-	quest.059E34D2A9A70384.title: "Der erste Befehl"
-	quest.06B8CC66C6FD9EEC.quest_desc: ["Höchstes Ziel: Liets Traum, ein grünes Arrakis ohne fremde Herren. Hilf den Fremen, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.059E34D2A9A70384.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.059E34D2A9A70384.title: "Das Wort des Naib"
+	quest.06AE3A6C105D9507.quest_desc: ["Eines der sechs Häuser hat sein Ende geschrieben. Die letzte Lieferung kann aufbrechen."]
+	quest.06AE3A6C105D9507.title: "Ein Haus hat gesiegt"
+	quest.06B8CC66C6FD9EEC.quest_desc: ["Höchstes Ziel: Liets Traum, ein grünes Arrakis ohne fremde Herren. Hilf den Fremen, im Krieg 100 Punkte Einfluss zu erreichen.", "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Bürger, die das Land bestellen: 4."]
 	quest.06B8CC66C6FD9EEC.title: "Wasser für Arrakis"
 	quest.080B47911098D412.quest_desc: ["Vor der Dämmerung kommt kein Wasserkonvoi. Bleibe an deinem Landeplatz fünf Minuten derselben Nacht wach und am Leben."]
 	quest.080B47911098D412.title: "Eine Nacht im Bunker"
 	quest.09541184933BFCC5.quest_desc: ["Stellt eine Bauhütte her und setzt sie in die Nähe des Rathauses. Öffnet den Block und gebt den Bau in Auftrag: Zuerst entsteht die Bauhütte selbst. Bringt, was verlangt wird."]
 	quest.09541184933BFCC5.title: "Der erste Baumeister"
-	quest.0A33B79BB36F2325.quest_desc: ["Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen."]
+	quest.0A33B79BB36F2325.quest_desc: ["Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.0A33B79BB36F2325.title: "Der Preis des Schweigens"
 	quest.0A71892E3C4E6F25.quest_desc: ["Sprich mit dem Atreides-Offizier hinter dem Schalter der Gilde im Raumhafen von Caladan."]
 	quest.0A71892E3C4E6F25.title: "Befehle von Caladan"
+	quest.0AB0F58E4D2986F6.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 2."]
+	quest.0AB0F58E4D2986F6.title: "Die Zucht von Salusa"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Schnell, leicht, ein Sitz. Rechtsklick mit Kohle zum Tanken. Der Sand trägt den Motorlärm: Bleib in Bewegung und halte auf Fels."]
 	quest.0AEDCF96C0EEF774.title: "Das Sandbike"
 	quest.0B0C32145C64C61F.quest_desc: ["Um eine Ehrwürdige Mutter zu werden, trinkt eine Schwester ein Gift und wandelt es in sich um. Viele erwachen nicht wieder. Bereite deinen Körper darauf vor: Bring eine große Menge Spice."]
@@ -56,28 +66,38 @@
 	quest.0B5E556A5D121624.quest_desc: ["Für den Kämpfer des Teams."]
 	quest.0B5E556A5D121624.title: "Plasstahl-Rüstung"
 	quest.0C4BD52FE631BF91.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
-	quest.0C4BD52FE631BF91.title: "Die rechte Hand"
+	quest.0C4BD52FE631BF91.title: "Das Vertrauen der Schwestern"
 	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Einigt euch mit der Gilde: Zahlt in Gewürz, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."]
 	quest.0C5ED7D4DEDEDB8E.title: "Bestechung der Gilde"
 	quest.0D2DD25D966F7080.quest_desc: ["Liefert einen Schatz an Gewürz. Wer das Gewürz hält, findet selbst beim Imperator Gehör."]
 	quest.0D2DD25D966F7080.title: "Der Goldene Löwenthron"
+	quest.0D63428C6F0CB8E7.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mahlstein × 1; Mechanischer Mixer × 1."]
+	quest.0D63428C6F0CB8E7.title: "Kräuter und Pulver"
 	quest.0D6B95299309870D.quest_desc: ["Schaltet fortgeschrittene Automatisierung frei."]
 	quest.0D6B95299309870D.title: "Messing"
 	quest.0DC8D985D07DDBD4.quest_desc: ["Verbinde einen Holtzman-Schild mit einem Kupfer- und einem Eisenbarren. Vergrabe ihn fern deiner Basis und geh weg: ein Wurm holt ihn statt dich."]
 	quest.0DC8D985D07DDBD4.title: "Schildköder"
+	quest.0E698A3A017FBFA9.quest_desc: ["Der Herzog rettet Menschen vor Maschinen: zuerst ein Hospital, dann die Werkstätten und ein von Gurney ausgebildeter Trupp.", "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Krankenhaus (Stufe 1)."]
+	quest.0E698A3A017FBFA9.title: "Menschen vor Maschinen"
+	quest.0E7EC6A42B56003D.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 2."]
+	quest.0E7EC6A42B56003D.title: "Zwei Wächter auf dem Fels"
 	quest.0EA1515E4F7708DF.quest_desc: ["Wählt ein feindliches Lager, besiegt Wache und Hauptmann und plündert es. Die Quest ist erfüllt, wenn der Hauptmann fällt."]
 	quest.0EA1515E4F7708DF.title: "Ein Lager brechen"
+	quest.0EA920B66DBB4539.quest_desc: ["Die Gilde stellt keine Fragen, wenn die Ladung pünktlich ist.", "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Lagerhaus (Stufe 3)."]
+	quest.0EA920B66DBB4539.title: "Das große Lager"
 	quest.0F7BF1D797C09909.quest_desc: ["Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Das Terminal der Gilde dort zeigt den Weg: Betretet eines der Gebäude."]
 	quest.0F7BF1D797C09909.title: "Caladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Gewinne das Vertrauen zweier Häuser, die einander hassen, etwa Atreides und Harkonnen: 10 Ruf bei beiden."]
 	quest.10280A45C88C5BC9.title: "Zwei Höfe, zwei Ohren"
+	quest.112AEF490DE1111E.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 9; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 3; An der Front gewonnene Operationen: 2."]
+	quest.112AEF490DE1111E.title: "Die Macht der Wüste"
 	quest.11BB28ACE300213D.quest_desc: ["Schwierigkeit: 3 von 5, schwer", "Vorteile: keine Feinde; Karawanen der Fremen, der Atreides und des Imperators", "Nachteile: keine Verbündeten", "Dein Haus: 2 Literjons und Spice zu Beginn; du erträgst Hitze; Lager suchen dich seltener; 2 Herzen weniger", "Für wen: alle, die Kämpfe meiden", "", "Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift."]
 	quest.11BB28ACE300213D.title: "Eid: Die Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Leite das Wasser von der Windfalle zu den Feldern."]
 	quest.1231C0C63144D523.title: "Pumpe und Tank"
-	quest.1233C43CDA124143.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
-	quest.1233C43CDA124143.title: "Der erste Befehl"
-	quest.1241D7318840245A.quest_desc: ["Letzter Akt. Wenn die Fremen im Krieg 60 Punkte Einfluss erreichen, pflanze unter dem freien Himmel von Arrakis einen Mesquite-Setzling und halte den Boden um ihn herum. Die Harkonnen und die Sardaukar werden wegen des Baumes kommen. Überlebt er, so hat Liets Traum begonnen. Der Setzling wurzelt nur in Rocksand, den eine Steinsäge aus Sandstein schneidet."]
+	quest.1233C43CDA124143.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.1233C43CDA124143.title: "Der Befehl des Barons"
+	quest.1241D7318840245A.quest_desc: ["Letzter Akt. Wenn die Fremen im Krieg 60 Punkte Einfluss erreichen, pflanze unter dem freien Himmel von Arrakis einen Mesquite-Setzling und halte den Boden um ihn herum. Die Harkonnen und die Sardaukar werden wegen des Baumes kommen. Überlebt er, so hat Liets Traum begonnen. Der Setzling wurzelt nur in Rocksand, den eine Steinsäge aus Sandstein schneidet.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.1241D7318840245A.title: "Das erste grüne Land"
 	quest.124266623C1F95C4.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser. Kakteen geben etwas zurück: Holt erste Ableger bei Karawanen oder in Lagern und zieht sie groß."]
 	quest.124266623C1F95C4.title: "Tau und Kakteen"
@@ -93,12 +113,18 @@
 	quest.14053DB756A0165B.title: "Der Troubadour-Krieger"
 	quest.149C12B5C25760B9.quest_desc: ["Schwarzer Himmel und Rauch: die Welt der Harkonnen. Das Terminal der Gilde dort zeigt den Weg: Betretet eines der Gebäude."]
 	quest.149C12B5C25760B9.title: "Giedi Primus"
+	quest.149F87D237EAD028.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 2."]
+	quest.149F87D237EAD028.title: "Die Aufseher"
+	quest.154D1DF25F235E63.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mahlwerkrad × 4; Kanonenstütze × 2."]
+	quest.154D1DF25F235E63.title: "Die alte Artillerie"
 	quest.1570CE2C1357D96B.quest_desc: ["Zähle das Gewürz, bevor es andere tun. Wird ein Ernter gemeldet, bleib eine Minute bei ihm, ohne die Mannschaft anzugreifen."]
 	quest.1570CE2C1357D96B.title: "Das Auge des Imperators"
 	quest.157E8D33770C66A9.quest_desc: ["Die Harkonnen haben eine Ladung von Staban Tueks Bande beschlagnahmt. Geht in ihr Lager und treibt sie ein."]
 	quest.157E8D33770C66A9.title: "Faule Schulden"
 	quest.1584014434D1AD92.quest_desc: ["Wiederholbar. Ein kleines Maß Gewürz, still geliefert, in Solari bezahlt."]
 	quest.1584014434D1AD92.title: "Auftrag: Botengang für die Mutter"
+	quest.15B43D861E43F395.quest_desc: ["Die Archive füllen sich, und eine erste Schwester reist an einen fremden Hof.", "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Bibliothek (Stufe 1)."]
+	quest.15B43D861E43F395.title: "Die Archive"
 	quest.160E08873855F3CE.quest_desc: ["Jamis duldet dich nicht in der Truppe und fordert den Amtal: ein Duell auf Leben und Tod, Crysmesser gegen Crysmesser, ohne Schild. Finde ihn bei Stilgar, in einem Sietch, und stelle dich ihm."]
 	quest.160E08873855F3CE.title: "Der Amtal"
 	quest.1721A481F93857B2.quest_desc: ["Der Thron wird in Gewürz bezahlt. Schickt den Tribut und haltet die Bücher sauber."]
@@ -117,6 +143,8 @@
 	quest.1C571F1A6C925D18.title: "Holtzman-Schild"
 	quest.1CC93565678715DC.quest_desc: ["Nur die Gilde durchquert den Raum, an Bord ihrer Heighliner. Nun nimmt sie deine Fracht im Orbit an: Der interstellare Export ist freigeschaltet. Mit dem Bauplan kannst du das Raketentriebwerk der Fähren bauen, die zu ihr hinaufsteigen (Deployer an einem Triebwerksrahmen)."]
 	quest.1CC93565678715DC.title: "Bauplan: Gildenlizenz"
+	quest.1D696C8E820E2966.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Ummantelter Lüfter × 2; Mechanisches Lager × 1."]
+	quest.1D696C8E820E2966.title: "Wind in den Höhlen"
 	quest.1DECA7254C70170D.quest_desc: ["Der Planet Salusa Secundus schmiedet die Sardaukar; du trägst ihre Farben. Fertige die Standarte des Hauses Corrino."]
 	quest.1DECA7254C70170D.title: "Das Banner des Imperiums"
 	quest.1E6E21707B191CDB.quest_desc: ["Der alte Meister der Assassinen ist ein Gefangener des Barons, der ihn vergiftet hat und ihm das Gegengift Tropfen für Tropfen zuteilt. Tu, was er gelehrt hat: Zähle die Augen des Feindes und schließe sie dann. Bringe die Bogenschützen eines Harkonnen-Lagers zum Schweigen."]
@@ -125,9 +153,11 @@
 	quest.1EB588F5431E9572.title: "Der Hausschild"
 	quest.1F6A1C24986688C2.quest_desc: ["Baut den Ornithopter mit Create Aeronautics: Er braucht intelligente Propeller und einen Physik-Monteur, die die Baupläne freischalten. Ein Pilot, ein Passagier."]
 	quest.1F6A1C24986688C2.title: "Ornithopter"
+	quest.20A8D898D6F937AA.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Aufzug-Seilrolle × 1; Zug, der an einem Bahnhof wartet: 1."]
+	quest.20A8D898D6F937AA.title: "Der Nachtzug"
 	quest.20EDC41CD8F85DAF.quest_desc: ["Der Neffe des Barons will auf Giedi Primus einen Sieg vorzeigen. Fällt den Hauptmann eines Atreides-Lagers."]
 	quest.20EDC41CD8F85DAF.title: "Feyd-Rauthas Trophäe"
-	quest.22318B66A6B61D20.quest_desc: ["Höchstes Ziel: Gewürz, das kein Thron beherrscht. Hilf den Schmugglern, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.22318B66A6B61D20.quest_desc: ["Höchstes Ziel: Gewürz, das kein Thron beherrscht. Hilf den Schmugglern, im Krieg 100 Punkte Einfluss zu erreichen.", "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Kuriere: 3; Zwei verfeindete Häuser, die dir beide vertrauen (10)."]
 	quest.22318B66A6B61D20.title: "Alle kaufen bei uns"
 	quest.226406C55AA5D548.quest_desc: ["Stelle ihn aus Kompass, Kupfer, Redstone und Plastikfasern her. Er weist auf ein vergrabenes Versteck auf Arrakis. Stell dich unter freiem Himmel darauf und nutze ihn erneut."]
 	quest.226406C55AA5D548.title: "Parakompass"
@@ -139,6 +169,8 @@
 	quest.22D0E7757C13A35C.title: "Rabban, die Bestie"
 	quest.23D0C1DE685A4008.quest_desc: ["Ertrag über alles: Die Erntemaschine steht nie still, selbst wenn der Wurm kommt."]
 	quest.23D0C1DE685A4008.title: "Die Erntemaschinen des Barons"
+	quest.252BE430CE0AD1BE.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Säge × 2; Mechanische Presse × 1."]
+	quest.252BE430CE0AD1BE.title: "Die Werkstätten des Herzogs"
 	quest.25380D764051B8AB.quest_desc: ["Der Baron will stille Sietche und fragt nicht nach dem Wie. Jagt die Fedaykin in ihren Lagern."]
 	quest.25380D764051B8AB.title: "Die Säuberung der Wüste"
 	quest.25ED37DA386A1716.quest_desc: ["Das Wasser der Toten wird zu Ringen, die die Fremen als Reichtum tragen. Schmiede deinen ersten Ring."]
@@ -155,6 +187,8 @@
 	quest.2837C0A74761E1D4.title: "Rückkehr nach Dune"
 	quest.2947441EF989F3A0.quest_desc: ["Sprich mit dem Sardaukar-Bashar hinter dem Schalter der Gilde im Raumhafen von Kaitain."]
 	quest.2947441EF989F3A0.title: "Der Wille des Imperators"
+	quest.296C38709A740A2A.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Schlauchrolle × 1; Mechanische Pumpe × 4."]
+	quest.296C38709A740A2A.title: "Die Becken füllen sich"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Finde eine Harkonnen-Festung in der tiefen Wüste oder auf den Salzebenen und töte ihren Wächter. Sein Schild hält Pfeile und schnelle Hiebe auf: Schleiche, um langsam zuzuschlagen. Fünf langsame Hiebe schalten den Schild für zehn Sekunden aus. Kommt als Team."]
 	quest.2A6E41F09B7C35D8.title: "Der Wächter"
 	quest.2B3718F6F2A6603F.quest_desc: ["Ein Schmuggler ohne Wasser stirbt reich. Legt Vorräte für die Mannschaft an."]
@@ -163,6 +197,8 @@
 	quest.2CC47B99B3057B67.title: "Unter der schwarzen Sonne"
 	quest.2CF32AD678E85758.quest_desc: ["Die Erntemaschine sammelt Spice-Sand auf ihren Ketten. Ein großes Teamprojekt."]
 	quest.2CF32AD678E85758.title: "Erntemaschine"
+	quest.2D1A302ECDD951E4.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 2."]
+	quest.2D1A302ECDD951E4.title: "Die Garde des Imperators"
 	quest.2E0EE629F934FF61.quest_desc: ["Die Sonne tötet. Sammelt Sandstein und baut am Fels einen Unterschlupf: Der offene Sand gehört dem Wurm."]
 	quest.2E0EE629F934FF61.title: "Raus aus der Sonne"
 	quest.2E91C4B70D5A8F36.quest_desc: ["Findet eine ökologische Versuchsstation in der Wüste von Arrakis. Erfüllt vier Aufträge für den Planetologen darin, höchstens einen pro Tag. Der vierte bringt eine Windfalle ein."]
@@ -173,13 +209,15 @@
 	quest.2F7A90C31D5B6E84.title: "Befehle aus Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["Ein Ernter der Harkonnen plündert den Sand, der Leto gehörte. Wird eine Patrouille gemeldet, besiege ihren Hauptmann und bleib in der Nähe. Geh, bevor der Wurm kommt."]
 	quest.3000D969C4183DD9.title: "Das gestohlene Gewürz"
+	quest.311B60D03FC2BC46.quest_desc: ["Der Imperator kommt nach Arrakis. Er erwartet einen Palast, eine Legion und ein Arsenal, das nie stillsteht.", "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Wohnhaus (Stufe 4)."]
+	quest.311B60D03FC2BC46.title: "Ein Palast auf Arrakis"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Die Quest endet im Morgengrauen von selbst, wenn alle Teammitglieder, die online sind, wach und lebend draußen geblieben sind."]
 	quest.31D8F4ED2DC1FAFE.title: "Eine Nacht im Freien"
 	quest.326EEB76C73FF311.quest_desc: ["Pflanze Armengras auf Sand, bis der Boden fest wird, dann Kreosot darauf, bis er zu Erde wird. Setze auf diese Erde einen Dattelkern und gieße ihn mit einem Literjon: eine Palme, die dich nährt."]
 	quest.326EEB76C73FF311.title: "Den Sand halten"
 	quest.336EB58839D85DE3.quest_desc: ["Sprich mit einem Naib, öffne den Weg und gieße Wasser in die Zisterne unter dem Sietch. Bei 24, 48 und 96 Eimern öffnet sich ein Raum. Sprich erneut mit dem Naib über sein Angebot."]
 	quest.336EB58839D85DE3.title: "Die Zisterne des Stammes"
-	quest.33DB1A10198DB701.quest_desc: ["Letzter Akt. Kein Schiff durchquert den Raum ohne Navigator, und kein Navigator kommt ohne Spice aus. Wenn die Schmuggler im Krieg 60 Punkte Einfluss erreichen, nennt dir Staban den Ort einer verborgenen Fracht. Hole sie auf Arrakis und bring sie binnen zwanzig Minuten zum Agenten der Gilde, die Patrouillen der Harkonnen im Nacken."]
+	quest.33DB1A10198DB701.quest_desc: ["Letzter Akt. Kein Schiff durchquert den Raum ohne Navigator, und kein Navigator kommt ohne Spice aus. Wenn die Schmuggler im Krieg 60 Punkte Einfluss erreichen, nennt dir Staban den Ort einer verborgenen Fracht. Hole sie auf Arrakis und bring sie binnen zwanzig Minuten zum Agenten der Gilde, die Patrouillen der Harkonnen im Nacken.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.33DB1A10198DB701.title: "Das Spice des Navigators"
 	quest.341A8F633D394AB8.quest_desc: ["Die Geschichte eurer Fraktion ist erzählt. Versammelt das ganze Team in der Basis und hakt dies gemeinsam ab."]
 	quest.341A8F633D394AB8.title: "Der Rat"
@@ -189,16 +227,30 @@
 	quest.35335908BEAF13D9.title: "Eid: Haus Atreides"
 	quest.358A1FB07496C401.quest_desc: ["Nach einem bezahlten Krankenstationsauftrag nimm das Angebot an und heuere den Arzt nahe einem Bett für 200 Solari an. Er heilt und entfernt Gifte. Trage dennoch einen Giftschnüffler bei dir."]
 	quest.358A1FB07496C401.title: "Der Suk-Arzt"
+	quest.35DA3CA7BD00D9F0.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen und Kuriere: 2."]
+	quest.35DA3CA7BD00D9F0.title: "Eine Mannschaft, die schweigt"
+	quest.363E93DB5D8942B1.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Pumpe × 2."]
+	quest.363E93DB5D8942B1.title: "Das Wasser steigt"
 	quest.368A167CC8FAEC64.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
-	quest.368A167CC8FAEC64.title: "Die rechte Hand"
+	quest.368A167CC8FAEC64.title: "Teil der Mannschaft"
+	quest.37701AA751E90766.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."]
+	quest.37701AA751E90766.title: "Gurneys erster Trupp"
 	quest.3777A45EDA08D365.quest_desc: ["Duncan hatte unter den Fremen gelebt und ihre Achtung gewonnen. Er starb, als er eine Tür gegen die Sardaukar hielt: Neunzehn von ihnen fielen, ehe er fiel. Halte sein Versprechen der Freundschaft: Bring den Fremen Wasser dar."]
 	quest.3777A45EDA08D365.title: "Duncan Idahos Versprechen"
+	quest.37AEBB2201AB31BC.quest_desc: ["Giedi Prime sieht auf Arrakis nur eines: was es einbringt.", "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Bergwerk (Stufe 1)."]
+	quest.37AEBB2201AB31BC.title: "Die erste Grube"
+	quest.37F73C0B6E992769.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 6; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."]
+	quest.37F73C0B6E992769.title: "Rabbans Faust"
 	quest.38AB19DD87B66731.quest_desc: ["Eine gefallene Harkonnen-Nadel lässt sich als erbeuteter Jäger-Sucher aufheben. Nutze ihn auf Arrakis mit einem Giftschnüffler im Gepäck und folge der Spur zu seinem Lenker."]
 	quest.38AB19DD87B66731.title: "Den Lenker aufspüren"
-	quest.39CF562036BCF985.quest_desc: ["Höchstes Ziel: eine Schwester an jedem Hof und der Kwisatz Haderach unter ihrer Führung. Hilf der Schwesternschaft, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.395936BEFE94C15A.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 2."]
+	quest.395936BEFE94C15A.title: "Die Torwache"
+	quest.39CF562036BCF985.quest_desc: ["Höchstes Ziel: eine Schwester an jedem Hof und der Kwisatz Haderach unter ihrer Führung. Hilf der Schwesternschaft, im Krieg 100 Punkte Einfluss zu erreichen.", "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Höfe mit einer Schwester: 3."]
 	quest.39CF562036BCF985.title: "Die Hand hinter jedem Thron"
 	quest.3AC9CBD833F8F361.quest_desc: ["Die Schwesternschaft vergisst nichts. Richtet ein kleines Archiv mit Lesepult und Regalen ein."]
 	quest.3AC9CBD833F8F361.title: "Gedächtnis der Schwestern"
+	quest.3AF1072EF11DA71E.quest_desc: ["Der Herzog ernährt sein Volk, bevor er sein Spice zählt.", "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Speisesaal (Stufe 2)."]
+	quest.3AF1072EF11DA71E.title: "Die Tafel des Herzogs"
 	quest.3B6AEAD8FE7BCD38.quest_desc: ["Lasst die Bauhütte und dann das Rathaus auf Stufe 2 ausbauen. Die Wüste trägt nun euren Namen."]
 	quest.3B6AEAD8FE7BCD38.title: "Eine richtige Stadt"
 	quest.3C07A87C090885C8.quest_desc: ["Verborgen unter den Fremen lehrt Lady Jessica noch immer, was die Schwesternschaft sie gelehrt hat: Die Furcht lässt sich betrachten, ertragen und ziehen lassen. Richte einen Ort zum Lernen ein."]
@@ -207,12 +259,14 @@
 	quest.3C16BA786A2E6E41.title: "Die letzten Getreuen"
 	quest.3C1E1CC28FC13420.quest_desc: ["Ein Sardaukar wird nie unvorbereitet gesehen. Legt eurem Vorkämpfer einen Plaststahlharnisch an."]
 	quest.3C1E1CC28FC13420.title: "Rüstung der Legion"
-	quest.3D8FA5BB9B39D016.quest_desc: ["Letzter Akt. Wenn die Schwesternschaft im Krieg 60 Punkte Einfluss erreicht, bietet dir die Ehrwürdige Mutter das Wasser des Lebens an, die Galle eines ertränkten Wurms. Lege zuvor deine Habe ab: Eine falsche Antwort tötet. Fünfmal wird das Gift fragen, und jedes Mal bleiben dir achtzehn Sekunden."]
+	quest.3D8FA5BB9B39D016.quest_desc: ["Letzter Akt. Wenn die Schwesternschaft im Krieg 60 Punkte Einfluss erreicht, bietet dir die Ehrwürdige Mutter das Wasser des Lebens an, die Galle eines ertränkten Wurms. Lege zuvor deine Habe ab: Eine falsche Antwort tötet. Fünfmal wird das Gift fragen, und jedes Mal bleiben dir achtzehn Sekunden.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.3D8FA5BB9B39D016.title: "Das Wasser des Lebens"
 	quest.3E2678E1AD8799E1.quest_desc: ["Bringt eine Ladung Gewürz an der kaiserlichen Zählung vorbei und lasst euch bezahlen."]
 	quest.3E2678E1AD8799E1.title: "Die erste Fahrt"
 	quest.3EC145A33A0C4A61.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
-	quest.3EC145A33A0C4A61.title: "Die rechte Hand"
+	quest.3EC145A33A0C4A61.title: "Das Vertrauen des Herzogs"
+	quest.3EFD0290640E0324.quest_desc: ["Der Baron will Öfen, die nie erkalten, und Fels, der Tag und Nacht gemahlen wird.", "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Schmelzhütte (Stufe 1)."]
+	quest.3EFD0290640E0324.title: "Die Hochöfen"
 	quest.3F7644FB24B56E86.quest_desc: ["Die Baupläne sind gekauft: Die Gilde vertraut dir. Du brauchst nun die Erntemaschine, um die Quoten zu halten."]
 	quest.3F7644FB24B56E86.title: "Die Gunst des Imperators"
 	quest.3FB368E30F84EE99.quest_desc: ["Wiederholbar. Gewürz für den Thron, Solari für euch."]
@@ -224,24 +278,28 @@
 	quest.42488B4EF7C3B2A5.quest_desc: ["Brich tote Büsche von Hand für Akarso-Beeren, räuchere sie und mische sie im beheizten Becken mit Gewürz. Trink ihn für Tempo und Sicht, oder reiche ihn einem Gastgeber einmal am Tag für mehr Ansehen."]
 	quest.42488B4EF7C3B2A5.title: "Gewürzkaffee"
 	quest.425BB8760A4BAAF3.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
-	quest.425BB8760A4BAAF3.title: "Die rechte Hand"
+	quest.425BB8760A4BAAF3.title: "Das Vertrauen des Imperators"
 	quest.42BE5D6AA8624856.quest_desc: ["Kaktus und toter Busch ergeben getrockneten Seetang, Seetangblöcke ergeben Reifen. Bring vier in die Werkstatt, der Schmied legt einen Präzisionsmechanismus dazu."]
 	quest.42BE5D6AA8624856.title: "Gummi aus der Wüste"
 	quest.42FCBD586FCA80AC.quest_desc: ["Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Die Quest ist mit eurem Besuch erfüllt."]
 	quest.42FCBD586FCA80AC.title: "Freunde in der Wüste"
 	quest.43AB77D6BD67D68D.quest_desc: ["Eine Nadel am Hals und die Hand in der Kiste: Seid ihr Mensch? Haltet die Giftnadel ohne zu zucken."]
 	quest.43AB77D6BD67D68D.title: "Die Prüfung"
+	quest.44634E8B9E0B3578.quest_desc: ["Eine Schule der Schwesternschaft beginnt mit Büchern, Stille und ein paar Kräutern.", "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Universität (Stufe 1)."]
+	quest.44634E8B9E0B3578.title: "Das Haus der Studien"
 	quest.463F8001169ACF83.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
 	quest.463F8001169ACF83.title: "Das Schiff nach Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
 	quest.46A2113649BA3F89.title: "Die Windfalle"
 	quest.46C23584AD4D3127.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Sardaukar-Klinge; Karawanen der Harkonnen und der Bene Gesserit", "Nachteile: Atreides, Fremen und Schmuggler bleiben dir verschlossen", "Dein Haus: 60 Solari zu Beginn; halber Tribut, eine Geldstrafe statt der Sardaukar", "Für wen: alle, die Macht und den Hof mögen", "", "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."]
 	quest.46C23584AD4D3127.title: "Eid: Haus Corrino"
-	quest.4758DDA3355E1CB9.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
-	quest.4758DDA3355E1CB9.title: "Der erste Befehl"
-	quest.480D0AA4B438102E.quest_desc: ["Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an."]
+	quest.4758DDA3355E1CB9.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.4758DDA3355E1CB9.title: "Der erste Auftrag"
+	quest.47F96D67C5410738.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."]
+	quest.47F96D67C5410738.title: "Ein Trupp Fedaykin"
+	quest.480D0AA4B438102E.quest_desc: ["Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an (/dune_suit)."]
 	quest.480D0AA4B438102E.title: "Destillanzug-Filter"
-	quest.4AA5E6285201C4B0.quest_desc: ["Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild."]
+	quest.4AA5E6285201C4B0.quest_desc: ["Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.4AA5E6285201C4B0.title: "Die Arena von Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
 	quest.4BA1C86E8D1278FA.title: "Der Thumper"
@@ -253,13 +311,15 @@
 	quest.4BEA34C5B4157D43.title: "Das imperiale Dekret"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Wenn der Wurm kommt, hebt der Carryall die Erntemaschine an. Dafür braucht es zwei Spieler: einen beim Ernten, einen am Himmel."]
 	quest.4C0B0D9C67D8E9F0.title: "Der Carryall"
-	quest.4C803F6E0D511780.quest_desc: ["Höchstes Ziel: Arrakis auspressen, bis sein Gewürz das Imperium kauft. Hilf Haus Harkonnen, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.4C803F6E0D511780.quest_desc: ["Höchstes Ziel: Arrakis auspressen, bis sein Gewürz das Imperium kauft. Hilf Haus Harkonnen, im Krieg 100 Punkte Einfluss zu erreichen.", "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Wachen: 12; Kaserne (Stufe 2)."]
 	quest.4C803F6E0D511780.title: "Ein Harkonnen auf dem Thron"
+	quest.4D65D353637D340A.quest_desc: ["Der Hof schickt seine Gelehrten, Salusa Secundus seine Zucht.", "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Universität (Stufe 1)."]
+	quest.4D65D353637D340A.title: "Die Gelehrten des Hofes"
 	quest.4D86A801E9B36E3B.quest_desc: ["Alte, sorgsam gesäte Legenden öffnen die Türen der Sietche. Entzündet die Lampen der Prophezeiung."]
 	quest.4D86A801E9B36E3B.title: "Die Missionaria Protectiva"
-	quest.4E3938C254E0F246.quest_desc: ["Hebt einen Trupp aus und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. Euer Berater (Taste Z) kennt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."]
+	quest.4E3938C254E0F246.quest_desc: ["Hebt einen Trupp aus (/dune_company) und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. /dune_vet zeigt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."]
 	quest.4E3938C254E0F246.title: "Ein Name unter den Männern"
-	quest.4E3CAF1B17296CDA.quest_desc: ["Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Euer Berater (Taste Z) liest euch den Plan vor."]
+	quest.4E3CAF1B17296CDA.quest_desc: ["Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Mit /dune_front lest ihr den Plan."]
 	quest.4E3CAF1B17296CDA.title: "Die Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
 	quest.4E713A32DE4618B1.title: "Das Schiff nach Arrakis"
@@ -269,12 +329,16 @@
 	quest.4FA8172765CB0AA0.title: "Niemand hat dich gesehen"
 	quest.4FF492FF25387DB7.quest_desc: ["Der Hof will hören, was Arrakis wert ist. Reise vom Raumhafen zurück nach Kaitain."]
 	quest.4FF492FF25387DB7.title: "Audienz auf Kaitain"
+	quest.505694123072B90B.quest_desc: ["Eine Uhr für die Stunden der Litanei, Hände, die Spice-Essenz bereiten, und Schwestern, die an drei Höfen lauschen.", "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Schule (Stufe 2)."]
+	quest.505694123072B90B.title: "Die Schule der Schwesternschaft"
 	quest.513D5FDD9760D000.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
-	quest.513D5FDD9760D000.title: "Die rechte Hand"
+	quest.513D5FDD9760D000.title: "Dem Baron nützlich"
 	quest.5150DF55B07BFDEB.quest_desc: ["Haus Atreides versteckt sich nicht ewig. Tötet den Hauptmann eines Harkonnen-Lagers."]
 	quest.5150DF55B07BFDEB.title: "Gegenschlag gegen den Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Wiederholbar. Die Überlebenden brauchen Mittel: Liefert Gewürz für Solari."]
 	quest.51565A6BAA8BEAD1.title: "Auftrag: Gewürz für das Haus"
+	quest.515B0E0B63096314.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Handwerkseinheit × 9; Mechanischer Arm × 1."]
+	quest.515B0E0B63096314.title: "Die Ornithopter-Fertigung"
 	quest.51A2472A4034B7E4.quest_desc: ["Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde. Der Ornithopter-Bauplan kommt ins Handwerksfeld und bleibt erhalten."]
 	quest.51A2472A4034B7E4.title: "Der Ornithopter"
 	quest.51F87DD7698FA7A6.quest_desc: ["Die Welt der Bene Gesserit: Schlammebenen, dunkle Klippen, kalter Himmel. Das Gildenterminal dort weist zur Mutterschule. Die Schwestern lassen Besucher ein."]
@@ -295,14 +359,24 @@
 	quest.52EC49A887FDB1B3.title: "Sechs Wege"
 	quest.534BE495F6FD660B.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
 	quest.534BE495F6FD660B.title: "Das Schiff nach Arrakis"
+	quest.53526C52FC5FDC11.quest_desc: ["Kein Schild hält den Fels auf, der auf eine Höhle stürzt. Der Baron erinnerte sich an die alten Kanonen, als alle sie vergessen hatten.", "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Schmiede (Stufe 2)."]
+	quest.53526C52FC5FDC11.title: "Die Kriegsschmiede"
 	quest.54F1CDF697D42CEB.quest_desc: ["In der Nacht, in der Arrakeen fiel, kämpften Legionen der Sardaukar in der Livree der Harkonnen. In den Sietches täuscht diese Verkleidung niemanden. Finde ein Lager der Corrino und strecke die Wache samt ihrem Befehlshaber nieder."]
 	quest.54F1CDF697D42CEB.title: "Der Schrecken des Imperators"
 	quest.551480956109B486.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
 	quest.551480956109B486.title: "Der lange Transport"
 	quest.55E77C75731F3640.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
 	quest.55E77C75731F3640.title: "Das Schiff nach Arrakis"
+	quest.564132CF4EE59A7E.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen, Forscher, Studenten und Lehrer: 5; An einen Hof entsandte Schwestern: 1."]
+	quest.564132CF4EE59A7E.title: "Eine Schwester am Hof"
+	quest.56779520DFB7C5AC.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Einsatzgerät × 2; Ummantelter Lüfter × 1."]
+	quest.56779520DFB7C5AC.title: "Geduldige Hände"
 	quest.56D5645128D2468B.quest_desc: ["Die Missionaria Protectiva war vor dir hier. Lies in der Station deiner Landung das Lesepult, den Kartentisch und den Braustand."]
 	quest.56D5645128D2468B.title: "Drei Zeichen in der Station"
+	quest.5711D4600DDF6CDF.quest_desc: ["Ein Versteck ist ein Lager, das niemand findet, und eine Mannschaft, die nicht redet.", "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Lagerhaus (Stufe 1)."]
+	quest.5711D4600DDF6CDF.title: "Eine Tür, die niemand sieht"
+	quest.57D6FC2AAACF3567.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Kuckucksuhr × 1; Mechanischer Mixer × 2; Einsatzgerät × 4."]
+	quest.57D6FC2AAACF3567.title: "Die Stunden der Litanei"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, kaiserlicher Planetologe und Richter des Übergangs, wurde von den Harkonnen ohne Wasser in der Wüste ausgesetzt und starb über einer Vorgewürzmasse. Sein Traum überlebt ihn: Windfallen, bepflanzte Dünen, in den Becken der Sietches verborgenes Wasser."]
 	quest.5826790906A50705.title: "Kynes' Traum"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Schließt eine Hülle über dem Brenner und verbindet den Schubhebel mit ihm. Smarte Propeller drücken nur nach oben: Für den Vortrieb braucht ihr Andesitpropeller, die ein Motor antreibt.", "Verklebt alles mit Superkleber: Was nicht verklebt ist, bleibt am Boden. Stellt euch aufs Deck und zieht dann den Hebel des Assemblers.", "Gebt langsam Schub und achtet auf die Tafelberge. Zum Landen schrittweise verringern: Wer ihn sofort abstellt, lässt das Schiff abstürzen."]
@@ -319,22 +393,38 @@
 	quest.5E11622046C85FDD.title: "Der Kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["Die Ehrwürdige Mutter, die Paul Atreides der Prüfung des Gom Jabbar unterzog, will nun über dich urteilen. Sprich mit ihr auf Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
-	quest.5EC0F7929B428790.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
-	quest.5EC0F7929B428790.title: "Der erste Befehl"
+	quest.5EC0F7929B428790.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.5EC0F7929B428790.title: "Der Befehl der Schwestern"
 	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an. Drei Spice und eine Kohle in einem beheizten Mixer ergeben vier. Karawanen verkaufen den Lohenbrenner."]
 	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
+	quest.61359A2C8CC9C9B1.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Gewichteter Werfer × 2; Ummantelter Lüfter × 1."]
+	quest.61359A2C8CC9C9B1.title: "Die Abschussrampen"
+	quest.615D67DAC0934C0E.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Presse × 2; Mechanischer Mixer × 2."]
+	quest.615D67DAC0934C0E.title: "Das kaiserliche Arsenal"
+	quest.61774874DDD48DAF.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 10; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 3; An der Front gewonnene Operationen: 2."]
+	quest.61774874DDD48DAF.title: "Die Legion des Barons"
 	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung der Fremen: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite 300 Blöcke, ohne loszulassen. In einem Sietch belohnt der Wurmmeister jene, die die Fremen achten."]
 	quest.61923CE29F455CF7.title: "Shai-Hulud reiten"
+	quest.61E27E5D330DF0D1.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mahlstein × 1; Ummantelter Lüfter × 1."]
+	quest.61E27E5D330DF0D1.title: "Brot für Arrakeen"
 	quest.623632696D95576A.quest_desc: ["Der Mentat, den der Baron in Arrakeen gefangen nahm, will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."]
 	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.635D114EB0A9F0AD.quest_desc: ["Lasst einen Speisesaal bauen und haltet ihn gefüllt, sonst verhungern eure Siedler. Stellt eine Windfalle daneben: Ohne Wasser hält keine Kolonie durch."]
 	quest.635D114EB0A9F0AD.title: "Nahrung und Wasser"
 	quest.63857FF6B1E52720.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Pistole von Anfang an; Karawanen des Imperators", "Nachteile: Fremen, Atreides und Schmuggler sind deine Feinde", "Dein Haus: Eisen, Kohle und Plaststahl zu Beginn; 2 Herzen mehr; Hitze und Durst treffen dich härter, und der Wurm hört dich früher", "Für wen: Kämpfer", "", "Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."]
 	quest.63857FF6B1E52720.title: "Eid: Haus Harkonnen"
+	quest.63863BFD420FBEB2.quest_desc: ["Liets Traum braucht eine Baumschule, volle Becken und Kämpfer, die sie bewachen.", "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Plantage (Stufe 1)."]
+	quest.63863BFD420FBEB2.title: "Liets Baumschule"
+	quest.641C9C6F8CDA246B.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mahlwerkrad × 2; Mechanischer Bohrer × 2."]
+	quest.641C9C6F8CDA246B.title: "Brecht den Fels"
+	quest.648355819D967DC6.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Presse × 2."]
+	quest.648355819D967DC6.title: "Die Pressen von Giedi Prime"
 	quest.648D47A06BC0E10A.quest_desc: ["Auf Wallach IX steht die Mutterschule, in der jede Schwester lernt, ihren Körper zu beherrschen, dann ihre Stimme, dann die anderen. Hakt dies ab, sobald sich das Team an einem ruhigen Ort versammelt hat, um den Auftrag zu hören."]
 	quest.648D47A06BC0E10A.title: "Die Mutterschule"
-	quest.654A7FD5B9305082.quest_desc: ["Höchstes Ziel: Gerechtigkeit für Leto und ein Arrakis, das mit seinem Volk regiert wird. Hilf Haus Atreides, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.654A7FD5B9305082.quest_desc: ["Höchstes Ziel: Gerechtigkeit für Leto und ein Arrakis, das mit seinem Volk regiert wird. Hilf Haus Atreides, im Krieg 100 Punkte Einfluss zu erreichen.", "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Zufriedenheit: 6; Fremen: Ansehen 25."]
 	quest.654A7FD5B9305082.title: "Der Name lebt"
+	quest.65C8F4B68913A97E.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanische Presse × 1; Einsatzgerät × 1."]
+	quest.65C8F4B68913A97E.title: "Die Solari-Münze"
 	quest.667B754B2A705B5C.quest_desc: ["Eine Klinge für den Nahkampf und eine Maulapistole für den Rest. Geschäfte gehen schief."]
 	quest.667B754B2A705B5C.title: "Niemals unbewaffnet"
 	quest.66979308700560C5.quest_desc: ["Staban Tuek nimmt niemanden in Dienst, dem er nicht in die Augen gesehen hat. Stelle dich am Raumhafen von Arrakis vor."]
@@ -345,6 +435,8 @@
 	quest.68FBCADA972C3C58.title: "Auftrag: Der Anteil des Barons"
 	quest.6968BE64830C5B6D.quest_desc: ["Unter dem Sand liegen blasse Kalzitadern, der Grund längst verschwundener Meere. Grabt etwas davon aus. Dieses Kapitel ist freiwillig."]
 	quest.6968BE64830C5B6D.title: "Die weißen Bänder"
+	quest.698D927CAE708D8E.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Mechanischer Mixer × 1."]
+	quest.698D927CAE708D8E.title: "Die Spice-Mischer"
 	quest.6A05E5321C3EEB75.quest_desc: ["Wiederholbar. Liefert acht Literjons an den Sietch für Solari und Ansehen."]
 	quest.6A05E5321C3EEB75.title: "Auftrag: Wasser für den Sietch"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam steht hinter dem Thron Shaddams IV. und hört jede Lüge, die davor ausgesprochen wird. Kehre über den Raumhafen nach Kaitain zurück und berichte, was Arrakis verbirgt."]
@@ -359,6 +451,8 @@
 	quest.6BC0EEB45574AAF4.title: "Eine Wasserbarriere"
 	quest.6BE17DC831B78417.quest_desc: ["Wiederholbar. Gewürz raus, Solari rein, keine Fragen."]
 	quest.6BE17DC831B78417.title: "Auftrag: Nachtfahrt"
+	quest.6C1675322F36F740.quest_desc: ["Staban bezahlt alle, die an seinem Tisch trinken und pünktlich liefern.", "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Taverne (Stufe 2)."]
+	quest.6C1675322F36F740.title: "Stabans Tisch"
 	quest.6CDE29D3B9723201.quest_desc: ["Tief unten überdauert altes Eis. Kynes hätte alles dafür gegeben: Bringt etwas herauf."]
 	quest.6CDE29D3B9723201.title: "Verborgenes Wasser"
 	quest.6D511415EE25B728.quest_desc: ["Einigt euch mit den Fremen: Wasserringe als Pfand, und sie lassen euch ihren Sand durchqueren. Wählt diesen Weg oder den anderen."]
@@ -377,31 +471,37 @@
 	quest.713ABFDFE87F8EA6.title: "Tueks Bedingungen"
 	quest.71414565686EA83E.quest_desc: ["Shaddams Weg: Brecht die Fedaykin, bevor sie ihre Stärke erkennen. Wählt diesen Weg oder den anderen."]
 	quest.71414565686EA83E.title: "Der eiserne Befehl"
-	quest.7195BBF3993FE80E.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
-	quest.7195BBF3993FE80E.title: "Der erste Befehl"
+	quest.7195BBF3993FE80E.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.7195BBF3993FE80E.title: "Der Befehl des Herzogs"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Jede Macht hat ihr Lager mit eigenen Farben und Wachen. Nehmt ein Fernrohr mit und achtet auf den Chat: Lager werden gemeldet, wenn ihr euch nähert."]
 	quest.71FB8C94ECAB12CA.title: "Aufklärung"
 	quest.725A56BBAD98EFCF.quest_desc: ["Zwei Sitze und ein Kofferraum: Schleichen und Rechtsklick öffnet ihn. Schleichen und mit leerer Hand auf ein leeres, geparktes Fahrzeug schlagen packt es ein."]
 	quest.725A56BBAD98EFCF.title: "Der Dünenbuggy"
+	quest.726AEE23B85C6854.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 9; Kaserne (Stufe 2); In der Kaserne aufgestellte Trupps: 4; An der Front gewonnene Operationen: 2."]
+	quest.726AEE23B85C6854.title: "Die Legion der Sardaukar"
 	quest.736808AB58194CBD.quest_desc: ["Caladan hat einen neuen Herrn: Der Imperator hat es dem Grafen Fenring gegeben, der es aus der Ferne regiert. Die Hügel haben sich nicht verändert. Kehre über den Raumhafen zurück und bring Setzlinge heim nach Arrakis."]
 	quest.736808AB58194CBD.title: "Die grünen Hügel von Caladan"
-	quest.7369394739AAADDE.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Dein Berater (Taste Z) liest ihn dir vor. Führe einen aus."]
-	quest.7369394739AAADDE.title: "Der erste Befehl"
-	quest.7408232F611588FB.quest_desc: ["Öffnet über euren Berater (Taste Z) den CHOAM-Schalter und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."]
+	quest.7369394739AAADDE.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.7369394739AAADDE.title: "Der Befehl des Imperators"
+	quest.73E3AC942E610398.quest_desc: ["Die Wüstenmacht, die Leto wollte, nimmt Gestalt an: eine Schule, eine Armee und eine Fertigung für Ornithopter-Teile.", "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Schule (Stufe 1)."]
+	quest.73E3AC942E610398.title: "Die Kinder von Arrakeen"
+	quest.7408232F611588FB.quest_desc: ["Öffnet den CHOAM-Schalter (/dune_choam) und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."]
 	quest.7408232F611588FB.title: "Der Schiedsrichter"
 	quest.7430BDEA390E016B.quest_desc: ["Das Metall des Imperiums. Raffiniert das Erz gemeinsam, es dauert eine Weile."]
 	quest.7430BDEA390E016B.title: "Plasstahl"
 	quest.744BD355C84F3DB2.quest_desc: ["Tragt eine große Menge Gewürz zusammen und atmet es als Team gemeinsam ein."]
 	quest.744BD355C84F3DB2.title: "Gewürztrance"
-	quest.74D7E59DA7FB289E.quest_desc: ["Höchstes Ziel: Kein Haus ist stark genug, sich dem Imperator zu verweigern. Hilf Haus Corrino, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.74D7E59DA7FB289E.quest_desc: ["Höchstes Ziel: Kein Haus ist stark genug, sich dem Imperator zu verweigern. Hilf Haus Corrino, im Krieg 100 Punkte Einfluss zu erreichen.", "Das Ende kommt nach dem Triumph, wenn der letzte Akt gewonnen ist und eine Kolonie eures Teams Folgendes zeigt: Häuser, die dir vertrauen (10): 2."]
 	quest.74D7E59DA7FB289E.title: "Der unangefochtene Thron"
+	quest.76ED68F7C3D1E262.quest_desc: ["Ein Sietch beginnt mit Brot, zwei Wächtern und Wasser, das von selbst steigt.", "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Bauernhof (Stufe 1)."]
+	quest.76ED68F7C3D1E262.title: "Ein Sietch, der satt wird"
 	quest.771A6DE31AE81305.quest_desc: ["Schwierigkeit: 3 von 5, schwer", "Vorteile: eine Klinge; Karawanen der Fremen", "Nachteile: die Harkonnen und der Imperator jagen dich, wenige Freunde", "Dein Haus: Solari, Spice und ein Fernrohr zu Beginn; Karawanen ein Viertel billiger; ein leichterer Schritt im Sand", "Für wen: ein zweites Spiel, Entdecker", "", "Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe."]
 	quest.771A6DE31AE81305.title: "Eid: Die Schmuggler"
 	quest.778CD27F3238C65D.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
-	quest.778CD27F3238C65D.title: "Die rechte Hand"
+	quest.778CD27F3238C65D.title: "Blut des Stammes"
 	quest.7797C6A7EF09050C.quest_desc: ["Eine Quote, würdig eines Großen Hauses: Erntemaschine, Carryall und das ganze Team draußen im Sand."]
 	quest.7797C6A7EF09050C.title: "Der große Konvoi"
-	quest.77C06F25524262ED.quest_desc: ["Letzter Akt. Wenn das Haus Atreides im Krieg 60 Punkte Einfluss erreicht, folgt Feyd-Rautha, der Erbe des Barons, dem Ruf des Kanly. Sprich mit dem Offizier in der Halle von Arrakeen und kämpfe gegen ihn: ein einziger Kreis, nur Klingen, kein Schild. Hüte dich vor dem vergifteten Sporn an seiner Hüfte."]
+	quest.77C06F25524262ED.quest_desc: ["Letzter Akt. Wenn das Haus Atreides im Krieg 60 Punkte Einfluss erreicht, folgt Feyd-Rautha, der Erbe des Barons, dem Ruf des Kanly. Sprich mit dem Offizier in der Halle von Arrakeen und kämpfe gegen ihn: ein einziger Kreis, nur Klingen, kein Schild. Hüte dich vor dem vergifteten Sporn an seiner Hüfte.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.77C06F25524262ED.title: "Kanly"
 	quest.783D684761EC5511.quest_desc: ["Der Beweis für Shai-Hulud. Karawanen führen manchmal Wurmzähne: Beobachtet ihr Angebot und kauft einen."]
 	quest.783D684761EC5511.title: "Wurmzähne"
@@ -413,10 +513,16 @@
 	quest.796F10C802B821CE.title: "Jemand hält Wache"
 	quest.796F2F3377672667.quest_desc: ["Sie entkamen in einem Ornithopter, mitten in einen Sturm, in den ihnen niemand zu folgen wagte. Nimm denselben Weg: Flieg in die tiefe Wüste und schließe dich den Fremen an."]
 	quest.796F2F3377672667.title: "Der Weg von Paul und Jessica"
+	quest.7987A049B9E88104.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen, Forscher, Studenten und Lehrer: 9; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 2; An einen Hof entsandte Schwestern: 3."]
+	quest.7987A049B9E88104.title: "Der Orden im Schatten"
 	quest.7A9E5264B3593AC9.quest_desc: ["Die heilige Klinge, aus einem Zahn Shai-Huluds geschnitzt. Ist eine Fremenklinge entblößt, muss sie Leben kosten, bevor sie zurückkehrt."]
 	quest.7A9E5264B3593AC9.title: "Das Crysmesser"
 	quest.7BD3689460133B1C.quest_desc: ["Wasser und ein Kompass: Niemand reist unvorbereitet. Die Gilde befördert, wer ihre Lizenz hat."]
 	quest.7BD3689460133B1C.title: "Packen für die Sterne"
+	quest.7C4B1340630E994F.quest_desc: ["Stilgar will Felder, einen ersten Trupp und frische Luft in den Höhlen.", "In einer Kolonie eures Teams: Rathaus (Stufe 3); Bürger: 16; Bauernhof (Stufe 3)."]
+	quest.7C4B1340630E994F.title: "Felder im Schatten"
+	quest.7C89DF95B13623AB.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen und Kuriere: 5; Gelieferte Schmuggelware: 2."]
+	quest.7C89DF95B13623AB.title: "Zwei Ladungen in der Nacht"
 	quest.7CF9AE62F8854F7A.quest_desc: ["Liebe gegen den Zuchtplan: Steht zum Wüstenvolk und gebt ihm Wasser. Wählt diesen Weg oder den anderen."]
 	quest.7CF9AE62F8854F7A.title: "Jessicas Wahl"
 	quest.7D1570970CDE3302.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
@@ -429,8 +535,12 @@
 	quest.7F0349AA996F6BAF.title: "Befehle von Giedi Primus"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."]
 	quest.7F24C1E83A6D0B95.title: "Befehle aus Carthag"
+	quest.7F789FBC5BEBC6D4.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 9; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 3; An der Front gewonnene Operationen: 2."]
+	quest.7F789FBC5BEBC6D4.title: "Die Wüste kämpft"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Acht Wasserringe: Jeder erinnert an jemanden. Die Wüste gibt nichts zurück, also zählt der Stamm mit."]
 	quest.7F8E70B9B8C389CE.title: "Die Toten sind Wasser"
+	quest.7FCB8CF0E514C284.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen, Forscher, Studenten und Lehrer: 2."]
+	quest.7FCB8CF0E514C284.title: "Die ersten Schwestern"
 	quest.7FD12B09A3C27A69.quest_desc: ["Das Fundament der gesamten Create-Industrie."]
 	quest.7FD12B09A3C27A69.title: "Mechanische Presse"
 	reward.03767B5A61BC0509.title: "Baustil: Imperator Paul"
@@ -508,20 +618,74 @@
 	reward.7A09675FEBD7F25B.title: "Eid: Fremen"
 	reward.7A74E1CE1176EC1A.title: "Schwesternschaft der Bene Gesserit +10 (Ruf)"
 	reward.7B855EDD9415A4BE.title: "Haus Corrino +3 (Ruf)"
+	task.0181688380850174.title: "Die Stadt"
+	task.01D1186BE5B5D48B.title: "Die Streitmacht"
+	task.02C5A18C623168BC.title: "Die Maschinen"
+	task.03763D34AE6B9355.title: "Die Maschinen"
+	task.03B593B5CCE4A135.title: "Die Streitmacht"
+	task.0B18B844E35F98A7.title: "Die Maschinen"
+	task.0E2F2F6AC912B4F5.title: "Die Stadt"
+	task.0F3745C07AD48455.title: "Die Maschinen"
 	task.135CB4E0497BBBD8.title: "Sprich mit Staban Tuek"
 	task.14E998C2C7C4F3F2.title: "Pflanze einen Mesquitebaum und verteidige ihn"
 	task.168A0BF8D86057E7.title: "Sprich mit Graf Fenring auf Kaitain"
+	task.16A191442B6ED5D4.title: "Die Stadt"
+	task.16A657E83DB90662.title: "Die Maschinen"
+	task.19E7CD95E4517827.title: "Die Maschinen"
 	task.1A28C1E66CA56983.title: "Siege in der Arena"
+	task.1A6ED3F196FCB192.title: "Die Streitmacht"
+	task.1A99F8D98C1EDA8F.title: "Die Streitmacht"
+	task.1AAFCD890E4F637D.title: "Die Streitmacht"
 	task.1B0AE04D39B68525.title: "Finde Gurney Halleck bei den Schmugglern"
+	task.1CC08E9D6CD4C9AB.title: "Die Maschinen"
+	task.2210B1CB76BA409A.title: "Die Streitmacht"
+	task.23A9902DC96B3D2C.title: "Die Maschinen"
+	task.23C2B3707F5E3F23.title: "Die Maschinen"
+	task.2ECF793547098CA2.title: "Die Stadt"
+	task.2FE39CB071721BD9.title: "Die Stadt"
 	task.313E24E77CE092A0.title: "Öffne das Fremkit und überlebe die Nacht"
+	task.3293442B9FC422C8.title: "Die Maschinen"
+	task.3567710B951CDDF0.title: "Die Stadt"
+	task.36BA024DE73031F1.title: "Die Stadt"
+	task.36DF18A02DF891E0.title: "Die Streitmacht"
+	task.37E3E7A298BE1A26.title: "Die Maschinen"
+	task.38A7B530DCFEAFB8.title: "Die Stadt"
+	task.38D776E28E2C2BBB.title: "Die Streitmacht"
 	task.3AC52B1D6173F90E.title: "Reite einen Wurm 300 Blöcke weit"
+	task.3BD7FE7161E35BFB.title: "Die Maschinen"
 	task.4026D8CDC606367A.title: "Gewinne den Amtal gegen Jamis"
 	task.413E20204EF7D4A3.title: "Überlebe die Gewürzagonie"
+	task.41EE92BBA5D1BA3D.title: "Die Streitmacht"
+	task.42CDF0B3556B1505.title: "Die Streitmacht"
+	task.43C4C6B12A7FE898.title: "Die Stadt"
+	task.453BD4D48C502C95.title: "Die Maschinen"
+	task.477207055E37352C.title: "Die Maschinen"
 	task.4820D19430DB1FDA.title: "Sprich mit der Ehrwürdigen Mutter Mohiam"
+	task.4A84C3064D94413D.title: "Die Stadt"
+	task.4A9C8079265CB455.title: "Die Stadt"
 	task.4DEA36C96A7DA594.title: "Kaufe fünf Stimmen im Landsraad"
+	task.4E0165492B9479B4.title: "Die Stadt"
+	task.4E757DB600719214.title: "Die Maschinen"
+	task.5029F82A4EAA9F00.title: "Die Streitmacht"
+	task.50DF1E0B97C1234C.title: "Die Maschinen"
+	task.5806914A2D259AF5.title: "Die Stadt"
+	task.581EB529874F86BC.title: "Die Maschinen"
+	task.5A27D6C8A6A75541.title: "Die Streitmacht"
 	task.5B1D7E0A94C2F368.title: "Eine versiegelte Kiste liefern"
 	task.5C0E9A7714D2B863.title: "Wächter der tiefen Wüste"
+	task.5C2314E45B2F2067.title: "Die Stadt"
+	task.5EEFC9EDB160471E.title: "Die Streitmacht"
+	task.62D8C5F555D617F9.title: "Die Streitmacht"
+	task.64B85A10F0142924.title: "Die Maschinen"
+	task.651782A0BC946221.title: "Die Streitmacht"
+	task.6591D6592D248616.title: "Die Stadt"
 	task.67576F60144E963D.title: "Sprich mit dem Baron auf Giedi Prime"
 	task.6892E031233F9C8E.title: "Besiege Feyd-Rautha im Duell"
+	task.6BB9A4397F6B3C18.title: "Die Stadt"
+	task.70600D3880FCAF34.title: "Die Stadt"
+	task.727AB7A1FFA9DFF7.title: "Die Stadt"
+	task.72DFE95FFD11B6D5.title: "Die Streitmacht"
 	task.74A8D8C5E5097730.title: "Bring die verborgene Fracht zur Gilde"
+	task.7B6A7E5EBFD41368.title: "Die Streitmacht"
+	task.7C2C4B8CF4696B07.title: "Die Streitmacht"
 }
