@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Stillsuit Filters",
-  "Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice (/dune_suit)."
+  "Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice."
  ],
  "c01/desertplants": [
   "Holding the Sand",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "The Front",
-  "When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Type /dune_front to read the plan."
+  "When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Your counsellor (Z key) reads you the plan."
  ],
  "c08/envoys": [
   "Friends in the Desert",
@@ -732,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "First Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_atreides/war_trusted": [
   "A Trusted Hand",
@@ -744,7 +744,7 @@
  ],
  "cf_harkonnen/war_first": [
   "First Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_harkonnen/war_trusted": [
   "A Trusted Hand",
@@ -756,7 +756,7 @@
  ],
  "cf_fremen/war_first": [
   "First Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_fremen/war_trusted": [
   "A Trusted Hand",
@@ -768,7 +768,7 @@
  ],
  "cf_corrino/war_first": [
   "First Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_corrino/war_trusted": [
   "A Trusted Hand",
@@ -780,7 +780,7 @@
  ],
  "cf_smugglers/war_first": [
   "First Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_smugglers/war_trusted": [
   "A Trusted Hand",
@@ -792,7 +792,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "First Order",
-  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+  "Every day your House gives an order: supplies or a strike. Your counsellor (Z key) reads it to you. Carry out one."
  ],
  "cf_bene_gesserit/war_trusted": [
   "A Trusted Hand",
@@ -897,7 +897,7 @@
  ],
  "c045/arbiter": [
   "The Arbiter",
-  "Open the CHOAM counter (/dune_choam) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."
+  "Open the CHOAM counter with your counsellor (Z key) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."
  ],
  "c045/ixdamper": [
   "Ixian Damper",
@@ -905,7 +905,7 @@
  ],
  "c08/veteran": [
   "A Name Among the Men",
-  "Raise a squad (/dune_company) and lead it in a front battle to its end. What a man really does there can earn him a name. /dune_vet shows your named men: hear their stories and decide what becomes of them."
+  "Raise a squad and lead it in a front battle to its end. What a man really does there can earn him a name. Your counsellor (Z key) knows your named men: hear their stories and decide what becomes of them."
  ],
  "c08/seeker": [
   "Trace the Operator",

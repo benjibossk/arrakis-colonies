@@ -86,7 +86,8 @@ function boot(w, files, names) {
     frontActive: () => w.front || {}, battleMem: w.battle = w.battle || { run: null, muster: null }, DUEL_TYPE: 'minecolonies:camppirate',
     MusicColonies: { getInstance: () => ({ getColonyByPosFromWorld: () => w.colony || null }) }, poisonNow: () => w.time, warHouse: h => h,
     dvCount: count, dvTake: (p, id, n) => { if (count(p, id) < n) throw new Error('took too much ' + id); p.items[id] = count(p, id) - n },
-    dvButton: (k, color, value) => { TO(k); return { translate: k, color, clickEvent: { value } } }, dvTellraw: (sv, p, parts) => { command('tellraw ' + p.username + ' ' + JSON.stringify([''].concat(parts))) },
+    dvButton: (k, color, value) => { TO(k); return { translate: k, color, clickEvent: { value } } }, dvPick: (sv, p, choices) => choices.forEach(c => { if (typeof c[0] == 'string') TO(c[0]) }),
+    dvTellraw: (sv, p, parts) => { command('tellraw ' + p.username + ' ' + JSON.stringify([''].concat(parts))) },
     dvKeyOfDim: d => Object.keys(dims).find(k => dims[k] == String(d)) || null, dvName: k => text('voyage.dest.' + k), dvAtTerminal: (sv, p) => p.port ? Object.keys(dims).find(k => dims[k] == p.dim) : null,
     DV_PLANETS: Object.fromEntries(Object.entries(dims).map(([k, d]) => [k, { dim: d }]))
   })

@@ -92,7 +92,7 @@ A kit unfolds into a craft that flies or drives, then folds back: ornithopters, 
 
 ### War, trade and intrigue
 
-Six Houses fight for spice and planets. Each in-game day your House gives an order: obey it, or sell it to a rival (`/dune_war`). Around that war: the Emperor's tribute, CHOAM shares and Landsraad votes, kanly, ritual duels, poison and snoopers, smuggler contracts and the Truthsayer, officers taken alive and the arena of Giedi Prime. Spice prices follow the war, and a board shows who holds the six worlds. The quest book has 22 chapters and 186 quests, with a story for each House, in 11 languages.
+Six Houses fight for spice and planets. Each in-game day your House gives an order: obey it, or sell it to a rival. Around that war: the Emperor's tribute, CHOAM shares and Landsraad votes, kanly, ritual duels, poison and snoopers, smuggler contracts and the Truthsayer, officers taken alive and the arena of Giedi Prime. Spice prices follow the war, and a board shows who holds the six worlds. The quest book has 22 chapters and 186 quests, with a story for each House, in 11 languages.
 
 ![A raid on a colony, the CHOAM counter, the arena of Giedi Prime and the quest book with one story per House](docs/img/tour_war.jpg)
 

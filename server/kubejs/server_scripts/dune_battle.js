@@ -739,6 +739,7 @@ function battleCard(s, p) {
     if (picks.length) batonOpen(s, p, TO('battle.picks'), picks)
     dvTellraw(s, p, battleRow([dvButton('front.button.join', 'green', '/dune_battle join'), dvButton('battle.button.charge', 'gold', '/dune_battle charge'),
       dvButton('battle.button.hire', 'aqua', '/dune_battle hire')]))
+    if (!dvCount(p, 'dune:command_baton')) dvPick(s, p, [['front.button.baton', '/dune_battle baton']], 'gray')
     return
   }
   const d = battleChoose(s, p)

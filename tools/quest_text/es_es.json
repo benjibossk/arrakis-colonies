@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtros de destiltraje",
-  "Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de especia (/dune_suit)."
+  "Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de especia."
  ],
  "c01/desertplants": [
   "Sujetar la arena",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "El frente",
-  "Cuando una Casa prepara un ataque, un depósito espera en el desierto. Llénalo, aposta soldados con órdenes de leva, ataca y gana una batalla. Escribe /dune_front para leer el plan."
+  "Cuando una Casa prepara un ataque, un depósito espera en el desierto. Llénalo, aposta soldados con órdenes de leva, ataca y gana una batalla. Tu consejero (tecla Z) te lee el plan."
  ],
  "c08/envoys": [
   "Amigos en el desierto",
@@ -732,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "Primera orden",
-  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+  "Cada día tu Casa da una orden: suministros o un ataque. Tu consejero (tecla Z) te la lee. Cumple una."
  ],
  "cf_atreides/war_trusted": [
   "Mano derecha",
@@ -744,7 +744,7 @@
  ],
  "cf_harkonnen/war_first": [
   "Primera orden",
-  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+  "Cada día tu Casa da una orden: suministros o un ataque. Tu consejero (tecla Z) te la lee. Cumple una."
  ],
  "cf_harkonnen/war_trusted": [
   "Mano derecha",
@@ -756,7 +756,7 @@
  ],
  "cf_fremen/war_first": [
   "Primera orden",
-  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+  "Cada día tu Casa da una orden: suministros o un ataque. Tu consejero (tecla Z) te la lee. Cumple una."
  ],
  "cf_fremen/war_trusted": [
   "Mano derecha",
@@ -768,7 +768,7 @@
  ],
  "cf_corrino/war_first": [
   "Primera orden",
-  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+  "Cada día tu Casa da una orden: suministros o un ataque. Tu consejero (tecla Z) te la lee. Cumple una."
  ],
  "cf_corrino/war_trusted": [
   "Mano derecha",
@@ -780,7 +780,7 @@
  ],
  "cf_smugglers/war_first": [
   "Primera orden",
-  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+  "Cada día tu Casa da una orden: suministros o un ataque. Tu consejero (tecla Z) te la lee. Cumple una."
  ],
  "cf_smugglers/war_trusted": [
   "Mano derecha",
@@ -792,7 +792,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "Primera orden",
-  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+  "Cada día tu Casa da una orden: suministros o un ataque. Tu consejero (tecla Z) te la lee. Cumple una."
  ],
  "cf_bene_gesserit/war_trusted": [
   "Mano derecha",
@@ -897,7 +897,7 @@
  ],
  "c045/arbiter": [
   "El árbitro",
-  "Abrid el mostrador de la CHOAM (/dune_choam) y pulsad [Arbitraje]. Aceptad en arena abierta un caso entre dos Casas, leed el registro, examinad el terreno, preguntad a la gente y dictad sentencia. Un fallo acertado se paga, una vez por caso."
+  "Abrid con vuestro consejero (tecla Z) el mostrador de la CHOAM y pulsad [Arbitraje]. Aceptad en arena abierta un caso entre dos Casas, leed el registro, examinad el terreno, preguntad a la gente y dictad sentencia. Un fallo acertado se paga, una vez por caso."
  ],
  "c045/ixdamper": [
   "Amortiguador ixiano",
@@ -905,7 +905,7 @@
  ],
  "c08/veteran": [
   "Un nombre entre los hombres",
-  "Reclutad una escuadra (/dune_company) y dirigidla en una batalla del frente hasta el final. Lo que un hombre hace allí de verdad puede darle un nombre. /dune_vet muestra vuestros hombres: escuchad su historia y decidid qué será de ellos."
+  "Reclutad una escuadra y dirigidla en una batalla del frente hasta el final. Lo que un hombre hace allí de verdad puede darle un nombre. Vuestro consejero (tecla Z) conoce a vuestros hombres: escuchad su historia y decidid qué será de ellos."
  ],
  "c08/seeker": [
   "Rastrear al operador",

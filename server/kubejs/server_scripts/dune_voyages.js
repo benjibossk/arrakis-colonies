@@ -380,6 +380,12 @@ function dvButton(key, color, command) {
   o.clickEvent = { action: 'run_command', value: command }
   return o
 }
+// A row of choices: [[lang key without "dune." (or a text object), command], ...]. A card shows only what can be done now
+function dvPick(server, p, choices, color) {
+  const parts = []
+  choices.forEach(c => parts.push('  ', dvButton('csl.pick', color || 'aqua', c[1], typeof c[0] == 'string' ? TO(c[0]) : c[0])))
+  if (parts.length) dvTellraw(server, p, parts)
+}
 // News nobody asked for (the dawn of the war, the words at login) is read, never answered: a line with a button opens the
 // window of dune_ui in the middle of the game. While dvQuietly runs, the buttons are left out; the player finds them again
 // with the counsellor (dune_counsel.js).
@@ -550,6 +556,7 @@ function dvStartRescue(server, p) {
   if (dvInCombat(server, p)) { p.tell(TR('voyage.combat').color('red')); return }
   dvRescue[id] = 30
   p.tell(TR('voyage.rescue.start', 30).color('aqua'))
+  dvPick(server, p, [['csl.do.cancel', '/dune_voyage cancel']], 'gray')
 }
 
 function dvTickRescue(server) {
@@ -595,6 +602,7 @@ function dvStartHome(server, p) {
   if (p.isPassenger()) { p.tell(TR('voyage.riding').color('red')); return }
   dvHome[id] = { key: key, sec: 10 }
   p.tell(TR('voyage.home.start', dvName(key), 10).color('aqua'))
+  dvPick(p.server, p, [['csl.do.cancel', '/dune_voyage cancel']], 'gray')
 }
 function dvTickHome(server) {
   Object.keys(dvHome).forEach(id => {

@@ -515,7 +515,12 @@ function digAnswer(s, p, layer) {
 // ---------- status, recovery, operator ----------
 function digStatus(s, p) {
   let data = digLoad(s), run = data.run
-  if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); if (typeof dgwLoad == 'function' && !dgwLive(dgwLoad(s))) p.tell(TR('dgw.none').color('gray')); return }
+  if (!digLive(data)) {
+    p.tell(TR('dig.idle').color('gray'))
+    if (typeof dgwLoad == 'function' && !dgwLive(dgwLoad(s))) p.tell(TR('dgw.none').color('gray'))
+    if (String(p.level.dimension) == 'dune:arrakis') dvPick(s, p, [['csl.do.dig_start', '/dune_dig start']], 'green')
+    return
+  }
   p.tell(TR(dffKey(run.site, 'name')).color('gold'))
   if (run.phase == 'seek') p.tell(TR('dig.seeking').color('gray'))
   if (run.phase == 'clue') p.tell(digClueText(data))
@@ -531,6 +536,7 @@ function digStatus(s, p) {
     if (digRestored(run).length) digChoices(s, p)
   }
   dffStatus(s, p, data)
+  dvPick(s, p, [['csl.do.dig_tools', '/dune_dig recover']])
   dvTellraw(s, p, [dvButton('tr_dig.leave', 'dark_gray', '/dune_dig leave')])
 }
 // The brush, the props and a relic (three full sets a player for a dig, then the brush alone), for whoever lost them or joined late

@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtry filtrfraka",
-  "Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę (/dune_suit)."
+  "Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę."
  ],
  "c01/desertplants": [
   "Utrwalić piasek",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "Front",
-  "Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Wpisz /dune_front, aby przeczytać plan."
+  "Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Twój doradca (klawisz Z) odczyta ci plan."
  ],
  "c08/envoys": [
   "Przyjaciele na pustyni",
@@ -732,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "Pierwszy rozkaz",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_atreides/war_trusted": [
   "Prawa ręka",
@@ -744,7 +744,7 @@
  ],
  "cf_harkonnen/war_first": [
   "Pierwszy rozkaz",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_harkonnen/war_trusted": [
   "Prawa ręka",
@@ -756,7 +756,7 @@
  ],
  "cf_fremen/war_first": [
   "Pierwszy rozkaz",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_fremen/war_trusted": [
   "Prawa ręka",
@@ -768,7 +768,7 @@
  ],
  "cf_corrino/war_first": [
   "Pierwszy rozkaz",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_corrino/war_trusted": [
   "Prawa ręka",
@@ -780,7 +780,7 @@
  ],
  "cf_smugglers/war_first": [
   "Pierwszy rozkaz",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_smugglers/war_trusted": [
   "Prawa ręka",
@@ -792,7 +792,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "Pierwszy rozkaz",
-  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."
+  "Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Odczyta ci go twój doradca (klawisz Z). Wykonaj jeden."
  ],
  "cf_bene_gesserit/war_trusted": [
   "Prawa ręka",
@@ -897,7 +897,7 @@
  ],
  "c045/arbiter": [
   "Rozjemca",
-  "Otwórzcie kantor CHOAM (/dune_choam) i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."
+  "Otwórzcie u doradcy (klawisz Z) kantor CHOAM i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."
  ],
  "c045/ixdamper": [
   "Ixański tłumik",
@@ -905,7 +905,7 @@
  ],
  "c08/veteran": [
   "Imię wśród ludzi",
-  "Wystawcie drużynę (/dune_company) i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. /dune_vet pokazuje waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."
+  "Wystawcie drużynę i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. Wasz doradca (klawisz Z) zna waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."
  ],
  "c08/seeker": [
   "Wytropić operatora",

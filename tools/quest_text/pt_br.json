@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtros de trajestilador",
-  "Fabrique-os com fibras plásticas e carvão vegetal e use-os vestindo o traje completo. Um naib que confia em você pode ajustar o traje em troca de especiaria (/dune_suit)."
+  "Fabrique-os com fibras plásticas e carvão vegetal e use-os vestindo o traje completo. Um naib que confia em você pode ajustar o traje em troca de especiaria."
  ],
  "c01/desertplants": [
   "Segurar a areia",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "A frente",
-  "Quando uma Casa prepara um ataque, um depósito espera no deserto. Encha-o, posicione soldados com ordens de convocação, ataque e vença uma batalha. Digite /dune_front para ler o plano."
+  "Quando uma Casa prepara um ataque, um depósito espera no deserto. Encha-o, posicione soldados com ordens de convocação, ataque e vença uma batalha. Seu conselheiro (tecla Z) lê o plano para você."
  ],
  "c08/envoys": [
   "Amigos no deserto",
@@ -732,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "Primeira ordem",
-  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."
  ],
  "cf_atreides/war_trusted": [
   "Braço direito",
@@ -744,7 +744,7 @@
  ],
  "cf_harkonnen/war_first": [
   "Primeira ordem",
-  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."
  ],
  "cf_harkonnen/war_trusted": [
   "Braço direito",
@@ -756,7 +756,7 @@
  ],
  "cf_fremen/war_first": [
   "Primeira ordem",
-  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."
  ],
  "cf_fremen/war_trusted": [
   "Braço direito",
@@ -768,7 +768,7 @@
  ],
  "cf_corrino/war_first": [
   "Primeira ordem",
-  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."
  ],
  "cf_corrino/war_trusted": [
   "Braço direito",
@@ -780,7 +780,7 @@
  ],
  "cf_smugglers/war_first": [
   "Primeira ordem",
-  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."
  ],
  "cf_smugglers/war_trusted": [
   "Braço direito",
@@ -792,7 +792,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "Primeira ordem",
-  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."
  ],
  "cf_bene_gesserit/war_trusted": [
   "Braço direito",
@@ -897,7 +897,7 @@
  ],
  "c045/arbiter": [
   "O árbitro",
-  "Abram o balcão da CHOAM (/dune_choam) e apertem [Arbitragem]. Aceitem em areia aberta um caso entre duas Casas, leiam o registro, examinem o terreno, interroguem as pessoas e então julguem. Uma sentença correta é paga, uma vez por caso."
+  "Abram com seu conselheiro (tecla Z) o balcão da CHOAM e apertem [Arbitragem]. Aceitem em areia aberta um caso entre duas Casas, leiam o registro, examinem o terreno, interroguem as pessoas e então julguem. Uma sentença correta é paga, uma vez por caso."
  ],
  "c045/ixdamper": [
   "Abafador ixiano",
@@ -905,7 +905,7 @@
  ],
  "c08/veteran": [
   "Um nome entre os homens",
-  "Recrutem um esquadrão (/dune_company) e conduzam-no numa batalha do front até o fim. O que um homem faz ali de verdade pode lhe valer um nome. /dune_vet mostra os seus homens: ouçam a história deles e decidam o seu futuro."
+  "Recrutem um esquadrão e conduzam-no numa batalha do front até o fim. O que um homem faz ali de verdade pode lhe valer um nome. Seu conselheiro (tecla Z) conhece os seus homens: ouçam a história deles e decidam o seu futuro."
  ],
  "c08/seeker": [
   "Rastrear o operador",

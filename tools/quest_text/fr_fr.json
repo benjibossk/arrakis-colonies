@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtres de distille",
-  "Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre de l'épice (/dune_suit)."
+  "Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre de l'épice."
  ],
  "c01/desertplants": [
   "Fixer le sable",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "Le front",
-  "Quand une Maison prépare une attaque, un dépôt attend dans le désert. Remplissez-le, placez des soldats avec des ordres de levée, puis attaquez et gagnez une bataille. Tapez /dune_front pour lire le plan."
+  "Quand une Maison prépare une attaque, un dépôt attend dans le désert. Remplissez-le, placez des soldats avec des ordres de levée, puis attaquez et gagnez une bataille. Votre conseiller (touche Z) vous lit le plan."
  ],
  "c08/envoys": [
   "Des amis dans le désert",
@@ -732,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "Premier ordre",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_atreides/war_trusted": [
   "Bras droit",
@@ -744,7 +744,7 @@
  ],
  "cf_harkonnen/war_first": [
   "Premier ordre",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_harkonnen/war_trusted": [
   "Bras droit",
@@ -756,7 +756,7 @@
  ],
  "cf_fremen/war_first": [
   "Premier ordre",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_fremen/war_trusted": [
   "Bras droit",
@@ -768,7 +768,7 @@
  ],
  "cf_corrino/war_first": [
   "Premier ordre",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_corrino/war_trusted": [
   "Bras droit",
@@ -780,7 +780,7 @@
  ],
  "cf_smugglers/war_first": [
   "Premier ordre",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_smugglers/war_trusted": [
   "Bras droit",
@@ -792,7 +792,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "Premier ordre",
-  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Votre conseiller (touche Z) vous le lit. Accomplissez-en un."
  ],
  "cf_bene_gesserit/war_trusted": [
   "Bras droit",
@@ -897,7 +897,7 @@
  ],
  "c045/arbiter": [
   "L'arbitre",
-  "Ouvrez le comptoir de la CHOAM (/dune_choam) et appuyez sur [Arbitrage]. Prenez une affaire entre deux Maisons sur le sable libre, lisez le registre, observez le terrain, interrogez les gens, puis tranchez. Un jugement juste est payé, une fois par affaire."
+  "Ouvrez le comptoir de la CHOM par votre conseiller (touche Z) et appuyez sur [Arbitrage]. Prenez une affaire entre deux Maisons sur le sable libre, lisez le registre, observez le terrain, interrogez les gens, puis tranchez. Un jugement juste est payé, une fois par affaire."
  ],
  "c045/ixdamper": [
   "Amortisseur ixien",
@@ -905,7 +905,7 @@
  ],
  "c08/veteran": [
   "Un nom parmi les hommes",
-  "Levez une escouade (/dune_company) et menez-la dans une bataille du front jusqu'au bout. Ce qu'un homme y fait vraiment peut lui valoir un nom. /dune_vet montre vos hommes nommés : écoutez leur histoire et décidez de leur avenir."
+  "Levez une escouade et menez-la dans une bataille du front jusqu'au bout. Ce qu'un homme y fait vraiment peut lui valoir un nom. Votre conseiller (touche Z) connaît vos hommes nommés : écoutez leur histoire et décidez de leur avenir."
  ],
  "c08/seeker": [
   "Remonter à l'opérateur",

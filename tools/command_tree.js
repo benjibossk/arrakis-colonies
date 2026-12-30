@@ -8,7 +8,7 @@ class N{constructor(n,arg){this.n=n;this.arg=arg;this.k=[];this.op=false;this.x=
  then(c){this.k.push(c);return this} requires(fn){let r=true;try{r=!!fn({hasPermission:()=>false,player:null,source:deep(),isPlayer:()=>true,server:deep()})}catch(e){r='?'+e.message};if(r!==true)this.op=r===false?true:r;return this} executes(){this.x=true;return this} suggests(){return this} redirect(){return this}
  getName(){return this.n}}
 const cbs=[]
-const base={console:{info(){},log(){},error(){},warn(){}},ServerEvents:new Proxy({},{get:(t,k)=>k=='commandRegistry'?cb=>cbs.push([cur,cb]):()=>{}}),global:{}}
+const base={console:{info(){},log(){},error(){},warn(){}},ServerEvents:new Proxy({},{get:(t,k)=>k=='commandRegistry'?cb=>cbs.push([cur,cb]):()=>{}}),global:{dewHooks:{}}}
 const ctx=vm.createContext(new Proxy(base,{has:(t,k)=>true,get:(t,k)=>{if(k in t)return t[k];if(typeof k==='symbol')return undefined;if(k in globalThis)return globalThis[k];return t[k]=deep()},}))
 const dir=root+'/server_scripts/'
 let files=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).map(f=>{const t=fs.readFileSync(dir+f,'utf8');const m=t.match(/^\/\/\s*priority:\s*(-?\d+)/m);return{f,t,p:m?+m[1]:0}}).sort((a,b)=>b.p-a.p||(a.f<b.f?-1:1))

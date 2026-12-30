@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtri per tuta distillante",
-  "Costruiscili con fibre plastiche e carbonella, poi usali indossando la tuta completa. Un naib che si fida di te può adattarti la tuta in cambio di spezia (/dune_suit)."
+  "Costruiscili con fibre plastiche e carbonella, poi usali indossando la tuta completa. Un naib che si fida di te può adattarti la tuta in cambio di spezia."
  ],
  "c01/desertplants": [
   "Fermare la sabbia",
@@ -573,7 +573,7 @@
  ],
  "c08/front": [
   "Il fronte",
-  "Quando una Casa prepara un attacco, un deposito attende nel deserto. Riempilo, schiera soldati con gli ordini di leva, poi attacca e vinci una battaglia. Scrivi /dune_front per leggere il piano."
+  "Quando una Casa prepara un attacco, un deposito attende nel deserto. Riempilo, schiera soldati con gli ordini di leva, poi attacca e vinci una battaglia. Il tuo consigliere (tasto Z) ti legge il piano."
  ],
  "c08/envoys": [
   "Amici nel deserto",
@@ -732,7 +732,7 @@
  ],
  "cf_atreides/war_first": [
   "Primo ordine",
-  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Il tuo consigliere (tasto Z) te lo legge. Eseguine uno."
  ],
  "cf_atreides/war_trusted": [
   "Braccio destro",
@@ -744,7 +744,7 @@
  ],
  "cf_harkonnen/war_first": [
   "Primo ordine",
-  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Il tuo consigliere (tasto Z) te lo legge. Eseguine uno."
  ],
  "cf_harkonnen/war_trusted": [
   "Braccio destro",
@@ -756,7 +756,7 @@
  ],
  "cf_fremen/war_first": [
   "Primo ordine",
-  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Il tuo consigliere (tasto Z) te lo legge. Eseguine uno."
  ],
  "cf_fremen/war_trusted": [
   "Braccio destro",
@@ -768,7 +768,7 @@
  ],
  "cf_corrino/war_first": [
   "Primo ordine",
-  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Il tuo consigliere (tasto Z) te lo legge. Eseguine uno."
  ],
  "cf_corrino/war_trusted": [
   "Braccio destro",
@@ -780,7 +780,7 @@
  ],
  "cf_smugglers/war_first": [
   "Primo ordine",
-  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Il tuo consigliere (tasto Z) te lo legge. Eseguine uno."
  ],
  "cf_smugglers/war_trusted": [
   "Braccio destro",
@@ -792,7 +792,7 @@
  ],
  "cf_bene_gesserit/war_first": [
   "Primo ordine",
-  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Il tuo consigliere (tasto Z) te lo legge. Eseguine uno."
  ],
  "cf_bene_gesserit/war_trusted": [
   "Braccio destro",
@@ -897,7 +897,7 @@
  ],
  "c045/arbiter": [
   "L'arbitro",
-  "Aprite il banco della CHOAM (/dune_choam) e premete [Arbitrato]. Prendete sulla sabbia aperta un caso tra due Casate, leggete il registro, studiate il terreno, interrogate la gente e poi giudicate. Un giudizio giusto è pagato, una volta per caso."
+  "Aprite dal vostro consigliere (tasto Z) il banco della CHOAM e premete [Arbitrato]. Prendete sulla sabbia aperta un caso tra due Casate, leggete il registro, studiate il terreno, interrogate la gente e poi giudicate. Un giudizio giusto è pagato, una volta per caso."
  ],
  "c045/ixdamper": [
   "Smorzatore ixiano",
@@ -905,7 +905,7 @@
  ],
  "c08/veteran": [
   "Un nome tra gli uomini",
-  "Arruolate una squadra (/dune_company) e guidatela in una battaglia al fronte fino in fondo. Ciò che un uomo fa davvero laggiù può valergli un nome. /dune_vet mostra i vostri uomini: ascoltate le loro storie e decidete il loro futuro."
+  "Arruolate una squadra e guidatela in una battaglia al fronte fino in fondo. Ciò che un uomo fa davvero laggiù può valergli un nome. Il vostro consigliere (tasto Z) conosce i vostri uomini: ascoltate le loro storie e decidete il loro futuro."
  ],
  "c08/seeker": [
   "Risalire all'operatore",

@@ -211,9 +211,11 @@ function sgwRosterTell(st, p) {
   else p.tell(TR('sgf.clue.from.unknown').color('gray'))
   if (st.searched) p.tell(TR('sgf.clue.kit', TR('sgf.kit.' + bad.kit)).color('yellow'))
   else p.tell(TR('sgf.clue.kit.unknown').color('gray'))
+  dvPick(p.server, p, [['csl.do.guard_search', '/dune_siege search']])
   st.posts.forEach(q => {
     let man = sgwMan(st, q[4]), seen = (st.seenKit || []).indexOf(q[4]) >= 0
     p.tell(TR('sgf.roster.man', q[4], TR('sgf.watch.' + man.watch), TR('sgf.from.' + man.from), seen ? TR('sgf.kit.' + man.kit) : '?').color('gray'))
+    dvPick(p.server, p, [[TO('csl.do.guard_accuse', q[4]), '/dune_siege accuse ' + q[4]]], 'red')
   })
   return true
 }
