@@ -71,7 +71,7 @@ function priRescueStep(rescue, present, guards) {
   return rescue.idle >= PRI_RULES.lapse ? 'lapsed' : ''
 }
 // interior of the two cells and of the loose stone, from the corner of the floor
-const PRI_CELL = { min: [1, 1, 1], max: [5, 4, 4], stand: [2.5, 1, 2.5], stone: [1, 1, 0], out: [5.5, 9.5] }
+const PRI_CELL = { min: [1, 1, 1], max: [5, 4, 4], stand: [2.5, 1, 2.5], stone: [1, 1, 0], bars: 5, out: [5.5, 9.5] }
 function priInCell(cell, x, y, z) {
   const a = [x - cell.x, y - cell.y, z - cell.z]
   return a.every((v, i) => v >= PRI_CELL.min[i] - 0.05 && v < PRI_CELL.max[i] + 0.05)

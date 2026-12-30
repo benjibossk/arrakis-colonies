@@ -114,7 +114,7 @@ function priBuild(s, c) {
   fill(0, 1, 0, 10, 3, 7, wall)
   fill(1, 1, 1, 9, 3, 6, 'minecraft:air')
   fill(0, 4, 0, 10, 4, 7, 'minecraft:polished_blackstone_slab')
-  fill(5, 1, 1, 5, 3, 3, 'minecraft:iron_bars[north=true,south=true]')
+  fill(PRI_CELL.bars, 1, 1, PRI_CELL.bars, 3, 3, 'minecraft:iron_bars[north=true,south=true]')
   fill(1, 1, 4, 9, 3, 4, 'minecraft:iron_bars[east=true,west=true]')
   fill(5, 1, 7, 5, 2, 7, 'minecraft:air')
   fill(0, 1, 8, 10, 4, 9, 'minecraft:air')
@@ -385,6 +385,23 @@ ServerEvents.loaded(e => {
   if (st.cell) priUnload(s, st.cell)
 })
 
+function priPlan(s, p, rec) {
+  rec.told = true
+  priSave(s)
+  priSay(p, 'fremen', TR('pri.fremen.plan', PRI_RULES.near))
+}
+
+// the bars between the two cells stop the click meant for the Fremen: a prisoner who touches them talks through them
+BlockEvents.rightClicked('minecraft:iron_bars', e => {
+  const p = e.player
+  if (!p || String(e.hand) !== 'MAIN_HAND' || !priHeld(p)) return
+  const s = e.server, st = priState(s), rec = st.held[frontId(p)], c = st.cell, b = e.block
+  if (!rec || !c || String(b.level.dimension) != 'dune:arrakis') return
+  if (b.x != c.x + PRI_CELL.bars || b.z < c.z + 1 || b.z > c.z + 3 || b.y < c.y + 1 || b.y > c.y + 3) return
+  priPlan(s, p, rec)
+  e.cancel()
+})
+
 ItemEvents.entityInteracted(e => {
   const t = e.target
   if (String(t.type) !== 'easy_npc:humanoid' || !t.tags.contains('dune_pri_npc')) return
@@ -392,11 +409,7 @@ ItemEvents.entityInteracted(e => {
     let p = e.player, s = e.server, rec = priState(s).held[frontId(p)]
     if (t.tags.contains('dune_pri_fremen')) {
       if (!rec) priSay(p, 'fremen', TR('pri.fremen.outsider'))
-      else {
-        rec.told = true
-        priSave(s)
-        priSay(p, 'fremen', TR('pri.fremen.plan', PRI_RULES.near))
-      }
+      else priPlan(s, p, rec)
     } else if (rec) priSay(p, 'jailer', TR('pri.jailer.held'))
     else priRescueStart(s, p)
   }
