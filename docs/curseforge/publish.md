@@ -88,5 +88,5 @@ To know before the upload: the original repository holds the full GPL-3.0 text, 
 1. Page: `summary.txt`, `description.md`, `logo.png`; licence GNU GPL v3; source and issues links. Replace any older Discord link still on the page with the one in `description.md`.
 2. Gallery: `banner.png` and in-game screenshots (`screenshots.md`).
 3. File: the app export, Beta, 1.21.1, NeoForge, changelog `changelogs/modpack-0.1.0.md`.
-4. On that file, "Upload Additional File": `arrakis-colonies-0.1.0-server.zip` from step 4. Its installer downloads mods itself; if moderation objects, publish without it and attach it to a GitHub release.
+4. On that file, "Upload Additional File": `arrakis-colonies-0.1.0-server.zip` from step 4 (upload tool: `--parent <file id>`). Its installer downloads mods itself; if moderation objects, publish without it and attach it to a GitHub release.
 5. After approval: install from the CurseForge App on a clean machine, then announce.

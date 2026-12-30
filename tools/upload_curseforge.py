@@ -66,6 +66,8 @@ def main():
     parser.add_argument("--version-id", action="append", type=int, default=[],
                         help="game version id, when a name matches several (repeatable, replaces the lookup)")
     parser.add_argument("--pack", action="store_true", help="the file is a modpack: no client/server environment")
+    parser.add_argument("--parent", type=int, metavar="FILE_ID",
+                        help="attach to an existing file (server pack); CurseForge takes the versions from that file")
     parser.add_argument("--token-file", type=Path)
     parser.add_argument("--send", action="store_true")
     args = parser.parse_args()
@@ -79,17 +81,21 @@ def main():
         relations.append({"slug": slug, "type": kind})
     key = token(args.token_file)
     ids = args.version_id
-    if not ids:
+    if args.parent and (ids or relations):
+        sys.exit("--parent goes without --version-id and --relation")
+    if not ids and not args.parent:
         found = game_versions(key, WANTED if args.pack else WANTED | ENVIRONMENT)
         doubtful = {name: v for name, v in found.items() if len(v) > 1}
         if doubtful:
             sys.exit(f"several ids for one name, choose with --version-id: {found}")
         ids = [v[0] for v in found.values()]
     metadata = {"changelog": args.changelog.read_text(encoding="utf-8"), "changelogType": "markdown",
-                "displayName": args.name, "gameVersions": ids, "releaseType": args.release}
+                "displayName": args.name, "releaseType": args.release}
+    metadata |= {"parentFileID": args.parent} if args.parent else {"gameVersions": ids}
     if relations:
         metadata["relations"] = {"projects": relations}
-    print(f"project {args.project}: {args.file.name}, {len(payload) / 1e6:.1f} MB, {args.release}, versions {ids}")
+    print(f"project {args.project}: {args.file.name}, {len(payload) / 1e6:.1f} MB, {args.release}, "
+          + (f"additional file of {args.parent}" if args.parent else f"versions {ids}"))
     if not args.send:
         print("checked only, nothing sent (add --send)")
         return
