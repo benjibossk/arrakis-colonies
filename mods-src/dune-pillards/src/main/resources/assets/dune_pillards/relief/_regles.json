@@ -61,7 +61,8 @@
    "citizen": "hk_civil",
    "settler": "hk_civil",
    "guardsoldat": "barbarian",
-   "guardcapitaine": "chiefbarbarian"
+   "guardcapitaine": "chiefbarbarian",
+   "bruleur": "flm_bruleur"
   },
   "atreides": {
    "defaut": "at_civil",

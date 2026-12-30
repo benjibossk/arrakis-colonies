@@ -102,6 +102,7 @@ function ambSection(s, a, ix, i, cart) {
     let ok = fieldSummon(s, ix, 'amb-' + part, troops[n % troops.length], 'theirs', at, at, 'escort', cart ? fieldUuid(cart) : '')
     if (!ok) break
   }
+  if (typeof flmArm == 'function') flmArm(s, a, g.theirs)   // dune_flm.js: one of them takes the flamethrower
 }
 function ambAllyShow(s, a, ix) {
   let p = ambOwner(s, a)

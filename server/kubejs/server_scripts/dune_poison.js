@@ -109,6 +109,7 @@ function poisonShop(s, p, who) {
   sietchSays(p, who, TR('poison.shop'))
   Object.keys(POISON.price).forEach(id => dvTellraw(s, p, [dvButton('poison.buy', 'gold', '/dune_poison buy ' + id, { translate: 'item.dune.' + id }, String(POISON.price[id]))]))
   if (typeof hnaShop == 'function') hnaShop(s, p)   // dune_handarms.js
+  if (typeof flmShop == 'function') flmShop(s, p)   // dune_flm.js
   const mark = String(p.persistentData.getString('poison_mark'))
   if (mark) p.tell(TR('poison.contract_open', TR('faction.' + mark)).color('gray'))
   else if (p.persistentData.getInt('poison_day') != poisonDay(s)) dvTellraw(s, p, [dvButton('poison.contract', 'red', '/dune_poison contract', String(POISON.pay))])
