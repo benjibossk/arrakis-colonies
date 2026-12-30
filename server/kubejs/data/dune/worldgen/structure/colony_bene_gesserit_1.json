@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:jigsaw",
+ "biomes": "#dune:has_structure/wallach_village",
+ "step": "surface_structures",
+ "spawn_overrides": {
+  "monster": {
+   "bounding_box": "full",
+   "spawns": []
+  }
+ },
+ "terrain_adaptation": "beard_thin",
+ "start_pool": "dune:colony/bene_gesserit/start_1",
+ "size": 6,
+ "start_height": {
+  "absolute": 0
+ },
+ "project_start_to_heightmap": "WORLD_SURFACE_WG",
+ "max_distance_from_center": 100,
+ "dimension_padding": {
+  "bottom": 0,
+  "top": 120
+ },
+ "use_expansion_hack": false
+}

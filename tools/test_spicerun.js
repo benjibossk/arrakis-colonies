@@ -348,7 +348,7 @@ function world(opt) {
     console, TR: (k, ...a) => msg(k, a), TO: (k, ...a) => ({ k: k, a: a }), frontId: p => p.id,
     frontOnline: (s, id) => w.online.filter(p => p.id == id)[0], joueurs: () => w.online, stormPlayers: () => w.online,
     planParty: id => w.opt.noTeams ? null : w.teams[id], getFaction: p => p.house,
-    dvTellraw: (s, p, line) => p.said.push({ k: line[0].k, a: line[0].a, buttons: line.filter(x => x.clickEvent).map(x => x.clickEvent.value) }),
+    dvPick: (s, p, choices) => p.said.push({ k: 'pick', a: [], buttons: choices.map(c => c[1]) }), dvTellraw: (s, p, line) => p.said.push({ k: line[0].k, a: line[0].a, buttons: line.filter(x => x.clickEvent).map(x => x.clickEvent.value) }),
     dvButton: (key, color, cmd) => ({ k: key, clickEvent: { value: cmd } }), dvCount: () => 1000, dvTake: none,
     DV_MONEY: { solari: 'solari', spice: 'spice' }, fieldGive: (s, id, item, n) => w.stored.paid = (w.stored.paid || []).concat([[id, item, n]]),
     DEEP_MARGIN: 12, DEEP_STEPS: { seek: () => false }, deepBox: () => ({ w: 50, l: 76, h: 30 }), deepForce: none,
@@ -585,7 +585,7 @@ function flight(opt, end) {
   const told = []
   const c3 = vm.createContext({
     console, TR: (key, ...a) => { const o = { key, a, color: () => o }; return o }, TO: (key, ...a) => ({ key, a }),
-    frontId: p => p.id, campNow: () => 0, dvTellraw: (s, p, parts) => told.push(parts.find(x => x.key && !/btn_/.test(x.key))),
+    frontId: p => p.id, campNow: () => 0, dvPick: () => {}, dvTellraw: (s, p, parts) => told.push(parts.find(x => x.key && !/btn_/.test(x.key))),
     dvButton: key => ({ key }), directionKey: () => 'dir.5', EntityEvents: { death: () => {} },
     BlockEvents: { broken: () => {}, placed: () => {}, rightClicked: () => {} }, ServerEvents: { tick: () => {}, commandRegistry: () => {} }
   })

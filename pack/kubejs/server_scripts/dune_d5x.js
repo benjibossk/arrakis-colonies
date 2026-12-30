@@ -172,6 +172,7 @@ function d5xCard(s, p) {
   p.tell(TR('d5x.title').color('gold'))
   if (!d5xRead(s).open) { p.tell(TR('d5x.closed').color('gray')); return }
   p.tell(TR(d5xDrunk(s) ? 'd5x.ready' : 'd5x.need_water').color('gray'))
+  if (d5xDrunk(s)) dvPick(s, p, [['csl.do.mission', '/dune_mission']], 'gold')
 }
 
 ServerEvents.commandRegistry(e => {
@@ -188,6 +189,7 @@ ServerEvents.commandRegistry(e => {
     x[key] = value
     if (key == 'evenings' && !value) x.evening = null
     d5xWrite(s, x)
+    lotsSay(s, key == 'open' ? 'dfive' : 'evening')   // dune_lots.js: chosen by hand
     p.tell(TR(say).color('yellow'))
   }))
   e.register(C.literal('dune_dfive').executes(later((s, p) => d5xCard(s, p)))

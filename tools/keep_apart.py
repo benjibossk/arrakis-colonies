@@ -87,7 +87,7 @@ def plan():
         name = k.split(':')[1]; b = box.get(k, [0] * 4)
         if name in FINDS: return 4, FINDS.index(name), k
         if not p.get('type', '').startswith('dune_creatures:clear_of'): return 0, -(b[2] - b[0]) * (b[3] - b[1]), k
-        return (1, 0, k) if b[2] - b[0] > 150 and name == 'fremen_village' else (2, -p['spacing'], k)
+        return (1, 0, k) if name == 'fremen_village' else (2, -p['spacing'], k)
     left = {k: {o for o in v if o in asks} for k, v in asks.items()}; heap = [rank(k) for k, v in left.items() if not v]; heapq.heapify(heap); order = []
     while heap:
         k = heapq.heappop(heap)[2]; order.append(k)

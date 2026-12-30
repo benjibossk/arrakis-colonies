@@ -263,6 +263,7 @@ function enfOffer(s, p) {
   const pad = enfPad(s)
   if (pad && !enfOnPad(p, pad, 32) && !(enfRun && enfRun.members[dvId(p)])) { p.tell(TR('enfeil.call.pad', pad.x, pad.y, pad.z).color('yellow')); return }
   dvTellraw(s, p, [enfRun ? dvButton('enfeil.join.button', 'gold', '/dune_enfeil join') : dvButton('enfeil.call.button', 'gold', '/dune_enfeil call')])
+  if (enfRun && enfRun.members[dvId(p)]) dvPick(s, p, [['csl.do.leave', '/dune_enfeil leave']], 'gray')
 }
 function enfCall(s, p) {
   const no = key => p.tell(TR(key).color('red'))
@@ -295,6 +296,7 @@ function enfJoin(s, p) {
   if (!enfNear(s, p, !!run.members[dvId(p)])) { enfAway(s, p); return }
   run.members[dvId(p)] = String(p.username)
   enfSay(s, run, TR('enfeil.joined', p.username).color('green'))
+  dvPick(s, p, [['csl.do.leave', '/dune_enfeil leave']], 'gray')
   if (run.step == 1) enfHold(s, p, run)
   else if (run.step > 1) { graceful(s, p); p.persistentData.putBoolean('enf_in', true); enfMove(s, p, enfReturn(run), enfYaw(run.f)) }
 }

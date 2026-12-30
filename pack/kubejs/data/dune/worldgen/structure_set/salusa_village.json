@@ -1,0 +1,48 @@
+{
+ "structures": [
+  {
+   "structure": "dune:colony_salusa_1",
+   "weight": 5
+  },
+  {
+   "structure": "dune:colony_salusa_2",
+   "weight": 4
+  },
+  {
+   "structure": "dune:colony_salusa_3",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 30,
+  "separation": 11,
+  "salt": 51193,
+  "clear_of": [
+   {
+    "set": "dune:salusa_sites",
+    "chunks": 8
+   }
+  ],
+  "ground": {
+   "radius": 40,
+   "max_rise": 16,
+   "min_y": 57,
+   "footprint": {
+    "width": 17,
+    "depth": 17,
+    "x1": -53,
+    "z1": -18,
+    "x2": 62,
+    "z2": 43
+   }
+  },
+  "apart": {
+   "area": [-53, -18, 62, 43],
+   "from": [
+    { "set": "dune:salusa_sites", "chunks": 1, "box": [0, 0, 64, 56] },
+    { "set": "dune:salusa_workshop", "chunks": 1, "box": [0, 0, 24, 17] }
+   ]
+  }
+ }
+}

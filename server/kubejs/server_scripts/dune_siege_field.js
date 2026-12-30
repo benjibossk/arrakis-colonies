@@ -161,7 +161,7 @@ function sgeStore(s, p, k) {
   if (sgeInHeart(x, z) || !sgeStand(sgeMap(sgeMem.ground.low, sgeWalls(st)), sgeAt(x, z), y)) return sgeNo(p, 'store')
   st.stores[k] = [x, y, z]
   sgePut(s)
-  p.tell(TR('sge.store.set', TR('sge.store.' + SGE_STORES[k])).color('green'))
+  p.tell((st.bait ? TR('prv.moved') : TR('sge.store.set', TR('sge.store.' + SGE_STORES[k]))).color('green'))
   return true
 }
 
@@ -170,7 +170,7 @@ function sgeFacts(st, p) {
   const secret = st.secret, along = SGE_SIDES[st.side][0] ? [0, 2] : [3, 1]
   sgeKinds(st.doctrine).forEach(d => {
     let arg = ''
-    if (d == 'mass') arg = sgeHost(sgeCount(frontScale(1).waves, FRONT_DIFFICULTY[difficultyName(p.server)]))
+    if (d == 'mass') arg = sgeMen(sgeCount(frontScale(1).waves, FRONT_DIFFICULTY[difficultyName(p.server)]), sgePast(p.server)[st.owner])
     else if (d == 'sappers') arg = secret.charges
     else if (d == 'guns') arg = secret.lane ? sgeDir(along[secret.lane < 0 ? 0 : 1]) : TR('sge.middle')
     else if (d == 'knives') arg = sgeDir(secret.knife)

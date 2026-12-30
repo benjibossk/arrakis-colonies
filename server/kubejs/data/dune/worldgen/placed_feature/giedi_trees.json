@@ -21,6 +21,25 @@
       "heightmap": "MOTION_BLOCKING"
     },
     {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "minecraft:smooth_basalt",
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:tuff",
+          "minecraft:deepslate",
+          "minecraft:stone",
+          "minecraft:gravel",
+          "minecraft:coarse_dirt",
+          "minecraft:black_concrete_powder",
+          "minecraft:gray_concrete_powder"
+        ],
+        "offset": [0, -1, 0]
+      }
+    },
+    {
       "type": "minecraft:biome"
     }
   ]

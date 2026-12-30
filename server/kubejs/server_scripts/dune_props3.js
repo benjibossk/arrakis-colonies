@@ -97,7 +97,10 @@ function p3Lesson(p, m) {
   p.potionEffects.add('minecraft:strength', ticks, 0)
   p.potionEffects.add('minecraft:speed', ticks, 0)
   sietchSays(p, m.who, TR('props3.arms.tip' + ((n - 1) % P3.tips + 1)))
-  if (open && !guards) sietchSays(p, m.who, TR('props3.arms.ladder'))
+  if (open && !guards) {
+    sietchSays(p, m.who, TR('props3.arms.ladder'))
+    dvPick(s, p, [['csl.do.blade', '/dune_blade']], 'gold')
+  }
   if (n < P3.lessons) p.tell(TR('props3.arms.count', String(n), String(P3.lessons)).color('gray'))
   if (n >= P3.lessons && !p.persistentData.getBoolean('p3_dress')) {
     p.persistentData.putBoolean('p3_dress', true)

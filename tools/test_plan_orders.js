@@ -20,6 +20,7 @@ function start(seed) {
   const w = makeWorld(seed), t = { w, rows: [] }
   w.view = 400
   t.api = boot(w, FILES, NAMES, {
+    dvPick: (s, p, choices) => { if (choices.length) t.rows.push({ p, parts: choices.map(c => ({ key: c[0], command: c[1] })) }) },
     dvTellraw: (s, p, parts) => t.rows.push({ p, parts }),
     dvButton: (key, color, command) => ({ key, command }),
     getFaction: p => p.house, yawOf: p => p.yaw || 0, CampHeightmap: { MOTION_BLOCKING_NO_LEAVES: 1 }

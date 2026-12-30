@@ -69,17 +69,27 @@ function townRank(s, st) {
     if ((t.officer || '') == id) return
     const col = townCol(s, h, t)
     if (!col) return
-    const perm = col.getPermissions(), level = s.getLevel(VIL_HOUSES[h].dim), UUID = Java.loadClass('java.util.UUID')
-    if (t.officer) perm.setPlayerRank(UUID.fromString(t.officer), perm.getRankNeutral(), level)
-    if (id) {
-      let who = UUID.fromString(id)
-      if (perm.getPlayers().containsKey(who)) perm.setPlayerRank(who, perm.getRankOfficer(), level)
-      else perm['addPlayer(java.util.UUID,java.lang.String,com.minecolonies.api.colony.permissions.Rank)'](who, v.name || id, perm.getRankOfficer())
-    }
+    townOfficer(col, s.getLevel(VIL_HOUSES[h].dim), t.officer || '', id, v)
     t.officer = id
     changed = true
   })
   if (changed) townSave(s, all)
+}
+
+// old, id: who was and who becomes the officer of this colony, '' for nobody
+function townOfficer(col, level, old, id, v) {
+  const perm = col.getPermissions(), UUID = Java.loadClass('java.util.UUID')
+  if (old) perm.setPlayerRank(UUID.fromString(old), perm.getRankNeutral(), level)
+  if (!id) return
+  const who = UUID.fromString(id)
+  if (perm.getPlayers().containsKey(who)) perm.setPlayerRank(who, perm.getRankOfficer(), level)
+  else perm['addPlayer(java.util.UUID,java.lang.String,com.minecolonies.api.colony.permissions.Rank)'](who, v.name || id, perm.getRankOfficer())
+}
+function townGuard(perm) {
+  // an officer builds and gives work, but does not take down the huts of the House
+  perm.setPermission(perm.getRankOfficer(), Java.loadClass('com.minecolonies.api.colony.permissions.Action').BREAK_HUTS, false)
+  // a "colony manager" may type /minecolonies colony setowner, setabandoned and citizens kill: without this the chief takes the colony
+  perm.getRankOfficer().setColonyManager(false)
 }
 
 function townPlan(level, law, e) {
@@ -124,10 +134,7 @@ function townColony(s, h, c) {
   col.setName(vilSietch(v))
   const perm = col.getPermissions()
   perm.addPlayer(Java.loadClass('java.util.UUID').fromString(law.owner), law.name, perm.getRankOwner())
-  // an officer builds and gives work, but does not take down the huts of the House
-  perm.setPermission(perm.getRankOfficer(), Java.loadClass('com.minecolonies.api.colony.permissions.Action').BREAK_HUTS, false)
-  // a "colony manager" may type /minecolonies colony setowner, setabandoned and citizens kill: without this the chief takes the colony
-  perm.getRankOfficer().setColonyManager(false)
+  townGuard(perm)
   Java.loadClass('com.minecolonies.core.util.ChunkDataHelper').claimColonyChunks(level, true, col, col.getCenter())
   col.getRaiderManager().setCanHaveRaiderEvents(false)   // one guard: a raid would empty the town
   law.huts.forEach((e, i) => townHut(level, col, law, c, e, plans[i]))
