@@ -104,12 +104,12 @@ function errSpot(level, from, min, max) {
   }
   return null
 }
-const ERR_LOOKS = { fremen: 'dune:fremen/citizen', village: 'dune:fremen/citizen', fisher: 'dune:atreides/fisherman',
-  worker: 'dune:harkonnen/mechanist', city: 'dune:fremen/citizen', port: 'dune:contrebande/citizen' }
+const ERR_LOOKS = { fremen: 'fremen/citizen', village: 'fremen/citizen', fisher: 'atreides/fisherman',
+  worker: 'harkonnen/mechanist', city: 'fremen/citizen', port: 'contrebande/citizen' }
 // the one who is looked for or walked home: dressed like the people of the place
 function errPerson(s, dim, at, req, kind, code) {
   s.runCommandSilent(`execute in ${dim} run summon minecraft:villager ${at.x + 0.5} ${at.y} ${at.z + 0.5} ` +
-    `{CustomName:'{"translate":"dune.dmd.who.${req.id}","insertion":"${ERR_LOOKS[kind]}"}',Tags:["dune_err","dune_err_${code}"],` +
+    `{CustomName:'{"translate":"dune.dmd.who.${req.id}","insertion":"dune:${ERR_LOOKS[kind]}"}',Tags:["dune_err","dune_err_${code}"],` +
     `PersistenceRequired:1b,Invulnerable:1b,${req.fam == 'find' ? 'NoAI:1b,' : ''}` +
     'VillagerData:{profession:"minecraft:nitwit",type:"minecraft:plains",level:1}}')
 }

@@ -21706,7 +21706,7 @@ hash = "fd82122eb17cf14ec9a1ae4ae5d6dfc5b6cd7b4f04479e0ec1a4487009e8a3ce"
 
 [[files]]
 file = "kubejs/server_scripts/dune_errands.js"
-hash = "c6bbec300d14ecc746367a29b2e7c7b1a87ff0160548b8fe41a6a3c0747bdf98"
+hash = "1959ad1cddae5621ec4473693c4ec2b6a7d633542948319b678ba802e1a30655"
 
 [[files]]
 file = "kubejs/server_scripts/dune_errands_engine.js"
