@@ -31,3 +31,7 @@ Refused before: bladed roofs on four slopes (pagoda), finned spires (gothic ruin
 5. In game: pick the style in the build tool, place one hut, let a builder finish a level.
 
 For several Houses at once: one agent and one worktree per House, no game started by them.
+
+## Seat of the chief
+Each style has one hall in three sizes where the chief of a village sits, with a clear duel floor of 13 x 13: `tools/colony_seats.py` (masses, rooms, checks) and one `tools/seat_*.py` per House.
+`python -X utf8 tools/colony_seats.py <blueprints folder> server/kubejs/data/dune/structure <style>` writes the plans and the world structures; `- - --points` prints the places of the chief, the guards and the folk.
