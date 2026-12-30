@@ -560,7 +560,7 @@ One tester has tried all three in game, and two players the Polar Cap; not every
 
 | | Funeral Plain | Southern Ergs | Polar Cap |
 | --- | --- | --- | --- |
-| The rule | Both sides harvest; what shakes the sand calls the worm (crawler, blows, shield, thumper) | No wheels hold; the storm keeps its hour | Esmar Tuek's ice pumps must not be broken |
+| The rule | Both sides harvest; what shakes the sand calls the worm (crawler, blows, shield, thumper) | No wheels hold; the storm keeps its hour | Staban Tuek's ice pumps must not be broken |
 | Plans | The harvest / their crews / the ground | Before / inside / after the storm | Treat with Tuek / draw the guard out / shut the valves |
 | Hidden fact | Drum sand under ours / a fast carryall / theirs on rock | The storm runs early / a great storm / they dig in | Debt inside the ring / a wary guard / charges |
 | What prepares it | Iron sheets, water or muster orders; thumpers | Come by ornithopter or worm, or pay a rider | Solari, muster orders or iron sheets |

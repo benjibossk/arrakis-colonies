@@ -1,5 +1,5 @@
 // priority: -1
-// The Polar Cap, where the smuggler Esmar Tuek has his base (the books say it lies in the polar regions). His ice pumps
+// The Polar Cap, where the smugglers of Staban Tuek have the base of his dead father Esmar (the books put it in the polar regions). His ice pumps
 // give the water, and nobody may break them. Each plan risks them in its own way: a man who falls by a pump cracks it
 // (draw), so does an enemy left standing there (treat), and the sappers wreck an open valve (seize).
 // The cap of the world is too rare to be found near anybody (dune:polar_cap): the ice house is built on the sand by the
