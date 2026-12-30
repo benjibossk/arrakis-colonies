@@ -170,8 +170,10 @@ def access(v):
         if z == -14 and x in (-5, -4): continue                           # the doorway itself: the laboratory keeps its walls and shelves
         for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)):
             n = (x + dx, z + dz)
-            if n in path or n[0] >= CX - R + 1 or (n[1] == -14 and -7 <= n[0] <= 7): continue
+            if n in path or n[0] >= CX - R + 1: continue
+            lab = n[1] == -14 and -7 <= n[0] <= 7      # the laboratory keeps its own wall, the stair needs one under it
             for yy in range(y - 1, y + 5):
+                if lab and yy >= GY - 1: continue
                 if v.get(n[0], yy, n[1]) != AIR: v.set(n[0], yy, n[1], SEAM[0] if yy == y + 1 else RING[0])
     for x in (-5, -4):
         for y in (0, 1, 2): v.set(x, y, -14, AIR)

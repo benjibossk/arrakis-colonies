@@ -69,6 +69,10 @@ const hall = cells => cells.filter(([x, y, z]) => y == FEET - 1 && Math.hypot(x 
 const way = walk()
 assert(hall(walk((x, y, z) => door(x, y, z) ? { Name: 'minecraft:stone' } : null)).length == 0, 'the hall is reached with the doorway walled up')
 assert(hall(way).length > 800, `only ${hall(way).length} cells of the hall floor are reached on foot`)
+// no raw earth beside the way down: every cell round a walker is written in the template
+const raw = plug => way.filter(([x, y, z]) => y < -3 && [1, 2].some(h => Object.values(DIRS).some(([dx, dz]) => { const p = [x + dx, y + h, z + dz]; return plug && plug(...p) || !get(...p) })))
+assert(raw((x, y, z) => x == 3 && z == -14 && y == -6).length, 'a hole in the wall of the stair is not seen')
+assert.deepStrictEqual(raw(), [], 'the way down runs along raw earth')
 // the far side of the pillar, and beside the chest of the hall
 const chests = []
 for (let x = CX - R; x <= CX + R; x++) for (let z = CZ - R; z <= CZ + R; z++) { const s = get(x, FEET, z); if (s && s.Name == 'minecraft:chest') chests.push([x, z]) }
