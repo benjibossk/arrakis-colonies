@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
@@ -45,6 +46,15 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
                 RegistryFileCodec.create(Registries.STRUCTURE_SET, StructureSet.DIRECT_CODEC, false).fieldOf("set").forGetter(Zone::set),
                 Codec.intRange(1, 16).fieldOf("chunks").forGetter(Zone::chunks),
                 Codec.intRange(-511, 511).listOf(4, 4).optionalFieldOf("box", List.of()).forGetter(Zone::box)).apply(i, Zone::new));
+        private static final Map<ChunkGeneratorStructureState, Set<Holder<StructureSet>>> WORLDS = Collections.synchronizedMap(new WeakHashMap<>());
+
+        /**
+         * Whether this set can stand in that world at all. A set may live on two planets and name places of both: without this,
+         * the places of one planet were given their site on the map of the other, where their biome does not exist.
+         */
+        boolean here(ChunkGeneratorStructureState state) {
+            return WORLDS.computeIfAbsent(state, s -> Set.copyOf(s.possibleStructureSets())).contains(set);
+        }
     }
 
     /**
@@ -65,7 +75,7 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
 
         boolean holds(ChunkGeneratorStructureState state, int chunkX, int chunkZ) {
             int[] mine = Footprint.area(state.getLevelSeed(), chunkX, chunkZ, area.get(0), area.get(1), area.get(2), area.get(3));
-            return from.stream().noneMatch(zone -> Footprint.meets(mine, zone, state));
+            return from.stream().noneMatch(zone -> zone.here(state) && Footprint.meets(mine, zone, state));
         }
     }
 
@@ -344,6 +354,9 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
 
     private boolean stands(ChunkGeneratorStructureState state, int x, int z) {
         for (Zone zone : clearOf) {
+            if (!zone.here(state)) {
+                continue;
+            }
             Optional<Footprint> foot = zone.box().isEmpty() ? Optional.empty() : ground.flatMap(Ground::footprint);
             if (foot.map(f -> f.meets(zone, state, x, z)).orElseGet(() -> state.hasStructureChunkInRange(zone.set(), x, z, zone.chunks()))) {
                 return false;

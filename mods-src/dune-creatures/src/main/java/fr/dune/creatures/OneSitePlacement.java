@@ -124,7 +124,7 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
     private static void settleAsked(ServerLevel level, List<ClearOfPlacement.Zone> zones, Set<StructureSet> seen) {
         for (ClearOfPlacement.Zone zone : zones) {
             StructureSet set = zone.set().value();
-            if (!seen.add(set)) {
+            if (!zone.here(level.getChunkSource().getGeneratorState()) || !seen.add(set)) {
                 continue;
             }
             if (set.placement() instanceof OneSitePlacement other) {
@@ -171,7 +171,7 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
 
     private boolean clear(ChunkGeneratorStructureState state, int x, int z) {
         for (ClearOfPlacement.Zone zone : clearOf) {
-            if (state.hasStructureChunkInRange(zone.set(), x, z, zone.chunks())) {
+            if (zone.here(state) && state.hasStructureChunkInRange(zone.set(), x, z, zone.chunks())) {
                 return false;
             }
         }
