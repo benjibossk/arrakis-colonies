@@ -65,6 +65,7 @@ public final class DuneVehicles {
                     out.accept(item(VehicleKind.BUGGY));
                     out.accept(item(VehicleKind.GROUNDCAR));
                     out.accept(item(VehicleKind.SUSPENSOR_SLED));
+                    out.accept(item(VehicleKind.SUSPENSOR_SCARAB));
                     for (int variant = 0; variant < VehicleEntity.VARIANTS.length; variant++) {
                         ItemStack stack = new ItemStack(item(VehicleKind.ORNITHOPTER));
                         if (variant > 0) {

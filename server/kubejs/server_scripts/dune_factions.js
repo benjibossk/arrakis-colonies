@@ -222,6 +222,7 @@ function offers(f, p) {
   if (typeof wpOffers == 'function') wpOffers(f, list)   // dune_water_poison.js
   if (typeof gcrOffers == 'function') gcrOffers(f, r, p.server, deal, list)   // dune_groundcars.js
   if (typeof sledOffers == 'function') sledOffers(f, r, p.server, deal, list)   // dune_sled.js
+    if (typeof scarabOffers == 'function') scarabOffers(f, r, p.server, deal, list)   // dune_scarab.js
   eraOutfits(f, opsLoad(p.server).done).forEach(x => list.push(deal(['dune:solari', x[1]], null, x[0], 1)))
   return list.join(',')
 }
