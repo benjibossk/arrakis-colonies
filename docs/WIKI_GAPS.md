@@ -84,7 +84,8 @@ To decide or to do:
 - Arrakeen and Carthag behind the Shield Wall (#249): Done (seen in game with one player). Both stand in the `shield_wall` biome only, at the nearest fitting spot to where their ring stood (placement `dune_creatures:one_site`, so the rebuilt dune-creatures jar is needed on server and clients). New worlds only.
 - "Build the rocket engine" after the Guild licence: in the books only the Guild leaves a system. It stays because Ad Astra needs it.
 - Bene Gesserit start on Kaitain (issue #43).
-- The people of the first era never leave: line 1 of the table below.
+- The people of the first eras after their death: done (`dune_memory.js`, `tools/test_memory.js`), not seen in game. The era of the world decides. Jamis, Rabban, the Baron and Feyd-Rautha leave after era 1, Farok after 2, Gurney and Fenring after 3; a player who still needs one meets a memory of him, named as such. Mohiam (after era 2) and Staban Tuek (after era 3) hold a seat that players use: an heir takes it (made up, plausible). Left: Stilgar as naib, with the villages; Shaddam and Irulan in the Emperor's camp.
+- Mission `wx_embassy`, way Openly: done, not seen in game. Page Dortujla: Odrade had her carry the offer to the Honored Matres. One of the three Sisters is now Dortujla; she must arrive alive.
 - The friends of Siona: decided and done. Ten friends and Siona, eleven in all. Page Siona Atreides gives ten lost companions, page Forbidden Forest eleven who left; both now fit "The stolen journals" and `q4_wood` ("Ten Names"), in the 11 languages.
 
 ## Second audit: what is left, most useful first
@@ -93,7 +94,7 @@ Written 2026-12-30, from the English texts, the scripts and the 215 pages. Each 
 
 | # | Gap | Wiki page | Where | Proposal | Effort |
 |---|---|---|---|---|---|
-| 1 | The Baron, Feyd-Rautha, Rabban and Jamis are placed beside the officers in every era, long after their deaths; nothing takes Mohiam (Wallach IX) or Farok away either | Vladimir Harkonnen, Feyd-Rautha Harkonnen, Gaius Helen Mohiam, Farok | `dune_acts.js` (`ACT_PEOPLE`, `actPeople`), which does not read the era | A last era for each of them. A player whose story still needs one meets a "memory" of him, as Jamis already is after the Amtal | M |
+| 1 | Done, see above: The Baron, Feyd-Rautha, Rabban and Jamis are placed beside the officers in every era, long after their deaths; nothing takes Mohiam (Wallach IX) or Farok away either | Vladimir Harkonnen, Feyd-Rautha Harkonnen, Gaius Helen Mohiam, Farok | `dune_acts.js` (`ACT_PEOPLE`, `actPeople`), which does not read the era | A last era for each of them. A player whose story still needs one meets a "memory" of him, as Jamis already is after the Amtal | M |
 | 2 | No sietch changes its naib | Naib, Stilgar, Jamis | nothing in `dune_sietch.js`, `dune_challenge.js` | One usually had to kill the last naib; Stilgar took Sietch Tabr that way. Standing first, then the call before the tribe, then a duel without shield. Living villages are being written on their own branch | L |
 | 3 | Personal shields still work under Leto II | Leto Atreides II | `dune_shield.js`, `dune_quota_engine.js` | The fourth era forbids them: a worn shield raises the suspicion of the Fish Speakers. Written in LIVING_STORY.md, not in the code | S |
 | 4 | The other naibs have no name | Naib | names of sietches and camps, `dune_camps.js` | Ghadhean al-Fali, Rajifiri, Saajid, Tasmin, Bikouros, Hobars and others, one for each sietch | S |
