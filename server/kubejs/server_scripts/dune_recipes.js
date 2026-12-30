@@ -64,6 +64,11 @@ ServerEvents.recipes(e => {
     shipKit('transport', 'dune:schematic_ornithopter', ['PHP', 'OEO', 'BIB'])
     shipKit('carryall', 'dune:schematic_carryall', ['HPH', 'OEO', 'BIB'])
     shipKit('harvester', 'dune:schematic_harvester', ['HBH', 'UEU', 'BIB'])
+    // an engine from a buried harvester (dune_buriedrig.js) saves the shields and the buggies; the plan is still needed
+    let oldKit = (ship, pattern) => e.shaped(Item.of('dune_ships:ship_kit[dune_ships:ship="dune_ships:' + ship + '"]'), pattern,
+      { M: 'dune:harvester_engine', P: 'dune:plasteel_sheet', B: 'minecraft:iron_block', I: 'dune:schematic_harvester' }).keepIngredient('dune:schematic_harvester').id('dune:ship_kit_' + ship + '_old')
+    oldKit('harvester', ['PPP', 'BMB', 'BIB'])
+    oldKit('crawler', ['PMP', 'BIB'])
     shipKit('shuttle', 'dune:schematic_guild', ['PHP', 'EOE', 'PIP'])
     shipParts.Q = 'dunemm:plasteel_block'
     shipKit('escape_pod', 'dune:schematic_guild', ['P P', 'PEP', 'HIP'])

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dune:block/parcel_crate_bene_gesserit"
+    },
+    "facing=east": {
+      "model": "dune:block/parcel_crate_bene_gesserit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dune:block/parcel_crate_bene_gesserit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dune:block/parcel_crate_bene_gesserit",
+      "y": 270
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // The works, in the game: /dune_works (rules and data: dune_createlife_engine.js, design: docs/CREATE_LIFE.md).
 // Closed until an operator types /dune_works on. The five recipes are open whatever this says.
 const ClPackage = Java.loadClass('com.simibubi.create.content.logistics.box.PackageItem')
-const clMem = { fly: null, hold: [], num: 0 }
+const clMem = { fly: null, hold: [], num: 0, beacons: {} }   // beacons: uuid -> the one that stands at the mark of this flight
 const clUid = p => String(p.uuid)
 const clNo = (p, why) => p.tell(TR('cl.no.' + why).color('red'))
 
@@ -65,6 +65,7 @@ function clCard(s, p) {
       else dvTellraw(s, p, [dvButton('cl.button.' + o.kind, 'green', '/dune_works ' + o.kind)])
     })
   })
+  p.tell(TR('cl.yard').color('gray'))   // dune_repairyard.js
   dvTellraw(s, p, [dvButton('cl.button.give', 'green', '/dune_works give')])
 }
 // the button at the port's terminal (dune_voyages.js)
@@ -117,15 +118,39 @@ function clFlight(s, p) {
   clFlying(s)[clUid(p)] = true
   p.tell(TR('cl.fly.start', String(CL.marks), String(CL.high)).color('gold'))
 }
+// a beacon stands at the mark ahead once its ground is loaded. One left in a chunk that unloads is refused when it comes back.
+function clBeacon(s, uid, f) {
+  let old = clMem.beacons[uid], mark = f ? f.marks[f.at] : null
+  if (old && mark && old.at === f.at && old.x === Math.floor(mark[0]) && old.z === Math.floor(mark[1])) return
+  if (old) {
+    delete clMem.beacons[uid]
+    if (opsLoaded(s, old)) opsCmd(s, old.dim, `kill @e[type=minecraft:item_display,tag=clb${old.num}]`)
+  }
+  if (!mark) return
+  let at = { dim: f.dim, x: Math.floor(mark[0]), z: Math.floor(mark[1]), at: f.at, num: ++clMem.num }
+  if (!opsLoaded(s, at)) return
+  clMem.beacons[uid] = at
+  let y = Number(s.getLevel(f.dim).getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, at.x, at.z))
+  opsCmd(s, f.dim, `summon minecraft:item_display ${at.x + 0.5} ${y + CL.beacon / 2} ${at.z + 0.5} {Tags:["cl_beacon","clb${at.num}"],item:{id:"dune:survey_beacon",count:1},item_display:"none",Glowing:1b,view_range:4f,brightness:{sky:15,block:15},` +
+    `transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[${CL.beacon}f,${CL.beacon}f,${CL.beacon}f]}}`)
+}
+EntityEvents.spawned('minecraft:item_display', e => {
+  let tags = e.entity.getTags()
+  if (tags.contains('cl_beacon') == true && !Object.keys(clMem.beacons).some(u => tags.contains('clb' + clMem.beacons[u].num) == true)) e.cancel()
+})
 function clFlyTick(s) {
-  let fly = clFlying(s)
+  let fly = clFlying(s), here = {}
+  if (Object.keys(clMem.beacons).length) {
+    joueurs(s).forEach(p => { here[clUid(p)] = true })
+    Object.keys(clMem.beacons).forEach(u => { if (fly[u] !== true || !here[u]) clBeacon(s, u, null) })
+  }
   if (!Object.keys(fly).length) return
   let st = null
   joueurs(s).filter(p => fly[clUid(p)] === true).forEach(p => {
     if (st === null) st = clLoad(s)
-    if (!st.open) return
     let book = clOf(st, p), f = book.fly
-    if (!f || String(p.level.dimension) != f.dim) return
+    if (!st.open || !f || String(p.level.dimension) != f.dim) return clBeacon(s, clUid(p), null)
+    clBeacon(s, clUid(p), f)
     let mark = f.marks[f.at], x = Math.floor(p.x), z = Math.floor(p.z)
     if (clPassed(mark, p.x, p.z)) {
       if (!clAloft(p.isFallFlying() == true, p.y, Number(p.level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z)))) return p.setStatusMessage(TR('cl.fly.low'))
@@ -182,7 +207,7 @@ function clWave(s, run, near) {
     let y = Number(level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z))
     opsCmd(s, run.dim, `summon minecolonies:camppirate ${x + 0.5} ${y} ${z + 0.5} ` +
       `{CustomName:'{"translate":"dune.ind.guard","color":"dark_red","insertion":"dune:harkonnen/knight"}',CustomNameVisible:1b,Tags:["cl_raider","cl${run.num}"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
-      `HandItems:[{id:"dune:lame_harkonnen",count:1},{}],HandDropChances:[0f,0f],Health:30f,attributes:[${attribut('minecraft:generic.max_health', 30)},${attribut('minecraft:generic.armor', 8)},${attribut('minecolonies:mc_mob_damage', 6)}]}`)
+      `HandItems:[{id:"dune:lame_harkonnen",count:1},${i ? '{}' : '{id:"dune:breaching_tool",count:1}'}],HandDropChances:[0f,0f],Health:30f,attributes:[${attribut('minecraft:generic.max_health', 30)},${attribut('minecraft:generic.armor', 8)},${attribut('minecolonies:mc_mob_damage', 6)}]}`)
   }
   run.wave++
   let come = clRaidersOf(s, run).length

@@ -42,7 +42,7 @@ const CL_ORDERS = [
 const CL_LOOPS = ['farm', 'explore', 'fight']
 const CL = {
   share: 16,                                        // blocks: a friend this near is credited with the same parcel
-  marks: 4, leg: 160, bend: 60, ring: 24, high: 12, // the flight: marks, blocks between them, their sway, their reach, height that counts as flying
+  marks: 4, leg: 160, bend: 60, ring: 24, high: 12, beacon: 5, // the flight: marks, blocks between them, their sway, their reach, height that counts as flying, size of the beacon
   crate: 'create:packager', reach: 8, near: 48,     // the defence: its machine, how close it is, how far one may go
   ready: 20, waves: [3, 4], more: 2, ring2: 20, away: 30, limit: 600  // seconds, raiders, raiders per extra player, blocks, seconds, seconds
 }

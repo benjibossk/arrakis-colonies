@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dune:block/parcel_crate_corrino"
+    },
+    "facing=east": {
+      "model": "dune:block/parcel_crate_corrino",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dune:block/parcel_crate_corrino",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dune:block/parcel_crate_corrino",
+      "y": 270
+    }
+  }
+}

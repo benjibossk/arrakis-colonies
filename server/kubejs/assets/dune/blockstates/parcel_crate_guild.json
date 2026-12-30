@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dune:block/parcel_crate_guild"
+    },
+    "facing=east": {
+      "model": "dune:block/parcel_crate_guild",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dune:block/parcel_crate_guild",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dune:block/parcel_crate_guild",
+      "y": 270
+    }
+  }
+}

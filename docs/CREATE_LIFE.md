@@ -83,10 +83,12 @@ The books give the frame. Pardot Kynes planted in an order: poverty grass, then 
 | Rails, **built** | Automate tracks and casings | First stock for a real line | Medium | same | 0.5 to 1.25 |
 | The rock line, **built** | A train between two rock shelves; the order is a cargo that no person could carry | Each colony is another line, and worms cannot reach rock | Hard | short line / a whole one | 2 to 5, once per line |
 | Lost botanical stations, **exists in part** (network) | Find a station, repair its pump and its fan with your parts | Each holds another seed or plan | Medium | | 0.5 each, the first time |
-| Buried machines, **idea** | Drill out the wreck of an old harvester with an auger between two worms | An engine part that has no recipe | Hard | hard alone / one watches the sand | 0.5 each, the first time |
+| Buried machines, **built** | Drill out the wreck of an old harvester with a Create drill between two worms | Its engine has no recipe: it saves metal on the next harvester or crawler | Hard | hard alone / one watches the sand | 0.5 each, the first time |
 | Airship freight, **idea** | Dock at a sietch in the deep desert with the docking connector | The only way to supply it | Hard | small ship / crew | 1 to 3 |
 
 **The rock line** (`/dune_rockline`, closed until an operator types `/dune_rockline on`). The player builds a real line and names its two stations. Both must stand on the rock of the Shield Wall or of the polar cap, at least 160 blocks apart, with open sand on a third of the way. The smugglers ask for 2,560 of one raw good (cobblestone, red sand, gravel, andesite, in turn), one order a game day at most. Only what stood on the train at the departure counts, and only the order leaves the train at the arrival. On every second delivery, once a day at most, raiders come, but only if a player of the line is near the arrival, away from colonies and not in peaceful. They hold the cargo, not the train: a lost raid (3 minutes, or nobody left) costs a quarter of that cargo. No solaris: three presents, given once, after 3, 7 and 14 orders.
+
+**The buried harvester** (`/dune_buriedrig`, closed until an operator types `/dune_buriedrig on`). A wreck lies in the deep desert, one at a time. The way to its engine is plugged by 27 blocks of sand fused by the heat, which only a Create drill opens. The first block drilled wakes the worm: it passes two minutes later, then leaves three minutes of calm. A drill still heard in the last thirty seconds before the passage makes six blocks fuse again, so the drill has to be stopped in time. After 12 blocks the engine comes loose. It replaces the engine metal in the workshop kit of a harvester or a crawler. The dune is saved before the wreck is placed and put back ten minutes after the engine is taken, or after two hours; if players built there, the wreck is left to them. No film and no page of the wiki shows a harvester engine: its shape is ours, with the surfaces of the thumper of Dune: Part Two.
 
 ## 5. Combat
 
@@ -95,9 +97,11 @@ The books give the frame. Pardot Kynes planted in an order: poverty grass, then 
 | Steel, rounds, shells, armour, **built** | Cast steel, press rounds, fill shells, roll sturdy sheets | The same lines supply your own cannons | Hard | same lines / one line each | 2 to 5.5 |
 | Hold the works, **built** | Call raiders on your packager and hold two waves | Once; it teaches how to place turrets | Medium | 7 raiders alone, 4 more per extra player | 0.2 to 0.75 |
 | Wargoods, **exists** | Munition lines asked by the House war | Each front asks for other goods | Hard | | counted elsewhere |
-| Repair yard, **idea** | A deployer line puts sheets back on a damaged vehicle | After each battle | Medium | | 0.5 to 1.25 |
-| Supply under fire, **idea** | Parcels sent to a front by train or airship; the front loses a wave of guards without them | Every operation has another place | Hard | one load / convoy | 0.5 per new place |
+| Repair yard, **built** | A deployer set to use, with iron ingots or plasteel sheets, mends the vehicle two blocks in front of it, a quarter a stroke | After each battle | Medium | | 0.5 to 1.25 |
+| Supply under fire, **built** | Parcels sent to a front by hand, train or aircraft; the front loses a wave of guards without them | Every operation has another place | Hard | one load / convoy | 0.5 per new place |
 | Diving copper set against gas, **idea** | A tank of air for the poison attacks of the assassins | Prepares a known danger | Easy | | 0.2 to 0.5 |
+
+**Supply under fire** (`/dune_supply`, closed until an operator types `/dune_supply on`). An operation of the front that holds posts can get two waves of relief guards, with its second and third waves of battle. The first asks for rations (bread and purified water), the second for arms (gunpowder and iron sheets), more with more players. The goods come in Create parcels with the address `front`: in the hand on the depot barrel, into that barrel by a machine, or dropped within 12 blocks from the air. Part of a load is accepted; a parcel with anything else, or too much, is refused and kept. A relief fills the empty places, or adds a squad, or treats the soldiers of a full army. Without its parcels that relief does not march, and the battle goes on as it does today. A player who carries such a parcel on the ground, 60 to 170 blocks from the depot, is met by three to six soldiers, at most once for each load. Trains and aircraft pass over. Each completed load gives one point of standing, no solari.
 
 ## 6. Hours, honestly
 
@@ -122,6 +126,9 @@ They work even when the works are closed. Address: the village's short name, com
 
 ## 8. Limits
 
+- Not yet seen in game, repair yard: the vehicle already took the sheets; `dune_repairyard.js` only stops a deployer from climbing into a vehicle that is whole. It has no switch of its own. The reach was read in the code of Create, not measured. A `dune_vehicles` vehicle only: Aeronautics ships are not concerned.
+- Not yet seen in game, the buried harvester: the real speed of a drill on fused sand (computed: about 9 seconds a block at 64 turns a minute), how the wreck sits in the dune, and the sound of the worm. Tested on a model of the game only (`tools/test_buriedrig.js`).
+- Not yet seen in game, supply under fire: a train that unloads into the depot barrel, a parcel dropped from an aircraft, and how hard the ambush is. The amounts and the number of soldiers are our choice. Tested on a model of the game only (`tools/test_supply.js`).
 - Nothing here has been played yet. To see first: reading a parcel held in the hand, the height test on an Aeronautics airship (the player stands on a moving structure), and whether the raiders attack at once.
 - The defence refuses to start on Peaceful, underground, or within 110 blocks of a colony. Raiders never break blocks through our script. It is forgotten at a server restart; raiders left behind disappear.
 - `tools/test_createlife.js` proves from a snapshot of the recipes (`tools/createlife_recipes.json`) that each asked good can be made and that the five recipes make no loop that gains goods. The snapshot must be made again when Create or an add-on changes version.
@@ -129,4 +136,12 @@ They work even when the works are closed. Address: the village's short name, com
 
 ## 9. Objects that deserve a model
 
-They use existing looks today: a parcel crate with the mark of each House, a dew collector for large farms, a Fremen seed box, a survey beacon for the four marks, and a Harkonnen raider's breaching tool.
+Drawn by `tools/gen_props5_relief.py`, not yet seen in game:
+
+- Parcel crate with the mark of each House (`dune:parcel_crate_<house>`, eight): furniture, nothing is kept inside. The dye in the recipe makes the House.
+- Survey beacon (`dune:survey_beacon`): furniture, and it stands five blocks high at the next mark of a flight once that ground is loaded. It goes when the mark is passed.
+- Breaching tool (`dune:breaching_tool`): in the left hand of the first raider of each wave of the defence. Players cannot make it and it does not drop.
+- Fremen seed box (`dune:seed_box`): furniture.
+- The engine of the buried harvester (`dune:harvester_engine`).
+
+The dew collector already existed (`dune:dew_collector`) and stays as it is. The recent films show none of the other things as such: the crate, beacon and tool borrow shapes from them, the use is ours.

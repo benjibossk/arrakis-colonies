@@ -222,6 +222,8 @@ function deepSeek(server, lvl, site) {
   if (harv != null) others.push(harv)
   let lease = typeof sprSite == 'function' ? sprSite(server) : null   // dune_spr.js
   if (lease != null) others.push(lease)
+  let buried = typeof brgSite == 'function' ? brgSite(server) : null   // dune_buriedrig.js
+  if (buried != null) others.push(buried)
   site.t++
   let b = deepBox(site), src = lvl.getChunkSource(), looks = 0
   // Reading a biome costs next to nothing, a height does not: many draws, few looks at the relief

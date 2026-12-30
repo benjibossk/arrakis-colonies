@@ -213,6 +213,7 @@ function frontCard(s, p) {
   p.tell(TR('front.supplies', f.have.bread + '/' + f.need.bread, f.have.water + '/' + f.need.water,
     f.have.powder + '/' + f.need.powder, f.have.sheet + '/' + f.need.sheet).color('gray'))
   if (typeof wgLine == 'function') wgLine(p, f) // dune_wargoods.js
+  if (typeof supLine == 'function') supLine(s, p, f) // dune_supply.js
   const missing = frontMissing(f)
   if (missing.length) p.tell(TR('front.missing', frontList(missing.map(k => TR('front.need.' + k)))).color('yellow'))
   if (frontEmptyPosts(f) > 0) p.tell(TR('front.cannot').color('red'))
@@ -426,6 +427,7 @@ function frontNextWave(s, st, mine) {
     en.frontNoShot(short.powder)
   })
   if (typeof wgWave == 'function') wgWave(s, st, mine) // dune_wargoods.js
+  if (typeof supWave == 'function') supWave(s, st, mine) // dune_supply.js
   warPut(s, st)
 }
 function frontGunShot(s, f, site, mine) {
