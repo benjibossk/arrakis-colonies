@@ -53,8 +53,9 @@ const walk = (item, seen) => lines.filter(r => outs(r).includes(item)).forEach(r
   if (i.item && !seen.includes(i.item)) walk(i.item, seen.concat(i.item))
 }))
 made.forEach(m => { ok(m.indexOf('dune:wg_') == 0, m + ' is made by our recipe: a way back to a material'); walk(m, [m]) })
-// nothing else in the pack takes a war good in or sells it back
-fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !f.startsWith('dune_wargoods')).forEach(f => ok(!/dune:wg_/.test(fs.readFileSync(path.join(DIR, f), 'utf8')), f + ' uses a war good'))
+// nothing else in the pack takes a war good in or sells it back. The supports (dune_appuis) spend them in battle and must never hand out an item
+fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !f.startsWith('dune_wargoods') && f != 'dune_appuis_engine.js').forEach(f => ok(!/dune:wg_/.test(fs.readFileSync(path.join(DIR, f), 'utf8')), f + ' uses a war good'))
+ok(!/Item\.of|\.give\(|popItem|run give|loot give|summon minecraft:item\b/.test(fs.readFileSync(path.join(DIR, 'dune_appuis.js'), 'utf8')), 'the supports hand out an item')
 // a factory only: none of our recipes is for the hand table
 lines.forEach((r, i) => { if (Object.values(E.WG_LINES).flat()[i].ours) ok(r.type.indexOf('minecraft:crafting') < 0 && E.wgStepsOf(r).length, r.type + ' needs no machine') })
 const mortar = E.WG_LINES.mortar.at(-1).r

@@ -64,7 +64,7 @@ const vilSum = v => Object.keys(v.folk).reduce((n, id) => n + v.folk[id].p, 0)
 function vilAdd(st, k, dim, x, y, z) {
   if (vilGet(st, k)) return vilGet(st, k)
   if (st.list.length >= VIL.most) {
-    let poor = st.list.filter(v => !v.chief && !v.paid).sort((a, b) => vilSum(a) - vilSum(b))[0]
+    let poor = st.list.filter(v => !v.chief && !v.paid && vilKind(v).indexOf('town_') != 0).sort((a, b) => vilSum(a) - vilSum(b))[0]
     if (!poor) return null
     st.list = st.list.filter(v => v !== poor)
   }

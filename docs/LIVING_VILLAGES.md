@@ -203,18 +203,23 @@ No duty done, no share that day. That is the whole punishment. The share is smal
 | `dune_villages.js` | the card, gifts by hand or parcel, duels, the chief |
 | `dune_villages_people.js` | placing the steward and the overseer, the affair of Caladan |
 | `dune_villages_harkonnen.js` | the ledger, the knife, the word to the Baron |
+| `dune_villages_town.js` | one real MineColonies town, Orsa on Caladan, owned by House Atreides |
 
 **Seats.** Halls of three sizes (village, town, capital) stand on Caladan and Giedi Prime. Our script puts the chief, the guards and the folk there when a player comes near, and brings back a chief who is missing. They appear only in chunks made after this version. The fishing hamlets of Caladan and the factories of Giedi Prime are villages too.
 
+**The town of Orsa.** An operator stands on open, flat ground of Caladan and types `/dune_villages town`. The script refuses water, slopes and land near another colony. It founds a colony owned by House Atreides (a name, not a player), with 10 huts, a pond for the fisher and 14 citizens who come by themselves. The chief of the town is an officer: they build, open huts and give work, but cannot take down a hut. Officers normally may type `/minecolonies colony setowner`, which skips every setting; in this town that right is removed, so nobody can take the colony with a command. When the gate closes or the chief leaves, the rank goes back to neutral. There are no raids in the town.
+
 **Names [INV].** Every steward, overseer, heir, village of Caladan and works of Giedi Prime in `dune_villages_houses.js` is ours.
 
-Players use the buttons of the chief, or `/dune_village`. Operators: `/dune_villages on`, `off`, `state`, `set <points>`, `free`, `rule <name> <number>`.
+Players use the buttons of the chief, or `/dune_village`. Operators: `/dune_villages on`, `off`, `state`, `set <points>`, `free`, `rule <name> <number>`, `town`.
 
 Next, in this order:
 
 1. See the Fremen, Atreides and Harkonnen ways in game, then open them.
 2. Corrino, then the smugglers.
-3. One real MineColonies town as a trial, measured with 1 and 4 players, before making others.
+3. Measure the town of Orsa with 4 players, before making others.
 4. Bene Gesserit last: it needs villages held by others.
 
-**Assumed, not proved:** what a real colony without an owner costs next to players, and whether our buildings can be registered as MineColonies huts without a player placing them.
+**Proved on a throwaway dedicated server, with one test player and no game window:** a colony owned by a House is made without a player owner, our buildings are registered as its huts, citizens come, take jobs and work (fish caught, wood cut), and a restart keeps it all. A town works only while a player is close: loaded chunks alone are not enough. Average server tick: 2.6 ms with nothing, 5.7 with one player and an inactive town, 5.9 to 6.5 with one player and 14 citizens.
+
+**Not proved:** the cost with several players in the town, and how it all looks in a client.
