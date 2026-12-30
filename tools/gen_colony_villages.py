@@ -39,13 +39,48 @@ LAYOUTS = {
     3: [{'n': 'tavern', 'e': (['cook', 'home', 'home'], ['home', 'home', 'guard']), 'w': (['home', 'work', 'home'], ['work', 'learn'])},
         {'n': 'cook', 'e': (['learn', 'home', 'guard'], ['home', 'work']), 'w': (['tavern', 'home', 'home'], ['home', 'work', 'home'])}]}
 
+RIM = ['minecraft:barrel[facing=up,open=false]', 'minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]', 'minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]', 'minecraft:composter[level=0]']
+LAMP = 'minecraft:lantern[hanging=false,waterlogged=false]'
+GRASS = 'minecraft:grass_block[snowy=false]'
 PEOPLE = {
     'fremen': {
         'style': 'fremen_sietch', 'set': 'fremen_village', 'weights': (5, 4, 2), 'work': ['builder', 'mason', 'smith'], 'jobs': {3: ['heal']},
         'base': 'minecraft:sandstone', 'ground': 'minecraft:sand', 'rise': 16, 'min_y': -64,
         'way': ('minecraft:packed_mud', 'minecraft:packed_mud', 'minecraft:smooth_sandstone'), 'square': ('minecraft:cut_sandstone', 'dunemm:rocksand', 'minecraft:packed_mud'),
         'post': 'dunemm:mesquite_fence', 'lamp': 'minecraft:lantern[hanging=false,waterlogged=false]',
-        'rim': ['minecraft:barrel[facing=up,open=false]', 'minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]', 'minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]', 'minecraft:composter[level=0]']}
+        'rim': RIM},
+    # the blocks of a street are not those of the ground of its world: a road, or a player, can tell them apart
+    'atreides': {
+        'style': 'atreides_caladan', 'set': 'caladan_village', 'weights': (5, 4, 2), 'work': ['builder', 'lumber', 'mason'], 'jobs': {3: ['heal']},
+        'base': 'minecraft:dirt', 'ground': GRASS, 'rise': 16, 'min_y': 64,
+        'way': ('minecraft:cobblestone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'), 'square': ('minecraft:stone_bricks', 'minecraft:polished_andesite', 'minecraft:cobblestone'),
+        'post': 'minecraft:spruce_fence', 'lamp': LAMP, 'rim': RIM},
+    'harkonnen': {
+        'style': 'harkonnen_giedi_prime', 'set': 'giedi_village', 'weights': (5, 4, 2), 'work': ['builder', 'smith', 'mason'], 'jobs': {3: ['heal']},
+        'base': 'minecraft:blackstone', 'ground': 'minecraft:smooth_basalt', 'rise': 16, 'min_y': -64,
+        'way': ('minecraft:polished_deepslate', 'minecraft:deepslate_tiles', 'minecraft:deepslate_bricks'), 'square': ('minecraft:deepslate_tiles', 'minecraft:polished_blackstone_bricks', 'minecraft:polished_deepslate'),
+        'post': 'minecraft:nether_brick_fence', 'lamp': LAMP, 'rim': RIM},
+    'corrino': {
+        'style': 'corrino_kaitain', 'set': 'kaitain_village', 'weights': (5, 4, 2), 'work': ['builder', 'mason', 'smith'], 'jobs': {3: ['heal']},
+        'base': 'minecraft:diorite', 'ground': GRASS, 'rise': 16, 'min_y': 31,
+        'way': ('minecraft:smooth_stone', 'minecraft:stone_bricks', 'minecraft:polished_andesite'), 'square': ('minecraft:polished_diorite', 'minecraft:chiseled_quartz_block', 'minecraft:smooth_quartz'),
+        'post': 'minecraft:birch_fence', 'lamp': LAMP, 'rim': RIM},
+    'salusa': {
+        'style': 'corrino_kaitain', 'set': 'salusa_village', 'weights': (5, 4, 1), 'work': ['builder', 'mason', 'smith'], 'jobs': {3: ['heal']},
+        'base': 'minecraft:cobbled_deepslate', 'ground': 'minecraft:coarse_dirt', 'rise': 16, 'min_y': 57,
+        'way': ('minecraft:cobblestone', 'minecraft:deepslate_bricks', 'minecraft:polished_deepslate'), 'square': ('minecraft:deepslate_bricks', 'minecraft:polished_deepslate', 'minecraft:cobblestone'),
+        'post': 'minecraft:dark_oak_fence', 'lamp': LAMP, 'rim': RIM},
+    'bene_gesserit': {
+        'style': 'bene_gesserit_wallach', 'set': 'wallach_village', 'weights': (5, 4, 2), 'work': ['builder', 'lumber', 'mason'], 'jobs': {3: ['heal']},
+        'base': 'minecraft:stone', 'ground': GRASS, 'rise': 16, 'min_y': 64,
+        'way': ('minecraft:stone_bricks', 'minecraft:cobblestone', 'minecraft:smooth_stone'), 'square': ('minecraft:stone_bricks', 'minecraft:smooth_stone', 'minecraft:cobblestone'),
+        'post': 'minecraft:spruce_fence', 'lamp': LAMP, 'rim': RIM},
+    # on Arrakis, fewer than the Fremen, and no road shows the way
+    'smugglers': {
+        'style': 'smugglers_canyon', 'set': 'smugglers_village', 'weights': (4, 3, 1), 'work': ['builder', 'smith', 'mason'], 'jobs': {3: ['heal']},
+        'base': 'minecraft:sandstone', 'ground': 'minecraft:sand', 'rise': 14, 'min_y': -64,
+        'way': ('minecraft:packed_mud', 'minecraft:packed_mud', 'minecraft:smooth_sandstone'), 'square': ('minecraft:packed_mud', 'minecraft:cut_sandstone', 'minecraft:smooth_sandstone'),
+        'post': 'minecraft:acacia_fence', 'lamp': LAMP, 'rim': RIM}
 }
 
 # ---------------------------------------------------------------- plans

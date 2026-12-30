@@ -107,6 +107,7 @@
     { "set": "dune:bks_shuloch", "chunks": 1, "box": [0, 0, 39, 35] },
     { "set": "dune:bks_goygoa", "chunks": 1, "box": [0, 0, 45, 44] },
     { "set": "dune:bks_citadel", "chunks": 1, "box": [0, 0, 68, 60] },
+    { "set": "dune:smugglers_village", "chunks": 1, "box": [-53, -18, 62, 43] },
     { "set": "dune:onn_square", "chunks": 1, "box": [0, 0, 46, 79] },
     { "set": "dune:osc_wood", "chunks": 1, "box": [0, 0, 63, 61] }
    ]

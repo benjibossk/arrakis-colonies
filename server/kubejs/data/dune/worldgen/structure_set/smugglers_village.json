@@ -1,0 +1,129 @@
+{
+ "structures": [
+  {
+   "structure": "dune:colony_smugglers_1",
+   "weight": 4
+  },
+  {
+   "structure": "dune:colony_smugglers_2",
+   "weight": 3
+  },
+  {
+   "structure": "dune:colony_smugglers_3",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 72,
+  "separation": 30,
+  "salt": 51195,
+  "clear_of": [
+   {
+    "set": "dune:arrakeen",
+    "chunks": 8
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 8
+   },
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "dune:oath_field",
+    "chunks": 8
+   },
+   {
+    "set": "dune:imperial_hutment",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakis_sites",
+    "chunks": 7
+   },
+   {
+    "set": "dune:fremen_ruins",
+    "chunks": 7
+   },
+   {
+    "set": "dune:fremen_village",
+    "chunks": 7
+   },
+   {
+    "set": "dune:terraformer",
+    "chunks": 7
+   },
+   {
+    "set": "dune:guild_house",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_tabr",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_jacurutu",
+    "chunks": 7
+   },
+   {
+    "set": "dune:tleilax_lab",
+    "chunks": 7
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
+   },
+   {
+    "set": "dune:smugglers_hollow",
+    "chunks": 8
+   }
+  ],
+  "ground": {
+   "radius": 40,
+   "max_rise": 14,
+   "min_y": -64,
+   "footprint": {
+    "width": 17,
+    "depth": 17,
+    "x1": -53,
+    "z1": -18,
+    "x2": 62,
+    "z2": 43
+   }
+  },
+  "apart": {
+   "area": [-53, -18, 62, 43],
+   "from": [
+    { "set": "dune:alia_temple", "chunks": 1, "box": [0, 0, 88, 92] },
+    { "set": "dune:imperial_keep", "chunks": 1, "box": [0, 0, 85, 95] },
+    { "set": "dune:veterans_district", "chunks": 1, "box": [0, 0, 66, 83] },
+    { "set": "dune:arrakeen", "chunks": 1, "box": [0, 0, 90, 90] },
+    { "set": "dune:carthag", "chunks": 1, "box": [0, 0, 89, 86] },
+    { "set": "dune:oath_field", "chunks": 1, "box": [0, 0, 92, 95] },
+    { "set": "dune:imperial_hutment", "chunks": 1, "box": [0, 0, 92, 92] },
+    { "set": "dune:fremen_village", "chunks": 1, "box": [-54, -18, 63, 43] },
+    { "set": "dune:arrakis_sites", "chunks": 1, "box": [0, 0, 72, 70] },
+    { "set": "dune:fremen_ruins", "chunks": 1, "box": [0, 0, 85, 89] },
+    { "set": "dune:terraformer", "chunks": 1, "box": [0, 0, 95, 53] },
+    { "set": "dune:guild_house", "chunks": 1, "box": [0, 0, 76, 46] },
+    { "set": "dune:sietch_tabr", "chunks": 1, "box": [0, 0, 67, 82] },
+    { "set": "dune:sietch_jacurutu", "chunks": 1, "box": [0, 0, 39, 31] },
+    { "set": "dune:tleilax_lab", "chunks": 1, "box": [0, 0, 32, 27] },
+    { "set": "dune:smugglers_hollow", "chunks": 1, "box": [0, 0, 66, 53] },
+    { "set": "dune:bks_shuloch", "chunks": 1, "box": [0, 0, 39, 35] },
+    { "set": "dune:bks_goygoa", "chunks": 1, "box": [0, 0, 45, 44] },
+    { "set": "dune:bks_citadel", "chunks": 1, "box": [0, 0, 68, 60] }
+   ]
+  }
+ }
+}

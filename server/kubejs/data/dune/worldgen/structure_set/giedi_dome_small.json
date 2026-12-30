@@ -33,6 +33,7 @@
    "area": [0, 0, 46, 32],
    "from": [
     { "set": "dune:giedi_sites", "chunks": 1, "box": [0, 0, 92, 89] },
+    { "set": "dune:giedi_village", "chunks": 1, "box": [-53, -18, 62, 43] },
     { "set": "dune:tleilax_lab", "chunks": 1, "box": [0, 0, 32, 27] },
     { "set": "dune:giedi_outpost", "chunks": 1, "box": [0, 0, 20, 19] },
     { "set": "dune:giedi_tram", "chunks": 1, "box": [0, 0, 20, 62] },
