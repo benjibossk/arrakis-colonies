@@ -10,7 +10,7 @@ hash = "76ae3c4b4c215e97af6f81884f07ac43076790f17b1b116e46f2f1706e1c693e"
 
 [[files]]
 file = "config/chroniclecaravans-common.toml"
-hash = "e15d924a33a3d2325acd6a5ac10f645a82b69901889aa3bdc3045e7ec6e3b37f"
+hash = "46ce9fb403d882faaed3cc98d61e2aec2a070b541530355f4b333022fc9e65dc"
 
 [[files]]
 file = "config/dune_worms-common.toml"
@@ -251,6 +251,50 @@ hash = "1d5d22ff661c4faf7ab874fe01821f6c6ebae5e6dc6cbd23da2a3024816a9812"
 [[files]]
 file = "kubejs/assets/appleskin/textures/icons.png"
 hash = "eb2b1cb399395f9553054b388d218b312ecf5cef1b5eb80fb71c94bbbc2e6193"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/de_de.json"
+hash = "4cdfdf1a123b122edbf85e2106775ac467431a2ac1aaf1af804b0c4f59b545ff"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/en_us.json"
+hash = "a4152d48428257f896d5e41c3c82ae41bb37776848436b8788d3617da22d7baa"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/es_es.json"
+hash = "95a59e627cc61783d0216c08f9765bced3b530dc5700c05e1ed47f5514e23ac1"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/fr_fr.json"
+hash = "3df654d1f9c6c53b8f076ace1cec085fcb0a26b6a36290e1d20b5ced49a01771"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/it_it.json"
+hash = "79552430afa9259f48538fb26a7e12400cc276a6f6d67478949328c569219df3"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/ja_jp.json"
+hash = "9230925a27d0532d6e5c0b8416197b719a8308b4b3cd641e3a236ad1e46b3169"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/ko_kr.json"
+hash = "129544dda40ede7453664fba93a6979adeb8acb5ce516d3fbb3eb1593aae679a"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/pl_pl.json"
+hash = "061d109cf8b1e4793153cfbc3bf5a7c99eaed8d3f38487e6ff8c526996bd1d8a"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/pt_br.json"
+hash = "d766a3c2f806c32149433596852ec4b9a8476e2faa12a3b93adb53611b2ffc28"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/ru_ru.json"
+hash = "008d0d2b29be44540191a1c98b2a2dd210a3419174d03bfd0ea7690936756814"
+
+[[files]]
+file = "kubejs/assets/chroniclecaravans/lang/zh_cn.json"
+hash = "e3ec47bab11de9f0b8ded3eeca99b9354f062219f5a90afb1431fc365e537231"
 
 [[files]]
 file = "kubejs/assets/controlify/controllers/default_bind/default.json"
@@ -17109,6 +17153,10 @@ file = "kubejs/data/cataclysm/worldgen/structure_set/desert_structures.json"
 hash = "7d5d9ec250dceec346d7b67a4209e5bb7261eb83645832c3e29ceabf320b9c56"
 
 [[files]]
+file = "kubejs/data/chroniclecaravans/tags/block/roads.json"
+hash = "b9233114175fe441d904a61536d801e087a1167ab0d54df36199b83f6db33b5c"
+
+[[files]]
 file = "kubejs/data/curios/tags/item/ring.json"
 hash = "2d9929e43bb01e3b4726daad02b7e4ab6f94a8dfe056fd21bb11386af73da6e0"
 
@@ -20813,8 +20861,48 @@ file = "kubejs/data/mctradepost/researches/economic/nine_lives.json"
 hash = "8b2bdb736941f2438640080afc331c05954c6b4025ac3e6dcc54a2d98758f610"
 
 [[files]]
+file = "kubejs/data/mctradepost/rituals/raidsummon.json"
+hash = "5bcc17f960ee0385c3e9fd91959a04d58b84b18d854f13a5761e65b67f95a1ae"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/weather_clear.json"
+hash = "7f32d54f91b451196ed6b8d523f091a37d46d0105324ee3448c3a52308d6ee2a"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/weather_rain.json"
+hash = "ab8521897138d1dabb27fba757d85a1e0f5a2af7bc17b7afa625a503d32f9733"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/weather_storm.json"
+hash = "c01604920085ce69802ffe4796bfb747829cb01572d46dd6d8cb557bd608ab67"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/wish_gathering_chicken.json"
+hash = "8c3ad46bcaee6026d7e247d738522c5a2652465070fec6a411aadb12569717c4"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/wish_gathering_cow.json"
+hash = "49ed54e0d80cd6b8e5f97454ad3abf6a5be00e2ed026b2ec7e45b41dcda65c40"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/wish_gathering_horse.json"
+hash = "640425056a603ac6582ad43cc0c3da974a40acb11042918a79cb2c320ef211e7"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/wish_gathering_pig.json"
+hash = "53a80f3c13abe8318d329b9f8e70b890788c0fc6854d841fbce06e69e50847ad"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/wish_gathering_sheep.json"
+hash = "b19ab428f13cfbc49e16dd37c77222d18448aade098e5fbe82449d399623a3cf"
+
+[[files]]
+file = "kubejs/data/mctradepost/rituals/wish_resurrection.json"
+hash = "7f3889379040c81bf308473aa9b61bcb855163253a3f55777826d129c55e3f1e"
+
+[[files]]
 file = "kubejs/data/mctradepost/tags/block/trade_roads.json"
-hash = "a62a2d0dd07784d8f6463bbe883e45e47644c63e403c2a731e86d8303fafe49f"
+hash = "b512c3892e590760543d402980380f0ae1c93b5fc04f32289e877c4acb5db28b"
 
 [[files]]
 file = "kubejs/data/mctradepost/tags/item/base_currency.json"
@@ -21630,7 +21718,7 @@ hash = "560315f57b3f3c3f4d1143ed471006eaaa63fa247b9de972aa22636af8cfb36c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_commerce.js"
-hash = "f194d070d44d2fdfbe30576c1834eba0fa1bddc3afd3365c75703514cba96020"
+hash = "d2b8cc08f92baca420d465790c4947831bfc85bb7f2cb817578d6df52eaa0ffc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_commission.js"
@@ -23146,7 +23234,7 @@ hash = "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
 
 [[files]]
 file = "licenses/THIRD-PARTY.txt"
-hash = "5e8a2160501829b153b72c396db83473df3e1edafc07c720430a8a2767e1933d"
+hash = "ef4c1366b47db19595f1bcb3ef6528a2cab7af13a3a966a3898617dd0aed3ace"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
