@@ -17830,19 +17830,19 @@ hash = "b824569fdddd809deaac0de094eda73615193f836e0f7740bfeaa667670562f1"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/builder1.nbt"
-hash = "a7248dfbe575b79cbcdfd1caa0626423c8108802789aaa85b6cff258665e32ac"
+hash = "408c43dc0bc38cba09eff174a70ff92ca7c93fe37c9e2f199b14a56f67704392"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/builder2.nbt"
-hash = "0f129eab2e18658a1ab0a1b3031f6ea5c2c9beb863e6a858d095badabcc1123f"
+hash = "fd0669fc2726ebdd22c51b54eaf47da97c74ed690b12da8d5ab3560531ad72d7"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/cook1.nbt"
-hash = "c75369982170c2c58af42fd31524a3a7a53d39d776f2358c6b61048521ca57da"
+hash = "d94a86b7ce4855773414f588c2e988a430b7ba7555d601b14dbb440a7047aebf"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/cook2.nbt"
-hash = "70fe11e0412afdaeb62374fc5f8044f119400a800fefa11cd44af86585ab1f00"
+hash = "0791de7c3f9b41b7a03ad0bd91b726f80c852f9c089107ab896ab507673f96e7"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/guardtower1.nbt"
@@ -17854,11 +17854,11 @@ hash = "d138e75c9d35eb585be5c1d925c5171c1468eb544b0d0298ca4661f6effc43c6"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/hospital2.nbt"
-hash = "992767c4fc021319dd8100fdb99e9a46f166556c1323ff6c0571293ac61a2289"
+hash = "77a3d182eccff5801cbd227cc4828aedffe71e641a153a611670221528a8c590"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/library1.nbt"
-hash = "8e20fa2f4a792f3977b7efde02a796e1878fd97315841dd1f147341a0b7005fa"
+hash = "f1e1f9cbdbc0270739a0f4c8f140eb1ac0789868f6403f010eaf61fd3a4c5190"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/lumberjack1.nbt"
@@ -17870,19 +17870,19 @@ hash = "d66af722c537b0b4002d4cead73ecc6de2bf2b25d51c6a3f0d1cff1796979940"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/residence1.nbt"
-hash = "31d0c389d41d40595a05b7becb225640a6e8a291738a8f333e023aa9a9a7f3d1"
+hash = "60aae8bd58ac6b46afecfbbe13a6b7f23c2ab5d530c024fdd965d7fa79ce047f"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/residence2.nbt"
-hash = "0e0470b8d432ef1e505a51ec7b6de615bf5ecfbe4ff8cfc016c2047a8ab8298f"
+hash = "b55948adf7422cefb44f2a95212a977044eab0c0c15dd1bbfbf7ff25a295f3ef"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/residence3.nbt"
-hash = "30f21f3be433e876db41f825f3d8672e21a161a907a161d296f23b907c5f9fa4"
+hash = "703e870ec731573af52fbceec2687eeaa0b49e9308cd4f73319849c85d4bb64e"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/residence4.nbt"
-hash = "6391bb0fd5bafffabc316d80ec108bf28f877ab538db0530131603a37022232a"
+hash = "2891568c9f84a70514358f99b29bec4d2015097c1c52bf0bf89313a0b2be06ab"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/square_1a.nbt"
@@ -17982,27 +17982,27 @@ hash = "4ec747791bdec10ae2201b9973c7a21338e122f5b09b4b9bb4c095f99cc412ac"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/stonemason1.nbt"
-hash = "c26d3bb83dcf455f6259c3ab6c4af3983c8422cd3b7c506f661a41241f120343"
+hash = "295d337f4ddcb3cd020401ba8687d841eae1183cd6c8c24b94298fa8cd171f78"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/stonemason2.nbt"
-hash = "f5b3f47677c074238ca2ecf16168c12ec3ae2e6cf97a2fc8ca1b2421c7722a44"
+hash = "3a39312d4658073551bd967cf45c2bd5ce2e3ab9320335e87927753cbd2b71f7"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/tavern1.nbt"
-hash = "850d5a53e399d070f3375e2251a53d64ce6c35530badafccefc7fe4da46c7f16"
+hash = "6cf7956cfe6cf61f5ffd5b5feea6f8ded462dc4b578133963be7a156065c0ce1"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/townhall1.nbt"
-hash = "ec28dfaf7aa5271e89e4d1d0bf72ab324a929ddecce414092bea10e64b2cc5ac"
+hash = "b287b71c94250be03fd1fa5410da0ddffb22c894958ad998c04469530579245c"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/townhall2.nbt"
-hash = "585373a2fd26ced9b73ef25c81eec50051257f4e4eadacc46ac9928835b0d900"
+hash = "fe16797708922c859b0f104296ef0004b6fa3ac20ec1a07d042193c9e9115ae6"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/atreides/townhall3.nbt"
-hash = "f93b8dbcf3bdc50b7c8614a2fb239d4d358d2d078822294481d4d892fbeaa79d"
+hash = "345ed727a45848ef061448bac8e99c5a0bf41dfc1999d88a7778bfaeb78b8235"
 
 [[files]]
 file = "kubejs/data/dune/structure/colony/bene_gesserit/builder1.nbt"
@@ -19922,7 +19922,7 @@ hash = "2b33ba2d53a55b78fa5afe1ce5fc09daeb4287f0013ef8dec7a8dd2b571bf2d5"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/caladan_village.json"
-hash = "5e6b16b8bd7193311f5c88874abb3ca5a918ce7a6f7208b8ea0c21e0214a608b"
+hash = "e520cf7831fc24abdc9784878449d8b135c537d1586c0b5c0231712b97e58402"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/carthag.json"
@@ -20898,7 +20898,7 @@ hash = "82f721c4e871a196ffc95dd3de3baa0568a2ebc23003ce93f8f0f00787ed29a1"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/giedi_trees.json"
-hash = "9d0812316df338e549503efc3d6f0e77fecc349bdbc73d1c5b7793ffed7a6b64"
+hash = "e6c3b2dc3ddc91ae5ad469bbcd2c443848714dfde5f9a557c1374dfb1e613f60"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/ore_buried_ice.json"
@@ -21490,7 +21490,7 @@ hash = "c09eecb6da7cd586656a5d0b2ef9b4bf99172c9d98ee6c2d148d2e3391c30f86"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_village.json"
-hash = "52582153e1504c45941bb67588316215594c8b7c8467fa22429cf2c1361989fc"
+hash = "80155b4af554bb5e261f27015a34e50b071f20f03dea9b55c6ed88718261c0f9"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carryall_drop.json"
@@ -21586,7 +21586,7 @@ hash = "33d975bcbd21bcf5f7918b90a36e24ee127f09c54495b34985ca253cd92b4422"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/kaitain_village.json"
-hash = "de3b4d5e32cbd552671270db303ff1f35646cf66a6987f17135a2600c600505f"
+hash = "3fedbe6c738a7a7f1bdc68ea485d20a9c1727a50d25715f6cbcdc9d8ccd68c22"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/no_chamber.json"
@@ -21622,7 +21622,7 @@ hash = "955852b94728976f26e77e5c1b46fe31129bbbf52637831c0ff9bbd030322388"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rock_arches.json"
-hash = "dc59b508b0258f425adc4b331ed4fb2bc6d00afabebfe81e388d2bcf01f9e84b"
+hash = "1e6d5f40e9f3aef8cb262ec9d2d738c14824d17ace72cf109cb69a1b7e9ed2c5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/rsd_dar_es_balat.json"
@@ -21642,7 +21642,7 @@ hash = "75d1ec7da70a3f98b4f2f6d806d3afb2d41ccfc6dfb27aa8c440e93f515096b2"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sbo_halt.json"
-hash = "227851805809d3ec3ec32eb35cb755047a68ccb4cbb5cce53492999a8d846996"
+hash = "feec4a91af1638cf5ac3af0c308a214db2238edc2f11c92cef0dc87e4719efcb"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sietch_cistern.json"
@@ -21698,7 +21698,7 @@ hash = "7996f9fb36e549afe7e0071569ec41f30b9dd79045a54c18e7a57183b640d221"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/wallach_village.json"
-hash = "ebf8459202fc4e62930d0f17a18cd312baf9a00ef1ceea8d3a4d585a9e2767fc"
+hash = "37558e975f772343b4abcf42605de7edd139c58acbc6440aadf9652189aaaa47"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/alia_temple/start.json"
@@ -25294,7 +25294,7 @@ hash = "405d6cef86f1ebfca231fecd51a12a27376b54f72c3fe43615bd48f3339e1f7e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_roads.js"
-hash = "b93d46144e9b8644f3ff579e56642d9f64e9938a6b3dcc47c760870974a479eb"
+hash = "ae3c1dad63df83fba3aca786552ed37b01d766f8ffd3c4493787b2d3346c0087"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_town.js"

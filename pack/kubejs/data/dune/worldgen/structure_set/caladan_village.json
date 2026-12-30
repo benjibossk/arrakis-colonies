@@ -15,19 +15,19 @@
  ],
  "placement": {
   "type": "dune_creatures:clear_of",
-  "spacing": 28,
-  "separation": 10,
+  "spacing": 18,
+  "separation": 8,
   "salt": 51190,
   "clear_of": [
    {
     "set": "dune:caladan_keep",
-    "chunks": 8
+    "chunks": 4
    }
   ],
   "ground": {
    "radius": 40,
    "max_rise": 16,
-   "min_y": 64,
+   "min_y": 60,
    "footprint": {
     "width": 17,
     "depth": 17,
