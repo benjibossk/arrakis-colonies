@@ -13463,5 +13463,12 @@
   "dune.rbr.gone": "The royal cart has gone into the Idaho River.",
   "dune.rbr.open": "Bridge of the Royal Road: open.",
   "dune.rbr.closed": "Bridge of the Royal Road: closed.",
-  "dune.rbr.reset": "The span is put back."
+  "dune.rbr.reset": "The span is put back.",
+  "dune.trn.open": "Trains open: the tram of Giedi Prime and the ore train of Ix are assembled when someone is near.",
+  "dune.trn.closed": "Trains closed. A train that stands at its station, near a player, becomes blocks again.",
+  "dune.trn.built": "[trains] %s: the train is assembled.",
+  "dune.trn.removed": "[trains] %s: the train is blocks again.",
+  "dune.trn.failed": "[trains] %s: assembly failed (%s).",
+  "dune.trn.away": "[trains] %s: not at its station or no player near, the train was left as it is.",
+  "dune.trn.old": "[trains] %s: this place has no rail (generated before the trains), nothing was changed."
 }

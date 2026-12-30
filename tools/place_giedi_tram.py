@@ -1,4 +1,6 @@
-"""Giedi Prime aerial tram: two stations, lattice pylon, two cables and one docked cabin, all in real blocks, a guard on each platform.
+"""Giedi Prime aerial tram: two stations, lattice pylon, two monorail beams (Steam 'n' Rails) and one car hung under the
+east one, all in real blocks, a guard on each platform. The car is built here as scenery; /dune_trains on (dune_trains.js)
+makes a real Create train of it, from the data tools/gen_trains.py takes from this file.
 The general traits come from the 1984 film Dune (a dark iron cabin with rounded ends hung under cables); original proportions, no loot.
 Usage: python -X utf8 tools/place_giedi_tram.py [outdir]"""
 import os, sys
@@ -9,12 +11,14 @@ from voxkit import V, fam, AIR
 M, C, D = 'minecraft:', 'create:', 'createdeco:'
 DEEP, STONE = fam(M + 'polished_deepslate'), fam(M + 'polished_blackstone')
 IRON, SHEET = C + 'industrial_iron_block', D + 'industrial_iron_sheet_metal[axis=y]'
-WINDOW, BARS = C + 'industrial_iron_window', D + 'industrial_iron_bars'
-CABLE, CHAIN = M + 'chain[axis=z]', M + 'chain[axis=y]'
+BARS = D + 'industrial_iron_bars'
+AMBER = M + 'waxed_copper_grate[waterlogged=false]'   # a full block: the amber mesh of the windows
+BEAM = 'railways:track_monorail[shape=zo,turn=false,waterlogged=false]'
+BOGEY = 'railways:mono_bogey[axis=z,upside_down=true,waterlogged=false]'
 LANTERN = M + 'lantern[hanging=true]'
 RED = D + 'red_industrial_iron_lamp[facing=up,inverted=true,lit=true]'
-WHEEL = C + 'large_cogwheel[axis=x]'
-DECK, ROOF, TRACK = 7, 14, 5          # walking deck, cable height, cable distance from the middle
+DECK, ROOF, TRACK = 7, 14, 5          # walking deck, top of the line, beam distance from the middle
+FRONT = 22                            # z of the front bogie: the car runs towards -z
 
 
 def girder(axis='y'): return f'{C}metal_girder[axis={axis},bottom=true,top=true,waterlogged=false,x={str(axis == "x").lower()},z={str(axis == "z").lower()}]'
@@ -23,13 +27,13 @@ def slab(f, t='bottom'): return f'{f[2]}[type={t}]'
 def rail(*d): return D + 'industrial_iron_catwalk_railing[' + ','.join(f'{k}={str(k in d).lower()}' for k in ('east', 'north', 'south', 'west')) + ']'
 
 
-def cables(v):
+def beams(v):
     for x in (-TRACK, TRACK):
-        for z in range(-28, 29): v.set(x, ROOF, z, CABLE)
+        for z in range(-27, 28): v.set(x, ROOF - 1, z, BEAM)
 
 
 def pylon(v):
-    """Lattice mast in the middle of the line, one arm under each cable."""
+    """Lattice mast in the middle of the line, one arm over the two beams."""
     v.fill(-2, 0, -2, 2, 0, 2, DEEP[0])
     for y in range(1, 17):
         for x in (-1, 1):
@@ -39,15 +43,12 @@ def pylon(v):
             for x in (-1, 1): v.set(x, y, 0, girder('z'))
         else:
             for x, z in ((0, -1), (0, 1), (-1, 0), (1, 0)): v.set(x, y, z, BARS)
-    for x in range(-TRACK - 1, TRACK + 2): v.set(x, ROOF - 1, 0, girder('x'))
-    for x in (-TRACK, TRACK):
-        for d in (-1, 1): v.set(x, ROOF - 1, d, stair(STONE, 'south' if d < 0 else 'north', 'top'))
-        v.set(x + (1 if x > 0 else -1), ROOF - 2, 0, stair(DEEP, 'west' if x > 0 else 'east', 'top'))
+    for x in range(-TRACK - 1, TRACK + 2): v.set(x, ROOF, 0, girder('x'))
     v.fill(-1, 17, -1, 1, 17, 1, SHEET); v.set(0, 18, 0, RED)
 
 
 def terminal(v, end):
-    """A black buttress under each cable end, its return wheel in a yoke, and the two tied by a beam."""
+    """A black buttress under each end of a beam, an iron stop on it, and the two tied together above."""
     zn = 28 * end
     for x in (-TRACK, TRACK):
         for dz in range(0, 4):
@@ -57,7 +58,7 @@ def terminal(v, end):
                 v.set(x + dx, top + 1, z, stair(DEEP, 'north' if end > 0 else 'south'))
         for y in (ROOF - 1, ROOF, ROOF + 1):
             for dx in (-1, 1): v.set(x + dx, y, zn, IRON)
-        v.set(x, ROOF - 1, zn, IRON); v.set(x, ROOF, zn, WHEEL); v.set(x, ROOF + 1, zn, IRON)
+        for y in (ROOF - 1, ROOF, ROOF + 1): v.set(x, y, zn, IRON)
         for dx in (-1, 1): v.set(x + dx, 6, zn - end, stair(STONE, 'west' if dx > 0 else 'east', 'top'))
         v.set(x, 9, zn - end, stair(DEEP, 'south' if end > 0 else 'north', 'top'))
     for x in range(-TRACK - 1, TRACK + 2):
@@ -91,7 +92,7 @@ def station(v, end):
     for x in range(9, 14):
         v.set(x, DECK + 1, zc + 6 * end, rail(outer))
         if x < 11: v.set(x, DECK + 1, zc - 6 * end, rail(inner))
-    for z in (zc - 5, zc + 5):                                # roof on four posts, open to the cabin
+    for z in (zc - 5, zc + 5):                                # roof on four posts, open to the car
         for x in (9, 13):
             for y in range(DECK + 1, DECK + 5): v.set(x, y, z, girder())
     for x in range(8, 15):
@@ -101,46 +102,50 @@ def station(v, end):
     v.set(13, DECK + 1, zc - 2, M + 'lectern[facing=west]'); v.set(13, DECK + 1, zc + 2, C + 'andesite_casing'); v.set(13, DECK + 2, zc + 2, M + 'lever[face=floor,facing=west]')
 
 
-def cabin(v, zc):
-    """5 wide, 11 long, 5 high, hung by two trolleys from the cable over x = TRACK."""
-    x0, y0 = TRACK, DECK
-    for dz in range(-5, 6):
-        z = zc + dz; w = 1 if abs(dz) == 5 else 2; side = 'north' if dz > 0 else 'south'
+def cabin():
+    """The car of the hanging line, docked at the south platform (z 12 to 24, x 3 to 7): rounded ends, two thick ribbed
+    bands, mesh glazing, a middle door, two bogies on the roof. u counts from the front bogie, towards -z."""
+    b, x0 = {}, TRACK
+    def put(dx, y, u, st): b[(x0 + dx, y, FRONT - u)] = st
+    for u in range(-2, 11):
+        end = u in (-2, 10); w = 1 if end else 2; out = 'south' if u == -2 else 'north'   # towards the outside of that end
+        back = 'north' if u == -2 else 'south'                                              # towards the middle of the car
         for dx in range(-w, w + 1):
-            edge = abs(dx) == w or abs(dz) == 5
-            v.set(x0 + dx, y0, z, IRON)
-            v.set(x0 + dx, y0 + 1, z, IRON if edge else AIR)
-            v.set(x0 + dx, y0 + 2, z, (WINDOW if not (abs(dz) >= 4 and abs(dx) == w) else IRON) if edge else AIR)
-            v.set(x0 + dx, y0 + 3, z, (WINDOW if not (abs(dz) >= 4 and abs(dx) == w) else IRON) if edge else AIR)
-            v.set(x0 + dx, y0 + 4, z, IRON)
-        if abs(dz) == 5:                                      # rounded corners of the two ends
-            out = 1 if dz > 0 else -1
+            edge = abs(dx) == w or end
+            put(dx, DECK - 1, u, stair(DEEP, back, 'top') if end else
+                stair(DEEP, 'east' if dx < 0 else 'west', 'top') if abs(dx) == 2 else DEEP[0])   # rounded belly
+            put(dx, DECK, u, STONE[0] if edge else DEEP[0])
+            put(dx, DECK + 1, u, SHEET if edge else None)                                  # the lower ribbed band
+            put(dx, DECK + 2, u, AMBER if edge else None)                                  # the screened glazing
+            put(dx, DECK + 3, u, SHEET if edge else None)                                  # the upper ribbed band
+            put(dx, DECK + 4, u, stair(STONE, back) if end else
+                stair(STONE, 'east' if dx < 0 else 'west') if abs(dx) == 2 else STONE[0])
+        if end:                                                                             # the corners, one step in
             for dx in (-2, 2):
                 face = 'east' if dx < 0 else 'west'
-                v.set(x0 + dx, y0, z, stair(STONE, face, 'top')); v.set(x0 + dx, y0 + 4, z, stair(STONE, face))
-                for y in (y0 + 1, y0 + 2, y0 + 3): v.set(x0 + dx, y, z, f'{D}industrial_iron_bars')
-            for dx in (-1, 0, 1):
-                v.set(x0 + dx, y0, z + out, stair(STONE, 'north' if out > 0 else 'south', 'top'))
-                v.set(x0 + dx, y0 + 4, z + out, stair(STONE, 'north' if out > 0 else 'south'))
-            v.set(x0, y0 + 3, z + out, slab(STONE, 'top')); v.set(x0, y0 + 2, z + out, LANTERN)
-    for dz in range(-4, 5):                                   # second layer of the roof
-        for dx in (-1, 0, 1):
-            v.set(x0 + dx, y0 + 5, zc + dz, stair(DEEP, 'east' if dx < 0 else 'west') if dx else slab(DEEP))
-    for half, y in (('lower', y0 + 1), ('upper', y0 + 2)):    # the middle door, on the platform side
-        v.set(x0 + 2, y, zc, f'{C}train_door[facing=west,half={half},hinge=left,open=false,visible=true]')
-    v.set(x0 + 2, y0 + 3, zc, IRON)
-    for dz in (-3, 0, 3): v.set(x0, y0 + 3, zc + dz, LANTERN)
-    for dz in (-3, -2, 2, 3): v.set(x0 - 1, y0 + 1, zc + dz, stair(DEEP, 'west'))      # benches
-    for dz in (-3, 3):                                        # the two trolleys, a wheel on each side of the cable
-        v.set(x0, y0 + 5, zc + dz, IRON); v.set(x0, y0 + 6, zc + dz, girder())
-        for dx in (-1, 1): v.set(x0 + dx, ROOF, zc + dz, WHEEL); v.set(x0 + dx, y0 + 6, zc + dz, stair(STONE, 'east' if dx < 0 else 'west'))
+                put(dx, DECK - 1, u, None); put(dx, DECK, u, stair(STONE, face, 'top'))
+                for y in (DECK + 1, DECK + 2, DECK + 3): put(dx, y, u, None)
+                put(dx, DECK + 4, u, stair(STONE, face))
+    for half, y in (('lower', DECK + 1), ('upper', DECK + 2)):                              # the middle door, platform side
+        put(2, y, 4, f'{C}train_door[facing=west,half={half},hinge=left,open=false,powered=false,visible=true]')
+    for u in range(3, 6):                                                                   # the frame of the door
+        put(2, DECK + 3, u, SHEET)
+    for u in (3, 5):
+        for y in (DECK + 1, DECK + 2): put(2, y, u, IRON)
+    put(0, DECK + 1, 8, f'{C}controls[facing=north,open=false,virtual=false,waterlogged=false]')
+    for u in (2, 3, 5, 6): put(-1, DECK + 1, u, C + 'black_seat')                           # seats along the far side
+    for u in (2, 6): put(0, DECK + 3, u, LANTERN)
+    for u in range(2, 7):                                                                   # the hump of the roof
+        for dx in (-1, 0, 1): put(dx, ROOF - 2, u, slab(STONE))
+    for u in (0, 8): put(0, ROOF - 2, u, BOGEY)
+    return {k: st for k, st in b.items() if st}
 
 
 def tram():
     v = V()
-    cables(v); pylon(v)
+    beams(v); pylon(v)
     for end in (-1, 1): terminal(v, end); station(v, end)
-    cabin(v, 18)
+    v.b.update(cabin())
     for end in (-1, 1): v.mark(11, DECK + 1, 18 * end, 'harkonnen', 'harkonnen_g')     # one guard per platform (dune_camps.js)
     return v
 

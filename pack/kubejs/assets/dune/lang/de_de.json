@@ -13463,5 +13463,12 @@
   "dune.rbr.gone": "Der königliche Wagen ist im Idaho-Fluss versunken.",
   "dune.rbr.open": "Brücke der Königsstraße: offen.",
   "dune.rbr.closed": "Brücke der Königsstraße: geschlossen.",
-  "dune.rbr.reset": "Der Brückenbogen ist wiederhergestellt."
+  "dune.rbr.reset": "Der Brückenbogen ist wiederhergestellt.",
+  "dune.trn.open": "Züge geöffnet: Die Hängebahn von Giedi Primus und der Erzzug von Ix werden zusammengesetzt, wenn jemand in der Nähe ist.",
+  "dune.trn.closed": "Züge geschlossen. Ein Zug an seinem Bahnhof, in Spielernähe, wird wieder zu Blöcken.",
+  "dune.trn.built": "[Züge] %s: Der Zug ist zusammengesetzt.",
+  "dune.trn.removed": "[Züge] %s: Der Zug besteht wieder aus Blöcken.",
+  "dune.trn.failed": "[Züge] %s: Zusammensetzen fehlgeschlagen (%s).",
+  "dune.trn.away": "[Züge] %s: nicht am Bahnhof oder kein Spieler in der Nähe, der Zug bleibt, wie er ist.",
+  "dune.trn.old": "[Züge] %s: Dieser Ort hat kein Gleis (vor den Zügen erzeugt), nichts wurde geändert."
 }

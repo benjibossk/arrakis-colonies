@@ -13463,5 +13463,12 @@
   "dune.rbr.gone": "Le chariot royal a sombré dans la rivière Idaho.",
   "dune.rbr.open": "Pont de la Route royale : ouvert.",
   "dune.rbr.closed": "Pont de la Route royale : fermé.",
-  "dune.rbr.reset": "La travée est remise en place."
+  "dune.rbr.reset": "La travée est remise en place.",
+  "dune.trn.open": "Trains ouverts : le tramway de Giedi Prime et le train de minerai d'Ix sont assemblés quand quelqu'un est près.",
+  "dune.trn.closed": "Trains fermés. Un train à sa gare, près d'un joueur, redevient des blocs.",
+  "dune.trn.built": "[trains] %s : le train est assemblé.",
+  "dune.trn.removed": "[trains] %s : le train est redevenu des blocs.",
+  "dune.trn.failed": "[trains] %s : assemblage impossible (%s).",
+  "dune.trn.away": "[trains] %s : pas à sa gare ou aucun joueur près, le train est laissé tel quel.",
+  "dune.trn.old": "[trains] %s : ce lieu n'a pas de voie (généré avant les trains), rien n'a été changé."
 }

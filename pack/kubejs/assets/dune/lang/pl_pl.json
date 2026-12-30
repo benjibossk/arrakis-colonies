@@ -13463,5 +13463,12 @@
   "dune.rbr.gone": "Królewski wóz wpadł do rzeki Idaho.",
   "dune.rbr.open": "Most Królewskiej Drogi: otwarty.",
   "dune.rbr.closed": "Most Królewskiej Drogi: zamknięty.",
-  "dune.rbr.reset": "Przęsło zostało odbudowane."
+  "dune.rbr.reset": "Przęsło zostało odbudowane.",
+  "dune.trn.open": "Pociągi otwarte: kolejka z Giedi Prime i pociąg z rudą z Ix są składane, gdy ktoś jest w pobliżu.",
+  "dune.trn.closed": "Pociągi zamknięte. Pociąg stojący na swojej stacji, blisko gracza, znów staje się blokami.",
+  "dune.trn.built": "[pociągi] %s: pociąg został złożony.",
+  "dune.trn.removed": "[pociągi] %s: pociąg znów jest blokami.",
+  "dune.trn.failed": "[pociągi] %s: nie udało się złożyć (%s).",
+  "dune.trn.away": "[pociągi] %s: nie stoi na stacji lub nie ma gracza w pobliżu, pociąg zostaje bez zmian.",
+  "dune.trn.old": "[pociągi] %s: to miejsce nie ma torów (wygenerowane przed pociągami), nic nie zmieniono."
 }

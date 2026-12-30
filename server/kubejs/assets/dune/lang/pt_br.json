@@ -13463,5 +13463,12 @@
   "dune.rbr.gone": "O carro real afundou no rio Idaho.",
   "dune.rbr.open": "Ponte da Estrada Real: aberta.",
   "dune.rbr.closed": "Ponte da Estrada Real: fechada.",
-  "dune.rbr.reset": "O vão foi reposto."
+  "dune.rbr.reset": "O vão foi reposto.",
+  "dune.trn.open": "Trens abertos: o bonde de Giedi Prime e o trem de minério de Ix são montados quando há alguém por perto.",
+  "dune.trn.closed": "Trens fechados. Um trem parado em sua estação, perto de um jogador, volta a ser blocos.",
+  "dune.trn.built": "[trens] %s: o trem foi montado.",
+  "dune.trn.removed": "[trens] %s: o trem voltou a ser blocos.",
+  "dune.trn.failed": "[trens] %s: a montagem falhou (%s).",
+  "dune.trn.away": "[trens] %s: não está na estação ou não há jogador por perto, o trem foi deixado como está.",
+  "dune.trn.old": "[trens] %s: este lugar não tem trilhos (gerado antes dos trens), nada foi alterado."
 }

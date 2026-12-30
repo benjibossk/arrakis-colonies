@@ -13463,5 +13463,12 @@
   "dune.rbr.gone": "皇家座车坠入了爱达荷河。",
   "dune.rbr.open": "皇家大道之桥：已开放。",
   "dune.rbr.closed": "皇家大道之桥：已关闭。",
-  "dune.rbr.reset": "桥段已复原。"
+  "dune.rbr.reset": "桥段已复原。",
+  "dune.trn.open": "列车已开放：羯地主星的悬挂电车和伊克斯的矿石列车会在有人靠近时组装。",
+  "dune.trn.closed": "列车已关闭。停在车站且附近有玩家的列车会变回方块。",
+  "dune.trn.built": "[列车] %s：列车已组装。",
+  "dune.trn.removed": "[列车] %s：列车已变回方块。",
+  "dune.trn.failed": "[列车] %s：组装失败（%s）。",
+  "dune.trn.away": "[列车] %s：不在车站或附近没有玩家，列车保持原样。",
+  "dune.trn.old": "[列车] %s：此处没有轨道（在加入列车之前生成），未做任何改动。"
 }
