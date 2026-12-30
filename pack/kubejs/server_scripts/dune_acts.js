@@ -23,20 +23,25 @@ const ACT_PEOPLE = {
   mentat_master: { by: 'choam_factor', dim: 'dune:arrakis' } // the Mentat school (dune_schools.js)
 }
 function actPeople(s) {
+  const era = memEra(s)   // dune_memory.js: who is dead in this era, and for whom he stays
   s.players.forEach(p => {
     const dim = String(p.level.dimension), here = Object.keys(ACT_PEOPLE).filter(w => ACT_PEOPLE[w].dim == dim)
-    if (here.length == 0) return
-    const crowd = p.level.getEntities().filter(en => String(en.type) == 'easy_npc:humanoid' && en.distanceToSqr(p) < 64 * 64)
+    const crowd = memPass(s, p.level.getEntities().filter(en => String(en.type) == 'easy_npc:humanoid' && en.distanceToSqr(p) < 64 * 64), era)
+    memSeats(s, p, era)
     here.forEach(w => {
       const by = crowd.find(en => en.tags.contains('dune_npc_' + ACT_PEOPLE[w].by) && en.distanceToSqr(p) < 24 * 24)
       if (!by || crowd.some(en => en.tags.contains('dune_npc_' + w) && en.distanceToSqr(by) < 32 * 32)) return
+      const state = memState(era, w, memNear(s.players, by))
+      if (state == 'gone') return
       const at = actBeside(p.level, by, crowd)
       if (!at) return
       const run = c => s.runCommandSilent(`execute in ${dim} positioned ${at.x} ${at.y} ${at.z} run ${c}`)
       run(`easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${w}.npc.snbt ~ ~ ~`)
       run(`tp @e[type=easy_npc:humanoid,tag=dune_npc_${w},distance=..3,limit=1,sort=nearest] ~ ~ ~ ${yawOf(by).toFixed(1)} 0`)
       const made = p.level.getEntities().find(en => en.tags.contains('dune_npc_' + w) && en.distanceToSqr(by) < 100)
-      if (made) crowd.push(made)
+      if (!made) return
+      memDress(s, made, w, era, state)
+      crowd.push(made)
     })
   })
 }
@@ -594,6 +599,7 @@ const ACT_TALK = {
   },
   atreides_officer: (s, p, h) => {
     if (h != 'atreides' || !storyOnArrakis(p) || !actOpen(p)) return
+    memFirst(p, 'feyd', 'atreides_officer')
     sietchSays(p, 'atreides_officer', TR('act.feyd.challenge'))
     dvTellraw(s, p, [dvButton('act.feyd.accept', 'red', '/dune_act feyd')])
   },
@@ -608,7 +614,7 @@ ItemEvents.entityInteracted(e => {
   if (!p || !s || String(e.hand) != 'MAIN_HAND' || String(e.target.type) != 'easy_npc:humanoid' || duelOf(p)) return
   if (p.isCrouching() || String(p.mainHandItem.id) == 'dune:poison_vial') return // challenge, kanly or poisoned cup
   const who = Object.keys(ACT_TALK).find(w => e.target.tags.contains('dune_npc_' + w))
-  if (who) s.scheduleInTicks(2, () => ACT_TALK[who](s, p, getFaction(p)))
+  if (who) s.scheduleInTicks(2, () => { memFirst(p, who); ACT_TALK[who](s, p, getFaction(p)) })
 })
 
 ServerEvents.tick(e => {

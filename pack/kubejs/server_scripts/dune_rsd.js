@@ -8,7 +8,19 @@ function rsdStaff(s, at) { s.runCommandSilent(`${at}rsd_gardener] at @s run ${RS
 
 ItemEvents.entityInteracted(e => {
   if (!e.target || !e.player || String(e.hand) != 'MAIN_HAND' || e.target.tags.contains('rsd_gardener') != true) return
-  e.player.tell(TR('rsd.gardener').color('green').append(Text.of(': ').color('green')).append(TR('rsd.gardener.say').color('gray')))
+  e.player.tell(TR('rsd.gardener').color('green').append(Text.of(': ').color('green')).append(TR(rsdNoteThere(e.server) ? 'rsd.gardener.note' : 'rsd.gardener.say').color('gray')))
+})
+
+// The note of Margot Fenring (wiki, page Margot Fenring): before the Atreides came she left Jessica a coded message in
+// this conservatory. The words on the paper are harmless; the warning is in dots that only a Sister's fingers read.
+// First era only. Made up: that it lies under any of the great leaves, and that others than Jessica may find it.
+const rsdNoteThere = s => eraLoad(s).era == 1
+BlockEvents.rightClicked('minecraft:big_dripleaf', e => {
+  const p = e.player, s = e.server
+  if (!p || !s || String(e.hand) != 'MAIN_HAND' || !rsdNoteThere(s)) return
+  if (!resultat(s, `execute at ${p.username} if entity @e[tag=rsd_gardener,distance=..8]`)) return
+  p.tell(TR('rsd.note').color('gold'))
+  p.tell(TR(getFaction(p) == 'bene_gesserit' ? 'rsd.note.dots' : 'rsd.note.blind').color('light_purple'))
 })
 
 // p5_balat, the chamber: when the place of the mission is Dar-es-Balat itself (tools/gen_rsd.py), what is listened for

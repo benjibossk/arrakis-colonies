@@ -66,7 +66,8 @@ function trialRideEnd(p, st) {
 // ---------- talk ----------
 function sietchSays(p, who, text) {
   const other = typeof vilSpeaker == 'function' ? vilSpeaker(p, who) : null   // dune_villages.js: the naib is not always the naib
-  p.tell((other || Text.translate('entity.dune.npc_' + who)).color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
+  const name = typeof memKey == 'function' ? memKey(memEra(p.server), who) : 'entity.dune.npc_' + who   // dune_memory.js: the dead
+  p.tell((other || Text.translate(name)).color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
   npcVoice(p, who, text)
 }
 function naibTalk(p) {
