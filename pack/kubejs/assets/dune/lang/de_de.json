@@ -108,6 +108,7 @@
   "dune.rep.line_next": "%1$s: %2$s — %3$s (nächster: %4$s bei %5$s)",
   "dune.caravan.approach": "Eine Karawane nähert sich: %s. Sie zieht in 5 Minuten weiter.",
   "dune.team.officer": "Du bist jetzt Offizier von %s, der Kolonie deines Teams.",
+  "dune.team.owner_only": "Nur der Besitzer der Kolonie kann sie abgeben.",
   "dune.oath.already": "Du hast bereits einen Eid geschworen: %s. Auf Arrakis verrät man nicht zweimal.",
   "dune.oath.subtitle": "Eid geschworen",
   "dune.oath.announce": "%1$s hat einen Eid geschworen: %2$s.",

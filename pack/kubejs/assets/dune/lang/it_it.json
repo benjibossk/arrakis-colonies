@@ -108,6 +108,7 @@
   "dune.rep.line_next": "%1$s: %2$s — %3$s (prossimo: %4$s a %5$s)",
   "dune.caravan.approach": "Una carovana si avvicina: %s. Ripartirà tra 5 minuti.",
   "dune.team.officer": "Ora sei ufficiale di %s, la colonia della tua squadra.",
+  "dune.team.owner_only": "Solo il proprietario della colonia può cederla.",
   "dune.oath.already": "Hai già pronunciato un giuramento: %s. Su Arrakis non si tradisce due volte.",
   "dune.oath.subtitle": "Giuramento pronunciato",
   "dune.oath.announce": "%1$s ha pronunciato un giuramento: %2$s.",

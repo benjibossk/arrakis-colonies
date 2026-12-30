@@ -108,6 +108,7 @@
   "dune.rep.line_next": "%1$s: %2$s — %3$s (다음: %4$s — %5$s 달성 시)",
   "dune.caravan.approach": "상단이 다가옵니다: %s. 5분 후 떠납니다.",
   "dune.team.officer": "이제 팀 식민지 %s의 장교입니다.",
+  "dune.team.owner_only": "식민지는 소유자만 넘길 수 있습니다.",
   "dune.oath.already": "이미 서약을 맹세했습니다: %s. 아라키스에서 배신은 한 번뿐입니다.",
   "dune.oath.subtitle": "서약을 맹세했습니다",
   "dune.oath.announce": "%1$s 님이 서약을 맹세했습니다: %2$s.",

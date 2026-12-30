@@ -108,6 +108,7 @@
   "dune.rep.line_next": "%1$s：%2$s — %3$s（下一级：%4$s，需 %5$s）",
   "dune.caravan.approach": "一支商队正在靠近：%s。它将在 5 分钟后离开。",
   "dune.team.officer": "你现在是队伍殖民地 %s 的军官。",
+  "dune.team.owner_only": "只有殖民地的所有者才能转让它。",
   "dune.oath.already": "你已立下誓言：%s。在厄拉科斯，人不会背叛两次。",
   "dune.oath.subtitle": "誓言已立",
   "dune.oath.announce": "%1$s 立下了誓言：%2$s。",

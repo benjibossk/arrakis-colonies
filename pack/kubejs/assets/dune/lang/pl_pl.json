@@ -108,6 +108,7 @@
   "dune.rep.line_next": "%1$s: %2$s — %3$s (następna: %4$s od %5$s)",
   "dune.caravan.approach": "Zbliża się karawana: %s. Odjedzie za 5 minut.",
   "dune.team.officer": "Masz teraz rangę oficera w kolonii swojej drużyny: %s.",
+  "dune.team.owner_only": "Tylko właściciel kolonii może ją oddać.",
   "dune.oath.already": "Przysięga została już złożona: %s. Na Arrakis nie zdradza się dwa razy.",
   "dune.oath.subtitle": "Przysięga złożona",
   "dune.oath.announce": "%1$s składa przysięgę: %2$s.",
