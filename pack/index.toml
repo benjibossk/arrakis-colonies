@@ -318,47 +318,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "7e956afe20fd776693eef6776e33cf130f01f28c4877b1a59bc8d6e96c941ad2"
+hash = "3b416ba570b19023416e52c5196614a7c379cfb3d4c760479034041e6afbd1a1"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "bdb17ce85c0ce183c323c89f26db0e27a85bab7f6d545677ea762262d5973c6a"
+hash = "1ceb02549dd9652a7b4a28d492df1c9dc64a5e106df3e2828569083c448ca5a9"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "246897f2935efcd1aea81551b2cfa2b7ffab13a8fffc8eda88cd3c416fe7d03d"
+hash = "da9db4e725dd530d67f9ca7fdf8fecfe5112af140180e2e8df56a88a9ffb2934"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "4d59e86e51579e00418400e41301b17f80f635829f2905dd320bba2b0b909ba0"
+hash = "7d3d79814db2bac9832c51c80db3084e263e18796d356e242d7655541ebe347b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "4395c6b182a5b9df2cfe9caa1636363474640ec4352ea1a0d91d34992f34d63f"
+hash = "24a6e416a785658666225b1acbaf94ed2ebd7c79abbadf70600d19bb353fe7e5"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "6740ec07ce0ac7b9637b8d9a034e8e36014cd070b48d783cdbd3a63deaf491c4"
+hash = "7de29c8efb6ff245128cbc5a14d9c1b37c06330369bfa410ef48af18dd7155e7"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "eb174b2aaa172632e0a16999fc5cbe1cdb816d3cf3343c24f998f13f1d80143a"
+hash = "c788ad4d887066321c32cfbde070d11bba1e74d5f9980ba2bb1a851bffcd1c13"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "fe4e8cc631dc618fa558adaf75ac97612d38b242e7b31468881949878591b1e6"
+hash = "a5cc3cbff82930709aaea53544349370fe0bfa5fc353f773fa7244aa31f4cf6e"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "0f22cf5def59ca40457a313ae1dde91a0e121ad024ae08ff6e9b880a67337906"
+hash = "e9dbf204069909e2d6a83b374f71e9484a5fe1bc37c3b41c6f18d17d745a998d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "9da64fc77d4932ae7aab78696ea849c1c5f2f8f95f40d367a803c00e95d097eb"
+hash = "5ab66841f2de25dd2a7f9b7017abca062c836fd6d68825b247e46f333a3b68ba"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "a71dbb8d1a997c2f396ede5e6fcf797c53d9f03fa7e4398af0a04991deb7cd27"
+hash = "75219e57fb870c124a253c7aba8cf0c8251638a9b372f390d36a5958eb189163"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -11789,6 +11789,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_w
 hash = "5febcf4e21389fceff0717b13425b1d767b03e511ddded735db46f65944d8448"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/sbocaptainmale1_a.png"
+hash = "a1e76dc92e82b62a0028004b3ca778a9338c3a1b1fa6267b4d833c532ca04e9f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/sbocaptainmale1_b.png"
+hash = "a1e76dc92e82b62a0028004b3ca778a9338c3a1b1fa6267b4d833c532ca04e9f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/sbocaptainmale1_d.png"
+hash = "a1e76dc92e82b62a0028004b3ca778a9338c3a1b1fa6267b4d833c532ca04e9f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/sbocaptainmale1_w.png"
+hash = "a1e76dc92e82b62a0028004b3ca778a9338c3a1b1fa6267b4d833c532ca04e9f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/sboforemanmale1_a.png"
+hash = "e1e3a91aed7b70af551b40ea7fa2a14fb4889e210dcbe2ca82a380c8bc72b62b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/sboforemanmale1_b.png"
+hash = "e1e3a91aed7b70af551b40ea7fa2a14fb4889e210dcbe2ca82a380c8bc72b62b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/sboforemanmale1_d.png"
+hash = "e1e3a91aed7b70af551b40ea7fa2a14fb4889e210dcbe2ca82a380c8bc72b62b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/sboforemanmale1_w.png"
+hash = "e1e3a91aed7b70af551b40ea7fa2a14fb4889e210dcbe2ca82a380c8bc72b62b"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/signallermale1_a.png"
 hash = "843d139a96369c80ea57ed8cb0dc7cc2f2d9c09deb4ddcd0de17704b8c9a60f2"
 
@@ -11819,6 +11851,22 @@ hash = "a0ca8a1530cd6357cc83bce05e9d846c5433b17c5de099443c2304fc402d5dab"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/skywatchermale1_w.png"
 hash = "a0ca8a1530cd6357cc83bce05e9d846c5433b17c5de099443c2304fc402d5dab"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/suboidmale1_a.png"
+hash = "f2f0be17fcf3942dcc0dfe3d1d1abbbf161ebe875b06d531f7f4f60d03f3568f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/suboidmale1_b.png"
+hash = "c085202925b573d8e6802c6b0cbe70e7ea9838fa6e942c23e633f293f30eae93"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/suboidmale1_d.png"
+hash = "d57098705008c633d9b4c15ba72f1dba2ab704a1a6b0d70e71f8cbe6103dd845"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/suboidmale1_w.png"
+hash = "e1e3a91aed7b70af551b40ea7fa2a14fb4889e210dcbe2ca82a380c8bc72b62b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/tegveteranmale1_a.png"
@@ -16581,6 +16629,10 @@ file = "kubejs/data/dune/loot_table/chests/salusa.json"
 hash = "021bf6ae73e32023327b051e3a204b7c4a04814fa57cd07f6c3e5116578db200"
 
 [[files]]
+file = "kubejs/data/dune/loot_table/chests/sbo.json"
+hash = "31aaa55bf7f911e72f72919df974796cbd0efc360483f3e51387db462dd06504"
+
+[[files]]
 file = "kubejs/data/dune/loot_table/chests/sietch.json"
 hash = "3c42006adfefb52deca22e2003c8f09e691520137574e29906ee1051790964c3"
 
@@ -17253,6 +17305,10 @@ file = "kubejs/data/dune/structure/salusa_workshop.nbt"
 hash = "bd365121028a823b4681a155016f4af496cc7a4bc6425c03e8130d5589370c9f"
 
 [[files]]
+file = "kubejs/data/dune/structure/sbo_halt.nbt"
+hash = "10952d22220e8b67ca73f3707859c63ba55a2ce901e643a403c565b9a1c1ce79"
+
+[[files]]
 file = "kubejs/data/dune/structure/scenery/basalt_columns_1.nbt"
 hash = "cbf91df5e20b0077c6c61a344ed4573e85890f3d7e5b089e9f53d63098e91346"
 
@@ -17905,6 +17961,10 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/salusa_workshop.json"
 hash = "6d90155a32ffeff14e7f550e61f9b38f1073f5875884405c684b1b6f4f0e8a29"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/sbo_halt.json"
+hash = "c0816e6366f3194d53b21a638233a13b4f520d05d6aaed8fb1cfca2ccae16fdc"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/sietch.json"
 hash = "08cb90f56a73cc6c9843d59ebd1d121bb18d3718d2c926b9875d8d093cc3bb6c"
 
@@ -18127,6 +18187,10 @@ hash = "03af0b96faa0777f5035e5fa197e20741f6d0475efe4bb52fb4ef3f0453e63af"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/salusa_workshop.json"
 hash = "b0357fdd7c4f4ceb3b756870ef04e2929dfdca72262bccaebf6d971e33e95441"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/sbo_halt.json"
+hash = "6ca9cc3b2d6f32ceb70bda6443db11fb6cda9591751cc798e36c5a7425f05745"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/sietch.json"
@@ -18893,6 +18957,10 @@ file = "kubejs/data/dune/worldgen/structure/salusa_workshop.json"
 hash = "28c9f7d47664bd7827d415f4dc99f672b2417c60a45b59b099d95d2afd563171"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure/sbo_halt.json"
+hash = "fc6c32ba5187f73036724073fb23ac7e88306be8a66efc5e7f6232c23ba9db8c"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure/sietch.json"
 hash = "eed1b5ded1e286da4e411760b9c6d0a1c5c3b054c08ce7238b02c635e34a48d8"
 
@@ -19111,6 +19179,10 @@ hash = "637294d522bc55a43f27c106c05c85ea8ddb99cf8a6c4c3763e8ec612493a877"
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/salusa_workshop.json"
 hash = "cdcdbe48677950644e962ce02cd9d79bff637de7de795e1b5ce9dea7a090e4d7"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/sbo_halt.json"
+hash = "0033b70721c0955152363fd4bb487f339061ab9ae1ea47e918345c9cc8116ab2"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sietch_cistern.json"
@@ -19415,6 +19487,10 @@ hash = "1b621e8c477fd6c61bffc8c5fef4bf28df3f3eccc470ad8dc0a54c673d8f53ea"
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/salusa_workshop/start.json"
 hash = "923654a43c20aa78e09e1115accc3375605fbf113582d9defd7a95b2633119b0"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/sbo_halt/start.json"
+hash = "66a6eab405c05afcad12549779ef22d420a9fe0ff0c3ee14140bd23519e9560c"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/sietch/start.json"
@@ -20498,7 +20574,7 @@ hash = "3e3668f76013d4ce310ffa0728e8b8b7c6e86d664e029f68982b2534254bbd7c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras.js"
-hash = "ca42e3b6f83f022e1f7f65eea6568d67cef7aca8aa4f2e40eaa412ad7f927b81"
+hash = "ac301cb0533764f8ac93649ba472cecfe1bc632e1a3c25bc6254763d35fbc2a7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras_engine.js"
@@ -20938,7 +21014,7 @@ hash = "1975025cb6f8248b41b3656c46009cf9f8f33d130d4e014b327eb3bf6818e820"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "0b89016de0f0ef63d6792c4d5f87890b77c1e141e2f9f582e3c17c6b19687f5e"
+hash = "5407ae7584793c8fcb502dba6e8bf4c2eefaf0ab062a2162adddd911a9998773"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
@@ -21147,6 +21223,10 @@ hash = "46c2587030089f495ae4a343382ec2716f3395905833a4aa81ba199e8f70f268"
 [[files]]
 file = "kubejs/server_scripts/dune_salusafolk_engine.js"
 hash = "2f6d46329c0cf88d9d10815a5cf5e9133b1053cf60cb36ea31cb38d92d89664c"
+
+[[files]]
+file = "kubejs/server_scripts/dune_sbo.js"
+hash = "8d9696d9d80f0001c6321a6a46e44ee2d2743c2d1128f76b051c02fa98b2b651"
 
 [[files]]
 file = "kubejs/server_scripts/dune_scarab.js"
@@ -21375,6 +21455,10 @@ hash = "9b3de2dc66279f9942b4a74bbb74e3a65fa45a732200e8e0b61ab5ec6cb0c579"
 [[files]]
 file = "kubejs/server_scripts/dune_story_s3.js"
 hash = "5962f5fabdc223c3ffdf68694fefe1adc231847af4c11922c9db0fcf42f4f2a1"
+
+[[files]]
+file = "kubejs/server_scripts/dune_story_sbo.js"
+hash = "ec64b9a5841ea69aaa956d2e0b977637627e44a825bd0f051713b04994c05899"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_t0.js"
