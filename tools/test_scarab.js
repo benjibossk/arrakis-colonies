@@ -70,6 +70,8 @@ test('textures, lit texels, 300 boxes at most, no wheel', () => {
   assert.ok(cubes.some(c => c.mat === 'glow') && cubes.some(c => c.mat === 'smoke'))
   assert.ok(cubes.length <= 300, cubes.length + ' boxes')
   assert.ok(!bones.some(b => b.name.startsWith('wheel')))
+  // the box UV floors each size: under one pixel, a face has no texture at all
+  assert.deepStrictEqual(cubes.filter(c => c.size.some(s => s < 1)), [])
 })
 test('4.6 to 5 blocks long, 2.4 to 2.6 high, floating about 0.4 block', () => {
   const lo = i => Math.min(...cubes.map(c => c.min[i])) / 16, hi = i => Math.max(...cubes.map(c => c.min[i] + c.size[i])) / 16
