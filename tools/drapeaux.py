@@ -576,4 +576,5 @@ def bannieres(tex, cli, srv, planche):
     s.save(planche.with_name('bannieres.png'))
 
 
-main()
+if __name__ == '__main__':
+    main()

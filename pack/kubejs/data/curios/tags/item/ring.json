@@ -1,0 +1,4 @@
+{
+  "replace": false,
+  "values": ["dune:signet_atreides", "dune:signet_harkonnen", "dune:signet_corrino", "dune:signet_smugglers", "dune:signet_bene_gesserit", "dune:signet_fremen"]
+}
