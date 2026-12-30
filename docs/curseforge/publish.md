@@ -1,6 +1,6 @@
 # Publication checklist
 
-Nothing here is published yet. Do the steps in order. Do not send the Sandworm approval form again: it was sent on 2026-12-22.
+State on 2026-12-30: our eight mods are published and approved as Beta files, and `pack/mods/*.pw.toml` points at them. The modpack project (1893445) exists and has no file yet: steps 4 to 6 are left. Do not send the Sandworm approval form again: it was sent on 2026-12-22.
 
 ## Rules that apply (read on 2026-12-24)
 
@@ -23,7 +23,7 @@ No page read covers fan works of a book or film, or a server pack that downloads
 3. **Sandworms.** See step 3.
 4. **Beta before the test evening.** Decided on 2026-12-24: publish as Beta to get more testers. The pack page says so.
 
-State checked on 2026-12-24: the sandworm port is not on the approved non-CurseForge list, so a pack holding it is rejected. The plan is our own GPL-3.0 fork, published like our other mods.
+The sandworm port is not on the approved non-CurseForge list, so a pack holding it is rejected. Our own GPL-3.0 fork is published like our other mods and the pack uses it.
 
 Once a project exists, files can be sent with `tools/upload_curseforge.py` (official Upload API; it cannot create projects). Avatars: `avatars/<slug>.png`, drawn by `make_mod_art.py`.
 
@@ -72,13 +72,15 @@ To know before the upload: the original repository holds the full GPL-3.0 text, 
 
 2. Build, without `--jar` for published mods (`dune-guide` and `dune-world` stop being embedded once their file exists):
    `python tools/build_release.py --out <folder outside the repo> --mods-dir <mods folder> --music <dune_music folder>`
-   The only warning left should be the sandworm jar.
+   No warning should be left, and no jar is embedded.
+3. Check it: `python tools/check_release.py <that folder> --mods-dir <mods folder> --online`
+   The mods folder holds the exact jars of the published files, not local rebuilds.
 
 ## 5. Make the file CurseForge accepts
 
 1. Import the built zip into the CurseForge App, start it, create a world, check the guide book, a House oath and the music.
 2. From the app, export that profile. Include `config`, `kubejs`, `licenses` and `mods`. Leave out saves, logs, screenshots, crash reports, `options.txt` and server lists.
-3. Open the export: the manifest lists our projects; `overrides/mods` holds only the sandworm jar; no jar name starts with `zz_`; no `dune-testplayers`; the 38 `.ogg` files are there.
+3. Open the export: the manifest lists our projects; `overrides/mods` holds no jar; no jar name starts with `zz_`; no `dune-testplayers`; the 62 music `.ogg` files are there.
 4. Do not edit the manifest.
 
 ## 6. Upload the pack (project 1893445)

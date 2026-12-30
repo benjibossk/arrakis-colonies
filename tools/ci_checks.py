@@ -99,6 +99,18 @@ def check_commits(base):
     return errors
 
 
+def check_mod_versions():
+    """The game shows the version of neoforge.mods.toml, the jar is named after build.gradle: both must agree."""
+    errors = []
+    for gradle in sorted((pathlib.Path(ROOT) / 'mods-src').glob('*/build.gradle')):
+        toml = gradle.parent / 'src/main/resources/META-INF/neoforge.mods.toml'
+        built = re.search(r"^version\s*=\s*['\"]([^'\"]+)", gradle.read_text(encoding='utf-8'), re.M)
+        shown = toml.exists() and re.search(r'^version\s*=\s*"([^"]+)"', toml.read_text(encoding='utf-8'), re.M)
+        if built and shown and '$' not in shown[1] and built[1] != shown[1]:
+            errors.append('%s: build.gradle says %s, neoforge.mods.toml says %s' % (gradle.parent.name, built[1], shown[1]))
+    return errors
+
+
 def check_npc_relief():
     """Owner's rule: every NPC wears relief clothes. A preset or a summoned villager needs a marker "dune:<house>/<job>" with its outfit."""
     errors = []
@@ -215,6 +227,7 @@ def main():
     errors += check_pack_index()
     errors += check_web_server()
     errors += check_duel_damage()
+    errors += check_mod_versions()
     errors += check_npc_relief()
     errors += check_citizen_skins()
     errors += check_commits(base)

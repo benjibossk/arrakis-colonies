@@ -201,15 +201,28 @@ def check_own_jar(mod, data):
         bad(f"{mod}.jar: built before the last commit of its sources, run gradlew clean build")
 
 
-def check_own_jars(client, server):
+def check_own_jars(client, server, mods, folder):
+    """A mod with its own CurseForge project is named by the manifest and never embedded; its jar is read
+    from the mods folder. The others are embedded."""
     jars = {n.rsplit("/", 1)[1]: d for n, d in client.items() if n.startswith("overrides/mods/")}
     server_jars = {n.rsplit("/", 1)[1]: d for n, d in server.items() if n.startswith("mods/")}
     built = dict([build.guide_jar(), build.world_jar(build.read_toml(ROOT / "pack" / "pack.toml")["version"])])
-    published = {m["slug"] for m in build.load_mods()}
+    published = {m["slug"]: m for m in mods}
     for filename, data in built.items():
         if filename.rsplit("-", 1)[0] not in published and jars.get(filename) != data:
             bad(f"client pack: {filename} is missing or not the current version")
     for mod in OWN_MODS:
+        if mod in published:
+            filename = published[mod]["filename"]
+            if any(n.startswith(mod + "-") for n in jars):
+                bad(f"client pack: {mod} has its own CurseForge project, it must not be embedded")
+            if folder is None:
+                notes.append(f"{filename} not compared with its source: no --mods-dir")
+            elif not (folder / filename).is_file():
+                bad(f"{filename}: not in {folder.name}, not compared with its source")
+            else:
+                check_own_jar(mod, (folder / filename).read_bytes())
+            continue
         found = [n for n in jars if re.fullmatch(re.escape(mod) + r"-[\d.]+\.jar", n)]
         if len(found) != 1:
             bad(f"client pack: expected one {mod} jar, found {len(found)}")
@@ -474,7 +487,7 @@ def main():
     check_sources()
     check_pack_files("client pack", "overrides/", client)
     check_pack_files("server pack", "", server)
-    own = check_own_jars(client, server)
+    own = check_own_jars(client, server, mods, args.mods_dir)
     check_licences(client, server, own)
     check_extraction(client, server, mods)
 
