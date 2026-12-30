@@ -216,7 +216,7 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["778CD27F3238C65D"]
+			dependencies: ["1241D7318840245A"]
 			icon: { count: 1, id: "dune:etendard_fremen" }
 			id: "06B8CC66C6FD9EEC"
 			rewards: [
@@ -227,8 +227,134 @@
 			tasks: [
 				{ icon: { count: 1, id: "dune:etendard_fremen" }, id: "3BE6C148E5A5C660", type: "custom" }
 			]
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["26F659912D7A1040"]
+			icon: { count: 1, id: "minecolonies:blockhutfarmer" }
+			id: "76ED68F7C3D1E262"
+			rewards: [
+				{ count: 16, id: "52A815D762C4896B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 16, id: "3C4FA09322DC6411", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutfarmer" }, id: "4A84C3064D94413D", type: "custom" }
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["26F659912D7A1040"]
+			icon: { count: 1, id: "dune:muster_fremen" }
+			id: "0E7EC6A42B56003D"
+			rewards: [
+				{ count: 16, id: "2021A46763229656", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 2, id: "4CFB467D42A5E23A", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:muster_fremen" }, id: "2210B1CB76BA409A", type: "custom" }
+			]
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["26F659912D7A1040"]
+			icon: { count: 1, id: "create:mechanical_pump" }
+			id: "363E93DB5D8942B1"
+			rewards: [
+				{ count: 16, id: "461F854D63A92E1B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "071D3FE0848C44C9", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "create:mechanical_pump" }, id: "50DF1E0B97C1234C", type: "custom" }
+			]
 			x: 4.0d
-			y: 5.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["76ED68F7C3D1E262", "0E7EC6A42B56003D", "363E93DB5D8942B1"]
+			icon: { count: 1, id: "minecolonies:blockhutfarmer" }
+			id: "7C4B1340630E994F"
+			rewards: [
+				{ count: 24, id: "2A07F7CA589C8191", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 32, id: "59325D477577C8A7", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutfarmer" }, id: "3567710B951CDDF0", type: "custom" }
+			]
+			x: 0.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["76ED68F7C3D1E262", "0E7EC6A42B56003D", "363E93DB5D8942B1"]
+			icon: { count: 1, id: "dune:muster_fremen" }
+			id: "47F96D67C5410738"
+			rewards: [
+				{ count: 24, id: "635A16959FBEE7E0", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "046D04F4B9FC5A9C", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:muster_fremen" }, id: "41EE92BBA5D1BA3D", type: "custom" }
+			]
+			x: 2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["76ED68F7C3D1E262", "0E7EC6A42B56003D", "363E93DB5D8942B1"]
+			icon: { count: 1, id: "create:encased_fan" }
+			id: "1D696C8E820E2966"
+			rewards: [
+				{ count: 24, id: "52D55571EC8146A1", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "1BF66991954685E6", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "create:encased_fan" }, id: "16A657E83DB90662", type: "custom" }
+			]
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["7C4B1340630E994F", "47F96D67C5410738", "1D696C8E820E2966"]
+			icon: { count: 1, id: "minecolonies:blockhutplantation" }
+			id: "63863BFD420FBEB2"
+			rewards: [
+				{ count: 32, id: "3493C33D8F20AAE9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 48, id: "17D623CBD9CFCD2A", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutplantation" }, id: "6BB9A4397F6B3C18", type: "custom" }
+			]
+			x: 0.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["7C4B1340630E994F", "47F96D67C5410738", "1D696C8E820E2966"]
+			icon: { count: 1, id: "dune:muster_fremen" }
+			id: "7F789FBC5BEBC6D4"
+			rewards: [
+				{ count: 32, id: "697323FC04EAFD02", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 6, id: "2D6A9231CE426E2D", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:muster_fremen" }, id: "38D776E28E2C2BBB", type: "custom" }
+			]
+			x: 2.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["7C4B1340630E994F", "47F96D67C5410738", "1D696C8E820E2966"]
+			icon: { count: 1, id: "create:hose_pulley" }
+			id: "296C38709A740A2A"
+			rewards: [
+				{ count: 32, id: "183891816EBA850D", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 12, id: "3F67E9EC52584D3A", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "create:hose_pulley" }, id: "03763D34AE6B9355", type: "custom" }
+			]
+			x: 4.0d
+			y: 13.0d
 		}
 	]
 }

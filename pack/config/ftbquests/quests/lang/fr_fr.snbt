@@ -27,8 +27,14 @@
 	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["Histoire : Maison Atréides. Vos amis peuvent aider."]
 	chapter.6ADD8CC0DB0289A8.title: "Atréides : le fief empoisonné"
 	chapter.7FFDF3A2223D8096.title: "Le premier camp"
+	quest.00DA4BB22410F5B1.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Établi mécanique × 9; Déployeur × 3."]
+	quest.00DA4BB22410F5B1.title: "Les machines du trône"
 	quest.00FBE79AA2B45007.quest_desc: ["Les Atréides sont brisés et Carthag redevient la capitale d'Arrakis. Rebâtissez-la : du fer, du fer, et encore du fer."]
 	quest.00FBE79AA2B45007.title: "Carthag"
+	quest.014A5EF14E03EF29.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes et coursiers : 9; Casernes (niveau 1); Escouades levées à la caserne : 2; Opérations gagnées au front : 1; Livraisons de contrebande : 4."]
+	quest.014A5EF14E03EF29.title: "La flotte libre"
+	quest.01776B7159E3DB93.quest_desc: ["La monnaie de l'Empereur demande une ville pour la frapper et des hommes pour la garder.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Habitation (niveau 2)."]
+	quest.01776B7159E3DB93.title: "Sous le Lion d'or"
 	quest.01B9F9FE7723AE67.quest_desc: ["Chaque goutte qui quitte un corps peut revenir à la tribu. Gardez une réserve de fioles pour l'eau récupérée."]
 	quest.01B9F9FE7723AE67.title: "L'eau récupérée"
 	quest.04031629292ED53D.quest_desc: ["Les premières machines du camp. Partagez le travail : un mineur, un bâtisseur."]
@@ -38,17 +44,21 @@
 	quest.052E6DA19AC80268.quest_desc: ["Une moissonneuse de votre Maison est sortie. Restez près d'elle au moins six minutes et veillez à ce qu'elle reparte avec son capitaine en vie."]
 	quest.052E6DA19AC80268.title: "Le quota"
 	quest.059E34D2A9A70384.quest_desc: ["Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."]
-	quest.059E34D2A9A70384.title: "Premier ordre"
-	quest.06B8CC66C6FD9EEC.quest_desc: ["But suprême : le rêve de Liet, une Arrakis verte et sans maître venu d'ailleurs. Aidez les Fremen à atteindre 100 points d'influence dans la guerre."]
+	quest.059E34D2A9A70384.title: "La parole du Naib"
+	quest.06AE3A6C105D9507.quest_desc: ["L'une des six Maisons a écrit sa fin. La dernière livraison peut partir."]
+	quest.06AE3A6C105D9507.title: "Une Maison a gagné"
+	quest.06B8CC66C6FD9EEC.quest_desc: ["But suprême : le rêve de Liet, une Arrakis verte et sans maître venu d'ailleurs. Aidez les Fremen à atteindre 100 points d'influence dans la guerre.", "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Citoyens qui travaillent la terre : 4."]
 	quest.06B8CC66C6FD9EEC.title: "De l'eau pour Arrakis"
 	quest.080B47911098D412.quest_desc: ["Aucun convoi d'eau ne viendra avant l'aube. Restez en vie et sans dormir sur votre site d'arrivée, cinq minutes de la même nuit."]
 	quest.080B47911098D412.title: "Une nuit au bunker"
 	quest.09541184933BFCC5.quest_desc: ["Fabriquez une hutte du bâtisseur et placez-la près de l'hôtel de ville. Ouvrez le bloc et commandez sa construction : le bâtisseur monte d'abord sa propre hutte. Apportez-lui ce qu'il demande."]
 	quest.09541184933BFCC5.title: "Le premier bâtisseur"
-	quest.0A33B79BB36F2325.quest_desc: ["Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer."]
+	quest.0A33B79BB36F2325.quest_desc: ["Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.0A33B79BB36F2325.title: "Le prix du silence"
 	quest.0A71892E3C4E6F25.quest_desc: ["Parlez à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan."]
 	quest.0A71892E3C4E6F25.title: "Les ordres de Caladan"
+	quest.0AB0F58E4D2986F6.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 5; Casernes (niveau 1); Escouades levées à la caserne : 2."]
+	quest.0AB0F58E4D2986F6.title: "La discipline de Salusa"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Rapide, légère, une place. Clic droit avec du charbon pour le plein. Le sable porte le bruit du moteur : ne traînez pas, et arrêtez-vous sur la roche."]
 	quest.0AEDCF96C0EEF774.title: "La moto des sables"
 	quest.0B0C32145C64C61F.quest_desc: ["Pour devenir Révérende Mère, une Sœur boit un poison et le transforme en elle. Beaucoup ne se réveillent pas. Préparez-y votre corps : apportez une grande masse d'épice."]
@@ -56,28 +66,38 @@
 	quest.0B5E556A5D121624.quest_desc: ["Pour le combattant de l'équipe."]
 	quest.0B5E556A5D121624.title: "Armure de plastacier"
 	quest.0C4BD52FE631BF91.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
-	quest.0C4BD52FE631BF91.title: "Bras droit"
+	quest.0C4BD52FE631BF91.title: "La confiance des Sœurs"
 	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Traitez avec la Guilde : payez en épice et aucun satellite ne vous verra. Choisissez cette route, ou l'autre."]
 	quest.0C5ED7D4DEDEDB8E.title: "Le pot-de-vin à la Guilde"
 	quest.0D2DD25D966F7080.quest_desc: ["Livrez un trésor d'épice. Qui tient l'épice se fait écouter même d'un Empereur."]
 	quest.0D2DD25D966F7080.title: "Le trône du Lion d'or"
+	quest.0D63428C6F0CB8E7.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Meule × 1; Mixeur mécanique × 1."]
+	quest.0D63428C6F0CB8E7.title: "Herbes et poudres"
 	quest.0D6B95299309870D.quest_desc: ["Débloque l'automatisation avancée."]
 	quest.0D6B95299309870D.title: "Laiton"
 	quest.0DC8D985D07DDBD4.quest_desc: ["Associez un bouclier Holtzman à un lingot de cuivre et un lingot de fer. Enterrez-le loin de votre base et éloignez-vous : un ver vient pour lui plutôt que pour vous."]
 	quest.0DC8D985D07DDBD4.title: "Bouclier-leurre"
+	quest.0E698A3A017FBFA9.quest_desc: ["Le Duc sauve les hommes avant les machines : un hôpital d'abord, puis les ateliers et une escouade formée par Gurney.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Hôpital (niveau 1)."]
+	quest.0E698A3A017FBFA9.title: "Les hommes avant les machines"
+	quest.0E7EC6A42B56003D.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 2."]
+	quest.0E7EC6A42B56003D.title: "Deux guetteurs sur le rocher"
 	quest.0EA1515E4F7708DF.quest_desc: ["Choisissez un camp ennemi, battez sa garde et son capitaine, puis pillez-le. La quête se valide à la mort du capitaine."]
 	quest.0EA1515E4F7708DF.title: "Briser un camp"
+	quest.0EA920B66DBB4539.quest_desc: ["La Guilde ne pose aucune question quand la cargaison est à l'heure.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Entrepôt (niveau 3)."]
+	quest.0EA920B66DBB4539.title: "Le grand dépôt"
 	quest.0F7BF1D797C09909.quest_desc: ["La pluie, la mer et les falaises vertes : le monde que les Atréides ont quitté. Le terminal de la Guilde y indique le chemin : entrez dans l'un de ses bâtiments."]
 	quest.0F7BF1D797C09909.title: "Caladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Gagnez la confiance de deux Maisons qui se haïssent, comme les Atréides et les Harkonnen : 10 de réputation auprès des deux."]
 	quest.10280A45C88C5BC9.title: "Deux cours, deux oreilles"
+	quest.112AEF490DE1111E.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 9; Casernes (niveau 1); Escouades levées à la caserne : 3; Opérations gagnées au front : 2."]
+	quest.112AEF490DE1111E.title: "La puissance du désert"
 	quest.11BB28ACE300213D.quest_desc: ["Difficulté : 3 sur 5, difficile", "Avantages : aucun ennemi ; des caravanes des Fremen, des Atréides et de l'Empereur", "Handicaps : aucun allié", "Votre Maison : 2 literjons et de l'épice au départ ; vous supportez la chaleur ; les camps te cherchent moins ; 2 cœurs de moins", "Pour qui : ceux qui évitent les combats", "", "La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison."]
 	quest.11BB28ACE300213D.title: "Serment : le Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Acheminez l'eau du piège à vent vers les cultures."]
 	quest.1231C0C63144D523.title: "Pompe et réservoir"
 	quest.1233C43CDA124143.quest_desc: ["Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."]
-	quest.1233C43CDA124143.title: "Premier ordre"
-	quest.1241D7318840245A.quest_desc: ["Dernier acte. Quand les Fremen atteignent 60 points d'influence dans la guerre, plantez une pousse de mesquite sous le ciel d'Arrakis et tenez le terrain autour d'elle. Les Harkonnen et les Sardaukar viendront pour l'arbre. S'il vit, le rêve de Liet a commencé. La pousse ne prend racine que dans le Sable Rocheux, taillé dans le grès au tailleur de pierre."]
+	quest.1233C43CDA124143.title: "L'ordre du Baron"
+	quest.1241D7318840245A.quest_desc: ["Dernier acte. Quand les Fremen atteignent 60 points d'influence dans la guerre, plantez une pousse de mesquite sous le ciel d'Arrakis et tenez le terrain autour d'elle. Les Harkonnen et les Sardaukar viendront pour l'arbre. S'il vit, le rêve de Liet a commencé. La pousse ne prend racine que dans le Sable Rocheux, taillé dans le grès au tailleur de pierre.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.1241D7318840245A.title: "La première terre verte"
 	quest.124266623C1F95C4.quest_desc: ["Pas d'eau libre sur Arrakis. Les cactus en rendent un peu : obtenez les premières boutures auprès des caravanes ou des camps, puis cultivez-les."]
 	quest.124266623C1F95C4.title: "Rosée et cactus"
@@ -93,12 +113,18 @@
 	quest.14053DB756A0165B.title: "Le guerrier troubadour"
 	quest.149C12B5C25760B9.quest_desc: ["Ciel noir et fumées : le monde des Harkonnen. Le terminal de la Guilde y indique le chemin : entrez dans l'un de ses bâtiments."]
 	quest.149C12B5C25760B9.title: "Giedi Prime"
+	quest.149F87D237EAD028.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 2."]
+	quest.149F87D237EAD028.title: "Les contremaîtres"
+	quest.154D1DF25F235E63.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Roue de concassage × 4; Support de Canon × 2."]
+	quest.154D1DF25F235E63.title: "La vieille artillerie"
 	quest.1570CE2C1357D96B.quest_desc: ["Comptez l'épice avant les autres. Quand une moissonneuse est annoncée, restez une minute à côté d'elle sans frapper son équipage."]
 	quest.1570CE2C1357D96B.title: "L'œil de l'Empereur"
 	quest.157E8D33770C66A9.quest_desc: ["Les Harkonnen ont saisi une cargaison de la bande de Staban Tuek. Allez dans leur camp vous faire rembourser."]
 	quest.157E8D33770C66A9.title: "Mauvaises créances"
 	quest.1584014434D1AD92.quest_desc: ["Répétable. Une petite mesure d'épice, livrée sans bruit, payée en Solari."]
 	quest.1584014434D1AD92.title: "Contrat : la course de la Mère"
+	quest.15B43D861E43F395.quest_desc: ["Les archives se remplissent, et une première Sœur part pour une cour étrangère.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Bibliothèque (niveau 1)."]
+	quest.15B43D861E43F395.title: "Les archives"
 	quest.160E08873855F3CE.quest_desc: ["Jamis refuse de vous voir dans la troupe et réclame l'Amtal : un duel à mort, krys contre krys, sans bouclier. Trouvez-le près de Stilgar, dans un sietch, et relevez le défi."]
 	quest.160E08873855F3CE.title: "L'Amtal"
 	quest.1721A481F93857B2.quest_desc: ["Le trône se paie en épice. Envoyez le tribut et tenez des comptes propres."]
@@ -117,6 +143,8 @@
 	quest.1C571F1A6C925D18.title: "Bouclier Holtzman"
 	quest.1CC93565678715DC.quest_desc: ["Seule la Guilde traverse l'espace, à bord de ses long-courriers. Elle accepte désormais vos cargaisons en orbite : l'exportation interstellaire est débloquée. Le schéma permet de construire le moteur de fusée des navettes qui montent jusqu'à elle (déployeur sur un châssis de moteur)."]
 	quest.1CC93565678715DC.title: "Schéma : Licence de la Guilde"
+	quest.1D696C8E820E2966.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Ventilateur enchâssé × 2; Roulement mécanique × 1."]
+	quest.1D696C8E820E2966.title: "Du vent dans les grottes"
 	quest.1DECA7254C70170D.quest_desc: ["La planète Salusa Secundus forge les Sardaukar ; vous portez leurs couleurs. Fabriquez l'étendard de la Maison Corrino."]
 	quest.1DECA7254C70170D.title: "La bannière impériale"
 	quest.1E6E21707B191CDB.quest_desc: ["Le vieux maître des assassins est captif du Baron, qui l'a empoisonné et lui donne l'antidote goutte à goutte. Faites ce qu'il enseignait : comptez les yeux de l'ennemi, puis fermez-les. Faites taire les archers d'un camp harkonnen."]
@@ -125,9 +153,11 @@
 	quest.1EB588F5431E9572.title: "Le bouclier de Maison"
 	quest.1F6A1C24986688C2.quest_desc: ["Assemblez l'ornithoptère avec Create Aeronautics : il lui faut des hélices intelligentes et un assembleur physique, que les schémas débloquent. Un pilote, un passager."]
 	quest.1F6A1C24986688C2.title: "Ornithoptère"
+	quest.20A8D898D6F937AA.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Poulie d'ascenseur × 1; Train en attente à une gare : 1."]
+	quest.20A8D898D6F937AA.title: "Le train de nuit"
 	quest.20EDC41CD8F85DAF.quest_desc: ["Le neveu du Baron veut une victoire à montrer sur Giedi Prime. Abattez le capitaine d'un camp atréide."]
 	quest.20EDC41CD8F85DAF.title: "Le trophée de Feyd-Rautha"
-	quest.22318B66A6B61D20.quest_desc: ["But suprême : une épice qu'aucun trône ne contrôle. Aidez les Contrebandiers à atteindre 100 points d'influence dans la guerre."]
+	quest.22318B66A6B61D20.quest_desc: ["But suprême : une épice qu'aucun trône ne contrôle. Aidez les Contrebandiers à atteindre 100 points d'influence dans la guerre.", "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Coursiers : 3; Deux Maisons ennemies qui vous font confiance (10)."]
 	quest.22318B66A6B61D20.title: "Tout le monde achète chez nous"
 	quest.226406C55AA5D548.quest_desc: ["Fabriquez-le avec une boussole, du cuivre, de la redstone et des fibres plastiques. Il indique une cache enfouie sur Arrakis. Placez-vous dessus à ciel ouvert et utilisez-le de nouveau."]
 	quest.226406C55AA5D548.title: "Paracompas"
@@ -139,6 +169,8 @@
 	quest.22D0E7757C13A35C.title: "Rabban, la Bête"
 	quest.23D0C1DE685A4008.quest_desc: ["Le rendement avant tout : la moissonneuse ne s'arrête jamais, même quand le ver arrive."]
 	quest.23D0C1DE685A4008.title: "Les moissonneuses du Baron"
+	quest.252BE430CE0AD1BE.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Scie mécanique × 2; Presse mécanique × 1."]
+	quest.252BE430CE0AD1BE.title: "Les ateliers du Duc"
 	quest.25380D764051B8AB.quest_desc: ["Le Baron veut des sietchs silencieux et ne demandera pas comment. Traquez les Fedaykin dans leurs camps."]
 	quest.25380D764051B8AB.title: "La purge du désert"
 	quest.25ED37DA386A1716.quest_desc: ["L'eau des morts devient anneaux, que les Fremen portent comme richesse. Forgez votre premier anneau."]
@@ -155,6 +187,8 @@
 	quest.2837C0A74761E1D4.title: "Retour à Dune"
 	quest.2947441EF989F3A0.quest_desc: ["Parlez au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain."]
 	quest.2947441EF989F3A0.title: "La volonté de l'Empereur"
+	quest.296C38709A740A2A.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Poulie à tuyau × 1; Pompe mécanique × 4."]
+	quest.296C38709A740A2A.title: "Les bassins se remplissent"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Trouvez une forteresse Harkonnen dans le désert profond ou sur les plaines de sel et tuez son Gardien. Son bouclier arrête les flèches et les coups rapides : accroupissez-vous pour frapper lentement. Cinq coups lents font tomber le bouclier pendant dix secondes. Venez en équipe."]
 	quest.2A6E41F09B7C35D8.title: "Le Gardien"
 	quest.2B3718F6F2A6603F.quest_desc: ["Un contrebandier à sec meurt riche. Faites des réserves d'eau pour l'équipage."]
@@ -163,6 +197,8 @@
 	quest.2CC47B99B3057B67.title: "Sous le soleil noir"
 	quest.2CF32AD678E85758.quest_desc: ["La moissonneuse récolte le sable d'épice sur ses chenilles. Un grand projet d'équipe."]
 	quest.2CF32AD678E85758.title: "Moissonneuse"
+	quest.2D1A302ECDD951E4.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 2."]
+	quest.2D1A302ECDD951E4.title: "La garde de l'Empereur"
 	quest.2E0EE629F934FF61.quest_desc: ["Le soleil tue. Ramassez du grès et bâtissez un abri contre la roche : le sable libre appartient au ver."]
 	quest.2E0EE629F934FF61.title: "À l'abri du soleil"
 	quest.2E91C4B70D5A8F36.quest_desc: ["Trouvez une station d'essais écologiques dans le désert d'Arrakis. Livrez quatre commandes au planétologue qui s'y trouve, une par jour au plus. La quatrième rapporte un piège à vent."]
@@ -173,13 +209,15 @@
 	quest.2F7A90C31D5B6E84.title: "Les ordres d'Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["Une moissonneuse Harkonnen exploite les sables de Leto. Quand une patrouille est annoncée, abattez son capitaine en restant tout près. Partez avant le ver."]
 	quest.3000D969C4183DD9.title: "L'épice volée"
+	quest.311B60D03FC2BC46.quest_desc: ["L'Empereur vient sur Arrakis. Il attend un palais, une légion et un arsenal qui ne s'arrête jamais.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Habitation (niveau 4)."]
+	quest.311B60D03FC2BC46.title: "Un palais sur Arrakis"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Passez une nuit entière ensemble dans le grand désert, sans murs. La quête se valide seule à l'aube, si toute l'équipe en ligne est restée dehors, éveillée et en vie."]
 	quest.31D8F4ED2DC1FAFE.title: "Une nuit à découvert"
 	quest.326EEB76C73FF311.quest_desc: ["Plantez de l'herbe pauvre sur le sable jusqu'à ce que le sol durcisse, puis du créosotier jusqu'à ce qu'il devienne terre. Sur cette terre, plantez un noyau de datte et arrosez-le au litrejon : un palmier qui vous nourrit."]
 	quest.326EEB76C73FF311.title: "Fixer le sable"
 	quest.336EB58839D85DE3.quest_desc: ["Parlez à un naïb, ouvrez le chemin et versez de l'eau dans la citerne sous le sietch. À 24, 48 et 96 seaux, une nouvelle salle s'ouvre. Reparlez au naïb pour ce que chacune offre."]
 	quest.336EB58839D85DE3.title: "La citerne de la tribu"
-	quest.33DB1A10198DB701.quest_desc: ["Dernier acte. Aucun vaisseau ne traverse l'espace sans Navigateur, et aucun Navigateur ne vit sans épice. Quand les Contrebandiers atteignent 60 points d'influence dans la guerre, Staban vous donne l'emplacement d'une cargaison cachée. Récupérez-la sur Arrakis et portez-la à l'agent de la Guilde en vingt minutes, avec les patrouilles harkonnen derrière vous."]
+	quest.33DB1A10198DB701.quest_desc: ["Dernier acte. Aucun vaisseau ne traverse l'espace sans Navigateur, et aucun Navigateur ne vit sans épice. Quand les Contrebandiers atteignent 60 points d'influence dans la guerre, Staban vous donne l'emplacement d'une cargaison cachée. Récupérez-la sur Arrakis et portez-la à l'agent de la Guilde en vingt minutes, avec les patrouilles harkonnen derrière vous.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.33DB1A10198DB701.title: "L'épice du Navigateur"
 	quest.341A8F633D394AB8.quest_desc: ["L'histoire de votre faction est dite. Réunissez toute l'équipe à la base et cochez ensemble."]
 	quest.341A8F633D394AB8.title: "Le conseil"
@@ -189,16 +227,30 @@
 	quest.35335908BEAF13D9.title: "Serment : Maison Atréides"
 	quest.358A1FB07496C401.quest_desc: ["Après une commande d'infirmerie payée, acceptez l'offre et engagez le docteur près d'un lit, pour 200 solaris. Le docteur soigne et retire les poisons. Gardez tout de même un goûte-poison sur vous."]
 	quest.358A1FB07496C401.title: "Le docteur Suk"
+	quest.35DA3CA7BD00D9F0.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes et coursiers : 2."]
+	quest.35DA3CA7BD00D9F0.title: "Un équipage qui se tait"
+	quest.363E93DB5D8942B1.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Pompe mécanique × 2."]
+	quest.363E93DB5D8942B1.title: "L'eau monte"
 	quest.368A167CC8FAEC64.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
-	quest.368A167CC8FAEC64.title: "Bras droit"
+	quest.368A167CC8FAEC64.title: "De l'équipage"
+	quest.37701AA751E90766.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 5; Casernes (niveau 1); Escouades levées à la caserne : 1."]
+	quest.37701AA751E90766.title: "La première escouade de Gurney"
 	quest.3777A45EDA08D365.quest_desc: ["Duncan avait vécu chez les Fremen et gagné leur respect. Il est mort en tenant une porte face aux Sardaukar : dix-neuf sont tombés avant lui. Tenez sa promesse d'amitié : offrez de l'eau aux Fremen."]
 	quest.3777A45EDA08D365.title: "La promesse de Duncan Idaho"
+	quest.37AEBB2201AB31BC.quest_desc: ["Giedi Prime ne voit qu'une chose sur Arrakis : ce qu'elle rapporte.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Mine (niveau 1)."]
+	quest.37AEBB2201AB31BC.title: "La première fosse"
+	quest.37F73C0B6E992769.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 6; Casernes (niveau 1); Escouades levées à la caserne : 1."]
+	quest.37F73C0B6E992769.title: "Le poing de Rabban"
 	quest.38AB19DD87B66731.quest_desc: ["Une aiguille Harkonnen tombée peut être ramassée : un chercheur-tueur capturé. Utilisez-le sur Arrakis avec un goûte-poison sur vous, puis suivez la piste jusqu'à celui qui les guide."]
 	quest.38AB19DD87B66731.title: "Remonter à l'opérateur"
-	quest.39CF562036BCF985.quest_desc: ["But suprême : une Sœur dans chaque cour, et le Kwisatz Haderach sous sa conduite. Aidez l'Ordre à atteindre 100 points d'influence dans la guerre."]
+	quest.395936BEFE94C15A.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 2."]
+	quest.395936BEFE94C15A.title: "La garde de la porte"
+	quest.39CF562036BCF985.quest_desc: ["But suprême : une Sœur dans chaque cour, et le Kwisatz Haderach sous sa conduite. Aidez l'Ordre à atteindre 100 points d'influence dans la guerre.", "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Cours avec une Sœur : 3."]
 	quest.39CF562036BCF985.title: "La main derrière chaque trône"
 	quest.3AC9CBD833F8F361.quest_desc: ["La Communauté n'oublie rien. Montez une petite archive avec un lutrin et des étagères."]
 	quest.3AC9CBD833F8F361.title: "La mémoire des sœurs"
+	quest.3AF1072EF11DA71E.quest_desc: ["Le Duc nourrit son peuple avant de compter son épice.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Salle à manger (niveau 2)."]
+	quest.3AF1072EF11DA71E.title: "La table du Duc"
 	quest.3B6AEAD8FE7BCD38.quest_desc: ["Faites passer la hutte du bâtisseur, puis l'hôtel de ville, au niveau 2. Le désert porte désormais votre nom."]
 	quest.3B6AEAD8FE7BCD38.title: "Une vraie ville"
 	quest.3C07A87C090885C8.quest_desc: ["Cachée chez les Fremen, dame Jessica enseigne encore ce que l'Ordre lui a appris : la peur se regarde, s'endure et se laisse passer. Préparez un lieu d'étude."]
@@ -207,12 +259,14 @@
 	quest.3C16BA786A2E6E41.title: "Les derniers fidèles"
 	quest.3C1E1CC28FC13420.quest_desc: ["Un Sardaukar n'est jamais pris au dépourvu. Donnez une cuirasse de plastacier à votre champion."]
 	quest.3C1E1CC28FC13420.title: "L'armure de la légion"
-	quest.3D8FA5BB9B39D016.quest_desc: ["Dernier acte. Quand le Bene Gesserit atteint 60 points d'influence dans la guerre, la Révérende Mère vous offre l'Eau de Vie, la bile d'un ver noyé. Rangez d'abord vos affaires : une mauvaise réponse tue. Cinq fois le poison interrogera, et vous aurez dix-huit secondes à chaque fois."]
+	quest.3D8FA5BB9B39D016.quest_desc: ["Dernier acte. Quand le Bene Gesserit atteint 60 points d'influence dans la guerre, la Révérende Mère vous offre l'Eau de Vie, la bile d'un ver noyé. Rangez d'abord vos affaires : une mauvaise réponse tue. Cinq fois le poison interrogera, et vous aurez dix-huit secondes à chaque fois.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.3D8FA5BB9B39D016.title: "L'Eau de Vie"
 	quest.3E2678E1AD8799E1.quest_desc: ["Faites passer un chargement d'épice sous le nez du décompte impérial et touchez votre paie."]
 	quest.3E2678E1AD8799E1.title: "La première course"
 	quest.3EC145A33A0C4A61.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
-	quest.3EC145A33A0C4A61.title: "Bras droit"
+	quest.3EC145A33A0C4A61.title: "La confiance du Duc"
+	quest.3EFD0290640E0324.quest_desc: ["Le Baron veut des fourneaux qui ne refroidissent jamais et de la roche broyée jour et nuit.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Fonderie (niveau 1)."]
+	quest.3EFD0290640E0324.title: "Les fourneaux"
 	quest.3F7644FB24B56E86.quest_desc: ["Les schémas sont achetés : la Guilde vous fait confiance. Il vous faudra désormais la moissonneuse pour suivre les quotas."]
 	quest.3F7644FB24B56E86.title: "La faveur de l'Empereur"
 	quest.3FB368E30F84EE99.quest_desc: ["Répétable. De l'épice pour le trône, des Solari pour vous."]
@@ -224,13 +278,15 @@
 	quest.42488B4EF7C3B2A5.quest_desc: ["Cassez à la main des buissons morts pour les baies d'akarso, fumez-les, puis mélangez à l'épice dans un bassin chauffé. Buvez-le pour la vitesse et la vue, ou servez-le à un hôte une fois par jour pour gagner son estime."]
 	quest.42488B4EF7C3B2A5.title: "Café d'épice"
 	quest.425BB8760A4BAAF3.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
-	quest.425BB8760A4BAAF3.title: "Bras droit"
+	quest.425BB8760A4BAAF3.title: "La confiance de l'Empereur"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus et buisson mort donnent du varech séché, et les blocs de varech font des pneus. Apportez-en quatre à l'atelier : le forgeron ajoute un mécanisme de précision."]
 	quest.42BE5D6AA8624856.title: "Le caoutchouc du désert"
 	quest.42FCBD586FCA80AC.quest_desc: ["Visitez le camp d'un allié : le capitaine partage eau et rations. La quête se valide à votre visite."]
 	quest.42FCBD586FCA80AC.title: "Des amis dans le désert"
 	quest.43AB77D6BD67D68D.quest_desc: ["Une aiguille à la gorge et la main dans la boîte : êtes-vous humain ? Tenez l'aiguille empoisonnée sans frémir."]
 	quest.43AB77D6BD67D68D.title: "L'épreuve"
+	quest.44634E8B9E0B3578.quest_desc: ["Une école de l'Ordre s'ouvre avec des livres, du silence et quelques herbes.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Université (niveau 1)."]
+	quest.44634E8B9E0B3578.title: "La maison d'étude"
 	quest.463F8001169ACF83.quest_desc: ["Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."]
 	quest.463F8001169ACF83.title: "Le vaisseau pour Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
@@ -238,10 +294,12 @@
 	quest.46C23584AD4D3127.quest_desc: ["Difficulté : 2 sur 5, normale", "Avantages : une lame de Sardaukar ; des caravanes des Harkonnen et du Bene Gesserit", "Handicaps : les Atréides, les Fremen et les contrebandiers vous sont fermés", "Votre Maison : 60 solaris au départ ; moitié moins de tribut, une amende au lieu des Sardaukar", "Pour qui : ceux qui aiment le pouvoir et la cour", "", "L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."]
 	quest.46C23584AD4D3127.title: "Serment : la maison Corrino"
 	quest.4758DDA3355E1CB9.quest_desc: ["Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."]
-	quest.4758DDA3355E1CB9.title: "Premier ordre"
+	quest.4758DDA3355E1CB9.title: "Le premier travail"
+	quest.47F96D67C5410738.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 5; Casernes (niveau 1); Escouades levées à la caserne : 1."]
+	quest.47F96D67C5410738.title: "Une troupe de Fedaykin"
 	quest.480D0AA4B438102E.quest_desc: ["Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre de l'épice (/dune_suit)."]
 	quest.480D0AA4B438102E.title: "Filtres de distille"
-	quest.4AA5E6285201C4B0.quest_desc: ["Dernier acte. Quand la Maison Harkonnen atteint 60 points d'influence dans la guerre, le Baron ouvre l'arène en votre honneur. Le gladiateur est un soldat des Atréides, et cette fois personne ne l'a drogué. Gagnez devant la foule : des lames, pas de bouclier."]
+	quest.4AA5E6285201C4B0.quest_desc: ["Dernier acte. Quand la Maison Harkonnen atteint 60 points d'influence dans la guerre, le Baron ouvre l'arène en votre honneur. Le gladiateur est un soldat des Atréides, et cette fois personne ne l'a drogué. Gagnez devant la foule : des lames, pas de bouclier.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.4AA5E6285201C4B0.title: "L'arène de Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
 	quest.4BA1C86E8D1278FA.title: "Le marteleur"
@@ -253,8 +311,10 @@
 	quest.4BEA34C5B4157D43.title: "Le décret impérial"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Quand le ver arrive, le porteur soulève la moissonneuse. Il faut deux joueurs : un qui récolte, un dans le ciel."]
 	quest.4C0B0D9C67D8E9F0.title: "Le porteur"
-	quest.4C803F6E0D511780.quest_desc: ["But suprême : presser Arrakis jusqu'à ce que son épice achète l'Imperium. Aidez la Maison Harkonnen à atteindre 100 points d'influence dans la guerre."]
+	quest.4C803F6E0D511780.quest_desc: ["But suprême : presser Arrakis jusqu'à ce que son épice achète l'Imperium. Aidez la Maison Harkonnen à atteindre 100 points d'influence dans la guerre.", "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Gardes : 12; Casernes (niveau 2)."]
 	quest.4C803F6E0D511780.title: "Un Harkonnen sur le trône"
+	quest.4D65D353637D340A.quest_desc: ["La cour envoie ses savants, Salusa Secundus sa discipline.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Université (niveau 1)."]
+	quest.4D65D353637D340A.title: "Les savants de la cour"
 	quest.4D86A801E9B36E3B.quest_desc: ["De vieilles légendes, semées avec soin, ouvrent les portes des sietchs. Allumez les lampes dont parle la prophétie."]
 	quest.4D86A801E9B36E3B.title: "La Missionaria Protectiva"
 	quest.4E3938C254E0F246.quest_desc: ["Levez une escouade (/dune_company) et menez-la dans une bataille du front jusqu'au bout. Ce qu'un homme y fait vraiment peut lui valoir un nom. /dune_vet montre vos hommes nommés : écoutez leur histoire et décidez de leur avenir."]
@@ -269,12 +329,16 @@
 	quest.4FA8172765CB0AA0.title: "Personne ne vous a vu"
 	quest.4FF492FF25387DB7.quest_desc: ["La cour veut savoir ce que vaut Arrakis. Retournez sur Kaitain par le spatioport."]
 	quest.4FF492FF25387DB7.title: "Audience à Kaitain"
+	quest.505694123072B90B.quest_desc: ["Une horloge pour les heures de la Litanie, des mains qui préparent l'essence d'épice, et des Sœurs qui écoutent dans trois cours.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; École (niveau 2)."]
+	quest.505694123072B90B.title: "L'école de l'Ordre"
 	quest.513D5FDD9760D000.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
-	quest.513D5FDD9760D000.title: "Bras droit"
+	quest.513D5FDD9760D000.title: "Utile au Baron"
 	quest.5150DF55B07BFDEB.quest_desc: ["La maison Atréides ne se cache pas éternellement. Tuez le capitaine d'un camp harkonnen."]
 	quest.5150DF55B07BFDEB.title: "Rendre coup pour coup au Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Répétable. Les survivants ont besoin de fonds : livrez de l'épice contre des Solari."]
 	quest.51565A6BAA8BEAD1.title: "Contrat : de l'épice pour la maison"
+	quest.515B0E0B63096314.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Établi mécanique × 9; Bras mécanique × 1."]
+	quest.515B0E0B63096314.title: "La chaîne des ornithoptères"
 	quest.51A2472A4034B7E4.quest_desc: ["Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde. Le schéma d'ornithoptère se place dans la grille de fabrication et vous reste."]
 	quest.51A2472A4034B7E4.title: "L'ornithoptère"
 	quest.51F87DD7698FA7A6.quest_desc: ["Le monde du Bene Gesserit : plaines de boue, falaises sombres, ciel froid. Le terminal de la Guilde y indique l'École Mère. Les Sœurs laissent entrer les visiteurs."]
@@ -295,14 +359,24 @@
 	quest.52EC49A887FDB1B3.title: "Six voies"
 	quest.534BE495F6FD660B.quest_desc: ["Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."]
 	quest.534BE495F6FD660B.title: "Le vaisseau pour Arrakis"
+	quest.53526C52FC5FDC11.quest_desc: ["Aucun bouclier n'arrête la roche qui tombe sur une grotte. Le Baron s'est souvenu des vieux canons quand tous les avaient oubliés.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Hutte du Forgeron (niveau 2)."]
+	quest.53526C52FC5FDC11.title: "La forge de guerre"
 	quest.54F1CDF697D42CEB.quest_desc: ["La nuit où Arrakeen est tombée, des légions de Sardaukar se battaient en livrée harkonnen. Le déguisement ne trompe personne dans les sietchs. Trouvez un camp Corrino, abattez la garde et son commandant."]
 	quest.54F1CDF697D42CEB.title: "La terreur de l'Empereur"
 	quest.551480956109B486.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
 	quest.551480956109B486.title: "Le long voyage"
 	quest.55E77C75731F3640.quest_desc: ["Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."]
 	quest.55E77C75731F3640.title: "Le vaisseau pour Arrakis"
+	quest.564132CF4EE59A7E.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes, chercheurs, étudiants et enseignants : 5; Sœurs envoyées dans une cour : 1."]
+	quest.564132CF4EE59A7E.title: "Une Sœur à la cour"
+	quest.56779520DFB7C5AC.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Déployeur × 2; Ventilateur enchâssé × 1."]
+	quest.56779520DFB7C5AC.title: "Des mains patientes"
 	quest.56D5645128D2468B.quest_desc: ["La Missionaria Protectiva est passée avant vous. Dans la station de votre arrivée, lisez le pupitre, la table de cartographie et l'alambic."]
 	quest.56D5645128D2468B.title: "Trois signes dans la station"
+	quest.5711D4600DDF6CDF.quest_desc: ["Un repaire, c'est un entrepôt que personne ne trouve et un équipage qui ne parle pas.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Entrepôt (niveau 1)."]
+	quest.5711D4600DDF6CDF.title: "Une porte que personne ne voit"
+	quest.57D6FC2AAACF3567.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Horloge à coucou × 1; Mixeur mécanique × 2; Déployeur × 4."]
+	quest.57D6FC2AAACF3567.title: "Les heures de la Litanie"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, planétologue impérial et Arbitre du Changement, a été abandonné sans eau dans le désert par les Harkonnen, et il est mort sur une masse d'épice en formation. Son rêve lui survit : pièges à vent, dunes plantées, eau cachée dans les bassins du sietch."]
 	quest.5826790906A50705.title: "Le rêve de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Fermez une enveloppe au-dessus du brûleur et reliez-y le levier de gaz. Les hélices intelligentes ne poussent que vers le haut : pour avancer, il faut des hélices en andésite entraînées par un moteur.", "Collez tout à la super-colle : ce qui n'est pas collé reste au sol. Montez sur le pont, puis tirez le levier de l'assembleur.", "Montez les gaz doucement et gare aux mesas. Pour atterrir, baissez-les par étapes : les couper d'un coup fait tomber le vaisseau."]
@@ -320,21 +394,37 @@
 	quest.5E81A6EE935A80FF.quest_desc: ["La Révérende Mère qui a soumis Paul Atréides à l'épreuve du gom jabbar veut vous juger à votre tour. Parlez-lui sur Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
 	quest.5EC0F7929B428790.quest_desc: ["Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."]
-	quest.5EC0F7929B428790.title: "Premier ordre"
+	quest.5EC0F7929B428790.title: "L'ordre des Sœurs"
 	quest.602E083BF31E7A25.quest_desc: ["L'épice alimente tout l'Imperium. Trois épices et un charbon dans un mélangeur chauffé en donnent quatre. Les caravanes vendent le brûleur à blaze."]
 	quest.602E083BF31E7A25.title: "Carburant d'épice"
+	quest.61359A2C8CC9C9B1.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Éjecteur × 2; Ventilateur enchâssé × 1."]
+	quest.61359A2C8CC9C9B1.title: "Les rampes de lancement"
+	quest.615D67DAC0934C0E.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Presse mécanique × 2; Mixeur mécanique × 2."]
+	quest.615D67DAC0934C0E.title: "L'arsenal impérial"
+	quest.61774874DDD48DAF.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 10; Casernes (niveau 1); Escouades levées à la caserne : 3; Opérations gagnées au front : 2."]
+	quest.61774874DDD48DAF.title: "La légion du Baron"
 	quest.61923CE29F455CF7.quest_desc: ["L'épreuve des Fremen : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez 300 blocs sans lâcher prise. Dans un sietch, le maître du ver récompense ceux que les Fremen respectent."]
 	quest.61923CE29F455CF7.title: "Chevaucher Shai-Hulud"
+	quest.61E27E5D330DF0D1.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Meule × 1; Ventilateur enchâssé × 1."]
+	quest.61E27E5D330DF0D1.title: "Du pain pour Arrakeen"
 	quest.623632696D95576A.quest_desc: ["Le Mentat capturé par le Baron à Arrakeen veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."]
 	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.635D114EB0A9F0AD.quest_desc: ["Faites construire une salle à manger et gardez-la garnie, sinon vos colons mourront de faim. Posez un piège à vent à côté : une colonie sans eau ne dure pas."]
 	quest.635D114EB0A9F0AD.title: "À boire et à manger"
 	quest.63857FF6B1E52720.quest_desc: ["Difficulté : 2 sur 5, normale", "Avantages : un pistolet dès le départ ; des caravanes de l'Empereur", "Handicaps : les Fremen, les Atréides et les contrebandiers sont vos ennemis", "Votre Maison : fer, charbon et plastacier au départ ; 2 cœurs de plus ; vous souffrez plus de la chaleur et de la soif, et le ver vous entend plus tôt", "Pour qui : les combattants", "", "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."]
 	quest.63857FF6B1E52720.title: "Serment : Maison Harkonnen"
+	quest.63863BFD420FBEB2.quest_desc: ["Le rêve de Liet demande une pépinière, des bassins qui se remplissent et des combattants pour les garder.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Plantation (niveau 1)."]
+	quest.63863BFD420FBEB2.title: "La pépinière de Liet"
+	quest.641C9C6F8CDA246B.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Roue de concassage × 2; Perceuse mécanique × 2."]
+	quest.641C9C6F8CDA246B.title: "Broyer la roche"
+	quest.648355819D967DC6.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Presse mécanique × 2."]
+	quest.648355819D967DC6.title: "Les presses de Giedi Prime"
 	quest.648D47A06BC0E10A.quest_desc: ["Sur Wallach IX se dresse l'École Mère, où chaque Sœur apprend à commander à son corps, puis à sa voix, puis aux autres. Cochez quand l'équipe s'est réunie au calme pour entendre sa mission."]
 	quest.648D47A06BC0E10A.title: "L'École Mère"
-	quest.654A7FD5B9305082.quest_desc: ["But suprême : justice pour Leto, et Arrakis gouvernée avec son peuple. Aidez la Maison Atréides à atteindre 100 points d'influence dans la guerre."]
+	quest.654A7FD5B9305082.quest_desc: ["But suprême : justice pour Leto, et Arrakis gouvernée avec son peuple. Aidez la Maison Atréides à atteindre 100 points d'influence dans la guerre.", "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Bonheur : 6; Fremen : réputation 25."]
 	quest.654A7FD5B9305082.title: "Le nom rétabli"
+	quest.65C8F4B68913A97E.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Presse mécanique × 1; Déployeur × 1."]
+	quest.65C8F4B68913A97E.title: "La frappe des solari"
 	quest.667B754B2A705B5C.quest_desc: ["Une lame pour le corps à corps et un pistolet maula pour le reste. Les marchés tournent mal."]
 	quest.667B754B2A705B5C.title: "Jamais désarmé"
 	quest.66979308700560C5.quest_desc: ["Staban Tuek n'engage personne sans l'avoir regardé dans les yeux. Allez vous présenter au spatioport d'Arrakis."]
@@ -345,6 +435,8 @@
 	quest.68FBCADA972C3C58.title: "Contrat : la part du Baron"
 	quest.6968BE64830C5B6D.quest_desc: ["Sous le sable dorment des veines pâles de calcite, fond de mers disparues. Extrayez-en. Ce chapitre est facultatif."]
 	quest.6968BE64830C5B6D.title: "Les bandes blanches"
+	quest.698D927CAE708D8E.quest_desc: ["En marche en même temps dans votre colonie, avec vous à proximité : Mixeur mécanique × 1."]
+	quest.698D927CAE708D8E.title: "Les mélangeurs d'épice"
 	quest.6A05E5321C3EEB75.quest_desc: ["Répétable. Livrez huit literjons au sietch contre des Solari et de l'estime."]
 	quest.6A05E5321C3EEB75.title: "Contrat : de l'eau pour le sietch"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam se tient derrière le trône de Shaddam IV et entend chaque mensonge prononcé devant lui. Retournez sur Kaitain par le spatioport et rapportez ce que cache Arrakis."]
@@ -359,6 +451,8 @@
 	quest.6BC0EEB45574AAF4.title: "Une barrière d'eau"
 	quest.6BE17DC831B78417.quest_desc: ["Répétable. L'épice part, les Solari rentrent, aucune question."]
 	quest.6BE17DC831B78417.title: "Contrat : course de nuit"
+	quest.6C1675322F36F740.quest_desc: ["Staban paie ceux qui boivent à sa table et livrent à l'heure.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Taverne (niveau 2)."]
+	quest.6C1675322F36F740.title: "La table de Staban"
 	quest.6CDE29D3B9723201.quest_desc: ["Très loin sous la surface, une vieille glace subsiste. Kynes aurait tout donné pour elle : remontez-en."]
 	quest.6CDE29D3B9723201.title: "L'eau cachée"
 	quest.6D511415EE25B728.quest_desc: ["Traitez avec les Fremen : des anneaux d'eau en gage de confiance, et ils vous laissent franchir leurs sables. Choisissez cette route, ou l'autre."]
@@ -378,30 +472,36 @@
 	quest.71414565686EA83E.quest_desc: ["La voie de Shaddam : brisez les Fedaykin avant qu'ils ne découvrent leur force. Choisissez cette route, ou l'autre."]
 	quest.71414565686EA83E.title: "L'ordre de fer"
 	quest.7195BBF3993FE80E.quest_desc: ["Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."]
-	quest.7195BBF3993FE80E.title: "Premier ordre"
+	quest.7195BBF3993FE80E.title: "L'ordre du Duc"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Chaque puissance a son camp, ses couleurs et sa garde. Emportez une longue-vue et surveillez le chat : les camps sont signalés à votre approche."]
 	quest.71FB8C94ECAB12CA.title: "Reconnaissance"
 	quest.725A56BBAD98EFCF.quest_desc: ["Deux places et un coffre : accroupi + clic droit pour l'ouvrir. Accroupi + frapper à main nue un véhicule vide et garé pour le ranger."]
 	quest.725A56BBAD98EFCF.title: "Le buggy des dunes"
+	quest.726AEE23B85C6854.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 9; Casernes (niveau 2); Escouades levées à la caserne : 4; Opérations gagnées au front : 2."]
+	quest.726AEE23B85C6854.title: "La légion des Sardaukar"
 	quest.736808AB58194CBD.quest_desc: ["Caladan a un nouveau maître : l'Empereur l'a donnée au comte Fenring, qui la gouverne de loin. Les collines, elles, n'ont pas changé. Retournez-y par le spatioport et rapportez des pousses d'arbre sur Arrakis."]
 	quest.736808AB58194CBD.title: "Les vertes collines de Caladan"
 	quest.7369394739AAADDE.quest_desc: ["Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."]
-	quest.7369394739AAADDE.title: "Premier ordre"
+	quest.7369394739AAADDE.title: "L'ordre de l'Empereur"
+	quest.73E3AC942E610398.quest_desc: ["La puissance du désert que voulait Leto prend forme : une école, une armée et une chaîne qui fabrique des pièces d'ornithoptère.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; École (niveau 1)."]
+	quest.73E3AC942E610398.title: "Les enfants d'Arrakeen"
 	quest.7408232F611588FB.quest_desc: ["Ouvrez le comptoir de la CHOAM (/dune_choam) et appuyez sur [Arbitrage]. Prenez une affaire entre deux Maisons sur le sable libre, lisez le registre, observez le terrain, interrogez les gens, puis tranchez. Un jugement juste est payé, une fois par affaire."]
 	quest.7408232F611588FB.title: "L'arbitre"
 	quest.7430BDEA390E016B.quest_desc: ["Le métal de l'Imperium. Raffinez le minerai en groupe, cela prend du temps."]
 	quest.7430BDEA390E016B.title: "Plastacier"
 	quest.744BD355C84F3DB2.quest_desc: ["Réunissez une grande masse d'épice et que l'équipe la respire ensemble."]
 	quest.744BD355C84F3DB2.title: "La transe de l'épice"
-	quest.74D7E59DA7FB289E.quest_desc: ["But suprême : qu'aucune Maison ne soit assez forte pour refuser l'Empereur. Aidez la Maison Corrino à atteindre 100 points d'influence dans la guerre."]
+	quest.74D7E59DA7FB289E.quest_desc: ["But suprême : qu'aucune Maison ne soit assez forte pour refuser l'Empereur. Aidez la Maison Corrino à atteindre 100 points d'influence dans la guerre.", "La fin vient après le triomphe, une fois le dernier acte gagné et quand une colonie de votre équipe réunit : Maisons qui vous font confiance (10) : 2."]
 	quest.74D7E59DA7FB289E.title: "Un trône sans rival"
+	quest.76ED68F7C3D1E262.quest_desc: ["Un sietch commence par du pain, deux guetteurs et une eau qui monte toute seule.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Ferme (niveau 1)."]
+	quest.76ED68F7C3D1E262.title: "Un sietch qui mange"
 	quest.771A6DE31AE81305.quest_desc: ["Difficulté : 3 sur 5, difficile", "Avantages : une lame ; des caravanes des Fremen", "Handicaps : les Harkonnen et l'Empereur vous traquent, peu d'amis", "Votre Maison : solaris, épice et longue-vue au départ ; caravanes un quart moins chères ; un pas plus léger sur le sable", "Pour qui : une deuxième partie, les explorateurs", "", "Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes."]
 	quest.771A6DE31AE81305.title: "Serment : les Contrebandiers"
 	quest.778CD27F3238C65D.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
-	quest.778CD27F3238C65D.title: "Bras droit"
+	quest.778CD27F3238C65D.title: "Le sang de la tribu"
 	quest.7797C6A7EF09050C.quest_desc: ["Un quota digne d'une Grande Maison : moissonneuse, porteur et toute l'équipe dans le sable."]
 	quest.7797C6A7EF09050C.title: "Le grand convoi"
-	quest.77C06F25524262ED.quest_desc: ["Dernier acte. Quand la Maison Atréides atteint 60 points d'influence dans la guerre, Feyd-Rautha, héritier du Baron, répond à l'appel du kanly. Parlez à l'officier de la grande salle d'Arrakeen et affrontez-le : un cercle, des lames, pas de bouclier. Méfiez-vous de l'éperon empoisonné à sa hanche."]
+	quest.77C06F25524262ED.quest_desc: ["Dernier acte. Quand la Maison Atréides atteint 60 points d'influence dans la guerre, Feyd-Rautha, héritier du Baron, répond à l'appel du kanly. Parlez à l'officier de la grande salle d'Arrakeen et affrontez-le : un cercle, des lames, pas de bouclier. Méfiez-vous de l'éperon empoisonné à sa hanche.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.77C06F25524262ED.title: "Kanly"
 	quest.783D684761EC5511.quest_desc: ["La preuve de Shai-Hulud. Les caravanes transportent parfois des dents de ver : surveillez leur étal et achetez-en une."]
 	quest.783D684761EC5511.title: "Les dents du ver"
@@ -413,10 +513,16 @@
 	quest.796F10C802B821CE.title: "Quelqu'un de garde"
 	quest.796F2F3377672667.quest_desc: ["Ils se sont échappés en ornithoptère, droit dans une tempête où personne n'a osé les suivre. Prenez la même route : volez vers le désert profond et rejoignez les Fremen."]
 	quest.796F2F3377672667.title: "La route de Paul et Jessica"
+	quest.7987A049B9E88104.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes, chercheurs, étudiants et enseignants : 9; Casernes (niveau 1); Escouades levées à la caserne : 2; Sœurs envoyées dans une cour : 3."]
+	quest.7987A049B9E88104.title: "L'Ordre dans l'ombre"
 	quest.7A9E5264B3593AC9.quest_desc: ["La lame sacrée, taillée dans une dent de Shai-Hulud. Une lame fremen mise à nu doit goûter la vie avant d'être rengainée."]
 	quest.7A9E5264B3593AC9.title: "Le krys"
 	quest.7BD3689460133B1C.quest_desc: ["De l'eau et une boussole : personne ne part sans préparation. La Guilde transporte ceux qui ont sa licence."]
 	quest.7BD3689460133B1C.title: "Paquetage pour les étoiles"
+	quest.7C4B1340630E994F.quest_desc: ["Stilgar veut des champs, une première troupe et de l'air qui circule dans les grottes.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 3); Citoyens : 16; Ferme (niveau 3)."]
+	quest.7C4B1340630E994F.title: "Des champs à l'ombre"
+	quest.7C89DF95B13623AB.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes et coursiers : 5; Livraisons de contrebande : 2."]
+	quest.7C89DF95B13623AB.title: "Deux cargaisons dans la nuit"
 	quest.7CF9AE62F8854F7A.quest_desc: ["L'amour contre le programme de sélection : rangez-vous avec le peuple du désert et donnez-lui de l'eau. Choisissez cette route, ou l'autre."]
 	quest.7CF9AE62F8854F7A.title: "Le choix de Jessica"
 	quest.7D1570970CDE3302.quest_desc: ["L'ultime épreuve fremen : chevaucher le ver."]
@@ -429,8 +535,12 @@
 	quest.7F0349AA996F6BAF.title: "Les ordres de Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Trouvez Carthag : l'agent de la Guilde sur Arrakis en donne les coordonnées. Exécutez quatre ordres pour l'officier de la citadelle, un par jour au plus. Le quatrième rapporte un fusil harkonnen."]
 	quest.7F24C1E83A6D0B95.title: "Les ordres de Carthag"
+	quest.7F789FBC5BEBC6D4.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 9; Casernes (niveau 1); Escouades levées à la caserne : 3; Opérations gagnées au front : 2."]
+	quest.7F789FBC5BEBC6D4.title: "Le désert se bat"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Huit anneaux d'eau : chacun garde le souvenir de quelqu'un. Le désert ne rend rien, alors la tribu tient le compte."]
 	quest.7F8E70B9B8C389CE.title: "Les morts sont de l'eau"
+	quest.7FCB8CF0E514C284.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes, chercheurs, étudiants et enseignants : 2."]
+	quest.7FCB8CF0E514C284.title: "Les premières Sœurs"
 	quest.7FD12B09A3C27A69.quest_desc: ["Le fondement de toute l'industrie Create."]
 	quest.7FD12B09A3C27A69.title: "Presse mécanique"
 	reward.03767B5A61BC0509.title: "Style de bâtiments : Empereur Paul"
@@ -508,20 +618,74 @@
 	reward.7A09675FEBD7F25B.title: "Serment : Fremen"
 	reward.7A74E1CE1176EC1A.title: "Sororité du Bene Gesserit +10 (Réputation)"
 	reward.7B855EDD9415A4BE.title: "Maison Corrino +3 (Réputation)"
+	task.0181688380850174.title: "La ville"
+	task.01D1186BE5B5D48B.title: "La force"
+	task.02C5A18C623168BC.title: "Les machines"
+	task.03763D34AE6B9355.title: "Les machines"
+	task.03B593B5CCE4A135.title: "La force"
+	task.0B18B844E35F98A7.title: "Les machines"
+	task.0E2F2F6AC912B4F5.title: "La ville"
+	task.0F3745C07AD48455.title: "Les machines"
 	task.135CB4E0497BBBD8.title: "Parler à Staban Tuek"
 	task.14E998C2C7C4F3F2.title: "Planter un mesquite et le défendre"
 	task.168A0BF8D86057E7.title: "Parler au comte Fenring sur Kaitain"
+	task.16A191442B6ED5D4.title: "La ville"
+	task.16A657E83DB90662.title: "Les machines"
+	task.19E7CD95E4517827.title: "Les machines"
 	task.1A28C1E66CA56983.title: "Vaincre dans l'arène"
+	task.1A6ED3F196FCB192.title: "La force"
+	task.1A99F8D98C1EDA8F.title: "La force"
+	task.1AAFCD890E4F637D.title: "La force"
 	task.1B0AE04D39B68525.title: "Retrouver Gurney Halleck chez les contrebandiers"
+	task.1CC08E9D6CD4C9AB.title: "Les machines"
+	task.2210B1CB76BA409A.title: "La force"
+	task.23A9902DC96B3D2C.title: "Les machines"
+	task.23C2B3707F5E3F23.title: "Les machines"
+	task.2ECF793547098CA2.title: "La ville"
+	task.2FE39CB071721BD9.title: "La ville"
 	task.313E24E77CE092A0.title: "Ouvrir le fremkit et survivre à la nuit"
+	task.3293442B9FC422C8.title: "Les machines"
+	task.3567710B951CDDF0.title: "La ville"
+	task.36BA024DE73031F1.title: "La ville"
+	task.36DF18A02DF891E0.title: "La force"
+	task.37E3E7A298BE1A26.title: "Les machines"
+	task.38A7B530DCFEAFB8.title: "La ville"
+	task.38D776E28E2C2BBB.title: "La force"
 	task.3AC52B1D6173F90E.title: "Chevaucher un ver sur 300 blocs"
+	task.3BD7FE7161E35BFB.title: "Les machines"
 	task.4026D8CDC606367A.title: "Gagner l'Amtal contre Jamis"
 	task.413E20204EF7D4A3.title: "Survivre à l'agonie de l'épice"
+	task.41EE92BBA5D1BA3D.title: "La force"
+	task.42CDF0B3556B1505.title: "La force"
+	task.43C4C6B12A7FE898.title: "La ville"
+	task.453BD4D48C502C95.title: "Les machines"
+	task.477207055E37352C.title: "Les machines"
 	task.4820D19430DB1FDA.title: "Parler à la Révérende Mère Mohiam"
+	task.4A84C3064D94413D.title: "La ville"
+	task.4A9C8079265CB455.title: "La ville"
 	task.4DEA36C96A7DA594.title: "Acheter cinq voix au Landsraad"
+	task.4E0165492B9479B4.title: "La ville"
+	task.4E757DB600719214.title: "Les machines"
+	task.5029F82A4EAA9F00.title: "La force"
+	task.50DF1E0B97C1234C.title: "Les machines"
+	task.5806914A2D259AF5.title: "La ville"
+	task.581EB529874F86BC.title: "Les machines"
+	task.5A27D6C8A6A75541.title: "La force"
 	task.5B1D7E0A94C2F368.title: "Livrer une caisse scellée"
 	task.5C0E9A7714D2B863.title: "Gardien du désert profond"
+	task.5C2314E45B2F2067.title: "La ville"
+	task.5EEFC9EDB160471E.title: "La force"
+	task.62D8C5F555D617F9.title: "La force"
+	task.64B85A10F0142924.title: "Les machines"
+	task.651782A0BC946221.title: "La force"
+	task.6591D6592D248616.title: "La ville"
 	task.67576F60144E963D.title: "Parler au Baron sur Giedi Prime"
 	task.6892E031233F9C8E.title: "Vaincre Feyd-Rautha en duel"
+	task.6BB9A4397F6B3C18.title: "La ville"
+	task.70600D3880FCAF34.title: "La ville"
+	task.727AB7A1FFA9DFF7.title: "La ville"
+	task.72DFE95FFD11B6D5.title: "La force"
 	task.74A8D8C5E5097730.title: "Porter la cargaison cachée à la Guilde"
+	task.7B6A7E5EBFD41368.title: "La force"
+	task.7C2C4B8CF4696B07.title: "La force"
 }
