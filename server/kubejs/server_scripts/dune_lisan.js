@@ -1,7 +1,7 @@
 // Easter egg: Stilgar sees the prophecy in everything. Craft, kill, drop or pick up something next to him and he
 // shouts "Lisan al-Gaib!". Deny it, or just say the name in the chat, and he is even more certain.
 // Everyone around hears him (dune_npc_voice.js plays a line for one player only, and not twice in 30 seconds).
-const LISAN_NEAR = 10      // blocks between the player and Stilgar
+const LISAN_NEAR = 10      // blocks between the player and the naib
 const LISAN_HEARD = 32     // blocks around Stilgar where the shout is heard and read
 const LISAN_WRITTEN = 5    // one shout in five is "As it was written!"
 const lisanState = { until: 0, count: 0, last: 0 }   // one Stilgar, one shout at a time
@@ -32,7 +32,7 @@ function lisanShout(p, written) {
   // above the hotbar, not in the chat: he can do this all day
   p.level.players.forEach(o => {
     if (o.distanceToSqr(npc) < LISAN_HEARD * LISAN_HEARD)
-      o.setStatusMessage(Text.translate('entity.dune.npc_fremen_naib').color('gold').append(Text.of(': ').color('gold')).append(TR(`sietch.lisan_${n}`).color('yellow')))
+      o.setStatusMessage((vilSpeaker(p, 'fremen_naib', npc) || Text.translate('entity.dune.npc_fremen_naib')).color('gold').append(Text.of(': ').color('gold')).append(TR(`sietch.lisan_${n}`).color('yellow')))
   })
 }
 

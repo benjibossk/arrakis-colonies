@@ -118,7 +118,7 @@ The living villages are another piece of work, with its own reputation. Two func
 - `clParcel(stack)` returns `{ address, goods: { id: count } }`, or `null` when the stack is not a parcel or is empty.
 - `clParcelTake(player, address, wants)` takes the parcel in the hand if it bears this address and holds nothing beyond `wants`, and returns its goods; otherwise it returns `null` and takes nothing.
 
-They work even when the works are closed. Address: the village's short name, compared without capitals. Good things to ask, by place: a sietch wants fertiliser, bread, pipes and cloth; a Caladan village wants tools and machine parts and gives rice and fish; Giedi Prime wants food and wood and gives steel. One request each day for each village, not an endless counter.
+They work even when the works are closed. Address: the village's short name, compared without capitals. Good things to ask, by place: a sietch wants fertiliser, bread, pipes and cloth; a Caladan village wants tools and machine parts and gives rice and fish; Giedi Prime wants food and wood and gives steel. One request each day for each village, not an endless counter. **Built**: the need of the day of any village can be handed over as one parcel, twice the goods, addressed to the village's name; it gives 12 points instead of 8 and is the only gift of that player that day (`vilParcel`, `dune_villages.js`).
 
 ## 8. Limits
 

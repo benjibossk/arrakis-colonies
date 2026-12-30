@@ -1,0 +1,63 @@
+{
+ "structures": [
+  {
+   "structure": "dune:seat_harkonnen_giedi_prime_1",
+   "weight": 5
+  },
+  {
+   "structure": "dune:seat_harkonnen_giedi_prime_2",
+   "weight": 3
+  },
+  {
+   "structure": "dune:seat_harkonnen_giedi_prime_3",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 28,
+  "separation": 12,
+  "salt": 51181,
+  "clear_of": [
+   {
+    "set": "dune:giedi_sites",
+    "chunks": 8
+   },
+   {
+    "set": "dune:giedi_outpost",
+    "chunks": 5
+   },
+   {
+    "set": "dune:giedi_tram",
+    "chunks": 6
+   },
+   { "set": "dune:giedi_dome_large", "chunks": 1, "box": [-23, -71, 71, 129] },
+   { "set": "dune:giedi_dome_small", "chunks": 1, "box": [0, -23, 46, 32] }
+  ],
+  "ground": {
+   "radius": 24,
+   "max_rise": 8,
+   "min_y": -64,
+   "footprint": {
+    "width": 45,
+    "depth": 47,
+    "x1": 0,
+    "z1": 0,
+    "x2": 44,
+    "z2": 46
+   }
+  },
+  "apart": {
+   "area": [0, 0, 44, 46],
+   "from": [
+    { "set": "dune:giedi_sites", "chunks": 1, "box": [0, 0, 92, 89] },
+    { "set": "dune:tleilax_lab", "chunks": 1, "box": [0, 0, 32, 27] },
+    { "set": "dune:giedi_outpost", "chunks": 1, "box": [0, 0, 20, 19] },
+    { "set": "dune:giedi_tram", "chunks": 1, "box": [0, 0, 20, 62] },
+    { "set": "dune:giedi_dome_large", "chunks": 1, "box": [-23, -71, 71, 129] },
+    { "set": "dune:giedi_dome_small", "chunks": 1, "box": [0, 0, 46, 32] },
+    { "set": "dune:gammu_keep", "chunks": 1, "box": [0, 0, 44, 44] }
+   ]
+  }
+ }
+}
