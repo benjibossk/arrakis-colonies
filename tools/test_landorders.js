@@ -9,7 +9,7 @@ inject("'dune_ops_acts7.js'])", "'dune_ops_acts7.js', 'dune_war_engine.js', 'dun
 inject('this.X = {', 'this.X = { lorPlan, LANDS_HOOKS, lorAll, LOR_CARDS, LOR_ACTS, LOR_TAKES, lorStep, lorSteps, lorFee, lorCost, lorNew, lorOffer, lorPick, lorShut, lorSee, lorSeen, lorOperation, lorHelpFor, lorWrite, opsLose, opsClose, opsTimes, lorLoad, lorSave, lorCard, lorStart, lorChoose, lorSecond, lorLandLine, LANDS_RULES, LANDS_PRICE, warNew,')
 // the whole war state, kept in the saved data, and the Lands as their own file gives them
 inject('warGet: () => ({ aim: { atreides: 25, harkonnen: 25, corrino: 25, fremen: 25 }, pool: { atreides: 9, harkonnen: 9, corrino: 9, fremen: 9 } }), warPut() {},',
-  `warGet: () => w.saved.war ? JSON.parse(w.saved.war) : box.warNew(), warPut: (_, st) => { w.saved.war = JSON.stringify(st) },
+  `warGet: () => w.saved.war ? JSON.parse(w.saved.war) : box.X.warNew(), warPut: (_, st) => { w.saved.war = JSON.stringify(st) },
     getFaction: p => p.house === undefined ? 'atreides' : p.house, landsGet: () => ({ ops: w.ops || {}, done: {} }), landsLive: () => !w.closed, eraLoad: () => ({ era: w.era || 1 }),
     FRONT_SQUADS: { atreides: [], harkonnen: [], corrino: [], fremen: [] },
     landsItem: k => k, landsTell: () => {}, fieldGive: (_, id, item, n) => { (w.given = w.given || []).push([id, item, n]) },`)
