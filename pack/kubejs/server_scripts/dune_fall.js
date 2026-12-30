@@ -754,6 +754,8 @@ function fallSwitch(s, p, on) {
   const x = fallLoad(s)
   x.on = on
   fallSave(s, x)
+  // the document is written at every login, closed or not: only this says that somebody chose (dune_lots.js)
+  lotsSay(s, 'fall')
   fallMem.live = true
   p.tell(TR(on ? 'fall.on' : 'fall.off').color('gold'))
 }

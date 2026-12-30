@@ -39,7 +39,7 @@ function extras(w, f) {
     frontGive: (s, p, n) => f.gifts.push([p.username, n]),
     dvSend: (s, p, where) => { f.sent.push([p.username, where]); p.level = { dimension: dimOf(HOME) }; p.x = 0; p.z = 0 },
     battleTagged: (en, prefix) => { let n = -1; en.getTags().forEach(t => { if (String(t).indexOf(prefix) == 0) n = Number(String(t).slice(prefix.length)) }); return n },
-    battleTickTime: () => 20,
+    battleTickTime: () => 20, lotsSay() {},
     JN_GOODS: () => ({ water: 'water', bread: 'minecraft:bread', powder: 'minecraft:gunpowder', sheet: 'create:iron_sheet' })
   }
 }

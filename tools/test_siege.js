@@ -50,6 +50,9 @@ const KEYS = (() => {
 // ---------- the rules ----------
 {
   assert.strictEqual(E.sgeCount(1, 1), 10)
+  // the first assault is lighter, the fifth and the last ones come in full; never above the ceiling
+  assert.deepStrictEqual(Array.from([0, 1, 4, 6].map(k => E.sgeMen(15, Object.fromEntries(Array.from(E.SGE_DOCTRINES).slice(0, k).map(d => ['held_' + d, 1]))))), [14, 17, 24, 24])
+  assert.strictEqual(E.sgeMen(4, undefined), 6)
   for (const w of [1, 1.5, 2, 4, 9]) for (const d of [0.75, 1, 1.25]) assert(E.sgeCount(w, d) <= 24)
   const at = (x, y, z) => ({ x, y, z })
   same([E.sgeRefuse('build', at(20, 64, 20), 64, 0), E.sgeRefuse('assault', at(20, 64, 20), 64, 0), E.sgeRefuse('build', at(5, 64, 20), 64, 0), E.sgeRefuse('build', at(28, 64, 28), 64, 0),
@@ -510,8 +513,8 @@ const CASES = {
     game.g.sgeRent(game.s, p)
     raise(game, 'gate')
     const built = world(w)
-    // two guards, so that there are more to call than one tick takes
-    for (const x of [13.5, 42.5]) { p.x = CX + x; p.z = CZ + 13.5; assert(game.g.sgePost(game.s, p), String(p.told)) }
+    // four guards, so that there are more to call than one tick takes
+    for (const [x, z] of [[13.5, 13.5], [42.5, 13.5], [15.5, 13.5], [40.5, 13.5]]) { p.x = CX + x; p.z = CZ + z; assert(game.g.sgePost(game.s, p), String(p.told)) }
     p.z = Z
     p.x = X + 60
     const tick = () => { w.tick++; game.api.fire('ServerEvents.tick', { server: game.s }) }
