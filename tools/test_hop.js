@@ -126,7 +126,8 @@ function game(defect) {
   w.R.hopStart(w.server, p, 2); w.seconds(3)
   let cancelled = 0
   p.health = 0
-  w.handlers.death({ entity: p, cancel: () => cancelled++ })
+  // as in the game, cancel() leaves the handler
+  try { w.handlers.death({ entity: p, cancel: () => { cancelled++; throw 'exit' } }) } catch (x) { if (x != 'exit') throw x }
   assert(cancelled == 1 && p.health == p.maxHealth && !w.R.hopFlying(p) && money(p) == 130, 'survives the flight')
   w.seconds(40)
   assert.strictEqual(w.sent.filter(c => c.includes('run tp dan')).length, 1)
@@ -160,7 +161,8 @@ const DEFECTS = {
   'no rest': swap("p.persistentData.putDouble('hop_rest', hopNow(server) + HOP.rest)", ''),
   'closed lot sells': swap("if (!hopOn(server)) { hopPilotSays(p, TR('hop.closed')); return null }", ''),
   'no refund': swap('hopRefund(p, f.paid)', ''),
-  'death not caught': swap('  e.cancel()\n  p.health', '  p.health'),
+  'death cancelled too early': swap('  p.health = p.maxHealth', '  e.cancel()\n  p.health = p.maxHealth'),
+  'death not caught': swap("  else p.persistentData.remove('hop_flight')\n  e.cancel()", "  else p.persistentData.remove('hop_flight')"),
   'passenger can be hurt': swap('v.isPlayer() && hopFlying(v) || ', ''),
   'friend rides free': swap('b.members[String(p.uuid)] = true', '')
 }
