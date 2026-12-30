@@ -43,7 +43,7 @@
 	quest.04F5C5CAE47AF635.title: "O preço de Yueh"
 	quest.052E6DA19AC80268.quest_desc: ["Uma colheitadeira da sua Casa está em campo. Fique junto dela por pelo menos seis minutos e garanta que parta com o capitão vivo."]
 	quest.052E6DA19AC80268.title: "A cota"
-	quest.059E34D2A9A70384.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
+	quest.059E34D2A9A70384.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."]
 	quest.059E34D2A9A70384.title: "A palavra do Naib"
 	quest.06AE3A6C105D9507.quest_desc: ["Uma das seis Casas escreveu o seu final. A última entrega pode partir."]
 	quest.06AE3A6C105D9507.title: "Uma Casa venceu"
@@ -95,7 +95,7 @@
 	quest.11BB28ACE300213D.title: "Juramento: a Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Leve a água do coletor de vento até as plantações."]
 	quest.1231C0C63144D523.title: "Bomba e Tanque"
-	quest.1233C43CDA124143.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
+	quest.1233C43CDA124143.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."]
 	quest.1233C43CDA124143.title: "A ordem do Barão"
 	quest.1241D7318840245A.quest_desc: ["Último ato. Quando os Fremen alcançarem 60 pontos de influência na guerra, plantem uma muda de algaroba sob o céu aberto de Arrakis e defendam o terreno ao redor. Os Harkonnen e os Sardaukar virão atrás da árvore. Se ela viver, o sonho de Liet terá começado. A muda só cria raízes em Rocksand, que o cortador de pedras corta do arenito.", "O último ato se abre quando a cidade, a força e as máquinas do ato III estão prontas."]
 	quest.1241D7318840245A.title: "A primeira terra verde"
@@ -293,11 +293,11 @@
 	quest.46A2113649BA3F89.title: "O Coletor de Vento"
 	quest.46C23584AD4D3127.quest_desc: ["Dificuldade: 2 de 5, normal", "Vantagens: uma lâmina Sardaukar; caravanas dos Harkonnen e das Bene Gesserit", "Desvantagens: Atreides, Fremen e contrabandistas fecham as portas para você", "Sua Casa: 60 solaris no início; metade do tributo, uma multa em vez dos Sardaukar", "Para quem: quem gosta do poder e da corte", "", "O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos."]
 	quest.46C23584AD4D3127.title: "Juramento: Casa Corrino"
-	quest.4758DDA3355E1CB9.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
+	quest.4758DDA3355E1CB9.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."]
 	quest.4758DDA3355E1CB9.title: "O primeiro trabalho"
 	quest.47F96D67C5410738.quest_desc: ["Em uma colônia, e por toda a equipe: Guardas: 5; Quartel (nível 1); Esquadrões reunidos no quartel: 1."]
 	quest.47F96D67C5410738.title: "Uma tropa de Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Fabrique-os com fibras plásticas e carvão vegetal e use-os vestindo o traje completo. Um naib que confia em você pode ajustar o traje em troca de especiaria (/dune_suit)."]
+	quest.480D0AA4B438102E.quest_desc: ["Fabrique-os com fibras plásticas e carvão vegetal e use-os vestindo o traje completo. Um naib que confia em você pode ajustar o traje em troca de especiaria."]
 	quest.480D0AA4B438102E.title: "Filtros de trajestilador"
 	quest.4AA5E6285201C4B0.quest_desc: ["Último ato. Quando a Casa Harkonnen alcançar 60 pontos de influência na guerra, o Barão abrirá a arena em honra de vocês. O gladiador é um soldado dos Atreides, e desta vez ninguém o drogou. Vençam diante da multidão: apenas lâminas, sem escudo.", "O último ato se abre quando a cidade, a força e as máquinas do ato III estão prontas."]
 	quest.4AA5E6285201C4B0.title: "A arena de Giedi Prime"
@@ -317,9 +317,9 @@
 	quest.4D65D353637D340A.title: "Os sábios da corte"
 	quest.4D86A801E9B36E3B.quest_desc: ["Velhas lendas, bem semeadas, abrem as portas dos sietches. Acendam as lâmpadas da profecia."]
 	quest.4D86A801E9B36E3B.title: "A Missionaria Protectiva"
-	quest.4E3938C254E0F246.quest_desc: ["Recrutem um esquadrão (/dune_company) e conduzam-no numa batalha do front até o fim. O que um homem faz ali de verdade pode lhe valer um nome. /dune_vet mostra os seus homens: ouçam a história deles e decidam o seu futuro."]
+	quest.4E3938C254E0F246.quest_desc: ["Recrutem um esquadrão e conduzam-no numa batalha do front até o fim. O que um homem faz ali de verdade pode lhe valer um nome. Seu conselheiro (tecla Z) conhece os seus homens: ouçam a história deles e decidam o seu futuro."]
 	quest.4E3938C254E0F246.title: "Um nome entre os homens"
-	quest.4E3CAF1B17296CDA.quest_desc: ["Quando uma Casa prepara um ataque, um depósito espera no deserto. Encha-o, posicione soldados com ordens de convocação, ataque e vença uma batalha. Digite /dune_front para ler o plano."]
+	quest.4E3CAF1B17296CDA.quest_desc: ["Quando uma Casa prepara um ataque, um depósito espera no deserto. Encha-o, posicione soldados com ordens de convocação, ataque e vença uma batalha. Seu conselheiro (tecla Z) lê o plano para você."]
 	quest.4E3CAF1B17296CDA.title: "A frente"
 	quest.4E713A32DE4618B1.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
 	quest.4E713A32DE4618B1.title: "A nave para Arrakis"
@@ -393,7 +393,7 @@
 	quest.5E11622046C85FDD.title: "O kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["A Reverenda Madre que submeteu Paul Atreides à prova do gom jabbar quer agora julgar vocês. Falem com ela em Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
-	quest.5EC0F7929B428790.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
+	quest.5EC0F7929B428790.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."]
 	quest.5EC0F7929B428790.title: "A ordem das Irmãs"
 	quest.602E083BF31E7A25.quest_desc: ["A especiaria move todo o Imperium. Três especiarias e um carvão em um misturador aquecido dão quatro. As caravanas vendem o queimador de blaze."]
 	quest.602E083BF31E7A25.title: "Combustível de Especiaria"
@@ -471,7 +471,7 @@
 	quest.713ABFDFE87F8EA6.title: "As condições de Tuek"
 	quest.71414565686EA83E.quest_desc: ["O caminho de Shaddam: quebrem os Fedaykin antes que descubram a própria força. Escolham este caminho ou o outro."]
 	quest.71414565686EA83E.title: "A ordem de ferro"
-	quest.7195BBF3993FE80E.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
+	quest.7195BBF3993FE80E.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."]
 	quest.7195BBF3993FE80E.title: "A ordem do Duque"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Cada poder tem seu acampamento, com cores e guardas. Levem uma luneta e fiquem atentos ao chat: os acampamentos são avisados quando vocês se aproximam."]
 	quest.71FB8C94ECAB12CA.title: "Reconhecimento"
@@ -481,11 +481,11 @@
 	quest.726AEE23B85C6854.title: "A legião Sardaukar"
 	quest.736808AB58194CBD.quest_desc: ["Caladan tem um novo senhor: o Imperador a entregou ao conde Fenring, que a governa de longe. As colinas não mudaram. Voltem para lá pelo espaçoporto e tragam mudas para Arrakis."]
 	quest.736808AB58194CBD.title: "As verdes colinas de Caladan"
-	quest.7369394739AAADDE.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
+	quest.7369394739AAADDE.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Seu conselheiro (tecla Z) a lê para você. Cumpra uma."]
 	quest.7369394739AAADDE.title: "A ordem do Imperador"
 	quest.73E3AC942E610398.quest_desc: ["O poder do deserto que Leto queria toma forma: uma escola, um exército e uma linha que fabrica peças de ornitóptero.", "Em uma colônia da sua equipe: Prefeitura (nível 4); Cidadãos: 24; Escola (nível 1)."]
 	quest.73E3AC942E610398.title: "As crianças de Arrakeen"
-	quest.7408232F611588FB.quest_desc: ["Abram o balcão da CHOAM (/dune_choam) e apertem [Arbitragem]. Aceitem em areia aberta um caso entre duas Casas, leiam o registro, examinem o terreno, interroguem as pessoas e então julguem. Uma sentença correta é paga, uma vez por caso."]
+	quest.7408232F611588FB.quest_desc: ["Abram com seu conselheiro (tecla Z) o balcão da CHOAM e apertem [Arbitragem]. Aceitem em areia aberta um caso entre duas Casas, leiam o registro, examinem o terreno, interroguem as pessoas e então julguem. Uma sentença correta é paga, uma vez por caso."]
 	quest.7408232F611588FB.title: "O árbitro"
 	quest.7430BDEA390E016B.quest_desc: ["O metal do Imperium. Refinem o minério em grupo: leva tempo."]
 	quest.7430BDEA390E016B.title: "Plasteel"

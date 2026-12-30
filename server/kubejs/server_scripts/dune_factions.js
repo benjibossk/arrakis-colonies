@@ -119,10 +119,8 @@ function rideRep(p) {
   if (now - last > 12000 || last == 0 || last > now) { p.persistentData.putLong('rep_worm', now); addRep(p, 3, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
 }
 
-// Show your reputation: sneak + right-click with the Arrakis Guide
-ItemEvents.rightClicked('patchouli:guide_book', e => {
-  const p = e.player
-  if (!p.isShiftKeyDown()) return
+// Every reputation of the player, and the week of the Landsraad: the Arrakis Guide and the counsellor (dune_counsel.js)
+function repPage(p) {
   const f0 = getFaction(p)
   p.tell((f0 ? TR('rep.header_oath', TR('house.' + f0)) : TR('rep.header')).color('gold'))
   Object.keys(REP).forEach(f => {
@@ -132,6 +130,13 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
                  : TR('rep.line', TR('faction.' + f), r, TR(rankKey(r, f)))).color(REP[f].couleur))
   })
   landsraadInfo(p)
+}
+// Sneak + right-click with the Arrakis Guide
+ItemEvents.rightClicked('patchouli:guide_book', e => {
+  const p = e.player
+  if (!p.isShiftKeyDown()) return
+  repPage(p)
+  cslButton(p.server, p)   // the counsellor, from anywhere
   e.cancel()
 })
 

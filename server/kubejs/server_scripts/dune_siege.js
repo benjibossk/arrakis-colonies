@@ -564,6 +564,7 @@ function sgeLeave(s, p) {
   if (sgeMem.confirm[id] === undefined || sgeMem.clock - sgeMem.confirm[id] > 30) {
     sgeMem.confirm[id] = sgeMem.clock
     p.tell(TR('sge.sure').color('yellow'))
+    dvPick(s, p, [['csl.do.plot_back', '/dune_siege leave']], 'red')
     return false
   }
   delete sgeMem.confirm[id]
@@ -727,6 +728,7 @@ function sgeCard(s, p) {
       if (sgeMine(st, p)) {
         add('post', 'aqua', 'post')
         add('unpost', 'gray', 'unpost')
+        if (st.posts.length) dvPick(s, p, [['csl.do.duty_wall', '/dune_siege duty wall'], ['csl.do.duty_mason', '/dune_siege duty mason']])
         if (sgeHas(st.doctrine, 'blockade')) SGE_STORES.forEach((k, i) => add('store_' + k, 'aqua', 'store ' + k))
         add('assault', 'red', 'assault')
         add('leave', 'gray', 'leave')

@@ -186,7 +186,6 @@ function frontAnnounce(s, st) {
   s.tell(frontIsSix(f) ? sixTitle(st, f).color('gold') : TR('front.open', n[0], n[1]).color('gold'))
   if (f.why) s.tell(TR('sf_why_' + f.why).color('gray'))
   if (!frontIsSix(f)) joueurs(s).filter(p => getFaction(p) == f.foe).forEach(p => p.tell(TR('front.told', n[1]).color('red')))
-  joueurs(s).forEach(p => dvTellraw(s, p, [dvButton('front.button.card', 'aqua', '/dune_front')]))
 }
 const frontList = parts => {
   let out = Text.of('')

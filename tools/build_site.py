@@ -1,6 +1,7 @@
-"""Builds the public site (docs/index.html, docs/showcase.html) from tools/site_showcase.json.
+"""Builds the public site (docs/index.html, showcase.html, minecraft-dune-modpack.html, sitemap.xml) from
+tools/site_showcase.json and tools/site_videos.json.
 
-  python tools/build_site.py                                       rebuild both pages
+  python tools/build_site.py                                       rebuild the pages
   python tools/build_site.py add DATE SLUG "TITLE" "TEXT" PIC=ALT...  add a showcase entry (pictures resized to webp), then rebuild
 
 Pictures must show no player name and no chat.
@@ -26,6 +27,11 @@ for k in list(IM): IM[k[11:]]=IM[k]
 e=lambda s:html.escape(s,quote=True)
 R="https://github.com/benjibossk/arrakis-colonies"
 DC="https://discord.gg/n4HpGjGFJe"
+SITE="https://benjibossk.github.io/arrakis-colonies/"
+YT="https://www.youtube.com/@arrakiscolonies"
+IG="https://www.instagram.com/arrakiscolonies/"
+CF=""   # the CurseForge page of the pack, once it is approved: the links and the structured data follow
+V=json.load(open(HERE+"/site_videos.json",encoding="utf8"))   # our YouTube videos
 def longd(d):
     x=datetime.date.fromisoformat(d); return f"{x:%B} {x.day}, {x.year}"
 def pic(n,alt,thumb=False,eager=False):
@@ -40,8 +46,22 @@ def pic(n,alt,thumb=False,eager=False):
 def shot(n,alt,cap,cls="",thumb=False):
     full,i=pic(n,alt,thumb)
     return f'<figure class="shot {cls}"><a class="z" href="{full}">{i}</a><figcaption>{cap}</figcaption></figure>'
-def head(title,desc,page):
-    u="https://benjibossk.github.io/arrakis-colonies/"
+def ld(*things):
+    """structured data for the search engines; nothing in it that the page does not say"""
+    t=json.dumps({"@context":"https://schema.org","@graph":list(things)},ensure_ascii=False).replace("<","\\u003c")
+    return f'<script type="application/ld+json">{t}</script>\n'
+def ldgame():
+    return {"@type":"VideoGame","name":"Arrakis Colonies","url":SITE,"description":"Unofficial Dune fan modpack for Minecraft 1.21.1 (NeoForge), in early beta.",
+        "image":SITE+"curseforge/img/header.jpg","gamePlatform":"Minecraft Java Edition","playMode":["SinglePlayer","CoOp"],"isAccessibleForFree":True,
+        "sameAs":[x for x in (CF,YT,IG,R) if x]}
+def ldvideo(v):
+    return {"@type":"VideoObject","name":v["title"],"description":v["text"],"thumbnailUrl":f"{SITE}img/videos/{v['id']}.webp","uploadDate":v["date"],
+        "duration":f"PT{v['sec']}S","url":f"https://www.youtube.com/shorts/{v['id']}","embedUrl":f"https://www.youtube.com/embed/{v['id']}"}
+def video(v):
+    w,h=v["size"]; u=f"https://www.youtube.com/shorts/{v['id']}"
+    return f'''<figure class="shot video"><a href="{u}"><img src="img/videos/{v["id"]}.webp" width="{w}" height="{h}" loading="lazy" alt="Video: {e(v["title"])}"></a><figcaption><strong><a href="{u}">{e(v["title"])}</a></strong><br>{e(v["text"])}</figcaption></figure>'''
+def head(title,desc,page,data=""):
+    u=SITE
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,7 +75,8 @@ def head(title,desc,page):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{u}{page}">
 <meta property="og:image" content="{u}curseforge/img/header.jpg">
-<link rel="icon" href="curseforge/logo.png">
+<link rel="canonical" href="{u}{page}">
+{data}<link rel="icon" href="curseforge/logo.png">
 <link rel="preload" href="fonts/arrakis-title.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
@@ -63,11 +84,11 @@ def head(title,desc,page):
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 '''
-def nav(home):
+def nav(home,here="Showcase"):
     b="" if home else "./"
     cur='' if home else ' aria-current="page"'
-    L=[("Houses",b+"#houses"),("Worlds",b+"#worlds"),("War",b+"#war"),("Colonies",b+"#colonies"),("Showcase","showcase.html"),("Progress",b+"#progress"),("Take part",b+"#join")]
-    li="".join(f'<li><a href="{h}"{cur if t=="Showcase" else ""}>{t}</a></li>' for t,h in L)
+    L=[("Houses",b+"#houses"),("Worlds",b+"#worlds"),("War",b+"#war"),("Colonies",b+"#colonies"),("Showcase","showcase.html"),("Videos","minecraft-dune-modpack.html"),("Progress",b+"#progress"),("Take part",b+"#join")]
+    li="".join(f'<li><a href="{h}"{cur if t==here else ""}>{t}</a></li>' for t,h in L)
     return f'''<nav class="top" aria-label="Main"><div class="wrap">
 <a class="brand" href="./">ARRAKIS <b>COLONIES</b></a>
 <button class="menu btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -116,7 +137,7 @@ latest="".join(f'''<article class="panel card"><a href="showcase.html#{p["slug"]
 ''' for p in M[:6])
 steps=["Survive the heat and the thirst","Found a colony","Gather spice","Pay the tribute and trade","Unlock new crafts","Defend what you built","Build your craft","Reach a new world","Play the story of your House","Come back to a larger colony"]
 np,ni=len(M),sum(len(p["img"]) for p in M)
-index=head("Arrakis Colonies - a Dune fan modpack for Minecraft","Found a colony on Arrakis, swear to one of six Houses, build ships and travel seven worlds. An unofficial Dune fan modpack for Minecraft 1.21.1, in early beta.","")+nav(True)+f'''<main id="main">
+index=head("Arrakis Colonies: a Dune modpack for Minecraft 1.21.1","Found a colony on Arrakis, swear to one of six Houses, build ships and travel seven worlds. An unofficial Dune fan modpack for Minecraft 1.21.1, in early beta.","",ld(ldgame()))+nav(True)+f'''<main id="main">
 <header class="hero"><div class="wrap"><div class="panel">
 <h1><span>ARRAKIS</span><span>COLONIES</span></h1><span class="relief"></span>
 <p class="lead">Found a colony, build, travel the worlds.</p>
@@ -215,5 +236,21 @@ show=head("Showcase - Arrakis Colonies",f"Everything shown so far of Arrakis Col
 <div class="days">{"".join(f'<a class="btn" href="#d{d}">{longd(d).split(",")[0]} ({len(g)})</a>' for d,g in days)}</div></div>
 {body}</main>
 '''+FOOT
-for n,t in(("index.html",index),("showcase.html",show)):
+get=(f'<p>The pack is free on <a href="{CF}">CurseForge</a>: install it from the CurseForge app, then press Play.</p>' if CF else
+    f'<p>The pack is free. Its CurseForge page is waiting for approval; until then it can only be built from source, as the <a href="{R}/blob/main/docs/INSTALL.md">install guide</a> explains.</p>')
+seek=head("Minecraft Dune modpack: sandworms, spice and six Houses - Arrakis Colonies","A free Dune modpack for Minecraft 1.21.1: giant sandworms to ride, spice, ornithopters, six Houses and MineColonies towns. Watch the videos and see how to play.",
+"minecraft-dune-modpack.html",ld(ldgame(),*map(ldvideo,V)))+nav(False,"Videos")+f'''<main id="main" class="wrap end">
+<div class="day">{H("A Dune modpack for Minecraft","Arrakis Colonies puts the desert planet into Minecraft 1.21.1: heat, thirst, spice and the worm, alone or with friends.",tag="h1")}
+<div class="grid c3">{"".join(map(video,V))}</div>
+<p class="center note gap">Scenes staged for the camera and filmed in the modpack. More on <a href="{YT}">our YouTube channel</a> and <a href="{IG}">Instagram</a>.</p></div>
+<div class="day"><div class="grid c3">
+<div class="panel"><h3>What is in it</h3><p>Giant sandworms that hear your steps and can be ridden, spice harvesters, ornithopters and walkable ships, water discipline and stillsuits.</p><p>Seven worlds, from Arrakis to Caladan and Giedi Prime.</p></div>
+<div class="panel"><h3>What you do</h3><p>Swear to one of six Houses, raise a town with MineColonies, build machines with Create, gather an army and fight for the planet.</p><p><a href="./#houses">Compare the Houses</a></p></div>
+<div class="panel"><h3>How to play</h3>{get}<p>It is an early beta for Minecraft Java Edition with NeoForge. News and help are on <a href="{DC}">Discord</a>.</p></div>
+</div></div></main>
+'''+FOOT
+last=max(p["date"] for p in M)
+smap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{n}</loc><lastmod>{d}</lastmod></url>\n" for n,d in(
+    ("",max(last,max(v["date"] for v in V)[:10])),("minecraft-dune-modpack.html",max(v["date"] for v in V)[:10]),("showcase.html",last)))+"</urlset>\n"
+for n,t in(("index.html",index),("showcase.html",show),("minecraft-dune-modpack.html",seek),("sitemap.xml",smap)):
     open(D+n,"w",encoding="utf8",newline="\n").write(t); print(n,len(t))

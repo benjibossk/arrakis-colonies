@@ -1,6 +1,6 @@
 // The sea of Caladan in the game: the way there, the pontoon and its bell, the air, the dive, the rival, the taking back.
 // Rules in dune_sea_engine.js, blocks in dune_sea_pieces.js (tools/place_sea.py).
-// Saved in persistentData 'dune_sea' { open, runs, p, num, owed }. Closed until an operator writes /dune_sea on.
+// Saved in persistentData 'dune_sea' { open, runs, p, num, owed }. Opened by the lot registry (dune_lots_engine.js); an operator can write /dune_sea on or off.
 // Blocks go only where there was water, what grows in it, or air over the sea. Water comes back, and the plants.
 
 const SEA_DIM = 'dune:caladan'

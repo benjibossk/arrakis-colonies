@@ -28,7 +28,7 @@ function quotaCount(s, run) {
   const q = quotaLoad(s)
   if (!quotaWon(q, quotaEra(s), run.id, run.way, run.flags)) return
   quotaSave(s, q)
-  s.players.forEach(p => quotaCard(s, p))
+  dvQuietly(() => s.players.forEach(p => quotaCard(s, p))) // dune_voyages.js
 }
 
 function quotaButton(how, color) {

@@ -690,7 +690,7 @@ function fallCard(s, p) {
     fallSave(s, x)
     return
   }
-  if (!fallIn(p)) { dvTellraw(s, p, [TO(fallWord('name', run.ch)), ' ', dvButton('fall.join.button', 'green', '/dune_fall join')]); return }
+  if (!fallIn(p)) { dvTellraw(s, p, [TO(fallWord('name', run.ch)), ' ', dvButton('fall.join.button', 'green', run.ch == 'r' ? '/dune_rakis join' : '/dune_fall join')]); return }
   const b = run.b, names = ['left', 'centre', 'right']
   b.sectors.forEach((c, i) => p.tell(c.lost ? TR('fall.row.lost', TR('battle.sector.' + names[i]))
     : TR('fall.row', TR('battle.sector.' + names[i]), String(b.companies.reduce((m, k) => m + (k.sector == i ? k.n : 0), 0)), String(Math.ceil(c.foe)),
@@ -705,6 +705,7 @@ function fallCard(s, p) {
     dvTellraw(s, p, line)
   })
   if (run.ch == 'b' && b.t >= 700 && b.t < 1060) dvTellraw(s, p, [dvButton('fall.thumper.button', 'gold', '/dune_fall thumper')])
+  dvPick(s, p, [['csl.do.leave', run.ch == 'r' ? '/dune_rakis leave' : '/dune_fall leave']], 'gray')
 }
 
 function fallCommand(s, p, id, order, sector) {
