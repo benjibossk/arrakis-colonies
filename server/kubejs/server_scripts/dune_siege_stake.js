@@ -170,7 +170,6 @@ function prvDo(s, p, what) {
   }
   if (what != 'ring') return sgeStore(s, p, what == 'pile0' ? 0 : 1)
   if (s.getWorldData().getDifficulty().getId() == 0) return p.tell(TR('prv.peace').color('red'))
-  if (st.calm && Date.now() < st.calm) return p.tell(TR('prv.calm', String(Math.ceil((st.calm - Date.now()) / 60000))).color('yellow'))
   if (!sgeCall(s, p)) return
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.bell.use', 'players', 4, 0.8)
   prvTell(s, st, () => TR('prv.rung', String(p.username)).color('gold'))

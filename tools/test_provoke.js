@@ -14,7 +14,7 @@ const T = (() => {
   src = src.slice(0, end)
   swap('const only = process.argv[2]', "const only = 'helpers'")
   swap("'dune_siege_wiles.js',", "'dune_siege_wiles.js', 'dune_siege_stake_engine.js', 'dune_siege_stake.js',")
-  swap("'sgeMem',", "'sgeMem', 'prvMem', 'prvDo', 'prvCard', 'prvOpen', 'sgeStart', 'sgeOff', 'sgeSettle', 'sgwOn', 'PRV',")
+  swap("'sgeMem',", "'sgeMem', 'prvMem', 'prvDo', 'sgeCall', 'prvCard', 'prvOpen', 'sgeStart', 'sgeOff', 'sgeSettle', 'sgwOn', 'PRV',")
   swap('const extra = w => ({', `const extra = w => ({
     Java: { loadClass: n => n.indexOf('AABB') >= 0 ? function (a, b, c, d, e, f) { this.has = q => q.x >= a && q.x <= d && q.y >= b && q.y <= e && q.z >= c && q.z <= f }
       : /BlockPos|Vec3/.test(n) ? function (x, y, z) { this.x = x; this.y = y; this.z = z } : /IColonyManager/.test(n) ? { getInstance: () => ({ getColonies: () => [] }) } : {} },
@@ -145,6 +145,8 @@ const CASES = {
     p.told.length = 0
     game.g.prvDo(game.s, p, 'small'); game.g.prvDo(game.s, p, 'ring')
     assert(told(p, 'prv.calm') && !game.g.sgeMem.arm && !game.g.sgeMem.live)
+    p.told.length = 0
+    assert(game.g.sgeCall(game.s, p) === false && told(p, 'prv.calm') && !game.g.sgeMem.arm, 'the command goes round the wait')
     w.clock = (w.clock || 0) + 600000
     game.g.prvDo(game.s, p, 'ring')
     assert(game.g.sgeMem.arm, 'never again')
@@ -259,7 +261,7 @@ const DEFECTS = [
   [SIEGE, "if (st.bait) fieldGive(s, st.owner, 'dunemm:spice', st.bait.n)", '', 'stake'], [WILES, ' && !st.bait', '', 'stake'],
   [SIEGE, 'if (!st.bait && !st.only) add(', 'add(', 'stake'],
   [GAME, "if (st.phase != 'build' || sgeMem.arm) return sgeNo(p, 'phase')", '', 'held'], [GAME, 'if (s.getWorldData().getDifficulty().getId() == 0)', 'if (false)', 'held'],
-  [GAME, 'if (st.calm && Date.now() < st.calm)', 'if (false)', 'held'], [GAME, 'st.num = Math.floor(Math.random() * 1e6)', '', 'held'], [GAME, "  st.phase = 'mend'\n", '\n', 'held'],
+  [SIEGE, 'if (st.calm && Date.now() < st.calm)', 'if (false)', 'held'], [GAME, 'st.num = Math.floor(Math.random() * 1e6)', '', 'held'], [GAME, "  st.phase = 'mend'\n", '\n', 'held'],
   [SIEGE, 'if (st.bait) n = prvMen(st.bait.size, sgeHost(all))', '', 'held'], [SIEGE, 'if (!st.robot && !bait) {', 'if (!st.robot) {', 'held'], [SIEGE, '&& !report.kept && !bait)', '&& !report.kept)', 'held'],
   [SIEGE, 'if (bait) prvPay(s, st, bait)\n  else if', 'if', 'held'],
   [GAME, " && !gone[i] && Math", ' && Math', 'stolen'], [SIEGE, "st.bait ? 'prv.stolen' : 'sge.store.lost'", "'sge.store.lost'", 'stolen'],

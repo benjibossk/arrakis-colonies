@@ -755,6 +755,7 @@ function sgeCall(s, p) {
   if (!sgeMine(st, p)) return sgeNo(p, 'none')
   if (frontFar(p, sgeMid(st).x, sgeMid(st).z) > SGE_AT_HAND) return sgeNo(p, 'far')
   if (st.only && !st.bait) return sgeNo(p, 'done')
+  if (st.calm && Date.now() < st.calm) { p.tell(TR('prv.calm', String(Math.ceil((st.calm - Date.now()) / 60000))).color('yellow')); return false }
   let no = sgeStart(s, st)
   if (!no) return true
   return no == 'busy' ? (p.tell(TR('lnd.no.busy').color('red')), false) : sgeNo(p, no, SGE_KEEP_OFF)
