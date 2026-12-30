@@ -1,8 +1,16 @@
 {
  "structures": [
   {
-   "structure": "dune:fremen_village",
-   "weight": 1
+   "structure": "dune:colony_fremen_1",
+   "weight": 5
+  },
+  {
+   "structure": "dune:colony_fremen_2",
+   "weight": 4
+  },
+  {
+   "structure": "dune:colony_fremen_3",
+   "weight": 2
   }
  ],
  "placement": {
@@ -36,8 +44,21 @@
     "chunks": 10
    }
   ],
+  "ground": {
+   "radius": 40,
+   "max_rise": 16,
+   "min_y": -64,
+   "footprint": {
+    "width": 17,
+    "depth": 17,
+    "x1": -54,
+    "z1": -18,
+    "x2": 63,
+    "z2": 43
+   }
+  },
   "apart": {
-   "area": [-76, -77, 90, 89],
+   "area": [-54, -18, 63, 43],
    "from": [
     { "set": "dune:alia_temple", "chunks": 1, "box": [0, 0, 88, 92] },
     { "set": "dune:imperial_keep", "chunks": 1, "box": [0, 0, 85, 95] },

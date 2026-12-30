@@ -98,7 +98,7 @@
     { "set": "dune:carthag", "chunks": 1, "box": [0, 0, 89, 86] },
     { "set": "dune:oath_field", "chunks": 1, "box": [0, 0, 92, 95] },
     { "set": "dune:imperial_hutment", "chunks": 1, "box": [0, 0, 92, 92] },
-    { "set": "dune:fremen_village", "chunks": 1, "box": [-76, -77, 90, 89] },
+    { "set": "dune:fremen_village", "chunks": 1, "box": [-54, -18, 63, 43] },
     { "set": "dune:arrakis_sites", "chunks": 1, "box": [0, 0, 72, 70] },
     { "set": "dune:guild_house", "chunks": 1, "box": [0, 0, 76, 46] },
     { "set": "dune:sietch_tabr", "chunks": 1, "box": [0, 0, 67, 82] },
