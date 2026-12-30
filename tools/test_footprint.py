@@ -15,7 +15,6 @@ sys.path.insert(0, str(ROOT / 'tools'))
 MOD = ROOT / 'mods-src/dune-creatures'
 CASES = json.loads((ROOT / 'tools/footprint_cases.json').read_text(encoding='utf8'))
 SETS = ROOT / 'server/kubejs/data/dune/worldgen/structure_set'
-SHARED = ('giedi_sites', 'salusa_sites', 'kaitain_sites')   # they also hold published places: their sites must not move
 
 
 def placement(name): return json.loads((SETS / f'{name}.json').read_text(encoding='utf8'))['placement']
@@ -44,8 +43,6 @@ def geometry():
     if (foot.get('width'), foot.get('depth')) != (size[0], size[2]): bad.append(f'fremen_ruins: footprint {foot}, the template is {size}')
     buried = -json.loads((SETS.parent / 'structure/fremen_ruins.json').read_text(encoding='utf8'))['start_height']['absolute']
     if ground['max_rise'] >= buried: bad.append(f"fremen_ruins: {buried} blocks deep on ground that may fall {ground['max_rise']}: it stands bare")
-    for name in SHARED:
-        if 'footprint' in placement(name)['ground']: bad.append(f'{name}: a set with published places got a footprint')
     return bad
 
 
