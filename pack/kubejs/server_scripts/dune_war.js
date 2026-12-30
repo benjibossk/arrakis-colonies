@@ -66,7 +66,8 @@ function warHonour(s, p) {
   const won = s.persistentData.getInt('dune_war_won_' + h), d = p.persistentData
   if (won == 0 || d.getInt('war_honoured_' + h) >= won || d.getInt('war_first_' + h) == 0 || d.getInt('war_first_' + h) > won) return
   d.putInt('war_honoured_' + h, won)
-  storyStep(s, p, 'war_aim')
+  if (typeof pathHonour == 'function') pathHonour(s, p) // dune_paths.js: the ending of the House
+  else storyStep(s, p, 'war_aim')
   p.give(Item.of('dune:solari', 64))
   p.give(Item.of('dunemm:spice', 64))
   p.tell(TR('war.honour', warHouse(h)).color('gold'))
@@ -120,6 +121,7 @@ function warDone(s, p, st, h) {
   if (st.orders[h].kind == 'burn') p.give(Item.of('dune:solari', WAR_BURN_PAY - WAR_PAY)) // the fares
   addRep(p, 2, 'war_order', h)
   storyOrder(s, p, h)
+  if (st.orders[h].kind == 'sister' && typeof pathNote == 'function') pathNote(s, p.uuid, 'sisters', 1) // dune_paths.js
   p.tell(TR('war.done', warHouse(h), share).color('green'))
   if (st.orders[h].kind == 'unveil') p.tell(Text.of('').append(TR('war.sisters.sent', st.agents[h]).color('light_purple')))
 }
