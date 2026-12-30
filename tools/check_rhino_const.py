@@ -1,5 +1,7 @@
 """KubeJS runs on Rhino: a `const` inside a block (if, for, try...) throws "redeclaration of var"
 the second time the block runs, and node --check sees nothing. Such a constant must be a `let`.
+A counter `for (let i...)` is one variable for all the turns: a callback run later sees its last value (4, 4, 4).
+Copy it in the body (`let k = i`) or walk an array with forEach.
 There too, `charCodeAt` gives back a Java character: any sum with it is NaN. `codePointAt` gives the number.
 `getStructureWithPieceAt(pos, tag)` has two overloads Rhino cannot choose between: it throws. Name its full signature.
 
@@ -73,6 +75,35 @@ def find(s):
     return hits
 
 
+def closing(s, i):
+    """Offset after the bracket that closes the one at i (strings are not read: good enough here)."""
+    depth = 0
+    for j in range(i, len(s)):
+        depth += (s[j] in '([{') - (s[j] in ')]}')
+        if depth == 0:
+            return j + 1
+    return len(s)
+
+
+def shared(s):
+    """Loop counters read by a callback that runs after the loop."""
+    hits = []
+    for m in re.finditer(r'\bfor\s*\(\s*(?:let|var)\s+(\w+)\s*=', s):
+        start = closing(s, s.index('(', m.start()))
+        while s[start].isspace():
+            start += 1
+        end = closing(s, start) if s[start] == '{' else s.find('\n', start)
+        body = s[start:end]
+        for c in re.finditer(r'\b(?:executes|scheduleInTicks|later)\(', body):
+            call = body[c.end() - 1:closing(body, c.end() - 1)]
+            if '=>' not in call:
+                continue
+            head, late = call.split('=>', 1)
+            if not re.search(r'\b%s\b' % m.group(1), head.rsplit('(', 1)[-1]) and re.search(r'(?<![\w.])%s\b(?!\s*:)' % m.group(1), late):
+                hits.append(start + c.start())
+    return hits
+
+
 def main():
     bad = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'server', 'kubejs', '*_scripts', '*.js'))):
@@ -81,6 +112,9 @@ def main():
         for hit in find(s):
             bad += 1
             print('%s:%d: const inside a block, use let' % (os.path.relpath(path, ROOT).replace(os.sep, '/'), s.count('\n', 0, hit) + 1))
+        for hit in sorted(set(shared(s))):
+            bad += 1
+            print('%s:%d: loop counter read by a later callback, copy it first (let k = i)' % (os.path.relpath(path, ROOT).replace(os.sep, '/'), s.count('\n', 0, hit) + 1))
         for m in re.finditer(r'\.charCodeAt\(', s):
             bad += 1
             print('%s:%d: charCodeAt gives no number in Rhino, use codePointAt' % (os.path.relpath(path, ROOT).replace(os.sep, '/'), s.count('\n', 0, m.start()) + 1))
