@@ -123,5 +123,12 @@
   "item.dune.suk_doctor_chestplate": "Płaszcz lekarza Suk",
   "item.dune.suk_doctor_leggings": "Pas lekarza Suk",
   "item.dune.suk_doctor_boots": "Buty lekarza Suk",
-  "entity.dune.npc_sand_watcher": "Strażnik piasków"
+  "entity.dune.npc_sand_watcher": "Strażnik piasków",
+  "entity.dune.npc_shaddam": "Imperator Padyszach Shaddam IV",
+  "entity.dune.npc_irulan": "Księżniczka Irulana",
+  "entity.dune.npc_sardaukar_guard": "Strażnik Sardaukarów",
+  "item.dune.emperor_helmet": "Kołnierz: dwór cesarski",
+  "item.dune.emperor_chestplate": "Szata: dwór cesarski",
+  "item.dune.emperor_leggings": "Spodnie: dwór cesarski",
+  "item.dune.emperor_boots": "Buty: dwór cesarski"
 }

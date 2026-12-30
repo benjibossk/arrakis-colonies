@@ -6,6 +6,7 @@ the one on the lower deck, both on the axis of the template so that a turned str
 Coordinates: x = 0 is the axis, south (+z) the entrance; y = 0 is the paving. Under it, DEEP layers of foundation.
 Usage: python -X utf8 tools/place_emperor.py [outdir]"""
 import math, os, sys
+import nbtlib
 import numpy as np
 import structlib
 import gen_flagship as F
@@ -202,6 +203,18 @@ def throne(v):
     for x in (-9, 9): v.banner(x, 1, -15, 'corrino', 0)
 
 
+# who stands where (dune_emperor.js wakes them): the Emperor before the seat, the court on the steps, the guard along
+# the aisle. x, y, z of the hall; the tag after 'emp_' is the name of the preset
+PEOPLE = [(0, 4, -12, 'shaddam'), (-3, 3, -11, 'irulan'), (3, 3, -11, 'reverend_mother'), (6, 1, -6, 'fenring'),
+          (-6, 1, -6, 'sardaukar_bashar')] + [(x, 1, z, 'sardaukar_guard') for x in (-4, 4) for z in (10, 6, -4, -8)]
+
+
+def marks(v):
+    for x, y, z, who in PEOPLE + [(0, 1, 20, 'camp')]:
+        assert v.get(x, y, z) == AIR and v.get(x, y + 1, z) == AIR and v.get(x, y - 1, z) != AIR, ('nowhere to stand', who, x, y, z)
+        v.mark(x, y, z, 'emp', 'emp_' + who)
+
+
 def lights(v):
     for x in range(-12, 13, 4):
         for z in range(-14, 13, 4):
@@ -248,9 +261,19 @@ def build():
     return v
 
 
+def untag(path):
+    """structlib tags every marker 'dune_spawn'; dune_camps.js would sweep ours away, dune_emperor.js wakes them."""
+    f = nbtlib.load(path)
+    for e in f['entities']:
+        e['nbt']['Tags'] = nbtlib.List[nbtlib.String]([t for t in e['nbt']['Tags'] if str(t) != 'dune_spawn'])
+    f.save(path)
+
+
 if __name__ == '__main__':
     structlib.OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'server', 'kubejs', 'data', 'dune', 'structure')
     v = build()
+    marks(v)
     v.save('imperial_hutment')
+    untag(os.path.join(structlib.OUT, 'imperial_hutment.nbt'))
     xs = [k[0] for k in v.b]; zs = [k[2] for k in v.b]
     print('x', min(xs), max(xs), 'z', min(zs), max(zs))

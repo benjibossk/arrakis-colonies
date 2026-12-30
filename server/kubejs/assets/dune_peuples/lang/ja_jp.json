@@ -123,5 +123,12 @@
   "item.dune.suk_doctor_chestplate": "スク医師の外套",
   "item.dune.suk_doctor_leggings": "スク医師の帯",
   "item.dune.suk_doctor_boots": "スク医師のブーツ",
-  "entity.dune.npc_sand_watcher": "砂の見張り"
+  "entity.dune.npc_sand_watcher": "砂の見張り",
+  "entity.dune.npc_shaddam": "パディシャー皇帝シャッダム四世",
+  "entity.dune.npc_irulan": "イルーラン姫",
+  "entity.dune.npc_sardaukar_guard": "サルダウカーの衛兵",
+  "item.dune.emperor_helmet": "帝国宮廷の襟",
+  "item.dune.emperor_chestplate": "帝国宮廷の上衣",
+  "item.dune.emperor_leggings": "帝国宮廷のズボン",
+  "item.dune.emperor_boots": "帝国宮廷の靴"
 }
