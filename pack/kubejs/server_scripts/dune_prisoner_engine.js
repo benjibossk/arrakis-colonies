@@ -11,7 +11,8 @@ const PRI_RULES = {
   max: 600,            // after this long in the cell the guards throw the prisoner out
   guards: 2,           // per rescuer
   guardsMax: 8,
-  lapse: 30            // seconds without a rescuer before the guards go back in
+  lapse: 30,                    // seconds without a rescuer before the guards go back in
+  back: 5                       // after returning, before a leaver's death lands: past the arrival shield
 }
 const PRI_FOES = ['harkonnen', 'sardaukar']
 
@@ -77,3 +78,38 @@ function priInCell(cell, x, y, z) {
 }
 const priAtStone = (cell, x, y, z) => priInCell(cell, x, y, z) &&
   Math.abs(x - (cell.x + PRI_CELL.stone[0] + 0.5)) <= 1.2 && z - cell.z <= 2.2
+
+// ---- the ground under the cell, kept before building and put back when it closes ----
+// everything priBuild writes is inside this box, counted from the corner of the cell
+const PRI_BOX = { dx: 10, low: -4, high: 4, dz: 9 }
+const priBoxPlaces = () => {
+  let out = []
+  for (let y = PRI_BOX.low; y <= PRI_BOX.high; y++)
+    for (let z = 0; z <= PRI_BOX.dz; z++)
+      for (let x = 0; x <= PRI_BOX.dx; x++) out.push([x, y, z])
+  return out
+}
+// states, in the order of priBoxPlaces, to a palette and runs: small enough for the server's saved data
+function priPack(states) {
+  let pal = [], run = []
+  states.forEach(state => {
+    let i = pal.indexOf(state)
+    if (i < 0) i = pal.push(state) - 1
+    if (run.length && run[run.length - 2] == i) run[run.length - 1]++
+    else run.push(i, 1)
+  })
+  return { pal: pal, run: run }
+}
+// back to lines along x, lowest first so that sand has something to rest on: [x1, x2, y, z, state]
+function priUnpack(packed) {
+  let states = []
+  for (let i = 0; i < packed.run.length; i += 2)
+    for (let n = 0; n < packed.run[i + 1]; n++) states.push(packed.pal[packed.run[i]])
+  let lines = []
+  priBoxPlaces().forEach((at, i) => {
+    let last = lines[lines.length - 1]
+    if (last && last[2] == at[1] && last[3] == at[2] && last[4] == states[i]) last[1] = at[0]
+    else lines.push([at[0], at[0], at[1], at[2], states[i]])
+  })
+  return lines
+}

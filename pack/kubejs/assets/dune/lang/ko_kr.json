@@ -14061,6 +14061,7 @@
   "dune.pri.name.jailer": "간수",
   "dune.pri.name.fremen": "프레멘 죄수",
   "dune.pri.ask.title": "항복할까요?",
+  "dune.pri.left": "일격이 내려치는 순간 떠났습니다. 이제 맞게 됩니다.",
   "dune.pri.ask.how": "채팅을 열어 답하세요",
   "dune.pri.ask.text": "쓰러졌습니다. 항복하면 가진 것을 모두 지키고, 아니면 평소처럼 죽습니다. %1$s초 안에 답이 없으면 평소처럼 죽습니다.",
   "dune.pri.ask.left": "채팅에서 항복: %1$s초",

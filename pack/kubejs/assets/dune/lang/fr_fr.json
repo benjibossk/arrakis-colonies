@@ -14061,6 +14061,7 @@
   "dune.pri.name.jailer": "Geôlier",
   "dune.pri.name.fremen": "Prisonnier fremen",
   "dune.pri.ask.title": "Se rendre ?",
+  "dune.pri.left": "Vous êtes parti alors que le coup tombait. Il tombe maintenant.",
   "dune.pri.ask.how": "Ouvrez le chat pour répondre",
   "dune.pri.ask.text": "Vous tombez. Rendez-vous et gardez tout ce que vous portez, ou mourez comme d'habitude. Sans réponse dans %1$s secondes : mort normale.",
   "dune.pri.ask.left": "Se rendre dans le chat : %1$s s",

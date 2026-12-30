@@ -14061,6 +14061,7 @@
   "dune.pri.name.jailer": "Jailer",
   "dune.pri.name.fremen": "Fremen prisoner",
   "dune.pri.ask.title": "Surrender?",
+  "dune.pri.left": "You left as the blow was falling. It lands now.",
   "dune.pri.ask.how": "Open the chat to answer",
   "dune.pri.ask.text": "You are struck down. Surrender and keep everything you carry, or die as usual. No answer in %1$s seconds: you die as usual.",
   "dune.pri.ask.left": "Surrender in the chat: %1$s s",

@@ -14061,6 +14061,7 @@
   "dune.pri.name.jailer": "Strażnik",
   "dune.pri.name.fremen": "Fremeński więzień",
   "dune.pri.ask.title": "Poddać się?",
+  "dune.pri.left": "Odszedłeś, gdy spadał cios. Teraz spada.",
   "dune.pri.ask.how": "Otwórz czat, by odpowiedzieć",
   "dune.pri.ask.text": "Padasz. Poddaj się i zachowaj wszystko, albo zgiń jak zwykle. Brak odpowiedzi przez %1$s s: zwykła śmierć.",
   "dune.pri.ask.left": "Poddaj się na czacie: %1$s s",

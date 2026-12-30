@@ -1,6 +1,8 @@
 // Prisoner, not dead. A blow of the Harkonnen or of the Sardaukar that would kill is held back for twenty seconds:
 // surrender, or die. Silence is the normal death. Surrender leads to a cell outside Carthag, the jailer and a Fremen
 // prisoner next door; way out by digging, by friends who beat the guards, or by leaving the server.
+// Leaving during the twenty seconds does not dodge the death: it lands on return, unless the server has stopped
+// or the idea has been closed meanwhile. The ground under the cell is kept and put back when it closes.
 // Nothing is ever taken from or given to the prisoner: the inventory is not touched. Rules: dune_prisoner_engine.js.
 // Closed until an operator opens it: /dune_prisoner on. State: 'dune_prisoner'.
 
@@ -9,7 +11,11 @@ const PRI_DX = 115                 // from the start of Carthag: its pieces reac
 const PRI_NPCS = [['giedi_overseer', 'jailer', 3, 5], ['sand_watcher', 'fremen', 6, 2]]
 
 // any: true at first, so a /reload finds its prisoners again
-const priMem = { downed: {}, dying: {}, any: true }
+// boot: this run of the server, never saved, so a restart or a crash forgives. due: seconds before a leaver's death
+const priRunMark = () => Date.now() + '-' + Math.random()
+const priMem = { downed: {}, dying: {}, due: {}, gone: {}, boot: priRunMark(), any: true }
+// what a leaver carries: the run they left, and how many times the idea had been closed by then
+const priStamp = s => priMem.boot + '/' + s.persistentData.getInt('pri_shut')
 const priOpen = s => s.persistentData.getBoolean(PRI_KEY)
 const priState = s => {
   if (priMem.state == null) priMem.state = frontJson(s, 'dune_prisoner', { cell: null, held: {}, rescue: null, fast: false })
@@ -35,6 +41,8 @@ function priAway(s, p) {
   return false
 }
 
+const priTotem = p => String(p.mainHandItem.id) == 'minecraft:totem_of_undying' || String(p.offHandItem.id) == 'minecraft:totem_of_undying'
+
 function priSite(s) {
   const st = priState(s)
   if (st.cell) return st.cell
@@ -57,10 +65,13 @@ function priFall(s, p, source) {
 }
 
 function priStandUp(s, p) {
-  const d = priMem.downed[frontId(p)]
-  delete priMem.downed[frontId(p)]
+  const id = frontId(p), d = priMem.downed[id]
+  delete priMem.downed[id]
+  delete priMem.due[id]
+  delete priMem.gone[id]
   if (d && d.taking) priUnload(s, priSite(s))
   p.persistentData.putBoolean('pri_down', false)
+  p.persistentData.putString('pri_left', '')
   s.runCommandSilent(`effect clear ${p.username} minecraft:slowness`)
   s.runCommandSilent(`title ${p.username} clear`)
 }
@@ -68,12 +79,15 @@ function priStandUp(s, p) {
 // the death that would have been: same blow, so the same words and the same loot rules
 function priDie(s, p) {
   const id = frontId(p), d = priMem.downed[id]
-  if (!d) return
-  priStandUp(s, p)
+  if (!d && priMem.due[id] == null) return
+  let source = d ? d.source : priMem.gone[id]
+  const totem = priTotem(p)
+  priStandUp(s, p)   // the mark goes first: one death, never two
   priMem.dying[id] = true
   p.invulnerableTime = 0
-  try { p.attack(d.source, 100000) } catch (err) { console.error('[dune] prisoner: ' + err) }
-  if (p.isAlive()) p.kill()
+  if (source) try { p.attack(source, 100000) } catch (err) { console.error('[dune] prisoner: ' + err) }
+  // a totem that takes the blow has saved its bearer: killing them then would waste it
+  if (p.isAlive() && !(totem && source)) p.kill()
   delete priMem.dying[id]
 }
 
@@ -121,6 +135,35 @@ function priBuild(s, c) {
 
 const priClearNpcs = s => { priRun(s, 'kill @e[tag=dune_pri_npc]'); priRun(s, 'kill @e[tag=dune_pri_guard]') }
 
+// ---------------- the ground ----------------
+
+const priGround = s => frontJson(s, 'dune_prisoner_ground', null)
+
+// once, before the first block is laid: a cell already standing is never taken for the ground
+function priKeepGround(s, lvl, c) {
+  if (priGround(s)) return
+  const states = priBoxPlaces().map(at => {
+    const found = String(lvl.getBlockState(new $Pos(c.x + at[0], c.y + at[1], c.z + at[2]))).match(/^Block\{([^}]+)\}(.*)$/)
+    return found ? found[1] + found[2] : 'minecraft:air'
+  })
+  frontKeep(s, 'dune_prisoner_ground', priPack(states))
+}
+
+function priPutBack(s, c) {
+  const kept = priGround(s)
+  if (!kept) return
+  priUnpack(kept).forEach(l => priRun(s, `fill ${c.x + l[0]} ${c.y + l[2]} ${c.z + l[3]} ${c.x + l[1]} ${c.y + l[2]} ${c.z + l[3]} ${l[4]}`))
+  frontKeep(s, 'dune_prisoner_ground', null)
+  // whoever stands where the cell was is set on the ground as it is again
+  const lvl = s.getLevel('dune:arrakis')
+  joueurs(s).forEach(p => {
+    if (String(p.level.dimension) != 'dune:arrakis' || p.x < c.x - 1 || p.x > c.x + PRI_BOX.dx + 2 || p.z < c.z - 1 || p.z > c.z + PRI_BOX.dz + 2) return
+    if (p.y < c.y + PRI_BOX.low || p.y > c.y + PRI_BOX.high + 1) return
+    const high = frontHigh(lvl, Math.floor(p.x), Math.floor(p.z))
+    if (high > 0) priRun(s, `tp ${p.username} ${p.x} ${high} ${p.z}`)
+  })
+}
+
 function priTake(s, p, d) {
   const lvl = s.getLevel('dune:arrakis'), st = priState(s), site = priSite(s)
   const high = frontHigh(lvl, site.x + 5, site.z + 5)
@@ -131,7 +174,10 @@ function priTake(s, p, d) {
   }
   st.cell = { x: site.x, y: st.cell ? st.cell.y : high, z: site.z }
   const id = frontId(p), c = st.cell
-  if (Object.keys(st.held).length == 0) priBuild(s, c)
+  if (Object.keys(st.held).length == 0) {
+    priKeepGround(s, lvl, c)
+    priBuild(s, c)
+  }
   st.held[id] = priRecord()
   priSave(s)
   priStandUp(s, p)
@@ -161,7 +207,15 @@ function priRelease(s, p, why, stay) {
   priSave(s)
   p.persistentData.putBoolean('pri_held', false)
   s.runCommandSilent(`gamemode ${String(p.persistentData.getString('pri_gm') || 'survival')} ${p.username}`)
-  if (c && !stay) priRun(s, `tp ${p.username} ${c.x + PRI_CELL.out[0]} ${c.y + 1} ${c.z + PRI_CELL.out[1]} 0 0`)
+  if (c && !stay) {
+    // outside the door; on the bare ground if the cell has been taken down while they were away
+    let y = c.y + 1
+    if (!priGround(s)) {
+      let high = frontHigh(s.getLevel('dune:arrakis'), Math.floor(c.x + PRI_CELL.out[0]), Math.floor(c.z + PRI_CELL.out[1]))
+      if (high > 0) y = high
+    }
+    priRun(s, `tp ${p.username} ${c.x + PRI_CELL.out[0]} ${y} ${c.z + PRI_CELL.out[1]} 0 0`)
+  }
   p.tell(TR('pri.free.' + why).color('green'))
   if (c && Object.keys(st.held).length == 0) { priClearNpcs(s); priUnload(s, c) }
 }
@@ -207,6 +261,12 @@ function priSecond(s) {
     if (d.left <= 0) priDie(s, p)
     else priBar(s, p, TJ('pri.ask.left', 'red', d.left))
   })
+  Object.keys(priMem.due).forEach(id => {
+    const p = frontOnline(s, id)
+    if (!p) { delete priMem.due[id]; return }
+    priMem.due[id]--
+    if (priMem.due[id] <= 0) priDie(s, p)
+  })
   const st = priState(s), c = st.cell
   priOnline(s).forEach(p => {
     const rec = st.held[frontId(p)]
@@ -224,7 +284,7 @@ function priSecond(s) {
   })
   priRescueTick(s)
   priSave(s)
-  priMem.any = Object.keys(priMem.downed).length > 0 || priOnline(s).length > 0
+  priMem.any = Object.keys(priMem.downed).length + Object.keys(priMem.due).length + priOnline(s).length > 0
 }
 
 ServerEvents.tick(e => {
@@ -238,14 +298,15 @@ EntityEvents.beforeHurt(e => {
   const p = e.entity
   if (!p.isPlayer()) return
   const s = p.server, id = frontId(p)
-  if (priMem.dying[id] || String(e.source.getType()) == 'genericKill') return
+  // a death already owed is never held back again
+  if (priMem.dying[id] || priMem.due[id] != null || String(e.source.getType()) == 'genericKill') return
   // down or in the cell, nothing hurts
   if (priMem.downed[id] || priHeld(p)) return e.cancel()
   const by = e.source.actual
   if (!by || by.isPlayer()) return
   const hit = {
     foe: String(by.type), damage: e.damage, health: p.health + p.getAbsorptionAmount(), busy: false,
-    totem: String(p.mainHandItem.id) == 'minecraft:totem_of_undying' || String(p.offHandItem.id) == 'minecraft:totem_of_undying',
+    totem: priTotem(p),
     gameMode: p.isCreative() ? 'creative' : p.isSpectator() ? 'spectator' : 'survival', away: false
   }
   if (!priEligible(priOpen(s), hit)) return
@@ -259,7 +320,7 @@ EntityEvents.beforeHurt(e => {
 EntityEvents.death('minecraft:player', e => {
   const s = e.server, p = e.entity
   if (!s) return
-  if (priMem.downed[frontId(p)]) priStandUp(s, p)
+  if (priMem.downed[frontId(p)] || priMem.due[frontId(p)] != null) priStandUp(s, p)
 })
 
 PlayerEvents.respawned(e => {
@@ -268,10 +329,19 @@ PlayerEvents.respawned(e => {
   if (priHeld(p) || priState(e.server).held[frontId(p)] != null) priRelease(e.server, p, 'restart', true)
 })
 
-// gone and back, or the server restarted: free, with everything
+// a prisoner gone and back, or the server restarted: free, with everything.
+// someone who left as the blow was falling gets it now, in a few seconds (a player just arrived cannot be hurt)
 PlayerEvents.loggedIn(e => {
   const s = e.server, p = e.player
-  if (p.persistentData.getBoolean('pri_down')) priStandUp(s, p)
+  if (p.persistentData.getBoolean('pri_down')) {
+    if (priOpen(s) && String(p.persistentData.getString('pri_left')) == priStamp(s)) {
+      priMem.due[frontId(p)] = PRI_RULES.back
+      priMem.any = true
+      s.runCommandSilent(`effect clear ${p.username} minecraft:slowness`)
+      s.runCommandSilent(`title ${p.username} clear`)
+      p.tell(TR('pri.left').color('red'))
+    } else priStandUp(s, p)
+  }
   if (priHeld(p)) {
     let name = String(p.username)
     s.scheduleInTicks(40, () => {
@@ -282,7 +352,14 @@ PlayerEvents.loggedIn(e => {
 })
 PlayerEvents.loggedOut(e => {
   const s = e.server, p = e.player, id = frontId(p)
-  if (priMem.downed[id]) priStandUp(s, p)
+  const d = priMem.downed[id]
+  if (d && d.taking) priStandUp(s, p)   // they had surrendered: a prisoner who leaves is free
+  else if (d || priMem.due[id] != null) {
+    if (d) priMem.gone[id] = d.source
+    delete priMem.downed[id]
+    delete priMem.due[id]
+    p.persistentData.putString('pri_left', priStamp(s))
+  }
   // the cell lets go now; the player's own flag puts them outside when they come back
   const st = priState(s)
   if (st.held[id] == null) return
@@ -296,6 +373,9 @@ ServerEvents.loaded(e => {
   priMem.state = null
   priMem.downed = {}
   priMem.dying = {}
+  priMem.due = {}
+  priMem.gone = {}
+  priMem.boot = priRunMark()
   priMem.any = false
   const st = priState(s)
   if (Object.keys(st.held).length == 0) return
@@ -324,8 +404,11 @@ ItemEvents.entityInteracted(e => {
 })
 
 function priCloseAll(s) {
-  Object.keys(priMem.downed).forEach(id => { const p = frontOnline(s, id); if (p) priStandUp(s, p) })
+  s.persistentData.putInt('pri_shut', s.persistentData.getInt('pri_shut') + 1)   // forgives those who are away
+  Object.keys(priMem.downed).concat(Object.keys(priMem.due)).forEach(id => { const p = frontOnline(s, id); if (p) priStandUp(s, p) })
   priMem.downed = {}
+  priMem.due = {}
+  priMem.gone = {}
   priOnline(s).forEach(p => priRelease(s, p, 'closed'))
   const st = priState(s), c = st.cell
   st.held = {}
@@ -333,12 +416,12 @@ function priCloseAll(s) {
   st.fast = false
   priSave(s)
   if (!c) return
-  // the walls come down; the floor stays
+  // the cell goes and the ground comes back
   priRun(s, `forceload add ${c.x} ${c.z} ${c.x + 10} ${c.z + 9}`)
   s.scheduleInTicks(40, () => {
     if (priOpen(s)) return
     priClearNpcs(s)
-    priRun(s, `fill ${c.x} ${c.y + 1} ${c.z} ${c.x + 10} ${c.y + 4} ${c.z + 7} minecraft:air`)
+    priPutBack(s, c)
     priUnload(s, c)
   })
 }

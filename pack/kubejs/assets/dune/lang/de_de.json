@@ -14061,6 +14061,7 @@
   "dune.pri.name.jailer": "Kerkermeister",
   "dune.pri.name.fremen": "Fremen-Gefangener",
   "dune.pri.ask.title": "Ergeben?",
+  "dune.pri.left": "Ihr seid gegangen, als der Hieb fiel. Jetzt trifft er.",
   "dune.pri.ask.how": "Zum Antworten den Chat öffnen",
   "dune.pri.ask.text": "Ihr geht zu Boden. Ergebt euch und behaltet alles, oder sterbt wie gewohnt. Ohne Antwort in %1$s Sekunden: gewöhnlicher Tod.",
   "dune.pri.ask.left": "Im Chat ergeben: %1$s s",

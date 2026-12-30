@@ -14061,6 +14061,7 @@
   "dune.pri.name.jailer": "Carcelero",
   "dune.pri.name.fremen": "Preso fremen",
   "dune.pri.ask.title": "¿Rendirse?",
+  "dune.pri.left": "Te fuiste cuando caía el golpe. Ahora cae.",
   "dune.pri.ask.how": "Abre el chat para responder",
   "dune.pri.ask.text": "Caes herido. Ríndete y conserva todo lo que llevas, o muere como siempre. Sin respuesta en %1$s segundos: muerte normal.",
   "dune.pri.ask.left": "Ríndete en el chat: %1$s s",
