@@ -49,7 +49,7 @@ function flmHoseDraw(level, jet, outlet, hand) {
     let a = at[i], b = at[i + 1], turn = flmAngles(a, b), len = flmDist(a, b)
     let d = jet.hose[i]
     if (!d || d.isRemoved()) d = jet.hose[i] = flmDisplay(level, 'flm_hose', (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, ['dune_flm_hose'], len, 0.43)
-    d.mergeNbt(`{Rotation:[${turn.yaw.toFixed(1)}f,${turn.pitch.toFixed(1)}f],start_interpolation:0,` +
+    d.mergeNbt(`{Rotation:[${turn.across.toFixed(1)}f,${turn.down.toFixed(1)}f],start_interpolation:0,` +
       `transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.43f,0f],scale:[1f,1f,${len.toFixed(3)}f]}}`)
     d.setPosition((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2)
   }

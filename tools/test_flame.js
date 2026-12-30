@@ -60,7 +60,7 @@ const CASES = {
     assert.strictEqual(pts.length, 7)
     assert(Math.abs(pts[0].x) < 1e-9 && Math.abs(pts[6].x - 6) < 1e-9 && Math.abs(pts[6].y - 1) < 1e-9)
     assert(pts.every(p => p.y >= -0.21), 'never under the ground')
-    assert(Math.abs(A.flmAngles(zero, at(1)).yaw + 90) < 1e-9)
+    assert(Math.abs(A.flmAngles(zero, at(1)).across + 90) < 1e-9)
   },
   'six jets at once': A => {
     const jets = {}
