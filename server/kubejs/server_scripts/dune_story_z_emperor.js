@@ -8,7 +8,7 @@ Object.assign(OPS_PLACES, {
   emp_post: { planet: 'arrakis', from: 'emp_camp', near: 220, far: 290 }
 })
 
-const EMP_BEARERS = 'smuggler_trooper@water_seller'
+const EMP_BEARERS = 'smuggler_trooper@pnj/waterseller'
 
 Object.assign(OPS, {
   emp_audience: {
@@ -32,7 +32,7 @@ Object.assign(OPS, {
         opsStep('shelter', 'build', 'emp_field', ['builder'], 3, { block: '_wall', count: 14 }),
         opsStep('archive', 'carry', 'emp_post', ['colony', 'explorer', 'fighter'], 5, { from: 'emp_field', loads: 2, ambush: 3, troops: M3_THIEVES }),
         opsStep('hunters', 'clear', 'emp_post', ['fighter'], 3, { troops: M3_THIEVES, guards: 6 }),
-        opsStep('factor', 'terms', 'emp_field', ['colony'], 4, { people: 'smuggler_trooper@choam_factor' }),
+        opsStep('factor', 'terms', 'emp_field', ['colony'], 4, { people: 'smuggler_trooper@pnj/choamfactor' }),
         opsStep('audience', 'go', 'emp_camp', ['explorer'], 4, { radius: 10 })
       ]
     },

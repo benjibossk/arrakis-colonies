@@ -9,7 +9,7 @@ const m10Mine = (s, run, st, tag) => opsSoldiers(s, st.dim, tag).filter(en => en
 function m10Call(s, run, st, troop, side, tags, x, z, key) {
   const all = ['dop', OPS_SESSION, opsRunTag(run), M10_TAG, 'dop_m10s' + run.step].concat(tags), kind = troop.split('@')
   const y = opsHigh(s, { dim: st.dim, x: x, z: z }, x, z)
-  const look = key ? `,CustomNameVisible:1b,CustomName:'${opsDressed(key, kind[1])}'` : kind[1] ? `,CustomName:'${opsDressed('errant.' + kind[1], kind[1])}'` : ''
+  const look = key ? `,CustomNameVisible:1b,CustomName:'${opsDressed(key, kind[1])}'` : opsLook(kind[1])
   opsCmd(s, st.dim, `summon dune_creatures:${kind[0]} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"hold",DunePost:[I;${x},${y},${z}],PersistenceRequired:1b${look}}`)
 }
 // Those of a step that is no longer played (those of a finished mission go with opsSweep)

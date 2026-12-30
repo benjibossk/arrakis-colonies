@@ -227,6 +227,19 @@ function opsDressed(key, job) {
   if (job) name.insertion = 'dune:' + (job.indexOf('/') < 0 ? 'errants/' : '') + job
   return JSON.stringify(name)
 }
+// Jobs that are not those of a wanderer: "<folder>/<job>", with the name each one goes by. The others are called dune.errant.<job>
+const OPS_GUISE = {
+  'pnj/waterseller': 'entity.dune.npc_water_seller', 'pnj/choamfactor': 'entity.dune.npc_choam_factor',
+  'benegesserit/noble': 'dune.npc.sister'
+}
+// Name and dress of a soldier who only has a job, as a piece of the summon command
+function opsLook(job) {
+  if (!job) return ''
+  const own = job.indexOf('/') >= 0
+  return `,CustomName:'${JSON.stringify({ translate: own ? OPS_GUISE[job] : 'dune.errant.' + job, insertion: 'dune:' + (own ? '' : 'errants/') + job })}'`
+}
+// A trader or an envoy carries no weapon, nor (calm) does a sister who is escorted or who talks: without this, that of the troop is put in hand
+const opsHands = (job, calm) => job && (job.indexOf('pnj/') == 0 || (calm && job.indexOf('/') > 0)) ? ',HandItems:[{},{}]' : ''
 // height of the soldiers who are not of the common size
 const OPS_SIZE = { facedancer: .92, tleilaxu: .84 }
 // to: where the order leads, its own place without it. troop "<entity>@<job>": the same soldier in the dress of a wanderer (tools/errants_dune.py)
@@ -248,7 +261,7 @@ function opsSummon(s, run, troop, side, at, order, tags, to) {
     z = spot[2]
   }
   let px = to ? Math.floor(to.x) : x, pz = to ? Math.floor(to.z) : z, py = to ? opsHigh(s, at, px, pz) : y
-  let kind = troop.split('@'), look = kind[1] ? `,CustomName:'{"translate":"dune.errant.${kind[1]}","insertion":"dune:errants/${kind[1]}"}'` : ''
+  let kind = troop.split('@'), look = opsLook(kind[1]) + opsHands(kind[1], tags.indexOf('dop_hurt') >= 0)
   if (OPS_SIZE[kind[1]]) look += `,attributes:[{id:"minecraft:generic.scale",base:${OPS_SIZE[kind[1]]}d}]`
   let all = ['dop', OPS_SESSION, opsRunTag(run)].concat(tags)
   opsCmd(s, at.dim, `summon dune_creatures:${kind[0]} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"${order}",DunePost:[I;${px},${py},${pz}],PersistenceRequired:1b${look}}`)

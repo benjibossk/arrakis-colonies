@@ -1350,7 +1350,7 @@ assert(/!ent\.tags\.contains\('dop_foe'\)\) killReps/.test(src('dune_factions.js
     const [g, p] = start(q), pl = g.run().places[q.step.from || q.step.place]
     goTo(p, { dim: pl.dim, x: pl.x + 25, z: pl.z })
     g.second(3)
-    assert(person(g.w, 0).name.indexOf('dune:errants/' + q.step.people.split('@')[1]) > 0, q.id + ': ' + q.step.people + ' has no dress')
+    assert(person(g.w, 0).name.indexOf('dune:' + q.step.people.split('@')[1].replace(/^(?!.*\/)/, 'errants/')) > 0, q.id + ': ' + q.step.people + ' has no dress')
   })
   // power: the machine is found at any height, and not outside of the place
   {
