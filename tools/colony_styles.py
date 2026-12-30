@@ -100,7 +100,8 @@ def write(p, level, pack, out):
     prov = {'corner1': xyz(-ax, -ay, -az), 'corner2': xyz(p.sx - 1 - ax, p.sy - 1 - ay, p.sz - 1 - az), 'pack': [8, pack], 'path': [8, path], 'schematicName': [8, name],
             'posTagMap': [9, (10, [{'tagPos': xyz(x - ax, y - ay, z - az), 'tagNameList': [9, (10, [{'tagName': [8, t]} for t in ts])]} for (x, y, z), ts in p.tags.items()])]}
     te = dict(p.te)
-    if not p.hut: te[p.anchor] = {'id': [8, 'structurize:tagsubstitution'], 'blueprintDataProvider': [10, prov]}
+    if hasattr(p, 'tile'): te[p.anchor] = p.tile(prov, path, name, pack)
+    elif not p.hut: te[p.anchor] = {'id': [8, 'structurize:tagsubstitution'], 'blueprintDataProvider': [10, prov]}
     else: te[p.anchor] = {'id': [8, 'minecolonies:enchanter' if p.hut == 'enchanter' else 'minecolonies:colonybuilding'], 'type': [8, f'minecolonies:{p.hut}'], 'pack': [8, pack], 'path': [8, path], 'mirror': [1, 0], 'rotation': [1, 0], 'colony': [3, 0],
                     'inventory': empty(27), 'version': [3, 0], 'inWarehouse': [1, 0], 'blueprintDataProvider': [10, prov]}
     tes = [{**t, 'x': [2, x], 'y': [2, y], 'z': [2, z]} for (x, y, z), t in te.items()]
