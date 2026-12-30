@@ -7,6 +7,7 @@ from chz_text import LANGS, T
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'server', 'kubejs', 'assets', 'dune')
 
+LEAF, LEAF2, POD = (86, 118, 58), (58, 84, 40), (168, 150, 70)
 WOOD, WOOD2, PALE, DARK, METAL, COPPER, CORD = (139, 92, 52), (96, 60, 34), (196, 156, 108), (52, 36, 26), (176, 180, 188), (184, 112, 70), (226, 214, 180)
 
 
@@ -37,7 +38,59 @@ ITEMS = {
     'chz_strings': [('e', [2, 3, 12, 13], CORD), ('e', [4, 5, 10, 11], DARK), ('l', [10, 11, 14, 14], CORD), ('e', [6, 1, 8, 3], COPPER)],
     'chz_unfinished': shell([('l', [12, 2, 14, 4], PALE), ('l', [11, 1, 12, 2], PALE)]),
     'chz_untuned': shell([('l', [3, 13, 13, 3], CORD), ('e', [12, 1, 14, 3], METAL), ('e', [13, 5, 15, 7], METAL)]),
+    'chz_stems': [('l', [3, 13, 9, 2], LEAF), ('l', [6, 14, 12, 3], LEAF2), ('l', [9, 14, 14, 5], LEAF), ('e', [2, 7, 4, 9], LEAF2)],
+    'chz_retted': [('l', [3, 13, 9, 2], POD), ('l', [6, 14, 12, 3], WOOD), ('l', [9, 14, 14, 5], POD)],
+    'chz_fibre': [('l', [2, 12, 12, 2], CORD), ('l', [4, 13, 13, 4], PALE), ('l', [6, 14, 14, 6], CORD), ('l', [5, 7, 9, 11], COPPER)],
+    'chz_rope': [('e', [2, 2, 13, 13], PALE), ('e', [5, 5, 10, 10], WOOD2), ('e', [6, 6, 9, 9], PALE), ('l', [11, 11, 14, 14], CORD)],
+    'chz_snare': [('e', [1, 1, 10, 10], PALE), ('e', [3, 3, 8, 8], DARK), ('l', [8, 8, 14, 14], PALE), ('e', [7, 7, 10, 10], METAL)],
 }
+
+
+def vine(stage):
+    """16x16 cross texture of the hufuf vine hanging from its trellis: longer, leafier, then in pod."""
+    im = Image.new('RGBA', (16, 16))
+    d = ImageDraw.Draw(im)
+    low = (6, 11, 15)[stage]
+    for x0, shift, end in ((4, 1, low), (8, -1, low - 1), (11, 1, low - 3)):
+        for y in range(0, max(end, 2) + 1):
+            d.point((x0 + (shift if (y // 3) % 2 else 0), y), fill=LEAF2 + (255,))
+            if y % 3 == 1:
+                side = 1 if (y // 3) % 2 else -1
+                d.rectangle([x0 + side, y, x0 + side + (1 if stage else 0), y], fill=LEAF + (255,))
+        if stage == 2:
+            d.rectangle([x0 - 1, max(end - 2, 0), x0, max(end - 1, 1)], fill=POD + (255,))
+    return im
+
+
+def trellis():
+    im = Image.new('RGBA', (16, 16))
+    d = ImageDraw.Draw(im)
+    for a in (1, 7, 13):
+        d.rectangle([a, 0, a + 1, 15], fill=WOOD + (255,))
+        d.rectangle([0, a, 15, a + 1], fill=WOOD2 + (255,))
+    return im
+
+
+def write_blocks():
+    block = os.path.join(ASSETS, 'textures', 'block')
+    os.makedirs(block, exist_ok=True)
+
+    def one(name, model, item):
+        write(os.path.join(ASSETS, 'blockstates', name + '.json'), json.dumps({'variants': {'': {'model': 'dune:block/' + name}}}) + '\n')
+        write(os.path.join(ASSETS, 'models', 'block', name + '.json'), json.dumps(model) + '\n')
+        write(os.path.join(ASSETS, 'models', 'item', name + '.json'), json.dumps(item) + '\n')
+
+    for stage, name in enumerate(('chz_vine', 'chz_vine_grow', 'chz_vine_ripe')):
+        vine(stage).save(os.path.join(block, name + '.png'))
+        tex = 'dune:block/' + name
+        one(name, {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout', 'textures': {'cross': tex}},
+            {'parent': 'minecraft:item/generated', 'textures': {'layer0': tex}})
+    trellis().save(os.path.join(block, 'chz_trellis.png'))
+    faces = {f: {'texture': '#t'} for f in ('up', 'down', 'north', 'south', 'east', 'west')}
+    one('chz_trellis', {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout',
+                        'textures': {'t': 'dune:block/chz_trellis', 'particle': 'dune:block/chz_trellis'},
+                        'elements': [{'from': [0, 14, 0], 'to': [16, 15, 16], 'faces': faces}]},
+        {'parent': 'dune:block/chz_trellis'})
 
 
 def write(path, text):
@@ -76,5 +129,6 @@ def write_langs():
 
 if __name__ == '__main__':
     write_items()
+    write_blocks()
     write_langs()
     print('chz assets written: %d item icons, %d texts' % (len(ITEMS), len(T)))

@@ -2,19 +2,25 @@
 const fs = require('fs'), vm = require('vm'), path = require('path')
 const ROOT = path.join(__dirname, '..', 'server', 'kubejs')
 const DIR = path.join(ROOT, 'server_scripts')
-const read = f => fs.readFileSync(path.join(DIR, f), 'utf8')
+// CHZ_DEFECT='file|text|replacement' puts a fault back on purpose, to see that the test catches it
+const read = f => {
+  let s = fs.readFileSync(path.join(DIR, f), 'utf8')
+  const d = (process.env.CHZ_DEFECT || '').split('~')
+  if (d[0] == f) { if (s.indexOf(d[1]) < 0) throw new Error('defect not found: ' + d[1]); s = s.replace(d[1], d[2]) }
+  return s
+}
 const LANG = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'dune', 'lang', 'en_us.json'), 'utf8'))
 let fails = 0, count = 0
 function ok(cond, what) { count++; if (!cond) { fails++; console.log('FAIL ' + what) } }
 
 // ---------- the false server: it does only what the command or the call really says ----------
 function world() {
-  const w = { time: 1000, players: [], later: [], blocks: {}, npcs: {}, events: {}, commands: {}, recipes: [], keys: [], log: [] }
+  const w = { time: 1000, players: [], later: [], blocks: {}, popped: [], npcs: {}, events: {}, commands: {}, recipes: [], keys: [], log: [] }
   const data = () => {
     const m = {}
     return {
       getInt: k => m[k] | 0, putInt: (k, v) => { m[k] = v | 0 }, getString: k => m[k] === undefined ? '' : String(m[k]),
-      putString: (k, v) => { m[k] = String(v) }, getBoolean: k => m[k] === true, putBoolean: (k, v) => { m[k] = v === true }, raw: m
+      putString: (k, v) => { m[k] = String(v) }, getBoolean: k => m[k] === true, putBoolean: (k, v) => { m[k] = v === true }, getDouble: k => Number(m[k] || 0), putDouble: (k, v) => { m[k] = Number(v) }, raw: m
     }
   }
   const server = w.server = {
@@ -36,7 +42,7 @@ function world() {
   function level(dim) {
     return w.levels[dim] || (w.levels[dim] = {
       dimension: dim, server,
-      getBlock: (x, y, z) => ({ id: w.blocks[[dim, x, y, z].join('|')] || 'minecraft:air', x, y, z, popItem: () => {} }),
+      getBlock: (x, y, z) => ({ id: w.blocks[[dim, x, y, z].join('|')] || 'minecraft:air', x, y, z, popItem: s => w.popped.push(s.id) }),
       isLoaded: () => w.loaded !== false,
       getEntities: () => Object.assign([], { find: Array.prototype.find })
     })
@@ -51,6 +57,24 @@ function world() {
     }
     w.players.push(p)
     return p
+  }
+  w.level = dim => level(dim)
+  w.block = (dim, x, y, z) => String(w.blocks[[dim, x, y, z].join('|')] || 'minecraft:air')
+  // a block event as the game gives it; true when a handler refused it (the block then stays as it was)
+  w.act = (kind, p, id, x, y, z) => {
+    let refused = false
+    const dim = 'dune:caladan', key = [dim, x, y, z].join('|'), before = w.blocks[key]
+    if (kind == 'placed') w.blocks[key] = id
+    const e = { player: p, hand: 'MAIN_HAND', level: level(dim), block: { id, x, y, z, popItem: s => w.popped.push(s.id) }, cancel: () => { refused = true } }
+    ;(w.events[kind == 'block' ? 'block' : kind] || []).forEach(fn => { if (!fn.id || fn.id == id) fn(e) })
+    if (kind == 'placed' && refused) { if (before) w.blocks[key] = before; else delete w.blocks[key] }
+    if (kind == 'broken' && !refused) delete w.blocks[key]
+    return refused
+  }
+  w.use = (p, item, target) => {
+    let taken = false
+    ;(w.events.interact || []).forEach(fn => fn({ player: p, server, hand: 'MAIN_HAND', item, target, cancel: () => { taken = true } }))
+    return taken
   }
   w.run = n => {
     for (let i = 0; i < n; i++) {
@@ -121,7 +145,7 @@ function world() {
     w.run(2)
     return true
   }
-  w.click = (p, npc) => (w.events.interact || []).forEach(fn => fn({ player: p, server, hand: 'MAIN_HAND', target: { type: 'easy_npc:humanoid', tags: { contains: t => t == 'dune_npc_' + npc } }, cancel: () => {} }))
+  w.click = (p, npc) => (w.events.interact || []).forEach(fn => fn({ player: p, server, hand: 'MAIN_HAND', item: { id: 'minecraft:air' }, target: { type: 'easy_npc:humanoid', tags: { contains: t => t == 'dune_npc_' + npc } }, cancel: () => {} }))
   return w
 }
 const TESTS = []
@@ -239,6 +263,123 @@ TESTS.push(() => {
   ok(items.indexOf("'untuned'") > 0 && LANG['item.dune.chz_untuned'], 'items exist and are named')
 })
 
+// ---------- lot b: the envoy, the vine, the snare ----------
+const vineWorld = () => {
+  const w = world(), p = w.player('Ana'), q = w.player('Bo')
+  w.cmd(p, 'dune_chz open', 2)
+  return { w, p, q }
+}
+const trellis = (w, x, z) => { w.blocks[['dune:caladan', x, 71, z].join('|')] = 'dune:chz_trellis' }
+const vines = w => Object.keys(JSON.parse(w.server.persistentData.getString('dune_chz_v') || '{}')).length
+TESTS.push(() => {
+  const { w, p } = vineWorld()
+  p.inv['dune:solari'] = 7
+  w.cmd(p, 'dune_chz buy cutting')
+  ok(p.inv['dune:solari'] == 7 && !p.inv['dune:chz_vine'], 'far from the envoy: nothing sold')
+  p.near.chz_envoy = true
+  w.click(p, 'chz_envoy')
+  ok(p.said.length > 0 && (p.buttons || []).indexOf('/dune_chz buy cutting') >= 0, 'the envoy offers a cutting')
+  w.cmd(p, 'dune_chz buy cutting')
+  ok(p.inv['dune:solari'] == 1 && p.inv['dune:chz_vine'] == 1, 'six solari a cutting')
+  w.cmd(p, 'dune_chz buy cutting')
+  ok(p.inv['dune:solari'] == 1 && p.inv['dune:chz_vine'] == 1, 'too poor: nothing')
+})
+TESTS.push(() => {
+  const { w, p, q } = vineWorld()
+  ok(w.act('placed', p, 'dune:chz_vine', 0, 70, 0), 'no trellis: refused')
+  ok(vines(w) == 0, 'and not recorded')
+  trellis(w, 0, 0)
+  ok(!w.act('placed', p, 'dune:chz_vine', 0, 70, 0) && vines(w) == 1, 'planted under a trellis')
+  w.run(100)
+  ok(w.block('dune:caladan', 0, 70, 0) == 'dune:chz_vine', 'still young')
+  w.act('block', p, 'dune:chz_vine', 0, 70, 0)
+  ok(!p.inv['dune:chz_stems'], 'nothing to take yet')
+  w.time += 8000
+  w.run(100)
+  ok(w.block('dune:caladan', 0, 70, 0) == 'dune:chz_vine_grow', 'growing')
+  w.loaded = false
+  w.time += 8000
+  w.run(100)
+  ok(w.block('dune:caladan', 0, 70, 0) == 'dune:chz_vine_grow' && vines(w) == 1, 'an unloaded chunk is left alone')
+  w.loaded = true
+  w.run(100)
+  ok(w.block('dune:caladan', 0, 70, 0) == 'dune:chz_vine_ripe', 'ripe')
+  ok(w.act('block', q, 'dune:chz_vine_ripe', 0, 70, 0) && !q.inv['dune:chz_stems'], 'another player takes nothing')
+  ok(w.act('broken', q, 'dune:chz_vine_ripe', 0, 70, 0) && vines(w) == 1, 'nor breaks it')
+  ok(w.act('broken', q, 'dune:chz_trellis', 0, 71, 0), 'nor its trellis')
+  w.act('block', p, 'dune:chz_vine_ripe', 0, 70, 0)
+  ok(p.inv['dune:chz_stems'] == 3 && w.block('dune:caladan', 0, 70, 0) == 'dune:chz_vine', 'three stems, and it starts again')
+  w.act('block', p, 'dune:chz_vine_ripe', 0, 70, 0)
+  ok(p.inv['dune:chz_stems'] == 3, 'not twice')
+  ok(!w.act('broken', p, 'dune:chz_vine', 0, 70, 0) && vines(w) == 0 && w.popped.join() == 'dune:chz_vine', 'the planter takes the cutting back')
+  ok(!w.act('broken', q, 'dune:chz_trellis', 0, 71, 0), 'a trellis without a vine is anybody\'s')
+})
+TESTS.push(() => {
+  const { w, p } = vineWorld()
+  trellis(w, 0, 0)
+  w.act('placed', p, 'dune:chz_vine', 0, 70, 0)
+  w.act('broken', p, 'dune:chz_trellis', 0, 71, 0)
+  w.run(100)
+  ok(w.block('dune:caladan', 0, 70, 0) == 'minecraft:air' && vines(w) == 0 && w.popped.indexOf('dune:chz_vine') >= 0, 'no trellis, no vine: the cutting falls')
+  for (let i = 0; i < 16; i++) { trellis(w, i, 5); w.act('placed', p, 'dune:chz_vine', i, 70, 5) }
+  trellis(w, 16, 5)
+  ok(w.act('placed', p, 'dune:chz_vine', 16, 70, 5) && vines(w) == 16, 'sixteen vines each')
+  w.blocks['dune:caladan|0|70|5'] = 'minecraft:stone'
+  w.run(100)
+  ok(vines(w) == 15, 'a vine that is gone is forgotten')
+  const all = {}
+  for (let i = 0; i < 300; i++) all['dune:caladan|' + i + '|10|0'] = ['id-x', 0]
+  w.server.persistentData.putString('dune_chz_v', JSON.stringify(all))
+  trellis(w, 20, 5)
+  ok(w.act('placed', p, 'dune:chz_vine', 20, 70, 5), 'three hundred on the server')
+  w.cmd(p, 'dune_chz close', 2)
+  w.server.persistentData.putString('dune_chz_v', '{}')
+  ok(w.act('placed', p, 'dune:chz_vine', 20, 70, 5), 'closed: no planting')
+})
+const prey = o => {
+  const e = Object.assign({ uuid: 'z1', type: 'minecraft:zombie', maxHealth: 20, living: true, monster: true, alive: true, x: 0, z: 0, marks: [], isPlayer: () => false }, o || {})
+  e.tags = { contains: t => e.marks.indexOf(t) >= 0 }
+  e.amps = []
+  e.potionEffects = { add: (id, ticks, amp) => e.amps.push(amp) }
+  return e
+}
+const snare = () => ({ id: 'dune:chz_snare', count: 3 })
+TESTS.push(() => {
+  const { w, p, q } = vineWorld()
+  ;[['a player', { isPlayer: () => true }], ['a boss', { type: 'minecraft:warden' }], ['a great beast', { maxHealth: 200 }],
+    ['a duellist', { marks: ['dune_duel'] }], ['a sheep', { monster: false }]].forEach(c => {
+    const item = snare(), e = prey(c[1])
+    w.use(p, item, e)
+    ok(item.count == 3 && !e.amps.length, 'the snare does nothing to ' + c[0])
+  })
+  const item = snare(), e = prey()
+  ok(w.use(p, item, e) && item.count == 2 && e.amps.length == 1 && e.amps[0] == 0, 'it takes hold, one snare spent')
+  w.use(p, item, prey({ uuid: 'z2' }))
+  ok(item.count == 2, 'twenty seconds between two')
+  const other = snare()
+  w.use(q, other, e)
+  ok(other.count == 3, 'not twice on the same prey')
+  for (let i = 0; i < 40; i++) { e.x += 0.1; w.run(1) }
+  const pulled = e.amps[e.amps.length - 1]
+  ok(pulled >= 3, 'it tightens while the prey pulls')
+  w.run(40)
+  ok(e.amps[e.amps.length - 1] == 0, 'and gives way when it holds still')
+  w.run(200)
+  const n = e.amps.length
+  e.x += 5
+  w.run(20)
+  ok(e.amps.length == n, 'ten seconds, then nothing')
+  w.cmd(p, 'dune_chz close', 2)
+  w.run(500)
+  const last = snare()
+  w.use(p, last, prey({ uuid: 'z3' }))
+  ok(last.count == 3, 'closed: no snare')
+})
+TESTS.push(() => {
+  const w = world(), made = w.recipes.map(r => r.name)
+  ;['dune:chz_trellis', 'dune:chz_retted', 'dune:chz_fibre', 'dune:chz_rope', 'dune:chz_snare', 'dune:chz_strings_rope'].forEach(n => ok(made.indexOf(n) >= 0, 'recipe ' + n))
+  ;['chz_trellis', 'chz_vine', 'chz_vine_grow', 'chz_vine_ripe'].forEach(n => ok(fs.existsSync(path.join(ROOT, 'assets', 'dune', 'blockstates', n + '.json')) && LANG['block.dune.' + n], 'block ' + n + ' has a model and a name'))
+})
 
 TESTS.forEach(t => t())
 console.log(fails ? fails + ' FAILED of ' + count : 'test_chz ok: ' + count + ' checks')
