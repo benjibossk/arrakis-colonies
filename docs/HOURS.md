@@ -167,7 +167,7 @@ One register, `dune_lots_engine.js`, says for each lot when it opens (oath, colo
 | 4 | Three new industries, goods of the homeland, network of Kynes, Ixian machines, Giedi Prime made again |
 | 5 | The great desert, its last evening, the end on Rakis |
 
-The two totals above were counted before this: "open by default" now also holds the lands with field orders, the drawn cases, the night of betrayal and the shield breakers.
+The two totals above were counted before this: "open by default" now also holds the field orders, the drawn cases, the night of betrayal and the shield breakers.
 
 **What has been seen in the game.** By testers with commands, one or two accounts. It shows that the thing works, never how long it lasts.
 
