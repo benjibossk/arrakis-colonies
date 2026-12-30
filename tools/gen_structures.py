@@ -14,7 +14,7 @@ S = [  # name, template, biomes, adaptation
     ('sietch_jacurutu', 'sietch_jacurutu', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_jacurutu.py, quest e3_jacurutu
     ('tleilax_lab', 'tleilax_lab', ['salt_flats', 'erg', 'giedi_wastes'], 'beard_box'),   # tools/place_tleilax_lab.py
     ('smugglers_hollow', 'smugglers_hollow', ['shield_wall', 'erg'], 'none'),   # tools/place_smugglers_hollow.py: its own foot of scree, no square pad
-    ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 'beard_box'),
+    ('ecological_station', 'ecological_station_deep', ['shield_wall', 'erg'], 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 'beard_thin'),
     ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 'beard_thin'),
     ('arrakeen', 'arrakeen', ['shield_wall'], 'beard_box'),
@@ -56,7 +56,9 @@ for k, pieces in (('large', ('mid', 'back', 'west', 'west_back', 'east', 'east_b
 # (depth of the jigsaw chain, max_distance_from_center) where 1 and 80 or 112 are too little; 128 is the limit without adaptation
 REACH = {'giedi_dome_large': (3, 128)}
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'giedi_dome_large': -4, 'giedi_dome_small': -4, 'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+# templates with layers under the ground that the game must not dig round: name -> ground_level_delta (dune_creatures:sunk_pool_element)
+SUNK = {'ecological_station': 16}    # the ray dome of tools/place_ray_dome.py
+GROUND = {'ecological_station': 0, 'giedi_dome_large': -4, 'giedi_dome_small': -4, 'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
 RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one site on level ground instead of a ring
@@ -114,6 +116,7 @@ FOOTPRINT = {
     'giedi_sites': (93, 90, 0, 0, 92, 89),       # the arena (the factory is 63 x 51)
     'kaitain_sites': (89, 90, 0, 0, 88, 89),     # the pavilion (the banquet is 41 x 55, the theatre 49 x 49)
     'salusa_sites': (65, 57, 0, 0, 64, 56),      # the parade ground (the prison is 49 x 52)
+    'arrakis_sites': (73, 71, 0, 0, 72, 70),     # the ray dome east of the station, and the sietch in depth
     # the five seats: measured round the corner of their chunk before, so half of a city could hang over a cliff on its pad
     'arrakeen': (91, 91, 0, 0, 90, 90),
     'carthag': (90, 87, 0, 0, 89, 86),
@@ -139,7 +142,8 @@ for name, tpl, biomes, adapt in S:
     if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
-        'element_type': 'minecraft:single_pool_element', 'location': f'dune:{k}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}
+        **({'element_type': 'dune_creatures:sunk_pool_element', 'ground_level_delta': SUNK[name]} if name in SUNK else {'element_type': 'minecraft:single_pool_element'}),
+        'location': f'dune:{k}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}
         for k in ([tpl] if isinstance(tpl, str) else tpl)]})
     for k, piece in JOINED.get(name, {}).items():
         w(f'worldgen/template_pool/{name}/{k}.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
