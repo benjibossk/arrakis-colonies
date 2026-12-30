@@ -163,6 +163,7 @@ function world(game, engineSource) {
     PlayerEvents: { loggedIn: hears('loggedIn'), loggedOut: hears('loggedOut'), respawned: hears('respawned') },
     ServerEvents: { tick: hears('tick'), loaded: hears('loaded'), commandRegistry: hears('commandRegistry') },
     ItemEvents: { entityInteracted: hears('interact') },
+    BlockEvents: { rightClicked: (id, f) => { assert.strictEqual(id, 'minecraft:iron_bars'); hears('bars')(f) } },
     frontJson: (sv, k, d) => stored[k] ? JSON.parse(stored[k]) : d,
     frontKeep: (sv, k, v) => { stored[k] = JSON.stringify(v) },
     frontId: p => p.uuid, frontOnline: (sv, id) => players.find(p => p.online && p.uuid == id) || null,
@@ -182,6 +183,7 @@ function world(game, engineSource) {
     seconds: n => { for (let i = 0; i < n; i++) { fire('tick', { server: s }); w.flush() } },
     blow: (p, type, damage) => fire('beforeHurt', { entity: p, source: source('mob', type || 'dune_creatures:harkonnen_trooper'), damage: damage == null ? 50 : damage }),
     talk: (p, who) => fire('interact', { server: s, player: p, hand: 'MAIN_HAND', target: { type: 'easy_npc:humanoid', tags: { contains: t => t == 'dune_pri_npc' || t == 'dune_pri_' + who } } }),
+    touch: (p, x, y, z, hand) => fire('bars', { server: s, player: p, hand: hand || 'MAIN_HAND', block: { x: x, y: y, z: z, level: { dimension: 'dune:arrakis' } } }),
     respawn: p => { fire('respawned', { server: s, player: p }); w.flush() },
     leave: p => { fire('loggedOut', { server: s, player: p }); p.online = false },
     join: p => { p.online = true; fire('loggedIn', { server: s, player: p }); w.flush(); w.seconds(1) },
@@ -196,6 +198,7 @@ function world(game, engineSource) {
       return n
     },
     crash: () => { players.forEach(p => { p.online = false }); fire('loaded', { server: s }) },
+    record: p => JSON.parse(stored.dune_prisoner).held[p.uuid],
     held: () => Object.keys((stored.dune_prisoner ? JSON.parse(stored.dune_prisoner) : { held: {} }).held),
     cell: () => JSON.parse(stored.dune_prisoner).cell
   }
@@ -276,6 +279,18 @@ const SCENES = {
     assert(t > 240 && t <= 600, 'dug out after ' + t)
     assert(p.told.some(m => m.key == 'pri.free.dug'), 'told the stone gave way')
     whole(w, p)
+  },
+  the_fremen_hears_through_the_bars: W => {
+    const w = W(), p = prison(w), c = w.cell(), free = w.player('Free', c.x + 5, c.z + 9)
+    const plans = q => q.told.filter(m => m.key == 'pri.name.fremen').length
+    assert(!w.touch(p, c.x + 3, c.y + 2, c.z + 4), 'the front bars are only bars')
+    assert(!w.touch(p, c.x + 5, c.y + 2, c.z + 2, 'OFF_HAND'), 'one hand, one answer')
+    assert(!w.touch(p, c.x + 55, c.y + 2, c.z + 2), 'bars elsewhere stay bars')
+    assert(!w.touch(free, c.x + 5, c.y + 2, c.z + 2), 'only a prisoner')
+    assert.strictEqual(plans(p) + plans(free), 0)
+    assert(w.touch(p, c.x + 5, c.y + 2, c.z + 2), 'the click is taken')
+    assert.strictEqual(plans(p), 1, 'the plan is told')
+    assert(w.record(p).told, 'and kept')
   },
   thrown_out_at_the_limit: W => {
     let w = W(), p = prison(w)
@@ -484,6 +499,8 @@ if (failed.length) { console.error(failed.join('\n')); process.exit(1) }
 
 // ---------------- faults on purpose ----------------
 const FAULTS = [
+  ['game', 'the bars are deaf', '  priPlan(s, p, rec)\n  e.cancel()', '  e.cancel()'],
+  ['game', 'any bars talk', 'if (b.x != c.x + PRI_CELL.bars ||', 'if ('],
   ['game', 'silence leads to the cell', "if (d.left <= 0) priDie(s, p)", "if (d.left <= 0) priAnswer(s, p, 'yield')"],
   ['game', 'asked while closed', 'if (!priEligible(priOpen(s), hit)) return', 'if (!priEligible(true, hit)) return'],
   ['game', 'gamemode not given back', "s.runCommandSilent(`gamemode ${String(", "String(`${String("],
