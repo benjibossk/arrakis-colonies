@@ -2,7 +2,7 @@
 // of the exiled court. Rules in dune_salusafolk_engine.js, place in tools/place_salusa_workshop.py.
 // Saved in persistentData 'dune_slh' { open, at, p }: every player has his own letter and his own prices, so nobody
 // spends the choice of another; nothing of it is an item, so a death or a restart loses nothing.
-// Closed until an operator opens it (/dune_salusafolk on).
+// Opened by the lot registry (dune_lots_engine.js); an operator can write /dune_salusafolk on or off.
 
 const SLH_DIM = 'dune:salusa_secundus'
 const SLH_NEAR = 6        // blocks from the person one speaks to

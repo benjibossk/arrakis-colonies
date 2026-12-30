@@ -183,6 +183,9 @@ function cseCard(s, p) {
     if (camp && camp.k >= CASE.cases) { cseHuntCard(s, p, camp); return }
     p.tell(TR('case.offer').color('white'))
     asnOurCard(s, p, camp)
+    let more = [['csl.do.case_works', '/dune_case work']]
+    if (st.eyes[cseId(p)] === eraLoad(s).era) more.push(['csl.do.case_warning', '/dune_case warning'])
+    dvPick(s, p, more)
     let open = [dvButton('case.button.open', 'gold', '/dune_case go')]
     if (wspMayStart(st, p)) { p.tell(TR('wsp.offer').color('white')); open.push(dvButton('wsp.button.whisper', 'light_purple', '/dune_case whisper')) }
     cseButtons(s, p, open)
@@ -191,6 +194,7 @@ function cseCard(s, p) {
   let camp = st.camps[run.owner]
   if (run.hunt) { cseHuntCard(s, p, camp); return }
   if (run.act) { asnShow(s, p, st, run); return }
+  dvPick(s, p, [['csl.do.case_drop', '/dune_case drop']], 'gray')
   let d = caseDraw(camp.seed, camp.k), c = run.case
   p.tell(TR('case.hours', String(c.hours), String(camp.k + 1), String(CASE.cases)).color('aqua'))
   c.read.slice().sort().forEach(i => {

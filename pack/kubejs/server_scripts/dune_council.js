@@ -171,7 +171,7 @@ function councilShowCard(s, p, c, col) {
     }
     let parts = []
     if (cur.work.type === 'give') parts.push(dvButton('council.button.give', 'green', '/dune_council give'))
-    parts.push(dvButton('council.button.reconsider', 'gray', '/dune_council reconsider'))
+    parts.push(dvButton('council.button.reconsider', 'gray', '/dune_council reconsider'), ' ', dvButton('csl.pick', 'dark_red', '/dune_council stop', TO('csl.do.council_stop')))
     dvTellraw(s, p, parts)
     return
   }
@@ -752,7 +752,7 @@ PlayerEvents.loggedIn(e => {
     if (!c) return
     const data = councilData(s), col = data.colonies[councilKey(c)] || councilFresh()
     if (!col.cur && councilNext(col, councilFacts(c), councilCycle(s), councilAge(s)).why) return
-    dvTellraw(s, p, [Object.assign(TO(col.cur ? 'council.resume' : 'council.call'), { color: 'gold' }), dvButton('council.button.board', 'green', '/dune_council')])
+    p.tell(TR(col.cur ? 'council.resume' : 'council.call').color('gold')) // the matter waits with the counsellor
   })
 })
 

@@ -39,10 +39,18 @@ function cruHolds(s, p) {
 function cruTell(s, c, msg) { s.players.forEach(q => { if (cruMember(q)) q.tell(msg) }) }
 function cruCard(s, p) {
   let c = cruGet(s)
-  if (!c) { p.tell(TR('crus.none').color('gray')); return }
+  if (!c) {
+    p.tell(TR('crus.none').color('gray'))
+    dvPick(s, p, [['csl.do.crusade', '/dune_crusade start']], 'gold')
+    return
+  }
   // an argument left undefined would be sent as null, which the client refuses
   let btn = (key, color, cmd, a) => a === undefined ? dvButton(key, color, '/dune_crusade ' + cmd) : dvButton(key, color, '/dune_crusade ' + cmd, a)
-  if (c.state == 'over') return cruReportTo(p, c)
+  if (c.state == 'over') {
+    cruReportTo(p, c)
+    dvPick(s, p, [['csl.do.crusade', '/dune_crusade start']], 'gold')
+    return
+  }
   p.tell(TR('crus.status', String(c.done + 1), String(CRU_CAMPAIGNS), String(c.pool)).color('gold'))
   Object.keys(c.worlds).forEach(k => p.tell(TR('crus.world.' + c.worlds[k].state, dvName(k)).color('gray')))
   if (c.state == 'berth') {

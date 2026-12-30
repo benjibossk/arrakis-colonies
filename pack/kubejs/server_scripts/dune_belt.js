@@ -208,6 +208,8 @@ function bltStatus(s, p) {
   if (mine) p.tell(TR('blt.mine', TR('blt.kind.' + mine.kind), mine.x, mine.z).color('yellow'))
   Object.keys(BLT_KINDS).forEach(k => p.tell(TR('blt.kind.' + k).color(won.indexOf(k) >= 0 ? 'green' : 'white').append(Text.of(': ').color('gray')).append(TR('blt.rule.' + k).color('gray'))))
   p.tell(TR('blt.how').color('gray'))
+  if (mine) dvPick(s, p, [['csl.do.belt_measure', '/dune_belt measure'], ['csl.do.belt_drop', '/dune_belt drop']])
+  else dvPick(s, p, Object.keys(BLT_KINDS).map(k => ['blt.kind.' + k, '/dune_belt start ' + k]))
   return true
 }
 

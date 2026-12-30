@@ -144,7 +144,7 @@ function sandRhythm(p, t) {
   }
   // a worm on its way follows every step in rhythm; the others no longer tell it anything
   if (wormPending[k]) { if (n > 0) wormHear(p); st.noise = 0; st.warned = false; return }
-  if (n > 0) n *= houseTraits(p).noise * difficulty(p.server).noise * (houseSkill(p, 'noise') ? 0.75 : 1) * (houseSkill(p, 'noise2') ? 0.75 : 1)
+  if (n > 0) n *= houseTraits(p).noise * difficulty(p.server).noise * (typeof thrNoise == 'function' ? thrNoise(p) : 1) * (houseSkill(p, 'noise') ? 0.75 : 1) * (houseSkill(p, 'noise2') ? 0.75 : 1)
   st.noise = Math.max(0, st.noise + n)
   if (st.noise >= 12 && !st.warned) { st.warned = true; p.tell(TR('surv.steps_regular').color('yellow')) }
   if (st.noise >= 20) {

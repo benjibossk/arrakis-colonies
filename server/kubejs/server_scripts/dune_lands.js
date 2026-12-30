@@ -846,7 +846,7 @@ PlayerEvents.loggedIn(e => {
   const s = e.server, name = String(e.player.username)
   s.scheduleInTicks(240, () => {
     let p = playerNamed(s, name)
-    if (p && (landsMine(s, p) || landsTold(landsGet(s), getFaction(p)).length)) dvTellraw(s, p, [dvButton('lnd.button.card', 'gold', '/dune_lands')])
+    if (p && (landsMine(s, p) || landsTold(landsGet(s), getFaction(p)).length)) p.tell(TR('csl.lands').color('gold')) // dune_counsel.js
   })
 })
 

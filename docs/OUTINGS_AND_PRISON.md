@@ -1,8 +1,8 @@
 # Outings and the cells of Carthag
 
-Two ideas from the players' complaints list (fiches 7 and 10). Both are **closed by default** and **not yet tried in game**.
+Two ideas from the players' complaints list (fiches 7 and 10). The outings are **open to everyone**: one of danger 1 was played from the offer to the pay in a real game. The prisoner is **closed by default**: the surrender and the cell were seen in game, the escape was not.
 
-## Outings (`/dune_sortie on`)
+## Outings
 The smugglers' crew chief at the spaceport of Arrakis offers three outings, one per danger level (spice patch, survey beacons, salvage), each with one or two conditions (loaded sand, nervous worm, spice fog, double field). Do the job, then get under the carryall before it leaves.
 
 - The draw changes after an outing is gone on, not every day. Several crews can be out at once; no ground of the spice run and no block is touched.
@@ -16,7 +16,7 @@ The smugglers' crew chief at the spaceport of Arrakis offers three outings, one 
 A blow of the Harkonnen or the Sardaukar that would kill is held back for 20 seconds: **[Surrender]** or **[Die and respawn]**. No answer is the normal death, with the same damage source.
 
 - Surrender: a small cell block built 115 blocks from the start of Carthag, a jailer, a Fremen prisoner next door. The inventory is never read or written. Game mode is adventure while held, then given back.
-- Way out alone: speak with the Fremen, crouch at the cracked stone, stand while the jailer is at the bars. About 5 minutes if careful; the guards throw you out after 10.
+- Way out alone: speak with the Fremen (a click on the bars between the cells is enough), crouch at the cracked stone, stand while the jailer is at the bars. About 5 minutes if careful; the guards throw you out after 10.
 - Friends: speak to the jailer from outside; beat the guards (2 per rescuer, 8 at most). If they leave for 30 s the guards go back in.
 - A prisoner who leaves the server, a restart or closing the idea frees them.
 - Leaving during the 20 seconds does not dodge the death: on return the player is told why and dies 5 seconds later where they are (the first seconds after joining cannot be hurt). A totem taken in hand meanwhile saves them, as for any blow. The mark is cleared before the kill, so it happens once.
