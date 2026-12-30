@@ -9,7 +9,8 @@ from voxkit import *
 M = 'minecraft:'; C = 'create:'
 STONE = fam(C + 'cut_limestone'); POL = fam(C + 'polished_cut_limestone'); BR = fam(C + 'cut_limestone_bricks')
 LINE = fam(C + 'cut_calcite'); DARK = fam(C + 'cut_deepslate'); SHADE = C + 'cut_deepslate'
-BRONZE, COPPER = M + 'waxed_exposed_cut_copper', M + 'waxed_cut_copper'   # the cup alone: bronze body, waxed copper rim and foot
+HAND = M + 'smooth_sandstone'              # the hands: a tone warmer than the robe, so they part from it
+BRONZE, RIM = M + 'brown_terracotta', M + 'waxed_exposed_cut_copper'   # the cup alone: dark bronze, a thin lighter edge
 SALT = M + 'calcite'                     # the dry channel: what water leaves behind
 GLOW = 'dune:glowglobe'; MAST = M + 'polished_blackstone_wall'; SAND = M + 'sand'
 X1, Z0, Z1 = 46, -50, 45
@@ -129,39 +130,50 @@ def skirt(X, Y, Z):                      # the cloth hung between the shins, set
 def arms():                              # elbows held in, forearms reaching forward to the cup
     f = []
     for s in (-1, 1):
-        shoulder, elbow, wrist = (s * 10, 36, -4), (s * 14, 26, -1), (s * 12.5, 30.5, 11)
+        shoulder, elbow, wrist = (s * 10, 36, -4), (s * 14, 26, -1), (s * 9.5, 26.5, 11)
         f += [capsule(shoulder, elbow, 3.4, 3.2), capsule(elbow, wrist, 3.2, 2.3)]
     return union(*f)
 
 
 def sleeves(X, Y, Z):                    # the wide cloth hung from each forearm to the lap: no sky between arm and thigh
     u = Z - .5 - CZ
-    x = np.abs(np.abs(X - .5) - 12.5)
-    low, high = np.interp(u, (-5, 9), (18, 23)), np.interp(u, (-5, -1, 9), (30, 26, 29.5))
+    x = np.abs(np.abs(X - .5) - np.interp(u, (-1, 11), (13.5, 9.5)))
+    low, high = np.interp(u, (-5, 9), (18, 23)), np.interp(u, (-5, -1, 9), (30, 26, 26))
     return np.maximum.reduce([x - 1.4, -5 - u, u - 9, low - Y, Y - high])
 
 
-CUP_U = 15                               # the cup stands proud of the figure: nothing in front of it
-CUP = ((21, 6.4), (23, 6.0), (23.5, 2.4), (26, 2.2), (26.5, 3.4), (27.5, 3.4), (28, 2.2), (29.5, 2.6), (30.5, 4.6), (33, 7.0), (36, 8.2), (39, 8.6))
+CUP_U = 15                               # the cup stands proud of the figure: low enough to leave the whole hood in view
+CUP = ((19, 4.6), (20.4, 4.3), (20.8, 1.8), (22.6, 1.7), (23, 2.5), (23.7, 2.5), (24.1, 1.7), (25.1, 1.9), (25.8, 3.3), (27.6, 5.0), (29.8, 5.9), (32, 6.2))
+
+
+def cup_r(y): return float(np.interp(y, *zip(*CUP)))
 
 
 def cup(X, Y, Z):                        # foot, stem with its knot, bowl, lip
     ys, rs = zip(*CUP)
     r = np.hypot(X - .5, (Z - .5 - CZ - CUP_U) * 1.1)
-    return np.maximum.reduce([r - np.interp(Y, ys, rs), 21 - Y, Y - 39])
+    return np.maximum.reduce([r - np.interp(Y, ys, rs), 19 - Y, Y - 32])
 
 
 def hands():
-    """One hand each side of the bowl: the palm behind, three fingers gripping its flank (they are what holds it) and standing out
-    past the rim, two blocks of gap between them, the thumb behind the lip. None of them crosses the front of the cup."""
+    """The palm and the thumb of each hand, beside the bowl; the thumb stands up past the lip."""
     f = []
     for s in (-1, 1):
-        f.append(capsule((s * 12.5, 30.5, 11), (s * 12, 33, 12), 2.3, 2.3))
-        for y in (29.5, 33.5, 37.5):
-            f.append(capsule((s * 12.5, y, 12), (s * 9.6, y, 16), 1.3, 1.3))
-            f.append(capsule((s * 9.6, y, 16), (s * 11.8, y, 21), 1.3, 1.3))
-        f.append(capsule((s * 11.5, 35, 11), (s * 9.8, 40, 13), 1.4, .9))
+        f.append(capsule((s * 9.5, 26.5, 11), (s * 8, 28, 15), 2.4, 2.1))
+        f.append(capsule((s * 8.6, 29, 14), (s * 8.4, 34, 15.5), 1.4, 1.2))
+        f.append(capsule((s * 8.4, 34, 15.5), (s * 6.6, 35.5, 17), 1.2, .9))
     return union(*f)
+
+
+def fingers(v):
+    """Three fingers a hand, one block thick with one block of bronze between them, closed round the flank of the bowl:
+    they lie on the metal and stop well before its middle."""
+    for y in (26, 28, 30):
+        r = cup_r(y)
+        for x in range(-9, 11):
+            for z in range(CZ + CUP_U - 2, CZ + CUP_U + 9):
+                d = math.hypot(x - .5, (z - .5 - CZ - CUP_U) * 1.1)
+                if r < d <= r + 1.35 and abs(x - .5) >= max(2.5, r * .78): v.set(x, y, z, HAND)
 
 
 def colossus(v):
@@ -182,17 +194,15 @@ def colossus(v):
             for z in range(CZ + 4, CZ + 18): v.rm(x, y, z)
             v.set(x, y, CZ + 3, SHADE)
     wear(v)
-    v.sculpt(cup, (-10, 21, CZ + 6, 10, 38, CZ + 24), lambda x, y, z: COPPER if y in (21, 22, 37, 38) else BRONZE, keep=True)
-    for x in range(-9, 10):              # hollow, dark inside
-        for z in range(CZ + 6, CZ + 24):
-            if math.hypot(x, (z - CZ - CUP_U) * 1.1) < 6.6:
-                for y in (37, 38): v.rm(x, y, z)
-                v.set(x, 36, z, DARK[0])
-    for s in (-1, 1):                    # the shadow behind the fingers, so the gaps between them read from the aisle
-        for x in range(10, 14):
-            for y in range(29, 39): v.set(s * x, y, CZ + 13, M + 'tuff')
-    v.sculpt(hand, (-16, 26, CZ + 8, 16, 41, CZ + 24), lambda x, y, z: LINE[0], keep=True)   # pale, so they read
-    for x in (-4, 0, 4): v.set(x, 37, CZ + CUP_U, GLOW)
+    v.sculpt(cup, (-8, 19, CZ + 8, 9, 32, CZ + 23), lambda x, y, z: RIM if y in (19, 32) else BRONZE, keep=True)
+    for x in range(-7, 9):               # hollow, dark inside
+        for z in range(CZ + 8, CZ + 23):
+            if math.hypot(x - .5, (z - .5 - CZ - CUP_U) * 1.1) < 4.6:
+                for y in (31, 32): v.rm(x, y, z)
+                v.set(x, 30, z, DARK[0])
+    v.sculpt(hand, (-12, 23, CZ + 8, 13, 37, CZ + 21), lambda x, y, z: HAND, keep=True)
+    fingers(v)
+    for x in (-2, 0, 3): v.set(x, 31, CZ + CUP_U, GLOW)
     sand(v)
     prune(v)
 

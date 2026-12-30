@@ -31,7 +31,7 @@ assert(Y >= 55, 'the colossus lost its height')
 // no free water on Arrakis, and the cup is still in the statue's hands (a cup nothing touches is dropped by the generator)
 const blocks = s.blocks.map(b => s.palette[b.state].Name)
 assert(!blocks.some(n => n === 'minecraft:water' || n === 'minecraft:lava'), 'free water or lava on the parade ground')
-assert(blocks.filter(n => n === 'minecraft:waxed_exposed_cut_copper').length > 300, 'the cup is gone')
+assert(blocks.filter(n => n === 'minecraft:brown_terracotta').length > 200, 'the cup is gone')
 const at = new Map(s.blocks.map(b => [b.pos.join(), s.palette[b.state].Name]))
 // the whole ground and the air people walk in are written down: a missing cell would leave the dune there
 for (let x = 0; x < X; x++) for (let z = 0; z < Z; z++) for (let y = 0; y <= 23; y++)
