@@ -164,6 +164,12 @@ final class ShipCommands {
             Vector3d off = load == null ? null : new Vector3d(load.logicalPose().position()).sub(pos);
             say(context, load == null ? "cargo not loaded" : "cargo at %.2f %.2f %.2f from the ship, bottom %.2f",
                     load == null ? new Object[0] : new Object[] {off.x, off.y, off.z, load.boundingBox().minY()});
+            if (load != null) {
+                Vector3d upward = load.logicalPose().transformNormal(new Vector3d(0, 1, 0), new Vector3d());
+                say(context, "cargo mass %.0f, tilt %.1f deg, %.2f off its place, %s", load.getMassTracker().getMass(),
+                        Math.toDegrees(Math.acos(Math.clamp(upward.y, -1.0, 1.0))), helm.cargo().off(craft, load),
+                        helm.cargo().winching() ? "on its way up" : "tied");
+            }
         }
         ServerPlayer pilot = helm.pilot();
         List<Entity> aboard = ShipBuilder.passengers(craft);
