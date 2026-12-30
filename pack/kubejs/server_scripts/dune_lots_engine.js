@@ -51,6 +51,8 @@ const LOTS = [
   { id: 'createlife', cmd: 'dune_works', wave: 2, open: false, when: { colony: 1, mission: 2 }, says: 'colony', doc: 'dune_works', f: 'open' },
   { id: 'buriedrig', cmd: 'dune_buriedrig', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_buriedrig', f: 'open' },
   { id: 'smugbase', cmd: 'dune_smugbase', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'smugglers', key: 'dune_smb_open', t: 'b' },
+  { id: 'sortie', cmd: 'dune_sortie', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'smugglers', key: 'srt_on', t: 'b' },
+  { id: 'prisoner', cmd: 'dune_prisoner', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'war', key: 'pri_on', t: 'b' },
   { id: 'scarab', cmd: 'dune_scarab', wave: 2, open: false, when: { oath: 1, mission: 4 }, says: 'smugglers', key: 'dune_scarab', t: 'b' },
   { id: 'spicerun', cmd: 'dune_spicerun', wave: 2, open: false, when: { colony: 1, mission: 5 }, says: 'colony', key: 'spr_on', t: 'b' },
   // wave 3: trials and war
