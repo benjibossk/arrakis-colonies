@@ -25,6 +25,7 @@ const FAMILIES = {
   spicerun: [FOUR.map(w => 'spr.side_' + w), { 'spr.scouted': [1], 'spr.wave': [2] }],
   ixian: [FOUR.map(w => 'ixn.side.' + w), { 'ixn.path.one': [1], 'ixn.path.two': [1, 2] }],
   shield: [FOUR.map(w => 'hsh.side.' + w), { 'hsh.overload': [1], 'brk.dome_down': [1] }],
+  errands: [[0, 1, 2, 3, 4, 5, 6, 7].map(i => 'dir.' + i), { 'dmd.hint.find': [2], 'dmd.hint.person': [2], 'dmd.hint.escort': [2], 'dmd.hint.bounty': [2], 'dmd.hint.message': [3] }],
   belt: [FOUR.map(w => 'blt.dir.' + w), { 'blt.staked': [2], 'blt.head': [2] }],
 }
 
@@ -40,7 +41,7 @@ const BAD = {
 // The files that ask for a `dune.dir.N` word, and how many times. A new call: add its sentence above, then count it here.
 const CALL = /\b(direction|directionKey|wtlHeading|sixSide|wkdLine|wkpBearing)\(|TR\('dir\.'/g
 const CALLS = {
-  'dune_battle.js': 1, 'dune_buriedrig.js': 1, 'dune_supply.js': 1, 'dune_standard.js': 1, 'dune_camps.js': 2, 'dune_charter.js': 1, 'dune_front.js': 2, 'dune_harvest.js': 3, 'dune_lands.js': 1,
+  'dune_battle.js': 1, 'dune_errands.js': 1, 'dune_buriedrig.js': 1, 'dune_supply.js': 1, 'dune_standard.js': 1, 'dune_camps.js': 2, 'dune_charter.js': 1, 'dune_front.js': 2, 'dune_harvest.js': 3, 'dune_lands.js': 1,
   'dune_schools.js': 1, 'dune_sixfronts.js': 7, 'dune_sortie.js': 1, 'dune_spr.js': 1, 'dune_veteran.js': 4, 'dune_war_burn.js': 1, 'dune_waterline.js': 2,
   'dune_wikidesert.js': 5, 'dune_wikipeople_dye.js': 1, 'dune_wikipeople_seeker.js': 5, 'dune_wormsign.js': 1,
 }

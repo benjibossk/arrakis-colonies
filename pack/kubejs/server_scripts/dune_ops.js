@@ -645,6 +645,7 @@ function opsClose(s, data, won, counts) {
       if (!p) { data.owed[name] = (data.owed[name] || 0) + share; return }
       frontGive(s, p, share) // dune_front.js
       addRep(p, OPS[run.id].rep, 'mission', OPS[run.id].house)
+      if (typeof ttlDeed == 'function') ttlDeed(p, 'mission') // dune_titles.js
     })
   }
   s.tell(TR(won ? 'op.' + run.id + '.won' : 'op.lost', opsName(run)).color(won ? 'green' : 'red'))

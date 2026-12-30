@@ -123,6 +123,7 @@ function duelEnd(s, id, why) {
     soundAt(p.level, p.x, p.y, p.z, 'minecraft:ui.toast.challenge_complete', 'player', 0.8, 0.8)
     musicMoment(p, 'victory')
     d.won(s, p)
+    if (typeof ttlDeed == 'function') ttlDeed(p, 'duel') // dune_titles.js
   } else if (!d.told) p.tell(TR('duel.lost').color('red'))   // told: whoever opened the duel says it (dune_villages.js)
 }
 
