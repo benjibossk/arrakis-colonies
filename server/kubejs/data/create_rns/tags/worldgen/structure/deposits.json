@@ -1,0 +1,11 @@
+{
+  "values": [
+    "dune:deposit_iron",
+    "dune:deposit_copper",
+    "dune:deposit_coal",
+    "dune:deposit_redstone",
+    "dune:deposit_lapis",
+    "dune:deposit_zinc",
+    "dune:deposit_gold"
+  ]
+}

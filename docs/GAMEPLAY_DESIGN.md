@@ -180,6 +180,8 @@ All ids below appear in this repository or in the installed jars.
 
 **Ores (built).** Measured in fresh chunks of Arrakis, per chunk: iron 19, coal 140, copper 110, redstone 40, lapis 18, gold 2.9, no diamond, no emerald. Giedi Prime keeps its ores (iron 69, diamond 10). Chunks already generated do not change. Original plan: add `server/kubejs/data/neoforge/neoforge/biome_modifier/dune_ores.json`, type `neoforge:remove_features`, on the Arrakis biomes: remove `minecraft:ore_iron_upper`, `ore_iron_middle`, `ore_coal_upper`, `ore_diamond`, `ore_diamond_buried`, `ore_diamond_large`, `ore_emerald`, `ore_gold`, `ore_lapis`. Keep `ore_iron_small`, `ore_copper`, `ore_coal_lower`, `ore_redstone_lower`, `ore_gold_lower`, `ore_lapis_buried`, zinc and plasteel. Effect: the ground helps, it does not replace caravans and camps. The rich ore goes to Giedi Prime, which gives a reason to travel. Diamonds: caravan (16 spice), captain chest (1 to 3).
 
+Since then the ores are shared out by land, with the deposits of Create: Rock & Stone: see docs/BALANCE.md, "Resources by land". The figures above are those of before.
+
 Then rewrite the two false texts: c00.2 "The sand hides little iron. The wreck, the caravans and the war camps give more." and c03.1 "A few veins lie deep. Trade, raid or dig, but gather a solid stock." In [the eleven languages](../server/kubejs/assets/dune/lang) and in `tools/quest_text/`.
 
 **No recipe locked by House.** A Fremen may forge a Harkonnen rifle. The House decides price and access to the shop, not a forbidden recipe: with mixed groups, forbidden recipes only create chores.

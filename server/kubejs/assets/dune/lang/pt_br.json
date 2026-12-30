@@ -14021,5 +14021,12 @@
   "dune.apu.give": "Entregar: %1$s",
   "dune.apu.on": "Os apoios em batalha estão abertos.",
   "dune.apu.off": "Os apoios em batalha estão fechados. A reserva é mantida.",
-  "dune.apu.filled": "A reserva está cheia."
+  "dune.apu.filled": "A reserva está cheia.",
+  "biome.dune.erg": "Erg",
+  "biome.dune.deep_desert": "Deserto profundo",
+  "biome.dune.shield_wall": "Muralha Escudo",
+  "biome.dune.salt_flats": "Salinas",
+  "biome.dune.polar_cap": "Calota polar",
+  "dune.res.factor.arrakis": "Arrakis não dá o mesmo em toda parte. Sob o solo há grandes jazidas: ferro sob a Muralha Escudo, cobre sob o erg, redstone e lápis-lazúli sob as salinas, zinco no deserto profundo, carvão sob a calota polar. Uma perfuratriz do Create pode explorá-las.",
+  "dune.res.factor.worlds": "E há coisas que só vêm de um mundo: diamantes de Giedi Prime, ouro em quantidade de Kaitain, cristais de Wallach IX, fio shiga de Salusa Secundus, arroz e vinho de Caladan."
 }

@@ -109,7 +109,7 @@ for (const ns of fs.readdirSync(DATA)) {
         const id = `${ns}:${f.slice(0, -5)}`, other = json(path.join(dir, f));
         if (id === 'dune:rock_arches') continue;
         if (JSON.stringify(other.placement).includes('dune:rock_arches')) back.push(id);
-        if (other.structures.some(s => biomes(s.structure).some(b => SANDS.includes(b))) && !clear.has(id)) missed.push(id);
+        if (other.structures.some(s => (data(s.structure, 'worldgen', 'structure') || {}).type !== 'create_rns:deposit' && biomes(s.structure).some(b => SANDS.includes(b))) && !clear.has(id)) missed.push(id);
     }
 }
 assert.deepStrictEqual(missed, [], 'the arches may cover ' + missed + ': run tools/gen_arches.py again');

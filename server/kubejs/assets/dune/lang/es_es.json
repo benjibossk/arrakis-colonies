@@ -14021,5 +14021,12 @@
   "dune.apu.give": "Entregar: %1$s",
   "dune.apu.on": "Los apoyos en batalla están abiertos.",
   "dune.apu.off": "Los apoyos en batalla están cerrados. La reserva se conserva.",
-  "dune.apu.filled": "La reserva está llena."
+  "dune.apu.filled": "La reserva está llena.",
+  "biome.dune.erg": "Erg",
+  "biome.dune.deep_desert": "Desierto profundo",
+  "biome.dune.shield_wall": "Muralla Escudo",
+  "biome.dune.salt_flats": "Salinas",
+  "biome.dune.polar_cap": "Casquete polar",
+  "dune.res.factor.arrakis": "Arrakis no da lo mismo en todas partes. Bajo tierra duermen grandes yacimientos: hierro bajo la Muralla Escudo, cobre bajo el erg, redstone y lapislázuli bajo las salinas, zinc en el desierto profundo, carbón bajo el casquete polar. Una perforadora de Create puede explotarlos.",
+  "dune.res.factor.worlds": "Y algunas cosas vienen de un solo mundo: diamantes de Giedi Prime, oro en cantidad de Kaitain, cristales de Wallach IX, hilo shiga de Salusa Secundus, arroz y vino de Caladan."
 }

@@ -14021,5 +14021,12 @@
   "dune.apu.give": "Hand in: %1$s",
   "dune.apu.on": "Supports in battle are open.",
   "dune.apu.off": "Supports in battle are closed. The reserve is kept.",
-  "dune.apu.filled": "The reserve is full."
+  "dune.apu.filled": "The reserve is full.",
+  "biome.dune.erg": "Erg",
+  "biome.dune.deep_desert": "Deep Desert",
+  "biome.dune.shield_wall": "Shield Wall",
+  "biome.dune.salt_flats": "Salt Flats",
+  "biome.dune.polar_cap": "Polar Cap",
+  "dune.res.factor.arrakis": "Arrakis does not give the same everywhere. Great deposits lie under the ground: iron under the Shield Wall, copper under the erg, redstone and lapis under the salt flats, zinc in the deep desert, coal under the polar cap. A Create miner can draw from them.",
+  "dune.res.factor.worlds": "And some things come from one world only: diamonds from Giedi Prime, gold in quantity from Kaitain, crystals from Wallach IX, shigawire from Salusa Secundus, rice and wine from Caladan."
 }

@@ -142,12 +142,17 @@ def reach(structure):
         boxes.append((0, 0, int(nbt['size'][0]) - 1, int(nbt['size'][2]) - 1))
     return tuple(f(b[i] for b in boxes) for i, f in enumerate((min, min, max, max)))
 
+def buried(structure):
+    """An ore deposit of Create: Rock & Stone lies under the ground: an arch takes nothing from it."""
+    s = data(structure, 'worldgen', 'structure')
+    return bool(s) and s.get('type') == 'create_rns:deposit'
+
 def clear_of():
     zones = []
     for f in sorted(glob.glob(os.path.join(SOURCE, '*', 'worldgen', 'structure_set', '*.json'))):
         ns, name = f.replace('\\', '/').split('/')[-4], os.path.basename(f)[:-5]
         if name == 'rock_arches': continue
-        who = [s['structure'] for s in json.load(open(f, encoding='utf8'))['structures'] if biomes(s['structure']) & SANDS]
+        who = [s['structure'] for s in json.load(open(f, encoding='utf8'))['structures'] if biomes(s['structure']) & SANDS and not buried(s['structure'])]
         if not who: continue
         boxes = [reach(s) for s in who]
         zones.append({'set': f'{ns}:{name}', 'chunks': 2, 'box': [g(b[i] for b in boxes) for i, g in enumerate((min, min, max, max))]})

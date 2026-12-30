@@ -14021,5 +14021,12 @@
   "dune.apu.give": "Consegna: %1$s",
   "dune.apu.on": "I supporti in battaglia sono aperti.",
   "dune.apu.off": "I supporti in battaglia sono chiusi. La riserva è conservata.",
-  "dune.apu.filled": "La riserva è piena."
+  "dune.apu.filled": "La riserva è piena.",
+  "biome.dune.erg": "Erg",
+  "biome.dune.deep_desert": "Deserto profondo",
+  "biome.dune.shield_wall": "Muro Scudo",
+  "biome.dune.salt_flats": "Distese di sale",
+  "biome.dune.polar_cap": "Calotta polare",
+  "dune.res.factor.arrakis": "Arrakis non dà ovunque le stesse cose. Sottoterra giacciono grandi depositi: ferro sotto il Muro Scudo, rame sotto l'erg, redstone e lapislazzuli sotto le distese di sale, zinco nel deserto profondo, carbone sotto la calotta polare. Una trivella di Create può sfruttarli.",
+  "dune.res.factor.worlds": "E certe cose vengono da un solo mondo: i diamanti da Giedi Prime, l'oro in quantità da Kaitain, i cristalli da Wallach IX, il filo shiga da Salusa Secundus, riso e vino da Caladan."
 }

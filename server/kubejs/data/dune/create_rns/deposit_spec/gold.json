@@ -1,0 +1,7 @@
+{
+  "scanner_icon_item": "minecraft:raw_gold",
+  "map_icon_item": "minecraft:raw_gold",
+  "structure": "dune:deposit_gold",
+  "dimension": "dune:kaitain",
+  "scannable": true
+}

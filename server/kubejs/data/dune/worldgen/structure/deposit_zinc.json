@@ -1,0 +1,26 @@
+{
+  "type": "create_rns:deposit",
+  "biomes": "#dune:has_deposit/zinc",
+  "placement_strategy": "overworld",
+  "height": {
+    "min": 10,
+    "max": 10
+  },
+  "structures": [
+    {
+      "id": "create_rns:ore_deposit_small",
+      "weight": 30,
+      "processor": "dune:deposit_zinc"
+    },
+    {
+      "id": "create_rns:ore_deposit_medium",
+      "weight": 60,
+      "processor": "dune:deposit_zinc"
+    },
+    {
+      "id": "create_rns:ore_deposit_large",
+      "weight": 10,
+      "processor": "dune:deposit_zinc"
+    }
+  ]
+}

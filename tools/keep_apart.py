@@ -6,6 +6,7 @@ gen_rsd, gen_sbo, gen_storyplaces, gen_wikiplaces, place_rbr) and after any plac
     python -X utf8 tools/keep_apart.py            writes
     python -X utf8 tools/keep_apart.py --check    only says what is not up to date (ci_checks: tools/test_structure_sets.js)
 
+Buried deposits (create_rns:deposit) are left out: they lie under the places and take no ground from them.
 The distances written by hand ("clear_of") stay as they are. Here, of each pair, one set asks the other: never both, never in a circle
 (the game would ask forever), hence one single order for all the sets, which also follows the rules that exist.
 Standard library only.
@@ -16,6 +17,7 @@ import nbtrw
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'server', 'kubejs', 'data')
 PYRAMID = 'cataclysm:cursed_pyramid'
+BURIED = 'create_rns:deposit'   # the ore deposits of Create: Rock & Stone, under the ground
 MARGIN = 1                      # chunks left between two places: their ground is shaped about 12 blocks around them
 # Small finds of the desert: they give way to everything else
 FINDS = ['rock_arches', 'harvester_harkonnen', 'harvester_smugglers', 'harvester_wreck', 'thopter_landing', 'troop_carrier', 'carryall_drop', 'crashed_ornithopter']
@@ -68,6 +70,7 @@ def covers(structure, foot):
 def plan():
     files = {'dune:' + os.path.basename(f)[:-5]: f for f in sorted(glob.glob(os.path.join(DATA, 'dune', 'worldgen', 'structure_set', '*.json')))}
     sets = {k: json.load(open(f, encoding='utf8')) for k, f in files.items()}
+    sets = {k: s for k, s in sets.items() if any(read(e['structure'], 'worldgen', 'structure')['type'] != BURIED for e in s['structures'])}
     where, box = {}, {}
     for k, s in sets.items():
         names = [e['structure'] for e in s['structures']]

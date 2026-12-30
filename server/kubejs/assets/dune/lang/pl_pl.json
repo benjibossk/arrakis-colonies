@@ -14021,5 +14021,12 @@
   "dune.apu.give": "Oddaj: %1$s",
   "dune.apu.on": "Wsparcie w bitwie jest dostępne.",
   "dune.apu.off": "Wsparcie w bitwie jest wyłączone. Rezerwa zostaje.",
-  "dune.apu.filled": "Rezerwa jest pełna."
+  "dune.apu.filled": "Rezerwa jest pełna.",
+  "biome.dune.erg": "Erg",
+  "biome.dune.deep_desert": "Głęboka pustynia",
+  "biome.dune.shield_wall": "Mur Tarczowy",
+  "biome.dune.salt_flats": "Solniska",
+  "biome.dune.polar_cap": "Czapa polarna",
+  "dune.res.factor.arrakis": "Arrakis nie wszędzie daje to samo. Pod ziemią leżą wielkie złoża: żelazo pod Murem Tarczowym, miedź pod ergiem, czerwony pył i lazuryt pod solniskami, cynk w głębokiej pustyni, węgiel pod czapą polarną. Wiertnica z Create potrafi je wydobywać.",
+  "dune.res.factor.worlds": "A niektóre rzeczy pochodzą tylko z jednego świata: diamenty z Giedi Prime, złoto w dużej ilości z Kaitainu, kryształy z Wallach IX, shigastruna z Salusy Secundus, ryż i wino z Kaladanu."
 }

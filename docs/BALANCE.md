@@ -105,6 +105,38 @@ A real bargain is won 30 to 80 % of the time, so trade brings less than this. Th
 digging spice (about 840 an hour against 750), but only with luck every day and four voyages every 20 minutes: accepted.
 If trade turns out to be the best income of the evening, lower `pay` in `dune_trade_engine.js` before anything else.
 
+## Resources by land
+
+The point is to give a reason to trade between regions and between planets. Extraction is Create: Rock & Stone
+(deposits under the ground, emptied by a Create miner); the pack only says which land gets what. Data:
+`worldgen/structure/deposit_*`, `tags/worldgen/biome/has_deposit/*`, `create_rns/deposit_spec/*` (written by
+`tools/resources_deposits.py`), `worldgen/placed_feature/ores/*`. Test: `tools/test_resources.js`.
+**Only land nobody has visited yet changes.** Chunks already generated keep their old ores and get no deposit.
+
+| Land | Gets |
+|---|---|
+| Shield Wall | iron deposits |
+| Erg | copper deposits |
+| Salt flats | redstone and lapis deposits |
+| Deep desert | zinc deposits |
+| Polar cap | coal deposits |
+| Every region of Arrakis | a few ordinary veins of coal, iron, copper, gold (deep), redstone, lapis; zinc and plasteel as before |
+| Caladan | rice, wine, fruit, fish (goods of Caladan, as before) |
+| Giedi Prime | diamond veins (only world with them in the ground) |
+| Salusa Secundus | shigawire (as before) |
+| Kaitain | gold deposits (gold veins left the other House worlds) |
+| Wallach IX | amethyst geodes |
+
+From the books and the wiki: pundi rice and wine of Caladan, shigawire of Salusa Secundus, the rocky Shield Wall,
+industrial Giedi Prime. Our own invention: which mineral lies under which region of Arrakis, the diamonds of Giedi
+Prime, the gold of Kaitain, the crystals of Wallach IX.
+
+Money: no new loop. Every place that pays for a metal or coal is already capped by the day (city contracts), by five
+days (factory orders) or by the trade rules; none of the new goods has a new buyer.
+
+Left to decide: the mod's deposits never empty (`infiniteDeposits`, its default, kept); its resonance catalysts can
+give a few diamonds, emeralds and amethyst from any deposit (late game).
+
 ## What to measure during the evening
 
 The time of each quest is kept by FTB Quests: after the evening, run `python tools/evening_report.py <world folder>`

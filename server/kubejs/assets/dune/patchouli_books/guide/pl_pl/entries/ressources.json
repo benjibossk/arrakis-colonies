@@ -1,0 +1,20 @@
+{
+ "name": "Dobra każdej krainy",
+ "icon": "minecraft:raw_iron",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Na Arrakis wszędzie jest trochę żelaza, miedzi i węgla. Wielkie złoża leżą głęboko, każde pod jedną krainą:$(br2)Mur Tarczowy: $(l)żelazo$()$(br)Erg: $(l)miedź$()$(br)Solniska: $(l)czerwony pył, lazuryt$()$(br)Głęboka pustynia: $(l)cynk$()$(br)Czapa polarna: $(l)węgiel$()"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Każdy świat ma coś własnego:$(br2)Kaladan: $(l)ryż, wino, owoce, ryby$()$(br)Giedi Prime: $(l)diamenty$()$(br)Salusa Secundus: $(l)shigadrut$()$(br)Kaitain: $(l)złoto$()$(br)Wallach IX: $(l)ametyst$()$(br2)Tylko nigdy nieodwiedzone ziemie kryją te dobra."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Deposit Scanner$() wskazuje najbliższe złoże. Dokop się do niego, ustaw tuż nad nim $(l)Miner Bearing$() z $(l)Mine Head$() pod spodem i wpraw go w obroty: nie wyczerpie się.$(br2)Miner Bearing wymaga odłamka ametystu: zmieszaj dwa kwarce i przyprawę w ogrzewanej misie."
+  }
+ ]
+}

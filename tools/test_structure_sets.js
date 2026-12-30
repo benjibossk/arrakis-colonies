@@ -37,7 +37,9 @@ function biomes(structure) {
     return [].concat(list);
 }
 // Any two sets that share a biome: one of them asks where the other stands, or their places run into each other
-const ours = Object.keys(sets).filter((id) => id.startsWith('dune:')), grows = {};
+// (the buried ore deposits lie under the places: they are not paired, only kept out of the Pyramid)
+const buried = (s) => { const [ns, name] = s.structure.split(':'); return read(path.join(DATA, ns, 'worldgen', 'structure', `${name}.json`)).type === 'create_rns:deposit'; };
+const ours = Object.keys(sets).filter((id) => id.startsWith('dune:') && !sets[id].structures.every(buried)), grows = {};
 for (const id of ours) grows[id] = new Set(sets[id].structures.flatMap((s) => biomes(s.structure)));
 let pairs = 0;
 ours.forEach((a, i) => ours.slice(i + 1).forEach((b) => {

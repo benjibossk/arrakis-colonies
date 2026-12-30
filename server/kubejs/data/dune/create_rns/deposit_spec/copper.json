@@ -1,0 +1,7 @@
+{
+  "scanner_icon_item": "minecraft:raw_copper",
+  "map_icon_item": "minecraft:raw_copper",
+  "structure": "dune:deposit_copper",
+  "dimension": "dune:arrakis",
+  "scannable": true
+}

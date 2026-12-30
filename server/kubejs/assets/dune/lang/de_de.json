@@ -14021,5 +14021,12 @@
   "dune.apu.give": "Abgeben: %1$s",
   "dune.apu.on": "Unterstützung in der Schlacht ist freigegeben.",
   "dune.apu.off": "Unterstützung in der Schlacht ist gesperrt. Die Reserve bleibt erhalten.",
-  "dune.apu.filled": "Die Reserve ist voll."
+  "dune.apu.filled": "Die Reserve ist voll.",
+  "biome.dune.erg": "Erg",
+  "biome.dune.deep_desert": "Tiefe Wüste",
+  "biome.dune.shield_wall": "Schildwall",
+  "biome.dune.salt_flats": "Salzebenen",
+  "biome.dune.polar_cap": "Polkappe",
+  "dune.res.factor.arrakis": "Arrakis gibt nicht überall dasselbe. Unter dem Boden liegen große Vorkommen: Eisen unter dem Schildwall, Kupfer unter dem Erg, Redstone und Lapis unter den Salzebenen, Zink in der tiefen Wüste, Kohle unter der Polkappe. Ein Create-Bergbauer kann sie abbauen.",
+  "dune.res.factor.worlds": "Und manches kommt nur von einer Welt: Diamanten von Giedi Prime, Gold in Mengen von Kaitain, Kristalle von Wallach IX, Shigadraht von Salusa Secundus, Reis und Wein von Caladan."
 }

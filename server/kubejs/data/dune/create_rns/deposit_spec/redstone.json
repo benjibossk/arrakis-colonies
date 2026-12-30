@@ -1,0 +1,7 @@
+{
+  "scanner_icon_item": "minecraft:redstone",
+  "map_icon_item": "minecraft:redstone",
+  "structure": "dune:deposit_redstone",
+  "dimension": "dune:arrakis",
+  "scannable": true
+}

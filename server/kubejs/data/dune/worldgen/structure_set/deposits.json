@@ -1,0 +1,42 @@
+{
+  "structures": [
+    {
+      "structure": "dune:deposit_iron",
+      "weight": 1
+    },
+    {
+      "structure": "dune:deposit_copper",
+      "weight": 1
+    },
+    {
+      "structure": "dune:deposit_coal",
+      "weight": 1
+    },
+    {
+      "structure": "dune:deposit_redstone",
+      "weight": 1
+    },
+    {
+      "structure": "dune:deposit_lapis",
+      "weight": 1
+    },
+    {
+      "structure": "dune:deposit_zinc",
+      "weight": 1
+    },
+    {
+      "structure": "dune:deposit_gold",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "separation": 4,
+    "spacing": 24,
+    "salt": 1029384756,
+    "exclusion_zone": {
+      "other_set": "cataclysm:cursed_pyramid",
+      "chunk_count": 6
+    }
+  }
+}

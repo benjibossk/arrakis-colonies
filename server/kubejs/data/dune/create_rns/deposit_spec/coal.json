@@ -1,0 +1,7 @@
+{
+  "scanner_icon_item": "minecraft:coal",
+  "map_icon_item": "minecraft:coal",
+  "structure": "dune:deposit_coal",
+  "dimension": "dune:arrakis",
+  "scannable": true
+}
