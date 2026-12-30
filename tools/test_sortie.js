@@ -97,7 +97,7 @@ const RULES = {
     let events = play(E, run, [who('a', { pickup: true }), who('b')], run.left)
     assert(events.includes('depart'))
     assert.strictEqual(run.aboard.join(), 'a')
-    assert(E.srtShare(run, 'a', true, 0) == 30 && E.srtShare(run, 'b', false, 0) == 7, 'left behind: a quarter')
+    assert(E.srtShare(run, 'a', true, 0) == 20 && E.srtShare(run, 'b', false, 0) == 5, 'left behind: a quarter')
     let early = finish()
     events = play(E, early, [who('a', { pickup: true }), who('b', { pickup: true })], 5)
     assert(events.includes('depart'), 'all aboard: no empty wait')
@@ -111,17 +111,17 @@ const RULES = {
     assert.strictEqual(E.srtShare(run, 'stranger', true, 0), 0)
     let half = E.srtRun(2, spice, ['a'], 140)
     play(E, half, [who('a', { goal: true })], 75)
-    assert.strictEqual(E.srtShare(half, 'a', false, 0), 3)
+    assert.strictEqual(E.srtShare(half, 'a', false, 0), 2)
     let done = E.srtRun(3, spice, ['a'], 140)
     play(E, done, [who('a', { goal: true })], 150)
-    assert.deepStrictEqual([0, 1, 2, 9].map(p => E.srtShare(done, 'a', true, p)).join(), '30,15,7,7')
+    assert.deepStrictEqual([0, 1, 2, 9].map(p => E.srtShare(done, 'a', true, p)).join(), '20,10,5,5')
   },
   late: E => {
     let run = E.srtRun(1, spice, ['a'], 140)
     play(E, run, [who('a', { goal: true })], 75)
     let events = play(E, run, [who('a', { near: false })], 1600)
     assert(events.filter(x => x == 'late').length == 1)
-    assert.strictEqual(E.srtShare(run, 'a', false, 0), 3, 'a quarter of what was done, not of the whole')
+    assert.strictEqual(E.srtShare(run, 'a', false, 0), 2, 'a quarter of what was done, not of the whole')
   },
 }
 
@@ -181,7 +181,7 @@ const GAME_TESTS = {
     w.tick(8)
     assert.strictEqual(Object.keys(w.state().runs).length, 0)
     assert.strictEqual(w.paid.length, 1)
-    assert(w.paid[0][2] >= 30)
+    assert(w.paid[0][2] >= 20)
     assert.strictEqual(Object.keys(w.paid[0][3].runs).length == 0 || w.paid[0][3].runs[1].members.length == 0, true, 'struck before it is paid')
     assert.strictEqual(w.state().n.p1, 1, 'the draw changes after an outing')
     assert(w.said.some(c => typeof c == 'string' && c.startsWith('tp p1 1000 70 0')), 'brought back to the chief')

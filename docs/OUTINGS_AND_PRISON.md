@@ -6,8 +6,8 @@ Two ideas from the players' complaints list (fiches 7 and 10). Both are **closed
 The smugglers' crew chief at the spaceport of Arrakis offers three outings, one per danger level (spice patch, survey beacons, salvage), each with one or two conditions (loaded sand, nervous worm, spice fog, double field). Do the job, then get under the carryall before it leaves.
 
 - The draw changes after an outing is gone on, not every day. Several crews can be out at once; no ground of the spice run and no block is touched.
-- Pay per member: 30 / 50 / 80 solari by danger, +10 per extra condition, double field x1.5. Failure pays a quarter of the share of work done. Pay falls within a game day (1, 1/2, 1/4).
-- **Balance, open point:** by calculation (not measured), a player who always takes danger 3 and needs 5 minutes per outing earns about 590 solari an hour (440 to 660 for 7 to 4 minutes), to each member, repeatable. `docs/BALANCE.md` keeps other paid activities at 400 an hour at most (commissions: 300, once each, for the team); selling spice gives 375 early and 900 late, alone. `tools/balance_model.py` does not read the outings, so its `--check` says nothing about them. Proposed, not applied: 20 / 30 / 45 solari and +5 per extra condition, which gives about 330 an hour (240 to 370).
+- Pay per member: 20 / 30 / 45 solari by danger, +5 per extra condition, double field x1.5. Failure pays a quarter of the share of work done. Pay falls within a game day (1, 1/2, 1/4).
+- **Balance:** by calculation (not measured), a player who always takes danger 3 and needs 5 minutes per outing earns about 330 solari an hour (240 to 370), to each member, under the ceiling of 400 that `docs/BALANCE.md` keeps for paid activities. The first draft (30 / 50 / 80, +10) gave about 590. `tools/balance_model.py` does not read the outings, so its `--check` says nothing about them.
 - Needs are scaled to the members present; nothing drops while someone is away.
 - Operator: `on`, `off` (calls running outings off), `test` (short outings), `reset`.
 - Rules `dune_sortie_engine.js`, game `dune_sortie.js`, test `node tools/test_sortie.js`, texts `tools/sorties_text.py`. Key `srt_on`.
