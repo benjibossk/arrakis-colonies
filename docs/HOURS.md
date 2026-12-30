@@ -155,22 +155,19 @@ Hours, low / probable, one player alone. The lines are added before rounding.
 | **Total, everything opened** |  |  | **65 / 167** | **50 / 130** | **45 / 125** | **53 / 148** |
 | of which varied / half / identical (everything opened, probable) |  |  | 149 / 17 / 2 | 95 / 33 / 2 | 94 / 30 / 1 | 102 / 44 / 1 |
 
-**What is closed, and the command that opens it (operator only)**
+**What opens by itself, and what still waits for a trial**
 
-| Lot | Command |
+One register, `dune_lots_engine.js`, says for each lot when it opens (oath, colony, first journey, missions, era). No operator is needed. An operator sees the list with `/dune_lots`, and opens or closes one lot or a whole wave with `/dune_lots open|close|auto <lot|wave|all>`; that choice is kept after a restart.
+
+| Wave | Lots, closed until their trial in game is passed |
 | --- | --- |
-| Eight lands and field orders | `/dune_lands on`; the lands also wait until both great battles are won |
-| Strongpoint and last siege | `/dune_siege on` |
-| Drawn cases | `/dune_case on` |
-| Night of betrayal | `/dune_betrayal on` |
-| Ladder of blades | `/dune_blade on` |
-| Trial of Salusa | `/dune_salusa on` |
-| Network of Kynes | `/dune_network on` |
-| Ixian machines | `/dune_ixian on` |
-| Three new industries | `/dune_industry on`; the recipes work without it |
-| Goods of the homeland | `/dune_freight on` |
-| Giedi Prime made again | `/dune_giedi on` |
-| Shield breakers, ranks | `/dune_breakers on`, `/dune_ranks on`; no hours counted |
+| 1 | Villages, sietch farm, line of the rocks, supply |
+| 2 | Great works, buried rig, smugglers' base, scarab, spice run |
+| 3 | Ranks, ladder of blades, lost sietch, strongpoint and last siege, trial of Salusa |
+| 4 | Three new industries, goods of the homeland, network of Kynes, Ixian machines, Giedi Prime made again |
+| 5 | The great desert, its last evening, the end on Rakis |
+
+The two totals above were counted before this: "open by default" now also holds the lands with field orders, the drawn cases, the night of betrayal and the shield breakers.
 
 **What has been seen in the game.** By testers with commands, one or two accounts. It shows that the thing works, never how long it lasts.
 
