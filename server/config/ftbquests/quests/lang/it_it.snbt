@@ -63,6 +63,8 @@
 	quest.0D2DD25D966F7080.title: "Il trono del Leone d'oro"
 	quest.0D6B95299309870D.quest_desc: ["Sblocca l'automazione avanzata."]
 	quest.0D6B95299309870D.title: "Ottone"
+	quest.0DC8D985D07DDBD4.quest_desc: ["Unisci uno scudo Holtzman a un lingotto di rame e uno di ferro. Seppelliscilo lontano dalla base e allontanati: un verme verrà per lui e non per te."]
+	quest.0DC8D985D07DDBD4.title: "Esca a scudo"
 	quest.0EA1515E4F7708DF.quest_desc: ["Scegliete un accampamento nemico, sconfiggete guardie e capitano e saccheggiatelo. La missione si completa quando cade il capitano."]
 	quest.0EA1515E4F7708DF.title: "Sfondare un accampamento"
 	quest.0F7BF1D797C09909.quest_desc: ["Pioggia, mare e scogliere verdi: la casa lasciata dagli Atreides. Là il terminale della Gilda indica la via: entra in uno dei suoi edifici."]
@@ -127,8 +129,12 @@
 	quest.20EDC41CD8F85DAF.title: "Il trofeo di Feyd-Rautha"
 	quest.22318B66A6B61D20.quest_desc: ["Scopo supremo: una spezia che nessun trono controlli. Aiuta i Contrabbandieri a raggiungere 100 punti di influenza nella guerra."]
 	quest.22318B66A6B61D20.title: "Tutti comprano da noi"
+	quest.226406C55AA5D548.quest_desc: ["Costruiscila con bussola, rame, redstone e fibre plastiche. Indica un nascondiglio sepolto su Arrakis. Mettiti sopra a cielo aperto e usala di nuovo."]
+	quest.226406C55AA5D548.title: "Parabussola"
 	quest.22A5BE318EFC4AD5.quest_desc: ["Accanto al relitto giace un involto che nessuno ha perduto: un fremkit, con il sigillo ducale e una lettera del dottor Yueh. Aprilo quando vorrai: i cacciatori sono vicini. Resisti, o fuggi nel deserto come Paul e Jessica: la storia continua in entrambi i casi."]
 	quest.22A5BE318EFC4AD5.title: "La notte in cui cadde Arrakeen"
+	quest.22CC688D023A7C10.quest_desc: ["Costruiscilo con plastacciaio e un meccanismo di precisione; porta dei condensatori. Taglia una sezione di roccia in un colpo. Accovacciato leviga soltanto la parete."]
+	quest.22CC688D023A7C10.title: "Raggio da taglio"
 	quest.22D0E7757C13A35C.quest_desc: ["I Fremen chiamano Glossu Rabban « Mudir Nahya », il Re Demone. Il Barone lascia che sia odiato: peggiore è il nipote, più dolce sembrerà chi lo sostituirà. Intanto estorci la spezia, tutta."]
 	quest.22D0E7757C13A35C.title: "Rabban, la Bestia"
 	quest.23D0C1DE685A4008.quest_desc: ["Rendimento prima di tutto: la mietitrebbia non si ferma mai, nemmeno quando arriva il verme."]
@@ -169,6 +175,10 @@
 	quest.3000D969C4183DD9.title: "La spezia rubata"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Passate insieme un'intera notte nel deserto profondo, senza mura. La missione si completa da sola all'alba, se tutta la squadra connessa è rimasta fuori, sveglia e viva."]
 	quest.31D8F4ED2DC1FAFE.title: "Una notte allo scoperto"
+	quest.326EEB76C73FF311.quest_desc: ["Pianta erba povera sulla sabbia finché il suolo si rassoda, poi creosoto finché diventa terra. Su quella terra pianta un nocciolo di dattero e annaffialo con un literjon: una palma che ti nutre."]
+	quest.326EEB76C73FF311.title: "Fermare la sabbia"
+	quest.336EB58839D85DE3.quest_desc: ["Parla con un naib, apri la via e versa acqua nella cisterna sotto il sietch. A 24, 48 e 96 secchi si apre una sala. Riparla col naib per ciò che ciascuna offre."]
+	quest.336EB58839D85DE3.title: "La cisterna della tribù"
 	quest.33DB1A10198DB701.quest_desc: ["Ultimo atto. Nessuna nave attraversa lo spazio senza un Navigatore, e nessun Navigatore senza spezia. Quando i Contrabbandieri raggiungeranno 60 punti di influenza nella guerra, Staban ti indicherà dove si trova un carico nascosto. Recuperalo su Arrakis e consegnalo all'agente della Gilda entro venti minuti, con le pattuglie Harkonnen alle calcagna."]
 	quest.33DB1A10198DB701.title: "La spezia del Navigatore"
 	quest.341A8F633D394AB8.quest_desc: ["La storia della vostra fazione è raccontata. Radunate tutta la squadra alla base e spuntate insieme."]
@@ -177,10 +187,14 @@
 	quest.348B242C56F9003D.title: "Nessun Atreides resti"
 	quest.35335908BEAF13D9.quest_desc: ["Difficoltà: 1 su 5, facile", "Vantaggi: una spada; carovane dei Fremen, dei contrabbandieri e delle Bene Gesserit", "Svantaggi: gli Harkonnen e l'Imperatore ti attaccano", "La tua Casa: una trappola a vento e pane all'inizio; sopporti un po' meglio il caldo", "Per chi: una prima partita, da soli o in gruppo", "", "Il Duca Leto ha ricevuto Arrakis dall'Imperatore: un dono avvelenato. Con Thufir Hawat, Gurney Halleck e Duncan Idaho, difendi Arrakeen e conquista la fiducia dei Fremen."]
 	quest.35335908BEAF13D9.title: "Giuramento: Casa Atreides"
+	quest.358A1FB07496C401.quest_desc: ["Dopo un ordine d'infermeria pagato, accetta l'offerta e assumi il medico vicino a un letto, per 200 solari. Cura e toglie i veleni. Tieni comunque un fiutaveleni con te."]
+	quest.358A1FB07496C401.title: "Il medico Suk"
 	quest.368A167CC8FAEC64.quest_desc: ["Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."]
 	quest.368A167CC8FAEC64.title: "Braccio destro"
 	quest.3777A45EDA08D365.quest_desc: ["Duncan aveva vissuto tra i Fremen e ne aveva conquistato il rispetto. Morì difendendo una porta contro i Sardaukar: diciannove di loro caddero prima di lui. Mantieni la sua promessa di amicizia: offri acqua ai Fremen."]
 	quest.3777A45EDA08D365.title: "La promessa di Duncan Idaho"
+	quest.38AB19DD87B66731.quest_desc: ["Un ago Harkonnen caduto si può raccogliere come cacciatore-cercatore catturato. Usalo su Arrakis con un fiutaveleni addosso e segui la traccia fino a chi li guida."]
+	quest.38AB19DD87B66731.title: "Risalire all'operatore"
 	quest.39CF562036BCF985.quest_desc: ["Scopo supremo: una Sorella in ogni corte e il Kwisatz Haderach sotto la sua guida. Aiuta la Sorellanza a raggiungere 100 punti di influenza nella guerra."]
 	quest.39CF562036BCF985.title: "La mano dietro ogni trono"
 	quest.3AC9CBD833F8F361.quest_desc: ["La Sorellanza non dimentica nulla. Allestite un piccolo archivio con un leggio e degli scaffali."]
@@ -207,6 +221,8 @@
 	quest.4090B42DAB67E5A2.title: "Esportazione intergalattica"
 	quest.4106348254AC6E83.quest_desc: ["La tuta ricicla l'acqua del corpo, e senza di essa il deserto aperto uccide di giorno. Spezia e due fili danno quattro fibre plastiche, e il cactus dà filo. Una tuta completa richiede 24 fibre. La prima tuta completa apre anche il passaggio gratuito della tua Casa."]
 	quest.4106348254AC6E83.title: "Tuta distillante"
+	quest.42488B4EF7C3B2A5.quest_desc: ["Rompi a mano i cespugli secchi per le bacche di akarso, affumicale e mescolale con spezia in un bacino riscaldato. Bevilo per velocità e vista, o servilo a un ospite una volta al giorno per guadagnarne la stima."]
+	quest.42488B4EF7C3B2A5.title: "Caffè di spezia"
 	quest.425BB8760A4BAAF3.quest_desc: ["Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."]
 	quest.425BB8760A4BAAF3.title: "Braccio destro"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus e cespuglio secco danno alghe essiccate, e i blocchi di alghe fanno gli pneumatici. Portane quattro in officina: il fabbro aggiunge un meccanismo di precisione."]
@@ -223,6 +239,8 @@
 	quest.46C23584AD4D3127.title: "Giuramento: Casa Corrino"
 	quest.4758DDA3355E1CB9.quest_desc: ["Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."]
 	quest.4758DDA3355E1CB9.title: "Primo ordine"
+	quest.480D0AA4B438102E.quest_desc: ["Costruiscili con fibre plastiche e carbonella, poi usali indossando la tuta completa. Un naib che si fida di te può adattarti la tuta in cambio di spezia (/dune_suit)."]
+	quest.480D0AA4B438102E.title: "Filtri per tuta distillante"
 	quest.4AA5E6285201C4B0.quest_desc: ["Ultimo atto. Quando Casa Harkonnen raggiungerà 60 punti di influenza nella guerra, il Barone aprirà l'arena in tuo onore. Il gladiatore è un soldato degli Atreides, e stavolta nessuno l'ha drogato. Vinci davanti alla folla: solo lame, niente scudo."]
 	quest.4AA5E6285201C4B0.title: "L'arena di Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
@@ -261,6 +279,8 @@
 	quest.51A2472A4034B7E4.title: "L'ornitottero"
 	quest.51F87DD7698FA7A6.quest_desc: ["Il mondo delle Bene Gesserit: distese di fango, scogliere scure, cielo freddo. Il terminale della Gilda indica la Scuola Madre. Le Sorelle lasciano entrare i visitatori."]
 	quest.51F87DD7698FA7A6.title: "Wallach IX"
+	quest.521D4AA9BFD4CB0A.quest_desc: ["Costruiscilo con un frammento di ametista, lastre di ferro e un meccanismo di precisione; richiede un condensatore. Finché ronza, i tuoi affari coi contrabbandieri restano inascoltati e non attirano imboscate."]
+	quest.521D4AA9BFD4CB0A.title: "Smorzatore ixiano"
 	quest.5221E0609FC927F2.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato. I contrabbandieri lo vendono a chi ha la loro fiducia (reputazione 25)."]
 	quest.5221E0609FC927F2.title: "Schema: ornitottero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrate ai capitani una borsa piena. Seguono solo chi può pagare."]
@@ -269,6 +289,8 @@
 	quest.523846F6787FE0E2.title: "Campo di approvvigionamento"
 	quest.524461CDE1B45518.quest_desc: ["Si dice che Gurney Halleck sia fuggito vivo con un pugno di uomini. Le sue lezioni restano: lo scudo devia il colpo rapido, perciò la tua lama deve arrivare con pazienza. Porta scudo e spada."]
 	quest.524461CDE1B45518.title: "Le lezioni di Gurney Halleck"
+	quest.524E1C29CD830618.quest_desc: ["Costruiscilo con vetro, plastacciaio e un meccanismo di precisione. La sua immagine di soldati attira i nemici lontano da te, finché uno non si avvicina troppo."]
+	quest.524E1C29CD830618.title: "Proiettore solido"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sei potenze si contendono Arrakis: Fremen, Atreides, Harkonnen, Corrino, Contrabbandieri e Bene Gesserit. Avete scelto la vostra nella schermata degli stendardi al primo arrivo. Quello è stato il vostro giuramento, e ha aperto la vostra storia.", "Atreides, Harkonnen, Corrino e Bene Gesserit vedono prima il loro mondo; Fremen e Contrabbandieri iniziano su Arrakis. Queste pagine ricordano ciò che porta ogni Casata.", "Qui non c'è nulla da spuntare. Un giuramento è definitivo: spuntare un'altra Casata viene rifiutato."]
 	quest.52EC49A887FDB1B3.title: "Sei vie"
 	quest.534BE495F6FD660B.quest_desc: ["Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."]
@@ -293,6 +315,8 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Primo"
 	quest.5B3D085C40627C77.quest_desc: ["Il conte Hasimir Fenring governò Arrakis tra due Case e sa ciò che l'Imperatore preferirebbe dimenticare. Sta accanto al Bashar allo spazioporto di Kaitain. Ascolta ciò che non dice."]
 	quest.5B3D085C40627C77.title: "L'amico dell'Imperatore"
+	quest.5E11622046C85FDD.quest_desc: ["Una volta al giorno, il capo o il contatto dei contrabbandieri offre un kulon per 150 solari. Porta il tuo carico e segue al guinzaglio. Dagli un literjon quando rallenta."]
+	quest.5E11622046C85FDD.title: "Il kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["La Reverenda Madre che sottopose Paul Atreides alla prova del gom jabbar vuole ora giudicare te. Parla con lei su Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
 	quest.5EC0F7929B428790.quest_desc: ["Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."]
@@ -325,10 +349,14 @@
 	quest.6A05E5321C3EEB75.title: "Contratto: acqua per il sietch"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam sta dietro il trono di Shaddam IV e ode ogni menzogna pronunciata al suo cospetto. Torna su Kaitain passando per lo spazioporto e riferisci ciò che Arrakis nasconde."]
 	quest.6A6B31FE0A4075C8.title: "La Veridica"
+	quest.6A7CBCDB798DC923.quest_desc: ["Costruiscila con ferro, redstone, rame e cuoio; tieni una tintura nella mano secondaria. Spara sulla sabbia per sollevare polvere colorata: gli altri leggono il tuo avviso da lontano."]
+	quest.6A7CBCDB798DC923.title: "Pistola baradye"
 	quest.6B54F8183AA8A2CA.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico). Anche catturare una mietitrice lo dà."]
 	quest.6B54F8183AA8A2CA.title: "Schema: mietitrebbia"
 	quest.6BA6F925F3DA7668.quest_desc: ["Posate la prima cassa della squadra. Qui sarà la vostra base: conservate acqua, ferro e spezia e costruite attorno."]
 	quest.6BA6F925F3DA7668.title: "Il primo nascondiglio"
+	quest.6BC0EEB45574AAF4.quest_desc: ["Scava un canale chiuso, riempilo d'acqua e collocaci una pompa meccanica alimentata. I vermi si fermano al bordo. Costruisci un indicatore d'acqua per controllare l'anello e trovare falle."]
+	quest.6BC0EEB45574AAF4.title: "Una barriera d'acqua"
 	quest.6BE17DC831B78417.quest_desc: ["Ripetibile. Spezia fuori, Solari dentro, nessuna domanda."]
 	quest.6BE17DC831B78417.title: "Contratto: corsa notturna"
 	quest.6CDE29D3B9723201.quest_desc: ["Molto in basso sopravvive un ghiaccio antico. Kynes avrebbe dato tutto per averlo: portatene su."]

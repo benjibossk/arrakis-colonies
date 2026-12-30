@@ -209,6 +209,7 @@ function sroomTankUse(server, p, block) {
   sroomPour(st, SROOM.bucket)
   soundAt(p.level, block.x, block.y, block.z, 'minecraft:item.bucket.empty', 'block', 1, 1)
   p.tell(TR('str.poured', sroomBuckets(st), SROOM.cap).color('aqua'))
+  if (typeof duneQuestMark == 'function') duneQuestMark(server, p, 'cistern')   // dune_quest_marks.js
   sroomAfter(server, st)
   return true
 }

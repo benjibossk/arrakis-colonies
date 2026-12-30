@@ -61,6 +61,19 @@
 		}
 		{
 			dependencies: ["7FD12B09A3C27A69"]
+			icon: { count: 1, id: "minecraft:golden_apple" }
+			id: "358A1FB07496C401"
+			rewards: [
+				{ count: 2, id: "4C0AD8A54388F5EA", item: { count: 1, id: "minecraft:golden_apple" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:golden_apple" }, id: "1EC73924AEC5A3DE", type: "custom" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7FD12B09A3C27A69"]
 			id: "0D6B95299309870D"
 			rewards: [
 				{ count: 4, id: "5F5D0BFC62C3F059", item: { count: 1, id: "create:electron_tube" }, type: "item" }

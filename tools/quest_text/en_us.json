@@ -118,6 +118,18 @@
   "Stillsuit",
   "The suit recycles the body's water, and without it the open desert kills by day. Spice and two strings make four plastic fibers, and cactus makes string. A full suit takes 24 fibers. The first full suit also opens the free passage of your House."
  ],
+ "c01/suitfilters": [
+  "Stillsuit Filters",
+  "Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice (/dune_suit)."
+ ],
+ "c01/desertplants": [
+  "Holding the Sand",
+  "Plant poverty grass on sand until the ground turns firm, then creosote on it until it turns to earth. On that earth, plant a date stone and water it with a literjon: a palm that feeds you."
+ ],
+ "c01/cistern": [
+  "The Tribe's Cistern",
+  "Speak to a naib, open the way, and pour water into the cistern below the sietch. At 24, 48 and 96 buckets a new room opens. Speak to the naib again for what each one offers."
+ ],
  "c02": "The First Camp",
  "c02/alloy": [
   "Andesite Alloy",
@@ -138,6 +150,10 @@
  "c02/brass": [
   "Brass",
   "Unlocks advanced automation."
+ ],
+ "c02/suk": [
+  "The Suk Doctor",
+  "After a paid infirmary order, accept the offer and hire the doctor near a bed, for 200 solari. The doctor heals and removes poisons. Keep a poison snooper with you all the same."
  ],
  "c025": "The First Colony",
  "c025/camp": [
@@ -205,6 +221,10 @@
  "c04/hook": [
   "The Maker Hooks",
   "The ultimate Fremen trial: riding the worm."
+ ],
+ "c04/spicecoffee": [
+  "Spice Coffee",
+  "Break dead bushes by hand for akarso berries, smoke them, then mix with spice in a heated basin. Drink it for speed and sight, or serve it to a host once a day to be better regarded."
  ],
  "c045": "The Emperor's Tribute",
  "c045/decree": [
@@ -526,6 +546,22 @@
   "The Dead Are Water",
   "Eight water rings: each one remembers someone. The desert gives nothing back, so the tribe keeps count."
  ],
+ "c07/paracompass": [
+  "Paracompass",
+  "Craft it from a compass, copper, redstone and plastic fibres. It points to a buried cache on Arrakis. Stand on it under open sky and use it again."
+ ],
+ "c07/baradye": [
+  "Baradye Pistol",
+  "Craft it from iron, redstone, copper and leather; hold a dye in your off hand. Shoot at sand to raise coloured dust: others read your warning from far away."
+ ],
+ "c07/waterbarrier": [
+  "A Barrier of Water",
+  "Dig a closed canal, fill it with water and set a powered mechanical pump on it. Worms stop at its edge. Craft a water gauge to check the loop and find a breach."
+ ],
+ "c07/shielddecoy": [
+  "Shield Lure",
+  "Combine a Holtzman shield with a copper and an iron ingot. Bury it in the sand far from your base and walk away: a worm comes for it instead of you."
+ ],
  "c08": "War Camps",
  "c08/scout": [
   "Scouting",
@@ -598,6 +634,10 @@
  "c11/ornithopter": [
   "The Ornithopter",
   "Leather and string make a wing membrane. Jump climbs, sprint descends. It flies over Arrakis, never between worlds: for that, see the Guild. The ornithopter schematic goes into the crafting grid and stays yours."
+ ],
+ "c11/kulon": [
+  "The Kulon",
+  "Once a day, the smuggler chief or contact offers a kulon for 150 solari. It carries your load and follows on a lead. Give it a literjon when it slows."
  ],
  "cf_fremen/subtitle": "Story of the Fremen. Your friends may help.",
  "cf_atreides/subtitle": "Story of House Atreides. Your friends may help.",
@@ -847,12 +887,28 @@
   "House Shield",
   "Craft the projector. Set a turning Create shaft against one face and click it: the field stops arrows and shells, both ways; slow blades pass. Never let a lasgun touch it. On sand, its hum calls the worm."
  ],
+ "c03/cutteray": [
+  "Cutteray",
+  "Craft it with plasteel and a precision mechanism; carry charged capacitors. It cuts a slab of rock at once. Crouch to smooth the wall instead."
+ ],
+ "c03/solido": [
+  "Solido Projector",
+  "Craft it with glass, plasteel and a precision mechanism. Its image of soldiers draws enemies away from you, until one of them comes too close."
+ ],
  "c045/arbiter": [
   "The Arbiter",
   "Open the CHOAM counter (/dune_choam) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."
  ],
+ "c045/ixdamper": [
+  "Ixian Damper",
+  "Craft it with an amethyst shard, iron sheets and a precision mechanism; it needs a capacitor. While it hums, deals with the smugglers go unheard and draw no ambush."
+ ],
  "c08/veteran": [
   "A Name Among the Men",
   "Raise a squad (/dune_company) and lead it in a front battle to its end. What a man really does there can earn him a name. /dune_vet shows your named men: hear their stories and decide what becomes of them."
+ ],
+ "c08/seeker": [
+  "Trace the Operator",
+  "A Harkonnen needle that falls can be picked up as a captured hunter-seeker. Use it on Arrakis while carrying a poison snooper: follow the trail to the one who guides them."
  ]
 }

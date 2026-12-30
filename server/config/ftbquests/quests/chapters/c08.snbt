@@ -64,6 +64,18 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["71FB8C94ECAB12CA"]
+			id: "38AB19DD87B66731"
+			rewards: [
+				{ count: 8, id: "7BCDA607BD0559C0", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ id: "7AC523D821D89211", item: { count: 1, id: "dune:seeker_captured" }, type: "item" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
 			dependencies: ["0EA1515E4F7708DF"]
 			icon: { count: 1, id: "dune:solari" }
 			id: "42FCBD586FCA80AC"

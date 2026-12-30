@@ -63,6 +63,8 @@
 	quest.0D2DD25D966F7080.title: "Tron Złotego Lwa"
 	quest.0D6B95299309870D.quest_desc: ["Odblokowuje zaawansowaną automatyzację."]
 	quest.0D6B95299309870D.title: "Mosiądz"
+	quest.0DC8D985D07DDBD4.quest_desc: ["Połącz tarczę Holtzmana ze sztabką miedzi i żelaza. Zakop go z dala od bazy i odejdź: czerw przyjdzie po niego, nie po ciebie."]
+	quest.0DC8D985D07DDBD4.title: "Wabik tarczowy"
 	quest.0EA1515E4F7708DF.quest_desc: ["Wybierzcie wrogi obóz, pokonajcie straż i kapitana, a potem go złupcie. Zadanie zalicza się, gdy padnie kapitan."]
 	quest.0EA1515E4F7708DF.title: "Rozbić obóz"
 	quest.0F7BF1D797C09909.quest_desc: ["Deszcz, morze i zielone klify: dom, który opuścili Atreidzi. Terminal Gildii wskaże tam drogę: wejdź do jednego z budynków."]
@@ -127,8 +129,12 @@
 	quest.20EDC41CD8F85DAF.title: "Trofeum Feyda-Rauthy"
 	quest.22318B66A6B61D20.quest_desc: ["Najwyższy cel: przyprawa, której nie kontroluje żaden tron. Pomóż Przemytnikom zdobyć w wojnie 100 punktów wpływu."]
 	quest.22318B66A6B61D20.title: "Wszyscy kupują u nas"
+	quest.226406C55AA5D548.quest_desc: ["Zrób go z kompasu, miedzi, redstone i włókien plastikowych. Wskazuje zakopaną skrytkę na Arrakis. Stań nad nią pod gołym niebem i użyj ponownie."]
+	quest.226406C55AA5D548.title: "Parakompas"
 	quest.22A5BE318EFC4AD5.quest_desc: ["Przy wraku leży pakunek, którego nikt nie zgubił: fremkit, a w nim książęcy sygnet i list od doktora Yuego. Otwórzcie go, gdy będziecie gotowi: łowcy są tuż za wami. Stawcie im czoło albo uciekajcie na pustynię jak Paul i Jessika: tak czy inaczej opowieść potoczy się dalej."]
 	quest.22A5BE318EFC4AD5.title: "Noc, gdy padło Arrakin"
+	quest.22CC688D023A7C10.quest_desc: ["Zrób go z plastali i precyzyjnego mechanizmu; noś ze sobą kondensatory. Wycina płat skały za jednym razem. W przykucnięciu tylko wygładza ścianę."]
+	quest.22CC688D023A7C10.title: "Tnący promień"
 	quest.22D0E7757C13A35C.quest_desc: ["Fremeni nazywają Glossu Rabbana „Mudir Nahya”, demonicznym władcą. Baron pozwala, by go nienawidzono: im gorszy bratanek, tym słodszy wyda się jego następca. Tymczasem wyciśnijcie przyprawę, całą."]
 	quest.22D0E7757C13A35C.title: "Rabban Bestia"
 	quest.23D0C1DE685A4008.quest_desc: ["Wydajność przede wszystkim: żniwiarka nigdy nie staje, nawet gdy nadciąga czerw."]
@@ -169,6 +175,10 @@
 	quest.3000D969C4183DD9.title: "Skradziona przyprawa"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spędźcie razem całą noc na głębokiej pustyni, bez murów. Zadanie zaliczy się samo o świcie, jeśli wszyscy z drużyny, którzy są online, zostali na zewnątrz, przytomni i żywi."]
 	quest.31D8F4ED2DC1FAFE.title: "Noc pod gołym niebem"
+	quest.326EEB76C73FF311.quest_desc: ["Sadź ubogą trawę na piasku, aż grunt stwardnieje, potem kreozot, aż zmieni się w ziemię. W tej ziemi posadź pestkę daktyla i podlej literjonem: wyrośnie palma, która cię nakarmi."]
+	quest.326EEB76C73FF311.title: "Utrwalić piasek"
+	quest.336EB58839D85DE3.quest_desc: ["Porozmawiaj z naibem, otwórz drogę i wlewaj wodę do cysterny pod siczą. Przy 24, 48 i 96 wiadrach otwiera się komnata. Porozmawiaj z naibem, co każda daje."]
+	quest.336EB58839D85DE3.title: "Cysterna plemienia"
 	quest.33DB1A10198DB701.quest_desc: ["Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów."]
 	quest.33DB1A10198DB701.title: "Przyprawa Nawigatora"
 	quest.341A8F633D394AB8.quest_desc: ["Historia waszej frakcji została opowiedziana. Zbierzcie całą drużynę w bazie i odhaczcie razem."]
@@ -177,10 +187,14 @@
 	quest.348B242C56F9003D.title: "Żadnego Atreidy"
 	quest.35335908BEAF13D9.quest_desc: ["Trudność: 1 z 5, łatwa", "Zalety: miecz; karawany Fremenów, przemytników i Bene Gesserit", "Wady: atakują cię Harkonnenowie i Imperator", "Twój Ród: chwytacz wiatru i chleb na start; nieco lepiej znosisz upał", "Dla kogo: na pierwszą grę, solo lub w grupie", "", "Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów."]
 	quest.35335908BEAF13D9.title: "Przysięga: Ród Atreidów"
+	quest.358A1FB07496C401.quest_desc: ["Po opłaconym zamówieniu z lecznicy przyjmij ofertę i najmij lekarza przy łóżku za 200 solari. Leczy i usuwa trucizny. Mimo to noś przy sobie wykrywacz trucizn."]
+	quest.358A1FB07496C401.title: "Lekarz Suk"
 	quest.368A167CC8FAEC64.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
 	quest.368A167CC8FAEC64.title: "Prawa ręka"
 	quest.3777A45EDA08D365.quest_desc: ["Duncan żył wśród Fremenów i zdobył ich szacunek. Zginął, broniąc drzwi przed Sardaukarami: dziewiętnastu padło, nim padł on sam. Dotrzymajcie jego obietnicy przyjaźni: ofiarujcie Fremenom wodę."]
 	quest.3777A45EDA08D365.title: "Obietnica Duncana Idaho"
+	quest.38AB19DD87B66731.quest_desc: ["Upadłą igłę Harkonnenów można podnieść jako przechwyconego łowcę-poszukiwacza. Użyj go na Arrakis, mając wykrywacz trucizn, i idź śladem do tego, kto nimi kieruje."]
+	quest.38AB19DD87B66731.title: "Wytropić operatora"
 	quest.39CF562036BCF985.quest_desc: ["Najwyższy cel: Siostra na każdym dworze i Kwisatz Haderach pod jej opieką. Pomóż Zgromadzeniu zdobyć w wojnie 100 punktów wpływu."]
 	quest.39CF562036BCF985.title: "Dłoń za każdym tronem"
 	quest.3AC9CBD833F8F361.quest_desc: ["Zgromadzenie niczego nie zapomina. Urządźcie małe archiwum z pulpitem i regałami."]
@@ -207,6 +221,8 @@
 	quest.4090B42DAB67E5A2.title: "Eksport międzygwiezdny"
 	quest.4106348254AC6E83.quest_desc: ["Kombinezon odzyskuje wodę z ciała, a bez niego otwarta pustynia zabija za dnia. Przyprawa i dwie nici dają cztery włókna plastikowe, a kaktus daje nić. Pełny kombinezon wymaga 24 włókien. Pierwszy pełny strój otwiera też darmowy przelot twojego Rodu."]
 	quest.4106348254AC6E83.title: "Filtrfrak"
+	quest.42488B4EF7C3B2A5.quest_desc: ["Łam ręcznie uschłe krzaki po jagody akarso, uwędź je i wymieszaj z przyprawą w ogrzewanej misie. Pij dla szybkości i wzroku albo podaj gospodarzowi raz dziennie, by zyskać uznanie."]
+	quest.42488B4EF7C3B2A5.title: "Kawa z przyprawą"
 	quest.425BB8760A4BAAF3.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
 	quest.425BB8760A4BAAF3.title: "Prawa ręka"
 	quest.42BE5D6AA8624856.quest_desc: ["Kaktus i uschnięty krzew dają suszone wodorosty, a bloki wodorostów to opony. Przynieś cztery do warsztatu, a kowal dołoży mechanizm precyzyjny."]
@@ -223,6 +239,8 @@
 	quest.46C23584AD4D3127.title: "Przysięga: ród Corrino"
 	quest.4758DDA3355E1CB9.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
 	quest.4758DDA3355E1CB9.title: "Pierwszy rozkaz"
+	quest.480D0AA4B438102E.quest_desc: ["Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę (/dune_suit)."]
+	quest.480D0AA4B438102E.title: "Filtry filtrfraka"
 	quest.4AA5E6285201C4B0.quest_desc: ["Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz."]
 	quest.4AA5E6285201C4B0.title: "Arena na Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."]
@@ -261,6 +279,8 @@
 	quest.51A2472A4034B7E4.title: "Ornitopter"
 	quest.51F87DD7698FA7A6.quest_desc: ["Świat Bene Gesserit: błotniste równiny, ciemne klify, zimne niebo. Terminal Gildii wskazuje tam Szkołę Matkę. Siostry wpuszczają gości."]
 	quest.51F87DD7698FA7A6.title: "Wallach IX"
+	quest.521D4AA9BFD4CB0A.quest_desc: ["Zrób go z odłamka ametystu, żelaznych blach i precyzyjnego mechanizmu; wymaga kondensatora. Gdy działa, nikt nie słyszy twoich interesów z przemytnikami i nie ma zasadzki."]
+	quest.521D4AA9BFD4CB0A.title: "Ixański tłumik"
 	quest.5221E0609FC927F2.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany. Przemytnicy sprzedają go tym, którym ufają (reputacja 25)."]
 	quest.5221E0609FC927F2.title: "Schemat: ornitopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Pokażcie kapitanom pełną sakiewkę. Idą tylko za tym, kto płaci."]
@@ -269,6 +289,8 @@
 	quest.523846F6787FE0E2.title: "Obóz zaopatrzeniowy"
 	quest.524461CDE1B45518.quest_desc: ["Powiadają, że Gurney Halleck uszedł z życiem wraz z garstką ludzi. Jego lekcje zostały: tarcza odbija szybki cios, więc ostrze musi nadejść cierpliwie. Przynieście tarczę i miecz."]
 	quest.524461CDE1B45518.title: "Lekcje Gurneya Hallecka"
+	quest.524E1C29CD830618.quest_desc: ["Zrób go ze szkła, plastali i precyzyjnego mechanizmu. Obraz żołnierzy odciąga wrogów, dopóki któryś nie podejdzie za blisko."]
+	quest.524E1C29CD830618.title: "Projektor solido"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis: Fremeni, Atreidzi, Harkonnenowie, Corrino, Przemytnicy i Bene Gesserit. Swoją wybraliście na ekranie sztandarów przy pierwszym przybyciu. To była wasza przysięga i otworzyła waszą historię.", "Atreidzi, Harkonnenowie, Corrino i Bene Gesserit najpierw widzą swój świat; Fremeni i Przemytnicy zaczynają na Arrakis. Te strony przypominają, co daje każdy Ród.", "Nie ma tu nic do zaznaczania. Przysięga jest ostateczna: zaznaczenie innego Rodu zostaje odrzucone."]
 	quest.52EC49A887FDB1B3.title: "Sześć dróg"
 	quest.534BE495F6FD660B.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
@@ -293,6 +315,8 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.5B3D085C40627C77.quest_desc: ["Hrabia Hasimir Fenring rządził Arrakis między panowaniem dwóch Rodów i wie, o czym Imperator wolałby zapomnieć. Stoi przy baszarze w porcie kosmicznym na Kaitain. Wsłuchajcie się w to, czego nie mówi."]
 	quest.5B3D085C40627C77.title: "Przyjaciel Imperatora"
+	quest.5E11622046C85FDD.quest_desc: ["Raz dziennie szef lub łącznik przemytników oferuje kulona za 150 solari. Niesie ładunek i idzie na smyczy. Gdy zwalnia, daj mu literjon."]
+	quest.5E11622046C85FDD.title: "Kulon"
 	quest.5E81A6EE935A80FF.quest_desc: ["Matka Wielebna, która poddała Paula Atrydę próbie gom dżabbaru, chce teraz osądzić was. Porozmawiajcie z nią na Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
 	quest.5EC0F7929B428790.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
@@ -325,10 +349,14 @@
 	quest.6A05E5321C3EEB75.title: "Kontrakt: woda dla siczy"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam stoi za tronem Szaddama IV i słyszy każde kłamstwo, które przed nim pada. Wróćcie na Kaitain przez port kosmiczny i donieście, co ukrywa Arrakis."]
 	quest.6A6B31FE0A4075C8.title: "Prawdomówczyni"
+	quest.6A7CBCDB798DC923.quest_desc: ["Zrób go z żelaza, redstone, miedzi i skóry; trzymaj barwnik w drugiej ręce. Strzel w piasek, by wzbić kolorowy pył: inni odczytają ostrzeżenie z daleka."]
+	quest.6A7CBCDB798DC923.title: "Pistolet baradye"
 	quest.6B54F8183AA8A2CA.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym). Daje go też przejęcie żniwiarki."]
 	quest.6B54F8183AA8A2CA.title: "Schemat: żniwiarka"
 	quest.6BA6F925F3DA7668.quest_desc: ["Postawcie pierwszą skrzynię drużyny. Tu będzie wasza baza: trzymajcie wodę, żelazo i przyprawę i budujcie wokół."]
 	quest.6BA6F925F3DA7668.title: "Pierwsza skrytka"
+	quest.6BC0EEB45574AAF4.quest_desc: ["Wykop zamknięty kanał, napełnij go wodą i ustaw przy nim zasilaną pompę mechaniczną. Czerwie stają na brzegu. Wodowskazem sprawdzisz pętlę i znajdziesz wyrwę."]
+	quest.6BC0EEB45574AAF4.title: "Bariera z wody"
 	quest.6BE17DC831B78417.quest_desc: ["Powtarzalny. Przyprawa wychodzi, solari wracają, bez pytań."]
 	quest.6BE17DC831B78417.title: "Kontrakt: nocny kurs"
 	quest.6CDE29D3B9723201.quest_desc: ["Głęboko w dole trwa stary lód. Kynes oddałby za niego wszystko: wydobądźcie go."]

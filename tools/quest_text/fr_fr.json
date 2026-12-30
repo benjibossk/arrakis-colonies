@@ -118,6 +118,18 @@
   "Distille",
   "Le distille recycle l'eau du corps, et sans lui le désert tue en plein jour. De l'épice et deux ficelles donnent quatre fibres plastiques, et le cactus donne de la ficelle. Un distille complet demande 24 fibres. Le premier distille complet ouvre aussi le passage gratuit de votre Maison."
  ],
+ "c01/suitfilters": [
+  "Filtres de distille",
+  "Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre de l'épice (/dune_suit)."
+ ],
+ "c01/desertplants": [
+  "Fixer le sable",
+  "Plantez de l'herbe pauvre sur le sable jusqu'à ce que le sol durcisse, puis du créosotier jusqu'à ce qu'il devienne terre. Sur cette terre, plantez un noyau de datte et arrosez-le au litrejon : un palmier qui vous nourrit."
+ ],
+ "c01/cistern": [
+  "La citerne de la tribu",
+  "Parlez à un naïb, ouvrez le chemin et versez de l'eau dans la citerne sous le sietch. À 24, 48 et 96 seaux, une nouvelle salle s'ouvre. Reparlez au naïb pour ce que chacune offre."
+ ],
  "c02": "Le premier camp",
  "c02/alloy": [
   "Alliage d'andésite",
@@ -138,6 +150,10 @@
  "c02/brass": [
   "Laiton",
   "Débloque l'automatisation avancée."
+ ],
+ "c02/suk": [
+  "Le docteur Suk",
+  "Après une commande d'infirmerie payée, acceptez l'offre et engagez le docteur près d'un lit, pour 200 solaris. Le docteur soigne et retire les poisons. Gardez tout de même un goûte-poison sur vous."
  ],
  "c025": "La première colonie",
  "c025/camp": [
@@ -205,6 +221,10 @@
  "c04/hook": [
   "Les crochets de faiseur",
   "L'ultime épreuve fremen : chevaucher le ver."
+ ],
+ "c04/spicecoffee": [
+  "Café d'épice",
+  "Cassez à la main des buissons morts pour les baies d'akarso, fumez-les, puis mélangez à l'épice dans un bassin chauffé. Buvez-le pour la vitesse et la vue, ou servez-le à un hôte une fois par jour pour gagner son estime."
  ],
  "c045": "Le tribut de l'Empereur",
  "c045/decree": [
@@ -526,6 +546,22 @@
   "Les morts sont de l'eau",
   "Huit anneaux d'eau : chacun garde le souvenir de quelqu'un. Le désert ne rend rien, alors la tribu tient le compte."
  ],
+ "c07/paracompass": [
+  "Paracompas",
+  "Fabriquez-le avec une boussole, du cuivre, de la redstone et des fibres plastiques. Il indique une cache enfouie sur Arrakis. Placez-vous dessus à ciel ouvert et utilisez-le de nouveau."
+ ],
+ "c07/baradye": [
+  "Pistolet baradye",
+  "Fabriquez-le avec du fer, de la redstone, du cuivre et du cuir ; tenez une teinture en main gauche. Tirez sur le sable pour lever une poussière colorée : les autres lisent votre signal de loin."
+ ],
+ "c07/waterbarrier": [
+  "Une barrière d'eau",
+  "Creusez un canal fermé, remplissez-le d'eau et posez-y une pompe mécanique alimentée. Les vers s'arrêtent au bord. Fabriquez une jauge d'eau pour vérifier la boucle et trouver une brèche."
+ ],
+ "c07/shielddecoy": [
+  "Bouclier-leurre",
+  "Associez un bouclier Holtzman à un lingot de cuivre et un lingot de fer. Enterrez-le loin de votre base et éloignez-vous : un ver vient pour lui plutôt que pour vous."
+ ],
  "c08": "Camps de guerre",
  "c08/scout": [
   "Reconnaissance",
@@ -598,6 +634,10 @@
  "c11/ornithopter": [
   "L'ornithoptère",
   "Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde. Le schéma d'ornithoptère se place dans la grille de fabrication et vous reste."
+ ],
+ "c11/kulon": [
+  "Le kulon",
+  "Une fois par jour, le chef ou le contact des contrebandiers propose un kulon pour 150 solaris. Il porte vos charges et suit à la laisse. Donnez-lui un litrejon quand il ralentit."
  ],
  "cf_fremen/subtitle": "Histoire : Fremen. Vos amis peuvent aider.",
  "cf_atreides/subtitle": "Histoire : Maison Atréides. Vos amis peuvent aider.",
@@ -847,12 +887,28 @@
   "Le bouclier de Maison",
   "Fabriquez le projecteur. Collez un arbre Create en rotation contre une face et cliquez dessus : le champ arrête flèches et obus, dans les deux sens ; les lames lentes passent. Aucun lasgun ne doit le toucher. Sur le sable, son bourdonnement appelle le ver."
  ],
+ "c03/cutteray": [
+  "Découpeur laser",
+  "Fabriquez-le avec du plastacier et un mécanisme de précision ; emportez des condensateurs. Il découpe un pan de roche d'un coup. Accroupi, il lisse seulement la paroi."
+ ],
+ "c03/solido": [
+  "Projecteur solido",
+  "Fabriquez-le avec du verre, du plastacier et un mécanisme de précision. Son image de soldats attire les ennemis loin de vous, tant qu'aucun ne s'en approche trop."
+ ],
  "c045/arbiter": [
   "L'arbitre",
   "Ouvrez le comptoir de la CHOAM (/dune_choam) et appuyez sur [Arbitrage]. Prenez une affaire entre deux Maisons sur le sable libre, lisez le registre, observez le terrain, interrogez les gens, puis tranchez. Un jugement juste est payé, une fois par affaire."
  ],
+ "c045/ixdamper": [
+  "Amortisseur ixien",
+  "Fabriquez-le avec un éclat d'améthyste, des plaques de fer et un mécanisme de précision ; il lui faut un condensateur. Tant qu'il fonctionne, vos marchés avec les contrebandiers ne sont pas entendus et n'attirent aucune embuscade."
+ ],
  "c08/veteran": [
   "Un nom parmi les hommes",
   "Levez une escouade (/dune_company) et menez-la dans une bataille du front jusqu'au bout. Ce qu'un homme y fait vraiment peut lui valoir un nom. /dune_vet montre vos hommes nommés : écoutez leur histoire et décidez de leur avenir."
+ ],
+ "c08/seeker": [
+  "Remonter à l'opérateur",
+  "Une aiguille Harkonnen tombée peut être ramassée : un chercheur-tueur capturé. Utilisez-le sur Arrakis avec un goûte-poison sur vous, puis suivez la piste jusqu'à celui qui les guide."
  ]
 }
