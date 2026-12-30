@@ -686,7 +686,7 @@ hash = "4cfc783df3130157e0986f412540c2f5cec873c8e926216058fc0b9a944d0fae"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/sur_fish.json"
-hash = "e7b6245185a8b9c9d6318da59da0f70180ac9a2b7aca99bf9a24e606a371d092"
+hash = "fc3a0446391693a0ecfceae6ca22f0c9a6a4b9bbe2b06ca05035a807176795e8"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/sur_lamp.json"
@@ -702,7 +702,7 @@ hash = "e996869c254afbe4a1073699fcc1cdb2231b46f2b25b34cbc8346dd48db25093"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/sur_worm.json"
-hash = "9e6203be1d8b6fb5a16c926950ac02fe73cc6f20c6eb6708847601369eacab0f"
+hash = "0a002f8827f83f315bc70f23209d973c06abe6a4d1950df0a9dc98fb79d7e43e"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/survey_beacon.json"
@@ -22598,7 +22598,7 @@ hash = "80fe106167e6656fea644da8bd6e3d9264a20e95666064e803d0d1613da8ee53"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege.js"
-hash = "0f6b115080334e312fdd3f669ce39f6d988372293486a6f6e584949220c33994"
+hash = "83939e47d854a44bbcdb8a5aa6152240af75cc484247ae7b5550f143d7506de1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_engine.js"
