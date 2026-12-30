@@ -120,12 +120,13 @@ function rnkReport(s, p, st) {
   if (weakened) p.tell(TR('rnk.report.poison', String(weakened)).color('dark_green'))
   return true
 }
-function rnkOrder(s, p, st) {
+// by: who gave the order, when another hand carries it (dune_signet.js)
+function rnkOrder(s, p, st, by) {
   const war = warGet(s), aim = war.aim[st.h]
   if (aim === undefined || rnkRaise(aim) == aim) return false
   war.aim[st.h] = rnkRaise(aim)
   warPut(s, war)
-  s.tell(TR('rnk.ordered', p.username, rnkName(s, st), TR('faction.' + st.h)).color('gold'))
+  s.tell(TR('rnk.ordered', by || p.username, rnkName(s, st), TR('faction.' + st.h)).color('gold'))
   return true
 }
 

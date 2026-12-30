@@ -59,7 +59,12 @@ const CASES = {
     const pts = A.flmHose(zero, at(6, 1), 6)
     assert.strictEqual(pts.length, 7)
     assert(Math.abs(pts[0].x) < 1e-9 && Math.abs(pts[6].x - 6) < 1e-9 && Math.abs(pts[6].y - 1) < 1e-9)
-    assert(pts.every(p => p.y >= -0.21), 'never under the ground')
+    // the feet of the sled are 0.35 under the outlet, those of the bearer 0.9 under the hand
+    const ground = [[at(3, 0), at(0, 0.55)], [at(0, 0.35), at(3, 0.9)], [at(0, 0.35), at(8, 3.9)], [at(0, 3.35), at(8, 0.9)]]
+    ground.forEach(([a, b]) => A.flmHose(a, b, 6).forEach((p, i) => {
+      const foot = a.y - 0.35 + (b.y - 0.9 - a.y + 0.35) * i / 6
+      assert(p.y > foot, 'never under the ground')
+    }))
     assert(Math.abs(A.flmAngles(zero, at(1)).across + 90) < 1e-9)
   },
   'six jets at once': A => {

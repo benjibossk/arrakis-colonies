@@ -151,7 +151,7 @@ function sgnUse(s, p, stack) {
   // struck out before it is carried out: one order, one time
   delete reg.orders[num]
   const st = { h: rec.h, lv: rec.lv, deeds: 0, days: {} }
-  const done = rec.kind == 'guard' ? rnkSummon(s, p, st) : rec.kind == 'report' ? rnkReport(s, p, st) : rnkOrder(s, p, st)
+  const done = rec.kind == 'guard' ? rnkSummon(s, p, st) : rec.kind == 'report' ? rnkReport(s, p, st) : rnkOrder(s, p, st, rec.name)
   // an order that could do nothing stays good
   if (!done) { p.tell(TR('rnk.nothing.' + rec.kind).color('gray')); return false }
   sgnPut(s, sgnPurge(reg, sgnNow(s)))

@@ -93,6 +93,11 @@ run = A.drdStart('orders', 1, 1, 'standard', 4, null)
 run.copied = true
 A.drdAlarm(run, at)
 assert.deepStrictEqual(seconds(run, 200, true), ['help'])
+// what was won falls after a long alarm: a minute is left to win it again, not an instant defeat
+A.drdLost(run)
+assert(run.state != 'lost' && !run.copied)
+assert.deepStrictEqual(seconds(run, 59, true), [])
+assert.deepStrictEqual(seconds(run, 1, true), ['burnt'])
 // a dead man is missed after 40 s
 run = A.drdStart('orders', 1, 1, 'standard', 4, null)
 A.drdKill(run, 'back', at)

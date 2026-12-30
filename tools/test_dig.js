@@ -277,6 +277,35 @@ function play(choose) {
   c.digPick(w.server, p, 1)
   assert.strictEqual(w.state().run.pick.length, 0, 'not at a table')
   w.blocks.set(w.key(Math.floor(p.x) + 1, 72, Math.floor(p.z)), 'minecraft:smithing_table')
+  // somebody outside the team, at a table of their own far from the dig, neither joins nor touches the file
+  const zed = w.player('zed')
+  zed.x = p.x + 500; zed.z = p.z
+  w.server.players.push(zed)
+  w.blocks.set(w.key(Math.floor(zed.x) + 1, 72, Math.floor(zed.z)), 'minecraft:smithing_table')
+  const file = JSON.stringify(w.state().run)
+  ;[() => c.digPick(w.server, zed, 1), () => c.digClean(w.server, zed, cauldron), () => c.digBench(w.server, zed)].forEach((f, i) => {
+    w.said.length = 0
+    f()
+    assert.deepStrictEqual(w.said, ['tr_dig.not_yours'], 'told so, door ' + i)
+    assert.strictEqual(JSON.stringify(w.state().run), file, 'the file of others, door ' + i)
+  })
+  const kept = w.state().run.phase, live = c.digLoad(w.server), whole = live.run.objects
+  live.run.objects = { lamp: 1 }
+  w.said.length = 0
+  c.digShow(w.server, zed)
+  assert(w.said.join() == 'tr_dig.not_yours' && !live.asked, 'nor shows the piece')
+  live.run.objects = whole
+  live.run.phase = 'dig'; live.run.pieces[0].found = true
+  c.digClose(w.server, zed)
+  assert.strictEqual(c.digLoad(w.server).run.phase, 'dig', 'nor closes the dig')
+  live.run.phase = kept
+  w.server.players.splice(w.server.players.indexOf(zed), 1)
+  // the team itself may work at a table far from the dig
+  const home = p.x
+  p.x += 500
+  c.digPick(w.server, p, 1); c.digPick(w.server, p, 1)
+  assert.deepStrictEqual(w.state().run.who.indexOf('zed'), -1)
+  p.x = home
   const of = obj => d.run.pieces.filter(q => q.obj == obj).map(q => q.n)
   const lamp = of('lamp'), still = of('still')
   ;[lamp[0], lamp[1], still[0]].forEach(n => c.digPick(w.server, p, n))

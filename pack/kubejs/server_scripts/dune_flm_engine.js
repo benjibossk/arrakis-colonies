@@ -81,10 +81,11 @@ const flmHoseOk = (sled, hand) => flmDist(sled, hand) <= FLM.hose
 
 // the points of the hose, from the outlet to the hand, sagging but never under the ground
 function flmHose(a, b, parts) {
-  const out = [], floor = Math.min(a.y, b.y - 1) - 0.2, sag = Math.max(0, FLM.hose - flmDist(a, b)) / FLM.hose
+  // the outlet is 0.35 above the feet of the sled, the hand 0.9 above those of the bearer; the hose lies on the ground between the two
+  const out = [], foot = a.y - 0.35, rise = b.y - 0.9 - foot, sag = Math.max(0, FLM.hose - flmDist(a, b)) / FLM.hose
   for (let i = 0; i <= parts; i++) {
     let t = i / parts
-    out.push({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, y: Math.max(floor, a.y + (b.y - a.y) * t - 4 * t * (1 - t) * sag * 1.6) })
+    out.push({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, y: Math.max(foot + rise * t + 0.06, a.y + (b.y - a.y) * t - 4 * t * (1 - t) * sag * 1.6) })
   }
   return out
 }

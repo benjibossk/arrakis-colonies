@@ -254,5 +254,7 @@ const drdStepDone = (run, step) => step == 'words' ? drdHeard(run).length == 3 |
 // What was won is lost: back to the step that wins it
 function drdLost(run) {
   run.copied = false
+  // the alarm may be older than what the fort needs to burn everything: a minute is left to win it again
+  run.loud = Math.min(run.loud, DRD_ALERT.burn - 60)
   run.step = DRD_RAIDS[run.id].steps.map(x => x.id).indexOf(DRD_RAIDS[run.id].back)
 }

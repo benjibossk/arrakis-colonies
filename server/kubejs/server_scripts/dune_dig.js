@@ -374,6 +374,7 @@ function digRoom(s, p, id) {
 function digClean(s, p, block) {
   let data = digLoad(s), run = data.run
   if (!digLive(data) || run.phase != 'restore') { p.tell(TR('dig.not_now').color('gray')); return }
+  if (digStranger(s, run, p, 'dune:arrakis', data.site)) return
   let piece = digDirt(run)[0]
   if (!piece) { p.tell(TR('dig.clean.done').color('gray')); return }
   digJoinTeam(run, p)
@@ -387,6 +388,7 @@ function digClean(s, p, block) {
 function digBench(s, p) {
   let data = digLoad(s), run = data.run
   if (!digLive(data) || run.phase != 'restore') { p.tell(TR('dig.not_now').color('gray')); return }
+  if (digStranger(s, run, p, 'dune:arrakis', data.site)) return
   p.tell(TR('dig.bench.ask').color('gold'))
   run.pieces.filter(q => q.found && q.clean && !run.objects[q.obj]).forEach(q => {
     dvTellraw(s, p, [dvButton(run.pick.indexOf(q.n) >= 0 ? 'dig.bench.picked' : 'dig.bench.piece', 'aqua', '/dune_dig pick ' + q.n, q.n, q.layer, digLabel(q.col, q.row))])
@@ -407,6 +409,7 @@ function digNearTable(p) {
 function digPick(s, p, n) {
   let data = digLoad(s), run = data.run
   if (!digLive(data) || run.phase != 'restore') { p.tell(TR('dig.not_now').color('gray')); return }
+  if (digStranger(s, run, p, 'dune:arrakis', data.site)) return
   if (!digNearTable(p)) { p.tell(TR('dig.bench.far').color('gray')); return }
   digJoinTeam(run, p)
   let r = digPickPiece(run, n)
@@ -493,6 +496,7 @@ function digChoose(s, p, choice) {
 function digShow(s, p) {
   let data = digLoad(s), run = data.run
   if (!digLive(data) || run.phase != 'restore' || !digRestored(run).length) { p.tell(TR('dig.not_now').color('gray')); return }
+  if (digStranger(s, run, p, 'dune:arrakis', data.site)) return
   data.asked = String(p.username)
   p.tell(TR('dig.visitor', digName(s, digRestored(run)[0])).color('gold'))
   dvTellraw(s, p, [1, 2, 3].map(l => dvButton('dig.visitor.layer', 'yellow', '/dune_dig answer ' + l, l)))
@@ -555,6 +559,7 @@ function digRecover(s, p) {
 function digClose(s, p) {
   let data = digLoad(s)
   if (!digLive(data) || data.run.phase != 'dig') { p.tell(TR('dig.not_now').color('gray')); return }
+  if (digStranger(s, data.run, p, 'dune:arrakis', data.site)) return
   if (!digFinish(s, data)) p.tell(TR('dig.not_yet').color('gray'))
   digSave(s)
 }

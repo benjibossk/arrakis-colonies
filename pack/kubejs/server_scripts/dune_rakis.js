@@ -29,7 +29,8 @@ function rakisEvent(s, x, e) {
 
 function rakisEnd(s, b, tier) {
   s.tell(TR('rks.end.' + tier, String(b.civ.safe), String(b.rk.ships)).color('gold'))
-  s.tell(TR(b.rk.aboard ? 'rks.end.worm' : 'rks.other').color(b.rk.aboard ? 'green' : 'gray'))
+  // that the great worm stayed behind was said when the cradle closed
+  if (b.rk.aboard) s.tell(TR('rks.end.worm').color('green'))
 }
 
 function rakisCard(s, p) {
