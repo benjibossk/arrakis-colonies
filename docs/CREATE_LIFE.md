@@ -135,4 +135,12 @@ They work even when the works are closed. Address: the village's short name, com
 
 ## 9. Objects that deserve a model
 
-They use existing looks today: a parcel crate with the mark of each House, a dew collector for large farms, a Fremen seed box, a survey beacon for the four marks, and a Harkonnen raider's breaching tool.
+Drawn by `tools/gen_props5_relief.py`, not yet seen in game:
+
+- Parcel crate with the mark of each House (`dune:parcel_crate_<house>`, eight): furniture, nothing is kept inside. The dye in the recipe makes the House.
+- Survey beacon (`dune:survey_beacon`): furniture, and it stands five blocks high at the next mark of a flight once that ground is loaded. It goes when the mark is passed.
+- Breaching tool (`dune:breaching_tool`): in the left hand of the first raider of each wave of the defence. Players cannot make it and it does not drop.
+- Fremen seed box (`dune:seed_box`): furniture.
+- The engine of the buried harvester (`dune:harvester_engine`).
+
+The dew collector already existed (`dune:dew_collector`) and stays as it is. The recent films show none of the other things as such: the crate, beacon and tool borrow shapes from them, the use is ours.

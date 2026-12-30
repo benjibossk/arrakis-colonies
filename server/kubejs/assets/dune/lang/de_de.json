@@ -13959,5 +13959,16 @@
   "dune.sup.lost": "Kein Paket mit %1$s kam an: Diese Ablösung marschiert nicht.",
   "dune.sup.relief.fill": "Die Ablösung mit %1$s ist da und füllt die Lücken.",
   "dune.sup.relief.squad": "Die Ablösung mit %1$s ist da: ein Trupp mehr.",
-  "dune.sup.relief.care": "Die Ablösung mit %1$s ist da: Die Soldaten werden versorgt."
+  "dune.sup.relief.care": "Die Ablösung mit %1$s ist da: Die Soldaten werden versorgt.",
+  "block.dune.parcel_crate_atreides": "Paketkiste: Haus Atreides",
+  "block.dune.parcel_crate_harkonnen": "Paketkiste: Haus Harkonnen",
+  "block.dune.parcel_crate_corrino": "Paketkiste: Haus Corrino",
+  "block.dune.parcel_crate_fremen": "Paketkiste: Fremen",
+  "block.dune.parcel_crate_bene_gesserit": "Paketkiste: Bene Gesserit",
+  "block.dune.parcel_crate_contrebande": "Paketkiste: Schmuggler",
+  "block.dune.parcel_crate_guild": "Paketkiste: Raumgilde",
+  "block.dune.parcel_crate_synoche": "Paketkiste: Enfeil",
+  "block.dune.survey_beacon": "Vermessungsbake",
+  "block.dune.seed_box": "Fremen-Saatkasten",
+  "item.dune.breaching_tool": "Harkonnen-Brechwerkzeug"
 }

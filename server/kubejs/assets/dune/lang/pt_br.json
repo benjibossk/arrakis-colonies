@@ -13959,5 +13959,16 @@
   "dune.sup.lost": "Nenhum pacote com %1$s chegou: este reforço não marcha.",
   "dune.sup.relief.fill": "O reforço com %1$s chegou e ocupa os lugares vazios.",
   "dune.sup.relief.squad": "O reforço com %1$s chegou: um esquadrão a mais.",
-  "dune.sup.relief.care": "O reforço com %1$s chegou: os soldados são tratados."
+  "dune.sup.relief.care": "O reforço com %1$s chegou: os soldados são tratados.",
+  "block.dune.parcel_crate_atreides": "Caixa de pacotes: Casa Atreides",
+  "block.dune.parcel_crate_harkonnen": "Caixa de pacotes: Casa Harkonnen",
+  "block.dune.parcel_crate_corrino": "Caixa de pacotes: Casa Corrino",
+  "block.dune.parcel_crate_fremen": "Caixa de pacotes: Fremen",
+  "block.dune.parcel_crate_bene_gesserit": "Caixa de pacotes: Bene Gesserit",
+  "block.dune.parcel_crate_contrebande": "Caixa de pacotes: Contrabandistas",
+  "block.dune.parcel_crate_guild": "Caixa de pacotes: Guilda Espacial",
+  "block.dune.parcel_crate_synoche": "Caixa de pacotes: Enfeil",
+  "block.dune.survey_beacon": "Baliza de levantamento",
+  "block.dune.seed_box": "Caixa de sementes Fremen",
+  "item.dune.breaching_tool": "Ferramenta de brecha Harkonnen"
 }

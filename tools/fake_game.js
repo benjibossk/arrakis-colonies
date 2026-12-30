@@ -133,6 +133,8 @@ function boot(w, files, names, extra) {
     if (m) { const p = w.players.find(q => q.username == m[1]); p.items[m[2]] = (p.items[m[2]] || 0) + Number(m[3]); return }
     m = /^summon (\S+) (\S+) (\S+) (\S+) ?(.*)$/.exec(cmd)
     if (m) { if (w.loaded(+m[2], +m[4])) summon(m[1], +m[2], +m[3], +m[4], m[5]); else w.bad.push('unloaded: ' + cmd.slice(0, 80)); return }
+    m = /^kill @e\[type=[\w:]+,tag=(\w+)\]$/.exec(cmd)
+    if (m) { w.entities.filter(e => e.tags.contains(m[1])).forEach(e => { e.alive = false }); w.entities = w.entities.filter(e => !e.tags.contains(m[1])); return }
     m = /^setblock (\S+) (\S+) (\S+) ([^\s[{]+)\S*(?:.*?)( keep)?$/.exec(cmd)
     if (!m) return
     const k = key(m[1], m[2], m[3])

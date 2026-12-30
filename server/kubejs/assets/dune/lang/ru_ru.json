@@ -13959,5 +13959,16 @@
   "dune.sup.lost": "Посылка (%1$s) не пришла: эта смена не выступит.",
   "dune.sup.relief.fill": "Смена (%1$s) прибыла и занимает пустые места.",
   "dune.sup.relief.squad": "Смена (%1$s) прибыла: ещё один отряд.",
-  "dune.sup.relief.care": "Смена (%1$s) прибыла: солдат лечат."
+  "dune.sup.relief.care": "Смена (%1$s) прибыла: солдат лечат.",
+  "block.dune.parcel_crate_atreides": "Ящик для посылок: Дом Атрейдесов",
+  "block.dune.parcel_crate_harkonnen": "Ящик для посылок: Дом Харконненов",
+  "block.dune.parcel_crate_corrino": "Ящик для посылок: Дом Коррино",
+  "block.dune.parcel_crate_fremen": "Ящик для посылок: Фремены",
+  "block.dune.parcel_crate_bene_gesserit": "Ящик для посылок: Бене Гессерит",
+  "block.dune.parcel_crate_contrebande": "Ящик для посылок: Контрабандисты",
+  "block.dune.parcel_crate_guild": "Ящик для посылок: Космическая Гильдия",
+  "block.dune.parcel_crate_synoche": "Ящик для посылок: Энфейл",
+  "block.dune.survey_beacon": "Маяк разведки",
+  "block.dune.seed_box": "Фрименский ящик для семян",
+  "item.dune.breaching_tool": "Пробойник Харконненов"
 }

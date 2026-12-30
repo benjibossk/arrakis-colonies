@@ -13959,5 +13959,16 @@
   "dune.sup.lost": "Aucun colis avec %1$s n'est venu : cette relève ne marche pas.",
   "dune.sup.relief.fill": "La relève avec %1$s est là et comble les places vides.",
   "dune.sup.relief.squad": "La relève avec %1$s est là : une escouade de plus.",
-  "dune.sup.relief.care": "La relève avec %1$s est là : les soldats sont soignés."
+  "dune.sup.relief.care": "La relève avec %1$s est là : les soldats sont soignés.",
+  "block.dune.parcel_crate_atreides": "Caisse de colis : Maison Atréides",
+  "block.dune.parcel_crate_harkonnen": "Caisse de colis : Maison Harkonnen",
+  "block.dune.parcel_crate_corrino": "Caisse de colis : Maison Corrino",
+  "block.dune.parcel_crate_fremen": "Caisse de colis : Fremen",
+  "block.dune.parcel_crate_bene_gesserit": "Caisse de colis : Bene Gesserit",
+  "block.dune.parcel_crate_contrebande": "Caisse de colis : Contrebandiers",
+  "block.dune.parcel_crate_guild": "Caisse de colis : Guilde spatiale",
+  "block.dune.parcel_crate_synoche": "Caisse de colis : Enfeil",
+  "block.dune.survey_beacon": "Balise de relevé",
+  "block.dune.seed_box": "Boîte à graines fremen",
+  "item.dune.breaching_tool": "Outil de brèche harkonnen"
 }

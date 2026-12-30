@@ -491,8 +491,8 @@ def render(p, rotation, S, scale=None, shift=None, bg=(122, 112, 98)):
         z = P[0][2] + u * (P[1][2] - P[0][2]) + v * (P[2][2] - P[0][2])
         sl = (slice(y0, y1), slice(x0, x1))
         ok = (u >= 0) & (u < 1) & (v >= 0) & (v < 1) & (z > zb[sl])
-        tx = np.clip((uv[0] + u * (uv[2] - uv[0])).astype(int), 0, TILE - 1)
-        ty = np.clip((uv[1] + v * (uv[3] - uv[1])).astype(int), 0, TILE - 1)
+        tx = np.clip(((uv[0] + u * (uv[2] - uv[0])) * len(tex) / TILE).astype(int), 0, len(tex) - 1)
+        ty = np.clip(((uv[1] + v * (uv[3] - uv[1])) * len(tex) / TILE).astype(int), 0, len(tex) - 1)
         col = tex[ty, tx]
         al = col[..., 3:][ok] / 255
         img[sl][ok] = np.clip(col[..., :3][ok] * lum, 0, 255) * al + img[sl][ok] * (1 - al)

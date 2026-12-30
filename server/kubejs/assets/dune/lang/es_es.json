@@ -13959,5 +13959,16 @@
   "dune.sup.lost": "No llegó ningún paquete con %1$s: este relevo no marcha.",
   "dune.sup.relief.fill": "El relevo con %1$s ha llegado y cubre los huecos.",
   "dune.sup.relief.squad": "El relevo con %1$s ha llegado: una escuadra más.",
-  "dune.sup.relief.care": "El relevo con %1$s ha llegado: curan a los soldados."
+  "dune.sup.relief.care": "El relevo con %1$s ha llegado: curan a los soldados.",
+  "block.dune.parcel_crate_atreides": "Caja de paquetes: Casa Atreides",
+  "block.dune.parcel_crate_harkonnen": "Caja de paquetes: Casa Harkonnen",
+  "block.dune.parcel_crate_corrino": "Caja de paquetes: Casa Corrino",
+  "block.dune.parcel_crate_fremen": "Caja de paquetes: Fremen",
+  "block.dune.parcel_crate_bene_gesserit": "Caja de paquetes: Bene Gesserit",
+  "block.dune.parcel_crate_contrebande": "Caja de paquetes: Contrabandistas",
+  "block.dune.parcel_crate_guild": "Caja de paquetes: Cofradía Espacial",
+  "block.dune.parcel_crate_synoche": "Caja de paquetes: Enfeil",
+  "block.dune.survey_beacon": "Baliza de reconocimiento",
+  "block.dune.seed_box": "Caja de semillas fremen",
+  "item.dune.breaching_tool": "Herramienta de brecha Harkonnen"
 }

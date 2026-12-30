@@ -13959,5 +13959,16 @@
   "dune.sup.lost": "Nie dotarła żadna paczka (%1$s): ta zmiana nie wyruszy.",
   "dune.sup.relief.fill": "Zmiana (%1$s) dotarła i zajmuje puste miejsca.",
   "dune.sup.relief.squad": "Zmiana (%1$s) dotarła: jeden oddział więcej.",
-  "dune.sup.relief.care": "Zmiana (%1$s) dotarła: żołnierze są opatrzeni."
+  "dune.sup.relief.care": "Zmiana (%1$s) dotarła: żołnierze są opatrzeni.",
+  "block.dune.parcel_crate_atreides": "Skrzynia na paczki: Ród Atreidów",
+  "block.dune.parcel_crate_harkonnen": "Skrzynia na paczki: Ród Harkonnenów",
+  "block.dune.parcel_crate_corrino": "Skrzynia na paczki: Ród Corrino",
+  "block.dune.parcel_crate_fremen": "Skrzynia na paczki: Fremeni",
+  "block.dune.parcel_crate_bene_gesserit": "Skrzynia na paczki: Bene Gesserit",
+  "block.dune.parcel_crate_contrebande": "Skrzynia na paczki: Przemytnicy",
+  "block.dune.parcel_crate_guild": "Skrzynia na paczki: Gildia Kosmiczna",
+  "block.dune.parcel_crate_synoche": "Skrzynia na paczki: Enfeil",
+  "block.dune.survey_beacon": "Znacznik pomiarowy",
+  "block.dune.seed_box": "Fremeńska skrzynka na nasiona",
+  "item.dune.breaching_tool": "Harkonneńskie narzędzie wyłomowe"
 }

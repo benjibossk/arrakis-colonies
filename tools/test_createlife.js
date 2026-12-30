@@ -192,15 +192,23 @@ function play(defect) {
   ;['soil', 'rations', 'wing'].forEach(k => g.clSkip(s, p, k))
   p.told.length = 0; g.clFlight(s, p)
   assert(told(p, 'fly.start'))
-  const marks = plain(book(p).fly.marks)
+  const marks = plain(book(p).fly.marks), stands = m => tagged(w, 'cl_beacon').filter(b => b.alive && Math.hypot(b.x - m[0], b.z - m[1]) < 2).length
+  seconds(w, api, 2); assert.strictEqual(tagged(w, 'cl_beacon').length, 0, 'a beacon on ground that is not loaded')
+  p.x = marks[0][0] - 40; p.z = marks[0][1]; seconds(w, api, 2)
+  assert(tagged(w, 'cl_beacon').length === 1 && stands(marks[0]) === 1 && /dune:survey_beacon/.test(tagged(w, 'cl_beacon')[0].summoned), 'one beacon at the mark ahead')
   p.x = marks[0][0]; p.z = marks[0][1]; seconds(w, api, 2)
   assert.strictEqual(book(p).fly.at, 0, 'a walker takes a mark')
   p.wing = true; seconds(w, api, 1); p.wing = false
   assert.strictEqual(book(p).fly.at, 1)
+  seconds(w, api, 1); assert(!stands(marks[0]), 'the beacon stays at a mark that is passed')
+  p.x = marks[1][0] - 40; p.z = marks[1][1]; seconds(w, api, 1)
+  assert(tagged(w, 'cl_beacon').length === 1 && stands(marks[1]) === 1, 'the beacon does not move to the next mark')
   load(restart(w, FILES, CALLS, MORE()))
   w.players.forEach(x => { x.server = s })
   marks.slice(1).forEach(m => { p.x = m[0]; p.z = m[1]; p.y = GROUND + 30; seconds(w, api, 2) })
   p.y = GROUND
+  seconds(w, api, 1)
+  assert.strictEqual(tagged(w, 'cl_beacon').length, 0, 'a beacon is left behind')
   assert(told(p, 'finished') && p.items['minecraft:amethyst_shard'] == 4 && !book(p).fly, 'the flight is lost at a restart')
 
   // the defence
@@ -213,9 +221,11 @@ function play(defect) {
   towns = [[50, 0]]; g.clHold(s, p); assert(told(p, 'no.town'), 'a fight inside a colony'); towns = []
   g.clHold(s, p); assert(told(p, 'hold.start'))
   g.clHold(s, p); assert(told(p, 'no.busy'))
+  const armed = () => tagged(w, 'cl_raider').filter(e => /breaching_tool/.test(e.summoned)).length
   const raiders = () => tagged(w, 'cl_raider')
   seconds(w, api, 15); assert.strictEqual(raiders().length, 0)
   seconds(w, api, 8); assert.strictEqual(raiders().length, 5, 'two players, first wave')
+  assert.strictEqual(armed(), 1, 'one raider of the wave holds the breaching tool')
   raiders().forEach(en => kill(w, api, en)); seconds(w, api, 3)
   assert.strictEqual(raiders().length, 6)
   // a raider saved with the world does not come back after a restart
@@ -263,6 +273,8 @@ const RULE_DEFECTS = {
   'walking counts as flying': 'CL.high = 0'
 }
 const GAME_DEFECTS = {
+  'no beacon': 'clBeacon = () => {}',
+  'beacons are never removed': 'clBeacon = (old => (s, u, f) => { if (f) old(s, u, f) })(clBeacon)',
   'open from the start': `clLoad = (old => s => Object.assign(old(s), { open: true }))(clLoad)`,
   'the friend gets nothing': 'CL.share = -1',
   'raiders are not counted': 'clRaidersOf = () => []',

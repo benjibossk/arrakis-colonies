@@ -13959,5 +13959,16 @@
   "dune.sup.lost": "%1$sの小包が届かず、この交代部隊は出発しない。",
   "dune.sup.relief.fill": "交代部隊(%1$s)が到着し、欠員を埋めた。",
   "dune.sup.relief.squad": "交代部隊(%1$s)が到着した。分隊が一つ増えた。",
-  "dune.sup.relief.care": "交代部隊(%1$s)が到着し、兵士を手当てした。"
+  "dune.sup.relief.care": "交代部隊(%1$s)が到着し、兵士を手当てした。",
+  "block.dune.parcel_crate_atreides": "荷箱（アトレイデス家）",
+  "block.dune.parcel_crate_harkonnen": "荷箱（ハルコンネン家）",
+  "block.dune.parcel_crate_corrino": "荷箱（コリノ家）",
+  "block.dune.parcel_crate_fremen": "荷箱（フレメン）",
+  "block.dune.parcel_crate_bene_gesserit": "荷箱（ベネ・ゲセリット）",
+  "block.dune.parcel_crate_contrebande": "荷箱（密輸業者）",
+  "block.dune.parcel_crate_guild": "荷箱（宇宙ギルド）",
+  "block.dune.parcel_crate_synoche": "荷箱（エンフェイル）",
+  "block.dune.survey_beacon": "測量ビーコン",
+  "block.dune.seed_box": "フレメンの種箱",
+  "item.dune.breaching_tool": "ハルコンネンの破城具"
 }
