@@ -216,6 +216,20 @@ def run_all(commands):
     return errors
 
 
+# The slow tests start first, so that none is left alone at the end. The stories are cut in parts, together the whole test
+STORY_PARTS = 4
+SLOW = ['test_story.js', 'test_siege.js']
+
+
+def node_tests():
+    names = sorted(t.name for t in pathlib.Path(ROOT, 'tools').glob('test_*.js'))
+    out = []
+    for name in sorted(names, key=lambda n: SLOW.index(n) if n in SLOW else len(SLOW)):
+        parts = ['%d/%d' % (i + 1, STORY_PARTS) for i in range(STORY_PARTS)] if name == 'test_story.js' else [None]
+        out += [['node', 'tools/' + name] + ([part] if part else []) for part in parts]
+    return out
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
     errors = []
@@ -228,7 +242,7 @@ def main():
         [sys.executable, 'tools/sync_pack_kubejs.py', '--check'],
         [sys.executable, 'tools/build_quests.py', '--check'],
         [sys.executable, 'tools/build_house_skills.py', '--check'],
-    ] + [['node', 'tools/' + t.name] for t in sorted(pathlib.Path(ROOT, 'tools').glob('test_*.js'))])
+    ] + node_tests())
     errors += check_json()
     errors += check_pack_index()
     errors += check_web_server()

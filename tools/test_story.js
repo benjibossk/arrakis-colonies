@@ -9,6 +9,7 @@ const lang = read(path.join(kube, 'assets', 'dune', 'lang', 'en_us.json'))
 const stories = fs.readdirSync(scripts).filter(f => /^dune_story_.*\.js$/.test(f)).sort()
 const voyages = src('dune_voyages.js'), planets = voyages.slice(voyages.indexOf('const DV_PLANETS = {'), voyages.indexOf('\n}', voyages.indexOf('const DV_PLANETS = {')) + 2)
 
+let compiled = null
 // ---------- the false world: it outlives a restart, the scripts do not ----------
 function newWorld(find) {
   const w = { now: 1e12, blocks: {}, mobs: [], players: [], saved: {}, unloaded: false, find, deeds: [], missing: {}, paid: 0, cmds: 0, asked: {} }
@@ -90,9 +91,10 @@ function boot(w) {
     eraDeed: (_, d) => w.deeds.push(d), eraShows: () => true,
     BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { spawned: hook('spawned'), death: hook('death'), beforeHurt: hook('hurt') }, PlayerEvents: { loggedIn: hook('login') },
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
-  vm.createContext(box)
-  vm.runInContext(planets + '\n' + ['dune_facing.js', 'dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js', 'dune_ops_acts6.js', 'dune_ops_acts7.js']).map(src).join('\n') +
-    '\nthis.X = { opsLantern, opsClear, opsGuards, m10Spares, m10Road, M10_WAIT, M10_RAID, M10_AGAIN, M10_LINES, M10_MEN, M10_BREATH, M10_EXPOSED, M10_DOME, M10_QUICK, M10_WORK, M10_LULL, M10_WARN, M10_GUST, M10_WRONG, M10_STAKES, M10_SPOTS, M10_CELL, m10State, m10Point, m10LineAt, m10Post, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Inside, m10Shields, m10Refused, m10Doming, m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Ready, m10Upwind, m10Cells, m10Map, m10Side, m10Survey, m10Stake, m10Fits, m10SendCmd, m10StakeCmd, M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
+  // read and compiled once: a world is begun some thousands of times
+  if (!compiled) compiled = new Function(...Object.keys(box), planets + '\n' + ['dune_facing.js', 'dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js', 'dune_ops_acts6.js', 'dune_ops_acts7.js']).map(src).join('\n') +
+    '\nthis.X = { opsLantern, opsClear, opsGuards, m10Spares, m10Road, M10_WAIT, M10_RAID, M10_AGAIN, M10_LINES, M10_MEN, M10_BREATH, M10_EXPOSED, M10_DOME, M10_QUICK, M10_WORK, M10_LULL, M10_WARN, M10_GUST, M10_WRONG, M10_STAKES, M10_SPOTS, M10_CELL, m10State, m10Point, m10LineAt, m10Post, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Inside, m10Shields, m10Refused, m10Doming, m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Ready, m10Upwind, m10Cells, m10Map, m10Side, m10Survey, m10Stake, m10Fits, m10SendCmd, m10StakeCmd, M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }')
+  compiled.apply(box, Object.keys(box).map(k => box[k]))
   // those saved in the world come in again: a soldier of a mission of before the restart is refused
   w.mobs.slice().forEach(m => on.spawned.filter(h => h.type == 'dune_creatures:' + m.type).forEach(h => h.fn({ entity: m, cancel: () => m.discard() })))
   assert(!w.mobs.some(m => m.tags.indexOf('dop') >= 0), 'a soldier of before the restart is still there')
@@ -573,6 +575,11 @@ function clean(g, name) {
 const X = boot(newWorld(false)).X
 const ways = []
 Object.keys(X.OPS).forEach(id => Object.keys(X.OPS[id].ways).forEach(way => ways.push([id, way])))
+// node tools/test_story.js 2/4: the second of four parts, which run side by side (tools/ci_checks.py). Each plays its own ways,
+// the first also does all the rest. Without an argument: everything
+const [PART, PARTS] = (process.argv[2] || '1/1').split('/').map(Number)
+assert(PART >= 1 && PART <= PARTS, 'part ' + process.argv[2])
+const mine = ways.filter((w, i) => i % PARTS == PART - 1)
 const missing = {}, asked = {}
 // a mark that falls on the lantern of another step stands above it, and the lantern is left alone
 {
@@ -583,14 +590,14 @@ const missing = {}, asked = {}
   assert.strictEqual(g.w.blocks[g.w.key(at.dim, 2, 68, 2)], 'minecraft:lantern')
 }
 // the road of an escort or a load is never a few steps long, wherever the dice fall
-ways.forEach(([id, way]) => X.OPS[id].ways[way].filter(step => step.from && X.OPS_PLACES[step.from] && X.OPS_PLACES[step.place]).forEach(step => {
+mine.forEach(([id, way]) => X.OPS[id].ways[way].filter(step => step.from && X.OPS_PLACES[step.from] && X.OPS_PLACES[step.place]).forEach(step => {
   if (X.OPS_PLACES[step.place].from == step.from || X.OPS_PLACES[step.from].from == step.place) return
   for (let i = 0; i < 40; i++) {
     const at = begin(id, way, false)[0].run().places, a = at[step.from], b = at[step.place]
     assert(a.dim != b.dim || Math.hypot(a.x - b.x, a.z - b.z) >= 90, id + '/' + way + '/' + step.id + ': ' + step.from + ' and ' + step.place + ' side by side')
   }
 }))
-ways.forEach(([id, way]) => [false, true].forEach(find => {
+mine.forEach(([id, way]) => [false, true].forEach(find => {
   const name = id + '/' + way
   // won by playing it
   let [g, p] = begin(id, way, find), turns = 0
@@ -662,7 +669,7 @@ assert.deepStrictEqual(missing, {}, 'texts')
 }
 
 // losing: a held place left empty, a limit passed, angry men killed
-ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
+mine.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
   if (['hold', 'calm', 'guard', 'judge', 'tail', 'lure', 'terms', 'posts', 'spy', 'cross', 'bout', 'course', 'chase', 'ambush', 'press', 'gale', 'survey'].indexOf(step.kind) < 0 && !step.limit) return
   const [g, p] = begin(id, way, false)
   for (let i = 0; i < n; i++) play(g, p, g.run())
@@ -774,13 +781,14 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
 const dist = (a, b) => a.dim == b.dim ? Math.hypot(a.x - b.x, a.z - b.z) : 0
 // a load is carried on foot and a limit runs from the step before: both ends stay within reach, wherever the sites are
 ways.forEach(([id, way]) => [false, true].forEach(find => {
-  const run = begin(id, way, find)[0].run()
+  const [g] = begin(id, way, find), run = g.run()
+  Object.assign(asked, g.w.asked)
   X.OPS[id].ways[way].forEach((step, n, all) => {
     const from = ['carry', 'trail', 'drive'].indexOf(step.kind) >= 0 ? step.from : step.limit && n ? all[n - 1].place : null
     if (from) assert(dist(run.places[from], run.places[step.place]) <= 600, `${id}/${way}/${step.id}: ${Math.round(dist(run.places[from], run.places[step.place]))} blocks to go`)
   })
 }))
-ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
+mine.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
   const name = `${id}/${way}/${step.id}`
   const upTo = () => { const [g, p] = begin(id, way, false); for (let i = 0; i < n; i++) play(g, p, g.run()); return [g, p] }
   if (step.caches) {
@@ -1013,6 +1021,10 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     assert(g.run() && g.run().step == n + 1 || !g.run() && JSON.parse(g.w.saved.dune_ops_history)[0].won, name + ': lost without a player to blame')
   }
 }))
+if (PART > 1) {
+  console.log(`stories, part ${PART} of ${PARTS}: ${mine.length} ways played, cut and lost`)
+  process.exit(0)
+}
 // a mission with soldiers to fight sends them at the players
 ways.forEach(([id, way]) => { if (X.OPS[id].ways[way].some(s => s.kind == 'clear')) assert(X.OPS[id].hunt, id + ': its enemies only answer blows') })
 // killing Fremen costs reputation, but for the enemies of a mission
