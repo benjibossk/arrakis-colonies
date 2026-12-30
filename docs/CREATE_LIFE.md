@@ -81,10 +81,12 @@ The books give the frame. Pardot Kynes planted in an order: poverty grass, then 
 | The wing and the survey, **built** | Make a glider wing, fly past four marks | The glider stays: the fastest way off a cliff | Medium | same | 0.6 to 1.5 |
 | Sensors, **built** | Grow crystals, make optical sensors | They stop doors, lifts and airships by themselves | Medium | same | 0.5 to 1 |
 | Rails, **built** | Automate tracks and casings | First stock for a real line | Medium | same | 0.5 to 1.25 |
-| The rock line, **idea** | A train between two rock shelves; the order is a cargo that no person could carry | Each colony is another line, and worms cannot reach rock | Hard | short line / a whole one | 2 to 5, once per line |
+| The rock line, **built** | A train between two rock shelves; the order is a cargo that no person could carry | Each colony is another line, and worms cannot reach rock | Hard | short line / a whole one | 2 to 5, once per line |
 | Lost botanical stations, **exists in part** (network) | Find a station, repair its pump and its fan with your parts | Each holds another seed or plan | Medium | | 0.5 each, the first time |
 | Buried machines, **idea** | Drill out the wreck of an old harvester with an auger between two worms | An engine part that has no recipe | Hard | hard alone / one watches the sand | 0.5 each, the first time |
 | Airship freight, **idea** | Dock at a sietch in the deep desert with the docking connector | The only way to supply it | Hard | small ship / crew | 1 to 3 |
+
+**The rock line** (`/dune_rockline`, closed until an operator types `/dune_rockline on`). The player builds a real line and names its two stations. Both must stand on the rock of the Shield Wall or of the polar cap, at least 160 blocks apart, with open sand on a third of the way. The smugglers ask for 2,560 of one raw good (cobblestone, red sand, gravel, andesite, in turn), one order a game day at most. Only what stood on the train at the departure counts, and only the order leaves the train at the arrival. On every second delivery, once a day at most, raiders come, but only if a player of the line is near the arrival, away from colonies and not in peaceful. They hold the cargo, not the train: a lost raid (3 minutes, or nobody left) costs a quarter of that cargo. No solaris: three presents, given once, after 3, 7 and 14 orders.
 
 ## 5. Combat
 
