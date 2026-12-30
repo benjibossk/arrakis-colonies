@@ -1,11 +1,13 @@
-"""Landing copies of three structures: same blocks, without the markers that bring guards or villagers.
+"""Landing copy of a structure: same blocks, without the markers that bring guards or villagers.
 A House site is a home for players of any House, so nobody may be posted there (dune_landing.js).
 Run again after changing the originals. Usage: python tools/gen_landing.py [--check]"""
 import gzip, os, sys
 import nbtrw
 
 DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'server/kubejs/data/dune/structure')
-COPIES = {'harkonnen_bunker': 'landing_harkonnen', 'sietch': 'landing_fremen', 'ecological_station': 'landing_bene_gesserit'}
+# landing_harkonnen (15x15) and landing_fremen (27x27) keep the first, small sietch and bunker: the originals have grown
+# since, and dune_landing.js clears the ground for these sizes.
+COPIES = {'ecological_station': 'landing_bene_gesserit'}
 
 
 def load(path):

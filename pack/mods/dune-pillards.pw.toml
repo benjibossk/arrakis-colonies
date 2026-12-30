@@ -1,13 +1,13 @@
 name = "Dune - House Outfits and Shields"
-filename = "dune-pillards-1.0.5.jar"
+filename = "dune-pillards-1.0.6.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "c253b0f6919dfbe891d177dea8352c07e2184f52"
+hash = "c63d0da6ddd1e0ae9d34e23bca1d427479c03ff2"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10724869
+file-id = 10726729
 project-id = 1899756

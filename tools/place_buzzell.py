@@ -433,6 +433,7 @@ def data_js(v, dry):
 if __name__ == '__main__':
     random.seed(1)
     v = build()
+    structlib.tight_windows(v.b, {PANE: MC + 'glass'})
     reachable(v)
     dry = spots(v)
     structlib.OUT = 'server/kubejs/data/dune/structure'

@@ -1,6 +1,7 @@
 import json, os, sys, random
 from nbtlib import File, Compound, List, Int, String, Double, Float
 from chest_lids import lids
+from panes import loose_panes, tight_windows
 OUT = '.'
 class T:
     def __init__(s): s.b = {}; s.ent = []; s.nbt = {}
