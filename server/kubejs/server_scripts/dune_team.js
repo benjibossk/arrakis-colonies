@@ -62,7 +62,7 @@ ServerEvents.tick(e => {
 const TEAM_TAKES = /^\/?(minecolonies|mc)\s+colony\s+(setowner|setabandoned)(\s|$)/i
 function teamMayTake(ctx, p) {
   try {
-    const c = Java.loadClass('com.minecolonies.core.commands.arguments.ColonyIdArgument').tryGetColony(ctx, 'colonyID', false)
+    let c = Java.loadClass('com.minecolonies.core.commands.arguments.ColonyIdArgument').tryGetColony(ctx, 'colonyID', false)
     return c != null && String(c.getPermissions().getOwner()) == String(p.uuid)
   } catch (x) { return false }   // no colony to read: refused
 }
