@@ -9,5 +9,13 @@ Dune - Sandworms (dune_worms), a modified fork of Desert Behemoths: Sandworms!
   https://github.com/benjibossk/arrakis-colonies/tree/main/mods-src/dune-worms
   The original authors neither made nor support this version.
 
+Unmodified mods, downloaded from their own pages:
+  Trade Post for MineColonies, by Ayar and Alysar, GPL-3.0
+    https://www.curseforge.com/minecraft/mc-mods/mc-trade-post
+  Chronicle Caravans, by Loup0007A, MIT
+    https://github.com/Loup0007A/chronicle-caravans
+  Create: Rock & Stone, LGPL-3.0
+    https://modrinth.com/mod/wy2arhik
+
 All other mods belong to their authors and keep their own licences.
 Dune names and settings belong to their owners. Unofficial fan project.
