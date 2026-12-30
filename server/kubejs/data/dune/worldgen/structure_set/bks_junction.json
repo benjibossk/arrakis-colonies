@@ -19,7 +19,20 @@
    "radius": 32,
    "max_rise": 6,
    "min_y": 32,
-   "footprint": { "width": 61, "depth": 66, "x1": 4, "z1": 5, "x2": 56, "z2": 60 }
+   "footprint": {
+    "width": 61,
+    "depth": 66,
+    "x1": 4,
+    "z1": 5,
+    "x2": 56,
+    "z2": 60
+   }
+  },
+  "apart": {
+   "area": [0, 0, 60, 65],
+   "from": [
+    { "set": "dune:kaitain_sites", "chunks": 1, "box": [0, 0, 88, 89] }
+   ]
   }
  }
 }

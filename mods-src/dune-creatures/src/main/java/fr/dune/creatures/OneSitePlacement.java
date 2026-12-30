@@ -3,8 +3,10 @@ package fr.dune.creatures;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.QuartPos;
@@ -39,21 +41,25 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
             Codec.intRange(1, 1023).fieldOf("distance").forGetter(p -> p.distance),
             Codec.intRange(0, Integer.MAX_VALUE).fieldOf("salt").forGetter(p -> p.saltValue),
             ClearOfPlacement.Zone.CODEC.listOf().optionalFieldOf("clear_of", List.of()).forGetter(p -> p.clearOf),
-            ClearOfPlacement.Ground.CODEC.optionalFieldOf("ground").forGetter(p -> p.ground)).apply(i, OneSitePlacement::new));
+            ClearOfPlacement.Ground.CODEC.optionalFieldOf("ground").forGetter(p -> p.ground),
+            ClearOfPlacement.Apart.CODEC.optionalFieldOf("apart").forGetter(p -> p.apart)).apply(i, OneSitePlacement::new));
 
     private final int distance;
     private final int saltValue;
     private final List<ClearOfPlacement.Zone> clearOf;
     private final Optional<ClearOfPlacement.Ground> ground;
+    private final Optional<ClearOfPlacement.Apart> apart;
     private volatile ChunkPos site = NOWHERE;
     private long seed;
 
-    public OneSitePlacement(int distance, int salt, List<ClearOfPlacement.Zone> clearOf, Optional<ClearOfPlacement.Ground> ground) {
+    public OneSitePlacement(int distance, int salt, List<ClearOfPlacement.Zone> clearOf, Optional<ClearOfPlacement.Ground> ground,
+            Optional<ClearOfPlacement.Apart> apart) {
         super(Vec3i.ZERO, FrequencyReductionMethod.DEFAULT, 1.0F, salt, Optional.empty(), 8, 0, RandomSpreadType.LINEAR);
         this.distance = distance;
         this.saltValue = salt;
         this.clearOf = clearOf;
         this.ground = ground;
+        this.apart = apart;
     }
 
     /** Every cell answers with the one site: /locate finds it at once, and no other chunk is ever a candidate. */
@@ -68,12 +74,8 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
         if (site != NOWHERE && seed == levelSeed) {
             return;
         }
-        // a place this one stays clear of must stand first (never let two avoid each other)
-        for (ClearOfPlacement.Zone zone : clearOf) {
-            if (zone.set().value().placement() instanceof OneSitePlacement other) {
-                other.settle(level, zone.set().value());
-            }
-        }
+        // the places this one stays clear of must stand first (never let two avoid each other)
+        settleAsked(level, ClearOfPlacement.asked(clearOf, apart), new HashSet<>());
         // same angle and length as the vanilla rings, drawn from the world seed: the places stay lined up with them
         RandomSource random = RandomSource.create();
         random.setSeed(levelSeed);
@@ -110,10 +112,27 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
             }
             if (best != null) {
                 take(levelSeed, best, set, "level ground");
+                ClearOfPlacement.forget(state);
                 return;
             }
         }
         take(levelSeed, rough != null ? rough : new ChunkPos(aimX, aimZ), set, rough != null ? "uneven ground" : "NO BIOME IN REACH, will not be built");
+        ClearOfPlacement.forget(state);
+    }
+
+    /** The single places among these sets, and those that the scattered sets among them ask in turn: their answers depend on them. */
+    private static void settleAsked(ServerLevel level, List<ClearOfPlacement.Zone> zones, Set<StructureSet> seen) {
+        for (ClearOfPlacement.Zone zone : zones) {
+            StructureSet set = zone.set().value();
+            if (!seen.add(set)) {
+                continue;
+            }
+            if (set.placement() instanceof OneSitePlacement other) {
+                other.settle(level, set);
+            } else if (set.placement() instanceof ClearOfPlacement other) {
+                settleAsked(level, other.asked(), seen);
+            }
+        }
     }
 
     private void take(long levelSeed, ChunkPos found, StructureSet set, String how) {
@@ -156,7 +175,7 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
                 return false;
             }
         }
-        return true;
+        return apart.isEmpty() || apart.get().holds(state, x, z);
     }
 
     @Override

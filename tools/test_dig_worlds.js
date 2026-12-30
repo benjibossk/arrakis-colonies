@@ -347,6 +347,12 @@ function suite(src, rounds) {
   h.said.length = 0
   k.dgwRecover(h.server, p)
   assert(p.items['minecraft:brush'] == 1 && h.said.some(t => t.key.indexOf('dune.dgw.clue.') == 0), 'brush and clues again')
+  // somebody elsewhere neither enters the file nor closes it while its team is here
+  const seen = run(h).phase
+  run(h).phase = 'choose'
+  k.dgwRecover(h.server, stranger); k.dgwChoose(h.server, stranger, 'sell')
+  assert(run(h).phase == 'choose' && run(h).who.indexOf('zed') < 0 && h.heard('tr_dig.not_yours'), 'the file of others')
+  run(h).phase = seen
   // a seat changed behind the script's back is drawn again
   h.level(DIMS.kaitain).blocks.set([b.o.x, b.o.y + 1, b.o.z + 2].join(), 'minecraft:air')
   k.dgwRecover(h.server, p)
@@ -560,6 +566,9 @@ function rivals(src) {
   data.site = { x: 400, z: 400, base: 70 }
   c.dgrLoad(g.server).cur = null
   c.dgrLoad(g.server).cut['a:station:400:400'] = 1
+  const thief = g.player('thief', 'dune:arrakis'); thief.x = 4000; thief.z = 4000
+  c.digChoose(g.server, thief, 'sell'); c.digRecover(g.server, thief)
+  assert(data.run.phase == 'choose' && data.run.who.indexOf('thief') < 0 && !thief.items['dune:solari'], 'nobody sells the dig of others from afar')
   c.digChoose(g.server, p, 'sell')
   assert.strictEqual(p.items['dune:solari'], Math.floor(gross / 2), 'halved on Arrakis too')
 }

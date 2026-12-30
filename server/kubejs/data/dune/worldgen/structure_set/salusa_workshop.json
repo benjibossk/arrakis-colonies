@@ -27,6 +27,12 @@
     "x2": 24,
     "z2": 17
    }
+  },
+  "apart": {
+   "area": [0, 0, 24, 17],
+   "from": [
+    { "set": "dune:salusa_sites", "chunks": 1, "box": [0, 0, 64, 56] }
+   ]
   }
  }
 }

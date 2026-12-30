@@ -40,6 +40,14 @@
     "x2": 25,
     "z2": 25
    }
+  },
+  "apart": {
+   "area": [0, 0, 25, 25],
+   "from": [
+    { "set": "dune:wallach_school", "chunks": 1, "box": [0, 0, 90, 95] },
+    { "set": "dune:wallach_domes", "chunks": 1, "box": [0, 0, 89, 114] },
+    { "set": "dune:no_ship", "chunks": 1, "box": [0, 0, 40, 28] }
+   ]
   }
  }
 }

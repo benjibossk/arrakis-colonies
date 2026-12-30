@@ -64,6 +64,18 @@
     "x2": 85,
     "z2": 88
    }
+  },
+  "apart": {
+   "area": [0, 0, 85, 89],
+   "from": [
+    { "set": "dune:alia_temple", "chunks": 1, "box": [0, 0, 88, 92] },
+    { "set": "dune:imperial_keep", "chunks": 1, "box": [0, 0, 85, 95] },
+    { "set": "dune:veterans_district", "chunks": 1, "box": [0, 0, 66, 83] },
+    { "set": "dune:oath_field", "chunks": 1, "box": [0, 0, 92, 95] },
+    { "set": "dune:imperial_hutment", "chunks": 1, "box": [0, 0, 92, 92] },
+    { "set": "dune:fremen_village", "chunks": 1, "box": [-76, -77, 90, 89] },
+    { "set": "dune:arrakis_sites", "chunks": 1, "box": [0, 0, 72, 70] }
+   ]
   }
  }
 }

@@ -20,6 +20,12 @@
    "radius": 20,
    "max_rise": 9,
    "min_y": 64
+  },
+  "apart": {
+   "area": [0, 0, 44, 45],
+   "from": [
+    { "set": "dune:caladan_keep", "chunks": 1, "box": [0, 0, 70, 69] }
+   ]
   }
  }
 }

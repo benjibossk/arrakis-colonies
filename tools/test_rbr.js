@@ -169,7 +169,7 @@ function world(data) {
         persistentData: { getInt: (k) => d[k] || 0, putInt: (k, v) => { d[k] = v; }, getString: (k) => d[k] || '',
             putString: (k, v) => { d[k] = v; log.push(`state ${JSON.parse(v).phase}`); } } };
     const on = (group) => new Proxy({}, { get: (_, name) => (f) => { handlers[`${group}.${name}`] = f; } });
-    const ctx = vm.createContext({ console, ServerEvents: on('server'), BlockEvents: on('block'), LevelEvents: on('level'), ItemEvents: on('item'),
+    const ctx = vm.createContext({ console, ServerEvents: on('server'), BlockEvents: on('block'), LevelEvents: on('level'), ItemEvents: on('item'), PlayerEvents: on('player'),
         TR: words, soundAt: () => {}, OPS_ARRAKIS: 'dune:arrakis', OPS_CART_ID: 'dune_vehicles:royal_cart',
         eraLoad: () => ({ era: box.era }), opsLoad: () => ops, opsSave: () => {},
         opsFind: () => (box.found ? { dim: 'dune:arrakis', x: 1000, z: -500 } : null), stpStart: () => site });
@@ -178,7 +178,7 @@ function world(data) {
     ctx.server = server;
     const tick = (n) => { for (let i = 0; i < n; i++) { server.tickCount++; handlers['server.tick']({ server }); } };
     const place = (from) => { ctx.places = {}; ctx.from = from || { x: 900, z: -400 }; return run("rbrPlace(server, places, 'e4_bridge', from, { id: 'e4_bridge' }, 'dune:arrakis')") ? ctx.places.e4_bridge : null; };
-    return { box, log, ops, player, server, ctx, run, tick, place };
+    return { handlers, box, log, ops, player, server, ctx, run, tick, place };
 }
 
 const w = world();
@@ -227,6 +227,17 @@ at.fallen = false;
 w.run("rbrAfter(server, theRun, 'escort')");
 check(w.log.length === 0, 'the bridge falls once');
 check(w.place().fallen === true, 'replayed on a fallen bridge: no cart on it');
+
+// who left the game on the span comes back after its fall
+const back = (y, dim) => {
+    w.log.length = 0;
+    Object.assign(w.player, { x: 1024.5, y: y, z: -500 + 34.5, fallDistance: 9, server: w.server, level: { dimension: dim || 'dune:arrakis' } });
+    w.handlers['player.loggedIn']({ player: w.player });
+    return w.log.includes('teleport');
+};
+check(back(60 + DECK) && w.player.z === -500 + RIMS[0][1] + 0.5 && w.player.y === 60 + DECK && w.player.fallDistance === 0, 'back on the fallen span: set down on the rim');
+check(!back(60 + 6), 'back at the bottom of the gorge: left there');
+check(!back(60 + DECK, 'dune:caladan'), 'back in another world: left there');
 
 // a restart in the middle of the fall
 const a = world();

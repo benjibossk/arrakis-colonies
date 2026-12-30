@@ -47,6 +47,17 @@
     "x2": 92,
     "z2": 92
    }
+  },
+  "apart": {
+   "area": [0, 0, 92, 92],
+   "from": [
+    { "set": "dune:alia_temple", "chunks": 1, "box": [0, 0, 88, 92] },
+    { "set": "dune:imperial_keep", "chunks": 1, "box": [0, 0, 85, 95] },
+    { "set": "dune:veterans_district", "chunks": 1, "box": [0, 0, 66, 83] },
+    { "set": "dune:arrakeen", "chunks": 1, "box": [0, 0, 90, 90] },
+    { "set": "dune:carthag", "chunks": 1, "box": [0, 0, 89, 86] },
+    { "set": "dune:oath_field", "chunks": 1, "box": [0, 0, 92, 95] }
+   ]
   }
  }
 }

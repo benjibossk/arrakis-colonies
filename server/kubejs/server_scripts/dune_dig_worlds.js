@@ -434,6 +434,7 @@ function dgwClose(s, data, outcome) {
 function dgwChoose(s, p, choice) {
   const data = dgwLoad(s), run = data.run
   if (!dgwLive(data) || run.phase != 'choose' || ['give', 'show', 'sell'].indexOf(choice) < 0) { p.tell(TR('dgw.not_now').color('gray')); return }
+  if (digStranger(s, run, p, DGW_WORLDS[run.planet].dim, run.site)) return
   dgwJoin(run, p)
   const w = DGW_WORLDS[run.planet], again = data.done[run.planet] > 0
   let reward = { rep: w[choice], solari: choice == 'sell' ? Math.round(w.price * digScale(run.players)) : 0 }
@@ -465,6 +466,7 @@ function dgwStatus(s, p) {
 function dgwRecover(s, p) {
   const data = dgwLoad(s), run = data.run
   if (!dgwLive(data)) { p.tell(TR('dgw.none').color('gray')); return }
+  if (digStranger(s, run, p, DGW_WORLDS[run.planet].dim, run.site)) return
   dgwJoin(run, p)
   if (run.phase == 'puzzle') {
     dgwBrushGift(p)

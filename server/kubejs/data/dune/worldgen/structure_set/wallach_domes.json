@@ -28,6 +28,12 @@
     "x2": 84,
     "z2": 98
    }
+  },
+  "apart": {
+   "area": [0, 0, 89, 114],
+   "from": [
+    { "set": "dune:wallach_school", "chunks": 1, "box": [0, 0, 90, 95] }
+   ]
   }
  }
 }

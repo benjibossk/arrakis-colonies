@@ -11,7 +11,8 @@ for (const ns of fs.readdirSync(DATA)) {
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
         const id = `${ns}:${f.slice(0, -5)}`, set = read(path.join(dir, f));
         sets[id] = set;
-        avoids[id] = (set.placement.clear_of || []).map((z) => z.set);
+        avoids[id] = (set.placement.clear_of || []).concat((set.placement.apart || { from: [] }).from).map((z) => z.set);
+        if (set.placement.exclusion_zone) avoids[id].push(set.placement.exclusion_zone.other_set);
     }
 }
 avoids[PYRAMID] = read(path.join(DATA, 'cataclysm/tags/worldgen/structure_set/cursed_pyramid_avoid.json')).values.map((v) => v.id || v);
@@ -35,6 +36,19 @@ function biomes(structure) {
     }
     return [].concat(list);
 }
+// Any two sets that share a biome: one of them asks where the other stands, or their places run into each other
+const ours = Object.keys(sets).filter((id) => id.startsWith('dune:')), grows = {};
+for (const id of ours) grows[id] = new Set(sets[id].structures.flatMap((s) => biomes(s.structure)));
+let pairs = 0;
+ours.forEach((a, i) => ours.slice(i + 1).forEach((b) => {
+    if (![...grows[a]].some((x) => grows[b].has(x))) return;
+    pairs++;
+    if (!avoids[a].includes(b) && !avoids[b].includes(a)) bad.push(`${a} and ${b} can stand in each other: run tools/keep_apart.py`);
+}));
+if (pairs < 500) bad.push(`only ${pairs} pairs share a biome: the test does not read them any more`);
+// The sizes written there are those of the places as they are now
+const kept = require('child_process').spawnSync('python', ['-X', 'utf8', path.join(__dirname, 'keep_apart.py'), '--check'], { encoding: 'utf8' });
+if (kept.status !== 0) bad.push(`keep_apart: ${(kept.stdout + kept.stderr).trim().slice(-600)}`);
 let places = 0;
 for (const [id, set] of Object.entries(sets)) {
     if (!set.structures.some((s) => s.structure.startsWith('dune:') && biomes(s.structure).some((b) => SANDS.includes(b)))) continue;
@@ -62,5 +76,5 @@ for (const name of ['giedi_sites', 'kaitain_sites', 'salusa_sites']) {
     if (!line || KEYS.some((k, i) => Number(line[i + 1]) !== foot[k])) bad.push(`${name}: tools/gen_structures.py and the JSON do not give the same footprint`);
 }
 bad.forEach((b) => console.log('FAIL', b));
-console.log(`${Object.keys(sets).length} sets, ${places} on Arrakis: ${bad.length} problem(s)`);
+console.log(`${Object.keys(sets).length} sets, ${places} on Arrakis, ${pairs} pairs in one biome: ${bad.length} problem(s)`);
 process.exit(bad.length ? 1 : 0);
