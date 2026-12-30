@@ -350,7 +350,7 @@ def etoffe(nom, v):
     # side and back: knot, hanging end, wrap over the crown
     if t == 0: b('head', lx-.1 if s > 0 else -lx-1, -7.3, -.6, 1.1, 1.6, 1.8, c2); b('head', lx if s > 0 else -lx-.7, -5.9, -.2, .7, 5.2, 1.3, c2)
     elif t == 1: b('head', -1.2, -7, 5.1, 2.4, 1.5, 1.1, c2); r.lr('head', -1.3, -5.7, 5.3, 1.1, 5.4, .6, c2, (0, 0, 7))
-    elif t == 2: b('head', -1.5+1.4*s, ht-.15, -4.3, 3, .6, 8.6, c2); b('head', -1.5+1.4*s, ht-.1, 4.8, 3, 7.4, .9, c2)
+    elif t == 2: b('head', -1.5+1.4*s, ht-.15, -4.3, 3, .6, 8.6, 'f_brun' if c2 == 'f_noir' else c2); b('head', -1.5+1.4*s, ht-.1, 4.8, 3, 7.4, .9, 'f_brun' if c2 == 'f_noir' else c2)
     elif t == 3: b('head', -4.6, ht-.25, -4.2, 9.2, .6, 4.6, c2)
     # scarf under the eyes
     y, z = (-1.1, -5.55) if garde else (-2.25, -4.85) if fr else (-2.6, -5.25)
