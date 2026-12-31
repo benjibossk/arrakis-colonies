@@ -14274,6 +14274,7 @@
   "dune.srt.boss_offer": "外面有活儿。危险自己选：越险赚得越多。错过我的运输机，只给四分之一。",
   "dune.srt.boss_out": "你已经有一趟活儿了，先办完它。",
   "dune.srt.boss_full": "人手都派出去了，过会儿再来。",
+  "dune.srt.boss_nosite": "这附近没有可以降落的空旷沙地，换个地方再来问我。",
   "dune.srt.boss_go.spice": "一块没人记录的矿斑。站在里面装满袋子，然后到我的运输机下面来。",
   "dune.srt.boss_go.beacons": "我要那片地的勘测数据。在每个信标处守到它鸣响，然后到运输机下面。",
   "dune.srt.boss_go.salvage": "劫匪占了我的一处藏货点。清掉他们，清点藏货，然后到运输机下面。",

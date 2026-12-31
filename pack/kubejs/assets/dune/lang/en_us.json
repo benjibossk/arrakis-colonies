@@ -14274,6 +14274,7 @@
   "dune.srt.boss_offer": "I have work outside. Pick your danger: the worse it is, the better it pays. Miss my carryall and you get a quarter.",
   "dune.srt.boss_out": "You already have an outing. Bring it home first.",
   "dune.srt.boss_full": "Every crew is out. Come back in a while.",
+  "dune.srt.boss_nosite": "No open sand around here that is safe to land on. Ask me again from somewhere else.",
   "dune.srt.boss_go.spice": "A thin patch nobody has marked. Stand in it and fill the sacks, then get under my carryall.",
   "dune.srt.boss_go.beacons": "I want that ground surveyed. Hold at each beacon until it sings, then get under my carryall.",
   "dune.srt.boss_go.salvage": "Raiders sit on one of my caches. Clear them, take stock at the cache, then get under my carryall.",
