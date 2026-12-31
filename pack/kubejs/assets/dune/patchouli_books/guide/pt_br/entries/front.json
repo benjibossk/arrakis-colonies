@@ -23,6 +23,16 @@
    "type": "patchouli:text",
    "anchor": "banner",
    "text": "$(l)O estandarte em campanha$()$(br2)Finque o mastro da sua Casa na sua colônia: um $(l)porta-estandarte$() virá até ele. Erga com ele o estandarte e parta com ele na mão.$(br2)Seus feitos atraem uma emboscada. Vença-a para ganhar um grau, até $(l)5$(), e uma recompensa maior. Companheiros a até $(l)64$() blocos participam.$(br2)Volte para receber. Se cair sem ninguém por perto, só perde a recompensa."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)A praça-forte$()$(br2)Em areia plana, a $(l)250$() blocos de qualquer colônia, seu conselheiro aluga um terreno por $(l)60$() solaris. Erga muros, contrate guardas e chame o assalto: defenda o centro por no máximo $(l)5$() minutos.$(br2)Se cair, metade dos blocos se perde. Sua colônia nunca é atingida."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)O sino do fortim$()$(br2)No seu terreno, o $(l)mestre de armas$() deixa você expor especiaria: $(l)8$(), $(l)24$() ou $(l)64$(). Toque o sino e um exército virá roubá-la.$(br2)O que restar no fim volta para você, com solaris por inimigo caído. Depois espere $(l)10$() minutos. Quanto maior a aposta, maior o exército."
   }
  ]
 }

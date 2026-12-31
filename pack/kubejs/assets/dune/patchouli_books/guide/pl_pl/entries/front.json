@@ -23,6 +23,16 @@
    "type": "patchouli:text",
    "anchor": "banner",
    "text": "$(l)Sztandar w polu$()$(br2)Postaw maszt swojego Rodu w kolonii: przyjdzie do niego $(l)chorąży$(). Wznieś u niego sztandar i rusz z nim w dłoni.$(br2)Czyny dla Rodu ściągają zasadzkę. Pokonaj ją, by zdobyć stopień, najwyżej $(l)5$(), i większą nagrodę. Towarzysze w promieniu $(l)64$() bloków też biorą udział.$(br2)Wróć po zapłatę. Jeśli padniesz w samotności, przepada tylko nagroda."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)Warownia$()$(br2)Na równym piasku, $(l)250$() bloków od każdej kolonii, doradca wynajmie ci działkę za $(l)60$() solarisów. Zbuduj mury, najmij strażników i wezwij szturm: utrzymaj środek najwyżej $(l)5$() minut.$(br2)Jeśli padnie, tracisz połowę jej bloków. Twoja kolonia jest zawsze bezpieczna."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)Dzwon umocnienia$()$(br2)Na twojej działce $(l)mistrz broni$() pozwala wystawić przyprawę: $(l)8$(), $(l)24$() albo $(l)64$(). Uderz w dzwon, a armia przyjdzie ją ukraść.$(br2)Co zostanie na końcu, wraca do ciebie, z solarisami za każdego poległego wroga. Potem odczekaj $(l)10$() minut. Im większa stawka, tym większa armia."
   }
  ]
 }

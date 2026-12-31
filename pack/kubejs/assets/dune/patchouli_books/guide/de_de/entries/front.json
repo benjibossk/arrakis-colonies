@@ -23,6 +23,16 @@
    "type": "patchouli:text",
    "anchor": "banner",
    "text": "$(l)Das Banner im Feld$()$(br2)Pflanzt den Fahnenmast eures Hauses in eurer Kolonie auf: Ein $(l)Bannerträger$() kommt. Hisst bei ihm das Banner und zieht mit der Kriegsstandarte in der Hand los.$(br2)Taten für euer Haus locken einen Hinterhalt an. Schlagt ihn für einen Rang, bis zu $(l)5$(), und mehr Prämie. Gefährten im Umkreis von $(l)64$() Blöcken zählen mit.$(br2)Kehrt zurück für den Lohn. Wer allein fällt, verliert nur die Prämie."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)Die Festung$()$(br2)Auf ebenem Sand, $(l)250$() Blöcke von jeder Kolonie entfernt, vermietet dir dein Berater ein Feld für $(l)60$() Solaris. Bau Mauern, heuere Wachen an und ruf den Angriff: Halte die Mitte höchstens $(l)5$() Minuten.$(br2)Fällt sie, ist die Hälfte ihrer Blöcke verloren. Deine Kolonie bleibt immer verschont."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)Die Glocke des Stützpunkts$()$(br2)Auf deinem Feld lässt dich der $(l)Waffenmeister$() Spice auslegen: $(l)8$(), $(l)24$() oder $(l)64$(). Läute die Glocke, und eine Armee kommt, um es zu stehlen.$(br2)Was am Ende noch da ist, bekommst du zurück, dazu Solaris je gefallenem Feind. Danach $(l)10$() Minuten warten. Je höher der Einsatz, desto größer die Armee."
   }
  ]
 }

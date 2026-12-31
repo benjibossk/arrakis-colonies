@@ -23,6 +23,16 @@
    "type": "patchouli:text",
    "anchor": "banner",
    "text": "$(l)The banner in the field$()$(br2)Plant your House's flagpole in your colony: a $(l)standard-bearer$() comes to its foot. Raise the banner with them, then leave with the war standard in your hand.$(br2)Deeds for your House call an ambush. Beat it to win a grade, up to $(l)5$(), and a higher bounty. Companions within $(l)64$() blocks share the work.$(br2)Come back to be paid. If you fall alone, only the bounty is lost."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)The strongpoint$()$(br2)On level sand, $(l)250$() blocks from any colony, your counsellor rents you a plot for $(l)60$() solaris. Build walls, hire guards, then call the assault: hold the middle for $(l)5$() minutes at most.$(br2)If it falls, half of its blocks are lost. Your colony is never touched."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)The bell of the strongpoint$()$(br2)On your plot, the $(l)master-at-arms$() lets you set out spice: $(l)8$(), $(l)24$() or $(l)64$(). Ring the bell and an army comes to steal it.$(br2)What is still there at the end comes back to you, with solari for each enemy who fell. Then wait $(l)10$() minutes. The bigger the stake, the bigger the army."
   }
  ]
 }
