@@ -1,0 +1,13 @@
+name = "Chronicle Caravans"
+filename = "chroniclecaravans-2.1.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "abccb0ccdee45c198413fba068770c3195db8671"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10324692
+project-id = 1799973
