@@ -2,6 +2,7 @@
 // (which loads after this file: nothing of it is read while this one loads). Saved in persistentData 'dune_giedi'.
 // Nothing is ever replaced: every block goes in the air above the ground, is noted, and is taken back by reset.
 // Only the district under way and the finished ones near a player are looked at, once a second.
+// Opened by the register of the lots (dune_lots_engine.js): era 2, once the player can travel.
 
 const GDI_SESSION = 'gdi' + Math.floor(Math.random() * 1e9)
 const GDI_DIM = 'dune:giedi_prime'
@@ -414,25 +415,48 @@ function gdiHeart(s, p, D) {
 
 // step 4: what is left to do, read from the blocks themselves
 function gdiPlantLeft(s, D) {
-  let left = { oil: 0, trees: 0, water: 0, loaded: true }
+  let left = { oil: 0, trees: 0, water: 0, loaded: true, at: [] }
   let L = gdiLayout(D.key)
   let look = (x, dy, z) => {
     let ax = D.x + x, az = D.z + z
     if (!opsLoaded(s, { dim: D.dim, x: ax, z: az })) { left.loaded = false; return '' }
     return opsBlockId(s, D.dim, ax, gdiBase(s, D, x, z) + dy, az)
   }
-  L.cells.forEach(a => { if (GDI_SOIL.indexOf(look(a[0], 0, a[1])) < 0) left.oil++ })
+  L.cells.forEach(a => { if (GDI_SOIL.indexOf(look(a[0], 0, a[1])) < 0) { left.oil++; left.at.push([a[0], 0, a[1]]) } })
   L.patches.slice(0, gdiTreesAsked(D)).forEach(a => {
     let kind = GDI_SAPLINGS[D.planting.map[a.g]], up = look(a.x, 1, a.z)
-    if (up != 'minecraft:' + kind + '_sapling' && up != 'minecraft:' + kind + '_log') left.trees++
+    if (up != 'minecraft:' + kind + '_sapling' && up != 'minecraft:' + kind + '_log') { left.trees++; left.at.push([a.x, 1, a.z]) }
   })
-  // the height of a basin is read on its rim: the water itself would count as ground
+  // the height of a basin is read on its rim: the water itself would count as ground. The hole can be lower or higher
   L.basins.forEach(a => {
-    let ax = D.x + a[0], az = D.z + a[1]
-    if (!opsLoaded(s, { dim: D.dim, x: ax, z: az })) left.loaded = false
-    if (!opsLoaded(s, { dim: D.dim, x: ax, z: az }) || opsBlockId(s, D.dim, ax, gdiBase(s, D, a[0] + 1, a[1]), az) != 'minecraft:water') left.water++
+    let ax = D.x + a[0], az = D.z + a[1], rim = [0, 1, -1, 2, -2, 3, -3]
+    if (!opsLoaded(s, { dim: D.dim, x: ax, z: az })) { left.loaded = false; left.water++; return }
+    let y = gdiBase(s, D, a[0] + 1, a[1])
+    if (!rim.some(h => opsBlockId(s, D.dim, ax, y + h, az) == 'minecraft:water')) { left.water++; left.at.push([a[0], 1, a[1]]) }
   })
   return left
+}
+// a few sparks over what is left to do: a hole left without soil looks like the plain around it
+function gdiShow(s, D, list) {
+  list.slice(0, 16).forEach(a => {
+    let ax = D.x + a[0], az = D.z + a[2]
+    if (opsLoaded(s, { dim: D.dim, x: ax, z: az })) opsCmd(s, D.dim, `particle minecraft:end_rod ${ax + 0.5} ${gdiBase(s, D, a[0], a[2]) + a[1] + 0.6} ${az + 0.5} 0.1 0.3 0.1 0.01 4`)
+  })
+}
+// the corners and the sides of the plots, until the houses stand
+function gdiPlotEdge(D) {
+  let L = gdiLayout(D.key), out = []
+  D.groups.forEach((g, i) => [[0, 0], [4, 0], [8, 0], [0, 4], [8, 4], [0, 8], [4, 8], [8, 8]].forEach(c => out.push([L.plots[i][0] + c[0], 0, L.plots[i][1] + c[1]])))
+  return out
+}
+// an explosion can take what no player may break: what the step needs is put back
+const GDI_KEPT = ['post', 'papers', 'workers', 'control', 'scrap', 'barrel']
+function gdiMend(s, D) {
+  if (D.step == 'done') return
+  D.marks.forEach(m => {
+    if (GDI_KEPT.indexOf(m[4]) < 0 || !opsLoaded(s, { dim: D.dim, x: m[0], z: m[2] })) return
+    if (GDI_FREE.indexOf(opsBlockId(s, D.dim, m[0], m[1], m[2])) >= 0) opsCmd(s, D.dim, `setblock ${m[0]} ${m[1]} ${m[2]} ${m[3]}`)
+  })
 }
 
 // step 5
@@ -553,6 +577,12 @@ function gdiButtons(s, p, st, D) {
   if (!D.name) go('call', GDI_NAMES, v => 'gdi.name.' + v)
   go('survey', left, site)
 }
+// a used block of a district makes it the one the answers are about; the buttons come with the reading
+function gdiHere(st, D) { if (D.step != 'done') st.active = D.key }
+function gdiAnswers(s, p, st, D) {
+  let ready = D.step == 'settle' || D.step == 'done' || (D.step == 'hold' && D.variant && !D.side) || (D.step == 'apart' && D.machine.done)
+  if (ready && st.active == D.key) gdiCard(s, p)
+}
 // TR prefixes "dune.": names of the game itself go through Text
 function gdiCard(s, p) {
   let st = gdiLoad(s)
@@ -630,18 +660,20 @@ function gdiSecond(s) {
     if (D.todo.length && gdiBuild(s, D, D.todo, GDI.build)) moved = true
     if (D.step == 'hold' && gdiHold(s, st, D, here)) moved = true
     if (!five) return
+    if (!D.todo.length) gdiMend(s, D)
     // the old stage is taken down before the new one is put up
     if (D.slow.length && !cleaned && gdiBuild(s, D, D.slow, GDI.grow)) moved = true
     if (D.step == 'plant' && !D.todo.length) {
       let left = gdiPlantLeft(s, D)
       if (left.loaded && !left.oil && !left.trees && !left.water) { gdiStep(s, st, D, 'settle'); here.forEach(q => q.tell(TR('gdi.planted', gdiName(key)).color('green'))); moved = true }
+      else if (left.loaded) gdiShow(s, D, left.at)
     } else if (D.step == 'settle' && D.groups.length && !D.todo.length) {
       let ready = D.groups.every((g, i) => { let h = gdiShelter(s, D, i); return !!h && h.ok && gdiGoods(s, D, i, D.n, false) })
       if (ready) {
         D.groups.forEach((g, i) => gdiGoods(s, D, i, D.n, true))
         gdiStep(s, st, D, 'done')
         moved = true
-      }
+      } else gdiShow(s, D, gdiPlotEdge(D))
     } else if (done) {
       if (D.choice == 'apart' && gdiEra(s) >= 5 && !D.cut) {
         // the Famine Times: one tree in three is felled, the reserve is spared
@@ -689,12 +721,19 @@ BlockEvents.rightClicked(e => {
   if (!mark) return
   let s = e.server, p = e.player, st = gdiLoad(s), D = st.d[mark.d]
   if (!D || String(e.level.dimension) != D.dim) return
+  if (mark.what != 'heart') gdiHere(st, D)
   if (mark.what == 'post') {
     let t = D.step == 'hold' ? D.survey.answer.indexOf(mark.i) : -1
     if (t >= 0) gdiCutPost(s, st, D, p, t)
-    else p.tell(gdiPostText(mark.i).color('white'))
-  } else if (mark.what == 'papers' || mark.what == 'workers') gdiRead(s, p, D, mark.what)
-  else if (mark.what == 'control') {
+    else {
+      p.tell(gdiPostText(mark.i).color('white'))
+      if (D.step == 'survey') gdiButtons(s, p, st, D)
+    }
+  } else if (mark.what == 'papers' || mark.what == 'workers') {
+    gdiSave(s, st)
+    gdiRead(s, p, D, mark.what)
+    gdiAnswers(s, p, st, D)
+  } else if (mark.what == 'control') {
     if (p.isCrouching()) p.tell(gdiControlText(D, mark.i).color('gray'))
     else gdiPull(s, st, D, p, mark.i)
   } else if (mark.what == 'heart') gdiHeart(s, p, D)
@@ -710,7 +749,7 @@ BlockEvents.broken(e => {
   let s = e.server, st = gdiLoad(s), D = st.d[mark.d]
   if (!D || String(e.level.dimension) != D.dim) return
   if (mark.what == 'scrap') {
-    if (gdiScrapGone(s, st, D, mark.i)) gdiSave(s, st)
+    if (gdiScrapGone(s, st, D, mark.i)) { gdiHere(st, D); gdiSave(s, st); if (D.scrap <= 0) gdiButtons(s, e.player, st, D) }
     else { gdiNo(e.player, 'still'); e.cancel() }
     return
   }

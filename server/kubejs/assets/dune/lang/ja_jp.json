@@ -10638,7 +10638,7 @@
   "dune.gdi.no.guarded": "衛兵がまだ残っている。",
   "dune.gdi.no.still": "先に機械を止める必要がある(または停止済み)。",
   "dune.gdi.no.heart": "今日の分はもう出した。",
-  "dune.gdi.no.group": "一組か二組を指定: freed, caladan, overseers",
+  "dune.gdi.no.group": "一組か二組を招いてください。",
   "dune.gdi.no.taken": "その名前は使われている。",
   "item.dune.slow_launcher": "フレメンのロケットランチャー",
   "item.dune.slow_charge": "低速ロケット",

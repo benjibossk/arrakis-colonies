@@ -58,6 +58,11 @@
    "type": "patchouli:text",
    "anchor": "ixian",
    "text": "$(l)Ixian machines$()$(br2)An Ixian dealer, called through your counsel, sells six thinking machines in parts. Set a brass casing and feed it a shaft, a literjon and redstone in the right order. Its plate says which never comes first.$(br2)A running machine draws suspicion each war day. At $(l)6$(), an inspector is announced.$(br2)Cut it off and wall it in, declare it, or pay him, $(l)2$() times at most. Found, it is sealed $(l)3$() war days."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "giedi",
+   "text": "$(l)Giedi Prime made again$()$(br2)On Giedi Prime, on open level ground, your counsel lets you survey one of $(l)5$() districts. Read the lectern and the campfire, then name three posts.$(br2)Beat the guards, stop the machine, break its copper, clean the oil, plant and pour water. Sparks show what is left.$(br2)House one or two groups. Each district pays $(l)150$() solari once, then its forest grows day after day."
   }
  ]
 }

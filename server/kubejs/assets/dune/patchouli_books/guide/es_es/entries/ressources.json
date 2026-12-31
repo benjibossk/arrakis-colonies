@@ -58,6 +58,11 @@
    "type": "patchouli:text",
    "anchor": "ixian",
    "text": "$(l)Máquinas ixianas$()$(br2)Un comerciante ixiano, llamado por tu consejero, vende seis máquinas pensantes en piezas. Pon una carcasa de latón y dale eje, literjon y redstone en el orden correcto. Su placa dice cuál nunca va primero.$(br2)En marcha, despierta sospechas. Con $(l)6$(), se anuncia un inspector.$(br2)Apágala y tápiala, declárala o paga, $(l)2$() veces como mucho. Si la halla, queda sellada $(l)3$() días de guerra."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "giedi",
+   "text": "$(l)Giedi Prime rehecho$()$(br2)En Giedi Prime, en terreno llano y libre, tu consejero te deja estudiar uno de $(l)5$() distritos. Lee el atril y la hoguera y nombra tres postes.$(br2)Vence a los guardias, para la máquina, rompe su cobre, quita el petróleo, planta y vierte agua. Las chispas muestran lo que falta.$(br2)Aloja a uno o dos grupos. Cada distrito paga $(l)150$() solari una vez y luego crece su bosque."
   }
  ]
 }

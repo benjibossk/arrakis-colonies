@@ -118,7 +118,7 @@ function check(defect) {
     const lang = json(path.join(ROOT, `assets/dune/lang/${l}.json`))
     ;['dune.res.factor.arrakis', 'dune.res.factor.how', 'dune.res.factor.worlds', ...ARRAKIS.map(b => 'biome.dune.' + b)].forEach(k => assert(lang[k], `${l}: ${k}`))
     const page = json(path.join(ROOT, `assets/dune/patchouli_books/guide/${l}/entries/ressources.json`))
-    assert.strictEqual(page.pages.length, 12, `${l}: pages of the guide`)
+    assert.strictEqual(page.pages.length, 13, `${l}: pages of the guide`)
     DEPOSITS.forEach(k => assert(lang['dune.structure.deposit_' + k], `${l}: name of the ${k} deposit`))
   })
   return files

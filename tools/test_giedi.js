@@ -4,12 +4,12 @@ const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, seconds, restart, read, GROUND } = require('./fake_game.js')
 const FILES = ['dune_giedi.js', 'dune_giedi_engine.js']   // the game loads them in this order (file names)
 const NAMES = ['GDI', 'GDI_ORDER', 'GDI_DISTRICTS', 'GDI_GROUPS', 'GDI_TARGETS', 'GDI_DEALS', 'GDI_SAPLINGS', 'GDI_GROUND_BLOCK', 'gdiSurvey', 'gdiSolve', 'gdiMachine', 'gdiShortest',
-  'gdiTurn', 'gdiControls', 'gdiPlanting', 'gdiPermutations', 'gdiHolds', 'gdiLayout', 'gdiForest', 'gdiCut', 'gdiNeeds', 'gdiGuards', 'gdiForests', 'gdiLoad', 'gdiRefuse', 'gdiVeterans', 'gdiPlantLeft', 'gdiShelter']
+  'gdiTurn', 'gdiControls', 'gdiPlanting', 'gdiPermutations', 'gdiHolds', 'gdiLayout', 'gdiForest', 'gdiCut', 'gdiNeeds', 'gdiGuards', 'gdiForests', 'gdiLoad', 'gdiRefuse', 'gdiVeterans', 'gdiPlantLeft', 'gdiShelter', 'gdiSave']
 
 // ---------- the rules ----------
 function rules() {
   const box = vm.createContext({})
-  vm.runInContext(read('dune_giedi_engine.js') + `;this.g = { ${NAMES.slice(0, -5).concat(['gdiForests']).join(', ')} }`, box)
+  vm.runInContext(read('dune_giedi_engine.js') + `;this.g = { ${NAMES.slice(0, -6).concat(['gdiForests']).join(', ')} }`, box)
   const g = box.g
   let slow = 0
   g.GDI_ORDER.forEach(key => {
@@ -73,7 +73,7 @@ function play(defect, districts) {
   const w = makeWorld(7)
   w.soil = () => 'minecraft:sand'
   w.day = 3; w.era = 2
-  const deeds = [], won = {}
+  const deeds = [], won = {}, sparks = []
   let api, g, s
   const more = () => ({ FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, eraLoad: () => ({ era: w.era }), eraWon: (sv, h) => !!won[h], eraDeed: (sv, id) => deeds.push(id), routesPay: (p, n) => { p.money = (p.money || 0) + n },
     crsTowns: () => [], crsFree: () => !w.claimed, attribut: (id, v) => `{id:"${id}",base:${v}d}` })
@@ -82,6 +82,10 @@ function play(defect, districts) {
     vm.runInContext(OPS, api.ctx)
     s.overworld = () => ({ time: w.tick, dayTime: () => w.day * 24000 })
     if (defect) vm.runInContext(defect, api.ctx)
+    // the buttons a player is given, and the sparks
+    const pick = api.ctx.dvPick, sent = s.runCommandSilent
+    api.ctx.dvPick = (sv, p, list) => { p.picks = (p.picks || []).concat(list.map(c => c[1])); return pick(sv, p, list) }
+    s.runCommandSilent = c => { const m = /particle minecraft:end_rod (\S+) (\S+) (\S+)/.exec(c); if (m) sparks.push([+m[1], +m[2], +m[3]]); return sent(c) }
   }
   api = boot(w, FILES, NAMES, more()); load()
   const roots = {}
@@ -200,6 +204,17 @@ function play(defect, districts) {
     click(b, marks(key, 'workers')[0])
     assert.ok(a.told.indexOf('gdi.num') >= 0 || a.told.indexOf('gdi.clue.is') >= 0, 'the papers say something')
     assert.ok(click(a, marks(key, 'post')[0], true), 'a post cannot be broken')
+    if (n == 0) {
+      // a post gives the names to choose from, and its district becomes the one the answers are about
+      const st = g.gdiLoad(s); st.active = ''; g.gdiSave(s, st)
+      a.picks = []; click(a, marks(key, 'post', 3)[0])
+      assert.strictEqual(a.picks.join(), g.GDI_TARGETS.map(t => '/dune_giedi name ' + t).join(), 'the post gives its buttons')
+      assert.strictEqual(g.gdiLoad(s).active, key, 'the block used says which district')
+      // an explosion took a post and the papers: they come back
+      const gone = [marks(key, 'post', 5)[0], marks(key, 'papers')[0]]
+      gone.forEach(m => delete w.blocks[k3(m[0], m[1], m[2])]); run(6)
+      gone.forEach(m => assert.ok(w.blocks[k3(m[0], m[1], m[2])], 'what a blast took is put back: ' + m[4]))
+    }
     const nearPost = (p, i) => { const m = marks(key, 'post', i)[0]; go(p, m[0] + 0.5, m[2] + 1.5) }
     if (n == 0) {
       const before = JSON.stringify(D(key).survey)
@@ -240,7 +255,9 @@ function play(defect, districts) {
     pulled[key] = way.length
     way.forEach(k => click(a, marks(key, 'control', k)[0]))
     assert.ok(D(key).machine.done, key + ': the machine stands still')
+    b.picks = []
     marks(key, 'scrap').forEach(m => click(b, m, true))
+    if (n == 0) assert.strictEqual(b.picks.join(), '/dune_giedi choose apart,/dune_giedi choose heart', 'the last piece gives the choice')
     assert.strictEqual(D(key).scrap, 0)
     const heart = n == 1
     cmd(a, 'choose ' + (heart ? 'heart' : 'apart'))
@@ -257,7 +274,10 @@ function play(defect, districts) {
     L.patches.slice(0, asked).forEach(t => put(cx + t.x, GROUND + 1, cz + t.z, 'minecraft:' + g.GDI_SAPLINGS[D(key).planting.map[t.g]] + '_sapling'))
     run(6)
     assert.strictEqual(D(key).step, 'plant', 'not without water')
-    L.basins.forEach(c => put(cx + c[0], GROUND, cz + c[1], 'minecraft:water'))
+    sparks.length = 0; run(6)
+    if (n == 0) L.basins.forEach(c => assert.ok(sparks.some(q => Math.floor(q[0]) == cx + c[0] && Math.floor(q[2]) == cz + c[1]), 'sparks over a dry basin'))
+    // the ground is not flat: a basin lies lower or higher than its rim
+    L.basins.forEach((c, i) => put(cx + c[0], GROUND + [0, -2, 1, -3][i], cz + c[1], 'minecraft:water'))
     run(6)
     assert.strictEqual(D(key).step, 'settle', key + ': planted')
 
@@ -385,7 +405,7 @@ other()
 // every defect below must be noticed
 const DEFECTS = {
   'a post is cut with its guards alive': 'gdiGuardsAlive = () => []',
-  'the basins are never seen full': 'gdiPlantLeft = (s, D) => { let left = { oil: 0, trees: 0, water: 4, loaded: true }; return left }',
+  'the basins are never seen full': 'gdiPlantLeft = (s, D) => { let left = { oil: 0, trees: 0, water: 4, loaded: true, at: [] }; return left }',
   'the goods are not looked at': 'gdiGoods = () => true',
   'a house is not looked at': 'gdiShelter = () => ({ ok: true })',
   'the district pays every time': 'gdiFinish = (function (f) { return function (s, st, D) { st.paid = {}; f(s, st, D); joueurs(s)[0].money += 150 } })(gdiFinish)',
@@ -394,6 +414,12 @@ const DEFECTS = {
   'a wrong name costs nothing': 'gdiSurveyNew = (function (f) { let seen = {}; return function (s, D) { if (!seen[D.key]) { seen[D.key] = 1; f(s, D) } } })(gdiSurveyNew)',
   'anything may be built on': 'gdiRefuse = () => null',
   'a post stands on top of a dead tree': 'gdiSpot = (s, D, x, z) => [x, z]',
+  'only a level basin counts': 'gdiPlantLeft = (function (f) { return function (s, D) { let left = f(s, D), y = gdiBase(s, D, gdiLayout(D.key).basins[1][0] + 1, gdiLayout(D.key).basins[1][1]), a = gdiLayout(D.key).basins[1]; if (opsBlockId(s, D.dim, D.x + a[0], y, D.z + a[1]) != "minecraft:water") left.water = Math.max(1, left.water); return left } })(gdiPlantLeft)',
+  'a blown post stays gone': 'gdiMend = () => {}',
+  'nothing shows what is left': 'gdiShow = () => {}',
+  'the last piece gives no choice': 'gdiButtons = (function (f) { return function (s, p, st, D) { if (D && D.step == "apart") return; f(s, p, st, D) } })(gdiButtons)',
+  'a post gives no button': 'gdiButtons = (function (f) { return function (s, p, st, D) { if (D && D.step == "survey") return; f(s, p, st, D) } })(gdiButtons)',
+  'the block does not say which district': 'gdiHere = () => {}',
   'the forest grows at once': 'gdiPlanGrowth = (function (f) { return function (D) { D.stage = 3; f(D) } })(gdiPlanGrowth)'
 }
 Object.keys(DEFECTS).forEach(name => {
@@ -407,3 +433,16 @@ Object.keys(DEFECTS).forEach(name => {
   assert.ok(caught.code == 'ERR_ASSERTION', `defect "${name}" broke the test instead of being noticed: ${caught.stack}`)
 })
 console.log(`test_giedi: ok (five districts played, ${Object.keys(DEFECTS).length} defects noticed, slowest draw ${slow} ms, pulls ${JSON.stringify(pulled)})`)
+
+// the page of the guide says the numbers of the game
+{
+  const fs = require('fs'), path = require('path'), kube = path.join(__dirname, '../server/kubejs'), book = path.join(kube, 'assets/dune/patchouli_books/guide'), c = vm.createContext({})
+  vm.runInContext(read('dune_giedi_engine.js') + ';this.want = [GDI_ORDER.length, GDI.pay].map(String).sort().join()', c)
+  const langs = fs.readdirSync(book).filter(l => fs.existsSync(path.join(book, l, 'entries/ressources.json')))
+  assert.strictEqual(langs.length, 11, 'eleven languages')
+  langs.forEach(l => {
+    const page = JSON.parse(fs.readFileSync(path.join(book, l, 'entries/ressources.json'), 'utf8')).pages.find(q => q.anchor === 'giedi')
+    assert.ok(page, l + ': no page')
+    assert.strictEqual(page.text.match(/\$\(l\)\d+\$\(\)/g).map(m => m.replace(/\D/g, '')).sort().join(), c.want, l + ': other numbers than the game')
+  })
+}

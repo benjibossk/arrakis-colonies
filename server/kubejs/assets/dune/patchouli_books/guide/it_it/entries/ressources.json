@@ -58,6 +58,11 @@
    "type": "patchouli:text",
    "anchor": "ixian",
    "text": "$(l)Macchine ixiane$()$(br2)Un mercante ixiano, chiamato dal tuo consigliere, vende sei macchine pensanti a pezzi. Posa un involucro d'ottone e dagli albero, literjon e redstone nell'ordine giusto. La targa dice quale non è mai il primo.$(br2)Accesa, desta sospetti. A $(l)6$(), arriva un ispettore.$(br2)Spegnila e murala, dichiarala o paga, al massimo $(l)2$() volte. Se trovata, è sigillata per $(l)3$() giorni di guerra."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "giedi",
+   "text": "$(l)Giedi Prime rifatto$()$(br2)Su Giedi Prime, su terreno piano e libero, il consigliere ti fa studiare uno di $(l)5$() quartieri. Leggi il leggio e il falò, poi nomina tre pali.$(br2)Batti le guardie, ferma la macchina, rompi il rame, togli il petrolio, pianta e versa acqua. Le scintille mostrano ciò che manca.$(br2)Ospita uno o due gruppi. Ogni quartiere paga $(l)150$() solari una volta, poi cresce la foresta."
   }
  ]
 }
