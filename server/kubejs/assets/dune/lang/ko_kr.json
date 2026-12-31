@@ -10167,6 +10167,7 @@
   "dune.ixn.raided": "도둑이 망가뜨린 기계: %s. 사용할 수 없는 전쟁 일수: %s.",
   "dune.ixn.found": "발각: %s이(가) %s 전쟁일 봉인됩니다.",
   "dune.ixn.thieves": "도둑이 %s을(를) 노립니다. 막으세요.",
+  "dune.ixn.thief": "기계 도둑",
   "dune.ixn.dealer": "익스 상인",
   "dune.ixn.dealer.hello": "부품 상태의 기계요. 배양 플라스틸과 시가와이어를.",
   "dune.ixn.dealer.known": "당신에겐 더 싸게.",

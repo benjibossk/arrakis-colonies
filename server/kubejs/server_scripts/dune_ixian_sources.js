@@ -12,7 +12,7 @@ function ixnPerson(s, st, p, slot, look, name) {
   let n = ++st.num
   ixnSave(s, st)
   if (d) ixnSweep(s)
-  let x = Math.floor(p.x) - 2, y = Math.floor(p.y), z = Math.floor(p.z)
+  let spot = ixnRoom(s, ixnDim(p), [p.x, p.y, p.z], 2, Math.PI) || [Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)], x = spot[0], y = spot[1], z = spot[2]
   ixnMem.dealers[key] = { n: n, at: [ixnDim(p), x, y, z], until: ixnMem.clock + IXN_STAY }
   opsCmd(s, ixnDim(p), `summon villager ${x + 0.5} ${y} ${z + 0.5} {NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Offers:{Recipes:[]},CustomNameVisible:1b,CustomName:'{"translate":"dune.${name}","insertion":"dune:${look}"}',Tags:["ixn_npc","ixn_d_${n}","${IXN_SESSION}"]}`)
   return true
@@ -58,7 +58,7 @@ function ixnSearchCmd(s, p) {
 // the men a half-paid debtor sends to the spot
 function ixnThieves(s, st, p, at) {
   let n = ++st.num
-  ;[-7, 7].forEach(d => opsCmd(s, ixnDim(p), `summon ${DUEL_TYPE} ${at[0] + d + 0.5} ${Math.floor(p.y)} ${at[1] + 0.5} {PersistenceRequired:1b,Tags:["ixn_thief","ixn_t_${n}","${IXN_SESSION}"]}`))
+  ixnMen(s, ixnDim(p), [at[0], p.y, at[1]], 7, n)
   ixnMem.runs[ixnId(p) + ':trap'] = { kind: 'trap', n: n, dim: ixnDim(p), until: ixnMem.clock + IXN_THEFT }
   p.tell(TR('ixn.debt.trap').color('red'))
 }

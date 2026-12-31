@@ -53,6 +53,11 @@
    "type": "patchouli:text",
    "anchor": "industry",
    "text": "$(l)Trois industries$()$(br2)Votre conseiller sait où trouver le stravidium et la créosote sur Arrakis, et la liane à shigavrille sur Salusa Secundus.$(br2)Chassez les pillards, puis prenez les $(l)6$() blocs. La liane se coupe aux cisailles. Ensuite, la Guilde vous en vend $(l)16$() à la fois.$(br2)Vos machines Create font le reste : chaque produit dit l'étape suivante. Vos premières belles pièces rapportent $(l)30$() solaris."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ixian",
+   "text": "$(l)Les machines ixiennes$()$(br2)Un marchand ixien, appelé par votre conseiller, vend six machines pensantes en pièces. Posez un caisson de laiton, donnez-lui arbre, jarre et redstone dans le bon ordre. Sa plaque dit laquelle n'est jamais la première.$(br2)En marche, elle éveille les soupçons. À $(l)6$(), un inspecteur est annoncé.$(br2)Coupez-la et murez-la, déclarez-la, ou payez, $(l)2$() fois au plus. Trouvée : scellée $(l)3$() jours de guerre."
   }
  ]
 }

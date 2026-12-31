@@ -10167,6 +10167,7 @@
   "dune.ixn.raided": "Máquina dañada por los ladrones: %s. Días de guerra fuera de servicio: %s.",
   "dune.ixn.found": "Hallada: %s queda sellada %s días de guerra.",
   "dune.ixn.thieves": "Vienen ladrones por %s. Detenlos.",
+  "dune.ixn.thief": "Ladrón de máquinas",
   "dune.ixn.dealer": "Comerciante ixiano",
   "dune.ixn.dealer.hello": "Máquinas en piezas. Trae plastiacero cultivado y alambre shiga.",
   "dune.ixn.dealer.known": "Para ti, mejor precio.",

@@ -100,6 +100,37 @@ function ixnChoices(s, p, o) {
   dvPick(s, p, [['csl.do.ixn_bribe', '/dune_ixian pay'], ['csl.do.ixn_accuse', '/dune_ixian accuse']], 'red')
 }
 
+// A free place to stand about `r` blocks from a point, inside walls or out: [x, y, z], or null.
+// `turn`: the side to try first, in radians.
+function ixnRoom(s, dim, at, r, turn) {
+  let rings = []
+  for (let i = r; i >= 1; i--) rings.push(i)
+  for (let i = r + 1; i <= 8; i++) rings.push(i)
+  for (let n = 0; n < rings.length; n++) for (let a = 0; a < 12; a++) {
+    let way = turn + a * Math.PI / 6
+    let x = Math.floor(at[0]) + Math.round(rings[n] * Math.cos(way)), z = Math.floor(at[2]) + Math.round(rings[n] * Math.sin(way))
+    if (!ixnLoadedAt(s, [dim, x, 0, z])) continue
+    let y = ixnFloor(s, dim, [x, Math.floor(at[1]), z])
+    if (y !== null) return [x, y, z]
+  }
+  return null
+}
+// Two armed men on two sides of a point. A man put inside a wall would die there, and the raid with him:
+// with no room at that height they come from the open ground above.
+function ixnMen(s, dim, at, r, n) {
+  [0, Math.PI].forEach(turn => {
+    let q = ixnRoom(s, dim, at, r, turn)
+    if (!q) {
+      let x = Math.floor(at[0]) + Math.round(r * Math.cos(turn)), z = Math.floor(at[2])
+      if (!ixnLoadedAt(s, [dim, x, 0, z])) { x = Math.floor(at[0]) }
+      q = [x, Number(s.getLevel(dim).getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z)), z]
+    }
+    opsCmd(s, dim, `summon ${DUEL_TYPE} ${q[0] + 0.5} ${q[1]} ${q[2] + 0.5} ` +
+      `{CustomName:'{"translate":"dune.ixn.thief","color":"red","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
+      `HandItems:[{id:"dune:lame_contrebande",count:1},{}],HandDropChances:[0f,0f],Tags:["ixn_thief","ixn_t_${n}","${IXN_SESSION}"]}`)
+  })
+}
+
 // ---------- the dealer ----------
 function ixnDealer(s, p) {
   let st = ixnLoad(s), u = ixnId(p)
@@ -108,7 +139,7 @@ function ixnDealer(s, p) {
   if (d && ixnMem.clock < d.until) return ixnNo(p, 'dealer_here')
   let n = ++st.num
   ixnSave(s, st)
-  let x = Math.floor(p.x) + 2, y = Math.floor(p.y), z = Math.floor(p.z)
+  let spot = ixnRoom(s, ixnDim(p), [p.x, p.y, p.z], 2, 0) || [Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)], x = spot[0], y = spot[1], z = spot[2]
   ixnMem.dealers[u] = { n: n, at: [ixnDim(p), x, y, z], until: ixnMem.clock + IXN_STAY }
   opsCmd(s, ixnDim(p), `summon villager ${x + 0.5} ${y} ${z + 0.5} {NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Offers:{Recipes:[]},CustomNameVisible:1b,CustomName:'{"translate":"dune.ixn.dealer","insertion":"dune:${IXN_DEALER}"}',Tags:["ixn_npc","ixn_d_${n}","${IXN_SESSION}"]}`)
   let o = ixnMine(st, p)
@@ -352,14 +383,17 @@ function ixnBegin(s, st, p, o) {
   if (who == 'thieves') {
     let k = near[0], at = o.machines[k].at
     ixnMem.runs[u] = { kind: 'theft', n: n, dim: dim, k: k, until: ixnMem.clock + IXN_THEFT }
-    ;[-6, 6].forEach(d => opsCmd(s, dim, `summon ${DUEL_TYPE} ${at[1] + d + 0.5} ${at[2]} ${at[3] + 0.5} {PersistenceRequired:1b,Tags:["ixn_thief","ixn_t_${n}","${IXN_SESSION}"]}`))
+    ixnMen(s, dim, at.slice(1), 6, n)
     p.tell(TR('ixn.thieves', ixnName(k)).color('red'))
     return
   }
   let points = []
   near.forEach(k => { points = points.concat(ixnWalk(o.machines[k].at.slice(1), points.length ? points[points.length - 1] : o.last)) })
   ixnMem.runs[u] = { kind: 'walk', n: n, dim: dim, who: who, kinds: near, points: points, i: 0 }
-  let q = points[0]
+  // he appears at the first point of his walk where he can stand, or beside the owner
+  let q = null
+  points.forEach(b => { if (!q) { let y = ixnFloor(s, dim, b); if (y !== null) q = [b[0], y, b[2]] } })
+  q = q || ixnRoom(s, dim, [p.x, p.y, p.z], 3, 0) || [Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)]
   opsCmd(s, dim, `summon villager ${q[0] + 0.5} ${q[1]} ${q[2] + 0.5} {NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Offers:{Recipes:[]},CustomNameVisible:1b,CustomName:'{"translate":"dune.ixn.who.${who}","insertion":"dune:${IXN_LOOKS[who]}"}',Tags:["ixn_npc","ixn_i_${n}","${IXN_SESSION}"]}`)
   p.tell(TR('ixn.here', TR('ixn.who.' + who)).color('red'))
 }
@@ -388,13 +422,14 @@ function ixnStep(s, st, p, o) {
   let q = run.points[run.i++]
   // he stands on the floor there, a step up or down if need be: he does not walk into a wall
   let y = ixnFloor(s, run.dim, q)
-  if (y === null) return
-  q = [q[0], y, q[2]]
-  opsCmd(s, run.dim, `tp @e[tag=${ixnTag(run)},limit=1] ${q[0] + 0.5} ${q[1]} ${q[2] + 0.5}`)
-  opsCmd(s, run.dim, `particle minecraft:end_rod ${q[0] + 0.5} ${q[1] + 1.6} ${q[2] + 0.5} 0.1 0.1 0.1 0 3 force ${p.username}`)
+  // no room there: he stays where he is, but the rock does not silence a machine which runs
+  let blocked = y === null
+  if (!blocked) q = [q[0], y, q[2]]
+  if (!blocked) opsCmd(s, run.dim, `tp @e[tag=${ixnTag(run)},limit=1] ${q[0] + 0.5} ${q[1]} ${q[2] + 0.5}`)
+  if (!blocked) opsCmd(s, run.dim, `particle minecraft:end_rod ${q[0] + 0.5} ${q[1] + 1.6} ${q[2] + 0.5} 0.1 0.1 0.1 0 3 force ${p.username}`)
   let eye = [q[0] + 0.5, q[1] + 1.6, q[2] + 0.5], get = (x, y, z) => ixnBlock(s, run.dim, x, y, z)
   let era = ixnEra(s), day = ixnDayNow(s)
-  let found = run.kinds.filter(k => ixnSearch(o, k, get, eye, era, day))
+  let found = run.kinds.filter(k => !(blocked && o.machines[k] && o.machines[k].cut) && ixnSearch(o, k, get, eye, era, day))
   if (!found.length) return
   ixnCaught(s, p, o, found, q)
   ixnEndRun(s, u)
@@ -443,9 +478,9 @@ function ixnSweep(s) {
   let live = {}
   Object.keys(ixnMem.dealers).forEach(u => { if (ixnMem.clock < ixnMem.dealers[u].until) live['ixn_d_' + ixnMem.dealers[u].n] = true; else delete ixnMem.dealers[u] })
   Object.keys(ixnMem.runs).forEach(u => { live[ixnTag(ixnMem.runs[u])] = true })
-  ;['minecraft:overworld', 'dune:arrakis'].forEach(dim => {
+  s.getAllLevels().forEach(level => {   // a machine can stand on any world
     let gone = []
-    s.getLevel(dim).getEntities().forEach(en => {
+    level.getEntities().forEach(en => {
       let tags = en.getTags()
       if (!tags.contains('ixn_npc') && !tags.contains('ixn_thief')) return
       let keep = false

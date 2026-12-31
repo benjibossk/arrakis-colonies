@@ -53,6 +53,11 @@
    "type": "patchouli:text",
    "anchor": "industry",
    "text": "$(l)Drei Gewerbe$()$(br2)Dein Berater weiß, wo es auf Arrakis Stravidium und Kreosot gibt und auf Salusa Secundus die Shigadraht-Ranke.$(br2)Vertreib die Plünderer, dann nimm die $(l)6$() Blöcke. Die Ranke braucht eine Schere. Danach verkauft dir die Gilde je $(l)16$() Stück.$(br2)Create-Maschinen tun den Rest: Jede Ware nennt den nächsten Schritt. Die ersten guten Stücke bringen $(l)30$() Solari."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ixian",
+   "text": "$(l)Ixianische Maschinen$()$(br2)Ein ixianischer Händler, gerufen über deinen Berater, verkauft sechs denkende Maschinen in Teilen. Setze ein Messinggehäuse, gib Welle, Literjon und Redstone in der richtigen Folge. Das Schild nennt, was nie zuerst kommt.$(br2)Läuft sie, wächst der Verdacht. Bei $(l)6$() kommt ein Inspektor.$(br2)Abschalten und einmauern, melden oder zahlen, höchstens $(l)2$() Mal. Gefunden: $(l)3$() Kriegstage versiegelt."
   }
  ]
 }

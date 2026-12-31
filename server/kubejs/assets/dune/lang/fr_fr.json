@@ -10167,6 +10167,7 @@
   "dune.ixn.raided": "Machine abîmée par les voleurs : %s. Hors d'usage, en jours de guerre : %s.",
   "dune.ixn.found": "Trouvée : %s est scellée %s jours de guerre.",
   "dune.ixn.thieves": "Des voleurs visent votre machine : %s. Arrêtez-les.",
+  "dune.ixn.thief": "Voleur de machines",
   "dune.ixn.dealer": "Marchand ixien",
   "dune.ixn.dealer.hello": "Des machines en pièces. Apportez plastacier cultivé et fil shiga.",
   "dune.ixn.dealer.known": "Pour vous, un meilleur prix.",

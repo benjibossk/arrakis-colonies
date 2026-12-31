@@ -10167,6 +10167,7 @@
   "dune.ixn.raided": "Macchina danneggiata dai ladri: %s. Giorni di guerra fuori uso: %s.",
   "dune.ixn.found": "Trovata: %s sigillata per %s giorni di guerra.",
   "dune.ixn.thieves": "Arrivano i ladri per %s. Fermali.",
+  "dune.ixn.thief": "Ladro di macchine",
   "dune.ixn.dealer": "Mercante ixiano",
   "dune.ixn.dealer.hello": "Macchine a pezzi. Porta plastacciaio coltivato e filo shiga.",
   "dune.ixn.dealer.known": "Per te, un prezzo migliore.",

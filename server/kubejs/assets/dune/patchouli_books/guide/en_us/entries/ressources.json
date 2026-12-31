@@ -53,6 +53,11 @@
    "type": "patchouli:text",
    "anchor": "industry",
    "text": "$(l)Three industries$()$(br2)Your counsel knows where stravidium and creosote are found on Arrakis, and the shigawire vine on Salusa Secundus.$(br2)Drive off the scavengers, then take the $(l)6$() blocks. The vine needs shears. After that, the Guild sells you $(l)16$() at a time.$(br2)Create machines do the rest: each good names its next step. The first fine goods you show are paid $(l)30$() solari."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ixian",
+   "text": "$(l)Ixian machines$()$(br2)An Ixian dealer, called through your counsel, sells six thinking machines in parts. Set a brass casing and feed it a shaft, a literjon and redstone in the right order. Its plate says which never comes first.$(br2)A running machine draws suspicion each war day. At $(l)6$(), an inspector is announced.$(br2)Cut it off and wall it in, declare it, or pay him, $(l)2$() times at most. Found, it is sealed $(l)3$() war days."
   }
  ]
 }

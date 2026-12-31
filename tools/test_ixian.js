@@ -347,6 +347,65 @@ function play() {
   forget(); seconds(w, api, 95)
   assert(told('ixn.raided') && !told('ixn.found') && !thieves().length, 'thieves left alone take nothing')
 
+  // ---------- machines in the rock: nobody is put inside a wall ----------
+  const LANG_EN = JSON.parse(fs.readFileSync(path.join(__dirname, '../server/kubejs/assets/dune/lang/en_us.json'), 'utf8'))
+  const people = () => w.sent.map(c => /summon \S+ (\S+) (\S+) (\S+) .*ixn_(npc|thief)/.exec(c)).filter(Boolean).map(m => ({ x: +m[1], y: +m[2], z: +m[3] }))   // where each one was put
+  const stands = why => people().forEach(e => {
+    const x = Math.floor(e.x), y = Math.floor(e.y), z = Math.floor(e.z)
+    assert(id(x, y, z) == 'minecraft:air' && id(x, y + 1, z) == 'minecraft:air' && y >= Y, why + ': inside a wall at ' + [x, y, z])
+    assert(y == Y || id(x, y - 1, z) != 'minecraft:air', why + ': in the air at ' + [x, y, z])
+  })
+  const dressed = () => thieves().forEach(e => {
+    const look = /"insertion":"dune:([a-z_]+)\/([a-z_]+)"/.exec(e.summoned), name = /"translate":"([^"]+)"/.exec(e.summoned)
+    assert(look && fs.existsSync(path.join(__dirname, '../server/kubejs/assets/minecolonies/textures/entity/citizen', look[1])), 'a thief with no clothes of the desert')
+    assert(name && LANG_EN[name[1]], 'a thief with no name')
+    assert(/HandItems:\[\{id:/.test(e.summoned), 'a thief with no blade')
+  })
+  // solid rock around the machine, a cell of one block beside it for the owner
+  const rock = [], pillars = []
+  for (let x = 92; x <= 112; x++) for (let z = 90; z <= 110; z++) for (let y = Y; y <= Y + 5; y++) {
+    if (!(y <= Y + 1 && z == 100 && (x == 101 || x == 100)) && !(x == 102 && y == Y && z == 100)) rock.push([x, y, z])
+  }
+  ;[5, 3].forEach(r => [[r, 0], [r, r], [0, r], [-r, r], [-r, 0], [-r, -r], [0, -r], [r, -r]].forEach(d => { for (let y = Y; y <= Y + 4; y++) pillars.push([102 + d[0], y, 100 + d[1]]) }))
+  const fill = list => list.forEach(b => lay(b[0], b[1], b[2])), dig = list => list.forEach(b => gone(b[0], b[1], b[2]))
+  const inspected = () => { forget(); g.ixnTest(s, p, 'inspect'); seconds(w, api, 2); assert.strictEqual(people().length, 1, 'nobody comes underground'); stands('inspector'); seconds(w, api, 30) }
+  g.ixnReset(s, p); w.era = 4; w.day += 10
+  build('press', 102, 100)
+  fill(rock)
+  inspected()
+  assert(told('ixn.found') && !told('ixn.passed'), 'a machine which runs in the rock is not heard')
+  w.day += 10
+  sneak = true; click(102, Y, 100); sneak = false
+  assert(own().machines.press.cut)
+  inspected()
+  assert(told('ixn.passed') && !told('ixn.found'), 'a machine cut off in the rock is found')
+  dig(rock); fill(pillars)
+  w.day += 10
+  inspected()
+  assert(told('ixn.passed') && !told('ixn.found'), 'seen from a place where nobody stands')
+  dig(pillars); fill(rock)
+  w.day += 10; w.era = 5
+  sneak = true; click(102, Y, 100); sneak = false
+  forget(); g.ixnTest(s, p, 'inspect'); seconds(w, api, 2)
+  assert.strictEqual(thieves().length, 2, 'no thieves on a buried machine')
+  stands('thieves'); dressed()
+  thieves().forEach(e => e.discard()); seconds(w, api, 2)
+  // the dealer, called from the cell
+  w.day += 20; seconds(w, api, 320); w.entities.length = 0
+  forget(); g.ixnDealer(s, p)
+  assert.strictEqual(people().length, 1, 'no dealer underground')
+  stands('dealer')
+  dig(rock)
+  // a person left on another world is swept too
+  {
+    let swept = 0
+    const all = s.getAllLevels, left = { tags: { contains: k => k == 'ixn_npc', forEach() {} }, getTags() { return this.tags }, discard() { swept++ }, isAlive: () => true }
+    s.getAllLevels = () => all().concat([{ getEntities: () => [left] }])
+    seconds(w, api, 30)
+    s.getAllLevels = all
+    assert(swept > 0, 'a person left on another world stays')
+  }
+
   g.ixnSwitch(s, p, false)
   assert(!w.entities.length, 'closing leaves people behind')
   clean()
@@ -562,6 +621,13 @@ const DEFECTS = {
   'own goods give no rebate': [ENGINE, '(1 - 0.25 * used)', '1'],
   'the dealer never says it': [GAME, "p.tell(TR('lse.ixn.own').color('aqua'))", '0'],
   'the own price is always asked': [GAME, 'let c = own ? ', 'let c = true ? '],
+  'the rock silences a machine': [GAME, 'let blocked = y === null', 'let blocked = y === null; if (blocked) return'],
+  'seen through a wall he cannot enter': [GAME, '!(blocked && o.machines[k] && o.machines[k].cut) && ', ''],
+  'the inspector starts in the wall': [GAME, 'if (y !== null) q = [b[0], y, b[2]]', 'q = b'],
+  'the thieves start in the wall': [GAME, 'let q = ixnRoom(s, dim, at, r, turn)\n', 'let q = [Math.floor(at[0]) + Math.round(r * Math.cos(turn)), Math.floor(at[1]), Math.floor(at[2])]\n'],
+  'the dealer starts in the wall': [GAME, 'let spot = ixnRoom(s, ixnDim(p), [p.x, p.y, p.z], 2, 0) || ', 'let spot = [Math.floor(p.x) + 2, Math.floor(p.y), Math.floor(p.z)] || '],
+  'thieves in plain clothes': [GAME, ',"insertion":"dune:contrebande/knight"', ''],
+  'only two worlds are swept': [GAME, 's.getAllLevels().forEach(', '[s.getAllLevels()[0]].forEach('],
   'inspected from afar': [GAME, 'if (!near.some(k => ixnAway(p, o.machines[k].at) <= IXN_SITE)) return', '']
 }
 const readFile = fs.readFileSync
@@ -584,3 +650,16 @@ if (process.argv[2] == 'defects') {
 }
 play()
 console.log('test_ixian: rules and game pass')
+
+// the page of the guide says the numbers of the game
+{
+  const vm = require('vm'), kube = path.join(__dirname, '../server/kubejs'), book = path.join(kube, 'assets/dune/patchouli_books/guide'), g = vm.createContext({})
+  vm.runInContext(fs.readFileSync(path.join(kube, 'server_scripts/dune_ixian_engine.js'), 'utf8') + '\nthis.want = [IXN_ANNOUNCE, IXN_PAY_TIMES, IXN_SEAL].map(String).sort().join()', g)
+  const langs = fs.readdirSync(book).filter(l => fs.existsSync(path.join(book, l, 'entries/ressources.json')))
+  nodeAssert.strictEqual(langs.length, 11, 'eleven languages')
+  langs.forEach(l => {
+    const page = JSON.parse(fs.readFileSync(path.join(book, l, 'entries/ressources.json'), 'utf8')).pages.find(p => p.anchor === 'ixian')
+    nodeAssert(page, l + ': no page')
+    nodeAssert.strictEqual(page.text.match(/\$\(l\)\d+\$\(\)/g).map(m => m.replace(/\D/g, '')).sort().join(), g.want, l + ': other numbers than the game')
+  })
+}

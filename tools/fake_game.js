@@ -153,7 +153,7 @@ function boot(w, files, names, extra) {
     getWorldData: () => ({ getDifficulty: () => ({ getId: () => w.peaceful ? 0 : 2 }) }),
     persistentData: { getString: k => w.data[k] === undefined ? '' : String(w.data[k]), putString: (k, v) => { w.data[k] = kept(k, v) }, getInt: k => Number(w.data[k] || 0),
       putInt: (k, v) => { w.data[k] = v }, getBoolean: k => !!w.data[k], putBoolean: (k, v) => { w.data[k] = v } },
-    getLevel: () => level, overworld: () => ({ time: w.tick }), runCommandSilent: command,
+    getLevel: () => level, getAllLevels: () => [level], overworld: () => ({ time: w.tick }), runCommandSilent: command,
     scheduleInTicks: (n, fn) => w.later.push([w.tick + n, fn]), tell: t => w.said.push(t.key),
     getTickTimesNanos: () => Array(100).fill(20e6)
   }
