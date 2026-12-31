@@ -25902,7 +25902,7 @@ hash = "f1bd1ccb7f910ee66adefda089ef51b64999d942624fbc1f0197daeb8eaa2017"
 
 [[files]]
 file = "kubejs/server_scripts/dune_standard.js"
-hash = "42b9dbb06a4a4536df5286aeef5a86275627c53a72c36f52a5a2ed10acef2c08"
+hash = "3ccc69837d2b3e8edb8406e461c7d8e99753a7abddd7191ef13c3b92ecd6734f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_standard_engine.js"
