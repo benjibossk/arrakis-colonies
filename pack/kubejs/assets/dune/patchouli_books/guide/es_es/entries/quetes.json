@@ -11,6 +11,11 @@
   {
    "type": "patchouli:text",
    "text": "Las recompensas se reclaman haciendo clic en ellas. En el mapa (tecla M) puedes reclamar chunks para tu equipo y protegerlos."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "memories",
+   "text": "$(l)Recuerdos y veladas$()$(br2)Cuando uno de vosotros ha bebido el Agua de Vida, los $(l)5$() recuerdos del largo camino se unen a las misiones de vuestro consejero. La vía elegida en uno cambia un paso del siguiente.$(br2)¿Poco tiempo? Pedidle el programa de la noche: $(l)30$(), $(l)60$() o $(l)90$() minutos. Da misiones que deberían caber, sin contar los viajes."
   }
  ]
 }

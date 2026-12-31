@@ -11,6 +11,11 @@
   {
    "type": "patchouli:text",
    "text": "Le ricompense si ritirano cliccandoci sopra. Sulla mappa (tasto M) puoi rivendicare dei chunk per la tua squadra e proteggerli."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "memories",
+   "text": "$(l)Ricordi e serate$()$(br2)Quando uno di voi ha bevuto l'Acqua della Vita, i $(l)5$() ricordi della lunga strada si uniscono alle missioni del vostro consigliere. La via presa in uno cambia un passo del successivo.$(br2)Poco tempo? Chiedetegli il programma della serata: $(l)30$(), $(l)60$() o $(l)90$() minuti. Elenca missioni che dovrebbero starci, viaggi esclusi."
   }
  ]
 }

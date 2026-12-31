@@ -11,6 +11,11 @@
   {
    "type": "patchouli:text",
    "text": "Les récompenses se réclament en cliquant dessus. Sur la carte (touche M), tu peux revendiquer des chunks pour ton équipe et les protéger."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "memories",
+   "text": "$(l)Souvenirs et soirées$()$(br2)Dès que l'un de vous a bu l'Eau de Vie, les $(l)5$() souvenirs de la longue route rejoignent les missions de votre conseiller. La voie prise dans l'un change une étape du suivant.$(br2)Peu de temps ? Demandez-lui le programme de la soirée : $(l)30$(), $(l)60$() ou $(l)90$() minutes. Il liste des missions qui devraient tenir, voyages non comptés."
   }
  ]
 }

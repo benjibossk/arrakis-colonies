@@ -1,4 +1,4 @@
-// What goes with dune_story_x5d.js: the switch that keeps the new missions shut until an operator opens them, the
+// What goes with dune_story_x5d.js: the switch of the new missions (the lots open it: dune_lots_engine.js), the
 // Water of Life before the long road, what one memory leaves to the next, and the evening by the time one has
 // (a short list of missions whose estimated minutes fit 30, 60 or 90). Saved in persistentData 'dune_d5x'.
 // dune_eras.js asks d5xShut, dune_ops.js calls d5xStart and d5xClose. Tested by tools/test_dfive.js.

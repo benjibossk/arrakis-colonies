@@ -11,6 +11,11 @@
   {
    "type": "patchouli:text",
    "text": "Belohnungen holst du ab, indem du sie anklickst. Auf der Karte (Taste M) kannst du Chunks für dein Team beanspruchen und schützen."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "memories",
+   "text": "$(l)Erinnerungen und Abende$()$(br2)Hat jemand von euch das Wasser des Lebens getrunken, kommen die $(l)5$() Erinnerungen des langen Weges zu den Missionen eures Beraters. Der Weg in der einen ändert einen Schritt der nächsten.$(br2)Wenig Zeit? Fragt ihn nach dem Abendprogramm: $(l)30$(), $(l)60$() oder $(l)90$() Minuten. Es nennt passende Missionen, Reisen nicht mitgezählt."
   }
  ]
 }
