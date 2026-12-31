@@ -1,10 +1,12 @@
 // A town with real work: a MineColonies colony which belongs to its House, not to a player (docs/LIVING_VILLAGES.md).
-// Nothing is founded alone: an operator stands on a level site and types /dune_villages town. The town is then one more
-// village of the register (its steward speaks for it). Whoever leads it is an officer there; the House stays the owner.
+// It is founded alone, once, on ground nobody has walked, far from the players of its world (townSeek). An operator may
+// also stand on a level site and type /dune_villages town. The town is then one more village of the register (its steward speaks for it). Whoever leads it is an officer there; the House stays the owner.
 // Cost: the colony sleeps by itself when nobody is near; here one look every ten seconds, only with a player in town.
 const TOWN_KEY = 'vil_towns'
 let townBusy = false   // one founding at a time
 const TOWN = { every: 200, near: 80, people: 14, steep: 8, x: [-8, 72], z: [-27, 53], up: 24, step: 8, hold: 1200 }
+// the search: every so many ticks, so many spots a look, from so far to so far; tries: spots in all, then it gives up
+const TSK = { every: 200, spots: 3, from: 350, to: 900, tries: 600, load: 20, alone: 200 }
 const VIL_TOWNS = {
   atreides: {
     k: 'town_atreides_caladan_2:0,0', pack: 'House Atreides - Caladan', owner: 'a7e1de50-0000-4000-8000-00000ca1ada0', name: 'House Atreides',
@@ -164,6 +166,18 @@ function townGround(law, c) {
   })
   return out
 }
+// the ground as it is: its chunks are loaded
+function townLand(level, c) {
+  const tops = []
+  let wet = 0
+  for (let x = TOWN.x[0]; x <= TOWN.x[1]; x += TOWN.step) for (let z = TOWN.z[0]; z <= TOWN.z[1]; z += TOWN.step) {
+    level.getChunk((c.x + x) >> 4, (c.z + z) >> 4)
+    let top = Number(level.getHeight('motion_blocking_no_leaves', c.x + x, c.z + z))
+    tops.push(top)
+    if (Number(level.getHeight('ocean_floor', c.x + x, c.z + z)) < top) wet++
+  }
+  return townSite(tops, wet)
+}
 function townFound(s, p) {
   const dim = String(p.level.dimension), h = Object.keys(VIL_TOWNS).find(o => VIL_HOUSES[o].dim == dim)
   if (!vilOn(s)) return vilNo(p, 'off')
@@ -172,22 +186,19 @@ function townFound(s, p) {
   const all = townLoad(s), law = VIL_TOWNS[h], level = p.level
   if (all[h] && townCol(s, h, all[h])) return vilNo(p, 'town.had')
   // the operator stands in the middle
-  const c = { x: Math.floor(p.x) - 32, y: 0, z: Math.floor(p.z) - 13 }, tops = []
-  let wet = 0
-  for (let x = TOWN.x[0]; x <= TOWN.x[1]; x += TOWN.step) for (let z = TOWN.z[0]; z <= TOWN.z[1]; z += TOWN.step) {
-    level.getChunk((c.x + x) >> 4, (c.z + z) >> 4)
-    let top = Number(level.getHeight('motion_blocking_no_leaves', c.x + x, c.z + z))
-    tops.push(top)
-    if (Number(level.getHeight('ocean_floor', c.x + x, c.z + z)) < top) wet++
-  }
-  const site = townSite(tops, wet)
+  const c = { x: Math.floor(p.x) - 32, y: 0, z: Math.floor(p.z) - 13 }, site = townLand(level, c)
   if (site.why) return vilNo(p, 'town.' + site.why, site.by || 0, TOWN.steep)
   c.y = site.y
   if (!townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, c.y + 1, c.z + 24))) return vilNo(p, 'town.near')
+  townBegin(s, h, c, why => why ? vilNo(p, why) : p.tell(TR('vil.town.work').color('gold')), v => p.tell(TR('vil.town.done', vilSietch(v)).color('gold')))
+}
+// c: the corner of the town, on ground already found good. say(why) with '' at the start; done(village) at the end
+function townBegin(s, h, c, say, done) {
+  const law = VIL_TOWNS[h], dim = VIL_HOUSES[h].dim
   townRelease(s, h)   // of a town deleted in its first minute
   townBusy = true
   townForce(s, h, c, 'add')
-  p.tell(TR('vil.town.work').color('gold'))
+  say('')
   const jobs = townGround(law, c)
   const next = () => {   // one command every other tick: a layer of the ground is 26 000 blocks
     if (jobs.length) {
@@ -200,11 +211,127 @@ function townFound(s, p) {
       townUndo(s, h)
     }
     townBusy = false
-    if (why) { townForce(s, h, c, 'remove'); return vilNo(p, why == 'full' ? 'full' : 'town.' + why) }
-    p.tell(TR('vil.town.done', vilSietch(vilGet(vilLoad(s), law.k))).color('gold'))
+    if (why) { townForce(s, h, c, 'remove'); return say(why == 'full' ? 'full' : 'town.' + why) }
+    playNote(s, 'town|founded|' + h)   // dune_playlog.js
+    tskSave(s, h, { end: 1 })   // once in a world: a town deleted by an operator does not come back alone
+    done(vilGet(vilLoad(s), law.k))
     s.scheduleInTicks(TOWN.hold, () => townRelease(s, h))   // the plans are laid down block after block
   }
   s.scheduleInTicks(20, next)
+}
+
+// ---------- a town nobody has to ask for ----------
+// { house: { n: spots looked at, at: the ground being loaded, end: founded once, or given up } }
+const TSK_KEY = 'vil_town_seek'
+const tskLoad = s => townRead(s.persistentData.getString(TSK_KEY))
+function tskSave(s, h, one) {
+  const all = tskLoad(s)
+  all[h] = one
+  s.persistentData.putString(TSK_KEY, JSON.stringify(all))
+}
+// spot number n around a place: turns by the golden angle, from the near ring to the far one
+function tskSpot(n, x, z) {
+  const far = TSK.from + (n * 53) % (TSK.to - TSK.from), a = n * 2.39996
+  return { x: Math.round(x + Math.cos(a) * far) - 32, z: Math.round(z + Math.sin(a) * far) - 13 }
+}
+const tskAlone = (s, h, c) => !joueurs(s).some(p => String(p.level.dimension) == VIL_HOUSES[h].dim && Math.hypot(p.x - c.x - 32, p.z - c.z - 13) < TSK.alone)
+// the shape of the land, from the noise only: no chunk is made. A column costs some milliseconds: one a tick. good(site) at the end
+function tskSite(s, level, c, good) {
+  const src = level.getChunkSource(), gen = src.getGenerator(), rnd = src.randomState(), tops = [], todo = []
+  let wet = 0
+  for (let x = TOWN.x[0]; x <= TOWN.x[1]; x += 16) for (let z = TOWN.z[0]; z <= TOWN.z[1]; z += 16) todo.push([c.x + x, c.z + z])
+  const all = todo.length, next = () => {
+    let site = null
+    try {
+      let q = todo.shift(), top = Number(gen.getBaseHeight(q[0], q[1], $Hauteur.WORLD_SURFACE_WG, level, rnd))
+      tops.push(top)
+      if (top <= Number(gen.getSeaLevel()) + 1 && Number(gen.getBaseHeight(q[0], q[1], $Hauteur.OCEAN_FLOOR_WG, level, rnd)) < top) wet++
+      if (wet > all / 10) site = { why: 'wet' }   // the sea: no need to see the rest
+      else if (!todo.length) site = townSite(tops, wet)
+    } catch (err) {
+      console.error('[dune] the land was not read: ' + err)
+      site = { why: 'failed' }
+    }
+    if (site) good(site)
+    else s.scheduleInTicks(1, next)
+  }
+  next()
+}
+let tskBusy = false   // a look lasts some seconds
+function townSeek(s, h) {
+  const one = tskLoad(s)[h] || { n: 0 }, dim = VIL_HOUSES[h].dim
+  if (one.end || one.at || townBusy || tskBusy) return
+  if (townLoad(s)[h]) return tskSave(s, h, { end: 1 })   // founded before the search existed
+  const men = joueurs(s).filter(p => String(p.level.dimension) == dim)
+  if (!men.length) return
+  const level = s.getLevel(dim), x = men[0].x, z = men[0].z
+  let left = TSK.spots
+  tskBusy = true
+  const next = () => {
+    if (!left--) {
+      tskBusy = false
+      if (one.n >= TSK.tries) {
+        one.end = 1
+        console.warn('[dune] no ground for the town of ' + h + ' after ' + one.n + ' spots')
+      }
+      return tskSave(s, h, one)
+    }
+    const c = tskSpot(++one.n, x, z)
+    if (!tskAlone(s, h, c) || !townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return next()
+    tskSite(s, level, c, site => {
+      if (site.why) return next()
+      tskBusy = false
+      if (townBusy || townLoad(s)[h]) return   // an operator was faster
+      one.at = c
+      tskSave(s, h, one)
+      tskOpen(s, h, one)
+    })
+  }
+  next()
+}
+// the chunks are made one by one, so that nobody feels it; one that was built on, or lived in, sends the search elsewhere
+function tskOpen(s, h, one) {
+  const c = one.at, dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), chunks = []
+  townBusy = true
+  for (let x = (c.x + TOWN.x[0]) >> 4; x <= (c.x + TOWN.x[1]) >> 4; x++) for (let z = (c.z + TOWN.z[0]) >> 4; z <= (c.z + TOWN.z[1]) >> 4; z++) chunks.push([x, z])
+  const leave = why => {
+    if (why) console.info('[dune] ground refused for the town of ' + h + ': ' + why)
+    townBusy = false
+    townForce(s, h, c, 'remove')
+    delete one.at
+    tskSave(s, h, one)
+  }
+  const next = () => {
+    try {
+      let q = chunks.shift()
+      if (q) {
+        s.runCommandSilent(`execute in ${dim} run forceload add ${q[0] * 16} ${q[1] * 16}`)
+        if (!landFree(level, q[0], q[1])) return leave('not wild')   // dune_landing.js
+        return s.scheduleInTicks(TSK.load, next)
+      }
+      let site = townLand(level, c)
+      if (site.why) return leave(site.why)
+      if (!vilOn(s) || !tskAlone(s, h, c)) return leave('somebody is close')
+      c.y = site.y
+      townBegin(s, h, c, why => {
+        if (why) return leave(why)
+        delete one.at   // from here the town itself answers for its chunks
+      }, () => console.info('[dune] the town of ' + h + ' stands at ' + c.x + ' ' + c.y + ' ' + c.z))
+    } catch (err) {
+      console.error('[dune] no ground for the town: ' + err)
+      leave('')
+    }
+  }
+  s.scheduleInTicks(TSK.load, next)
+}
+// The town is spoken of, once in a session, to who has never seen it
+const tskTold = {}
+function townHeard(s, h, t, p, near) {
+  const id = String(p.uuid)
+  if (near) { if (!p.persistentData.getBoolean('dune_town_' + h)) p.persistentData.putBoolean('dune_town_' + h, true); return }
+  if (tskTold[id] || p.persistentData.getBoolean('dune_town_' + h) || t.hold) return
+  tskTold[id] = 1
+  p.tell(opsWhere(p, { dim: VIL_HOUSES[h].dim, x: t.x + 32, y: t.y, z: t.z + 13 }, 'vil.town.heard'))   // dune_ops.js
 }
 // a founding that broke in the middle leaves no colony behind
 function townUndo(s, h) {
@@ -272,14 +399,29 @@ function townLook(s, h, all, near) {
 }
 ServerEvents.tick(e => {
   const s = e.server
+  if (s.getTickCount() % TSK.every == 57 && vilOn(s)) Object.keys(VIL_TOWNS).forEach(h => {
+    try { townSeek(s, h) } catch (err) { console.error('[dune] no ground was looked for: ' + err) }
+  })
   if (s.getTickCount() % TOWN.every != 131 || !s.persistentData.getString(TOWN_KEY) || !vilOn(s)) return
   const all = townLoad(s)
   Object.keys(all).forEach(h => {
     if (!VIL_TOWNS[h]) return
-    const t = all[h], near = joueurs(s).filter(p => String(p.level.dimension) == VIL_HOUSES[h].dim && Math.hypot(p.x - t.x - 32, p.z - t.z - 13) < TOWN.near)
+    const t = all[h], here = p => Math.hypot(p.x - t.x - 32, p.z - t.z - 13) < TOWN.near
+    const men = joueurs(s).filter(p => String(p.level.dimension) == VIL_HOUSES[h].dim), near = men.filter(here)
+    men.forEach(p => townHeard(s, h, t, p, here(p)))
     if (!near.length) return
     try { townLook(s, h, all, near) } catch (err) { console.error('[dune] the town was not looked after: ' + err) }
   })
 })
 // a founding cut short by a stop of the server leaves its chunks forced
 ServerEvents.loaded(e => { const s = e.server; Object.keys(townLoad(s)).forEach(h => { if (VIL_TOWNS[h]) townRelease(s, h) }) })
+// the same for a search cut short: it goes on elsewhere
+ServerEvents.loaded(e => {
+  const s = e.server, all = tskLoad(s)
+  Object.keys(all).forEach(h => {
+    if (!VIL_TOWNS[h] || !all[h].at) return
+    if (!townLoad(s)[h]) townForce(s, h, all[h].at, 'remove')
+    delete all[h].at
+    tskSave(s, h, all[h])
+  })
+})

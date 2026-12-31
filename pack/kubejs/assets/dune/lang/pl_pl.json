@@ -13929,6 +13929,7 @@
   "dune.vil.harkonnen.end_button": "[Zakończ to]",
   "dune.vil.town.work": "Trwa przygotowanie terenu pod miasto.",
   "dune.vil.town.done": "Miasto %s zostało założone. Mieszkańcy przybywają, gdy ktoś tam jest.",
+  "dune.vil.town.heard": "Mówi się o nowym mieście rodu Atreidów, Orsie: odległość %1$s bloków, %2$s.",
   "dune.vil.town.steep": "Teren jest tu zbyt nierówny: różnica %s bloków, najwyżej %s.",
   "dune.vil.town.wet": "Na tym terenie jest woda. Wybierz suchy grunt.",
   "dune.vil.town.near": "Inna kolonia jest zbyt blisko.",

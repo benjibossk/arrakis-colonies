@@ -13929,6 +13929,7 @@
   "dune.vil.harkonnen.end_button": "［終わらせる］",
   "dune.vil.town.work": "町の土地を整えています。",
   "dune.vil.town.done": "%sの町が築かれました。誰かがいる間、住民がやって来ます。",
+  "dune.vil.town.heard": "アトレイデス家の新しい町オルサの噂が流れている:%1$sブロック先、%2$s。",
   "dune.vil.town.steep": "ここは起伏が大きすぎます。高低差%sブロック、上限は%sです。",
   "dune.vil.town.wet": "この場所には水があります。乾いた土地を選んでください。",
   "dune.vil.town.near": "別のコロニーが近すぎます。",

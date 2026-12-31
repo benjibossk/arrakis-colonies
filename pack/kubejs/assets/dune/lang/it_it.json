@@ -13929,6 +13929,7 @@
   "dune.vil.harkonnen.end_button": "[Falla finita]",
   "dune.vil.town.work": "Il terreno della città è in preparazione.",
   "dune.vil.town.done": "La città di %s è fondata. I suoi abitanti arrivano finché qualcuno è presente.",
+  "dune.vil.town.heard": "Si parla di una nuova città della Casa Atreides, Orsa: a %1$s blocchi, %2$s.",
   "dune.vil.town.steep": "Il terreno qui è troppo irregolare: %s blocchi di dislivello, massimo %s.",
   "dune.vil.town.wet": "C’è acqua in questo terreno. Scegli un suolo asciutto.",
   "dune.vil.town.near": "Un’altra colonia è troppo vicina.",

@@ -35,8 +35,8 @@ function boot(change) {
     return t
   }
   const on = { touch: [], tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [], loaded: [] }
-  const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0, cols: {}, ground: () => 64, sea: () => 0 }
-  const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0), getBoolean: k => !!d[k] } }
+  const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0, cols: {}, ground: () => 64, sea: () => 0, looks: 0, notes: [], info: [], lived: () => false }
+  const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0), getBoolean: k => !!d[k], putBoolean: (k, v) => { d[k] = v ? 1 : '' } } }
   const tags = list => { const set = new Set(list); return { contains: t => set.has(t) } }
   const entity = over => {
     const en = Object.assign({ uuid: 'e' + (w.next++), x: 0, y: 64, z: 0, hp: 20, max: 20, level: null, tags: tags([]), persistentData: store(),
@@ -49,7 +49,9 @@ function boot(change) {
   // a world and who stands in it. built: { tag, x, z, r }, the structures the scripts look for by their tag
   const land = dim => {
     const here = () => w.entities.filter(e => (e.level || level) === l)
-    const l = { dimension: dim, getChunk() {}, getChunkSource: () => ({ getChunkNow: () => null }), registryAccess: () => null, hutAt: {}, setBlockAndUpdate(pos, b) { this.hutAt[[pos.x, pos.y, pos.z]] = { pos, setRotationMirror() {}, setPackName(n) { this.pack = n }, setBlueprintPath(f) { this.file = f } } }, getBlockEntity(pos) { return this.hutAt[[pos.x, pos.y, pos.z]] },
+    const l = { dimension: dim, getChunk() {}, getChunkSource: () => ({ getChunkNow: () => null, randomState: () => 'seed',
+      // the noise: a sea everywhere, unless a test says otherwise
+      getGenerator: () => ({ getSeaLevel: () => 63, getBaseHeight: (x, z, kind) => { w.looks++; const top = w.noise ? w.noise(x, z) : 64; return kind == 'floor' && !w.noise ? top - 9 : top } }) }), registryAccess: () => null, hutAt: {}, setBlockAndUpdate(pos, b) { this.hutAt[[pos.x, pos.y, pos.z]] = { pos, setRotationMirror() {}, setPackName(n) { this.pack = n }, setBlueprintPath(f) { this.file = f } } }, getBlockEntity(pos) { return this.hutAt[[pos.x, pos.y, pos.z]] },
       getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }),
       structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (at, tag) => {
         const b = w.built.find(o => 'dune:' + o.tag == tag && Math.abs(o.x - at.x) <= o.r && Math.abs(o.z - at.z) <= o.r)
@@ -123,7 +125,8 @@ function boot(change) {
   }
   const ctx = vm.createContext({
     Java: { loadClass: n => mc[n] || assert.fail('no class ' + n) }, BlockPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, duneHabiller: (c, h) => { c.dressed = h },
-    console: { log() {}, warn: m => { throw Error(m) }, error: m => { throw Error(m) } },
+    $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z) => !w.lived(x, z), playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key) => { w.where = at; return new Comp('dune.' + key, ['1', '2']) },
+    console: { log() {}, info: m => w.info.push(m), warn: m => { throw Error(m) }, error: m => { throw Error(m) } },
     Text: { translate: (k, a) => new Comp(k, a), of: t => new Comp(null, null, String(t)) },
     Item: { of: (id, n) => ({ id, count: n || 1, getDescriptionId: () => 'item.' + id.replace(':', '.') }) },
     ServerEvents: { tick: f => on.tick.push(f), commandRegistry: f => on.commands.push(f), loaded: f => on.loaded.push(f) },
@@ -152,7 +155,7 @@ function boot(change) {
   // in the order KubeJS reads them
   ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
-    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, VIL_TOWNS, TOWN_STOCK, townSite, townGrows, townChief, townGround, townLoad, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, townSite, townGrows, townChief, townGround, townLoad, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -656,7 +659,7 @@ function town(b, over) {
 test('a town is founded by an operator only, on a good site', b => {
   let t = town(b); const none = why => { assert(t.heard(t.p, 'vil.' + why), why); assert.strictEqual(Object.keys(t.w.cols).length, 0); assert(!t.w.ran.some(c => / run fill /.test(c)), why + ': the ground was touched') }
   t.run(t.p, 'dune_villages off', true); t.run(t.p, 'dune_villages town', true); none('off')
-  t.open(); assert.strictEqual(t.run(t.p, 'dune_villages town', false), false, 'a player founds a town'); t.tick(400); assert.strictEqual(Object.keys(t.w.cols).length, 0, 'a town by itself')
+  t.open(); assert.strictEqual(t.run(t.p, 'dune_villages town', false), false, 'a player founds a town'); t.tick(400); assert.strictEqual(Object.keys(t.w.cols).length, 0, 'a town in the sea')
   t = town(b); t.w.sea = x => (x > 50 ? 3 : 0); t.found(); none('town.wet')
   t = town(b); t.w.ground = x => 64 + Math.floor(x / 4); t.found(); none('town.steep')
   t = town(b); t.w.close = true; t.found(); none('town.near')
@@ -664,6 +667,65 @@ test('a town is founded by an operator only, on a good site', b => {
   // a pond is not the sea, and a few trees are not a slope
   t = town(b); t.w.sea = (x, z) => (x == 0 && z < 10 ? 3 : 0); assert(t.found())
   t = town(b); t.w.ground = (x, z) => (x == 0 && z == 13 - 13 ? 75 : 64); assert(t.found())
+})
+const forced = t => { const on = new Set(); t.w.ran.forEach(c => {   // chunks still held by the town or its search
+  const m = /run forceload (add|remove) (-?\d+) (-?\d+)(?: (-?\d+) (-?\d+))?$/.exec(c)
+  if (m) for (let x = m[2] >> 4; x <= (m[4] || m[2]) >> 4; x++) for (let z = m[3] >> 4; z <= (m[5] || m[3]) >> 4; z++) on[m[1] == 'add' ? 'add' : 'delete'](x + ',' + z)
+}); return on.size }
+const seek = t => JSON.parse(t.s.persistentData.getString('vil_town_seek') || '{}').atreides || {}
+const wild = b => { const t = town(b); t.w.noise = () => 64; t.open(); return t }
+const cols = t => Object.values(t.w.cols)
+test('a town is born alone, once, far from everybody', b => {
+  let t = wild(b); t.tick(200)
+  assert.strictEqual(cols(t).length, 1, 'no town by itself'); assert.strictEqual(cols(t)[0].huts.length, 10); assert(t.v(), 'not in the register')
+  assert(Math.hypot(t.v().x - t.p.x, t.v().z - t.p.z) > 300, 'it falls on the head of the player'); assert.deepEqual(t.w.notes, ['town|founded|atreides']); assert.strictEqual(forced(t), 0, 'chunks forced for ever')
+  assert(!t.w.ran.some(c => /forceload add (\S+ ){3}/.test(c)) || t.w.ran.findIndex(c => /forceload add \S+ \S+$/.test(c)) < t.w.ran.findIndex(c => /forceload add (\S+ ){3}/.test(c)), 'the whole ground is made at once')
+  t.tick(2000); assert.strictEqual(t.w.founded, 1, 'a second town'); assert.strictEqual(seek(t).end, 1)
+  // deleted by an operator: it does not come back
+  t.w.cols = {}; t.s.persistentData.putString('vil_towns', ''); t.tick(2000); assert.strictEqual(t.w.founded, 1, 'a deleted town comes back')
+  // founded before the search existed: nothing is looked for
+  t = town(b); t.found(); t.s.persistentData.putString('vil_town_seek', ''); t.w.noise = () => 64; t.w.looks = 0; t.tick(600); assert.strictEqual(t.w.looks, 0); assert.strictEqual(t.w.founded, 1)
+  // nobody on Caladan, or the villages shut: no search
+  t = wild(b); t.p.level = t.world(OPS); t.tick(600); assert.strictEqual(t.w.looks, 0, 'it looks for nobody')
+  t = town(b); t.w.noise = () => 64; t.s.persistentData.putString('vil_on', '0'); t.tick(600); assert.strictEqual(t.w.looks, 0, 'it looks behind a shut gate')
+})
+test('the ground of a town: dry, level, wild, away from players', b => {
+  const none = (t, why) => { t.tick(1000); assert.strictEqual(cols(t).length, 0, why); assert.strictEqual(forced(t), 0, why + ': chunks forced for ever'); assert(!t.w.ran.some(c => / run fill /.test(c)), why + ': the ground was touched') }
+  let t = wild(b); t.w.noise = null; none(t, 'in the sea'); assert.strictEqual(t.w.ran.length, 0, 'a chunk is made for the sea'); assert.strictEqual(seek(t).n, 5 * t.TSK.spots)
+  t = wild(b); t.w.noise = x => 64 + Math.floor(x / 4); none(t, 'on a slope'); assert.strictEqual(t.w.ran.length, 0, 'a chunk is made for a slope')
+  t = wild(b); t.w.close = true; none(t, 'near a colony')
+  t = wild(b); t.w.lived = () => true; none(t, 'where people live'); assert.strictEqual(t.w.ran.filter(c => /forceload add/.test(c)).length, 5, 'one chunk is enough to know')
+  t = wild(b); t.w.ground = x => 64 + Math.floor(x / 4); none(t, 'where the real ground is steep')
+  // a second player stands on the first spot
+  t = wild(b); const c = t.tskSpot(1, 32, 13), q = t.player('Bob', { level: t.world(SEA), x: c.x + 32, z: c.z + 13, blockPosition: () => 0 }); t.tick(200)
+  assert.strictEqual(cols(t).length, 1); assert(Math.hypot(t.v().x - q.x, t.v().z - q.z) > 150, 'it falls on the head of the other player')
+  // somebody comes while the ground is made
+  t = wild(b); t.w.lived = () => { const at = seek(t).at; if (at) Object.assign(t.p, { x: at.x + 32, z: at.z + 13 }); return false }; none(t, 'under the feet of a traveller')
+  // the search ends some day
+  t = wild(b); t.w.noise = null; const said = t.quiet(); t.s.persistentData.putString('vil_town_seek', JSON.stringify({ atreides: { n: t.TSK.tries - 1 } })); t.tick(200); assert.strictEqual(said.length, 1); t.w.looks = 0; t.tick(1000); assert.strictEqual(t.w.looks, 0, 'it looks for ever')
+})
+test('the land is read little by little', b => {
+  let t = wild(b)
+  const step = () => { const l = t.w.later.splice(0); t.w.looks = 0; l.forEach(f => f()); return t.w.looks }
+  t.s.tickCount = 256; t.w.looks = 0; t.s.tickCount++; t.on.tick.forEach(f => f({ server: t.s })); assert(t.w.looks > 0 && t.w.looks <= 2, 'the server waits for the land')
+  for (let i = 0; i < 20; i++) assert(step() <= 2, 'the server waits for the land')
+  // an operator founds a town while the search reads
+  const c = { x: 32, z: 13 }; Object.assign(t.p, c); t.found(); t.tick(600); assert.strictEqual(t.w.founded, 1, 'two towns')
+})
+test('a search cut short leaves no chunk forced, and goes on', b => {
+  let t = wild(b); t.s.persistentData.putString('vil_town_seek', JSON.stringify({ atreides: { n: 4, at: { x: 800, y: 0, z: 800 } } }))
+  t.on.loaded.forEach(f => f({ server: t.s })); assert(t.w.ran.some(c => /forceload remove 792 773 872 853$/.test(c)), 'chunks forced after a restart'); assert.strictEqual(seek(t).n, 4); assert(!seek(t).at)
+  t.tick(200); assert.strictEqual(cols(t).length, 1, 'the search is stuck')
+  // a founding which breaks: no half town, and another place later
+  t = wild(b); t.w.broken = 4; const said = t.quiet(); t.tick(200); assert(said.length); assert.strictEqual(cols(t).length, 0); assert.strictEqual(forced(t), 0); assert(!seek(t).end); assert.deepEqual(t.w.notes, [])
+  t.w.broken = null; t.tick(200); assert.strictEqual(cols(t).length, 1, 'one failure stops the search')
+})
+test('the town is spoken of once in a session, until it is seen', b => {
+  const t = wild(b), told = p => p.said.filter(m => m.key == 'dune.vil.town.heard').length
+  t.tick(1000); assert.strictEqual(told(t.p), 1); assert(Math.hypot(t.w.where.x - t.v().x, t.w.where.z - t.v().z) < 40, 'the way to somewhere else'); assert.strictEqual(t.w.where.dim, SEA)
+  const q = t.player('Bob', { level: t.world(OPS) }); t.tick(400); assert.strictEqual(told(q), 0, 'told on another world')
+  // seen, and a new session
+  const at = t.v(); Object.assign(t.p, { x: at.x, z: at.z }); t.tick(400); Object.assign(t.p, { x: 5000, z: 5000 }); t.p.uuid = 'u-again'; t.p.said.length = 0; t.tick(400); assert.strictEqual(told(t.p), 0, 'told to who knows it')
 })
 test('the town: ten huts, the House owns it, the steward speaks for it', b => {
   const t = town(b), col = t.found()
@@ -790,7 +852,7 @@ function checkTexts() {
   ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k))
   t.peoples.forEach(h => add('folk.' + h))
   ;['corrino.bailiff', 'smugglers.captain', 'bene_gesserit.proctor'].forEach(add)   // the presets of their chiefs
-  ;['vil_on', 'vil_towns', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k))
+  ;['vil_on', 'vil_towns', 'vil_town_seek', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k))
   assert.deepEqual([keys.filter(k => !seen.has(k)), [...seen].filter(k => !keys.includes(k))], [[], []], 'texts nobody says, words without text')
   const files = fs.readdirSync(LANGS).filter(f => f.endsWith('.json'))
   assert.strictEqual(files.length, 11)
@@ -798,7 +860,7 @@ function checkTexts() {
     const t = JSON.parse(fs.readFileSync(path.join(LANGS, f), 'utf8'))
     keys.forEach(k => {
       assert(t[k], f + ' misses ' + k)
-      assert.strictEqual(t[k].split('%s').length, EN[k].split('%s').length, f + ' ' + k + ': arguments')
+      assert.strictEqual(t[k].split('%s').length, EN[k].split('%s').length, f + ' ' + k + ': arguments'); ['%1$s', '%2$s'].forEach(a => assert.strictEqual(t[k].includes(a), EN[k].includes(a), f + ' ' + k + ': ' + a))
       if (f != 'en_us.json' && EN[k].length > 24) assert.notStrictEqual(t[k], EN[k], f + ' ' + k + ' is not translated')
     })
   })
@@ -886,7 +948,25 @@ const defects = [
   [T, '(!t.full || fresh)', 'true', 'the dead come back at once'],
   [T, 'if (had < g[1]) H', 'H', 'the stores overflow'],
   [T, "      townUndo(s, h)\n", '', 'half a colony left behind'],
-  [T, "townForce(s, h, c, 'remove'); return vilNo", 'return vilNo', 'chunks forced after a failure'],
+  [T, "townForce(s, h, c, 'remove'); return say(", 'return say(', 'chunks forced after a failure'],
+  [T, "    townForce(s, h, c, 'remove')\n    delete one.at", '    delete one.at', 'chunks of a refused ground forced for ever'],
+  [T, "tskSave(s, h, { end: 1 })   // once in a world", '// once in a world', 'a deleted town comes back'],
+  [T, "if (townLoad(s)[h]) return tskSave", 'if (false) return tskSave', 'a search beside a town of before'],
+  [T, "if (!men.length) return", '', 'a search for nobody'],
+  [T, "if (!tskAlone(s, h, c) || !townMgr", 'if (!townMgr', 'a town on the head of a player'],
+  [T, "|| !tskAlone(s, h, c)) return leave", ') return leave', 'a town under a traveller'],
+  [T, "if (site.why) return next()", '', 'chunks made in the sea'],
+  [T, "|| !townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))", '', 'a town in a colony'],
+  [T, "if (!landFree(level, q[0], q[1])) return leave('not wild')", '', 'a town on a village'],
+  [T, "if (site.why) return leave(site.why)", '', 'the real ground is not looked at'],
+  [T, 's.scheduleInTicks(1, next)', 'next()', 'the land read in one go'],
+  [T, "if (townBusy || townLoad(s)[h]) return   //", '//', 'a second town beside the one of an operator'],
+  [T, "if (one.n >= TSK.tries)", 'if (false)', 'a search for ever'],
+  [T, "if (!townLoad(s)[h]) townForce(s, h, all[h].at, 'remove')", '', 'chunks forced after a restart'],
+  [T, "    delete all[h].at\n", '', 'a search stuck after a restart'],
+  [T, "tskTold[id] = 1", '', 'the town is spoken of all the time'],
+  [T, "if (tskTold[id] || p.persistentData.getBoolean('dune_town_' + h)", 'if (tskTold[id]', 'the town is spoken of to who knows it'],
+  [T, "playNote(s, 'town|founded|' + h)", '', 'the log does not know the town'],
   [T, 'if (VIL_TOWNS[h]) townRelease(s, h)', '', 'chunks forced after a stop'],
   [T, '&& !seen.contains(p)', '', 'the player is counted again at each look'],
   [T, '|| 0) + 1) >= 2)', '|| 0) + 1) >= 1e9)', 'a town without its steward'],
