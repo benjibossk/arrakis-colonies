@@ -8,7 +8,7 @@
   {
    "type": "patchouli:text",
    "title": "Antes de pousar",
-   "text": "Você acorda no porão de um cargueiro da Guilda. Nada pode feri-lo ali e a sede espera: vá com calma.$(br2)Uma tela apresenta as seis potências. Escolha, jure, e sua nave parte.$(br2)Fechou a tela? Ela volta sozinha, ou ao falar com um enviado das Casas (clique direito)."
+   "text": "Você acorda no porão de um cargueiro da Guilda. Nada pode feri-lo ali e a sede espera: vá com calma.$(br2)Uma tela apresenta as seis potências. Escolha, jure, e sua nave parte.$(br2)A tela fica aberta até você jurar."
   },
   {
    "type": "patchouli:text",

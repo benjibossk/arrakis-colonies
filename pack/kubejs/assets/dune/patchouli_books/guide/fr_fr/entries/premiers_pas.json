@@ -8,7 +8,7 @@
   {
    "type": "patchouli:text",
    "title": "Avant de débarquer",
-   "text": "Vous vous éveillez dans la cale d'un long-courrier de la Guilde. Rien ne peut vous y blesser et la soif attend : prenez votre temps.$(br2)Un écran présente les six puissances. Choisissez, jurez, et votre vaisseau part.$(br2)Écran fermé ? Il revient seul, ou en parlant à un envoyé des Maisons (clic droit)."
+   "text": "Vous vous éveillez dans la cale d'un long-courrier de la Guilde. Rien ne peut vous y blesser et la soif attend : prenez votre temps.$(br2)Un écran présente les six puissances. Choisissez, jurez, et votre vaisseau part.$(br2)L'écran reste ouvert tant que vous n'avez pas juré."
   },
   {
    "type": "patchouli:text",

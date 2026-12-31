@@ -8,7 +8,7 @@
   {
    "type": "patchouli:text",
    "title": "Before you land",
-   "text": "You wake in the hold of a Guild Heighliner. Nothing can hurt you there and thirst waits: take your time.$(br2)A screen presents the six powers. Choose, swear, and your ship leaves.$(br2)Closed the screen? It comes back by itself, or when you talk to an envoy of the Houses (right click)."
+   "text": "You wake in the hold of a Guild Heighliner. Nothing can hurt you there and thirst waits: take your time.$(br2)A screen presents the six powers. Choose, swear, and your ship leaves.$(br2)The screen stays open until you have sworn."
   },
   {
    "type": "patchouli:text",

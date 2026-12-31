@@ -8,7 +8,7 @@
   {
    "type": "patchouli:text",
    "title": "Vor der Landung",
-   "text": "Du erwachst im Frachtraum eines Heighliners der Gilde. Nichts kann dich dort verletzen, der Durst wartet: Lass dir Zeit.$(br2)Ein Bildschirm stellt die sechs Mächte vor. Wähle, schwöre, und dein Schiff legt ab.$(br2)Geschlossen? Er kommt von selbst zurück oder wenn du einen Gesandten ansprichst (Rechtsklick)."
+   "text": "Du erwachst im Frachtraum eines Heighliners der Gilde. Nichts kann dich dort verletzen, der Durst wartet: Lass dir Zeit.$(br2)Ein Bildschirm stellt die sechs Mächte vor. Wähle, schwöre, und dein Schiff legt ab.$(br2)Der Bildschirm bleibt offen, bis du geschworen hast."
   },
   {
    "type": "patchouli:text",

@@ -8,7 +8,7 @@
   {
    "type": "patchouli:text",
    "title": "Prima di atterrare",
-   "text": "Ti svegli nella stiva di una nave di linea della Gilda. Lì nulla può ferirti e la sete aspetta: prenditi il tuo tempo.$(br2)Una schermata presenta le sei potenze. Scegli, giura e la tua nave parte.$(br2)L'hai chiusa? Torna da sola, o parlando con un inviato delle Case (clic destro)."
+   "text": "Ti svegli nella stiva di una nave di linea della Gilda. Lì nulla può ferirti e la sete aspetta: prenditi il tuo tempo.$(br2)Una schermata presenta le sei potenze. Scegli, giura e la tua nave parte.$(br2)La schermata resta aperta finché non hai giurato."
   },
   {
    "type": "patchouli:text",
