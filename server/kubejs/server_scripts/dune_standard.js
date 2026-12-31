@@ -175,12 +175,16 @@ function bnrMarkOf(en) {
   en.getTags().forEach(t => { if (String(t).indexOf('bnr_at_') == 0) out = String(t) })
   return out
 }
+// Beside the flagpole, on its own level first, then up to two blocks higher or lower: a dune is seldom flat
 function bnrSpot(level, m) {
-  let x = Math.floor(m.x), y = Math.floor(m.y), z = Math.floor(m.z)
-  let free = d => ['minecraft:air', 'minecraft:cave_air'].indexOf(String(level.getBlock(d[0], y, d[1]).id)) >= 0 && String(level.getBlock(d[0], y + 1, d[1]).id) == 'minecraft:air' &&
-    String(level.getBlock(d[0], y - 1, d[1]).id) != 'minecraft:air'
-  let spot = Array.from([[1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]).map(d => [x + d[0], z + d[1]]).filter(free)[0]
-  return spot ? [spot[0], y, spot[1]] : null
+  let x = Math.floor(m.x), z = Math.floor(m.z), air = (a, b, c) => ['minecraft:air', 'minecraft:cave_air'].indexOf(String(level.getBlock(a, b, c).id)) >= 0
+  let spots = Array.from([[1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [-2, 0], [0, 2], [0, -2]])
+  for (let dy of [0, 1, -1, 2, -2]) {
+    let y = Math.floor(m.y) + dy
+    let spot = spots.filter(d => air(x + d[0], y, z + d[1]) && air(x + d[0], y + 1, z + d[1]) && !air(x + d[0], y - 1, z + d[1]))[0]
+    if (spot) return [x + spot[0], y, z + spot[1]]
+  }
+  return null
 }
 function bnrWake(s, level, m, house) {
   let spot = bnrSpot(level, m)
