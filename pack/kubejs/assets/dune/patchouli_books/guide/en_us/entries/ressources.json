@@ -28,6 +28,21 @@
   {
    "type": "patchouli:text",
    "text": "The drill needs at least $(l)100 RPM$(), so a water wheel alone is too slow: use a windmill or a steam engine, and cogwheels to speed it up.$(br2)Gold is stubborn: mostly cobblestone, few nuggets. Two $(l)Resonators$() on the drill bring many more, four bring raw gold. Their resonant amethyst turns up, rarely, in what the drills dig."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockline",
+   "text": "$(l)The rock line$()$(br2)Smugglers buy freight that nobody can carry. Build two train stations on the rock of Arrakis, at least $(l)160 blocks$() apart, with open sand between them. Next to each one, tell your $(l)counsellor$() which is the departure and which the arrival.$(br2)Load the train at the departure: only that cargo counts."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockorders",
+   "text": "$(l)Orders and raids$()$(br2)An order is $(l)2560$() of one raw good, one order a day. Your counsellor shows which.$(br2)Presents come after 3, 7 and 14 orders."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockraid",
+   "text": "Raiders may come when you wait at the arrival. Stay within 64 blocks and defeat them in 3 minutes, or a quarter of the cargo is lost. The train is never harmed."
   }
  ]
 }
