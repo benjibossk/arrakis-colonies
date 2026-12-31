@@ -673,6 +673,7 @@ function sgeLeave(s, p) {
   st.end = 'left'
   st.phase = 'clear'
   sgePut(s)
+  sgeLog(s, 'left')
   p.tell(TR('sge.leaving').color('yellow'))
   return true
 }
@@ -878,7 +879,7 @@ function sgeStop(s, tell) {
     if (sgeMem.live) sgeHome(s)
     sgeDisarm(s)
     if (st.phase == 'raise' && !sgeMem.ground) sgeNothing(s, st, 'stopped')
-    else { st.phase = 'clear'; st.end = st.robot ? 'off' : 'left'; sgePut(s) }
+    else { st.phase = 'clear'; st.end = st.robot ? 'off' : 'left'; sgePut(s); sgeLog(s, 'left') }
   })
 }
 
