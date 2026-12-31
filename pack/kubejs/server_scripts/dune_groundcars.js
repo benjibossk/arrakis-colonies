@@ -1,5 +1,5 @@
-// The groundcar is closed by default: its plan is sold by the smugglers only once an operator has opened it
-// with /dune_groundcars on. The car itself and its recipe live in the vehicle mod and in dune_recipes.js.
+// The groundcar: its plan is sold by the smugglers once its lot is open (dune_lots_engine.js, or an operator
+// with /dune_groundcars on). The car itself and its recipe live in the vehicle mod and in dune_recipes.js.
 
 const gcrOpen = s => s.persistentData.getBoolean('dune_groundcars')
 

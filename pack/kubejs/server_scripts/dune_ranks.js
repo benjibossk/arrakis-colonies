@@ -1,4 +1,4 @@
-// House ranks in game (rules: dune_ranks_engine.js). Closed by default: /dune_ranks on|off (operators).
+// House ranks in game (rules: dune_ranks_engine.js). Opened by the lots (dune_lots_engine.js), or /dune_ranks on|off (operators).
 // /dune_rank shows the card; guard, report and order are the offices, each once per day of the world.
 const RNK_TROOP = { atreides: 'atreides_trooper', harkonnen: 'harkonnen_trooper', corrino: 'corrino_trooper',
   fremen: 'fremen_warrior', smugglers: 'smuggler_trooper' }
