@@ -258,7 +258,7 @@
   "gui.chroniclecaravans.parcel_to": "Parcel for %s",
   "gui.chroniclecaravans.parcel.from": "From %s · legs: %s",
   "gui.chroniclecaravans.dock.address": "Address",
-  "gui.chroniclecaravans.dock.address_help": "Click and type the name of a stop: everything put in the dock is shipped there. Empty: the dock receives.",
+  "gui.chroniclecaravans.dock.address_help": "Click and write the name of a stop: everything put in the dock is shipped there. Empty: the dock receives.",
   "gui.chroniclecaravans.dock.legs": "Legs: %s",
   "gui.chroniclecaravans.dock.receiving": "Receives deliveries",
   "gui.chroniclecaravans.dock.shipments": "Shipments: %s",

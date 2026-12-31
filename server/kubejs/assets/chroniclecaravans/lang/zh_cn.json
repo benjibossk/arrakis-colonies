@@ -258,7 +258,7 @@
   "gui.chroniclecaravans.parcel_to": "寄往%s的包裹",
   "gui.chroniclecaravans.parcel.from": "来自%s · 路段：%s",
   "gui.chroniclecaravans.dock.address": "地址",
-  "gui.chroniclecaravans.dock.address_help": "点击并输入停靠点名称：放入码头的物品都会运往该处。留空：码头用于收货。",
+  "gui.chroniclecaravans.dock.address_help": "点击并填写停靠点名称：放入码头的物品都会运往该处。留空：码头用于收货。",
   "gui.chroniclecaravans.dock.legs": "路段：%s",
   "gui.chroniclecaravans.dock.receiving": "接收来货",
   "gui.chroniclecaravans.dock.shipments": "发货次数：%s",

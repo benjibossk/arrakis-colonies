@@ -258,7 +258,7 @@
   "gui.chroniclecaravans.parcel_to": "Colis pour %s",
   "gui.chroniclecaravans.parcel.from": "De %s · étapes : %s",
   "gui.chroniclecaravans.dock.address": "Adresse",
-  "gui.chroniclecaravans.dock.address_help": "Cliquez et tapez le nom d'une étape : tout ce qui est mis dans le quai y est expédié. Vide : le quai reçoit.",
+  "gui.chroniclecaravans.dock.address_help": "Cliquez et écrivez le nom d'une étape : tout ce qui est mis dans le quai y est expédié. Vide : le quai reçoit.",
   "gui.chroniclecaravans.dock.legs": "Étapes : %s",
   "gui.chroniclecaravans.dock.receiving": "Reçoit les livraisons",
   "gui.chroniclecaravans.dock.shipments": "Expéditions : %s",
