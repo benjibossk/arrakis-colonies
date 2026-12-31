@@ -11,6 +11,11 @@
   {
    "type": "patchouli:text",
    "text": "Nagrody odbiera się kliknięciem. Na mapie (klawisz M) możesz zająć chunki dla swojej drużyny i je chronić."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "memories",
+   "text": "$(l)Wspomnienia i wieczory$()$(br2)Gdy ktoś z was wypije Wodę Życia, $(l)5$() wspomnień długiej drogi dołącza do misji waszego doradcy. Droga wybrana w jednym zmienia krok następnego.$(br2)Mało czasu? Poproście go o program wieczoru: $(l)30$(), $(l)60$() lub $(l)90$() minut. Poda misje, które powinny się zmieścić, bez czasu podróży."
   }
  ]
 }

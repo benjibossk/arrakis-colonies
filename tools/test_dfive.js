@@ -208,6 +208,21 @@ X.CHAPTERS.filter(c => /^d5x/.test(c.id)).forEach(c => Object.keys(c.voices).for
   assert(Object.keys(X.OPS[op].ways).some(w => X.OPS[op].ways[w].some(s => s.id == step)), 'a voice for no step: ' + op + '.' + step)
 })))
 
+// the page of the guide says the numbers of the game, and the button of the evening follows its own switch
+{
+  const read = f => fs.readFileSync(path.join(scripts, f), 'utf8')
+  const long = read('dune_d5x.js').match(/const D5X_LONG = \[(.*?)\]/)[1].split(',').length
+  const times = read('dune_d5x.js').match(/const D5X_TIMES = \[(.*?)\]/)[1].split(',').map(Number)
+  const want = [long].concat(times).join()
+  langs.forEach(f => {
+    const book = path.join(scripts, '..', 'assets', 'dune', 'patchouli_books', 'guide', f.replace('.json', ''), 'entries', 'quetes.json')
+    const page = JSON.parse(fs.readFileSync(book, 'utf8')).pages.find(q => q.anchor == 'memories')
+    assert(page, f + ': no page of the memories')
+    assert.strictEqual(page.text.match(/\$\(l\)\d+\$\(\)/g).map(m => m.replace(/\D/g, '')).join(), want, f + ': other numbers than the game')
+  })
+  assert(/\['dune_dfive',[^\n]*d5xRead\(s\)\.open\]/.test(read('dune_counsel.js')) && /\['dune_evening',[^\n]*d5xRead\(s\)\.evenings\]/.test(read('dune_counsel.js')), 'a button for what is closed')
+}
+
 // ---------- 6. no way walks the road of another ----------
 const roads = {}
 Object.keys(X.OPS).forEach(id => Object.keys(X.OPS[id].ways).forEach(way => {

@@ -1093,7 +1093,7 @@ A new cycle empties the purses. **Not done:** no model, drawing or voice of its 
 
 ### 6.17 The long road, Salusa, the worm pens, and an evening by the time one has
 
-Seven missions, two ways each, in `dune_story_x5d.js`; what goes with them in `dune_d5x.js`. Test: `tools/test_dfive.js`. **Not yet played in game.** Shut on every server until an operator types `/dune_dfive open`.
+Seven missions, two ways each, in `dune_story_x5d.js`; what goes with them in `dune_d5x.js`. Test: `tools/test_dfive.js`. Open by itself once somebody has sworn to a House (`dune_lots_engine.js`).
 
 | Chapter | Missions | Note |
 | --- | --- | --- |
@@ -1103,7 +1103,7 @@ Seven missions, two ways each, in `dune_story_x5d.js`; what goes with them in `d
 
 The way taken in one mission is remembered and changes a step of a later one. Caladan stands in for Poritrin and Giedi Prime for Bela Tegeuse. The events inside each mission are made up. The Selim memory (`wx_selim`) and the Preacher (`e3_preacher`) existed already and were not doubled. "Caladan closes its ports" is not built.
 
-**Evening by the time one has.** `/dune_evening open` (operator), then `/dune_evening 30|60|90`: a list of missions not yet won whose estimated minutes fit, then the next one to start; `/dune_evening stop` ends it with a summary. It is kept over a restart. The minutes are estimates of the engine, travel between worlds not counted: this does not replace the timed evening with a watch (#147).
+**Evening by the time one has.** Opens by itself after three missions. The counsel gives the buttons (`/dune_evening 30|60|90`): a list of missions not yet won whose estimated minutes fit, then the next one to start; `/dune_evening stop` ends it with a summary. It is kept over a restart. The minutes are estimates of the engine, travel between worlds not counted: this does not replace the timed evening with a watch (#147).
 
 **Minutes (calculated, not measured).** 17 to 26 a way; one way of each of the seven is about 2.3 to 2.6 h, both ways of all seven about 4.9 h.
 

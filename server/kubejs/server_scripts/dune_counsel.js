@@ -80,7 +80,7 @@ const CSL_PAGES = {
     ['dune_dry', 'e6_dry.title', 'gold', s => dryIn(eraLoad(s).era)],
     ['dune_junction', 'e6_jn.title', 'red', s => dryIn(eraLoad(s).era)],
     ['dune_dfive', 'd5x.title', 'gold', s => d5xRead(s).open],
-    ['dune_evening', 'csl.go.evening', 'gold', s => d5xRead(s).open],
+    ['dune_evening', 'csl.go.evening', 'gold', s => d5xRead(s).evenings],
     ['dune_betrayal', 'csl.go.betrayal', 'dark_red', s => btrOn(s)]
   ],
   roads: [

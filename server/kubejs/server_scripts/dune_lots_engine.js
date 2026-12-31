@@ -80,8 +80,8 @@ const LOTS = [
   { id: 'ixian', cmd: 'dune_ixian', wave: 0, open: true, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_ixian', f: 'open' },
   { id: 'giedi', cmd: 'dune_giedi', wave: 0, open: true, when: { travel: 1, era: 2 }, says: 'space', doc: 'dune_giedi', f: 'open' },
   // wave 5: chapters seen by jumps only, to be played from end to end
-  { id: 'dfive', cmd: 'dune_dfive', wave: 5, open: false, quiet: true, when: { oath: 1 }, doc: 'dune_d5x', f: 'open', soft: true },
-  { id: 'evening', cmd: 'dune_evening', wave: 5, open: false, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_d5x', f: 'evenings', soft: true },
+  { id: 'dfive', cmd: 'dune_dfive', wave: 0, open: true, quiet: true, when: { oath: 1 }, doc: 'dune_d5x', f: 'open', soft: true },
+  { id: 'evening', cmd: 'dune_evening', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_d5x', f: 'evenings', soft: true },
   { id: 'rakis', cmd: 'dune_rakis', wave: 5, open: false, when: { colony: 1, era: 5 }, need: 'fall', says: 'war', doc: 'dune_fall', f: 'ron' }
 ]
 const LOTS_LOOK = 60        // seconds between two looks

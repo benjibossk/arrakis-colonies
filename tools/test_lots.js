@@ -6,9 +6,9 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts'), read = f =>
 const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
-const OPEN = ('giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
+const OPEN = ('dfive evening giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
   'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke').split(' ')
-const WAVES = { 5: 'dfive evening rakis lands' }
+const WAVES = { 5: 'rakis lands' }
 // switches that are not a lot: the trial mode of an operator
 const NOT_LOTS = { dune_guerrilla_test: 'trial', dune_campaign_test: 'trial', dune_crus_test: 'trial', dune_tactics_test: 'trial', dune_lne_test: 'trial' }
 
@@ -113,7 +113,7 @@ function game(R, eng) {
   Object.assign(w.group, { online: 0, oath: 'fremen', mission: 9, colony: 1 }); w.minutes(60)
   assert.deepStrictEqual(w.opened(), ['front'], 'nobody online, nothing opens')
   Object.assign(w.group, { online: 1, mission: 0, colony: 0 }); w.minutes(1)
-  assert.deepStrictEqual(w.opened().sort(), ['chk', 'emperor', 'front', 'oldschools', 'sbo', 'signet'], 'the oath'); assert.deepStrictEqual(w.told, ['lots.news.house'])
+  assert.deepStrictEqual(w.opened().sort(), ['chk', 'dfive', 'emperor', 'front', 'oldschools', 'sbo', 'signet'], 'the oath'); assert.deepStrictEqual(w.told, ['lots.news.house'])
   w.minutes(60); assert(w.said('errands') === true && w.said('titles') === true, 'the requests come in their turn, then the titles')
   assert.strictEqual(w.data.emp_used, 1, 'the camp of the emperor may be put away again')
   const words = w.told.length; w.group.mission = 1; w.minutes(5); assert(w.told.length <= words + 1, 'one word at a time'); w.minutes(60)
@@ -142,7 +142,7 @@ function game(R, eng) {
   ;['breakers', 'oldschools', 'belt', 'front', 'villages'].forEach(id => assert.strictEqual(w.said(id), false, id + ' of an old world'))
   ;['supply', 'case', 'sea'].forEach(id => assert.strictEqual(w.said(id), true, id)); assert(w.said('lwk') !== true, 'needs the schools')
   // an operator closes a lot that was not open yet
-  w = world({}, FULL, eng); assert.deepStrictEqual(w.op('close', 'sea'), ['sea: closed']); w.op('close', 'dfive')
+  w = world({}, FULL, eng); assert.deepStrictEqual(w.op('close', 'sea'), ['sea: closed']); w.op('close', 'lands')
   assert(w.op('', '').some(l => /sea: closed by an operator/.test(l)) && w.op('', '').some(l => /rakis: closed {2}/.test(l))); w.op('open', '5')
   assert.deepStrictEqual(w.opened(), ['front'].concat(WAVES[5].split(' '))); w.minutes(900); assert.strictEqual(w.said('sea'), false)
   w.op('auto', 'sea'); assert(w.op('', '').some(l => /sea: waits/.test(l))); w.minutes(30); assert.strictEqual(w.said('sea'), true, 'given back')

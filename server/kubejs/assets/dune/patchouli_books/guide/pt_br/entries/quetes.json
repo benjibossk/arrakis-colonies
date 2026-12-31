@@ -11,6 +11,11 @@
   {
    "type": "patchouli:text",
    "text": "As recompensas são resgatadas clicando nelas. No mapa (tecla M), você pode reivindicar chunks para sua equipe e protegê-los."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "memories",
+   "text": "$(l)Lembranças e noites$()$(br2)Quando um de vocês tiver bebido a Água da Vida, as $(l)5$() lembranças do longo caminho se juntam às missões do seu conselheiro. A via escolhida em uma muda um passo da seguinte.$(br2)Pouco tempo? Peça a ele o programa da noite: $(l)30$(), $(l)60$() ou $(l)90$() minutos. Ele lista missões que devem caber, sem contar as viagens."
   }
  ]
 }

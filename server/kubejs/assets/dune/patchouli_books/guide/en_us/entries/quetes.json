@@ -11,6 +11,11 @@
   {
    "type": "patchouli:text",
    "text": "Rewards are claimed by clicking on them. On the map (M key), you can claim chunks for your team and protect them."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "memories",
+   "text": "$(l)Memories and evenings$()$(br2)Once one of you has drunk the Water of Life, the $(l)5$() memories of the long road join the missions of your counsel. The way you take in one changes a step of the next.$(br2)Short of time? Ask your counsel for the evening program: $(l)30$(), $(l)60$() or $(l)90$() minutes. It lists missions that should fit. Travel is not counted."
   }
  ]
 }
