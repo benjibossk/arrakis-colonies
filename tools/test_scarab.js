@@ -128,6 +128,17 @@ test('version 1.3.1 in both places', () => {
   assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.3.1"'))
 })
 
+test('the page of the guide says the numbers of the game', () => {
+  run('on')
+  const plan = offers('smugglers', 35)[0], kind = java('VehicleKind.java').split('SUSPENSOR_SCARAB("')[1].split(';')[0].split('/**')[0]
+  assert.strictEqual(offers('smugglers', 34).length, 0)
+  const want = [35, plan.a[1] + plan.b[1], (kind.match(/new Vec3/g) || []).length, Number(/trunk = new SimpleContainer\((\d+)\)/.exec(java('VehicleEntity.java'))[1])]
+  fs.readdirSync(path.join(kube, 'assets/dune/lang')).filter(f => f.endsWith('.json')).forEach(f => {
+    const page = json(path.join(kube, 'assets/dune/patchouli_books/guide', f.slice(0, -5), 'entries/sables.json')).pages.find(p => p.anchor === 'scarab')
+    assert.ok(page, f + ' has no page of the scarab')
+    assert.deepStrictEqual((page.text.match(/\$\(l\)\d+/g) || []).map(n => Number(n.slice(4))), want, f)
+  })
+})
 test('the rules of the mod, compiled alone', () => {
   const bin = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin') + path.sep : ''
   try { execFileSync(bin + 'javac', ['-version'], { stdio: 'ignore' }) } catch (e) { count--; console.log('SKIPPED: the rules of the mod need a JDK, set JAVA_HOME'); return }

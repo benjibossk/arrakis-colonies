@@ -27,6 +27,11 @@
    "type": "patchouli:text",
    "anchor": "smugbase",
    "text": "$(l)Die Kalte Senke$()$(br2)Die Schmuggler verstecken eine Basis im Fels von Arrakis. Ab $(l)10$() Ansehen bei ihnen verkauft dir ihr Anführer am Raumhafen von Arrakis den Weg für $(l)20$() Solari.$(br2)Im Büro zahlt der Anführer $(l)20$() Solari je gelieferter Schmuggelkiste und ein Geschenk bei $(l)3$(), $(l)8$() und $(l)15$() Lieferungen. Seine falschen Papiere, $(l)40$() Solari, wehren eine Patrouille ab."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "scarab",
+   "text": "$(l)Der Suspensorkäfer$()$(br2)Ein geschlossener Wagen der Adelshäuser, von Suspensoren getragen. Ab $(l)35$() Ansehen bei den Schmugglern verkauft ihre Karawane dir den Bauplan für $(l)160$() Solari.$(br2)$(l)4$() Sitze, $(l)18$() Fächer, auf Fels und Straße schneller als auf Sand. Er braucht mehr Brennstoff als ein Bodenwagen, hält vor tiefem Wasser, und der Wurm hört ihn."
   }
  ]
 }

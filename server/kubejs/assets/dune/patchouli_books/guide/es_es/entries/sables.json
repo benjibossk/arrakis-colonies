@@ -27,6 +27,11 @@
    "type": "patchouli:text",
    "anchor": "smugbase",
    "text": "$(l)La Hondonada Fría$()$(br2)Los contrabandistas esconden una base en la roca de Arrakis. Con $(l)10$() de reputación entre ellos, su jefe en el puerto espacial de Arrakis te vende el camino por $(l)20$() solaris.$(br2)En el despacho, el jefe paga $(l)20$() solaris por cada caja de contrabando entregada, y un regalo a las $(l)3$(), $(l)8$() y $(l)15$() entregas. Sus papeles falsos, $(l)40$() solaris, alejan a una patrulla."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "scarab",
+   "text": "$(l)El escarabajo de suspensores$()$(br2)Un coche cerrado de las Casas nobles, sostenido por suspensores. Con $(l)35$() de reputación entre los contrabandistas, la caravana que te envían vende su esquema por $(l)160$() solaris.$(br2)$(l)4$() plazas, $(l)18$() huecos, más rápido en roca y camino que en arena. Gasta más que un coche de superficie, se detiene ante el agua profunda y el gusano lo oye."
   }
  ]
 }

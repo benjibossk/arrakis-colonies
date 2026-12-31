@@ -27,6 +27,11 @@
    "type": "patchouli:text",
    "anchor": "smugbase",
    "text": "$(l)A Grota Fria$()$(br2)Os contrabandistas escondem uma base na rocha de Arrakis. Com $(l)10$() de reputação entre eles, o chefe no espaçoporto de Arrakis vende o caminho por $(l)20$() solaris.$(br2)No escritório, o chefe paga $(l)20$() solaris por caixa de contrabando entregue, e um presente com $(l)3$(), $(l)8$() e $(l)15$() entregas. Seus documentos falsos, $(l)40$() solaris, afastam uma patrulha."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "scarab",
+   "text": "$(l)O escaravelho de suspensores$()$(br2)Um carro fechado das Casas nobres, erguido por suspensores. Com $(l)35$() de reputação entre os contrabandistas, a caravana que eles enviam vende o esquema por $(l)160$() solaris.$(br2)$(l)4$() lugares, $(l)18$() espaços, mais rápido na rocha e na estrada que na areia. Gasta mais que um carro terrestre, para diante de água funda, e o verme o ouve."
   }
  ]
 }

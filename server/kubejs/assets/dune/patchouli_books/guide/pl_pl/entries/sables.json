@@ -27,6 +27,11 @@
    "type": "patchouli:text",
    "anchor": "smugbase",
    "text": "$(l)Zimna Kotlina$()$(br2)Przemytnicy ukrywają bazę w skałach Arrakis. Od $(l)10$() reputacji u nich ich szef w porcie kosmicznym Arrakis sprzeda ci drogę za $(l)20$() solari.$(br2)W biurze szef płaci $(l)20$() solari za każdą dostarczoną skrzynię z przemytem, a dar daje po $(l)3$(), $(l)8$() i $(l)15$() dostawach. Jego fałszywe papiery, $(l)40$() solari, odprawią jeden patrol."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "scarab",
+   "text": "$(l)Skarabeusz na dryfach$()$(br2)Zamknięty wóz szlachetnych Rodów, unoszony przez dryfy. Przy $(l)35$() reputacji u przemytników ich karawana sprzeda ci schemat za $(l)160$() solari.$(br2)$(l)4$() miejsca, $(l)18$() pól bagażnika, szybszy na skale i drodze niż na piasku. Pali więcej niż wóz naziemny, staje przed głęboką wodą, a czerw go słyszy."
   }
  ]
 }
