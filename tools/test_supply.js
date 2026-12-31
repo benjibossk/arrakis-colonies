@@ -152,8 +152,10 @@ function play(defect) {
   try_('without a parcel', () => { p.held = p.bag; p.bag = [] }, () => { p.bag = p.held })
   try_('far away', () => { p.x += 300 }, () => { p.x -= 300 })
   p.told.length = 0; seconds(w, api, 3); assert.strictEqual(foes(), 3, 'nobody waits for the carrier'); assert(told('ambush'))
+  seconds(w, api, 2); assert(p.tags.has('dune_front_fighter'), 'the ambush does not aim at the carrier')
   assert.strictEqual(tagged(w, 'dune_front_theirs').length, tagged(w, 'dune_front_theirs').filter(e => !e.tags.contains('sup_foe')).length, 'they count in the battle')
   tagged(w, 'sup_foe').forEach(e => { e.discard() }); seconds(w, api, 10); assert.strictEqual(foes(), 0, 'a second ambush for the same load')
+  assert(!p.tags.has('dune_front_fighter'), 'still a target after the ambush')
   assert.strictEqual(g.supMem.foes.length, 0)
 
   // by air: a parcel lying beside the depot
@@ -194,6 +196,8 @@ const GAME_DEFECTS = {
   'relief only on paper': 'frontStand = () => {}',
   'the holes stay empty': 'frontSummon = () => {}; supMen = () => ({ list: [], how: "care" })',
   'nobody is ambushed': 'supAmbush = () => false',
+  'the ambush only looks': 'supHunted = () => false',
+  'a target for ever': 'fieldPeace = () => {}',
   'fliers are ambushed': 'SUP.high = 999',
   'the ambush never leaves': 'SUP.life = 1e9',
   'towns are not spared': 'crsTowns = () => []',

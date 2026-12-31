@@ -130,6 +130,14 @@ function supAmbush(s, st, p, site) {
   })
   return true
 }
+// Every second, from dune_field.js, which takes the tag back. true: men of the ambush are in the world, and they aim at those near them
+function supHunted(s) {
+  if (!supMem.foes.length) return false
+  let men = supFoesLeft(s)
+  joueurs(s).filter(p => p.isAlive() == true && !p.isCreative() && !p.isSpectator() && String(p.level.dimension) == FRONT_DIM &&
+    men.some(en => frontFar(p, en.x, en.z) <= 48)).forEach(p => fieldFighters(p))
+  return men.length > 0
+}
 // One that comes back with its ground was left behind by a restart
 Object.keys(FRONT_CHIEFS).reduce((l, h) => l.concat(FRONT_FOES[h]), []).filter((t, i, l) => l.indexOf(t) == i).forEach(type => {
   EntityEvents.spawned('dune_creatures:' + type, e => { if (!supMem.summoning && !supMem.foes.length && e.entity.getTags().contains('sup_foe') == true) e.cancel() })
