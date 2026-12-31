@@ -124,6 +124,8 @@ With no ground fit for a harvest, that operation turns into a defence after 15 m
 
 **The battle**, on the war page, is the great battle. It needs 2 or 3 operations won, and a House that fights in the open.
 
+**The call of the banners.** Before the great battle, find the war chief of your House at the camp and have the signal fires lit. Each of your colonies with a barracks sends a company for 24 bread and 8 water; villages that trust you send theirs when you ask their chief. Companies arrive one after another and join the reserve. Bring the chief bread: without food they go home one by one. A village rests for 3 war days after its company has fought.
+
 ### Around the war
 - **My company** (troops): muster orders from your own colony (squads by barracks level), and the officer you turned.
 - **Convoys** (troops): take goods to the front or to an outpost by road. It can be ambushed.
