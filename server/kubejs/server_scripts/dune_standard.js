@@ -158,9 +158,9 @@ function bnrAround(level, x, y, z, r) {
   return level.getEntitiesWithin(new BnrBox(x - r, y - h, z - r, x + r, y + h, z + r))
 }
 function bnrMark(m) { return 'bnr_at_' + Math.floor(m.x) + '_' + Math.floor(m.y) + '_' + Math.floor(m.z) }
-function bnrMasts(level, x, y, z, house) {
+function bnrMasts(level, x, y, z, house, r) {
   let out = [], id = 'dune:mat_' + bnrCloth(house)
-  bnrAround(level, x, y, z, BNR.mast).forEach(en => {
+  bnrAround(level, x, y, z, r || BNR.mast).forEach(en => {
     if (en.getTags().contains('dune_drapeau') && String(en.nbt.getCompound('item').getString('id')) == id) out.push(en)
   })
   return out
@@ -198,7 +198,7 @@ function bnrWake(s, level, m, house) {
 function bnrKeep(s, p, seen) {
   let house = String(getFaction(p) || ''), level = p.level
   if (!BNR_LOOKS[house] || councilHere(p) == null) return
-  let masts = bnrMasts(level, p.x, p.y, p.z, house)
+  let masts = bnrMasts(level, p.x, p.y, p.z, house, BNR_WIDE)   // as far as he may run, or he is never brought back
   masts.forEach(m => {
     let list = bnrBearers(level, m.x, m.y, m.z, BNR_WIDE).filter(en => bnrMarkOf(en) == bnrMark(m)), k = [level.dimension, Math.floor(m.x), Math.floor(m.y), Math.floor(m.z)].join(',')
     if (seen[k]) return
@@ -226,7 +226,11 @@ function bnrKeep(s, p, seen) {
 }
 function bnrHome(p) {
   let house = String(getFaction(p) || '')
-  return councilHere(p) != null && BNR_LOOKS[house] != null && bnrMasts(p.level, p.x, p.y, p.z, house).length > 0
+  if (councilHere(p) == null || BNR_LOOKS[house] == null) return false
+  if (bnrMasts(p.level, p.x, p.y, p.z, house).length > 0) return true
+  // beside a bearer who walked away from his flagpole: he answers as if he stood under it
+  let marks = bnrBearers(p.level, p.x, p.y, p.z, 6).map(en => bnrMarkOf(en))
+  return marks.length > 0 && bnrMasts(p.level, p.x, p.y, p.z, house, BNR_WIDE).some(m => marks.indexOf(bnrMark(m)) >= 0)
 }
 
 // ---------- the card ----------

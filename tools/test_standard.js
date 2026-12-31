@@ -73,6 +73,10 @@ function game(source) {
     add('dune_creatures:atreides_trooper', 2.5, GROUND, 0.5, ['bnr_keeper', 'bnr_at_1_' + GROUND + '_0']); seconds(w, api, 7); assert.strictEqual(keepers().length, 1, 'never two')
     // he runs after an enemy: still one, brought back
     const far = keepers()[0]; far.x = 13; far.z = 5; seconds(w, api, 26); assert.strictEqual(keepers().length, 1, 'one, even when he runs'); assert(Math.hypot(far.x - 1.5, far.z - 0.5) <= 4, 'brought back')
+    // he walked away with the player beside him: he still speaks for his flagpole, and is brought back from there
+    const px = p.x, pz = p.z, bx = q.x, dx = z.x; q.x = z.x = 900; Object.assign(p, { x: 17.5, z: 0.5 }); g.bnrDo(s, p, 'raise'); assert.strictEqual(last(p), 'bnr.far', 'far from the flagpole and from its keeper')
+    Object.assign(far, { x: 16.5, z: 0.5 }); g.bnrDo(s, p, 'raise'); assert.strictEqual(last(p), 'bnr.empty', 'the keeper who walked away knows nothing')
+    seconds(w, api, 7); assert(Math.hypot(far.x - 1.5, far.z - 0.5) <= 4, 'nobody at the flagpole: he is not brought back'); Object.assign(p, { x: px, z: pz }); q.x = bx; z.x = dx
     env.home = false; g.bnrDo(s, p, 'raise'); assert.strictEqual(last(p), 'bnr.far'); env.home = true
     env.peace = 0; g.bnrCard(s, p); assert.strictEqual(last(p), 'bnr.peace'); env.peace = 1
     // raised with the standard in a hand
@@ -122,6 +126,8 @@ rules(f => texts[f]); game(f => texts[f])
 assert(read('dune_factions.js').includes("bnrDeed(p, n, why, f)")); assert(read('dune_ops.js').includes("'bnr_foe'"))
 
 const DEFECTS = [
+  [GAME, 'return marks.length > 0 && bnrMasts(', 'return false && bnrMasts('], [GAME, 'return marks.length > 0 && bnrMasts(p.level, p.x, p.y, p.z, house, BNR_WIDE).some(m => marks.indexOf(bnrMark(m)) >= 0)', 'return bnrMasts(p.level, p.x, p.y, p.z, house, BNR_WIDE).length > 0'],
+  [GAME, 'house, BNR_WIDE)   // as far', 'house)   // as far'],
   [GAME, '.forEach(p => fieldFighters(p))', ''], [GAME, 'p.isAlive() == true && !p.isCreative()', 'p.isAlive() == true'], [GAME, 'p => p.isAlive() == true && !p', 'p => !p'], [GAME, '    left = true\n', ''],
   [GAME, 'Math.hypot(p.x - en.x, p.z - en.z) <= BNR.near', 'true'], [GAME, "    if (!men.length) return\n", ''],
   [ENGINE, 'if (book.runs[id]) return false', ''], [ENGINE, 'BNR.deed, ', ''], [ENGINE, 'BNR.same - got, ', ''], [ENGINE, ', BNR.most - run.pts', ''], [ENGINE, ' && now >= run.next', ''],
@@ -132,7 +138,7 @@ const DEFECTS = [
   [GAME, 'if (f.down < f.come) return', ''], [GAME, '=> tags.contains(bnrMem.foes[id].tag) == true)) e.cancel()', '=> true)) e.stop'], [GAME, 'if (c && now < bnrMem.foes[id].until) return', 'if (now < bnrMem.foes[id].until) return'], [GAME, ' || run.by != String(p.uuid)', ''],
   [GAME, 'bnrSave(s)\n  if (!left)', 'if (!left)'], [GAME, "  if (!left) {\n    bnrRecall(s, id)", '  if (!left) {'], [GAME, 'if (bnrCarrier(s, run)) return bnrCard(s, p)', ''], [GAME, 'if (run.by != me) return bnrCard(s, p)', ''],
   [GAME, "  bnrSave(s)   // before the pay: a second click finds nothing\n", ''], [GAME, 'list.slice(1).forEach(en => en.discard())', ''], [GAME, 'bnrMem.gone[k] >= 2', 'bnrMem.gone[k] >= 1'], [GAME, 'if (bnrMem.gone[k] >= 2) en.discard()', ''], [GAME, 'bnrBearers(level, m.x, m.y, m.z, BNR_WIDE)', 'bnrBearers(level, m.x, m.y, m.z, 4)'], [GAME, 'if (spot) en.teleportTo', 'if (false) en.teleportTo'], [GAME, 'if (seen[k]) return', ''],
-  [GAME, "return councilHere(p) != null && ", 'return '], [GAME, 'if (run.house != house) {', 'if (false) {'], [GAME, " && String(en.nbt.getCompound('item').getString('id')) == id", '']
+  [GAME, "if (councilHere(p) == null || BNR_LOOKS[house] == null) return false", 'if (BNR_LOOKS[house] == null) return false'], [GAME, 'if (run.house != house) {', 'if (false) {'], [GAME, " && String(en.nbt.getCompound('item').getString('id')) == id", '']
 ]
 // the entry of the guide says the numbers of the rules, in every language (tools/front_guide.py)
 {

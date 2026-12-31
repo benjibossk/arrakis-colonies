@@ -115,7 +115,7 @@ const CASES = {
     seconds(w, game.api, 14)
     assert(p.items[SPICE] == 100 && !tagged('prv_thing').length, 'something left')
     assert.strictEqual(world(w), before)
-    assert(log().run === null && !log().done && !log().lost, 'a siege given back is closed, with no winner')
+    assert(log().run === null && Object.keys(log().done).join() == 'left' && !log().lost, 'a siege given back is closed, with no winner')
     clean(game)
   },
   // rung, held: the stake and the pay, once, and the plot is still ours
@@ -269,6 +269,7 @@ const DEFECTS = [
   [GAME, "if (st.phase != 'build' || sgeMem.arm) return sgeNo(p, 'phase')", '', 'held'], [GAME, 'if (s.getWorldData().getDifficulty().getId() == 0)', 'if (false)', 'held'],
   [SIEGE, 'if (st.calm && Date.now() < st.calm)', 'if (false)', 'held'], [GAME, 'st.num = Math.floor(Math.random() * 1e6)', '', 'held'], [GAME, "  st.phase = 'mend'\n", '\n', 'held'],
   [SIEGE, 'if (st.bait) n = prvMen(st.bait.size, sgeHost(all))', '', 'held'], [SIEGE, 'if (!st.robot && !bait) {', 'if (!st.robot) {', 'held'], [SIEGE, '&& !report.kept && !bait)', '&& !report.kept)', 'held'],
+  [SIEGE, "  sgeLog(s, 'left')\n  p.tell(TR('sge.leaving')", "  p.tell(TR('sge.leaving')", 'stake'],
   [SIEGE, 'if (bait) prvPay(s, st, bait)\n  else if', 'if', 'held'],
   [GAME, " && !gone[i] && Math", ' && Math', 'stolen'], [SIEGE, "st.bait ? 'prv.stolen' : 'sge.store.lost'", "'sge.store.lost'", 'stolen'],
   [SIEGE, 'if (st.bait) prvOff(st, sgeMem.live)', '', 'left'], [SIEGE, 'if (st.bait && around.length) live.stolen', 'live.stolenx', 'left'], [GAME, 'st.bait.n = left', '', 'left'],
