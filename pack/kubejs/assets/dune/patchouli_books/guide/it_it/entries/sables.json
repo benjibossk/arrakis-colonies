@@ -27,6 +27,11 @@
    "type": "patchouli:text",
    "anchor": "smugbase",
    "text": "$(l)La Conca Fredda$()$(br2)I contrabbandieri nascondono una base nella roccia di Arrakis. Con $(l)10$() di reputazione presso di loro, il capo allo spazioporto di Arrakis ti vende la via per $(l)20$() solari.$(br2)Nell'ufficio, il capo paga $(l)20$() solari per ogni cassa di contrabbando consegnata, e un dono a $(l)3$(), $(l)8$() e $(l)15$() consegne. I suoi documenti falsi, $(l)40$() solari, allontanano una pattuglia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "scarab",
+   "text": "$(l)Lo scarabeo a sospensori$()$(br2)Un'auto chiusa delle Case nobili, retta da sospensori. Con $(l)35$() di reputazione presso i contrabbandieri, la carovana che ti mandano ne vende lo schema per $(l)160$() solari.$(br2)$(l)4$() posti, $(l)18$() caselle, più veloce su roccia e strada che sulla sabbia. Consuma più di un'auto di terra, si ferma davanti all'acqua profonda e il verme la sente."
   }
  ]
 }
