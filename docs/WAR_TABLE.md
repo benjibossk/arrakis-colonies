@@ -4,7 +4,7 @@ A view of the war as it is: no rule of the war changes.
 
 **In game.** The player asks the officer or chief of their side (empty hand, not crouching) and clicks "Open the map".
 Keepers: Atreides officer, Harkonnen officer, Sardaukar bashar, Fremen naib, Reverend Mother, smuggler boss.
-No command to type. Lot `warmap` (wave 1), closed until its trial.
+No command to type. Lot `warmap`, open.
 
 **What it shows.** The eight lands of Arrakis and the home worlds, coloured, patterned and bannered by the House that
 holds them. For a land: holder, since when (if known), spice a day, garrison, the running operation, and buttons that
