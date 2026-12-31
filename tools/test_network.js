@@ -145,3 +145,17 @@ assert.strictEqual(g.netLayers({ 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 }).len
 g.NET_LAYERS.forEach(l => assert(LANG['dune.net.layer.' + l]))
 assert.deepStrictEqual(g.netStack(['a', 'minecraft:air', 'b']), ['a'])
 console.log('network: the rules hold over 600 draws')
+
+// the page of the guide says the numbers of the game
+{
+  const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
+  const kube = path.join(__dirname, '../server/kubejs'), book = path.join(kube, 'assets/dune/patchouli_books/guide'), g = vm.createContext({})
+  vm.runInContext(fs.readFileSync(path.join(kube, 'server_scripts/dune_network_engine.js'), 'utf8') + '\nthis.want = NET_KIT.map(k => k[1]).concat([NET_PAY, NET_CHOICE_AT]).map(String).sort().join()', g)
+  const langs = fs.readdirSync(book).filter(l => fs.existsSync(path.join(book, l, 'entries/sables.json')))
+  assert.strictEqual(langs.length, 11, 'eleven languages')
+  langs.forEach(l => {
+    const page = JSON.parse(fs.readFileSync(path.join(book, l, 'entries/sables.json'), 'utf8')).pages.find(p => p.anchor === 'network')
+    assert(page, l + ': no page')
+    assert.strictEqual(page.text.match(/\$\(l\)\d+\$\(\)/g).map(m => m.replace(/\D/g, '')).sort().join(), g.want, l + ': other numbers than the game')
+  })
+}

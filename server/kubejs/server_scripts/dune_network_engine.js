@@ -6,6 +6,7 @@
 
 const NET_IDS = [2, 3, 4, 5, 6, 7, 8]
 const NET_KIT = [['minecraft:copper_ingot', 2], ['minecraft:redstone', 1]]   // spent by every trial
+const NET_PAY = 24                                                           // solari, once for each player there when a station works
 const NET_DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]]                          // north, east, south, west
 const NET_MARKS = { wrap: ['red', 'blue', 'grey'], stamp: ['hawk', 'ring', 'wave'] }
 const NET_CUT = { pay: 32, water: 4 }                                        // what a cutter costs, doubled once one was taken

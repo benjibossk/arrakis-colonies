@@ -8,7 +8,7 @@ const NAMES = ['netLoad', 'netSave', 'netWork', 'netDeal', 'netOffer', 'netCard'
 // what the false server lacks, for the two runs
 const COMMON = w => { const MORE = {
     Date: Date, console: { error: m => w.bad.push(m), info() {}, log() {}, warn() {} },
-    wormSand: (level, x, z) => !w.loaded(x, z) ? undefined : w.rock ? null : GROUND,
+    wormSand: (level, x, z) => !w.loaded(x, z) ? undefined : (typeof w.rock == 'function' ? w.rock(x, z) : w.rock) ? null : GROUND,
     crsFree: () => !w.claimed, crsTowns: () => [], CRS_AIR: ['minecraft:air', 'minecraft:cave_air'],
     opsCmd: (s, dim, cmd) => s.runCommandSilent(`execute in ${dim} run ${cmd}`),
     opsBlockId: (s, dim, x, y, z) => s.getLevel(dim).getBlock(x, y, z).id,
@@ -379,10 +379,33 @@ function spiceAnswers(defect) {
   t.g.netSwitch(t.s, t.p, false); assert(!tagged(t.w, 'net_envoy').length, 'envoys left after off')
 }
 
+// the place of station 2 is a wide rock: the yard is set out beyond it, and those who came are told where
+function wide(defect) {
+  const w = makeWorld(5), api = boot(w, FILES, NAMES, COMMON(w)), { g, s } = api, p = player(w, 'p0', 1000, 1000)
+  s.persistentData.getDouble = k => Number(w.data[k] || 0)
+  p.server = s; p.level.server = s
+  if (defect) vm.runInContext(defect, api.ctx)
+  g.netSwitch(s, p, true); g.netReset(s, p, 41)
+  seconds(w, api, 2)
+  const at = Array.from(g.netLoad(s).places[2])
+  w.rock = (x, z) => Math.hypot(x - at[0], z - at[1]) < 100
+  p.x = at[0] + 0.5; p.z = at[1] + 0.5; p.told = []
+  seconds(w, api, 7)
+  const st = g.netLoad(s), yard = st.stations[2].yard
+  assert(yard, 'no yard beyond the rock')
+  assert(Math.hypot(yard[0] - at[0], yard[2] - at[1]) >= 100, 'on the rock')
+  assert.deepStrictEqual(Array.from(st.places[2]), [yard[0], yard[2]], 'the card points at the rock')
+  assert(p.told.indexOf('net.card.next') >= 0, 'nobody is told where it went')
+  assert.deepStrictEqual(w.bad, [])
+}
+
 play()
 spiceAnswers()
+wide()
 if (process.argv[2] == 'defects') {
   const DEFECTS = {
+    'one ring only': 'netShifts = function(){ return NET_SHIFT }',
+    'card left behind': 'netBuild = (function(f){return function(s,st,id){ var a=st.places[id]; var r=f(s,st,id); st.places[id]=a; return r }})(netBuild)',
     'closed network acts': 'netSwitch = (function(f){return f})(netSwitch); netLoad = (function(f){return function(s){var t=f(s); t.open=true; return t}})(netLoad)',
     'ground not measured': 'netGround = function(s, plan, extra, cx, cz){ return { mid: 64, at: function(){return 64} } }',
     'breakable': 'netKeys = function(){ return {} }',
@@ -410,7 +433,7 @@ if (process.argv[2] == 'defects') {
   }
   Object.keys(DEFECTS).forEach(name => {
     let caught = ''
-    try { play(DEFECTS[name]); spiceAnswers(DEFECTS[name]) } catch (e) { caught = String(e.message).split('\n')[0].slice(0, 90) }
+    try { play(DEFECTS[name]); spiceAnswers(DEFECTS[name]); wide(DEFECTS[name]) } catch (e) { caught = String(e.message).split('\n')[0].slice(0, 90) }
     console.log((caught ? 'caught  ' : 'MISSED  ') + name + '  ' + caught)
   })
 } else console.log('network: stations 2 to 8, smugglers, restart, war and switch-off on the false server')
