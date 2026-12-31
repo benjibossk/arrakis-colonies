@@ -114,6 +114,7 @@ final class WarMapScreen extends Screen implements WarMapView.Canvas {
     public void banner(String house, int x, int y, int w, int h) {
         House side = House.of(house);
         if (side != null) {
+            graphics.flush(); // the plate under the banner waits in the batch: drawn later, it would hide the banner
             Theme.banner(graphics, side, x, y, w, h, 1);
         }
     }

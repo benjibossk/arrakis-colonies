@@ -44,7 +44,8 @@ ItemEvents.entityInteracted(e => {
   if (!p || !s || String(e.hand) != 'MAIN_HAND' || String(e.target.type) != 'easy_npc:humanoid' || p.isCrouching() || !p.mainHandItem.isEmpty()) return
   const who = WARMAP_CHIEFS[getFaction(p)]
   if (!who || !warmapLive(s) || !e.target.tags.contains('dune_npc_' + who)) return
-  s.scheduleInTicks(3, () => dvTellraw(s, p, [TO('map.table'), ' ', dvButton('map.button', 'gold', '/dune_warmap')]))
+  // the window of dune-ui closes 3 ticks after the last words: later than that, the table gets a window of its own
+  s.scheduleInTicks(1, () => dvTellraw(s, p, [TO('map.table'), ' ', dvButton('map.button', 'gold', '/dune_warmap')]))
 })
 
 ServerEvents.commandRegistry(e => {

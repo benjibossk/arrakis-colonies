@@ -89,7 +89,8 @@ function game(src, engineSrc, jar) {
   st.day = 9
   st.orders = { atreides: { kind: 'strike', foe: 'harkonnen' }, fremen: { kind: 'strike', foe: 'corrino' } }
   let near = true, live = true
-  const server = { persistentData: { getBoolean: () => live, putBoolean: (k, v) => { live = v } }, scheduleInTicks: (n, f) => f() }
+  const delays = []
+  const server = { persistentData: { getBoolean: () => live, putBoolean: (k, v) => { live = v } }, scheduleInTicks: (n, f) => { delays.push(n); f() } }
   const msg = key => { const m = { key, color: () => m }; return m }
   const player = { server, mainHandItem: { isEmpty: () => true }, isCrouching: () => false, level: { dimension: 'x' },
     tell: m => told.push(m.key),
@@ -113,6 +114,7 @@ function game(src, engineSrc, jar) {
   assert.strictEqual(offered.length, 0, 'the officer of another side')
   talk('dune_npc_atreides_officer')
   assert.strictEqual(offered.length, 1, 'the officer offers the table')
+  assert(delays.every(n => n < 3), 'the offer comes after the window of the officer is shown')
   // the dune-ui window knows a message by its first text
   assert.strictEqual(offered[0][0].translate, 'dune.map.table', 'a text before the button')
   near = false; open()
@@ -153,6 +155,7 @@ const DEFECTS = {
   'the order of another House': ['g', 'o = st.orders[mine]', 'o = st.orders.fremen'],
   'no words for an old jar': ['g', 'warmapTell(s, p, data)\n  p.', '{}\n  p.'],
   'the visit forgotten': ['g', 'p.persistentData.putString(WARMAP_SEEN', 'String(WARMAP_SEEN'],
+  'the offer in a window of its own': ['g', 's.scheduleInTicks(1, () => dvTellraw', 's.scheduleInTicks(3, () => dvTellraw'],
   'a button alone in the chat': ['g', "[TO('map.table'), ' ', ", '[']
 }
 const lf = s => s.replace(/\r\n/g, '\n')
