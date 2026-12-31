@@ -4,7 +4,7 @@
 // Cost: the colony sleeps by itself when nobody is near; here one look every ten seconds, only with a player in town.
 const TOWN_KEY = 'vil_towns'
 let townBusy = false   // one founding at a time
-const TOWN = { every: 200, near: 80, people: 14, steep: 8, x: [-8, 72], z: [-27, 53], up: 24, step: 8, hold: 1200 }
+const TOWN = { every: 200, near: 80, people: 14, steep: 8, x: [-8, 72], z: [-27, 53], up: 48, step: 8, hold: 1200 }
 // the search: every so many ticks, so many spots a look, from so far to so far; tries: spots in all, then it gives up
 const TSK = { every: 200, spots: 3, from: 350, to: 900, tries: 600, load: 20, wait: 90, colony: 256, alone: 200 }
 const VIL_TOWNS = {
