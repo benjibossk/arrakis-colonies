@@ -129,7 +129,7 @@ public class PlayLogMod {
         l.header("Pack", pack);
         l.header("Minecraft", SharedConstants.getCurrentVersion().getName());
         l.header("NeoForge", FMLLoader.versionInfo().neoForgeVersion());
-        l.header("Java", System.getProperty("java.version") + ", memory " + Runtime.getRuntime().maxMemory() / (1 << 20) + " MB");
+        l.header("Java", Runtime.version().feature() + " update " + Runtime.version().update() + ", memory " + Runtime.getRuntime().maxMemory() / (1 << 20) + " MB");
         l.header("Side", FMLEnvironment.dist == Dist.CLIENT ? "client (single player, or playing on a server)" : "dedicated server");
         List<String> mods = new ArrayList<>();
         for (var m : ModList.get().getMods()) {
