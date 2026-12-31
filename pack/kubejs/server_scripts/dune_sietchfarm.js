@@ -1,5 +1,5 @@
 // The sietch farm, in the game: /dune_sietchfarm (rules: dune_sietchfarm_engine.js, design: docs/CREATE_LIFE.md).
-// Closed until an operator types /dune_sietchfarm on. The player builds the machine; nothing is ever placed or broken here.
+// Opened by the register of the lots (dune_lots_engine.js) or by an operator: /dune_sietchfarm on. The player builds the machine; nothing is ever placed or broken here.
 // seen: where each machine stood at the last look, kept in memory only
 const sfMem = { seen: {}, open: null }
 const sfUid = p => String(p.uuid)
