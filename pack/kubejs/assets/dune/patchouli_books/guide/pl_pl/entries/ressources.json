@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "works",
    "text": "$(l)Warsztaty$()$(br2)$(l)12$() zleceń czeka na twoje maszyny Create: farmy, odkrywanie, walka. Lista otwiera się przy terminalu portu kosmicznego.$(br2)Spakuj towar $(l)pakowaczem$(), z nazwą świata na tabliczce, i oddaj paczkę przy terminalu tego świata.$(br2)Jedno zlecenie to lot obok $(l)4$() znaków. Ostatnie: obronić warsztat przed $(l)2$() falami, z dala od kolonii."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "industry",
+   "text": "$(l)Trzy rzemiosła$()$(br2)Doradca wie, gdzie na Arrakis jest stravidium i kreozot, a na Salusie Secundus pnącze szigastruny.$(br2)Przepędź szabrowników i zabierz $(l)6$() bloków. Pnącze tnij nożycami. Potem Gildia sprzedaje po $(l)16$() sztuk.$(br2)Resztę robią maszyny Create: każdy wyrób podaje następny krok. Za pierwsze dobre wyroby dostaniesz $(l)30$() solari."
   }
  ]
 }

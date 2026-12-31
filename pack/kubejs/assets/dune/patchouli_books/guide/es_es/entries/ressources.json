@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "works",
    "text": "$(l)Los talleres$()$(br2)$(l)12$() encargos esperan a tus máquinas de Create: granjas, exploración, combate. La lista se abre en la terminal de un puerto espacial.$(br2)Embala con un $(l)empaquetador$(), con el nombre del mundo en su cartel, y entrega el paquete en la terminal de ese mundo.$(br2)Un encargo es un vuelo por $(l)4$() marcas. El último: defender un taller de $(l)2$() oleadas, lejos de toda colonia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "industry",
+   "text": "$(l)Tres industrias$()$(br2)Tu consejero sabe dónde hay stravidium y creosota en Arrakis, y enredadera de shigahilo en Salusa Secundus.$(br2)Echa a los saqueadores y toma los $(l)6$() bloques. La enredadera pide tijeras. Después, la Cofradía te vende $(l)16$() cada vez.$(br2)Las máquinas de Create hacen el resto: cada producto dice el paso siguiente. Tus primeras piezas finas valen $(l)30$() solaris."
   }
  ]
 }

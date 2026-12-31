@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "works",
    "text": "$(l)The works$()$(br2)$(l)12$() orders wait for your Create machines: farms, exploration, combat. The list opens at the terminal of a spaceport.$(br2)Pack the goods with a $(l)packager$(), its sign bearing the name of the world, then hand the parcel over at that world's terminal.$(br2)One order is a flight past $(l)4$() marks. The last one asks you to hold a workshop against $(l)2$() waves of raiders, away from any colony."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "industry",
+   "text": "$(l)Three industries$()$(br2)Your counsel knows where stravidium and creosote are found on Arrakis, and the shigawire vine on Salusa Secundus.$(br2)Drive off the scavengers, then take the $(l)6$() blocks. The vine needs shears. After that, the Guild sells you $(l)16$() at a time.$(br2)Create machines do the rest: each good names its next step. The first fine goods you show are paid $(l)30$() solari."
   }
  ]
 }

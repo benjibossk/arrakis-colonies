@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "works",
    "text": "$(l)Die Werke$()$(br2)$(l)12$() Aufträge warten auf deine Create-Maschinen: Farmen, Erkundung, Kampf. Die Liste öffnet sich am Terminal eines Raumhafens.$(br2)Verpacke die Waren mit einem $(l)Verpacker$(), auf dem Schild der Name der Welt, und gib das Paket an deren Terminal ab.$(br2)Ein Auftrag ist ein Flug an $(l)4$() Marken vorbei. Der letzte: eine Werkstatt fern jeder Kolonie gegen $(l)2$() Wellen halten."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "industry",
+   "text": "$(l)Drei Gewerbe$()$(br2)Dein Berater weiß, wo es auf Arrakis Stravidium und Kreosot gibt und auf Salusa Secundus die Shigadraht-Ranke.$(br2)Vertreib die Plünderer, dann nimm die $(l)6$() Blöcke. Die Ranke braucht eine Schere. Danach verkauft dir die Gilde je $(l)16$() Stück.$(br2)Create-Maschinen tun den Rest: Jede Ware nennt den nächsten Schritt. Die ersten guten Stücke bringen $(l)30$() Solari."
   }
  ]
 }

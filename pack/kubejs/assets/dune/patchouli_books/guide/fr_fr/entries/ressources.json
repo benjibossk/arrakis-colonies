@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "works",
    "text": "$(l)Les ateliers$()$(br2)$(l)12$() commandes attendent vos machines Create : fermes, exploration, combat. La liste s'ouvre au terminal d'un port spatial.$(br2)Emballez avec un $(l)emballeur$(), sa pancarte au nom du monde, puis remettez le colis au terminal de ce monde.$(br2)Une commande est un vol entre $(l)4$() repères. La dernière : tenir un atelier contre $(l)2$() vagues de pillards, loin de toute colonie."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "industry",
+   "text": "$(l)Trois industries$()$(br2)Votre conseiller sait où trouver le stravidium et la créosote sur Arrakis, et la liane à shigavrille sur Salusa Secundus.$(br2)Chassez les pillards, puis prenez les $(l)6$() blocs. La liane se coupe aux cisailles. Ensuite, la Guilde vous en vend $(l)16$() à la fois.$(br2)Vos machines Create font le reste : chaque produit dit l'étape suivante. Vos premières belles pièces rapportent $(l)30$() solaris."
   }
  ]
 }

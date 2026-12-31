@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "works",
    "text": "$(l)Le officine$()$(br2)$(l)12$() ordini attendono le tue macchine Create: fattorie, esplorazione, combattimento. La lista si apre al terminale di uno spazioporto.$(br2)Imballa con un $(l)imballatore$(), sul cartello il nome del mondo, poi consegna il pacco al terminale di quel mondo.$(br2)Un ordine è un volo tra $(l)4$() segnali. L'ultimo: difendere un'officina da $(l)2$() ondate, lontano da ogni colonia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "industry",
+   "text": "$(l)Tre industrie$()$(br2)Il tuo consigliere sa dove trovare stravidio e creosoto su Arrakis, e il rampicante del filo shiga su Salusa Secundus.$(br2)Scaccia i predoni, poi prendi i $(l)6$() blocchi. Il rampicante vuole le cesoie. Poi la Gilda te ne vende $(l)16$() alla volta.$(br2)Le macchine Create fanno il resto: ogni prodotto dice il passo seguente. I primi pezzi pregiati valgono $(l)30$() solari."
   }
  ]
 }
