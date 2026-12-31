@@ -32,6 +32,11 @@
    "type": "patchouli:text",
    "anchor": "scarab",
    "text": "$(l)Lo scarabeo a sospensori$()$(br2)Un'auto chiusa delle Case nobili, retta da sospensori. Con $(l)35$() di reputazione presso i contrabbandieri, la carovana che ti mandano ne vende lo schema per $(l)160$() solari.$(br2)$(l)4$() posti, $(l)18$() caselle, più veloce su roccia e strada che sulla sabbia. Consuma più di un'auto di terra, si ferma davanti all'acqua profonda e il verme la sente."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "network",
+   "text": "$(l)La rete di Kynes$()$(br2)Kynes lasciò stazioni su Arrakis, tutte guaste. Il tuo consigliere dà la rotta: 0 è nord, 90 è est.$(br2)Leggi il diario e gli strumenti, metti il pezzo mancante e provalo al banco da fabbro: $(l)2$() lingotti di rame e $(l)1$() redstone ogni volta.$(br2)Una stazione riparata paga $(l)24$() solari e completa la mappa comune. Dopo $(l)3$() scegliete: terra più verde o più spezia."
   }
  ]
 }

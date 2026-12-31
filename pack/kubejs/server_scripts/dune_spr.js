@@ -1,5 +1,5 @@
 // The player's own spice harvest: you lease a harvester and its crew, choose the field, place your men, run the harvest
-// and decide when the carryall takes it all up. Rules in dune_spr_engine.js. Closed by default: /dune_spicerun on (op).
+// and decide when the carryall takes it all up. Rules in dune_spr_engine.js. Opened by the lots (dune_lots_engine.js).
 // The machine, the saved sand and the loading ticket are those of the storm wrecks (dune_storms.js), the worm, the
 // thumper decoy and the air spotter those of the harvest patrols (dune_harvest.js), the carryall of a player that of
 // dune_lift.js, the soldiers and what is owed to an absent player those of dune_field.js.

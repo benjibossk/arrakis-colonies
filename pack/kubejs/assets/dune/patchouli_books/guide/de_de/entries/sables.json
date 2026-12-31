@@ -32,6 +32,11 @@
    "type": "patchouli:text",
    "anchor": "scarab",
    "text": "$(l)Der Suspensorkäfer$()$(br2)Ein geschlossener Wagen der Adelshäuser, von Suspensoren getragen. Ab $(l)35$() Ansehen bei den Schmugglern verkauft ihre Karawane dir den Bauplan für $(l)160$() Solari.$(br2)$(l)4$() Sitze, $(l)18$() Fächer, auf Fels und Straße schneller als auf Sand. Er braucht mehr Brennstoff als ein Bodenwagen, hält vor tiefem Wasser, und der Wurm hört ihn."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "network",
+   "text": "$(l)Das Netz von Kynes$()$(br2)Kynes hinterließ auf Arrakis Stationen, alle defekt. Dein Berater nennt den Kurs: 0 ist Norden, 90 Osten.$(br2)Lies Logbuch und Instrumente, setze das fehlende Teil und prüfe es am Schmiedetisch: je $(l)2$() Kupferbarren und $(l)1$() Redstone.$(br2)Eine reparierte Station zahlt $(l)24$() Solari und ergänzt die gemeinsame Karte. Nach $(l)3$() wählt ihr: grüneres Land oder mehr Spice."
   }
  ]
 }

@@ -10426,6 +10426,8 @@
   "dune.net.envoy.answer.green.no": "%1$sが観測所%2$sで代理人を追い返した。手下が来る。",
   "dune.net.envoy.answer.spice.yes": "%1$sが観測所%2$sでフレメンに当然の分を返した。",
   "dune.net.envoy.answer.spice.no": "%1$sがナイブを拒んだ。フレメンは観測所%2$sを止めた。もう一度直す必要がある。",
+  "dune.net.band.held": "不法占拠者",
+  "dune.net.band.raid": "代理人の手下",
   "dune.net.held.3": "鉄くず漁りがマストを解体していた。砂から立ち上がり、譲る気はないようだ。",
   "dune.net.held.5": "飼い葉を刈る男たちが野営している。植え直しを許さない。",
   "dune.net.held.8": "隠された観測所には何年も住人がいた。隠れたままがいいらしい。",

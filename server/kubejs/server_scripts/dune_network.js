@@ -1,6 +1,6 @@
 // The network of Kynes in the game: the yards of the stations, the instruments, the trial, the keepers, the
 // smugglers and the common map. Rules in dune_network_engine.js. Saved in persistentData 'dune_network'.
-// Closed until an operator writes /dune_network on. Our blocks go in the air only, are noted, and are taken back by
+// Opened by the lots (dune_lots_engine.js). Our blocks go in the air only, are noted, and are taken back by
 // off and reset; the pieces the players bring are theirs.
 
 const NET_SESSION = 'net' + Math.floor(Math.random() * 1e9)
@@ -8,7 +8,7 @@ const NET_NEAR = 64          // a yard is set out when somebody comes this close
 const NET_REACH = 6          // blocks within which one may deal with a smuggler
 const NET_ROLES = { keeper: ['fremen/teacher', 'fremen/healer', 'fremen/student'], smuggler: ['contrebande/smelter', 'contrebande/courier', 'contrebande/miner'] }
 const NET_SMUGGLERS = [[-4, 4], [0, 5], [4, 4]]
-const netMem = { keys: null, last: {}, raw: null, state: null }
+const netMem = { keys: null, last: {}, raw: null, state: null, turn: {} }
 
 function netLoad(s) {
   let st = null
@@ -103,10 +103,18 @@ function netGround(s, plan, extra, cx, cz) {
   return { mid: mid, at: (x, z) => heights[x + ',' + z] }
 }
 const NET_SHIFT = [[0, 0], [24, 0], [-24, 0], [0, 24], [0, -24], [32, 32], [-32, -32], [48, 0], [0, 48], [-48, 0], [0, -48]]
+// The place may be all rock or a town: rings farther and farther out, a dozen spots a second, over and over
+const NET_WIDE = []
+;[72, 96, 120, 144, 168].forEach(far => { for (let t = 0; t < 12; t++) NET_WIDE.push([Math.round(Math.sin(t * Math.PI / 6) * far), Math.round(-Math.cos(t * Math.PI / 6) * far)]) })
+function netShifts(id) {
+  let turn = netMem.turn[id] || 0
+  netMem.turn[id] = (turn + 1) % (1 + NET_WIDE.length / 12)
+  return turn == 0 ? NET_SHIFT : NET_WIDE.slice((turn - 1) * 12, turn * 12)
+}
 function netBuild(s, st, id) {
-  let rec = st.stations[id], working = !!st.done[id], scn = netDraw(id, rec.seed), place = st.places[id]
-  for (let n = 0; n < NET_SHIFT.length; n++) {
-    let cx = place[0] + NET_SHIFT[n][0], cz = place[1] + NET_SHIFT[n][1]
+  let rec = st.stations[id], working = !!st.done[id], scn = netDraw(id, rec.seed), place = st.places[id], shifts = netShifts(id)
+  for (let n = 0; n < shifts.length; n++) {
+    let cx = place[0] + shifts[n][0], cz = place[1] + shifts[n][1]
     let plan = netPlan(id, scn, cx, cz, working)
     // the spots left bare: the people
     let extra = netRaised(id) ? [] : NET_SMUGGLERS.map(q => [cx + q[0], cz + q[1]])
@@ -121,6 +129,10 @@ function netBuild(s, st, id) {
     let person = (role, n, at) => ({ role: role, n: n, x: cx + at[0], y: ground.at(cx + at[0], cz + at[1]), z: cz + at[1] })
     rec.npcs = working ? [person('keeper', 3 + id % 3, NET_KEEPER_AT)] : id == 7 ? NET_SMUGGLERS.map((q, i) => person('smuggler', i, q)) : []
     rec.npcs.forEach(a => netSummon(s, st, id, a))
+    netMem.turn[id] = 0
+    // the card, the needle and the clues speak of where it really stands
+    st.places[id] = [cx, cz]
+    if (Math.hypot(shifts[n][0], shifts[n][1]) > 48 && id != 8) s.players.forEach(p => { if (netInArrakis(p) && netFar(p, place[0], place[1]) <= NET_NEAR) p.tell(netWay(p, id, st.places[id])) })
     return true
   }
   return false
@@ -209,7 +221,7 @@ function netRepaired(s, st, id, p) {
   s.players.forEach(q => {
     if (!netInArrakis(q) || netFar(q, rec.yard[0], rec.yard[2]) > 32) return
     let k = id + '/' + q.uuid
-    if (!st.paid[k]) { st.paid[k] = true; s.runCommandSilent(`give ${q.username} dune:solari 24`) }
+    if (!st.paid[k]) { st.paid[k] = true; s.runCommandSilent(`give ${q.username} dune:solari ${NET_PAY}`) }
   })
   s.tell(TR('net.repaired', String(p.username), String(id), String(netCountDone(st.done)), String(NET_IDS.length)).color('gold'))
   if (netLayers(st.done).length > 0 && netCountDone(st.done) <= NET_LAYERS.length) s.tell(TR('net.layer.' + NET_LAYERS[netCountDone(st.done) - 1]).color('aqua'))
@@ -235,6 +247,12 @@ function netOffer(s, p, i) {
     dvButton('net.deal.trade', 'aqua', `/dune_network trade ${i}`, String(NET_CUT.water * times)), '  ',
     dvButton('net.deal.take', 'red', `/dune_network take ${i}`)])
 }
+// An armed man of the network: the name carries the look, a body without one is a plain pirate
+function netMan(s, x, y, z, name, look, blade, tags) {
+  opsCmd(s, 'dune:arrakis', `summon ${DUEL_TYPE} ${x} ${y} ${z} ` +
+    `{CustomName:'{"translate":"${name}","color":"red","insertion":"dune:${look}"}',CustomNameVisible:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
+    `HandItems:[{id:"dune:lame_${blade}",count:1},{}],HandDropChances:[0f,0f],Tags:[${tags.map(t => '"' + t + '"').join(',')}]}`)
+}
 function netDeal(s, p, how, i) {
   let st = netLoad(s), rec = netDealer(s, p, st, i)
   if (!rec) return
@@ -242,7 +260,11 @@ function netDeal(s, p, how, i) {
   if (rec.cutter === i) return netNo(p, 'held')
   let times = rec.angry ? 2 : 1
   if (how == 'take') {
-    for (let n = 0; n < 2; n++) opsCmd(s, 'dune:arrakis', `summon ${DUEL_TYPE} ${p.x + 2 * n - 1} ${p.y} ${p.z + 3} {PersistenceRequired:1b,Tags:["net_foe","${NET_SESSION}"]}`)
+    for (let n = 0; n < 2; n++) {
+      // never inside a wall, where he would die and hand over the cutter
+      let spot = duelSpot(p.level, p.x + 2 * n - 1, p.y, p.z, 4, 1) || p
+      netMan(s, spot.x, spot.y, spot.z, 'dune.net.role.smuggler', 'contrebande/knight', 'contrebande', ['net_foe', NET_SESSION])
+    }
     rec.fight = { i: i, session: NET_SESSION, seen: false }
     p.tell(TR('net.deal.fight').color('red'))
   } else {
@@ -315,6 +337,7 @@ function netMap(s, p) {
     }
   })
 }
+const netWay = (p, id, at) => TR('net.card.next', String(id), String(netBearing([p.x, p.z], at)), String(Math.round(Math.hypot(p.x - at[0], p.z - at[1]) / 10) * 10)).color('yellow')
 function netCard(s, p) {
   let st = netLoad(s)
   if (!st.open) return netNo(p, 'closed')
@@ -330,10 +353,7 @@ function netCard(s, p) {
   let next = netNext(st.done)
   if (next === undefined) p.tell(TR('net.card.complete').color('green'))
   else if (next == 8) p.tell(TR('net.card.hidden').color('yellow'))
-  else {
-    let at = st.places[next]
-    p.tell(TR('net.card.next', String(next), String(netBearing([p.x, p.z], at)), String(Math.round(Math.hypot(p.x - at[0], p.z - at[1]) / 10) * 10)).color('yellow'))
-  }
+  else p.tell(netWay(p, next, st.places[next]))
   if (typeof netAfterCard == 'function') netAfterCard(p, st)
   let buttons = [dvButton('net.card.map', 'aqua', '/dune_network map')]
   if (netCountDone(st.done) >= NET_CHOICE_AT && !st.choice) buttons.push('  ', dvButton('net.choice.green', 'green', '/dune_network green'), '  ', dvButton('net.choice.spice', 'gold', '/dune_network spice'))

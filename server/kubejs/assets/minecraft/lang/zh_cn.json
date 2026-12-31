@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "居民"
+ "entity.minecraft.villager.nitwit": "居民",
+ "subtitles.entity.wandering_trader.ambient": "走私者：嘟囔",
+ "subtitles.entity.wandering_trader.death": "走私者：死亡",
+ "subtitles.entity.wandering_trader.disappeared": "走私者：消失",
+ "subtitles.entity.wandering_trader.drink_milk": "走私者：喝东西",
+ "subtitles.entity.wandering_trader.drink_potion": "走私者：喝东西",
+ "subtitles.entity.wandering_trader.hurt": "走私者：受伤",
+ "subtitles.entity.wandering_trader.no": "走私者：拒绝",
+ "subtitles.entity.wandering_trader.reappeared": "走私者：出现",
+ "subtitles.entity.wandering_trader.trade": "走私者：交易",
+ "subtitles.entity.wandering_trader.yes": "走私者：同意",
+ "subtitles.entity.llama.ambient": "驮兽：哼叫",
+ "subtitles.entity.llama.angry": "驮兽：愤怒地哼叫",
+ "subtitles.entity.llama.chest": "驮包：捆上",
+ "subtitles.entity.llama.death": "驮兽：死亡",
+ "subtitles.entity.llama.eat": "驮兽：进食",
+ "subtitles.entity.llama.hurt": "驮兽：受伤",
+ "subtitles.entity.llama.spit": "驮兽：吐口水",
+ "subtitles.entity.llama.step": "驮兽：脚步声"
 }
