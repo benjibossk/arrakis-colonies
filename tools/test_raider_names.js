@@ -21,7 +21,7 @@ const WRITTEN = [
   // the opponents of the ladder of blades: the lines of dune_blade.js which added() reads
   ['dune_blade.js', '${k.name}', src => added({ 'dune_blade.js': src['dune_blade.js'] })],
   // the armed men of the network of Kynes: every name given to netMan, in both scripts
-  ['dune_network.js', '${name}', src => [].concat(...['dune_network.js', 'dune_network_after.js'].map(f => [...src[f].matchAll(/ netMan\(s, [^']*'([^']+)'( \+ kind)?/g)].map(m => m[2] ? [.../NET_BAND = \{([^}]*)\}/.exec(src['dune_network_engine.js'])[1].matchAll(/(\w+):/g)].map(k => k[1]).map(k => m[1] + k) : [m[1]]))).flat()],
+  ['dune_network.js', '${name}', src => [].concat(...['dune_network.js', 'dune_network_after.js'].map(f => [...src[f].matchAll(/ netMan\(s, [^'\n]*'([^']+)'( \+ kind)?/g)].map(m => m[2] ? [.../NET_BAND = \{([^}]*)\}/.exec(src['dune_network_engine.js'])[1].matchAll(/(\w+):/g)].map(k => k[1]).map(k => m[1] + k) : [m[1]]))).flat()],
   // the enemies of the trial of Salusa Secundus: one key for each kind of SLS_FOES
   ['dune_salusa.js', 'dune.salusa.foe.${kind}', () => ['hunter', 'prisoner', 'sardaukar', 'operator', 'head'].map(k => 'dune.salusa.foe.' + k)],
   // the master in his house and the pupil: NoAI and invulnerable, nobody dies by them
