@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Drużyna dzieli też kolonie: każdy członek online w kilka sekund zostaje $(l)oficerem$() kolonii właściciela. Właściciel może zmienić tę rangę w ratuszu.$(br2)Opuszczenie drużyny ją odbiera.$(br2)Członkowie drużyny mogą przysięgać różnym Rodom."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "requests",
+   "text": "$(l)Drobne prośby$()$(br2)$(l)Pomarańczowy znak$() nad mieszkańcem oznacza, że czegoś potrzebuje: przedmiotu, odnalezienia kogoś, eskorty, przekazania słowa. Kliknij, wysłuchaj, przyjmij albo odmów.$(br2)Możesz mieć $(l)3$() naraz. Nigdy nie wygasają. Dają do $(l)40 solari$() dziennie."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "titles",
+   "text": "$(l)Tytuły$()$(br2)Prośby, misje, pojedynki, jazda na czerwiach i odparte oblężenia dają ci $(l)tytuły$(). Nie dają premii, ale inni widzą twój obok imienia, a niektórzy mieszkańcy tak cię witają.$(br2)Wybierz tytuł u $(l)agenta Gildii$() w porcie kosmicznym albo u swojego $(l)doradcy$()."
   }
  ]
 }

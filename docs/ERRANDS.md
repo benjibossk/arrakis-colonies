@@ -1,7 +1,7 @@
 # Small requests and titles
 
-Lot `errands` (open, `oath: 1`); lot `titles` (wave 1, closed by default, needs `errands`). Code: `dune_errands_engine.js`, `dune_errands.js`,
-`dune_titles_engine.js`, `dune_titles.js`. Test: `node tools/test_errands.js`.
+Lot `errands` (open, `oath: 1`); lot `titles` (open, `oath: 1`, needs `errands`). Code: `dune_errands_engine.js`, `dune_errands.js`,
+`dune_titles_engine.js`, `dune_titles.js`. Test: `node tools/test_errands.js`. Guide: the last two pages of `equipe.json`, `python tools/titles_guide.py`.
 
 ## Small requests
 About one ordinary inhabitant in four has something to ask on a given game day (orange mark). Click, read, accept
@@ -30,7 +30,8 @@ the number of requests done, so it cannot be farmed. Every third request done ad
 
 ## Titles
 Twelve names, no bonus: requests done (5, 25), missions (1, 3), duels (1, 8), worms ridden (1, 8, once a game day),
-first and aim of the war, a siege held, the last chapter. Chosen at the Guild agent or the colony counsellor.
+first and aim of the war, a siege held, the last chapter. Chosen at the Guild agent (a button under their words) or at
+the colony counsellor (page "yourself"), within 8 blocks of them, once a title is earned.
 Others read it next to the name through a vanilla scoreboard team suffix; a player already in another scoreboard
 team keeps that team and the title is not shown. Some inhabitants greet the bearer by it.
 Deeds are recorded even while the lot `titles` is closed (duels, missions, worms, sieges); a mission counts for the team

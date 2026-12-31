@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Sua equipe também compartilha as colônias: cada colega conectado vira $(l)oficial$() da colônia do dono em segundos. O dono pode mudar esse posto na prefeitura.$(br2)Quem sai da equipe o perde.$(br2)Os colegas podem jurar lealdade a Casas diferentes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "requests",
+   "text": "$(l)Pequenos pedidos$()$(br2)Uma $(l)marca laranja$() sobre um habitante indica que ele precisa de algo: um objeto, uma pessoa perdida, uma escolta, um recado. Clique, ouça, aceite ou recuse.$(br2)Você pode ter $(l)3$() ao mesmo tempo. Eles nunca expiram. Rendem até $(l)40 solari$() por dia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "titles",
+   "text": "$(l)Títulos$()$(br2)Pedidos, missões, duelos, vermes montados e cercos resistidos rendem $(l)títulos$(). Não dão bônus, mas os outros leem o seu ao lado do nome, e alguns habitantes saúdam você assim.$(br2)Escolha um com o $(l)agente da Guilda$() de um espaçoporto ou com seu $(l)conselheiro$()."
   }
  ]
 }
