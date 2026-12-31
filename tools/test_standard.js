@@ -39,11 +39,12 @@ function game(source) {
     resWake: (s, where, type, tags, name) => { w.entities.filter(q => q.tags.contains('bnr_here')).forEach(q => { const k = add(type, q.x, q.y, q.z, tags.replace(/"/g, '').split(',')); k.look = name; q.discard() }) }
   }
   env.log = []
+  extra.fieldFighters = x => { env.hunted.push(x.username) }
   const add = (type, x, y, z, tags) => { const en = new Entity(w, type, x, y, z, tags); w.entities.push(en); return en }
   const files = ['dune_long.js', ENGINE, GAME], real = fs.readFileSync
   fs.readFileSync = (f, o) => { const n = path.basename(String(f)); return n == ENGINE || n == GAME ? source(n) : real(f, o) }
   const start = () => {
-    const a = boot(w, files, ['bnrCard', 'bnrDo', 'bnrDeed', 'bnrLoad'], extra), run = a.s.runCommandSilent, lv = a.s.getLevel(DIM)
+    const a = boot(w, files, ['bnrCard', 'bnrDo', 'bnrDeed', 'bnrLoad', 'bnrHunted'], extra), run = a.s.runCommandSilent, lv = a.s.getLevel(DIM)
     lv.getEntitiesWithin = box => w.entities.filter(q => box.has(q))
     a.s.getWorldData = () => ({ getDifficulty: () => ({ getId: () => env.peace }) })
     w.players.forEach(p => { p.server = a.s; p.level = lv })
@@ -84,9 +85,13 @@ function game(source) {
     env.high = 0; seconds(w, api, 3); assert.strictEqual(foes().length, 0, 'in the air'); env.high = GROUND; p.free = true; seconds(w, api, 3); assert.strictEqual(foes().length, 0); p.free = false
     env.towns = [[500, 60]]; seconds(w, api, 3); assert.strictEqual(foes().length, 0, 'near a town'); env.towns = [[0, 0]]; p.offHandItem = { id: 'minecraft:air' }; seconds(w, api, 3); assert.strictEqual(foes().length, 0); p.offHandItem = flag
     seconds(w, api, 3); assert.strictEqual(foes().length, 4, 'three and one for the companion'); assert(q.told.includes('bnr.ambush') && !z.told.includes('bnr.ambush')); assert(foes().every(e => /PersistenceRequired:1b.*DeathLootTable:"minecraft:empty"/.test(e.summoned)))
-    foes().slice(0, 3).forEach(e => kill(w, api, e, p)); assert.strictEqual(run().grade, 0); kill(w, api, foes()[0], p); assert.strictEqual(run().grade, 1); assert.strictEqual(last(q), 'bnr.won')
+    // its soldiers aim at a player only when he carries the tag of dune_field.js
+    const hunted = () => { env.hunted = []; const on = g.bnrHunted(s); return [on].concat(env.hunted.sort()) }
+    w.players = [p, q, z]; const zx = z.x; z.x = 900; eq(hunted(), [true, 'Ann', 'Bob'], 'those near, the companion too'); p.free = true; eq(hunted(), [true, 'Bob'], 'not a builder'); p.free = false
+    q.alive = false; eq(hunted(), [true, 'Ann'], 'not the dead'); q.alive = true; z.x = zx
+    foes().slice(0, 3).forEach(e => kill(w, api, e, p)); assert.strictEqual(hunted()[0], true, 'one is left'); assert.strictEqual(run().grade, 0); kill(w, api, foes()[0], p); assert.strictEqual(run().grade, 1); assert.strictEqual(last(q), 'bnr.won'); eq(hunted(), [false], 'over')
     // a restart keeps the banner; strays of the ambush do not come back
-    deeds(p, 1); seconds(w, api, 95); assert(foes().length > 0); api = start(); g = api.g; s = api.s
+    deeds(p, 1); seconds(w, api, 95); assert(foes().length > 0); const were = foes(); were.forEach(e => { e.alive = false }); eq(hunted(), [false], 'none in the world'); were.forEach(e => { e.alive = true }); api = start(); g = api.g; s = api.s
     const stray = { entity: foes()[0], stop: false, cancel() { this.stop = true } }; api.fire('EntityEvents.spawned', stray, 'dune_creatures:harkonnen_trooper'); assert(stray.stop, 'stray'); foes().forEach(e => e.discard()); assert.strictEqual(run().grade, 1); assert.strictEqual(run().pts, 15)
     // the carrier leaves: a pause, the enemy goes, nothing is lost and nothing is gained
     seconds(w, api, 3); assert(foes().length > 0); w.players = [q, z]; seconds(w, api, 3); assert.strictEqual(foes().length, 0, 'recalled'); assert.strictEqual(run().grade, 1); deeds(q, 1); assert.strictEqual(run().pts, 15)
@@ -117,6 +122,8 @@ rules(f => texts[f]); game(f => texts[f])
 assert(read('dune_factions.js').includes("bnrDeed(p, n, why, f)")); assert(read('dune_ops.js').includes("'bnr_foe'"))
 
 const DEFECTS = [
+  [GAME, '.forEach(p => fieldFighters(p))', ''], [GAME, 'p.isAlive() == true && !p.isCreative()', 'p.isAlive() == true'], [GAME, 'p => p.isAlive() == true && !p', 'p => !p'], [GAME, '    left = true\n', ''],
+  [GAME, 'Math.hypot(p.x - en.x, p.z - en.z) <= BNR.near', 'true'], [GAME, "    if (!men.length) return\n", ''],
   [ENGINE, 'if (book.runs[id]) return false', ''], [ENGINE, 'BNR.deed, ', ''], [ENGINE, 'BNR.same - got, ', ''], [ENGINE, ', BNR.most - run.pts', ''], [ENGINE, ' && now >= run.next', ''],
   [ENGINE, 'if (run.grade < BNR.steps.length) run.grade++', 'run.grade++'], [ENGINE, 'return run.grade ?', 'return true ?'], [ENGINE, 'run.grade--;', ''], [ENGINE, 'run.pts = Math.min(run.pts, BNR.steps[run.grade] - 1)', ''],
   [ENGINE, 'if (!to) { delete book.runs[id]; return null }', 'if (!to) return null'], [ENGINE, 'sum - each * (who.length - 1)', 'each'], [ENGINE, 'delete book.runs[id]\n  return { sum', 'return { sum'], [ENGINE, 'if (!book.runs[id]) book', 'book'],

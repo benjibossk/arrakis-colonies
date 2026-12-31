@@ -89,12 +89,25 @@ function bnrAmbush(s, id, run, p) {
   } finally { bnrMem.summoning = false }
   let come = bnrAll(s, tag).length
   if (!come) return false
-  bnrMem.foes[id] = { tag: tag, until: bnrSecond(s) + BNR.life, come: come, down: 0 }
+  bnrMem.foes[id] = { tag: tag, dim: dim, until: bnrSecond(s) + BNR.life, come: come, down: 0 }
   mates.forEach(q => {
     q.tell(TR('bnr.ambush', String(come), TR('faction.' + foe), direction(at[0] - q.x, at[1] - q.z)).color('red'))   // dune_camps.js
     soundAt(q.level, q.x, q.y, q.z, 'minecraft:event.raid.horn', 'hostile', 1, 1)   // main.js
   })
   return true
+}
+// Every second, from dune_field.js, which takes the tag back. true: men of an ambush are in the world, and they aim at those near them
+function bnrHunted(s) {
+  let left = false
+  Object.keys(bnrMem.foes).forEach(id => {
+    let f = bnrMem.foes[id], level = s.getLevel(f.dim), men = []
+    if (level) level.getEntities().forEach(en => { if (en.isAlive() == true && en.getTags().contains(f.tag) == true) men.push(en) })
+    if (!men.length) return
+    left = true
+    joueurs(s).filter(p => p.isAlive() == true && !p.isCreative() && !p.isSpectator() && String(p.level.dimension) == f.dim &&
+      men.some(en => Math.hypot(p.x - en.x, p.z - en.z) <= BNR.near)).forEach(p => fieldFighters(p))
+  })
+  return left
 }
 // One that comes back with its ground was left behind by a restart
 Object.keys(FRONT_FOES).reduce((l, h) => l.concat(FRONT_FOES[h]), []).filter((t, i, l) => l.indexOf(t) == i).forEach(type => {
