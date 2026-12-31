@@ -14027,7 +14027,7 @@
   "biome.dune.shield_wall": "Schildwall",
   "biome.dune.salt_flats": "Salzebenen",
   "biome.dune.polar_cap": "Polkappe",
-  "dune.res.factor.arrakis": "Arrakis gibt nicht überall dasselbe. Unter dem Boden liegen große Vorkommen: Eisen unter dem Schildwall, Kupfer unter dem Erg, Redstone und Lapis unter den Salzebenen, Zink in der tiefen Wüste, Kohle unter der Polkappe. Ein Create-Bergbauer kann sie abbauen.",
+  "dune.res.factor.arrakis": "Arrakis gibt nicht überall dasselbe. Unter dem Boden liegen große Vorkommen: Eisen unter dem Schildwall, Kupfer unter dem Erg, Redstone und Lapis unter den Salzebenen, Zink in der tiefen Wüste, Kohle unter der Polkappe. Eine Create-Bohranlage kann sie abbauen.",
   "dune.res.factor.worlds": "Und manches kommt nur von einer Welt: Diamanten von Giedi Prime, Gold in Mengen von Kaitain, Kristalle von Wallach IX, Shigadraht von Salusa Secundus, Reis und Wein von Caladan.",
   "dune.vil.folk.fremen": "Sietchbewohner",
   "dune.vil.folk.atreides": "Dorfbewohner von Caladan",
@@ -14768,5 +14768,6 @@
   "dune.lvb.v_trust": "Wir vertrauen euch nicht genug, um die Unseren an eurer Seite sterben zu lassen.",
   "dune.lvb.v_rest": "Unsere Kompanie hat gerade gekämpft: Sie ruht noch %s Kriegstage.",
   "dune.lvb.on": "Der Ruf der Banner ist geöffnet.",
-  "dune.lvb.off": "Der Ruf der Banner ist geschlossen."
+  "dune.lvb.off": "Der Ruf der Banner ist geschlossen.",
+  "dune.res.factor.how": "Ein Vorkommensucher führt hin; grabt, wo er nach unten zeigt. Euer Handbuch erklärt es bei den Gütern jedes Landes."
 }

@@ -14,7 +14,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "El $(l)Deposit Scanner$() señala el yacimiento más cercano. Cava hasta él, coloca justo encima un $(l)Miner Bearing$() con una $(l)Mine Head$() debajo y hazlo girar: no se agota.$(br2)El Miner Bearing pide un fragmento de amatista: mezcla dos cuarzos y especia en una cuenca caliente."
+   "text": "Elige un mineral en el $(l)Detector de yacimientos$() (agachado, con la rueda) y haz clic derecho. Gira hasta que se enciendan sus dos antenas: el yacimiento está justo delante. Cuanto más rápido suena, más cerca estás.$(br2)Cuando el dial gira hacia abajo, está bajo tus pies. Cava hasta oír el tintineo: encontrado. La siguiente búsqueda lleva a otro."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Encima del yacimiento, coloca un $(l)Rodamiento de perforadora$() con un $(l)Cabezal de perforación$() justo debajo y hazlo girar. Llega a $(l)24 bloques$() de profundidad, a través de arena y roca, y no se agota. Cuanto más rápido gira, más da.$(br2)Pide un fragmento de amatista: mezcla dos cuarzos y especia en una cuenca caliente."
   }
  ]
 }

@@ -14768,5 +14768,6 @@
   "dune.lvb.v_trust": "Não confiamos em vocês o bastante para mandar os nossos morrerem ao seu lado.",
   "dune.lvb.v_rest": "Nossa companhia acabou de lutar: descansa por mais %s dias de guerra.",
   "dune.lvb.on": "O chamado dos estandartes está aberto.",
-  "dune.lvb.off": "O chamado dos estandartes está fechado."
+  "dune.lvb.off": "O chamado dos estandartes está fechado.",
+  "dune.res.factor.how": "Um detector de jazidas leva até elas; cave onde ele apontar para baixo. O seu guia explica, nos bens de cada terra."
 }

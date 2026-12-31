@@ -14,7 +14,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Le $(l)Deposit Scanner$() indique le gisement le plus proche. Creusez jusqu'à lui, posez un $(l)Miner Bearing$() juste au-dessus avec une $(l)Mine Head$() collée dessous, et faites-le tourner : il ne s'épuise pas.$(br2)Le Miner Bearing demande un éclat d'améthyste : deux quartz et de l'épice dans un bassin chauffé."
+   "text": "Choisissez un minerai sur le $(l)Détecteur de gisements$() (accroupi, à la molette), puis clic droit. Tournez jusqu'à ce que ses deux antennes s'allument : le gisement est droit devant. Plus il sonne vite, plus vous êtes près.$(br2)Quand son cadran roule vers le bas, il est sous vos pieds. Creusez jusqu'au tintement : trouvé. La recherche suivante mène à un autre."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Au-dessus du gisement, posez un $(l)Roulement de foreuse$() avec une $(l)Tête de forage$() collée dessous, et faites-le tourner. Il atteint $(l)24 blocs$() de profondeur, à travers sable et roche, et ne s'épuise pas. Plus il tourne vite, plus il donne.$(br2)Il demande un éclat d'améthyste : deux quartz et de l'épice dans un bassin chauffé."
   }
  ]
 }

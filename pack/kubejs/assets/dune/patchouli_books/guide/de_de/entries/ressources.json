@@ -14,7 +14,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Der $(l)Deposit Scanner$() zeigt zum nächsten Vorkommen. Grabt euch hinab, setzt knapp darüber ein $(l)Miner Bearing$() mit einem $(l)Mine Head$() direkt darunter und dreht es: Es versiegt nicht.$(br2)Das Lager braucht eine Amethystscherbe: zwei Quarz und Gewürz in einem beheizten Becken mischen."
+   "text": "Wählt am $(l)Vorkommensucher$() ein Erz (schleichen und scrollen), dann Rechtsklick. Dreht euch, bis beide Antennen leuchten: Das Vorkommen liegt geradeaus. Je schneller er piept, desto näher seid ihr.$(br2)Rollt die Anzeige nach unten, liegt es unter euren Füßen. Grabt, bis es läutet: gefunden. Die nächste Suche führt zu einem anderen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Setzt über dem Vorkommen ein $(l)Bohranlagenlager$() mit einem $(l)Bohrkopf$() direkt darunter und dreht es. Es reicht $(l)24 Blöcke$() tief, durch Sand und Fels, und versiegt nicht. Je schneller es dreht, desto mehr gibt es.$(br2)Das Lager braucht eine Amethystscherbe: zwei Quarz und Gewürz in einem beheizten Becken mischen."
   }
  ]
 }

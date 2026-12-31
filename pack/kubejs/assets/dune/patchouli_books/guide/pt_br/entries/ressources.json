@@ -14,7 +14,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "O $(l)Deposit Scanner$() aponta para a jazida mais próxima. Cave até ela, coloque logo acima um $(l)Miner Bearing$() com uma $(l)Mine Head$() por baixo e faça-o girar: não se esgota.$(br2)O Miner Bearing pede um fragmento de ametista: misture dois quartzos e especiaria numa bacia aquecida."
+   "text": "Escolha um minério no $(l)Detector de jazidas$() (agachado, com a roda) e clique com o botão direito. Vire até as duas antenas acenderem: a jazida está bem à frente. Quanto mais rápido ele apita, mais perto você está.$(br2)Quando o mostrador gira para baixo, ela está sob seus pés. Cave até ouvir o tinido: encontrada. A próxima busca leva a outra."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Acima da jazida, coloque um $(l)Rolamento de perfuratriz$() com uma $(l)Cabeça de perfuração$() logo abaixo e faça-o girar. Ele alcança $(l)24 blocos$() de profundidade, através de areia e rocha, e não se esgota. Quanto mais rápido gira, mais rende.$(br2)Ele pede um fragmento de ametista: misture dois quartzos e especiaria em uma bacia aquecida."
   }
  ]
 }

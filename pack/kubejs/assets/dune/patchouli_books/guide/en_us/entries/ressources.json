@@ -14,7 +14,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "A $(l)Deposit Scanner$() points to the nearest deposit. Dig down to it, set a $(l)Miner Bearing$() just above with a $(l)Mine Head$() directly under it, and give it rotation: it never runs dry.$(br2)The bearing asks for an amethyst shard: mix two quartz and spice in a heated basin."
+   "text": "Choose an ore on the $(l)Deposit Scanner$() (sneak and scroll), then right-click. Turn until both of its aerials light up: the deposit is straight ahead. The faster it beeps, the closer you are.$(br2)When its dial rolls down, the deposit is under your feet. Dig until it chimes: found. The next search leads to another one."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Above the deposit, set a $(l)Miner Bearing$() with a $(l)Mine Head$() directly under it, and give it rotation. It reaches $(l)24 blocks$() down, through sand and rock, and never runs dry. The faster it turns, the more it gives.$(br2)The bearing asks for an amethyst shard: mix two quartz and spice in a heated basin."
   }
  ]
 }

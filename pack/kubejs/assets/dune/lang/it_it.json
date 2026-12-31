@@ -14768,5 +14768,6 @@
   "dune.lvb.v_trust": "Non ci fidiamo abbastanza di voi da mandare i nostri a morire al vostro fianco.",
   "dune.lvb.v_rest": "La nostra compagnia ha appena combattuto: riposa ancora per %s giorni di guerra.",
   "dune.lvb.on": "La chiamata dei vessilli è aperta.",
-  "dune.lvb.off": "La chiamata dei vessilli è chiusa."
+  "dune.lvb.off": "La chiamata dei vessilli è chiusa.",
+  "dune.res.factor.how": "Un rilevatore di depositi vi porta; scava dove punta in basso. La tua guida lo spiega, tra i beni di ogni terra."
 }
