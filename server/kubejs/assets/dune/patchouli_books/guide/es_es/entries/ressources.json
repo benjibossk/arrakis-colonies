@@ -28,6 +28,21 @@
   {
    "type": "patchouli:text",
    "text": "La perforadora necesita al menos $(l)100 RPM$(). Una rueda hidráulica sola es muy lenta: usa un molino o una máquina de vapor, y engranajes para acelerar.$(br2)El oro se resiste: casi todo roca, pocas pepitas. Dos $(l)Resonadores$() en la perforadora dan muchas más, cuatro dan oro en bruto. Su amatista resonante sale a veces de las perforadoras."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockline",
+   "text": "$(l)La línea de las rocas$()$(br2)Los contrabandistas compran una carga que nadie puede llevar. Construye dos estaciones sobre la roca de Arrakis, a $(l)160 bloques$() o más una de otra, con arena abierta entre ellas. Junto a cada una, di a tu $(l)consejero$() cuál es la salida y cuál la llegada.$(br2)Carga el tren en la salida: solo cuenta esa carga."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockorders",
+   "text": "$(l)Pedidos y ataques$()$(br2)Un pedido son $(l)2560$() de una materia prima, un pedido al día. Tu consejero dice cuál.$(br2)Hay regalos tras 3, 7 y 14 pedidos."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockraid",
+   "text": "Pueden venir saqueadores si esperas en la llegada. Quédate a menos de 64 bloques y véncelos en 3 minutos, o se pierde un cuarto de la carga. El tren nunca sufre daños."
   }
  ]
 }

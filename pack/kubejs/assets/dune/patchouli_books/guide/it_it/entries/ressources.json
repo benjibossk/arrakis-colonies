@@ -28,6 +28,21 @@
   {
    "type": "patchouli:text",
    "text": "La trivella vuole almeno $(l)100 giri/min$(). Una ruota idraulica da sola è troppo lenta: usa un mulino a vento o un motore a vapore, e ingranaggi per accelerare.$(br2)L'oro resiste: quasi solo pietrisco, poche pepite. Due $(l)Risonatori$() sulla trivella ne danno molte di più, quattro danno oro grezzo. La loro ametista risonante esce a volte dalle trivelle."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockline",
+   "text": "$(l)La linea delle rocce$()$(br2)I contrabbandieri comprano un carico che nessuno può portare. Costruisci due stazioni sulla roccia di Arrakis, ad almeno $(l)160 blocchi$() l'una dall'altra, con sabbia aperta in mezzo. Accanto a ognuna, di' al tuo $(l)consigliere$() quale è la partenza e quale l'arrivo.$(br2)Carica il treno alla partenza: conta solo quel carico."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockorders",
+   "text": "$(l)Ordini e assalti$()$(br2)Un ordine è di $(l)2560$() pezzi di una materia grezza, un ordine al giorno. Il tuo consigliere dice quale.$(br2)I doni arrivano dopo 3, 7 e 14 ordini."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockraid",
+   "text": "Se aspetti all'arrivo possono venire dei predoni. Resta entro 64 blocchi e sconfiggili in 3 minuti, o un quarto del carico è perso. Il treno non subisce mai danni."
   }
  ]
 }

@@ -28,6 +28,21 @@
   {
    "type": "patchouli:text",
    "text": "La foreuse demande au moins $(l)100 tr/min$(). Une roue à eau seule est trop lente, prenez un moulin à vent ou une machine à vapeur, et des roues dentées pour accélérer.$(br2)L'or résiste, avec surtout de la pierre et peu de pépites. Deux $(l)Résonateurs$() sur la foreuse en donnent bien plus, quatre donnent de l'or brut. Leur améthyste résonante sort parfois des foreuses."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockline",
+   "text": "$(l)La ligne des rochers$()$(br2)Les contrebandiers achètent un fret que personne ne peut porter. Bâtissez deux gares sur la roche d'Arrakis, à au moins $(l)160 blocs$() l'une de l'autre, avec du sable entre elles. Près de chacune, dites à votre $(l)conseiller$() laquelle est le départ et laquelle l'arrivée.$(br2)Chargez le train au départ : seul ce chargement compte."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockorders",
+   "text": "$(l)Commandes et attaques$()$(br2)Une commande, c'est $(l)2560$() d'une matière brute, une commande par jour. Votre conseiller dit laquelle.$(br2)Des cadeaux viennent après 3, 7 et 14 commandes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockraid",
+   "text": "Des pillards peuvent venir si vous attendez à l'arrivée. Restez à moins de 64 blocs et battez-les en 3 minutes, sinon un quart du chargement est perdu. Le train n'est jamais abîmé."
   }
  ]
 }

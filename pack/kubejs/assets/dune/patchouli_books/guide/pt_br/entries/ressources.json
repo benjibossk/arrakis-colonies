@@ -28,6 +28,21 @@
   {
    "type": "patchouli:text",
    "text": "A perfuratriz precisa de pelo menos $(l)100 RPM$(). Uma roda d'água sozinha é lenta demais: use um moinho de vento ou um motor a vapor, e engrenagens para acelerar.$(br2)O ouro resiste: quase só pedregulho, poucas pepitas. Dois $(l)Ressonadores$() na perfuratriz dão muito mais, quatro dão ouro bruto. A ametista ressonante deles sai às vezes das perfuratrizes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockline",
+   "text": "$(l)A linha das rochas$()$(br2)Os contrabandistas compram uma carga que ninguém consegue carregar. Construa duas estações sobre a rocha de Arrakis, a pelo menos $(l)160 blocos$() uma da outra, com areia aberta entre elas. Ao lado de cada uma, diga ao seu $(l)conselheiro$() qual é a partida e qual é a chegada.$(br2)Carregue o trem na partida: só essa carga conta."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockorders",
+   "text": "$(l)Pedidos e ataques$()$(br2)Um pedido são $(l)2560$() de uma matéria bruta, um pedido por dia. Seu conselheiro diz qual.$(br2)Os presentes vêm após 3, 7 e 14 pedidos."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockraid",
+   "text": "Saqueadores podem vir se você esperar na chegada. Fique a até 64 blocos e vença-os em 3 minutos, ou um quarto da carga se perde. O trem nunca é danificado."
   }
  ]
 }

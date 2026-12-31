@@ -28,6 +28,21 @@
   {
    "type": "patchouli:text",
    "text": "Der Bohrer braucht mindestens $(l)100 U/min$(). Ein Wasserrad allein ist zu langsam: Nehmt eine Windmühle oder Dampfmaschine und Zahnräder zum Beschleunigen.$(br2)Gold ist zäh: meist Bruchstein, wenige Klumpen. Zwei $(l)Resonatoren$() am Bohrer bringen viel mehr, vier bringen Rohgold. Ihr resonanter Amethyst kommt selten aus den Bohrern."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockline",
+   "text": "$(l)Die Felsenlinie$()$(br2)Schmuggler kaufen Fracht, die niemand tragen kann. Baue zwei Bahnhöfe auf den Fels von Arrakis, mindestens $(l)160 Blöcke$() voneinander entfernt, mit offenem Sand dazwischen. Sag deinem $(l)Berater$() neben jedem, welcher der Start und welcher das Ziel ist.$(br2)Belade den Zug am Start: Nur diese Ladung zählt."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockorders",
+   "text": "$(l)Aufträge und Überfälle$()$(br2)Ein Auftrag sind $(l)2560$() Stück eines Rohstoffs, ein Auftrag am Tag. Dein Berater zeigt, welcher.$(br2)Geschenke gibt es nach 3, 7 und 14 Aufträgen."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockraid",
+   "text": "Wartest du am Ziel, können Plünderer kommen. Bleib innerhalb von 64 Blöcken und besiege sie in 3 Minuten, sonst ist ein Viertel der Ladung verloren. Der Zug bleibt immer heil."
   }
  ]
 }
