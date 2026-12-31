@@ -16,7 +16,8 @@ const SGE_GUARD = { health: 24, armor: 2 } // a hired guard: the health of a tro
 const SGE_LEASE = 60, SGE_HIRE = 8   // solari
 const SGE_PAY = 100, SGE_PAY_AGAIN = 20
 const SGE_TIME = 300                 // seconds of one assault
-const SGE_TAKE = 15, SGE_NEAR = 4    // seconds the heart must be held by the enemy, blocks around it
+const SGE_TAKE = 20, SGE_NEAR = 4    // seconds the heart must be held by the enemy, blocks around it
+const SGE_COVERS = 10, SGE_PER = 6   // a guard at his post this near covers the heart: so many of them are worth one man in it
 const SGE_ALONE = 60                 // seconds without a single player before an assault is called off
 const SGE_COVER = 90                 // seconds the riflemen shoot from the edge of the plot
 const SGE_SQUAD = 6
@@ -288,7 +289,7 @@ function sgePlanOn(job, run, goOn) {
       let c = sgeOf(m, road[hit])
       run.aim = [c.x, c.y, c.z]
       if (run.charges > 0) job.face = { at: sgeOf(m, road[hit - 1]), cell: c }
-    }
+    } else if (run.shells > 0) run.aim = sgeWallAhead(m, run.at, heart) // a way in is open: the guns still shell the face
   }
   let at = sgeAim(run)
   if (at >= 0 && !job.store) {
@@ -301,6 +302,21 @@ function sgePlanOn(job, run, goOn) {
   if (!out) return null
   run.front = { x: f.x, y: f.y, z: f.z, cell: [c.x, c.y, c.z] }
   return { walk: job.walk, field: out, dig: job.dig, store: job.store, toHeart: false }
+}
+// The first wall two blocks high from one place towards another: on the straight line, then on lines beside it, since the
+// line itself often goes through the gate. Or null
+function sgeWallAhead(m, from, to) {
+  let dx = to.x - from.x, dz = to.z - from.z, n = Math.max(1, Math.ceil(Math.hypot(dx, dz) * 2)), wide = Math.abs(dx) > Math.abs(dz) ? [0, 1] : [1, 0]
+  for (let k = 0; k < 9; k++) {
+    let off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2
+    for (let j = 1; j <= n; j++) {
+      let x = Math.round(from.x + dx * j / n) + wide[0] * off, z = Math.round(from.z + dz * j / n) + wide[1] * off
+      if (x < 0 || z < 0 || x >= SGE_WIDE || z >= SGE_WIDE) continue
+      let i = sgeAt(x, z), y = m.low[i]
+      if (m.mine[i] && m.mine[i][y] !== undefined && m.mine[i][y + 1] !== undefined) return [x, y, z]
+    }
+  }
+  return null
 }
 // The blocks a charge takes away: those of the player in one hole, 1 wide and 2 high, and nothing else
 function sgeBlast(m, cell) {
@@ -409,8 +425,9 @@ function sgeSecond(run, men, guards, gaps) {
     }
   })
   let near = list => list.filter(a => sgeSteps(a.x, a.z) <= SGE_NEAR).length
-  let foes = near(men)
-  if (foes > 0 && foes > near(guards)) run.hold++
+  // the guards never leave their posts, all of them outside the heart: those who still stand around it weigh on it too
+  let foes = near(men), cover = guards.filter(a => { let d = sgeSteps(a.x, a.z); return d > SGE_NEAR && d <= SGE_COVERS }).length
+  if (foes > 0 && foes > near(guards) + Math.floor(cover / SGE_PER)) run.hold++
   if (run.hold >= SGE_TAKE) return 'taken'
   // a store is burnt once the enemy has had the upper hand beside it for long enough
   if (run.stores) {

@@ -1,13 +1,13 @@
 name = "Dune - Interface"
-filename = "dune-ui-1.0.2.jar"
+filename = "dune-ui-1.1.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "b7bb7a2162b91c7628994065710580fd3c59e89a"
+hash = "435dbdc13f04eea8bd5800b28b9b79b375f6c231"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10720035
+file-id = 10755430
 project-id = 1915594

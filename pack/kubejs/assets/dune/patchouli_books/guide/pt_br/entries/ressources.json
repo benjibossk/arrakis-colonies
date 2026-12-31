@@ -13,12 +13,21 @@
    "text": "Cada mundo guarda algo seu:$(br2)Caladan: $(l)arroz, vinho, frutas, peixe$()$(br)Giedi Prime: $(l)diamantes$()$(br)Salusa Secundus: $(l)fio shiga$()$(br)Kaitain: $(l)ouro$()$(br)Wallach IX: $(l)ametista$()$(br2)Só as terras nunca visitadas têm essas riquezas."
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "create_rns:deposit_scanner",
+   "recipe2": "create_rns:miner_bearing"
+  },
+  {
    "type": "patchouli:text",
    "text": "Escolha um minério no $(l)Detector de jazidas$() (agachado, com a roda) e clique com o botão direito. Vire até as duas antenas acenderem: a jazida está bem à frente. Quanto mais rápido ele apita, mais perto você está.$(br2)Quando o mostrador gira para baixo, ela está sob seus pés. Cave até ouvir o tinido: encontrada. A próxima busca leva a outra."
   },
   {
    "type": "patchouli:text",
-   "text": "Acima da jazida, coloque um $(l)Rolamento de perfuratriz$() com uma $(l)Cabeça de perfuração$() logo abaixo e faça-o girar. Ele alcança $(l)24 blocos$() de profundidade, através de areia e rocha, e não se esgota. Quanto mais rápido gira, mais rende.$(br2)Ele pede um fragmento de ametista: misture dois quartzos e especiaria em uma bacia aquecida."
+   "text": "Cave até a jazida e pare em cima dela. A $(l)Cabeça de perfuração$() precisa tocá-la: com um só bloco de ar no meio, nada sai. Coloque o $(l)Rolamento de perfuratriz$() logo acima da cabeça.$(br2)Dali ela alcança $(l)24 blocos$() mais abaixo e não se esgota. O rolamento pede um fragmento de ametista: misture dois quartzos e especiaria em uma bacia aquecida."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A perfuratriz precisa de pelo menos $(l)100 RPM$(). Uma roda d'água sozinha é lenta demais: use um moinho de vento ou um motor a vapor, e engrenagens para acelerar.$(br2)O ouro resiste: quase só pedregulho, poucas pepitas. Dois $(l)Ressonadores$() na perfuratriz dão muito mais, quatro dão ouro bruto. A ametista ressonante deles sai às vezes das perfuratrizes."
   }
  ]
 }

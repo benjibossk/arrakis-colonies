@@ -1,6 +1,6 @@
 // The war table: the player asks the officer or chief of their side, and the map of the war opens (dune_ui).
 // Rules: dune_warmap_engine.js. A player whose dune_ui is older reads the same in words.
-// Closed until its trial (lot 'warmap' of dune_lots_engine.js); for an operator: /dune_warmap on|off
+// Lot 'warmap' of dune_lots_engine.js; for an operator: /dune_warmap on|off
 const WARMAP_KEY = 'dune_warmap_on', WARMAP_SEEN = 'dune_map_seen'
 let WarMapJava = null
 try { WarMapJava = Java.loadClass('fr.dune.ui.WarMap') } catch (err) { console.warn('[dune] dune_ui jar older than the pack: the war table speaks in words') }

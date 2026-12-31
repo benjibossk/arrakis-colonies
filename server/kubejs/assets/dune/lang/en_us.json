@@ -8355,6 +8355,8 @@
   "dune.sge.no.place": "Too close to a place where people live.",
   "dune.sge.no.built": "The ground must be bare: natural ground, nothing built, no tall plant.",
   "dune.sge.no.steep": "The ground is too steep. No more than %s blocks between its lowest and highest point. Look for a salt flat.",
+  "dune.sge.flat": "Level ground: x %1$s z %2$s, %3$s blocks from here.",
+  "dune.sge.flat.none": "No level ground in sight. Walk on and try again on a salt flat.",
   "dune.sge.no.none": "You hold no plot.",
   "dune.sge.no.phase": "Not now: wait until the plot is free to build on.",
   "dune.sge.no.outside": "Stand inside the marked plot.",
@@ -14769,5 +14771,12 @@
   "dune.lvb.v_rest": "Our company has just fought: it rests for %s more war days.",
   "dune.lvb.on": "The call of the banners is open.",
   "dune.lvb.off": "The call of the banners is closed.",
-  "dune.res.factor.how": "A Deposit Scanner leads to them; dig where it points down. Your guide tells how, under Goods of each land."
+  "dune.res.factor.how": "A Deposit Scanner leads to them; dig where it points down. Your guide tells how, under Goods of each land.",
+  "dune.structure.deposit_iron": "Iron Deposit",
+  "dune.structure.deposit_coal": "Coal Deposit",
+  "dune.structure.deposit_zinc": "Zinc Deposit",
+  "dune.structure.deposit_copper": "Copper Deposit",
+  "dune.structure.deposit_gold": "Gold Deposit",
+  "dune.structure.deposit_lapis": "Lapis Deposit",
+  "dune.structure.deposit_redstone": "Redstone Deposit"
 }

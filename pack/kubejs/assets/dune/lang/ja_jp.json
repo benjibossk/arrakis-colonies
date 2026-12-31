@@ -8355,6 +8355,8 @@
   "dune.sge.no.place": "人の住む場所に近すぎます。",
   "dune.sge.no.built": "地面が空いている必要があります。自然の地面で、建物も背の高い植物もない場所です。",
   "dune.sge.no.steep": "傾斜が急すぎます。最低点と最高点の差は%sブロックまでです。塩の平原を探してください。",
+  "dune.sge.flat": "平らな土地：x %1$s z %2$s、ここから%3$sブロック。",
+  "dune.sge.flat.none": "近くに平らな土地がありません。先へ進み、塩の平原でもう一度試してください。",
   "dune.sge.no.none": "借りている土地はありません。",
   "dune.sge.no.phase": "今はできません。土地で建築できるようになるまでお待ちください。",
   "dune.sge.no.outside": "印のついた土地の中に立ってください。",
@@ -14769,5 +14771,12 @@
   "dune.lvb.v_rest": "部隊は戦ったばかりだ。あと戦の%s日は休む。",
   "dune.lvb.on": "旗の召集を開放した。",
   "dune.lvb.off": "旗の召集を閉じた。",
-  "dune.res.factor.how": "鉱床探知機がそこへ導く。下を指した所を掘るといい。詳しくは手引きの、各地の産物の頁にある。"
+  "dune.res.factor.how": "鉱床探知機がそこへ導く。下を指した所を掘るといい。詳しくは手引きの、各地の産物の頁にある。",
+  "dune.structure.deposit_iron": "鉄の鉱床",
+  "dune.structure.deposit_coal": "石炭の鉱床",
+  "dune.structure.deposit_zinc": "亜鉛の鉱床",
+  "dune.structure.deposit_copper": "銅の鉱床",
+  "dune.structure.deposit_gold": "金の鉱床",
+  "dune.structure.deposit_lapis": "ラピスラズリの鉱床",
+  "dune.structure.deposit_redstone": "レッドストーンの鉱床"
 }

@@ -13,12 +13,21 @@
    "text": "Cada mundo guarda algo propio:$(br2)Caladan: $(l)arroz, vino, fruta, pescado$()$(br)Giedi Prime: $(l)diamantes$()$(br)Salusa Secundus: $(l)hilo shiga$()$(br)Kaitain: $(l)oro$()$(br)Wallach IX: $(l)amatista$()$(br2)Solo las tierras nunca visitadas tienen estas riquezas."
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "create_rns:deposit_scanner",
+   "recipe2": "create_rns:miner_bearing"
+  },
+  {
    "type": "patchouli:text",
    "text": "Elige un mineral en el $(l)Detector de yacimientos$() (agachado, con la rueda) y haz clic derecho. Gira hasta que se enciendan sus dos antenas: el yacimiento está justo delante. Cuanto más rápido suena, más cerca estás.$(br2)Cuando el dial gira hacia abajo, está bajo tus pies. Cava hasta oír el tintineo: encontrado. La siguiente búsqueda lleva a otro."
   },
   {
    "type": "patchouli:text",
-   "text": "Encima del yacimiento, coloca un $(l)Rodamiento de perforadora$() con un $(l)Cabezal de perforación$() justo debajo y hazlo girar. Llega a $(l)24 bloques$() de profundidad, a través de arena y roca, y no se agota. Cuanto más rápido gira, más da.$(br2)Pide un fragmento de amatista: mezcla dos cuarzos y especia en una cuenca caliente."
+   "text": "Cava hasta el yacimiento y detente encima. El $(l)Cabezal de perforación$() debe tocarlo: con un solo bloque de aire en medio no sale nada. Coloca el $(l)Rodamiento de perforadora$() justo encima del cabezal.$(br2)Desde ahí llega $(l)24 bloques$() más abajo y no se agota. El rodamiento pide un fragmento de amatista: mezcla dos cuarzos y especia en una cuenca caliente."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "La perforadora necesita al menos $(l)100 RPM$(). Una rueda hidráulica sola es muy lenta: usa un molino o una máquina de vapor, y engranajes para acelerar.$(br2)El oro se resiste: casi todo roca, pocas pepitas. Dos $(l)Resonadores$() en la perforadora dan muchas más, cuatro dan oro en bruto. Su amatista resonante sale a veces de las perforadoras."
   }
  ]
 }

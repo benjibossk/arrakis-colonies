@@ -8355,6 +8355,8 @@
   "dune.sge.no.place": "Zu nah an einem bewohnten Ort.",
   "dune.sge.no.built": "Der Boden muss frei sein: Naturboden, nichts Gebautes, keine hohe Pflanze.",
   "dune.sge.no.steep": "Der Boden ist zu steil. Höchstens %s Blöcke zwischen tiefstem und höchstem Punkt. Sucht eine Salzebene.",
+  "dune.sge.flat": "Ebener Boden: x %1$s z %2$s, %3$s Blöcke von hier.",
+  "dune.sge.flat.none": "Kein ebener Boden in Sicht. Geht weiter und versucht es auf einer Salzebene.",
   "dune.sge.no.none": "Ihr habt kein Feld.",
   "dune.sge.no.phase": "Nicht jetzt: Wartet, bis auf dem Feld wieder gebaut werden kann.",
   "dune.sge.no.outside": "Stellt euch in das markierte Feld.",
@@ -14769,5 +14771,12 @@
   "dune.lvb.v_rest": "Unsere Kompanie hat gerade gekämpft: Sie ruht noch %s Kriegstage.",
   "dune.lvb.on": "Der Ruf der Banner ist geöffnet.",
   "dune.lvb.off": "Der Ruf der Banner ist geschlossen.",
-  "dune.res.factor.how": "Ein Vorkommensucher führt hin; grabt, wo er nach unten zeigt. Euer Handbuch erklärt es bei den Gütern jedes Landes."
+  "dune.res.factor.how": "Ein Vorkommensucher führt hin; grabt, wo er nach unten zeigt. Euer Handbuch erklärt es bei den Gütern jedes Landes.",
+  "dune.structure.deposit_iron": "Eisenvorkommen",
+  "dune.structure.deposit_coal": "Kohlevorkommen",
+  "dune.structure.deposit_zinc": "Zinkvorkommen",
+  "dune.structure.deposit_copper": "Kupfervorkommen",
+  "dune.structure.deposit_gold": "Goldvorkommen",
+  "dune.structure.deposit_lapis": "Lapislazulivorkommen",
+  "dune.structure.deposit_redstone": "Redstonevorkommen"
 }

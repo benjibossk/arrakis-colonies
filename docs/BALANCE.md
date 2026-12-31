@@ -139,6 +139,10 @@ give a few diamonds, emeralds and amethyst from any deposit (late game).
 
 The drill reaches 24 blocks (`miningDepth`, the mod says 10): gold lies under 16 to 17 blocks at Kaitain.
 
+Without resonators the mod gives only cobblestone on zinc, gold and redstone, and had no recipe at all for lapis (a drill
+there brought nothing). `dune_resources.js` adds a small share: 10 % of a zinc nugget, a gold nugget or a small pile of
+redstone, 2 % of a lapis lazuli per block dug. With two or four resonators the numbers are those of the mod.
+
 ## What to measure during the evening
 
 The time of each quest is kept by FTB Quests: after the evening, run `python tools/evening_report.py <world folder>`

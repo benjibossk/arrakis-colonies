@@ -8355,6 +8355,8 @@
   "dune.sge.no.place": "Troppo vicino a un luogo abitato.",
   "dune.sge.no.built": "Il suolo deve essere libero: naturale, niente di costruito, nessuna pianta alta.",
   "dune.sge.no.steep": "Il terreno è troppo ripido. Non più di %s blocchi tra il punto più basso e il più alto. Cerca una piana di sale.",
+  "dune.sge.flat": "Terreno piano: x %1$s z %2$s, a %3$s blocchi da qui.",
+  "dune.sge.flat.none": "Nessun terreno piano in vista. Prosegui e riprova su una piana di sale.",
   "dune.sge.no.none": "Non hai nessun terreno.",
   "dune.sge.no.phase": "Non ora: aspetta che si possa costruire sul terreno.",
   "dune.sge.no.outside": "Mettiti dentro il terreno segnato.",
@@ -14769,5 +14771,12 @@
   "dune.lvb.v_rest": "La nostra compagnia ha appena combattuto: riposa ancora per %s giorni di guerra.",
   "dune.lvb.on": "La chiamata dei vessilli è aperta.",
   "dune.lvb.off": "La chiamata dei vessilli è chiusa.",
-  "dune.res.factor.how": "Un rilevatore di depositi vi porta; scava dove punta in basso. La tua guida lo spiega, tra i beni di ogni terra."
+  "dune.res.factor.how": "Un rilevatore di depositi vi porta; scava dove punta in basso. La tua guida lo spiega, tra i beni di ogni terra.",
+  "dune.structure.deposit_iron": "Deposito di ferro",
+  "dune.structure.deposit_coal": "Deposito di carbone",
+  "dune.structure.deposit_zinc": "Deposito di zinco",
+  "dune.structure.deposit_copper": "Deposito di rame",
+  "dune.structure.deposit_gold": "Deposito di oro",
+  "dune.structure.deposit_lapis": "Deposito di lapislazzuli",
+  "dune.structure.deposit_redstone": "Deposito di redstone"
 }

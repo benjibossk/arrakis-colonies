@@ -8355,6 +8355,8 @@
   "dune.sge.no.place": "Perto demais de um lugar habitado.",
   "dune.sge.no.built": "O chão deve estar livre: natural, sem construções nem plantas altas.",
   "dune.sge.no.steep": "O terreno é íngreme demais. No máximo %s blocos entre o ponto mais baixo e o mais alto. Procure uma planície de sal.",
+  "dune.sge.flat": "Terreno plano: x %1$s z %2$s, a %3$s blocos daqui.",
+  "dune.sge.flat.none": "Nenhum terreno plano à vista. Siga em frente e tente numa planície de sal.",
   "dune.sge.no.none": "Você não tem nenhum terreno.",
   "dune.sge.no.phase": "Agora não: espere até poder construir no terreno.",
   "dune.sge.no.outside": "Fique dentro do terreno marcado.",
@@ -14769,5 +14771,12 @@
   "dune.lvb.v_rest": "Nossa companhia acabou de lutar: descansa por mais %s dias de guerra.",
   "dune.lvb.on": "O chamado dos estandartes está aberto.",
   "dune.lvb.off": "O chamado dos estandartes está fechado.",
-  "dune.res.factor.how": "Um detector de jazidas leva até elas; cave onde ele apontar para baixo. O seu guia explica, nos bens de cada terra."
+  "dune.res.factor.how": "Um detector de jazidas leva até elas; cave onde ele apontar para baixo. O seu guia explica, nos bens de cada terra.",
+  "dune.structure.deposit_iron": "Jazida de ferro",
+  "dune.structure.deposit_coal": "Jazida de carvão",
+  "dune.structure.deposit_zinc": "Jazida de zinco",
+  "dune.structure.deposit_copper": "Jazida de cobre",
+  "dune.structure.deposit_gold": "Jazida de ouro",
+  "dune.structure.deposit_lapis": "Jazida de lápis-lazúli",
+  "dune.structure.deposit_redstone": "Jazida de redstone"
 }

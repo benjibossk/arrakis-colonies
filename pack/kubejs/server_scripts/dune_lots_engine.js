@@ -44,13 +44,13 @@ const LOTS = [
   // wave 1: the colony and the villages
   // the war table only shows the war, which is open from the first day: one trial with the new dune_ui, early, so that
   // the other lots of the war are tried with the map in hand
-  { id: 'warmap', cmd: 'dune_warmap', wave: 1, open: false, when: { oath: 1 }, says: 'war', key: 'dune_warmap_on', t: 'b' },
+  { id: 'warmap', cmd: 'dune_warmap', wave: 0, open: true, when: { oath: 1 }, says: 'war', key: 'dune_warmap_on', t: 'b' },
   { id: 'villages', cmd: 'dune_villages', wave: 0, open: true, when: { oath: 1 }, says: 'desert', key: 'vil_on', t: 's' },
   { id: 'sietchfarm', cmd: 'dune_sietchfarm', wave: 1, open: false, when: { colony: 1, mission: 1 }, says: 'desert', doc: 'dune_sietchfarm', f: 'open' },
   { id: 'rockline', cmd: 'dune_rockline', wave: 1, open: false, when: { colony: 1, mission: 3 }, says: 'colony', doc: 'dune_rockline', f: 'open' },
   { id: 'supply', cmd: 'dune_supply', wave: 1, open: false, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_supply', t: 'b' },
   { id: 'appuis', cmd: 'dune_appuis', wave: 1, open: false, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_appuis', t: 'b' },
-  { id: 'banners', cmd: 'dune_banners', wave: 1, open: false, when: { colony: 1, mission: 5 }, need: 'villages', says: 'war', key: 'dune_banners_on', t: 'b' },
+  { id: 'banners', cmd: 'dune_banners', wave: 0, open: true, when: { colony: 1, mission: 5 }, need: 'villages', says: 'war', key: 'dune_banners_on', t: 'b' },
   { id: 'errands', cmd: 'dune_errands', wave: 0, open: true, when: { oath: 1 }, says: 'folk', key: 'dune_errands', t: 'b' },
   { id: 'titles', cmd: 'dune_titles', wave: 1, open: false, when: { oath: 1 }, need: 'errands', says: 'folk', key: 'dune_titles_on', t: 'b' },
   { id: 'surplus', cmd: 'dune_surplus', wave: 0, open: true, when: { colony: 1, mission: 3 }, says: 'colony', key: 'dune_surplus_on', t: 'b' },
@@ -70,7 +70,7 @@ const LOTS = [
   { id: 'lostsietch', cmd: 'dune_lostsietch', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'desert', doc: 'dune_lsi', f: 'open' },
   { id: 'banner', cmd: 'dune_banner', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'war', key: 'dune_banner_on', t: 'b' },
   { id: 'trophies', cmd: 'dune_trophies', wave: 3, open: false, when: { colony: 1, mission: 4 }, says: 'house', key: 'dune_trophies_on', t: 'b' },
-  { id: 'siege', cmd: 'dune_siege', wave: 3, open: false, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },
+  { id: 'siege', cmd: 'dune_siege', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },
   { id: 'provoke', cmd: 'dune_provoke', wave: 3, open: false, when: { colony: 1, mission: 6 }, need: 'siege', says: 'war', key: 'dune_provoke_on', t: 'b' },
   { id: 'salusa', cmd: 'dune_salusa', wave: 3, open: false, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_salusa', f: 'open' },
   // wave 4: the industries and the works of other worlds

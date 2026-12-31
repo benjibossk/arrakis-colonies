@@ -8,7 +8,7 @@ const SGE_WAVE = 45                  // seconds between two waves; sooner when n
 const SGE_CREW = 2, SGE_SHELLS = 24, SGE_RELOAD = 5, SGE_SPLASH = 2.5, SGE_SHELL_HURT = 8
 const SGE_KNIVES = 4, SGE_CLIMB = 3, SGE_WATCH = 7 // seconds to go over a wall, blocks a guard watches
 const SGE_AIRBORNE = 6, SGE_FLIGHT = 35, SGE_DROP_CLEAR = 4
-const SGE_BURN = 12, SGE_REACH_STORE = 2.5
+const SGE_BURN = 30, SGE_REACH_STORE = 2.5
 const SGE_STORE_AT = [[SGE_HEART - 12, SGE_HEART], [SGE_HEART + 12, SGE_HEART]] // water, food: until the player moves them
 const SGE_STORES = ['water', 'food']
 const SGE_SCOUT_FAR = 110, SGE_SCOUT_WIDE = 40, SGE_FOUND = 8

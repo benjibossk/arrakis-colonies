@@ -91,7 +91,7 @@ if (!only) {
 
 // ---------- the game ----------
 const FILES = ['dune_field.js', 'dune_front.js', 'dune_front_engine.js', 'dune_siege.js', 'dune_siege_engine.js', 'dune_siege_field.js', 'dune_siege_more.js', 'dune_siege_hold.js', 'dune_siege_wiles.js', 'dune_fort.js', 'dune_fort_engine.js']
-const NAMES = ['sgeMem', 'sgeLoad', 'sgeRent', 'sgePost', 'sgeUnpost', 'sgeCall', 'sgeLeave', 'sgeRead', 'sgeCard', 'sgeRobot', 'sgeStop', 'sgeCheck', 'sgeStore', 'sgeHolds', 'frontColonies', 'fieldPay']
+const NAMES = ['sgeMem', 'sgeLoad', 'sgeRent', 'sgeFlat', 'sgePost', 'sgeUnpost', 'sgeCall', 'sgeLeave', 'sgeRead', 'sgeCard', 'sgeRobot', 'sgeStop', 'sgeCheck', 'sgeStore', 'sgeHolds', 'frontColonies', 'fieldPay']
 const OPS = (() => {
   const code = read('dune_ops.js').replace(/\r/g, '')
   const line = n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(code); assert(m, n); return m[0] }
@@ -244,6 +244,38 @@ const CASES = {
     no('sge.no.solari', (w, game) => { game.p.items['dune:solari'] = 59 })
     no('sge.no.far', w => { w.view = 20 })
     no('sge.no.broken', w => { w.data.dune_siege = '{"half' })
+    // bad ground: the nearest level plot is named, and it is truly accepted there; the search is not made at every press
+    {
+      const game = start(), w = game.w, p = game.p
+      w.view = 1000
+      w.hill = x => x < X + 20 ? (X + 20 - x) / 2 : 0
+      assert(!game.g.sgeRent(game.s, p) && told(p, 'sge.no.steep') && told(p, 'sge.flat'), 'no way shown: ' + p.told)
+      const q = game.g.sgeFlat(game.s, X - E.SGE_HEART, Z - E.SGE_HEART)
+      assert(q && q.x > X && q.far <= 48, JSON.stringify(q))
+      p.told.length = 0
+      assert(!game.g.sgeRent(game.s, p) && !told(p, 'sge.flat'), 'searched at every press')
+      p.x = q.x + 0.5
+      p.z = q.z + 0.5
+      assert(game.g.sgeRent(game.s, p), 'the plot named is refused: ' + p.told)
+    }
+    // ore at the surface and cactuses are no obstacle: these go while the plot is held, through a restart, and come back
+    {
+      const game = start(), w = game.w, p = game.p, high = [[CX, CZ, 1], [X + 4, Z - 6, 3], [CX + 55, CZ + 55, 2]]
+      w.soil = x => x == X + 9 ? 'minecraft:coal_ore' : 'minecraft:sand'
+      high.forEach(([x, z, n]) => { for (let i = 0; i < n; i++) w.blocks[[x, GROUND + i, z].join(',')] = { id: 'minecraft:cactus' } })
+      const before = world(w), left = () => high.filter(([x, z]) => w.blocks[[x, GROUND, z].join(',')]).length
+      assert(before.includes('cactus'))
+      assert(game.g.sgeRent(game.s, p), 'refused for a cactus: ' + p.told)
+      assert.strictEqual(left(), 0, 'cactuses left on the plot')
+      assert.strictEqual(game.g.sgeMem.ground.low[E.sgeAt(X + 4 - CX, Z - 6 - CZ)], GROUND, 'the top of a cactus taken for the ground')
+      up(game, true)
+      assert(!game.g.sgeLeave(game.s, p) && game.g.sgeLeave(game.s, p))
+      rest(game)
+      assert.strictEqual(world(w), before, 'the cactuses are not back')
+      w.set = w.set.filter(q => !high.some(([x, z]) => q.x == x && q.z == z)) // theirs may lie on the edge, outside the plot
+      clean(game)
+    }
+    no('sge.flat.none', w => { w.view = 1000; w.hill = x => (x - CX) / 3 })
     // a colony that cannot be read is a refusal, not a green light
     const blind = start()
     blind.w.colonies.push(null)
@@ -551,7 +583,7 @@ const CASES = {
   // each art, on a design where it shows: the guns break a closed thick wall, the knives climb over one,
   // the thopters set men down inside (those on the ground are killed so that the drop has its say)
   arts() {
-    for (const [doctrine, design, seen] of [['guns', 'keep', r => r.fired > 0 && r.broke > 0 && r.broken > 0], ['knives', 'winding', r => Object.keys(r.came).some(k => /^over:/.test(k))], ['air', 'keep', r => Object.keys(r.came).some(k => /^air:/.test(k))]]) {
+    for (const [doctrine, design, seen] of [['guns', 'keep', r => r.fired > 0 && r.broke > 0 && r.broken > 0], ['guns', 'gate', r => r.fired > 0 && r.broke > 0], ['knives', 'winding', r => Object.keys(r.came).some(k => /^over:/.test(k))], ['air', 'keep', r => Object.keys(r.came).some(k => /^air:/.test(k))]]) {
       const game = start(33), w = game.w, p = game.p, before = world(w)
       game.g.sgeRent(game.s, p)
       game.g.sgeMem.st.doctrine = doctrine
@@ -844,6 +876,10 @@ if (!only) {
   const FAULTS = [
     ['no distance to colonies', G, "if (points.some(q => !(off(q) >= SGE_KEEP_OFF))) return 'home'", '', 'refusals'],
     ['claims not looked at', G, 'if (all.getChunk(', 'if (false && all.getChunk(', 'refusals'],
+    ['cactuses not planted again', G, 'sgeCactus(s, st, true)', '', 'refusals'],
+    ['cactuses left on the plot', G, 'sgePut(s)\n  sgeCactus(s, st, false)', 'sgePut(s)', 'refusals'],
+    ['cactuses forgotten at a restart', G, 'tall: g.tall || []', 'tall: []', 'refusals'],
+    ['ore taken for a building', G, ' || SGE_ORE.test(under)', '', 'refusals'],
     ['unread data written over', G, 'sgeMem.bad = true', 'sgeMem.bad = false', 'refusals'],
     ['blocks not in the hand', G, '|| !sgeInHand(p, id)', '', 'hands'],
     ['blocks that hold things', R, 'solid && !holds &&', 'solid &&', 'rules'],

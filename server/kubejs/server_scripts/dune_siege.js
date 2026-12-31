@@ -10,7 +10,7 @@ const SGE_AT_HAND = 64, SGE_AROUND = 96   // blocks from the middle: a player wh
 const SGE_KEPT = 48 * 3600 * 1000         // a plot its holder has not come back to for two real days is given back
 const SGE_OPS = 2
 // live: the assault under way, never written down: after a restart there is none, and none begins by itself
-const sgeMem = { read: false, st: null, bad: false, blocks: {}, ground: null, dirty: false, live: null, clock: 0, summoning: false, confirm: {}, wait: 0, told: '', slow: 0 }
+const sgeMem = { read: false, st: null, bad: false, blocks: {}, ground: null, dirty: false, live: null, clock: 0, summoning: false, confirm: {}, looked: {}, wait: 0, told: '', slow: 0 }
 
 // ---------- saved data ----------
 // dune_siege: the state; dune_siege_blocks: { "x,y,z": [kind, 2 for a double slab, gone] } on the square, gone: the state it had when
@@ -22,7 +22,7 @@ function sgeLoad(s) {
     sgeMem.st = frontJson(s, 'dune_siege', null)
     sgeMem.blocks = frontJson(s, 'dune_siege_blocks', {})
     let g = frontJson(s, 'dune_siege_ground', null)
-    sgeMem.ground = g ? { low: g.low.split('').map(c => g.base + Number(c)), plants: g.plants } : null
+    sgeMem.ground = g ? { low: g.low.split('').map(c => g.base + Number(c)), plants: g.plants, tall: g.tall || [] } : null
   } catch (err) {
     // never written over: somebody has to look at it
     sgeMem.bad = true
@@ -42,8 +42,8 @@ function sgePut(s) {
   frontKeep(s, 'dune_siege_blocks', sgeMem.blocks)
 }
 function sgePutGround(s, g) {
-  sgeMem.ground = { low: g.low, plants: g.plants }
-  frontKeep(s, 'dune_siege_ground', { base: g.base, low: g.low.map(y => String(y - g.base)).join(''), plants: g.plants })
+  sgeMem.ground = { low: g.low, plants: g.plants, tall: g.tall }
+  frontKeep(s, 'dune_siege_ground', { base: g.base, low: g.low.map(y => String(y - g.base)).join(''), plants: g.plants, tall: g.tall })
 }
 const sgePast = s => frontJson(s, 'dune_siege_past', {})
 const sgeOpen = s => s.persistentData.getBoolean('dune_siege_on') == true
@@ -104,31 +104,92 @@ function sgeKeepOff(s, x, z) {
   return ''
 }
 // The bare ground as it is, column by column. { no } when it does not suit
+// Ore that shows at the surface is ground like the rest. A cactus is not: the surveyor takes it away and plants it again
+const SGE_ORE = /_ore$/, SGE_CACTUS = 'minecraft:cactus', SGE_CACTUS_HIGH = 6
 function sgeSurvey(s, x, z) {
-  let low = [], plants = {}, base = 1e9, top = -1e9
+  let low = [], plants = {}, tall = [], base = 1e9, top = -1e9
   for (let dz = 0; dz < SGE_WIDE; dz++) for (let dx = 0; dx < SGE_WIDE; dx++) {
-    let y = opsHigh(s, { dim: FRONT_DIM }, x + dx, z + dz)
+    let y = opsHigh(s, { dim: FRONT_DIM }, x + dx, z + dz), cactus = 0
+    while (cactus < SGE_CACTUS_HIGH && opsBlockId(s, FRONT_DIM, x + dx, y - 1, z + dz) == SGE_CACTUS) { y--; cactus++ }
+    if (cactus) tall.push([sgeAt(dx, dz), y, cactus])
     low.push(y)
     base = Math.min(base, y)
     top = Math.max(top, y)
     if (top - base > SGE_SLOPE) return { no: 'steep' }
     // the salt pans and their ridges are smooth and natural all the same, by the rule of the forts (dune_fort.js)
     let under = frtSoil(s, FRONT_DIM, x + dx, y, z + dz)
-    if (under == FRT_PANS ? !frtPanned(s, FRONT_DIM, x + dx, y, z + dz) : !FRT_NATURAL.test(under) || FRT_BUILT.test(under)) return { no: 'built' }
-    for (let up = 0; up < 2; up++) {
+    if (under == FRT_PANS ? !frtPanned(s, FRONT_DIM, x + dx, y, z + dz) : !(FRT_NATURAL.test(under) || SGE_ORE.test(under)) || FRT_BUILT.test(under)) return { no: 'built', of: under }
+    for (let up = cactus; up < 2; up++) {
       let id = opsBlockId(s, FRONT_DIM, x + dx, y + up, z + dz)
       if (FRT_AIR.indexOf(id) >= 0) continue
       // a plant one block high stays where it is
-      if (up > 0 || !FRT_PLANTS.test(id) || /tall/.test(id)) return { no: 'built' }
+      if (up > 0 || !FRT_PLANTS.test(id) || /tall/.test(id)) return { no: 'built', of: id }
       plants[sgeAt(dx, dz)] = id
     }
   }
-  return { low: low, base: base, plants: plants }
+  return { low: low, base: base, plants: plants, tall: tall }
+}
+// The cactuses of the plot, taken away from the top down (nothing drops) or planted again from the ground up
+function sgeCactus(s, st, back) {
+  sgeMem.ground.tall.forEach(q => {
+    let x = st.x + q[0] % SGE_WIDE, z = st.z + Math.floor(q[0] / SGE_WIDE)
+    for (let n = 0; n < q[2]; n++) {
+      if (back) frontRun(s, `setblock ${x} ${q[1] + n} ${z} ${SGE_CACTUS} keep`)
+      else frontRun(s, `setblock ${x} ${q[1] + q[2] - 1 - n} ${z} minecraft:air`)
+    }
+  })
 }
 // The sides from which a man reaches the middle of the bare ground
 function sgeSidesOf(low) {
   let f = sgeField(sgeMap(low, []), sgeHeartOf(low), false)
   return [0, 1, 2, 3].filter(k => sgeMuster(f, k) != null)
+}
+// The nearest plot that would do around this one, among the loaded chunks: heights every few blocks first, then the whole
+// survey for the few that look level. Returns the middle { x, z, far }, or null
+const SGE_LOOK = 128, SGE_LOOK_STEP = 8, SGE_LOOK_TRIES = 6, SGE_LOOK_MS = 300   // no longer than this: the server waits meanwhile
+function sgeFlat(s, x, z, why) {
+  const highs = {}, lived = landsHomes(frontLevel(s))
+  const high = (a, b) => {
+    let k = a + ',' + b
+    if (highs[k] === undefined) highs[k] = opsLoaded(s, { dim: FRONT_DIM, x: a, z: b }) ? opsHigh(s, { dim: FRONT_DIM }, a, b) : null
+    return highs[k]
+  }
+  const level = q => {
+    let base = 1e9, top = -1e9
+    for (let dz = 0; dz < SGE_WIDE; dz += SGE_LOOK_STEP) for (let dx = 0; dx < SGE_WIDE; dx += SGE_LOOK_STEP) {
+      let y = high(q.x + dx, q.z + dz)
+      if (y === null) return false
+      base = Math.min(base, y)
+      top = Math.max(top, y)
+      if (top - base > SGE_SLOPE) return false
+    }
+    return true
+  }
+  let spots = [], tries = 0, from = Date.now()
+  for (let dx = -SGE_LOOK; dx <= SGE_LOOK; dx += SGE_LOOK_STEP) for (let dz = -SGE_LOOK; dz <= SGE_LOOK; dz += SGE_LOOK_STEP) {
+    if (dx || dz) spots.push({ x: x + dx, z: z + dz, far: Math.hypot(dx, dz) })
+  }
+  spots.sort((a, b) => a.far - b.far)
+  for (let i = 0; i < spots.length && tries < SGE_LOOK_TRIES && Date.now() - from < SGE_LOOK_MS; i++) {
+    let q = spots[i]
+    if (!level(q) || !sgeReady(s, q) || lived({ x: q.x + SGE_HEART, z: q.z + SGE_HEART })) continue
+    tries++
+    let g = sgeSurvey(s, q.x, q.z), no = g.no || (sgeSidesOf(g.low).length ? sgeKeepOff(s, q.x, q.z) : 'sides')
+    if (!no) return { x: q.x + SGE_HEART, z: q.z + SGE_HEART, far: Math.round(q.far) }
+    if (why) why.push(no + (g.of ? ' ' + g.of : ''))
+  }
+  return null
+}
+// a refusal for the ground says where to go instead
+function sgeNoGround(s, p, key, x, z) {
+  sgeNo(p, key, key == 'steep' ? SGE_SLOPE : '')
+  const id = frontId(p)
+  // the search reads many blocks: not at every press of the button
+  if (sgeMem.looked[id] !== undefined && sgeMem.clock - sgeMem.looked[id] < 5) return false
+  sgeMem.looked[id] = sgeMem.clock
+  const q = sgeFlat(s, x, z)
+  p.tell((q ? TR('sge.flat', q.x, q.z, q.far) : TR('sge.flat.none')).color('yellow'))
+  return false
 }
 // what goes with a plot once its side is known: the secrets, the stores, the place of the fact
 function sgeSeal(st, low) {
@@ -153,11 +214,12 @@ function sgeRent(s, p) {
   const x = Math.floor(p.x) - SGE_HEART, z = Math.floor(p.z) - SGE_HEART
   if (!sgeReady(s, { x: x, z: z })) return sgeNo(p, 'far')
   const off = sgeKeepOff(s, x, z)
+  if (off == 'place') return sgeNoGround(s, p, off, x, z)
   if (off) return sgeNo(p, off, SGE_KEEP_OFF)
   const g = sgeSurvey(s, x, z)
-  if (g.no) return sgeNo(p, g.no, SGE_SLOPE)
+  if (g.no) return sgeNoGround(s, p, g.no, x, z)
   const sides = sgeSidesOf(g.low)
-  if (!sides.length) return sgeNo(p, 'steep', SGE_SLOPE)
+  if (!sides.length) return sgeNoGround(s, p, 'steep', x, z)
   dvTake(p, 'dune:solari', SGE_LEASE)
   st = sgeNew(x, z, g, sides[Math.floor(Math.random() * sides.length)], next)
   sgeSeal(st, g.low)
@@ -171,6 +233,7 @@ function sgeRent(s, p) {
   sgeMem.blocks = {}
   sgePutGround(s, g)
   sgePut(s)
+  sgeCactus(s, st, false)
   console.info(`SIEGE rent ${st.num} at ${x} ${z}`)
   p.tell(TR('sge.rented').color('gold'))
   sgeCard(s, p)
@@ -555,6 +618,7 @@ function sgeGiveBack(s, st) {
   if (typeof sghReturn == 'function') sghReturn(st)
   let owed = st.robot ? {} : sgeOwed(st.count, st.end == 'taken'), coins = 0
   let differ = sgeCompare(s, st)
+  sgeCactus(s, st, true)
   console.info(`SIEGE ground ${st.num}: ${differ} columns differ, ${st.odd || 0} blocks not found, ${st.robot ? 'trial' : JSON.stringify(owed)}`)
   // given up before any fight: the lease and the hired men too
   if (!st.robot && st.end == 'left' && !st.fought) coins = SGE_LEASE + st.posts.length * SGE_HIRE
@@ -630,6 +694,7 @@ function sgeRaise(s, st) {
     if (!sides.length) { sgeNothing(s, st, g.no || 'steep'); return }
     st.side = sides[Math.floor(Math.random() * sides.length)]
     sgePutGround(s, g)
+    sgeCactus(s, st, false)
     sgeSeal(st, g.low)
     let d = sgeDesign(st.design, st.side)
     st.posts = d.posts.map(q => [q[0], g.low[sgeAt(q[0], q[1])] + q[2], q[1]])
@@ -821,6 +886,11 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('food').executes(later((s, p) => sgeStore(s, p, 1)))))
   root = root.then(C.literal('check').requires(x => x.hasPermission(SGE_OPS)).executes(op(sgeCheck)))
   root = root.then(C.literal('stop').requires(x => x.hasPermission(SGE_OPS)).executes(op(sgeStop)))
+  root = root.then(C.literal('flat').requires(x => x.hasPermission(SGE_OPS)).executes(op((s, tell, src) => {
+    let at = src.position, from = Date.now(), why = [], q = sgeFlat(s, Math.floor(at.x()) - SGE_HEART, Math.floor(at.z()) - SGE_HEART, why)
+    console.info(`SIEGE flat near ${Math.floor(at.x())} ${Math.floor(at.z())}: ${q ? q.x + ' ' + q.z + ', ' + q.far : 'none'}, ${Date.now() - from} ms; refused: ${why.join(', ')}`)
+    tell((q ? TR('sge.flat', q.x, q.z, q.far) : TR('sge.flat.none')).color('yellow'))
+  })))
   // the names of SGE_DOCTRINES and SGE_DESIGNS, written here too: this file is read before the engine
   let turn = C.literal('doctrine').requires(x => x.hasPermission(SGE_OPS)), robot = C.literal('robot').requires(x => x.hasPermission(SGE_OPS))
   // 'mix': a last siege, for the trial
