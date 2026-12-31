@@ -26218,7 +26218,7 @@ hash = "ae3c1dad63df83fba3aca786552ed37b01d766f8ffd3c4493787b2d3346c0087"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_town.js"
-hash = "e465b8f25fdb2203bd09282b063a13d0949b464a062f78beb018042021a2b53a"
+hash = "5ce3c86ee77a7360d65917f459537f00c1cf76321593df967ad993f8de9789b3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voice_ready.js"
