@@ -431,8 +431,13 @@ function gdiPlantLeft(s, D) {
   L.basins.forEach(a => {
     let ax = D.x + a[0], az = D.z + a[1], rim = [0, 1, -1, 2, -2, 3, -3]
     if (!opsLoaded(s, { dim: D.dim, x: ax, z: az })) { left.loaded = false; left.water++; return }
-    let y = gdiBase(s, D, a[0] + 1, a[1])
-    if (!rim.some(h => opsBlockId(s, D.dim, ax, y + h, az) == 'minecraft:water')) { left.water++; left.at.push([a[0], 1, a[1]]) }
+    // any of its four sides: a dead tree on one of them reads far too high
+    let wet = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(q => {
+      if (!opsLoaded(s, { dim: D.dim, x: ax + q[0], z: az + q[1] })) return false
+      let y = gdiBase(s, D, a[0] + q[0], a[1] + q[1])
+      return rim.some(h => opsBlockId(s, D.dim, ax, y + h, az) == 'minecraft:water')
+    })
+    if (!wet) { left.water++; left.at.push([a[0], 1, a[1]]) }
   })
   return left
 }
