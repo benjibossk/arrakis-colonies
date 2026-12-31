@@ -17,6 +17,11 @@
    "type": "patchouli:text",
    "title": "Areia fofa",
    "text": "Clara e fina, ela engole seus pés: você se move muito devagar e, sem cuidado, se esgota.$(br2)Contorne-a ou atravesse agachado para poupar suas forças. Uma pá recolhe os dois tipos."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "buriedrig",
+   "text": "$(l)A colheitadeira soterrada$()$(br2)Às vezes o vento descobre uma velha colheitadeira no deserto profundo. O motor vale a viagem: entra num kit de colheitadeira ou de lagarta.$(br2)A areia fundida o prende. Só uma broca do Create a corta: perfure $(l)12$() blocos e ele se solta.$(br2)O verme ouve a broca e passa $(l)2$() minutos depois. Pare-a e suba no casco, ou a areia se funde de novo. Depois, $(l)3$() minutos de calma."
   }
  ]
 }

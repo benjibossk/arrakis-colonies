@@ -17,6 +17,11 @@
    "type": "patchouli:text",
    "title": "Sabbia soffice",
    "text": "Chiara e fine, ti inghiotte i piedi: ti muovi lentissimo e, senza attenzione, ti sfianchi.$(br2)Aggirala, o attraversala furtivo per conservare le forze. Una pala raccoglie entrambe."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "buriedrig",
+   "text": "$(l)La mietitrice sepolta$()$(br2)A volte il vento scopre una vecchia mietitrice nel deserto profondo. Il suo motore vale il viaggio: entra in un kit di mietitrice o di cingolato.$(br2)La sabbia fusa lo trattiene. Solo una trivella di Create la taglia: fora $(l)12$() blocchi e si libera.$(br2)Il verme sente la trivella e passa $(l)2$() minuti dopo. Fermala e sali sullo scafo, o la sabbia si risalda. Poi $(l)3$() minuti di calma."
   }
  ]
 }

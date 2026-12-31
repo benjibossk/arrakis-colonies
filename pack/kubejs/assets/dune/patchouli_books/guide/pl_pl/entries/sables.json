@@ -17,6 +17,11 @@
    "type": "patchouli:text",
    "title": "Miękki piasek",
    "text": "Jasny i drobny, pochłania stopy: poruszasz się bardzo wolno, a bez uwagi opadasz z sił.$(br2)Obejdź go lub przejdź, skradając się, by zachować siły. Łopata zbiera oba rodzaje."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "buriedrig",
+   "text": "$(l)Zasypana żniwiarka$()$(br2)Czasem wiatr odsłania starą żniwiarkę na głębokiej pustyni. Jej silnik jest wart wyprawy: pasuje do zestawu żniwiarki lub gąsienicy.$(br2)Trzyma go stopiony piasek. Tnie go tylko wiertło Create: po $(l)12$() blokach silnik puszcza.$(br2)Czerw słyszy wiertło i przechodzi $(l)2$() minuty później. Zatrzymaj je i wejdź na kadłub, bo piasek znów się stopi. Potem $(l)3$() minuty spokoju."
   }
  ]
 }
