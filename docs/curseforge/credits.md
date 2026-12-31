@@ -24,4 +24,5 @@ No licence change is proposed: keep GPL-3.0 for code and CC BY-SA 4.0 for our as
 
 - Desert Behemoths: Sandworms! by frozenhamburgers and JellyCarbonara (GPL-3.0), base of our fork `mods-src/dune-worms`: see its `NOTICE` and `pack/licenses/THIRD-PARTY.txt`.
 - [Create: Rock & Stone](https://modrinth.com/mod/wy2arhik) (LGPL-3.0), unmodified, referenced.
+- [Chronicle Caravans](https://www.curseforge.com/minecraft/mc-mods/chronicle-caravans) by Loup0007A (MIT), referenced; our own mod adapts it when the game loads.
 - All other mods and the two optional shaders are referenced, not redistributed. Authors are named on their own CurseForge pages, linked from the pack's dependencies.

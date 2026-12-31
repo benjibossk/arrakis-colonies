@@ -1,0 +1,16 @@
+{
+ "name": "Karawany przemytników",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Przemytnicy przemierzają Arrakis z objuczonymi kulonami. Daj im przystanek: $(l)kopiec karawan$() z lumisfery, solari i trzech gładkich piaskowców. Kliknij prawym przyciskiem, aby sprawdzić, kiedy przybędzie następna.$(br2)Drugi kopiec w odległości mniejszej niż $(l)720 bloków$() otwiera szlak. Karawany idą drogą, którą zbudujesz między nimi."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Kliknij prawym $(l)mistrza handlowego$(): sprzedaje wodę, jedzenie i rzadkości, a kupuje kaktusy, skórę, wełnę, szkło i piaskowiec. Ceny zależą od rynku: sprawdź, zanim kupisz.$(br2)Handluj z karawanami i broń ich przed bandytami: przemytnicy zaufają ci bardziej i pokażą lepsze towary.$(br2)Przytrzymaj $(l)W$() nad kopcem, aby zobaczyć pełny poradnik."
+  }
+ ]
+}

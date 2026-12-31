@@ -1,0 +1,16 @@
+{
+ "name": "Caravanas de contrabandistas",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Los contrabandistas cruzan Arrakis con kulones cargados. Ofréceles una parada: un $(l)mojón caravanero$(), hecho con un glóbulo de luz, un solari y tres areniscas lisas. Haz clic derecho para saber cuándo llega la próxima.$(br2)Un segundo mojón a menos de $(l)720 bloques$() abre una ruta. Las caravanas siguen el camino que construyas entre los dos."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Clic derecho en el $(l)maestro mercader$(): vende agua, comida y rarezas, y compra cactus, cuero, lana, vidrio y arenisca. Los precios siguen al mercado: mira antes de comprar.$(br2)Comercia con las caravanas y defiéndelas de los bandidos: los contrabandistas confiarán más en ti y te mostrarán mejores mercancías.$(br2)Mantén $(l)W$() sobre un mojón para ver la guía completa."
+  }
+ ]
+}

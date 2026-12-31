@@ -1,0 +1,16 @@
+{
+ "name": "Caravanes de contrebandiers",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Des contrebandiers traversent Arrakis avec des kulons chargés. Offrez-leur une étape : un $(l)cairn caravanier$(), fait d'un brilleur, d'un solari et de trois grès lisses. Clic droit pour savoir quand vient la prochaine.$(br2)Un second cairn à moins de $(l)720 blocs$() ouvre une route. Les caravanes suivent la piste que vous construisez entre les deux."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Clic droit sur le $(l)maître marchand$() : il vend de l'eau, des vivres et des raretés, et achète cactus, cuir, laine, verre et grès. Les prix suivent le marché : regardez avant d'acheter.$(br2)Commercez avec les caravanes et défendez-les contre les bandits : les contrebandiers vous feront confiance et montreront mieux.$(br2)Maintenez $(l)W$() sur un cairn pour le guide complet."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Chronicle Caravans. The mod only knows the overworld: dune-pillards makes it run on Arrakis.
+maxActiveCaravans = 2
+announcements = false
+# chance every 10 seconds while a player is within 48 blocks, at most one ambush per caravan
+ambushChance = 0.01
+merchantTowns = false
+# the bell of every generated village is a stop: caravans walk the roads between them
+villageStops = true
+# the covered wagon and its draft llama have no Dune model
+wagonEnabled = false
+# generated villages are up to 704 blocks apart (default 320)
+milestoneLinkRange = 720

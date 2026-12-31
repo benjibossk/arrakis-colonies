@@ -1,0 +1,16 @@
+{
+ "name": "Carovane di contrabbandieri",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "I contrabbandieri attraversano Arrakis con kulon carichi. Offri loro una sosta: un $(l)cippo carovaniero$(), fatto con un lumiglobo, un solari e tre arenarie levigate. Clic destro per sapere quando arriva la prossima.$(br2)Un secondo cippo a meno di $(l)720 blocchi$() apre una rotta. Le carovane seguono la strada che costruisci tra i due."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Clic destro sul $(l)mastro mercante$(): vende acqua, cibo e rarità, e compra cactus, cuoio, lana, vetro e arenaria. I prezzi seguono il mercato: guarda prima di comprare.$(br2)Commercia con le carovane e difendile dai banditi: i contrabbandieri si fideranno di più e ti mostreranno merci migliori.$(br2)Tieni premuto $(l)W$() su un cippo per la guida completa."
+  }
+ ]
+}

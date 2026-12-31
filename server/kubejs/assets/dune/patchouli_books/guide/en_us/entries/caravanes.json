@@ -1,0 +1,16 @@
+{
+ "name": "Smuggler caravans",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Smugglers cross Arrakis with laden kulons. Give them a place to stop: a $(l)Caravan Cairn$(), made of a glowglobe, a solari and three smooth sandstone. Right-click it to see when the next one is due.$(br2)A second cairn less than $(l)720 blocks$() away opens a route. Caravans follow the road you build between the two."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click the $(l)trade master$(): he sells water, food and rarities, and buys cactus, leather, wool, glass and sandstone. Prices follow the market: look before you buy.$(br2)Trade with the caravans and defend them against bandits: the smugglers will trust you more and show better goods.$(br2)Hold $(l)W$() over a cairn for the full guide."
+  }
+ ]
+}
