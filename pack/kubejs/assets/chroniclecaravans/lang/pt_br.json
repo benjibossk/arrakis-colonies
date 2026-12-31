@@ -164,7 +164,7 @@
   "gui.chroniclecaravans.tab.market": "Mercado",
   "gui.chroniclecaravans.tab.requests": "Pedidos",
   "gui.chroniclecaravans.tab.services": "Serviços",
-  "gui.chroniclecaravans.from": "Da %s",
+  "gui.chroniclecaravans.from": "Origem: %s",
   "gui.chroniclecaravans.state.traveling": "Na estrada",
   "gui.chroniclecaravans.state.halted": "Sai em %2$s · %1$s",
   "gui.chroniclecaravans.state.lodging": "Descansando numa parada até de manhã",

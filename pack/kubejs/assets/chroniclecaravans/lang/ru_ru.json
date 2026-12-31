@@ -191,7 +191,7 @@
   "gui.chroniclecaravans.roads_not_here": "Дорожные бригады нанимают, пока караван стоит на стоянке.",
   "gui.chroniclecaravans.roads_none": "Все пути отсюда уже с дорогами.",
   "gui.chroniclecaravans.blocks": "Блоков: %s",
-  "gui.chroniclecaravans.build": "Строить",
+  "gui.chroniclecaravans.build": "Путь",
   "gui.chroniclecaravans.level": "Уровень %s",
   "gui.chroniclecaravans.points": "Очки умений: %s",
   "gui.chroniclecaravans.guild_help": "Торгуйте, принимайте и защищайте караваны, стройте дороги и получайте опыт. Каждый уровень даёт очко умений.",

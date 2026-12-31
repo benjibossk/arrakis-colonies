@@ -191,7 +191,7 @@
   "gui.chroniclecaravans.roads_not_here": "Ekipy drogowe wynajmuje się, gdy karawana stoi na przystanku.",
   "gui.chroniclecaravans.roads_none": "Każdy szlak stąd ma już swoją drogę.",
   "gui.chroniclecaravans.blocks": "Bloki: %s",
-  "gui.chroniclecaravans.build": "Buduj",
+  "gui.chroniclecaravans.build": "Ułóż",
   "gui.chroniclecaravans.level": "Poziom %s",
   "gui.chroniclecaravans.points": "Punkty umiejętności: %s",
   "gui.chroniclecaravans.guild_help": "Handluj, gość karawany, chroń je i buduj drogi, aby zdobywać doświadczenie. Każdy poziom daje punkt umiejętności.",
