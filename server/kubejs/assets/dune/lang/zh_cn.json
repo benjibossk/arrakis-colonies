@@ -468,6 +468,7 @@
   "dune.bug.link": "[点击此处在 GitHub 上反馈错误]",
   "dune.bug.discord": "没有 GitHub 账号？请在 Discord 上告诉我们（点击）。",
   "dune.bug.hover": "将在浏览器中打开",
+  "dune.bug.log": "请附上游戏日志：游戏 logs/arrakis 文件夹中最新的文件（服务器上则是服务器的文件夹）。其中不含任何名字或地址。",
   "block.dune.banner.atreides.white": "阿崔迪家族",
   "block.dune.banner.atreides.orange": "阿崔迪家族",
   "block.dune.banner.atreides.magenta": "阿崔迪家族",

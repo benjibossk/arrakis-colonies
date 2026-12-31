@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
 
 [[mods]]
 modId = "dune_pillards"
-version = "1.1.2"
+version = "1.2.0"
 authors = "Arrakis Colonies team"
 credits = "Arrakis Colonies contributors. Unofficial fan project; Dune names belong to their owners."
 displayURL = "https://github.com/benjibossk/arrakis-colonies"
@@ -52,4 +52,12 @@ modId = "dune_creatures"
 type = "optional"
 versionRange = "[1.0,)"
 ordering = "NONE"
+side = "BOTH"
+
+# before KubeJS, so that the play log hears the errors of its scripts from the start
+[[dependencies.dune_pillards]]
+modId = "kubejs"
+type = "optional"
+versionRange = "[2101,)"
+ordering = "BEFORE"
 side = "BOTH"

@@ -468,6 +468,7 @@
   "dune.bug.link": "[Click here to report a bug on GitHub]",
   "dune.bug.discord": "No GitHub account? Tell us on Discord instead (click).",
   "dune.bug.hover": "Opens in your web browser",
+  "dune.bug.log": "Attach the game log: the newest file in the folder logs/arrakis of the game (on a server, of the server). It holds no name and no address.",
   "block.dune.banner.atreides.white": "House Atreides",
   "block.dune.banner.atreides.orange": "House Atreides",
   "block.dune.banner.atreides.magenta": "House Atreides",

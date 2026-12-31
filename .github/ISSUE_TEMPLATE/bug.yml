@@ -37,6 +37,13 @@ body:
     validations:
       required: true
   - type: textarea
+    id: playlog
+    attributes:
+      label: Play log
+      description: Drag here the newest file of the folder logs/arrakis of the game (on a server, of the server). It holds no player name or address.
+    validations:
+      required: false
+  - type: textarea
     id: log
     attributes:
       label: Relevant part of latest.log

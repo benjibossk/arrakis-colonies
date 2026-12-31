@@ -185,7 +185,9 @@ Heat is a separate setting, read when the server starts: `Temperature Difficulty
 
 Type `/bug` in game: it gives you the link to the [bug report form](https://github.com/benjibossk/arrakis-colonies/issues/new?template=bug.yml) on GitHub. Say what happened, how to make it happen again and which version of the pack you play.
 
-Issues are public: do not write names or personal data. The game writes no report and sends nothing by itself.
+Attach the play log of the session: the newest file in `logs/arrakis/` of the game folder (on a server, of the server folder). It says what broke and what happened before, and holds no player name, address or personal folder ([docs/PLAY_LOG.md](docs/PLAY_LOG.md)).
+
+Issues are public: do not write names or personal data. The game keeps that log on your computer and sends nothing by itself.
 
 No GitHub account? Tell us on [Discord](https://discord.gg/n4HpGjGFJe).
 

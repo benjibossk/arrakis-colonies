@@ -468,6 +468,7 @@
   "dune.bug.link": "[Kliknij tutaj, aby zgłosić błąd na GitHubie]",
   "dune.bug.discord": "Nie masz konta GitHub? Napisz do nas na Discordzie (kliknij).",
   "dune.bug.hover": "Otwiera się w przeglądarce",
+  "dune.bug.log": "Dołącz dziennik rozgrywki: najnowszy plik z folderu logs/arrakis gry (na serwerze: serwera). Nie zawiera nazw graczy ani adresów.",
   "block.dune.banner.atreides.white": "Ród Atreidów",
   "block.dune.banner.atreides.orange": "Ród Atreidów",
   "block.dune.banner.atreides.magenta": "Ród Atreidów",
