@@ -64,13 +64,14 @@ public final class Caravanes {
     private static final ResourceLocation MAITRE = ResourceLocation.fromNamespaceAndPath("chroniclecaravans", "caravan_master");
 
     private static boolean maitre(PlayerInteractEvent e, Entity cible) {
-        return !e.getLevel().isClientSide() && !e.getEntity().isSpectator()
+        return !e.getEntity().isSpectator()
             && MAITRE.equals(BuiltInRegistries.ENTITY_TYPE.getKey(cible.getType()));
     }
 
     /**
      * Caravans halt at the bells of the villages, and MineColonies refuses the click of a player who has no rank there.
      * The master belongs to nobody's colony: he answers before the colony is asked, and nothing else is let through.
+     * On both sides: in a solo world the colony also hears the client half of the click, and would refuse it aloud.
      */
     private static void parler(PlayerInteractEvent.EntityInteract e) {
         if (maitre(e, e.getTarget())) {
