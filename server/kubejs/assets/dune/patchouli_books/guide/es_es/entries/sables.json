@@ -17,6 +17,11 @@
    "type": "patchouli:text",
    "title": "Arena blanda",
    "text": "Pálida y fina, se traga tus pies: avanzas muy despacio y, sin cuidado, te agotas.$(br2)Rodéala, o cruza agachado para conservar tus fuerzas. Una pala recoge ambas."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "buriedrig",
+   "text": "$(l)La cosechadora enterrada$()$(br2)A veces el viento descubre una vieja cosechadora en el desierto profundo. Su motor vale el viaje: entra en un kit de cosechadora o de oruga.$(br2)La arena fundida lo retiene. Solo un taladro de Create la corta: perfora $(l)12$() bloques y se suelta.$(br2)El gusano oye el taladro y pasa $(l)2$() minutos después. Páralo y sube al casco, o la arena se funde de nuevo. Luego, $(l)3$() minutos de calma."
   }
  ]
 }

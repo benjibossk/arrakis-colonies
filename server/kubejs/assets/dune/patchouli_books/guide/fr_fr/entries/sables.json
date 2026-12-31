@@ -17,6 +17,11 @@
    "type": "patchouli:text",
    "title": "Sable mou",
    "text": "Pâle et fin, il avale les pieds : on y avance très lentement, et sans prudence on s'y épuise.$(br2)Contourne-le, ou passe accroupi pour garder tes forces. Une pelle les ramasse tous les deux."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "buriedrig",
+   "text": "$(l)La moissonneuse ensevelie$()$(br2)Le vent découvre parfois une vieille moissonneuse dans le désert profond. Son moteur vaut le voyage : il entre dans un kit de moissonneuse ou de chenille.$(br2)Du sable fondu le retient. Seule une foreuse Create l'entame : forez $(l)12$() blocs et il se libère.$(br2)Le ver entend la foreuse et passe $(l)2$() minutes après. Arrêtez-la, montez sur la coque, sinon le sable se ressoude. Puis $(l)3$() minutes de calme."
   }
  ]
 }

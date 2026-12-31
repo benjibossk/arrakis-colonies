@@ -100,6 +100,15 @@ function texts() {
   })
 }
 
+// the page of the guide says the numbers of the rules, in every language (tools/buriedrig_guide.py)
+function guide(g) {
+  LOCALES.forEach(l => {
+    const page = JSON.parse(read(`assets/dune/patchouli_books/guide/${l}/entries/sables.json`)).pages.find(p => p.anchor == 'buriedrig')
+    assert(page, l + ': no page of the buried harvester')
+    assert.deepStrictEqual((page.text.match(/\$\(l\)\d+/g) || []).map(t => Number(t.slice(4))), [g.BRG.need, g.BRG.sign / 1200, g.BRG.calm / 1200], l)
+  })
+}
+
 function play(defect) {
   const w = makeWorld(7), X = 1000, Z = 1000, MARGIN = 12
   let strikes = [], wakes = 0, reads = 0, api, g, s, sky = [], held = false
@@ -199,7 +208,7 @@ function play(defect) {
   assert.strictEqual(g.brgMem.error, ''); assert.deepStrictEqual(w.bad, [])
 }
 
-rules(engine()); wreck(); texts(); play()
+rules(engine()); wreck(); texts(); guide(engine()); play()
 const RULE_DEFECTS = {
   'two worms at once': 'brgHeard = (s, now) => { s.due = now + BRG.sign; return s.due }',
   'stopping in time is punished': 'BRG.loud = 1e9',
@@ -224,4 +233,5 @@ const GAME_DEFECTS = {
 const seen = (what, fn) => { let why = null; try { fn() } catch (err) { why = err } assert(why, 'defect not seen: ' + what); if (process.env.SHOW) console.log(what + ' -> ' + String(why.message).split('\n')[0]) }
 Object.keys(RULE_DEFECTS).forEach(k => seen(k, () => rules(engine(RULE_DEFECTS[k]))))
 Object.keys(GAME_DEFECTS).forEach(k => seen(k, () => play(GAME_DEFECTS[k])))
-console.log(`buriedrig: 11 languages, ${Object.keys(RULE_DEFECTS).length + Object.keys(GAME_DEFECTS).length} defects seen`)
+seen('a guide with an old number', () => guide(engine('BRG.need = 14')))
+console.log(`buriedrig: 11 languages, ${Object.keys(RULE_DEFECTS).length + Object.keys(GAME_DEFECTS).length + 1} defects seen`)

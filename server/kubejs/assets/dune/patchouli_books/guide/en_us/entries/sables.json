@@ -17,6 +17,11 @@
    "type": "patchouli:text",
    "title": "Soft sand",
    "text": "Pale and fine, it swallows your feet: you move very slowly, and without care you wear yourself out.$(br2)Go around it, or sneak across to keep your strength. A shovel picks up both."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "buriedrig",
+   "text": "$(l)The buried harvester$()$(br2)Sometimes the wind uncovers an old harvester in the deep desert. Its engine is worth the trip: it goes into a harvester or crawler kit.$(br2)A plug of fused sand holds it. Only a Create drill cuts it: drill $(l)12$() blocks and the engine comes loose.$(br2)The worm hears the drill and passes $(l)2$() minutes later. Stop the machine and climb on the hull, or the sand fuses again. Then it leaves you $(l)3$() minutes."
   }
  ]
 }
