@@ -132,7 +132,7 @@ function fieldSecond(s) {
   const harvest = typeof sprSecond == 'function' && sprSecond(s, ix)
   const raid = typeof ambSecond == 'function' && ambSecond(s, ix)
   if (typeof mprSecond == 'function' && guide) mprSecond(s, ix) // guides fight, but nobody is made a target for them
-  if (!war && !siege && !day && !harvest && !raid && !sup) fieldPeace(s)
+  if (!war && !siege && !day && !harvest && !sup && !raid) fieldPeace(s)
   fieldMem.live = ix.total
 }
 ServerEvents.tick(e => {
