@@ -373,8 +373,9 @@ public final class PlayLog {
         b.append("\n== Timeline ==\n");
         List<String> lines = new ArrayList<>(last);
         if (dropped > 0) {
-            first.forEach(l -> b.append(l).append('\n'));
-            b.append("... events left out here ...\n");
+            // the first ones may still be among the last ones: only those that left are written here
+            first.subList(0, Math.min(first.size(), dropped)).forEach(l -> b.append(l).append('\n'));
+            if (dropped > first.size()) b.append("... events left out here ...\n");
         }
         int room = MAX_BYTES - bytes(b) - 100, from = lines.size();
         while (from > 0 && room - bytes(lines.get(from - 1)) - 1 >= 0) room -= bytes(lines.get(--from)) + 1;

@@ -85,6 +85,16 @@ public class PlayLogCheck {
         check(text.getBytes(StandardCharsets.UTF_8).length <= 400_000, "size " + text.getBytes(StandardCharsets.UTF_8).length);
         check(text.contains("same thing  (x50)") && text.contains("event 19999 ") && text.contains("event 0 "), "first and last events");
         check(text.contains("player 1 ") && !text.contains("Steve"), "numbered player");
+        // a little over the limit: the first events are still among the last ones
+        Path little = Files.createTempDirectory(game, "little");
+        PlayLog m = open(little);
+        for (int i = 0; i < 1510; i++) m.event(null, null, "step " + i + " of the evening");
+        String story = read(m);
+        story = story.substring(story.indexOf("== Timeline =="));
+        for (int i : new int[] {0, 9, 10, 149, 150, 1509}) {
+            String one = "step " + i + " of";
+            check(story.contains(one) && story.indexOf(one) == story.lastIndexOf(one), "written once: " + one);
+        }
         for (int i = 0; i < 15; i++) {
             now = now.plusMinutes(1);
             open(game).flush();
