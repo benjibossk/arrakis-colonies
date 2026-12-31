@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "anchor": "buriedrig",
    "text": "$(l)Der verschüttete Ernter$()$(br2)Manchmal legt der Wind in der tiefen Wüste einen alten Ernter frei. Sein Motor lohnt die Reise: Er passt in einen Ernter- oder Raupenbausatz.$(br2)Geschmolzener Sand hält ihn fest. Nur ein Create-Bohrer schneidet ihn: nach $(l)12$() Blöcken ist er frei.$(br2)Der Wurm hört den Bohrer und kommt $(l)2$() Minuten später. Anhalten und auf den Rumpf, sonst verschmilzt der Sand. Dann $(l)3$() Minuten Ruhe."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "smugbase",
+   "text": "$(l)Die Kalte Senke$()$(br2)Die Schmuggler verstecken eine Basis im Fels von Arrakis. Ab $(l)10$() Ansehen bei ihnen verkauft dir ihr Anführer am Raumhafen von Arrakis den Weg für $(l)20$() Solari.$(br2)Im Büro zahlt der Anführer $(l)20$() Solari je gelieferter Schmuggelkiste und ein Geschenk bei $(l)3$(), $(l)8$() und $(l)15$() Lieferungen. Seine falschen Papiere, $(l)40$() Solari, wehren eine Patrouille ab."
   }
  ]
 }

@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "anchor": "buriedrig",
    "text": "$(l)La moissonneuse ensevelie$()$(br2)Le vent découvre parfois une vieille moissonneuse dans le désert profond. Son moteur vaut le voyage : il entre dans un kit de moissonneuse ou de chenille.$(br2)Du sable fondu le retient. Seule une foreuse Create l'entame : forez $(l)12$() blocs et il se libère.$(br2)Le ver entend la foreuse et passe $(l)2$() minutes après. Arrêtez-la, montez sur la coque, sinon le sable se ressoude. Puis $(l)3$() minutes de calme."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "smugbase",
+   "text": "$(l)Le Creux Froid$()$(br2)Les contrebandiers cachent une base dans la roche d'Arrakis. Dès $(l)10$() de réputation chez eux, leur chef au spatioport d'Arrakis vous vend le chemin pour $(l)20$() solaris.$(br2)Au bureau, le chef paie $(l)20$() solaris par caisse de contrebande livrée, et un cadeau à $(l)3$(), $(l)8$() et $(l)15$() livraisons. Ses faux papiers, $(l)40$() solaris, écartent une patrouille."
   }
  ]
 }
