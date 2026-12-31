@@ -1419,6 +1419,25 @@ Before the battle of an operation the friends share four posts, from the counsel
 
 Operators: `/dune_intrigue on`, `off`, `state`, `reset`, `give <post>`.
 
+### 9.14 The storyteller
+
+A team may choose how danger comes to it. The storyteller sits in the tavern of every colony and beside the naib of a sietch, and tells three tales.
+
+| Tale | What comes | Camps, compared with no tale |
+| --- | --- | --- |
+| The saga | Danger grows, breaks in a wave with a raid on the colony, then rests, again and again | about 1.2 times |
+| The calm tale | Long quiet times, never a raid of its own | about half |
+| The wild tale | No warning, no order; every second wave brings a raid | about the same |
+
+- Without a tale nothing changes: camps and raids stay as they were.
+- The tale is the same for the whole team. It moves on only while somebody of the team plays, and it may be changed after 20 minutes of play.
+- A heavy loss gives 30 minutes of rest: a lost battle, 3 citizens lost in a raid, or several deaths in 10 minutes (3 alone, one more for each friend online). Not twice within 90 minutes.
+- The rest holds back a planned raid of the colony. A wave brings one only after 7 nights without a raid.
+- The tale touches the camps and the raids of the colony only. The great battle, the assaults and the operations do not follow it.
+- The rules are in `dune_teller_engine.js`, the game in `dune_teller.js`, the test in `tools/test_teller.js`. The idea comes from the storytellers of RimWorld; the tales and their numbers are the pack's own.
+
+Operators: `/dune_teller on`, `off`, `state`, `next` (turns the page), `loss` (acts as after a heavy loss).
+
 ## 10. Risks
 
 | Risk | Answer |

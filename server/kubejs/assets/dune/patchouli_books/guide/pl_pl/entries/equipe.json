@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "trophies",
    "text": "$(l)Sala trofeów$()$(br2)Postaw $(l)podest$() w swojej kolonii, pod dachem: przyjdzie strażnik. Powieś trofea pokonanych czempionów w ramkach, do $(l)12$() bloków.$(br2)Przed wyprawą strażnik daje jedną pomoc całej obecnej drużynie, na $(l)40$() minut gry. Następny wybór po $(l)20$() minutach."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "teller",
+   "text": "$(l)Opowiadacz$()$(br2)Znajdziecie go w tawernie kolonii albo przy naibie siczy.$(br2)Zna trzy opowieści. Saga: zagrożenie rośnie, uderza falą, potem odpoczynek. Spokojna: długie ciche chwile. Nieprzewidywalna: bez ostrzeżenia.$(br2)Opowieść decyduje, jak często pojawiają się obozy i kiedy kolonia jest najeżdżana. Po ciężkiej stracie: $(l)30$() minut wytchnienia. Zmiana po $(l)20$() minutach gry."
   }
  ]
 }

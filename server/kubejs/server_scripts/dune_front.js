@@ -569,6 +569,7 @@ function frontSweep(s) {
   frontDropGun(s)
 }
 function frontEnd(s, st, result) {
+  if (result == 'lost' && frontMem.bat && typeof tlrLostFight == 'function') tlrLostFight(s, frontMem.bat.ids) // dune_teller.js
   frontClose(st, result)
   delete st.front.snap
   frontSettle(s, st, result)

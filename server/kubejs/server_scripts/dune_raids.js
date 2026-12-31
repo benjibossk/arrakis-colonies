@@ -93,6 +93,7 @@ ServerEvents.tick(event => {
   RaidGestion.getInstance().getAllColonies().forEach(colonie => {
     const id = raidKey(colonie), maison = raidMaison(colonie)
     const raids = colonie.getRaiderManager()
+    if (typeof tlrColony == 'function') tlrColony(server, colonie, raids) // dune_teller.js: may hold the raid back, or bring one
     if (!raids.willRaidTonight()) delete raidsPrevus[id]
     else if (raidsPrevus[id] !== maison) {
       raidPrevoir(server, raids, colonie, maison)

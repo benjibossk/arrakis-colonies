@@ -6,7 +6,7 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts'), read = f =>
 const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
-const OPEN = ('intrigue rally lands rakis dfive evening giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
+const OPEN = ('teller intrigue rally lands rakis dfive evening giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
   'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke').split(' ')
 // a wave holds the lots that wait for their trial, as { 1: 'name name' }. None waits today
 const WAVES = {}
@@ -65,7 +65,7 @@ function tag(data) {
     putString: (k, v) => { d[k] = String(v) }, putInt: (k, v) => { d[k] = v }, putBoolean: (k, v) => { d[k] = v ? 1 : 0 } }
 }
 // Every switch by its own name; the documents are written as the real ones are
-const DOCS = { itgSwitch: ['dune_intrigue', 'open'], bltSwitch: ['dune_belt', 'open'], bladeSwitch: ['dune_blade', 'open'], brgSwitch: ['dune_buriedrig', 'open'], cseSwitch: ['dune_case', 'open'],
+const DOCS = { tlrSwitch: ['dune_teller', 'open'], itgSwitch: ['dune_intrigue', 'open'], bltSwitch: ['dune_belt', 'open'], bladeSwitch: ['dune_blade', 'open'], brgSwitch: ['dune_buriedrig', 'open'], cseSwitch: ['dune_case', 'open'],
   clSwitch: ['dune_works', 'open'], cldSwitch: ['dune_freight', 'open'], gdiSwitch: ['dune_giedi', 'open'], indSwitch: ['dune_industry', 'open'],
   ixnSwitch: ['dune_ixian', 'open'], lsiSwitch: ['dune_lsi', 'open'], mprSwitch: ['dune_mpr', 'open'], netSwitch: ['dune_network', 'open'],
   rlSwitch: ['dune_rockline', 'open'], slsSwitch: ['dune_salusa', 'open'], slhSwitch: ['dune_slh', 'open'], seaSwitch: ['dune_sea', 'open'],

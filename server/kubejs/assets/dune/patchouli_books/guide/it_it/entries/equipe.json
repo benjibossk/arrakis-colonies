@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "trophies",
    "text": "$(l)Sala dei trofei$()$(br2)Posa la $(l)pedana$() nella tua colonia, sotto un tetto: arriva un custode. Appendi i trofei dei campioni battuti in cornici, entro $(l)12$() blocchi.$(br2)Prima di partire, il custode dà un aiuto a tutta la squadra presente, per $(l)40$() minuti di gioco. La scelta successiva arriva $(l)20$() minuti dopo."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "teller",
+   "text": "$(l)Il narratore$()$(br2)È nella taverna della colonia o accanto al naib di un sietch.$(br2)Offre tre racconti. La saga: il pericolo cresce, esplode, poi riposa. Il calmo: lunghi momenti tranquilli. L'imprevedibile: nessun avviso.$(br2)Il racconto decide quanto spesso sorgono i campi e quando la colonia è assalita. Dopo una grave perdita: $(l)30$() minuti di riposo. Si cambia dopo $(l)20$() minuti di gioco."
   }
  ]
 }

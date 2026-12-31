@@ -20,7 +20,7 @@ const LOTS_SWITCH = {
   lostsietch: (s, q, on) => lsiSwitch(s, q, on), missionaria: (s, q, on) => mprSwitch(s, q, on), network: (s, q, on) => netSwitch(s, q, on),
   rockline: (s, q, on) => rlSwitch(s, q, on), salusa: (s, q, on) => slsSwitch(s, q, on), salusafolk: (s, q, on) => slhSwitch(s, q, on),
   sea: (s, q, on) => seaSwitch(s, q, on), sietchfarm: (s, q, on) => sfSwitch(s, q, on), fall: (s, q, on) => fallSwitch(s, q, on),
-  rakis: (s, q, on) => rakisSwitch(s, q, on), rally: (s, q, on) => rlySwitch(s, q, on), intrigue: (s, q, on) => itgSwitch(s, q, on), trail: (s, q, on) => trlOps(s, q, on ? 'on' : 'off'), line: (s, q, on) => lneSwitch(s, q, on),
+  rakis: (s, q, on) => rakisSwitch(s, q, on), rally: (s, q, on) => rlySwitch(s, q, on), intrigue: (s, q, on) => itgSwitch(s, q, on), teller: (s, q, on) => tlrSwitch(s, q, on), trail: (s, q, on) => trlOps(s, q, on ? 'on' : 'off'), line: (s, q, on) => lneSwitch(s, q, on),
   supply: (s, q, on) => supSwitch(s, q, on), chz: (s, q, on) => chzGate(s, q, on), flm: (s, q, on) => flmSet(s, on),
   handarms: (s, q, on) => hnaSet(s, on), spicerun: (s, q, on) => { sprOp(s, on ? 'on' : 'off') },
   emperor: (s, q, on) => { s.persistentData.putInt('emp_open', on ? 1 : 0); s.persistentData.putInt('emp_used', 1) },
