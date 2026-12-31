@@ -57,6 +57,12 @@ public final class Jetons {
         return level.dimension() == ARRAKIS ? Enum.valueOf((Class) region.getDeclaringClass(), "DUNES") : region;
     }
 
+    /** Where a caravan comes from: the mod draws another region than the local one, and Arrakis has no ice nor coast. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static Enum<?> origine(Enum<?> region) {
+        return Enum.valueOf((Class) region.getDeclaringClass(), "DUNES");
+    }
+
     /** Trade Post names the colony on each coin it strikes: not on solari, or they would not stack with ours. */
     public static void frappe(ItemStack piece, String colonie) {
         if (piece.isEmpty() || piece.is(monnaie())) {

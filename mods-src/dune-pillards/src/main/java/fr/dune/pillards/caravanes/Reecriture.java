@@ -47,9 +47,9 @@ public final class Reecriture {
         Map.entry(CC + "entity.CaravanMaster", Map.of("EMERALD", 2)),
         Map.entry(CC + "menu.TownMenu", Map.of("EMERALD", 1)),
         Map.entry(CC + "Trading", Map.of("EMERALD", 6)),
-        // REGION: every answer of Region.at goes through us
+        // REGION: every answer of Region.at goes through us; ORIGIN: so does the far region foreignTo draws for a caravan
         Map.entry(CC + "Region", Map.of("EMERALD", 5, "TOTEM_OF_UNDYING", 1, "ENCHANTED_GOLDEN_APPLE", 1,
-            "SNIFFER_EGG", 1, "DUNE_ARMOR_TRIM_SMITHING_TEMPLATE", 1, "REGION", 8)));
+            "SNIFFER_EGG", 1, "DUNE_ARMOR_TRIM_SMITHING_TEMPLATE", 1, "REGION", 8, "ORIGIN", 1)));
 
     public static final Map<String, Map<String, Integer>> ECRANS = Map.of(
         CC + "client.screen.CaravanScreen", Map.of("EMERALD", 6),
@@ -74,6 +74,7 @@ public final class Reecriture {
         for (MethodNode methode : classe.methods) {
             boolean region = attendu.containsKey("REGION") && methode.name.equals("at")
                 && methode.desc.startsWith("(Lnet/minecraft/server/level/ServerLevel;");
+            boolean origine = attendu.containsKey("ORIGIN") && methode.name.equals("foreignTo");
             for (AbstractInsnNode insn : methode.instructions.toArray()) {
                 if (insn instanceof FieldInsnNode f && f.getOpcode() == Opcodes.GETSTATIC && vanilla(f.owner)
                         && attendu.containsKey(f.name)) {
@@ -92,6 +93,13 @@ public final class Reecriture {
                     avant.add(new TypeInsnNode(Opcodes.CHECKCAST, classe.name));
                     methode.instructions.insertBefore(insn, avant);
                     vu.merge("REGION", 1, Integer::sum);
+                } else if (origine && insn instanceof InsnNode && insn.getOpcode() == Opcodes.ARETURN) {
+                    InsnList avant = new InsnList();
+                    avant.add(new MethodInsnNode(Opcodes.INVOKESTATIC, JETONS, "origine",
+                        "(Ljava/lang/Enum;)Ljava/lang/Enum;", false));
+                    avant.add(new TypeInsnNode(Opcodes.CHECKCAST, classe.name));
+                    methode.instructions.insertBefore(insn, avant);
+                    vu.merge("ORIGIN", 1, Integer::sum);
                 }
             }
         }
