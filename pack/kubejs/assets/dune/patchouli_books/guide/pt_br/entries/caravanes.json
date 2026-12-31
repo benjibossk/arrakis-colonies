@@ -10,7 +10,23 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Clique direito no $(l)mestre mercador$(): ele vende água, comida e raridades, e compra cactos, couro, lã, vidro e arenito. Os preços seguem o mercado: olhe antes de comprar.$(br2)Negocie com as caravanas e defenda-as dos bandidos: os contrabandistas vão confiar mais em você e mostrar mercadorias melhores.$(br2)Segure $(l)W$() sobre um marco para ver o guia completo."
+   "text": "Clique direito no $(l)mestre mercador$(): ele vende água, comida e raridades, e compra cactos, couro, lã, vidro e arenito. Os preços seguem o mercado: olhe antes de comprar.$(br2)Negocie com as caravanas e defenda-as dos bandidos: os contrabandistas vão confiar mais em você e mostrar mercadorias melhores."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Construa uma estrada: as caravanas a seguem e andam nela $(l)30% mais rápido$(). Lama compactada, cascalho, arenito e tábuas contam.$(br2)O sino de uma vila também é uma parada, depois que você esteve lá. À noite as caravanas acampam. Ponha uma $(l)placa de parada$() perto de uma cama: elas dormem ali e pagam de manhã. Deixe um baú ao lado da placa."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Com pressa? Use uma $(l)chapa de plasteel$() num marco: uma caravana vem na hora. Depois, os contrabandistas precisam de 10 minutos antes do próximo pedido.$(br2)A aba $(l)Serviços$() de uma caravana oferece trabalhos pagos em solaris. Uma equipe abre a estrada até outra parada. Uma escolta acompanha a caravana e repele os bandidos."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A aba $(l)Carga$() envia um pacote a outra parada, pago em solaris. Ele parte com a próxima caravana que vá para lá.$(br2)Uma $(l)doca de carga$() a até 8 blocos de um marco faz isso sozinha. Com o nome de uma parada dado na bigorna, envia o que você puser e paga com os solaris de dentro. Sem nome, ela recebe."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Uma $(l)banca do bazar$() perto de um marco negocia com as caravanas enquanto você está fora. Funis a enchem e esvaziam.$(br2)Um pulso de redstone num marco chama uma caravana, paga com uma chapa de plasteel de um baú ao lado. Um comparador lê $(l)15$() enquanto há uma caravana, e de 1 a 7 enquanto uma está a caminho."
   }
  ]
 }

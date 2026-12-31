@@ -10,7 +10,23 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Kliknij prawym $(l)mistrza handlowego$(): sprzedaje wodę, jedzenie i rzadkości, a kupuje kaktusy, skórę, wełnę, szkło i piaskowiec. Ceny zależą od rynku: sprawdź, zanim kupisz.$(br2)Handluj z karawanami i broń ich przed bandytami: przemytnicy zaufają ci bardziej i pokażą lepsze towary.$(br2)Przytrzymaj $(l)W$() nad kopcem, aby zobaczyć pełny poradnik."
+   "text": "Kliknij prawym $(l)mistrza handlowego$(): sprzedaje wodę, jedzenie i rzadkości, a kupuje kaktusy, skórę, wełnę, szkło i piaskowiec. Ceny zależą od rynku: sprawdź, zanim kupisz.$(br2)Handluj z karawanami i broń ich przed bandytami: przemytnicy zaufają ci bardziej i pokażą lepsze towary."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Zbuduj drogę: karawany idą nią i poruszają się po niej $(l)o 30% szybciej$(). Liczą się ubite błoto, żwir, piaskowiec i deski.$(br2)Dzwon w wiosce to też przystanek, gdy już tam byłeś. Nocą karawany rozbijają obóz. Postaw $(l)szyld postoju$() obok łóżka: będą tam spać, a rano zapłacą. Zostaw skrzynię obok szyldu."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Spieszysz się? Użyj $(l)płyty plastalowej$() na kopcu: karawana przyjdzie od razu. Potem przemytnicy potrzebują 10 minut przed kolejnym zamówieniem.$(br2)Zakładka $(l)Usługi$() karawany oferuje prace za solari. Ekipa drogowa buduje drogę do innego przystanku. Eskorta idzie z karawaną i odpiera bandytów."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Zakładka $(l)Fracht$() wysyła paczkę na inny przystanek za solari. Wyrusza z następną karawaną idącą w tamtą stronę.$(br2)$(l)Rampa towarowa$() w promieniu 8 bloków od kopca robi to sama. Nazwana na kowadle jak przystanek, wysyła zawartość i płaci solari ze środka. Bez nazwy odbiera."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Stragan bazarowy$() przy kopcu handluje z karawanami, gdy cię nie ma. Leje napełniają go i opróżniają.$(br2)Impuls czerwonego kamienia na kopcu wzywa karawanę, opłaconą płytą plastalową ze skrzyni obok. Komparator pokazuje $(l)15$(), gdy karawana stoi, i od 1 do 7, gdy jest w drodze."
   }
  ]
 }

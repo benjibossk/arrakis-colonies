@@ -10,7 +10,23 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Clic destro sul $(l)mastro mercante$(): vende acqua, cibo e rarità, e compra cactus, cuoio, lana, vetro e arenaria. I prezzi seguono il mercato: guarda prima di comprare.$(br2)Commercia con le carovane e difendile dai banditi: i contrabbandieri si fideranno di più e ti mostreranno merci migliori.$(br2)Tieni premuto $(l)W$() su un cippo per la guida completa."
+   "text": "Clic destro sul $(l)mastro mercante$(): vende acqua, cibo e rarità, e compra cactus, cuoio, lana, vetro e arenaria. I prezzi seguono il mercato: guarda prima di comprare.$(br2)Commercia con le carovane e difendile dai banditi: i contrabbandieri si fideranno di più e ti mostreranno merci migliori."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Costruisci una strada: le carovane la seguono e vi camminano il $(l)30% più veloci$(). Fango compatto, ghiaia, arenaria e assi valgono tutti.$(br2)Anche la campana di un villaggio è una sosta, una volta che ci sei stato. Di notte le carovane si accampano. Metti un'$(l)insegna di sosta$() vicino a un letto: dormiranno lì e al mattino ti pagheranno. Lascia un baule accanto all'insegna."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Hai fretta? Usa una $(l)lastra di plasteel$() su un cippo: arriva subito una carovana. Poi ai contrabbandieri servono 10 minuti prima del prossimo ordine.$(br2)La scheda $(l)Servizi$() di una carovana offre lavori in cambio di solari. Una squadra stradale costruisce la strada verso un'altra sosta. Una scorta segue la carovana e respinge i banditi."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "La scheda $(l)Merci$() spedisce un pacco a un'altra sosta, pagando in solari. Parte con la prossima carovana diretta lì.$(br2)Un $(l)molo merci$() entro 8 blocchi da un cippo lo fa da solo. Col nome di una sosta dato all'incudine, spedisce il contenuto e paga con i solari all'interno. Senza nome, riceve."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Un $(l)banco del bazar$() vicino a un cippo commercia con le carovane mentre sei via. Le tramogge lo riempiono e svuotano.$(br2)Un impulso di redstone su un cippo chiama una carovana, pagata con una lastra di plasteel presa da un baule accanto. Un comparatore segna $(l)15$() mentre c'è una carovana, e da 1 a 7 mentre è in arrivo."
   }
  ]
 }
