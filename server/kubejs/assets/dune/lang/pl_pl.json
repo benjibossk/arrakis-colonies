@@ -10427,6 +10427,8 @@
   "dune.net.envoy.answer.green.no": "%1$s odprawił faktora przy stacji %2$s. Jego ludzie nadchodzą.",
   "dune.net.envoy.answer.spice.yes": "%1$s oddał Fremenom, co im się należy, przy stacji %2$s.",
   "dune.net.envoy.answer.spice.no": "%1$s odmówił naibowi. Fremeni zatrzymują stację %2$s: trzeba ją naprawić od nowa.",
+  "dune.net.band.held": "Dziki lokator",
+  "dune.net.band.raid": "Człowiek faktora",
   "dune.net.held.3": "Szabrownicy rozbierali maszt. Podnoszą się z piasku i nie zamierzają się dzielić.",
   "dune.net.held.5": "Kosiarze paszy rozbili tu obóz. Nie pozwolą sadzić od nowa.",
   "dune.net.held.8": "Ukryta stacja od lat ma lokatorów i wolą, żeby taka została.",

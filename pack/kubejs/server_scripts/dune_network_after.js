@@ -118,7 +118,8 @@ function netBandIn(s, st, id, kind) {
     let x = rec.yard[0] + (n % 2 ? 6 : -6), z = rec.yard[2] + 3 + n
     let y = wormSand(s.getLevel('dune:arrakis'), x, z)
     if (y === undefined || y === null) y = rec.yard[1]
-    opsCmd(s, 'dune:arrakis', `summon ${DUEL_TYPE} ${x + 0.5} ${y} ${z + 0.5} {PersistenceRequired:1b,Tags:["net_band","net_s${id}","${NET_SESSION}"]}`)
+    let raid = kind == 'raid'
+    netMan(s, x + 0.5, y, z + 0.5, 'dune.net.band.' + kind, raid ? 'harkonnen/knight' : 'contrebande/knight', raid ? 'harkonnen' : 'contrebande', ['net_band', 'net_s' + id, NET_SESSION])
   }
   rec.band = { kind: kind, session: NET_SESSION, seen: false }
 }

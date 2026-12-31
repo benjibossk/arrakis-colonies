@@ -10427,6 +10427,8 @@
   "dune.net.envoy.answer.green.no": "%1$s 님이 관측소 %2$s에서 대리인을 돌려보냈다. 그의 부하들이 온다.",
   "dune.net.envoy.answer.spice.yes": "%1$s 님이 관측소 %2$s에서 프레멘에게 몫을 돌려주었다.",
   "dune.net.envoy.answer.spice.no": "%1$s 님이 나이브를 거절했다. 프레멘이 관측소 %2$s를 멈췄다. 다시 수리해야 한다.",
+  "dune.net.band.held": "무단 점거자",
+  "dune.net.band.raid": "대리인의 부하",
   "dune.net.held.3": "고철꾼들이 마스트를 뜯고 있었다. 모래에서 일어선 그들은 나눌 생각이 없다.",
   "dune.net.held.5": "꼴을 베는 자들이 진을 치고 있다. 다시 심는 것을 두고 보지 않는다.",
   "dune.net.held.8": "숨겨진 관측소에는 몇 년째 사는 자들이 있고, 그들은 숨겨진 채로를 좋아한다.",

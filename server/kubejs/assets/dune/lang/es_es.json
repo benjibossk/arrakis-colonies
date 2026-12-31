@@ -10427,6 +10427,8 @@
   "dune.net.envoy.answer.green.no": "%1$s despidió al factor de la estación %2$s. Sus hombres vienen.",
   "dune.net.envoy.answer.spice.yes": "%1$s dio a los Fremen lo suyo en la estación %2$s.",
   "dune.net.envoy.answer.spice.no": "%1$s rechazó al naib. Los Fremen detienen la estación %2$s: hay que repararla de nuevo.",
+  "dune.net.band.held": "Ocupante",
+  "dune.net.band.raid": "Hombre del factor",
   "dune.net.held.3": "Unos chatarreros desguazaban el mástil. Se alzan de la arena y no piensan compartirlo.",
   "dune.net.held.5": "Unos segadores de forraje acampan aquí. No quieren que se replante.",
   "dune.net.held.8": "La estación oculta lleva años con inquilinos, y la prefieren oculta.",

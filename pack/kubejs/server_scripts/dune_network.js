@@ -247,6 +247,12 @@ function netOffer(s, p, i) {
     dvButton('net.deal.trade', 'aqua', `/dune_network trade ${i}`, String(NET_CUT.water * times)), '  ',
     dvButton('net.deal.take', 'red', `/dune_network take ${i}`)])
 }
+// An armed man of the network: the name carries the look, a body without one is a plain pirate
+function netMan(s, x, y, z, name, look, blade, tags) {
+  opsCmd(s, 'dune:arrakis', `summon ${DUEL_TYPE} ${x} ${y} ${z} ` +
+    `{CustomName:'{"translate":"${name}","color":"red","insertion":"dune:${look}"}',CustomNameVisible:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
+    `HandItems:[{id:"dune:lame_${blade}",count:1},{}],HandDropChances:[0f,0f],Tags:[${tags.map(t => '"' + t + '"').join(',')}]}`)
+}
 function netDeal(s, p, how, i) {
   let st = netLoad(s), rec = netDealer(s, p, st, i)
   if (!rec) return
@@ -254,7 +260,11 @@ function netDeal(s, p, how, i) {
   if (rec.cutter === i) return netNo(p, 'held')
   let times = rec.angry ? 2 : 1
   if (how == 'take') {
-    for (let n = 0; n < 2; n++) opsCmd(s, 'dune:arrakis', `summon ${DUEL_TYPE} ${p.x + 2 * n - 1} ${p.y} ${p.z + 3} {PersistenceRequired:1b,Tags:["net_foe","${NET_SESSION}"]}`)
+    for (let n = 0; n < 2; n++) {
+      // never inside a wall, where he would die and hand over the cutter
+      let spot = duelSpot(p.level, p.x + 2 * n - 1, p.y, p.z, 4, 1) || p
+      netMan(s, spot.x, spot.y, spot.z, 'dune.net.role.smuggler', 'contrebande/knight', 'contrebande', ['net_foe', NET_SESSION])
+    }
     rec.fight = { i: i, session: NET_SESSION, seen: false }
     p.tell(TR('net.deal.fight').color('red'))
   } else {

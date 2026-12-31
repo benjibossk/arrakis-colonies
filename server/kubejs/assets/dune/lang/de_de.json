@@ -10427,6 +10427,8 @@
   "dune.net.envoy.answer.green.no": "%1$s hat den Faktor an Station %2$s abgewiesen. Seine Leute kommen.",
   "dune.net.envoy.answer.spice.yes": "%1$s hat den Fremen an Station %2$s gegeben, was ihnen zusteht.",
   "dune.net.envoy.answer.spice.no": "%1$s hat den Naib abgewiesen. Die Fremen legen Station %2$s still: Sie muss neu repariert werden.",
+  "dune.net.band.held": "Besetzer",
+  "dune.net.band.raid": "Mann des Faktors",
   "dune.net.held.3": "Plünderer schlachten den Mast aus. Sie erheben sich aus dem Sand und teilen nicht.",
   "dune.net.held.5": "Futterschneider lagern hier. Sie dulden keine neue Aussaat.",
   "dune.net.held.8": "Die verborgene Station hat seit Jahren Bewohner, und sie mögen sie verborgen.",

@@ -10427,6 +10427,8 @@
   "dune.net.envoy.answer.green.no": "%1$s dispensou o feitor na estação %2$s. Os homens dele estão vindo.",
   "dune.net.envoy.answer.spice.yes": "%1$s deu aos Fremen o que era deles na estação %2$s.",
   "dune.net.envoy.answer.spice.no": "%1$s recusou o naib. Os Fremen param a estação %2$s: é preciso consertá-la de novo.",
+  "dune.net.band.held": "Invasor",
+  "dune.net.band.raid": "Homem do feitor",
   "dune.net.held.3": "Sucateiros desmontavam o mastro. Levantam-se da areia e não vão dividir.",
   "dune.net.held.5": "Cortadores de forragem acamparam aqui. Não aceitam o replantio.",
   "dune.net.held.8": "A estação oculta tem moradores há anos, e eles a preferem oculta.",

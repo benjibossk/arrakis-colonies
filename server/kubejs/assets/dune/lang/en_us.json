@@ -10427,6 +10427,8 @@
   "dune.net.envoy.answer.green.no": "%1$s has turned the factor away from station %2$s. His men are coming.",
   "dune.net.envoy.answer.spice.yes": "%1$s has given the Fremen their due at station %2$s.",
   "dune.net.envoy.answer.spice.no": "%1$s has refused the naib. The Fremen stop station %2$s: it must be repaired again.",
+  "dune.net.band.held": "Squatter",
+  "dune.net.band.raid": "Factor's man",
   "dune.net.held.3": "Salvagers were stripping the mast. They rise from the sand and will not share it.",
   "dune.net.held.5": "Men who cut the grass for fodder have camped here. They will not have it replanted.",
   "dune.net.held.8": "The hidden station has had tenants for years, and they like it hidden.",

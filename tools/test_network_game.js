@@ -15,7 +15,7 @@ const COMMON = w => { const MORE = {
     opsLoaded: (s, at) => w.loaded(at.x, at.z),
     opsFind: () => null, opsHandsOff: (p, key) => p.told.push(key), eraLoad: () => ({ era: w.era === undefined ? 4 : w.era }),
     eraDeed: (s, what) => { (w.deeds = w.deeds || []).push(what) },
-    DUEL_TYPE: 'minecolonies:camppirate',
+    DUEL_TYPE: 'minecolonies:camppirate', duelSpot: (level, x, y, z) => ({ x, y, z }),
     dvCount: (p, id) => p.items[id] || 0, addReps: (p, m, why) => { for (const f in m) MORE.addRep(p, m[f], why, f) },
     addRep: (p, n, why, f) => { w.rep = w.rep || {}; const k = p.username + ':' + f; w.rep[k] = (w.rep[k] || 0) + n }
   }; return MORE }
@@ -92,6 +92,8 @@ function play(defect) {
     if (station == 8) set(8, d.w, ['dune:windtrap'])
   }
 
+  const LANG_EN = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../server/kubejs/assets/dune/lang/en_us.json'), 'utf8'))
+  const dressed = list => list.forEach(en => assert(/insertion":"dune:(contrebande|harkonnen)\/knight"/.test(en.summoned) && LANG_EN[/"translate":"([^"]+)"/.exec(en.summoned)[1]], 'a plain pirate, or a man with no name'))
   const band = station => tagged(w, 'net_band').filter(x => x.tags.contains('net_s' + station) && x.isAlive())
   const beat = station => { seconds(w, api, 1); band(station).forEach(x => kill(w, api, x)); seconds(w, api, 2) }
   const touch = tag => { const en = tagged(w, tag)[0]; assert(en, 'nobody tagged ' + tag); near(en.x, en.z); api.fire('ItemEvents.entityInteracted', { player: p, server: s, target: en, hand: 'MAIN_HAND', cancel() {} }) }
@@ -187,7 +189,7 @@ function play(defect) {
   // refused: their men come, and are beaten
   touch('net_factor'); forget(); g.netAnswer(s, p, 'refuse'); assert(w.said.indexOf('net.envoy.answer.green.no') >= 0 && st().after.state == 'raid')
   assert(w.rep['p0:corrino'] == -8 && st().done[4])
-  near(rec(4).yard[0], rec(4).yard[2]); seconds(w, api, 2); assert.strictEqual(band(4).length, 5); assert(w.said.indexOf('net.raid.come') >= 0)
+  near(rec(4).yard[0], rec(4).yard[2]); seconds(w, api, 2); assert.strictEqual(band(4).length, 5); dressed(band(4)); assert(w.said.indexOf('net.raid.come') >= 0)
   beat(4); assert(st().after.state == 'done' && w.said.indexOf('net.raid.beaten') >= 0, 'raid beaten')
   seconds(w, api, 11); assert(!tagged(w, 'net_envoy').length && !band(4).length)
   forget(); g.netAnswer(s, p, 'pay'); assert(told('net.no.settled'))
@@ -207,7 +209,7 @@ function play(defect) {
   // station 5: the plants of a wrong face die, the others stay
   reach(5)
   // held too: paid to leave
-  p.items = {}; trial(5); assert(told('net.held.5') && band(5).length == 3)
+  p.items = {}; trial(5); assert(told('net.held.5') && band(5).length == 3); dressed(band(5))
   forget(); toll(5); assert(told('net.no.money') && !rec(5).freed)
   p.items = { 'dune:solari': 40 }; toll(5); assert(rec(5).freed && !rec(5).band && p.items['dune:solari'] === 8 && !band(5).length, 'toll')
   seconds(w, api, 2); assert(!rec(5).band)
@@ -272,6 +274,7 @@ function play(defect) {
   // a fight broken by a restart wins nothing
   g.netDeal(s, p, 'take', right)
   assert.strictEqual(tagged(w, 'net_foe').length, 2)
+  dressed(tagged(w, 'net_foe'))
   forget(); g.netDeal(s, p, 'trade', right); assert(told('net.no.fight') && p.items['dune:literjon'] === 4)
   seconds(w, api, 2)
   api = restart(w, FILES, NAMES, MORE); fit()
