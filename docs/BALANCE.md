@@ -137,6 +137,8 @@ days (factory orders) or by the trade rules; none of the new goods has a new buy
 Left to decide: the mod's deposits never empty (`infiniteDeposits`, its default, kept); its resonance catalysts can
 give a few diamonds, emeralds and amethyst from any deposit (late game).
 
+The drill reaches 24 blocks (`miningDepth`, the mod says 10): gold lies under 16 to 17 blocks at Kaitain.
+
 ## What to measure during the evening
 
 The time of each quest is kept by FTB Quests: after the evening, run `python tools/evening_report.py <world folder>`

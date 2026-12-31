@@ -119,7 +119,7 @@ M = 'create_rns.mining.'
 t(M + 'contents', 'Contenu de la foreuse :|Inhalt der Bohranlage:|Contenido de la perforadora:|Contenuto della trivella:|Conteúdo da perfuratriz:|Zawartość wiertnicy:|採掘機の中身：|채굴기 내용물:')
 t(M + 'production_rates', 'Production :|Förderleistung:|Producción:|Produzione:|Produção:|Wydajność:|生産量：|생산량:')
 t(M + 'remaining_deposit_uses', 'Ressources restantes :|Verbleibende Rohstoffe:|Recursos restantes:|Risorse rimanenti:|Recursos restantes:|Pozostałe zasoby:|残りの資源：|남은 자원:')
-t(M + 'per_hour', '/h|/Std.|/h|/h|/h|/godz.|/時|/시간')
+t(M + 'per_hour', '/h|/Std.|/h|/h|/h|na godz.|/時|/시간')
 t(M + 'infinite', 'Infini|Unendlich|Infinito|Infinito|Infinito|Nieskończone|無限|무한')
 t(M + 'none_estimated', 'Estimation...|Wird geschätzt...|Estimando...|Stima in corso...|Estimando...|Szacowanie...|推定中...|추정 중...')
 t(M + 'some_estimated', 'Estimation en cours...|Schätzung läuft noch...|Aún estimando...|Stima ancora in corso...|Ainda estimando...|Szacowanie wciąż trwa...|まだ推定中...|아직 추정 중...')
