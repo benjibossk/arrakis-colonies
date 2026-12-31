@@ -1,0 +1,42 @@
+{
+  "goods": [
+    { "level": 0, "solari": 4, "item": "dune:wkd_date", "count": 6 },
+    { "level": 0, "solari": 10, "item": "dune:glowglobe", "count": 2 },
+    { "level": 0, "solari": 8, "item": "dune:wkd_filter", "count": 2 },
+    { "level": 0, "solari": 4, "item": "minecraft:orange_terracotta", "count": 24 },
+    { "level": 0, "solari": 4, "item": "minecraft:red_sandstone", "count": 32 },
+    { "level": 2, "solari": 26, "item": "dune:wks_pundi_rice", "count": 4 },
+    { "level": 2, "solari": 10, "item": "dune:jubba_linen" },
+    { "level": 2, "solari": 12, "item": "dune:jubba" },
+    { "level": 4, "solari": 24, "item": "dune:literjon" },
+    { "level": 4, "solari": 16, "item": "minecraft:golden_carrot", "count": 8 },
+    { "level": 4, "solari": 26, "item": "dune:wks_whale_fur", "count": 2 },
+    { "level": 6, "solari": 20, "with": "dunemm:spice", "with_count": 16, "item": "dune:suk_medical_kit" },
+    { "level": 9, "solari": 36, "item": "dune:sapho" }
+  ],
+  "wants": [
+    { "item": "minecraft:cactus", "count": 16, "solari": 3 },
+    { "item": "minecraft:leather", "count": 8, "solari": 3 },
+    { "item": "minecraft:white_wool", "count": 8, "solari": 3 },
+    { "item": "minecraft:glass", "count": 16, "solari": 3 },
+    { "item": "minecraft:smooth_sandstone", "count": 32, "solari": 3 }
+  ],
+  "treasures": [
+    { "solari": 26, "item": "dune:filmbook" },
+    { "solari": 58, "item": "dune:wks_fur_rug" }
+  ],
+  "SUPPLIES": [
+    { "level": 0, "solari": 6, "item": "minecraft:bread", "count": 8 },
+    { "level": 0, "solari": 3, "item": "minecraft:torch", "count": 24 },
+    { "level": 0, "solari": 5, "item": "minecraft:arrow", "count": 24 },
+    { "level": 0, "solari": 8, "item": "legendarysurvivaloverhaul:purified_water_bottle", "count": 2 },
+    { "level": 2, "solari": 12, "item": "minecraft:experience_bottle", "count": 8 },
+    { "level": 4, "solari": 12, "item": "minecraft:name_tag" },
+    { "level": 4, "solari": 36, "item": "dune_worms:thumper" }
+  ],
+  "TREASURES": [
+    { "solari": 60, "item": "dune:wks_fogwood" },
+    { "solari": 32, "item": "dune:wkd_baliset" },
+    { "solari": 56, "item": "dune:wkd_paracompass" }
+  ]
+}

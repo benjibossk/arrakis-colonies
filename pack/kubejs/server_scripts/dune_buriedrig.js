@@ -157,12 +157,14 @@ ServerEvents.tick(e => {
 })
 
 // ---------- the blocks of the players ----------
-// No pick cuts fused sand: a drill does
-BlockEvents.broken(BRG.sand, e => {
+// No pick cuts fused sand, nor takes the engine it holds: a drill does
+const brgHeld = e => {
   if (e.player == null || e.player.isCreative()) return
   e.player.setStatusMessage(TR('brg.hand').color('red'))
   e.cancel()
-})
+}
+BlockEvents.broken(BRG.sand, brgHeld)
+BlockEvents.broken(BRG.stuck, brgHeld)
 BlockEvents.placed(e => {
   if (e.player == null || String(e.level.dimension) != 'dune:arrakis') return
   let site = brgSite(e.server)
