@@ -251,7 +251,7 @@
   "gui.chroniclecaravans.freight.off": "O envio de carga está desativado neste servidor.",
   "gui.chroniclecaravans.freight.none": "Nenhuma parada pode ser alcançada daqui.",
   "gui.chroniclecaravans.freight.legs": "Etapas: %s · %s blocos",
-  "gui.chroniclecaravans.freight.go": "Enviar",
+  "gui.chroniclecaravans.freight.go": "Envio",
   "gui.chroniclecaravans.freight.cargo": "A bordo",
   "gui.chroniclecaravans.freight.load": "%s / %s pacotes",
   "gui.chroniclecaravans.cargo_line": "→ %s (%s)",
@@ -293,7 +293,7 @@
   "gui.chroniclecaravans.parcel.fee": "pago ao fechar",
   "msg.chroniclecaravans.departs_cargo": "A %s parte para %s com %s pacote(s).",
   "gui.chroniclecaravans.freight.how": "Como funcionam os pacotes",
-  "gui.chroniclecaravans.freight.step.choose": "Escolha uma parada e aperte Enviar.",
+  "gui.chroniclecaravans.freight.step.choose": "Escolha uma parada e aperte Envio.",
   "gui.chroniclecaravans.freight.step.fill": "Encha o caixote e feche-o.",
   "gui.chroniclecaravans.freight.step.wait": "Ele parte com a próxima caravana que vá para lá.",
   "gui.chroniclecaravans.freight.open_guide": "Clique para abrir o guia.",
@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "Parte com esta caravana, rumo a %s.",
   "gui.chroniclecaravans.freight.later": "Aguarda uma caravana que vá para lá.",
   "gui.chroniclecaravans.freight.header": "%s pacote(s) a bordo",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "Enviado pela aba Carga de uma caravana parada.\nClique direito para abrir."
+  "item.chroniclecaravans.caravan_parcel.tooltip": "Enviado pela aba Carga de uma caravana parada.\nClique direito para abrir.",
+  "gui.chroniclecaravans.news.shortage": "Notícias (%2$s): %1$s, escassez, +50%% hoje",
+  "gui.chroniclecaravans.news.surplus": "Notícias (%2$s): %1$s, 25%% mais barato hoje"
 }

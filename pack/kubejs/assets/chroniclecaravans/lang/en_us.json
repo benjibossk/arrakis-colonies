@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "Leaves with this caravan, towards %s.",
   "gui.chroniclecaravans.freight.later": "Waits for a caravan going its way.",
   "gui.chroniclecaravans.freight.header": "%s parcel(s) on board",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "Sent from the Freight tab of a halted caravan.\nRight-click to unpack."
+  "item.chroniclecaravans.caravan_parcel.tooltip": "Sent from the Freight tab of a halted caravan.\nRight-click to unpack.",
+  "gui.chroniclecaravans.news.shortage": "%2$s news: %1$s is scarce, +50%% today",
+  "gui.chroniclecaravans.news.surplus": "%2$s news: %1$s 25%% cheaper today"
 }

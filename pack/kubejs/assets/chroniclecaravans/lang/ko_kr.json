@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "이 대상과 함께 %s 쪽으로 떠납니다.",
   "gui.chroniclecaravans.freight.later": "그쪽으로 가는 대상을 기다립니다.",
   "gui.chroniclecaravans.freight.header": "실린 소포 %s개",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "멈춘 대상의 화물 탭에서 보낸 소포입니다.\n우클릭해 풀기."
+  "item.chroniclecaravans.caravan_parcel.tooltip": "멈춘 대상의 화물 탭에서 보낸 소포입니다.\n우클릭해 풀기.",
+  "gui.chroniclecaravans.news.shortage": "%2$s 소식: %1$s 품귀, 오늘 +50%%",
+  "gui.chroniclecaravans.news.surplus": "%2$s 소식: %1$s 오늘 25%% 할인"
 }

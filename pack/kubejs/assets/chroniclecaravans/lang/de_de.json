@@ -251,7 +251,7 @@
   "gui.chroniclecaravans.freight.off": "Fracht ist auf diesem Server deaktiviert.",
   "gui.chroniclecaravans.freight.none": "Von hier ist kein Halt erreichbar.",
   "gui.chroniclecaravans.freight.legs": "Etappen: %s · %s Blöcke",
-  "gui.chroniclecaravans.freight.go": "Senden",
+  "gui.chroniclecaravans.freight.go": "Los",
   "gui.chroniclecaravans.freight.cargo": "An Bord",
   "gui.chroniclecaravans.freight.load": "%s / %s Pakete",
   "gui.chroniclecaravans.cargo_line": "→ %s (%s)",
@@ -293,7 +293,7 @@
   "gui.chroniclecaravans.parcel.fee": "beim Schließen bezahlt",
   "msg.chroniclecaravans.departs_cargo": "Die %1$s bricht mit %3$s Paket(en) nach %2$s auf.",
   "gui.chroniclecaravans.freight.how": "So funktionieren Pakete",
-  "gui.chroniclecaravans.freight.step.choose": "Wähle einen Halt und drücke Senden.",
+  "gui.chroniclecaravans.freight.step.choose": "Wähle einen Halt und drücke „Los“.",
   "gui.chroniclecaravans.freight.step.fill": "Fülle die Kiste und schließe sie.",
   "gui.chroniclecaravans.freight.step.wait": "Es reist mit der nächsten Karawane in seine Richtung.",
   "gui.chroniclecaravans.freight.open_guide": "Klicken, um die Anleitung zu öffnen.",
@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "Reist mit dieser Karawane Richtung %s.",
   "gui.chroniclecaravans.freight.later": "Wartet auf eine Karawane in seine Richtung.",
   "gui.chroniclecaravans.freight.header": "%s Paket(e) an Bord",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "Aus dem Reiter Fracht einer haltenden Karawane verschickt.\nRechtsklick zum Auspacken."
+  "item.chroniclecaravans.caravan_parcel.tooltip": "Aus dem Reiter Fracht einer haltenden Karawane verschickt.\nRechtsklick zum Auspacken.",
+  "gui.chroniclecaravans.news.shortage": "Neues (%2$s): %1$s ist knapp, heute +50 %%",
+  "gui.chroniclecaravans.news.surplus": "Neues (%2$s): %1$s heute 25 %% billiger"
 }

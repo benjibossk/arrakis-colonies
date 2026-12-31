@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "Parte con questa carovana, verso %s.",
   "gui.chroniclecaravans.freight.later": "Attende una carovana diretta lì.",
   "gui.chroniclecaravans.freight.header": "%s pacco(hi) a bordo",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "Spedito dalla scheda Merci di una carovana ferma.\nClic destro per aprirlo."
+  "item.chroniclecaravans.caravan_parcel.tooltip": "Spedito dalla scheda Merci di una carovana ferma.\nClic destro per aprirlo.",
+  "gui.chroniclecaravans.news.shortage": "Notizie (%2$s): %1$s, scarsità, +50%% oggi",
+  "gui.chroniclecaravans.news.surplus": "Notizie (%2$s): %1$s, 25%% in meno oggi"
 }

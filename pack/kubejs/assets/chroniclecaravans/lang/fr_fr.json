@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "Part avec cette caravane, vers %s.",
   "gui.chroniclecaravans.freight.later": "Attend une caravane allant dans sa direction.",
   "gui.chroniclecaravans.freight.header": "%s colis à bord",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "Envoyé depuis l'onglet Fret d'une caravane à l'arrêt.\nClic droit pour déballer."
+  "item.chroniclecaravans.caravan_parcel.tooltip": "Envoyé depuis l'onglet Fret d'une caravane à l'arrêt.\nClic droit pour déballer.",
+  "gui.chroniclecaravans.news.shortage": "Nouvelles (%2$s) : %1$s, pénurie, +50 %% aujourd'hui",
+  "gui.chroniclecaravans.news.surplus": "Nouvelles (%2$s) : %1$s, 25 %% moins cher aujourd'hui"
 }
