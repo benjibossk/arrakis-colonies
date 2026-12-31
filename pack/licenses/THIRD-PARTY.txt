@@ -11,6 +11,7 @@ Dune - Sandworms (dune_worms), a modified fork of Desert Behemoths: Sandworms!
 
 Unmodified mods, downloaded from their own pages:
   Create: Rock & Stone, LGPL-3.0
+  Chronicle Caravans (Loup0007A), MIT
     https://modrinth.com/mod/wy2arhik
 
 All other mods belong to their authors and keep their own licences.
