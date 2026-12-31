@@ -5,6 +5,8 @@
 // one bay per destination, placed once from data/dune/structure/block_heighliner.nbt.
 // A player's crossing is kept in persistentData (dune_hold, dune_hold_left): a disconnection or a restart resumes it,
 // and anything unexpected (death, a player in the hold with no crossing) ends at a spaceport.
+// One more bay, 'oath', is where a new player waits and chooses a House before seeing any world (hlOath). Its passengers
+// carry dune_hold_oath instead of dune_hold, and only leave with their House's ship (landMove, homeArrive).
 const HL_DIM = 'dune:heighliner'
 const HL_SECONDS = 90
 const HL_Y = 96            // structure origin height; the hall floor is 8 above it
@@ -19,6 +21,8 @@ const HL_PLANET_BLOCK = {
   giedi: ['gray_concrete', 'light_gray_concrete', 'black_concrete'], kaitain: ['yellow_concrete', 'white_concrete', 'orange_terracotta'],
   salusa: ['brown_concrete', 'red_terracotta', 'brown_terracotta'], wallach: ['light_gray_concrete', 'white_concrete', 'gray_concrete'],
   enfeil: ['lime_terracotta', 'light_blue_concrete', 'green_terracotta'] }
+HL_PLANET_BLOCK.oath = HL_PLANET_BLOCK.arrakis
+const HL_OATH_RADIUS = 10  // Arrakis, already close, for those who choose their House
 const HL_SKY = -60         // z of the stars, far behind the planet
 // envoys: preset, House, x and z inside the bay, yaw
 const HL_ENVOYS = [
@@ -32,8 +36,10 @@ const HL_ENVOYS = [
 const hlSeen = {}    // uuid -> seconds aboard since this session started (entities need a moment to load)
 const hlRadius = {}  // bay -> planet radius last drawn
 
+// the bay of the oath is not a destination: indexOf gives -1, one bay before the first
 const hlBayX = key => Object.keys(DV_PLANETS).indexOf(key) * HL_SPACING
 const hlAboard = p => String(p.persistentData.getString('dune_hold'))
+const hlWaiting = p => p.persistentData.getBoolean('dune_hold_oath') // chooses a House, or waits for its ship
 const hlInHold = ent => String(ent.level.dimension) === HL_DIM
 const hlDay = server => Math.floor(Number(server.overworld().time) / 24000) + 1
 // 0 to 1, always the same for the same numbers
@@ -95,6 +101,21 @@ function hlPlanet(server, key, radius) {
 
 function hlSpawnPoint(server, p, key) {
   hlRun(server, `tp ${p.username} ${hlBayX(key) + 26.5} ${HL_Y + 9} 30.5 180 0`)
+}
+
+// ---------- a new player ----------
+// True when the player now waits in the bay of the oath
+function hlOath(server, p) {
+  if (!hlBuild(server, 'oath')) return false
+  p.persistentData.putBoolean('dune_hold_oath', true)
+  hlSeen[String(p.uuid)] = 0
+  hlSpawnPoint(server, p, 'oath')
+  hlRun(server, `spawnpoint ${p.username} ${hlBayX('oath') + 26} ${HL_Y + 9} 30`)
+  return true
+}
+function hlOutside(p, key) {
+  const x = p.x - hlBayX(key)
+  return p.y < HL_Y + 2 || p.y > HL_Y + 45 || x < -2 || x > 55 || p.z < 9 || p.z > 92
 }
 
 // ---------- boarding and arriving ----------
@@ -170,6 +191,18 @@ ServerEvents.tick(e => {
   server.players.forEach(p => {
     if (!p.isAlive()) return
     const key = hlAboard(p), inside = hlInHold(p), id = String(p.uuid)
+    if (hlWaiting(p)) {
+      if (!inside) { // taken elsewhere by an operator; from the overworld, dune_immersion.js brings them back
+        if (String(p.level.dimension) !== 'minecraft:overworld') p.persistentData.remove('dune_hold_oath')
+        return
+      }
+      hlSeen[id] = (hlSeen[id] || 0) + 1
+      if (hlOutside(p, 'oath')) hlSpawnPoint(server, p, 'oath')
+      if (getFaction(p) !== '') server.runCommandSilent(`title ${p.username} actionbar ${TJ('landing.wait', 'gray')}`)
+      nearest.oath = 0
+      if (hlSeen[id] >= 5) envoys.oath = true
+      return
+    }
     if (key === '') {
       if (inside && !p.isCreative() && !p.isSpectator()) hlArrive(server, p)
       return
@@ -180,13 +213,12 @@ ServerEvents.tick(e => {
     if (!DV_PLANETS[key] || left <= 0) return hlArrive(server, p)
     p.persistentData.putInt('dune_hold_left', left)
     hlSeen[id] = (hlSeen[id] || 0) + 1
-    const x = p.x - hlBayX(key)
-    if (p.y < HL_Y + 2 || p.y > HL_Y + 45 || x < -2 || x > 55 || p.z < 9 || p.z > 92) hlSpawnPoint(server, p, key)
+    if (hlOutside(p, key)) hlSpawnPoint(server, p, key)
     server.runCommandSilent(`title ${p.username} actionbar ${TJ('heighliner.countdown', 'gray', TO('voyage.dest.' + key), left)}`)
     nearest[key] = Math.min(nearest[key] === undefined ? HL_SECONDS : nearest[key], left)
     if (hlSeen[id] >= 5) envoys[key] = true
   })
-  Object.keys(nearest).forEach(key => hlPlanet(server, key, 3 + Math.floor(9 * (HL_SECONDS - nearest[key]) / HL_SECONDS)))
+  Object.keys(nearest).forEach(key => hlPlanet(server, key, key === 'oath' ? HL_OATH_RADIUS : 3 + Math.floor(9 * (HL_SECONDS - nearest[key]) / HL_SECONDS)))
   Object.keys(envoys).forEach(key => hlEnvoys(server, key))
 })
 
@@ -206,7 +238,7 @@ EntityEvents.beforeHurt(e => {
   if (!hlInHold(v)) return
   if (!v.isPlayer() && !v.tags.contains('dune_envoy')) return
   const by = e.source.actual
-  if (by && by.isPlayer() && String(by.uuid) !== String(v.uuid)) hlFine(v.server, by)
+  if (by && by.isPlayer() && String(by.uuid) !== String(v.uuid) && !hlWaiting(by)) hlFine(v.server, by)
   e.cancel()
 })
 
@@ -216,7 +248,7 @@ EntityEvents.death('minecraft:player', e => {
   if (!hlInHold(p)) return
   const server = p.server, n = p.username
   p.setHealth(p.getMaxHealth())
-  server.scheduleInTicks(1, () => { const q = playerNamed(server, n); if (q) hlArrive(server, q) })
+  server.scheduleInTicks(1, () => { const q = playerNamed(server, n); if (q) hlWaiting(q) ? hlSpawnPoint(server, q, 'oath') : hlArrive(server, q) })
   e.cancel()
 })
 
@@ -244,7 +276,10 @@ ItemEvents.entityInteracted(e => {
   if (String(e.hand) === 'MAIN_HAND') {
     var house = ''
     HL_ENVOYS.forEach(w => { if (t.tags.contains('dune_env_' + w.house)) house = w.house })
-    if (house !== '') {
+    if (house !== '' && hlWaiting(p)) {
+      p.tell(TR('welcome.envoy', TR('faction.' + house)).color('yellow'))
+      if (undecided(p)) { OathScreens.done(p); OathScreens.ask(p) } // dune_welcome.js: the choice opens again
+    } else if (house !== '') {
       if (getFaction(p) === house) p.tell(TR('heighliner.own_house').color('gray'))
       else {
         p.tell(TR('heighliner.envoy', TR('faction.' + house)).color('yellow'))

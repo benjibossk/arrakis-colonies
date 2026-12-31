@@ -3,7 +3,7 @@
 Short version of how a game goes. The quest book in the game says the same thing step by step, in 11 languages.
 
 ## The first hour
-1. **Swear an oath.** A full screen opens on your first arrival, with the six powers, their home world, their difficulty and their goal. Choose one, click twice. The oath opens the story of that House and closes the others. Nothing can hurt you near the wreck before you have sworn, nor while the ship gets ready.
+1. **Swear an oath.** You wake in the hold of a Guild Heighliner, Arrakis behind the glass. A full screen opens, with the six powers, their home world, their difficulty and their goal. Choose one, click twice. The oath opens the story of that House and closes the others. Nothing can hurt you in the hold, before you have sworn or while the ship gets ready. Closed the screen? Speak to any envoy in the hold: it opens again.
 2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino to Kaitain, Bene Gesserit to Wallach IX. Meet your contact there, then take the free ship to Arrakis from the button that appears. Fremen and smugglers start on Arrakis.
 3. **Messages.** What the pack tells you appears on the right of the screen, warnings at the top. When somebody talks to you, a window opens with the answers (click, or keys 1 to 9). The key Z opens the last question, or the journal with everything said since you joined; the journal can also turn the messages back on in the chat.
 4. **Water, shade, stillsuit.** The sun kills by day. Shelter against the rock, build a windtrap, then a stillsuit.
@@ -12,11 +12,11 @@ Short version of how a game goes. The quest book in the game says the same thing
 
 | House | Difficulty | You start with | You live with |
 | --- | --- | --- | --- |
-| Atreides | easy | a sword, a windtrap, bread | a little less heat |
-| Harkonnen | normal | a pistol, iron, coal, plasteel | 2 more hearts; more heat and thirst; the worm hears you sooner |
-| Corrino | normal | a Sardaukar blade, 60 solari | half the tribute, and a fine instead of soldiers |
-| Smugglers | hard | a blade, solari, spice, a spyglass | cheaper caravans, a lighter step |
-| Bene Gesserit | hard | 2 literjons, spice | heat is easier, camps look for you less; 2 hearts fewer |
+| Atreides | easy | a sword, the House helmet, a windtrap, bread | a little less heat |
+| Harkonnen | normal | a pistol, the House helmet, iron, coal, plasteel | 2 more hearts; more heat and thirst; the worm hears you sooner |
+| Corrino | normal | a Sardaukar blade and helmet, 60 solari | half the tribute, and a fine instead of soldiers |
+| Smugglers | hard | a blade, a smuggler helmet, solari, spice, a spyglass | cheaper caravans, a lighter step |
+| Bene Gesserit | hard | a kindjal, the Sisterhood's headdress, 2 literjons, spice | heat is easier, camps look for you less; 2 hearts fewer |
 | Fremen | very hard | a full stillsuit, a thumper | the desert spares you most; a higher tribute, dearer metal |
 
 ## The worm
