@@ -25866,7 +25866,7 @@ hash = "4e0284f7aeeb73e4f1e7d4c22a05efbac05e8b82a6e5745e20543f98b2da482d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trophyhall.js"
-hash = "17618e940702bb135dedf546941256e3d7584d702ddc9a95f3da155d36baf2ee"
+hash = "fadc73d5391fd861c816274758bafc0bc9d7c79ea705642dc4f5f97b2a83621d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trophyhall_engine.js"
