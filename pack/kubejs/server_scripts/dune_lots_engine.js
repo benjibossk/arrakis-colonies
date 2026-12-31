@@ -78,7 +78,7 @@ const LOTS = [
   { id: 'freight', cmd: 'dune_freight', wave: 0, open: true, when: { travel: 1, mission: 4 }, says: 'space', doc: 'dune_freight', f: 'open' },
   { id: 'network', cmd: 'dune_network', wave: 0, open: true, when: { colony: 1, mission: 5 }, says: 'desert', doc: 'dune_network', f: 'open' },
   { id: 'ixian', cmd: 'dune_ixian', wave: 0, open: true, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_ixian', f: 'open' },
-  { id: 'giedi', cmd: 'dune_giedi', wave: 4, open: false, when: { travel: 1, era: 2 }, says: 'space', doc: 'dune_giedi', f: 'open' },
+  { id: 'giedi', cmd: 'dune_giedi', wave: 0, open: true, when: { travel: 1, era: 2 }, says: 'space', doc: 'dune_giedi', f: 'open' },
   // wave 5: chapters seen by jumps only, to be played from end to end
   { id: 'dfive', cmd: 'dune_dfive', wave: 5, open: false, quiet: true, when: { oath: 1 }, doc: 'dune_d5x', f: 'open', soft: true },
   { id: 'evening', cmd: 'dune_evening', wave: 5, open: false, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_d5x', f: 'evenings', soft: true },

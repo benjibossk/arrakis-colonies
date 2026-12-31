@@ -58,6 +58,11 @@
    "type": "patchouli:text",
    "anchor": "ixian",
    "text": "$(l)Ixianische Maschinen$()$(br2)Ein ixianischer Händler, gerufen über deinen Berater, verkauft sechs denkende Maschinen in Teilen. Setze ein Messinggehäuse, gib Welle, Literjon und Redstone in der richtigen Folge. Das Schild nennt, was nie zuerst kommt.$(br2)Läuft sie, wächst der Verdacht. Bei $(l)6$() kommt ein Inspektor.$(br2)Abschalten und einmauern, melden oder zahlen, höchstens $(l)2$() Mal. Gefunden: $(l)3$() Kriegstage versiegelt."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "giedi",
+   "text": "$(l)Giedi Prime, neu gemacht$()$(br2)Auf Giedi Prime, auf freiem ebenem Boden, lässt dein Berater eines von $(l)5$() Vierteln erkunden. Lies Pult und Lagerfeuer, benenne dann drei Pfosten.$(br2)Besiege die Wachen, halte die Maschine an, brich ihr Kupfer, räum das Öl, pflanze, gieße Wasser. Funken zeigen den Rest.$(br2)Nimm ein oder zwei Gruppen auf. Jedes Viertel zahlt einmal $(l)150$() Solari, dann wächst sein Wald."
   }
  ]
 }

@@ -58,6 +58,11 @@
    "type": "patchouli:text",
    "anchor": "ixian",
    "text": "$(l)Les machines ixiennes$()$(br2)Un marchand ixien, appelé par votre conseiller, vend six machines pensantes en pièces. Posez un caisson de laiton, donnez-lui arbre, jarre et redstone dans le bon ordre. Sa plaque dit laquelle n'est jamais la première.$(br2)En marche, elle éveille les soupçons. À $(l)6$(), un inspecteur est annoncé.$(br2)Coupez-la et murez-la, déclarez-la, ou payez, $(l)2$() fois au plus. Trouvée : scellée $(l)3$() jours de guerre."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "giedi",
+   "text": "$(l)Giedi Prime refaite$()$(br2)Sur Giedi Prime, en terrain plat et libre, votre conseiller fait étudier l'un des $(l)5$() quartiers. Lisez le pupitre et le feu, puis nommez trois poteaux.$(br2)Battez les gardes, arrêtez la machine, cassez son cuivre, ôtez le pétrole, plantez, versez l'eau. Des étincelles montrent le reste.$(br2)Logez un ou deux groupes. Chaque quartier paie $(l)150$() solari une fois, puis sa forêt pousse."
   }
  ]
 }

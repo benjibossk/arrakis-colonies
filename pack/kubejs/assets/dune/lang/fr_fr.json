@@ -10638,7 +10638,7 @@
   "dune.gdi.no.guarded": "Ses gardes tiennent toujours.",
   "dune.gdi.no.still": "La machine doit être arrêtée d'abord, ou l'est déjà.",
   "dune.gdi.no.heart": "Elle a donné sa part pour aujourd'hui.",
-  "dune.gdi.no.group": "Nommez un ou deux groupes : freed, caladan, overseers.",
+  "dune.gdi.no.group": "Invitez un ou deux groupes.",
   "dune.gdi.no.taken": "Ce nom est déjà pris.",
   "item.dune.slow_launcher": "Lance-roquettes fremen",
   "item.dune.slow_charge": "Roquette lente",

@@ -58,6 +58,11 @@
    "type": "patchouli:text",
    "anchor": "ixian",
    "text": "$(l)Maszyny ixiańskie$()$(br2)Ixiański handlarz, wezwany przez doradcę, sprzedaje sześć myślących maszyn w częściach. Postaw mosiężną obudowę i podaj wał, literjon i redstone we właściwej kolejności. Tabliczka mówi, co nigdy nie jest pierwsze.$(br2)Działająca budzi podejrzenia. Przy $(l)6$() zapowiada się inspektor.$(br2)Odłącz ją i zamuruj, zgłoś albo zapłać, najwyżej $(l)2$() razy. Znaleziona: zapieczętowana na $(l)3$() dni wojny."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "giedi",
+   "text": "$(l)Giedi Prime na nowo$()$(br2)Na Giedi Prime, na wolnym równym terenie, doradca pozwala zbadać jedną z $(l)5$() dzielnic. Przeczytaj pulpit i ognisko, potem nazwij trzy słupy.$(br2)Pokonaj straże, zatrzymaj maszynę, rozbij miedź, usuń ropę, sadź i wlej wodę. Iskry pokazują, co zostało.$(br2)Zakwateruj jedną lub dwie grupy. Dzielnica płaci raz $(l)150$() solari, potem rośnie las."
   }
  ]
 }
