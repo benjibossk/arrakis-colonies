@@ -39,7 +39,7 @@ function tlrTurn(t, rnd) {
   const tale = TLR_TALES[t.tale]
   if (tale.draw) {
     // never two waves in a row
-    const list = tale.draw.filter(b => b != 'peak' || t.beat != 'peak')
+    let list = tale.draw.filter(b => b != 'peak' || t.beat != 'peak')
     t.beat = list[Math.floor(rnd() * list.length)]
     t.left = Math.round((tale.last[0] + rnd() * (tale.last[1] - tale.last[0])) * 60)
   } else {
