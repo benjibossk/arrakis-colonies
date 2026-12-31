@@ -13,7 +13,7 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 | Dune - Guide Book | 1899758 | Approved | 10571681 (1.0.0) | - |
 | Dune - Creatures | 1899755 | Approved | 10704704 (1.0.1), 10720023 (1.0.3) | - |
 | Dune - Vehicles | 1899753 | Approved | 10704705 (1.0.0), 10720028 (1.2.0) | - |
-| Dune - House Outfits and Shields | 1899756 | Approved | 10704695 (1.0.0), 10735994 (1.0.10), 10753606 (1.1.0) | - |
+| Dune - House Outfits and Shields | 1899756 | Approved | 10704695 (1.0.0), 10735994 (1.0.10), 10753606 (1.1.0), 10762224 (1.1.2) | - |
 | Dune - Sandworms | 1899762 | Approved | 10704700 (1.0.0) | - |
 | Dune - Ships | 1915589 | Approved | 10704706 (1.0.0), 10720031 (1.1.0) | - |
 | Dune - Interface | 1915594 | Approved | 10704686 (1.0.0), 10720035 (1.0.2), 10755430 (1.1.0) | - |
