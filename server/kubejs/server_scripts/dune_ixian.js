@@ -1,5 +1,5 @@
 // Ixian machines under inspection, in the game. Rules in dune_ixian_engine.js, test in tools/test_ixian.js.
-// Saved in persistentData 'dune_ixian' { open, seed, num, owners: { uuid: ... } }. Closed until /dune_ixian on.
+// Saved in persistentData 'dune_ixian' { open, seed, num, owners: { uuid: ... } }. Open since the lot was opened: dune_lots_engine.js says when.
 // The player puts the casing down himself (the protections of the game apply): the script places no block and
 // destroys none. A casing which is broken gives its machine back as parts.
 

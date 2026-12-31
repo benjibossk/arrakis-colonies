@@ -627,7 +627,7 @@ const DEFECTS = {
   'the thieves start in the wall': [GAME, 'let q = ixnRoom(s, dim, at, r, turn)\n', 'let q = [Math.floor(at[0]) + Math.round(r * Math.cos(turn)), Math.floor(at[1]), Math.floor(at[2])]\n'],
   'the dealer starts in the wall': [GAME, 'let spot = ixnRoom(s, ixnDim(p), [p.x, p.y, p.z], 2, 0) || ', 'let spot = [Math.floor(p.x) + 2, Math.floor(p.y), Math.floor(p.z)] || '],
   'thieves in plain clothes': [GAME, ',"insertion":"dune:contrebande/knight"', ''],
-  'only two worlds are swept': [GAME, 's.getAllLevels().forEach(', '[s.getAllLevels()[0]].forEach('],
+  'only two worlds are swept': [GAME, 's.getAllLevels().forEach(', ';[s.getAllLevels()[0]].forEach('],
   'inspected from afar': [GAME, 'if (!near.some(k => ixnAway(p, o.machines[k].at) <= IXN_SITE)) return', '']
 }
 const readFile = fs.readFileSync
