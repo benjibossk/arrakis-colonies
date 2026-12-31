@@ -173,3 +173,10 @@ Write down the time, the spice and the solari of each player at the end of each 
 - Harkonnen and Corrino can take city orders only in Carthag, Bene Gesserit in all three cities.
 - The Fremen contract stays the cheapest reputation in the game.
 - Spice sand kept from an earlier week, once placed, lowers the current Landsraad progress.
+
+## Caravans (Chronicle Caravans)
+
+Wares and prices: `config/dune-caravans.json`; rules checked by `tools/test_caravans.js`; see `docs/CARAVANS.md`.
+A player buys at x0.49 of the price at best and sells at x2.35 at best, with every skill and the best market. Even then,
+no caravan ware can be sold at a profit to a House, and goods of Caladan stay cheaper on Caladan. The wants of one visit
+bring 54 solari before bonuses at most: less than one contract of 64 spice.
