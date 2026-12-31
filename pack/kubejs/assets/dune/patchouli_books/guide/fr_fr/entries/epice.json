@@ -7,6 +7,11 @@
   {
    "type": "patchouli:text",
    "text": "Des éruptions d'épice sont annoncées dans le chat avec leurs coordonnées.$(br2)Fonce récolter le sable d'épice : environ une minute plus tard, le ver arrive."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "spicerun",
+   "text": "$(l)La course à l'épice$()$(br2)Votre conseiller loue une moissonneuse et $(l)6$() hommes pour $(l)40$() solaris. Choisissez un champ sur $(l)3$(), placez vos hommes, puis lancez.$(br2)Gardez un guetteur : sans lui, vous entendez le ver trop tard. Appelez le porteur à temps, ou le ver prend tout. La soute garde $(l)144$() épices, partagées par l'équipage. Location suivante après $(l)30$() minutes."
   }
  ]
 }
