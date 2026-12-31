@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "lostsietch",
    "text": "$(l)Le sietch perdu$()$(br2)Sur Arrakis, votre conseiller connaît des sietchs muets sous le sable, un nouveau à chaque fois. Partez avec vos amis, $(l)8$() au plus.$(br2)Cliquez les $(l)4$() bougies allumées : chaque trace écarte une réponse. Dans la salle du conseil, dites ce qui a vidé le lieu, en $(l)2$() essais. Des contrebandiers y vivent peut-être. Un sort trouvé la première fois paie $(l)60$() solaris, puis $(l)20$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rally",
+   "text": "$(l)Le grand ralliement$()$(br2)Un village où votre équipe compte $(l)40$() peut prendre un rôle : parlez à son chef.$(br2)L'épice donne des biens mais moins de soldats. La guerre, des soldats sans biens. Le désert vert, de l'eau, et l'épice proche baisse. Ailleurs, il y a les champs.$(br2)Un rôle dure au moins $(l)3$() jours. Les paliers de $(l)3$(), $(l)6$() et $(l)9$() villages augmentent tout."
   }
  ]
 }

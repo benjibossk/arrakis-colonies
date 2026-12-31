@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "lostsietch",
    "text": "$(l)Der verlorene Sietch$()$(br2)Auf Arrakis kennt dein Berater stumme Sietche unter dem Sand, jedes Mal einen neuen. Brich mit Freunden auf, höchstens $(l)8$().$(br2)Klicke die $(l)4$() brennenden Kerzen an: Jede Spur schließt eine Antwort aus. Sage in der Ratshalle, was den Ort geleert hat, in $(l)2$() Versuchen. Vielleicht leben dort Schmuggler. Ein erstmals erkanntes Schicksal zahlt $(l)60$() Solari, dann $(l)20$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rally",
+   "text": "$(l)Der große Zusammenschluss$()$(br2)Ein Dorf, in dem euer Team $(l)40$() zählt, übernimmt eine Aufgabe: sprecht mit dem Oberhaupt.$(br2)Spice bringt Waren, aber weniger Soldaten. Krieg bringt Soldaten, keine Waren. Grüne Wüste bringt Wasser, doch weniger Spice nahebei. Andere Welten haben Felder.$(br2)Eine Aufgabe gilt mindestens $(l)3$() Tage. Bei $(l)3$(), $(l)6$() und $(l)9$() Dörfern wächst alles."
   }
  ]
 }

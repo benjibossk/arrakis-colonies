@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "lostsietch",
    "text": "$(l)Zaginiona sicz$()$(br2)Na Arrakis twój doradca zna milczące sicze pod piaskiem, za każdym razem nową. Rusz z przyjaciółmi, najwyżej $(l)8$() osób.$(br2)Kliknij $(l)4$() zapalone świece: każdy ślad wyklucza jedną odpowiedź. W sali rady powiedz, co opróżniło to miejsce, w $(l)2$() próbach. Mogą tam mieszkać przemytnicy. Los odgadnięty pierwszy raz daje $(l)60$() solari, potem $(l)20$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rally",
+   "text": "$(l)Wielkie zjednoczenie$()$(br2)Wioska, w której wasza drużyna ma $(l)40$(), może przyjąć rolę: porozmawiajcie z wodzem.$(br2)Przyprawa daje towary, ale mniej żołnierzy. Wojna daje żołnierzy bez towarów. Zielona pustynia daje wodę, lecz mniej przyprawy w okolicy. Inne światy mają pola.$(br2)Minimalny czas roli w dniach: $(l)3$(). Progi $(l)3$(), $(l)6$() i $(l)9$() wiosek zwiększają wszystko."
   }
  ]
 }

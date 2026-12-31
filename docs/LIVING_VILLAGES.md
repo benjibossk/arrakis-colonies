@@ -228,6 +228,7 @@ No duty done, no share that day. That is the whole punishment. The share is smal
 | `dune_villages_roads.js` | the roads between them |
 | `dune_villages_others.js` | the patent, the shares, the lesson of the Sisters |
 | `dune_villages_town.js` | one real MineColonies town, Orsa on Caladan, owned by House Atreides |
+| `dune_rally_engine.js`, `dune_rally.js` | the great rally: the role of each village (section 10) |
 
 **Seats.** Halls of three sizes (village, town, capital) stand on Caladan and Giedi Prime. Our script puts the chief, the guards and the folk there when a player comes near, and brings back a chief who is missing. They appear only in chunks made after this version. The fishing hamlets of Caladan and the factories of Giedi Prime are villages too.
 
@@ -247,3 +248,22 @@ Next, in this order:
 **Proved on a throwaway dedicated server, with one test player and no game window:** a colony owned by a House is made without a player owner, our buildings are registered as its huts, citizens come, take jobs and work (fish caught, wood cut), and a restart keeps it all. A town works only while a player is close: loaded chunks alone are not enough. Average server tick: 2.6 ms with nothing, 5.7 with one player and an inactive town, 5.9 to 6.5 with one player and 14 citizens.
 
 **Not proved:** the cost with several players in the town, and how it all looks in a client.
+
+## 10. The great rally
+
+A village where a team stands at 40 or more, or which it leads, takes one role. The team asks the chief in person, on the card of the village. The counsellor shows the whole rally: which villages, which role, where goods wait.
+
+| Role | Gives each day | Costs |
+|---|---|---|
+| Spice (Arrakis) | 10 spice | 4 soldiers fewer in its company |
+| War | 4 soldiers more, rested a war day sooner | no goods |
+| Green desert (Arrakis) | 2 literjons of water, 1 mesquite sapling, the desert one stage greener within 160 blocks | 2 soldiers fewer, and a quarter less spice for each spice village within 1500 blocks |
+| Fields (other worlds) | 12 bread | 2 soldiers fewer |
+
+- **A village keeps three days of goods.** A team that is away longer loses nothing else, and is never punished for it.
+- **A role lasts three days at least.** After that the team may choose again.
+- **Several teams:** those who chose keep the choice while the village likes them as much as the others. Each team that is trusted takes its own goods.
+- **Steps** at 3, 6 and 9 villages: 10% more goods and one more soldier for each company at every step, and the server hears of it once.
+- The numbers are in `dune_rally_engine.js`, compared with the guide by `tools/test_rally.js`.
+
+Operators: `/dune_rally on`, `off`, `state`, `reset`, `day <n>`.
