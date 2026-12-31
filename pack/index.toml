@@ -25838,7 +25838,7 @@ hash = "09ef299f2cbfde74b9a29fbb0cf71409a79e630db645a7b2ed0e612797f8b622"
 
 [[files]]
 file = "kubejs/server_scripts/dune_teller_engine.js"
-hash = "1bda814c2c7a3a6acf44a828efcb347f1831ffcc8ac5126fe14a55f61e580000"
+hash = "18a919afb86ad98a54fba1d8eb7faf69e3ec280143f1f28979404ed33bbbb1db"
 
 [[files]]
 file = "kubejs/server_scripts/dune_temple.js"
