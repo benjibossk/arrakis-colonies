@@ -14274,6 +14274,7 @@
   "dune.srt.boss_offer": "Ich habe Arbeit draußen. Wähle deine Gefahr: je schlimmer, desto besser bezahlt. Verpasst du mein Carryall, gibt es ein Viertel.",
   "dune.srt.boss_out": "Du bist schon unterwegs. Bring das erst zu Ende.",
   "dune.srt.boss_full": "Alle Mannschaften sind draußen. Komm später wieder.",
+  "dune.srt.boss_nosite": "Hier gibt es keinen freien Sand zum Landen. Frag mich an einem anderen Ort noch einmal.",
   "dune.srt.boss_go.spice": "Ein kleines Feld, das keiner verzeichnet hat. Bleibt darin, füllt die Säcke, dann unter mein Carryall.",
   "dune.srt.boss_go.beacons": "Ich will das Gelände vermessen. Bleibt an jeder Bake, bis sie tönt, dann unter mein Carryall.",
   "dune.srt.boss_go.salvage": "Plünderer sitzen auf einem meiner Lager. Räumt sie weg, prüft das Lager, dann unter mein Carryall.",

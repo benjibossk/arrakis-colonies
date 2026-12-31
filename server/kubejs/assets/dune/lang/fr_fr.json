@@ -14274,6 +14274,7 @@
   "dune.srt.boss_offer": "J'ai du travail dehors. Choisis ton danger : plus c'est risqué, mieux c'est payé. Rate mon transport et tu n'auras qu'un quart.",
   "dune.srt.boss_out": "Tu as déjà une sortie en cours. Termine-la d'abord.",
   "dune.srt.boss_full": "Toutes les équipes sont dehors. Reviens plus tard.",
+  "dune.srt.boss_nosite": "Pas de sable libre où se poser par ici. Redemande-moi depuis un autre endroit.",
   "dune.srt.boss_go.spice": "Une petite nappe que personne n'a notée. Restez dedans, remplissez les sacs, puis filez sous mon transport.",
   "dune.srt.boss_go.beacons": "Je veux ce terrain relevé. Restez à chaque balise jusqu'à ce qu'elle sonne, puis filez sous mon transport.",
   "dune.srt.boss_go.salvage": "Des pillards occupent une de mes caches. Chassez-les, faites l'inventaire à la cache, puis filez sous mon transport.",
