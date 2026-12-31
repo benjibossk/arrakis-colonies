@@ -79,6 +79,11 @@ function jnClose(x, share) {
   const run = x.run, won = run.b.result == 'won'
   x.stock = battleAfter(run.b).stock
   x.last = won ? (share >= 0.5 ? 'won' : 'cut') : 'lost'
+  // the play log reads how it ended here (done, lost); the number makes each end a new one
+  x.ends = (x.ends || 0) + 1
+  const how = won ? 'done' : 'lost'
+  if (!x[how]) x[how] = {}
+  x[how][x.last == 'cut' ? 'battle|army_cut' : 'battle'] = x.ends
   if (won) x.saved = Math.max(x.saved, Math.round(share * 100))
   x.run = null
   return won ? Math.round(JN.pay * (0.5 + 0.5 * share)) : 0
