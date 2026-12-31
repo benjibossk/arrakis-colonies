@@ -351,7 +351,7 @@ function serment(p, f) {
   p.persistentData.putString('faction', f)
   p.tags.add('faction_' + f)
   noteOath(p)
-  p.give(F.don)
+  houseGive(p, F.don, 1) // dune_houses.js
   houseKit(p)
   houseBody(p.server, p)
   // Added, not replaced: what was earned before the oath is kept

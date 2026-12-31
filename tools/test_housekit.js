@@ -7,7 +7,10 @@ const EMPTY = { id: 'minecraft:air', isEmpty: () => true }
 const item = (id, n) => ({ id: id, count: n || 1, isEmpty: () => false })
 function player(house, worn) {
   const data = {}, p = { house: house, worn: Object.assign({}, worn), bag: [], tell: () => {} }
-  p.persistentData = { getBoolean: k => !!data[k], putBoolean: (k, v) => { data[k] = v } }
+  const put = (k, v) => { data[k] = v }
+  p.persistentData = { getBoolean: k => !!data[k], putBoolean: put, getString: k => data[k] || '', putString: put, remove: k => { delete data[k] } }
+  p.room = 99
+  p.inventory = { getFreeSlot: () => p.bag.length < p.room ? p.bag.length : -1 }
   p.getItemBySlot = s => { assert(['head', 'chest', 'legs', 'feet'].includes(s), s); return p.worn[s] || EMPTY }
   p.setItemSlot = (s, i) => { p.worn[s] = i }
   p.give = i => p.bag.push(i)
@@ -19,7 +22,7 @@ const ctx = {
   PlayerEvents: { loggedIn: on, respawned: on }, ServerEvents: { tick: on }
 }
 vm.createContext(ctx)
-vm.runInContext(src + '\n;globalThis.houseKit = houseKit; globalThis.KITS = HOUSE_KITS', ctx)
+vm.runInContext(src + '\n;globalThis.houseKit = houseKit; globalThis.houseOwed = houseOwed; globalThis.KITS = HOUSE_KITS', ctx)
 
 const all = p => p.bag.concat(Object.values(p.worn)).map(i => i.id).sort()
 const kit = house => Array.from(ctx.KITS[house]).map(k => k[0]).sort()
@@ -40,7 +43,29 @@ assert(dressed.bag.some(i => i.id == 'dunemm:stillsuit_chestplate'), 'a piece wa
 Object.keys(ctx.KITS).filter(h => h != 'fremen').forEach(h => {
   const p = player(h)
   ctx.houseKit(p)
-  assert.deepStrictEqual(Object.keys(p.worn), [], h)
+  // one piece of the House's dress, worn at once; never the armour
+  assert.deepStrictEqual(Object.keys(p.worn), ['head'], h)
+  assert.strictEqual(p.worn.head.id, 'dune:' + h + '_helmet')
   assert.deepStrictEqual(all(p), kit(h))
+  assert(!kit(h).some(id => /_(chestplate|leggings|boots)$/.test(id)), h + ': an armour')
+  const hat = player(h, { head: item('minecraft:iron_helmet') })
+  ctx.houseKit(hat)
+  assert.strictEqual(hat.worn.head.id, 'minecraft:iron_helmet', 'the worn piece was replaced')
+  assert(hat.bag.some(i => i.id == 'dune:' + h + '_helmet'), 'the helmet was lost')
 })
+
+// a full bag: the rest is kept, and comes once, as room is made
+const full = player('smugglers')
+full.room = 1
+ctx.houseKit(full)
+assert.deepStrictEqual(full.bag.map(i => i.id), ['dune:solari'])
+ctx.houseOwed(full)
+assert.strictEqual(full.bag.length, 1, 'given without room')
+full.room = 2
+ctx.houseOwed(full)
+assert.strictEqual(full.bag.length, 2)
+full.room = 9
+for (let i = 0; i < 3; i++) { ctx.houseOwed(full); ctx.houseKit(full) }
+assert.deepStrictEqual(all(full), kit('smugglers'))
+assert.strictEqual(full.bag.find(i => i.id == 'dunemm:spice').count, 8, 'the number was lost')
 console.log('house kit: ok')
