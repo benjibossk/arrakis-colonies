@@ -21,6 +21,11 @@
    "type": "patchouli:text",
    "anchor": "sietchfood",
    "text": "$(l)Den Sietch ernähren$()$(br2)Packe Brot oder Ofenkartoffeln mit der Adresse $(l)sietch$() ein, dazu einen Baumdünger für 8 Rationen. Gib das Paket dem $(l)Naib$(). Das Wasser kommt aus der Zisterne des Stammes: Halte sie gefüllt.$(br2)Der Stamm isst 16 Rationen am Tag. Nach 3, 7 und 14 satten Tagen dankt der Naib allen, die genug geschickt haben."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "lostsietch",
+   "text": "$(l)Der verlorene Sietch$()$(br2)Auf Arrakis kennt dein Berater stumme Sietche unter dem Sand, jedes Mal einen neuen. Brich mit Freunden auf, höchstens $(l)8$().$(br2)Klicke die $(l)4$() brennenden Kerzen an: Jede Spur schließt eine Antwort aus. Sage in der Ratshalle, was den Ort geleert hat, in $(l)2$() Versuchen. Vielleicht leben dort Schmuggler. Ein erstmals erkanntes Schicksal zahlt $(l)60$() Solari, dann $(l)20$()."
   }
  ]
 }

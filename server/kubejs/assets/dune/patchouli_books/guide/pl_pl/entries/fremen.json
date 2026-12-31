@@ -21,6 +21,11 @@
    "type": "patchouli:text",
    "anchor": "sietchfood",
    "text": "$(l)Wyżywić sicz$()$(br2)Zapakuj chleb lub pieczone ziemniaki z adresem $(l)sietch$() i jeden nawóz do drzew na 8 racji. Oddaj paczkę $(l)naibowi$(). Wodę daje cysterna plemienia: dbaj, by była pełna.$(br2)Plemię zjada 16 racji dziennie. Po 3, 7 i 14 sytych dniach naib dziękuje tym, którzy wysłali dość."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "lostsietch",
+   "text": "$(l)Zaginiona sicz$()$(br2)Na Arrakis twój doradca zna milczące sicze pod piaskiem, za każdym razem nową. Rusz z przyjaciółmi, najwyżej $(l)8$() osób.$(br2)Kliknij $(l)4$() zapalone świece: każdy ślad wyklucza jedną odpowiedź. W sali rady powiedz, co opróżniło to miejsce, w $(l)2$() próbach. Mogą tam mieszkać przemytnicy. Los odgadnięty pierwszy raz daje $(l)60$() solari, potem $(l)20$()."
   }
  ]
 }

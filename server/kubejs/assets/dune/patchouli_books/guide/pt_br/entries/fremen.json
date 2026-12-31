@@ -21,6 +21,11 @@
    "type": "patchouli:text",
    "anchor": "sietchfood",
    "text": "$(l)Alimentar o sietch$()$(br2)Embale pão ou batatas assadas com o endereço $(l)sietch$(), e um fertilizante de árvore para cada 8 rações. Dê o pacote ao $(l)naib$(). A água vem da cisterna da tribo: mantenha-a cheia.$(br2)A tribo come 16 rações por dia. Depois de 3, 7 e 14 dias alimentada, o naib agradece a quem enviou o bastante."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "lostsietch",
+   "text": "$(l)O sietch perdido$()$(br2)Em Arrakis, seu conselheiro conhece sietches mudos sob a areia, um novo a cada vez. Parta com seus amigos, no máximo $(l)8$().$(br2)Clique nas $(l)4$() velas acesas: cada vestígio descarta uma resposta. Na sala do conselho, diga o que esvaziou o lugar, em $(l)2$() tentativas. Talvez haja contrabandistas. Um destino achado pela primeira vez paga $(l)60$() solari, depois $(l)20$()."
   }
  ]
 }

@@ -172,6 +172,19 @@ pieces(g)
 rules(g)
 deduction(g, 3000)
 walked(g, 3000)
+{
+  // the page of the guide says these numbers, in every language (tools/lostsietch_guide.py)
+  const books = path.join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide'), L = g.LSI
+  const team = Number(fs.readFileSync(path.join(DIR, 'dune_lostsietch.js'), 'utf8').match(/lsiRunOf\(st, q\)\)\)\.slice\(0, (\d+)\)/)[1])
+  let tries = 1
+  for (const st = {}; g.lsiAnswer(st, { fate: 'dry' }, 'raid') == 'wrong';) tries++
+  const nums = [team, L.drawn, tries, L.pay, L.again].sort((x, y) => x - y).join(), langs = fs.readdirSync(books).filter(l => /^[a-z]{2}_[a-z]{2}$/.test(l))
+  assert.strictEqual(langs.length, 11)
+  langs.forEach(l => {
+    const page = JSON.parse(fs.readFileSync(path.join(books, l, 'entries/fremen.json'), 'utf8')).pages.find(p => p.anchor == 'lostsietch')
+    assert.strictEqual(page.text.match(/\$\(l\)\d+/g).map(x => +x.slice(4)).sort((x, y) => x - y).join(), nums, l)
+  })
+}
 
 // ---------- the tests catch what they are for ----------
 const E = 'dune_lostsietch_engine.js', P = 'dune_lostsietch_pieces.js'

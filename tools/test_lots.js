@@ -6,9 +6,9 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts'), read = f =>
 const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
-const OPEN = ('blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
+const OPEN = ('lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
   'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke').split(' ')
-const WAVES = { 2: 'createlife buriedrig smugbase scarab spicerun prisoner', 3: 'lostsietch salusa',
+const WAVES = { 2: 'createlife buriedrig smugbase scarab spicerun prisoner', 3: 'salusa',
   4: 'industry network ixian giedi', 5: 'dfive evening rakis lands' }
 // switches that are not a lot: the trial mode of an operator
 const NOT_LOTS = { dune_guerrilla_test: 'trial', dune_campaign_test: 'trial', dune_crus_test: 'trial', dune_tactics_test: 'trial', dune_lne_test: 'trial' }
@@ -145,7 +145,7 @@ function game(R, eng) {
   // an operator closes a lot that was not open yet
   w = world({}, FULL, eng); assert.deepStrictEqual(w.op('close', 'sea'), ['sea: closed']); w.op('close', 'dfive'); w.op('open', '2')
   assert.deepStrictEqual(w.opened(), ['front'].concat(WAVES[2].split(' '))); w.minutes(600); assert.strictEqual(w.said('sea'), false)
-  assert(w.op('', '').some(l => /sea: closed by an operator/.test(l)) && w.op('', '').some(l => /lostsietch: closed {2}/.test(l)))
+  assert(w.op('', '').some(l => /sea: closed by an operator/.test(l)) && w.op('', '').some(l => /salusa: closed {2}/.test(l)))
   w.op('auto', 'sea'); assert(w.op('', '').some(l => /sea: waits/.test(l))); w.minutes(30); assert.strictEqual(w.said('sea'), true, 'given back')
   w.op('close', '2'); assert.deepStrictEqual(WAVES[2].split(' ').filter(id => w.said(id)), [])
   assert.deepStrictEqual(w.op('open', 'nothing'), ['No such lot or wave: nothing']); assert(!w.root.guard({ hasPermission: n => n < 2 }))
