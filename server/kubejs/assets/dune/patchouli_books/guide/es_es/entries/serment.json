@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "blade_guards",
    "text": "$(li)Guardia del tejado: agáchate justo antes del impacto.$(li)Guardia del talón: salta en el momento del impacto.$(li)Guardia lenta: quédate agachado un segundo y deja que llegue.$(li)Guardia de corte: golpea justo antes de su golpe.$(li)Guardia quieta: ni un paso ni un golpe durante un segundo.$(li)Guardia de medida: retrocede en el momento del impacto."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "salusa",
+   "text": "$(l)La prueba de Salusa Secundus$()$(br2)La puerta está en la vieja prisión Corrino, en Salusa Secundus. Un convicto vende el camino. Ve solo o con amigos, $(l)8$() como mucho: sin escudo, arma de fuego ni comida.$(br2)Recorre $(l)6$() etapas, eligiendo ruta cada vez, y luego un guardián. Quien cae despierta en la puerta con todo.$(br2)Ganas $(l)40$() solaris, $(l)60$() más por cada guardián nuevo y una pieza de uniforme."
   }
  ]
 }

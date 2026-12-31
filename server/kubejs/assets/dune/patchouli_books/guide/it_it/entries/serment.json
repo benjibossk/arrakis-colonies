@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "blade_guards",
    "text": "$(li)Guardia del tetto: abbassati appena prima dell'impatto.$(li)Guardia del tallone: salta nel momento dell'impatto.$(li)Guardia lenta: resta abbassato un secondo e lascialo venire.$(li)Guardia di taglio: colpisci appena prima del suo colpo.$(li)Guardia immobile: né un passo né un colpo per un secondo.$(li)Guardia di misura: arretra nel momento dell'impatto."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "salusa",
+   "text": "$(l)La prova di Salusa Secundus$()$(br2)La porta è nella vecchia prigione Corrino, su Salusa Secundus. Un forzato vende la strada. Vieni da solo o con amici, al massimo $(l)8$(): niente scudo, armi da fuoco o cibo.$(br2)Percorri $(l)6$() tappe, scegliendo ogni volta la via, poi un guardiano. Chi cade si risveglia alla porta con tutto.$(br2)Vinci $(l)40$() solari, altri $(l)60$() per ogni nuovo guardiano e un pezzo di uniforme."
   }
  ]
 }

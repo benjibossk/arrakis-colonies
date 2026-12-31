@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "blade_guards",
    "text": "$(li)Dachdeckung: ducke dich kurz vor dem Treffer.$(li)Fersendeckung: springe, wenn der Hieb trifft.$(li)Langsame Deckung: bleib eine Sekunde geduckt und lass ihn kommen.$(li)Schnittdeckung: schlag kurz vor dem Hieb des Gegners.$(li)Stille Deckung: eine Sekunde weder gehen noch schlagen.$(li)Maßdeckung: weiche zurück, wenn der Hieb trifft."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "salusa",
+   "text": "$(l)Die Prüfung von Salusa Secundus$()$(br2)Das Tor steht im alten Corrino-Gefängnis auf Salusa Secundus. Ein Sträfling verkauft den Weg. Komm allein oder mit Freunden, höchstens $(l)8$(): kein Schild, keine Schusswaffe, kein Essen.$(br2)Geh $(l)6$() Etappen, wähle jedes Mal den Weg, dann wartet ein Wächter. Wer fällt, erwacht mit allem am Tor.$(br2)Lohn: $(l)40$() Solari, dazu $(l)60$() je neuem Wächter und ein Uniformteil."
   }
  ]
 }

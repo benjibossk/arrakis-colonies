@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "blade_guards",
    "text": "$(li)Garde du toit : accroupissez-vous juste avant l'impact.$(li)Garde du talon : sautez au moment de l'impact.$(li)Garde lente : restez accroupi une seconde et laissez venir.$(li)Garde de taille : frappez juste avant son coup.$(li)Garde immobile : ni pas ni coup pendant une seconde.$(li)Garde de mesure : reculez au moment de l'impact."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "salusa",
+   "text": "$(l)L'épreuve de Salusa Secundus$()$(br2)La porte est dans la vieille prison Corrino, sur Salusa Secundus. Un forçat y vend le chemin. Venez seul ou entre amis, $(l)8$() au plus : ni bouclier, ni arme à feu, ni nourriture.$(br2)Passez $(l)6$() étapes, une route à choisir à chaque fois, puis un gardien. Qui tombe se réveille à la porte avec ses affaires.$(br2)Gain : $(l)40$() solaris, plus $(l)60$() par nouveau gardien, et une pièce d'uniforme."
   }
  ]
 }

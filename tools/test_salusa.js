@@ -196,6 +196,16 @@ function game(defect) {
   g.slsGo(s, p); assert(run() && run().n == 2 && told(friend, 'salusa.begin'), 'the friend at the gate is left out')
   g.slsGo(s, friend); assert.strictEqual(state().runs.length, 1)
   const third = player(w, 'p2', 60.5, 0.5); fit(third); g.slsGo(s, third); assert(told(third, 'salusa.no.busy'))
+  // nobody on the road: held for ten minutes, then it gives way to the next one at the gate
+  {
+    const kept = w.players.slice(), had = JSON.stringify(state()), aged = n => { const st = state(); st.runs[0].at -= n; s.persistentData.putString('dune_salusa', JSON.stringify(st)) }
+    aged(700000); third.told = []; g.slsGo(s, third); assert(told(third, 'salusa.no.busy'), 'a run is taken from those who walk it')
+    w.players.splice(0, w.players.length, third)
+    s.persistentData.putString('dune_salusa', had); third.told = []; g.slsGo(s, third); assert(told(third, 'salusa.no.busy'), 'no time to come back')
+    aged(700000); third.told = []; g.slsGo(s, third)
+    assert(state().runs.length == 1 && run().m.join() == 'id-p2' && told(third, 'salusa.begin'), 'an empty road shuts the gate')
+    w.players.splice(0, w.players.length, ...kept); s.persistentData.putString('dune_salusa', had)
+  }
   w.players.pop()
   g.slsLeave(s, friend); assert.strictEqual(run().m.length, 1)
   g.slsReset(s, p); assert(!run()); clean('reset')
@@ -472,6 +482,8 @@ const DEFECTS = [
   ['the way round is free', G, "if (leg.came.indexOf(slsId(at)) < 0) slsOnce", "if (false) slsOnce"],
   ['blocks over what stands', G, "if (CRS_AIR.indexOf(opsBlockId(s, run.dim, x, y, z)) < 0) return", "if (false) return"],
   ['pieces never taken back', G, "if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4])", "if (false)"],
+  ['an empty road shuts the gate', G, "Date.now() - run.at > SLS_HOLD &&", "false &&"],
+  ['a run is taken from its walkers', G, " && !slsHere(s, run).length).forEach", ").forEach"],
   ['paid for ever', G, "if (book.runs <= SLS.counted) pay", "if (true) pay"],
   ['a test pays', G, "if (!run.test) {", "if (true) {"],
   // (two guards hold this one: the sweep and the refusal at the door)
@@ -504,4 +516,14 @@ DEFECTS.forEach(d => {
   }
   assert.fail('not seen: ' + what)
 })
+{
+  // the page of the guide says these numbers, in every language (tools/salusa_guide.py)
+  const fs = require('fs'), books = path.join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide'), L = g.SLS
+  const nums = [8, L.legs, L.pay, L.mark].sort((x, y) => x - y).join(), langs = fs.readdirSync(books).filter(l => /^[a-z]{2}_[a-z]{2}$/.test(l))
+  assert.strictEqual(langs.length, 11)
+  langs.forEach(l => {
+    const page = JSON.parse(fs.readFileSync(path.join(books, l, 'entries/serment.json'), 'utf8')).pages.find(p => p.anchor == 'salusa')
+    assert.strictEqual(page.text.match(/\$\(l\)\d+/g).map(x => +x.slice(4)).sort((x, y) => x - y).join(), nums, l)
+  })
+}
 console.log(`test_salusa: 12 legs and 3 guardians finished by the rules and on a false server, pieces crossable, ${seenAll} defects put back and all seen`)

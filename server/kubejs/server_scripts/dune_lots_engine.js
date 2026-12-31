@@ -72,7 +72,7 @@ const LOTS = [
   { id: 'trophies', cmd: 'dune_trophies', wave: 0, open: true, when: { colony: 1, mission: 4 }, says: 'house', key: 'dune_trophies_on', t: 'b' },
   { id: 'siege', cmd: 'dune_siege', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },
   { id: 'provoke', cmd: 'dune_provoke', wave: 0, open: true, when: { colony: 1, mission: 6 }, need: 'siege', says: 'war', key: 'dune_provoke_on', t: 'b' },
-  { id: 'salusa', cmd: 'dune_salusa', wave: 3, open: false, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_salusa', f: 'open' },
+  { id: 'salusa', cmd: 'dune_salusa', wave: 0, open: true, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_salusa', f: 'open' },
   // wave 4: the industries and the works of other worlds
   { id: 'industry', cmd: 'dune_industry', wave: 4, open: false, when: { colony: 1, mission: 4 }, says: 'colony', doc: 'dune_industry', f: 'open' },
   { id: 'freight', cmd: 'dune_freight', wave: 0, open: true, when: { travel: 1, mission: 4 }, says: 'space', doc: 'dune_freight', f: 'open' },

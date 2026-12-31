@@ -1,11 +1,12 @@
 // The trial of Salusa Secundus (addition 9), in the game: the gate, the roads, the legs and the three guardians.
 // Rules in dune_salusa_engine.js, pieces in dune_salusa_pieces.js (tools/place_salusa_trial.py).
-// Saved in persistentData 'dune_salusa' { open, runs, p, trash, num }. Closed until an operator writes /dune_salusa on.
+// Saved in persistentData 'dune_salusa' { open, runs, p, trash, num }. Opened by the register of the lots (dune_lots_engine.js).
 // One piece stands at a time, put in the air only, noted and taken back. Nothing is ever taken from a walker's bag.
 
 const SLS_SESSION = 'sls' + Math.floor(Math.random() * 1e9)
 const SLS_DIM = 'dune:salusa_secundus'
 const SLS_AWAY = 86400000          // a run nobody has come back to for a day is given up
+const SLS_HOLD = 600000           // ten minutes without anybody on the road: it gives way to whoever asks at the gate
 // name (language key), body, look
 const SLS_FOES = {
   hunter: { look: 'corrino/forester', hp: 24, hit: 4 },
@@ -254,7 +255,8 @@ function slsGo(s, p) {
   if (slsRunOf(st, p)) { slsCard(s, p); return }
   if (!st.open) { slsNo(p, 'closed'); return }
   if (!slsAtGate(p)) { slsNo(p, 'gate'); return }
-  if (st.runs.length) { slsNo(p, 'busy'); return }
+  st.runs.filter(run => Date.now() - run.at > SLS_HOLD && !slsHere(s, run).length).forEach(run => slsStop(s, st, run))
+  if (st.runs.length) { slsSave(s, st); slsNo(p, 'busy'); return }
   let next = slsNext(st, id), shut = slsGateShut(p, next.law)
   slsSave(s, st)
   if (shut) { slsNo(p, shut); return }
