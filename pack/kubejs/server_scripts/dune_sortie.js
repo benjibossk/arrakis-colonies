@@ -366,7 +366,7 @@ ItemEvents.entityInteracted(e => {
   if (!e.target.tags.contains('dune_npc_smuggler_boss') || e.target.tags.contains('dune_smb_chief') || !srtOpen(e.server)) return
   let p = e.player, s = e.server
   // after the words of the chief and the buttons of the contracts
-  s.scheduleInTicks(3, () => dvTellraw(s, p, [dvButton('srt.ask', 'gold', '/dune_sortie board')]))
+  s.scheduleInTicks(2, () => dvTellraw(s, p, [dvButton('srt.ask', 'gold', '/dune_sortie board')]))
 })
 
 ServerEvents.commandRegistry(e => {

@@ -25218,7 +25218,7 @@ hash = "ad2caab9e8986462c452f4453543b890b70931b24dcd5dbab4c2fcdc6aadc7fb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sortie.js"
-hash = "7e0e545b97845d152189b10b08d2e534aadc5ff1882816447532c8a6fee1e5d7"
+hash = "820e87537ef45257ca83a74c09ff6e4579230818856056d56c37846bbef53841"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sortie_engine.js"
@@ -25582,7 +25582,7 @@ hash = "f426b1eed6b221de1f72ac28c6d003e19168646b186a6fad29cf2202b4d38d92"
 
 [[files]]
 file = "kubejs/server_scripts/dune_warmap.js"
-hash = "462228868f24d50d11a57c4462aca3fa0874c11ae907877c851a57d5440bd3bf"
+hash = "4ddcb7cb759232d91cc66b0191a296afdaa776a457b11e14408a22e9047d82e4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_warmap_engine.js"
