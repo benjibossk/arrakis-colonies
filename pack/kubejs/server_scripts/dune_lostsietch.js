@@ -1,6 +1,6 @@
 // The lost sietches in the game: the way there, the building in slices, the traces, the answer, the taking back.
 // Rules in dune_lostsietch_engine.js, blocks in dune_lostsietch_pieces.js (tools/place_lostsietch.py).
-// Saved in persistentData 'dune_lsi' { open, runs, p, num }. Closed until an operator writes /dune_lostsietch on.
+// Saved in persistentData 'dune_lsi' { open, runs, p, num }. Opened by the register of the lots (dune_lots_engine.js).
 // A place is put in the air only and taken back block by block; only the site and the number put are saved, the
 // list of blocks comes again from the seed.
 

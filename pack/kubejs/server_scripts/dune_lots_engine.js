@@ -67,7 +67,7 @@ const LOTS = [
   { id: 'ranks', cmd: 'dune_ranks', wave: 0, open: true, when: { oath: 1, mission: 2 }, says: 'house', key: 'rnk_on', t: 's' },
   { id: 'blade', cmd: 'dune_blade', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'house', doc: 'dune_blade', f: 'open' },
   { id: 'heirloom', cmd: 'dune_heirloom', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'house', key: 'hlm_on', t: 'b' },
-  { id: 'lostsietch', cmd: 'dune_lostsietch', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'desert', doc: 'dune_lsi', f: 'open' },
+  { id: 'lostsietch', cmd: 'dune_lostsietch', wave: 0, open: true, when: { oath: 1, mission: 4 }, says: 'desert', doc: 'dune_lsi', f: 'open' },
   { id: 'banner', cmd: 'dune_banner', wave: 0, open: true, when: { oath: 1, mission: 4 }, says: 'war', key: 'dune_banner_on', t: 'b' },
   { id: 'trophies', cmd: 'dune_trophies', wave: 0, open: true, when: { colony: 1, mission: 4 }, says: 'house', key: 'dune_trophies_on', t: 'b' },
   { id: 'siege', cmd: 'dune_siege', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },

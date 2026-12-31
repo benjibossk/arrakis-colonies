@@ -21,6 +21,11 @@
    "type": "patchouli:text",
    "anchor": "sietchfood",
    "text": "$(l)Nourrir le sietch$()$(br2)Emballez du pain ou des pommes de terre cuites à l'adresse $(l)sietch$(), et un engrais pour arbres pour 8 rations. Donnez le colis au $(l)naib$(). L'eau vient de la citerne de la tribu : gardez-la remplie.$(br2)La tribu mange 16 rations par jour. Après 3, 7 et 14 jours nourris, le naib remercie ceux qui ont assez envoyé."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "lostsietch",
+   "text": "$(l)Le sietch perdu$()$(br2)Sur Arrakis, votre conseiller connaît des sietchs muets sous le sable, un nouveau à chaque fois. Partez avec vos amis, $(l)8$() au plus.$(br2)Cliquez les $(l)4$() bougies allumées : chaque trace écarte une réponse. Dans la salle du conseil, dites ce qui a vidé le lieu, en $(l)2$() essais. Des contrebandiers y vivent peut-être. Un sort trouvé la première fois paie $(l)60$() solaris, puis $(l)20$()."
   }
  ]
 }
