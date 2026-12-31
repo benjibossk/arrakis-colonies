@@ -18,6 +18,11 @@
    "type": "patchouli:text",
    "anchor": "supports",
    "text": "$(l)Supporti in battaglia$()$(br2)Consegna mortai, acqua purificata, fumogeni o razzi al $(l)quartiermastro$() del deposito: conserva fino a $(l)4$() supporti per tipo, per tutti.$(br2)In battaglia, segna un punto con il $(l)bastone del comando$() e scegli il supporto nella finestra, entro $(l)200$() blocchi dal deposito, uno ogni $(l)10$() secondi.$(br2)Il mortaio ferisce anche i tuoi uomini."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)Lo stendardo in campo$()$(br2)Pianta l'asta della tua Casata nella tua colonia: un $(l)portastendardo$() verrà ai suoi piedi. Alza con lui lo stendardo e parti tenendolo in mano.$(br2)Le tue imprese attirano un'imboscata. Vincila per salire di grado, fino a $(l)5$(), e avere una taglia più alta. I compagni entro $(l)64$() blocchi partecipano.$(br2)Torna per essere pagato. Se cadi da solo, perdi solo la taglia."
   }
  ]
 }

@@ -1,7 +1,7 @@
 // The banner carried into the field, in the game (rules: dune_standard_engine.js). A standard-bearer keeps the foot of the
 // House's flagpole planted in a colony. Raised there, the banner counts what the House owes its carrier while the
 // standard is held in a hand; each grade brings an ambush. The bounty is paid at the foot of the flagpole, nowhere else.
-// Closed until an operator types /dune_banner on. Called by addRep (dune_factions.js).
+// A lot of dune_lots_engine.js: it opens by itself. Called by addRep (dune_factions.js).
 const BnrBox = Java.loadClass('net.minecraft.world.phys.AABB')
 const BNR_LOOKS = { atreides: 'atreidesofficer', harkonnen: 'harkonnenofficer', corrino: 'sardaukarbashar', fremen: 'fremennaib', smugglers: 'smugglercontact', bene_gesserit: 'sistera' }
 // foes: team -> { tag, until, come, down }
@@ -89,12 +89,25 @@ function bnrAmbush(s, id, run, p) {
   } finally { bnrMem.summoning = false }
   let come = bnrAll(s, tag).length
   if (!come) return false
-  bnrMem.foes[id] = { tag: tag, until: bnrSecond(s) + BNR.life, come: come, down: 0 }
+  bnrMem.foes[id] = { tag: tag, dim: dim, until: bnrSecond(s) + BNR.life, come: come, down: 0 }
   mates.forEach(q => {
     q.tell(TR('bnr.ambush', String(come), TR('faction.' + foe), direction(at[0] - q.x, at[1] - q.z)).color('red'))   // dune_camps.js
     soundAt(q.level, q.x, q.y, q.z, 'minecraft:event.raid.horn', 'hostile', 1, 1)   // main.js
   })
   return true
+}
+// Every second, from dune_field.js, which takes the tag back. true: men of an ambush are in the world, and they aim at those near them
+function bnrHunted(s) {
+  let left = false
+  Object.keys(bnrMem.foes).forEach(id => {
+    let f = bnrMem.foes[id], level = s.getLevel(f.dim), men = []
+    if (level) level.getEntities().forEach(en => { if (en.isAlive() == true && en.getTags().contains(f.tag) == true) men.push(en) })
+    if (!men.length) return
+    left = true
+    joueurs(s).filter(p => p.isAlive() == true && !p.isCreative() && !p.isSpectator() && String(p.level.dimension) == f.dim &&
+      men.some(en => Math.hypot(p.x - en.x, p.z - en.z) <= BNR.near)).forEach(p => fieldFighters(p))
+  })
+  return left
 }
 // One that comes back with its ground was left behind by a restart
 Object.keys(FRONT_FOES).reduce((l, h) => l.concat(FRONT_FOES[h]), []).filter((t, i, l) => l.indexOf(t) == i).forEach(type => {
@@ -162,12 +175,16 @@ function bnrMarkOf(en) {
   en.getTags().forEach(t => { if (String(t).indexOf('bnr_at_') == 0) out = String(t) })
   return out
 }
+// Beside the flagpole, on its own level first, then up to two blocks higher or lower: a dune is seldom flat
 function bnrSpot(level, m) {
-  let x = Math.floor(m.x), y = Math.floor(m.y), z = Math.floor(m.z)
-  let free = d => ['minecraft:air', 'minecraft:cave_air'].indexOf(String(level.getBlock(d[0], y, d[1]).id)) >= 0 && String(level.getBlock(d[0], y + 1, d[1]).id) == 'minecraft:air' &&
-    String(level.getBlock(d[0], y - 1, d[1]).id) != 'minecraft:air'
-  let spot = Array.from([[1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]).map(d => [x + d[0], z + d[1]]).filter(free)[0]
-  return spot ? [spot[0], y, spot[1]] : null
+  let x = Math.floor(m.x), z = Math.floor(m.z), air = (a, b, c) => ['minecraft:air', 'minecraft:cave_air'].indexOf(String(level.getBlock(a, b, c).id)) >= 0
+  let spots = Array.from([[1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [-2, 0], [0, 2], [0, -2]])
+  for (let dy of [0, 1, -1, 2, -2]) {
+    let y = Math.floor(m.y) + dy
+    let spot = spots.filter(d => air(x + d[0], y, z + d[1]) && air(x + d[0], y + 1, z + d[1]) && !air(x + d[0], y - 1, z + d[1]))[0]
+    if (spot) return [x + spot[0], y, z + spot[1]]
+  }
+  return null
 }
 function bnrWake(s, level, m, house) {
   let spot = bnrSpot(level, m)

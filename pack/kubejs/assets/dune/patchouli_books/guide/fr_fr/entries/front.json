@@ -18,6 +18,11 @@
    "type": "patchouli:text",
    "anchor": "supports",
    "text": "$(l)Appuis en bataille$()$(br2)Donnez mortiers, eau purifiée, fumigènes ou fusées au $(l)quartier-maître$() du dépôt : il garde jusqu'à $(l)4$() appuis de chaque sorte, pour tous.$(br2)En bataille, marquez un lieu avec le $(l)bâton de commandement$() et choisissez l'appui dans sa fenêtre, à $(l)200$() blocs du dépôt au plus, un toutes les $(l)10$() secondes.$(br2)Le mortier blesse aussi vos hommes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)La bannière portée$()$(br2)Plantez le grand mât de votre Maison dans votre colonie : un $(l)porte-étendard$() vient à son pied. Levez la bannière avec lui, puis partez l'étendard en main.$(br2)Vos exploits attirent une embuscade. Battez-la pour gagner un grade, jusqu'à $(l)5$(), et une prime plus forte. Vos compagnons à moins de $(l)64$() blocs y participent.$(br2)Revenez pour être payé. Si vous tombez seul, seule la prime est perdue."
   }
  ]
 }

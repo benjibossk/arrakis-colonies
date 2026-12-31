@@ -18,6 +18,11 @@
    "type": "patchouli:text",
    "anchor": "supports",
    "text": "$(l)Supports in battle$()$(br2)Give field mortars, purified water, smoke or flares to the $(l)quartermaster$() of the depot: he keeps up to $(l)4$() supports of each kind, for everyone.$(br2)In battle, mark a place with the $(l)command baton$() and choose the support in its window, within $(l)200$() blocks of the depot, one every $(l)10$() seconds.$(br2)Mortar shells hurt your own men too."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)The banner in the field$()$(br2)Plant your House's flagpole in your colony: a $(l)standard-bearer$() comes to its foot. Raise the banner with them, then leave with the war standard in your hand.$(br2)Deeds for your House call an ambush. Beat it to win a grade, up to $(l)5$(), and a higher bounty. Companions within $(l)64$() blocks share the work.$(br2)Come back to be paid. If you fall alone, only the bounty is lost."
   }
  ]
 }

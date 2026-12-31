@@ -18,6 +18,11 @@
    "type": "patchouli:text",
    "anchor": "supports",
    "text": "$(l)Unterstützung im Kampf$()$(br2)Gebt Mörser, gereinigtes Wasser, Rauch oder Leuchtraketen dem $(l)Quartiermeister$() am Depot: Er hält je Art bis zu $(l)4$() bereit, für alle.$(br2)Markiert im Kampf mit dem $(l)Kommandostab$() einen Ort und wählt die Hilfe im Fenster, höchstens $(l)200$() Blöcke vom Depot, eine alle $(l)10$() Sekunden.$(br2)Mörser treffen auch eigene Männer."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)Das Banner im Feld$()$(br2)Pflanzt den Fahnenmast eures Hauses in eurer Kolonie auf: Ein $(l)Bannerträger$() kommt. Hisst bei ihm das Banner und zieht mit der Kriegsstandarte in der Hand los.$(br2)Taten für euer Haus locken einen Hinterhalt an. Schlagt ihn für einen Rang, bis zu $(l)5$(), und mehr Prämie. Gefährten im Umkreis von $(l)64$() Blöcken zählen mit.$(br2)Kehrt zurück für den Lohn. Wer allein fällt, verliert nur die Prämie."
   }
  ]
 }
