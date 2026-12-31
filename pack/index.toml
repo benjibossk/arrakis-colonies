@@ -522,7 +522,7 @@ hash = "f5cb99f49fc49c56ecf98694a2325b87f1febe31896f2bd02250cfd358f95dde"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "3132e5b9d84ad4319cf9bcb2658706386ac6ef7b35a7a3dab4b41e7ab9e55fb1"
+hash = "328ccc9a28158b9568699ce510ac1830a2d0ae0994f854062b2aea0475926da0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
@@ -534,7 +534,7 @@ hash = "cf0862d524009bd2f9063df825093c28a674844182baccc87f33ad211035ab73"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "89d44f7290e47b96be4c0e7137faf584904103aed764cfd123a889ba92780c4b"
+hash = "011e3a03b0ea74d8f438fd5114e164128611df1e7a2ac873f49ab823039e3c21"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
@@ -546,7 +546,7 @@ hash = "20cc88ff9e969be46ea3d7f9640875e74325e753f9c39c70e82170e66cd579a8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "8fd99aa53c701c9bc555d1e8ef49d01c62c4c1011a33da526dfc2b1c222bc15b"
+hash = "cb27f0ccbe36cbcd2d6e7c2dfe56dfe7218344e754e80a39ad5a4b920fed145d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
@@ -24778,7 +24778,7 @@ hash = "85efc98c61117daa0af979398bb9f452d2a4506607a678e8b6608e445f865308"
 
 [[files]]
 file = "kubejs/server_scripts/dune_freight.js"
-hash = "f2a397aa2d2ec4fb349cea94be6e7407b1066dc1a1b3304c2cc1670540f8148f"
+hash = "d8f42144289e57065c1537dc1f95ef95bc02261e06efeead5a7d5a1bf32f39d9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_freight_engine.js"
