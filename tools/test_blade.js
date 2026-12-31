@@ -352,6 +352,14 @@ function game(defect) {
   api.ctx.HERE = false; p.x = 200; step(40); p.x = 0.5
   assert(!bodies('dune_blade_master').length && !bodies('dune_blade_pupil').length, 'bodies left behind')
   api.ctx.HERE = true; step(40); assert(bodies('dune_blade_pupil').length == 1 && bodies('dune_blade_master').length == 1)
+  // he may stand outside the walls: beside him one is still with him, and he always comes back to the same place
+  const stood = bodies('dune_blade_master')[0], home = [stood.x, stood.z], from = p.x
+  api.ctx.HERE = false; p.x = stood.x + 2; delete book().found.vey; sent.length = 0
+  g.bladeFind(s, p); assert(book().found.vey && !told('blade.no.nobody'), 'nobody beside the master')
+  vm.runInContext("bladeBodyDrop('m:vey')", api.ctx); p.x = stood.x + 6; step(40)
+  assert(bodies('dune_blade_master').length == 1 && bodies('dune_blade_master')[0].x == home[0] && bodies('dune_blade_master')[0].z == home[1], 'the master walked away from his house')
+  p.x = stood.x + 9; sent.length = 0; g.bladeFind(s, p); assert(told('blade.no.nobody'), 'a master heard from too far')
+  p.x = from; api.ctx.HERE = true; step(40)
   g.duelSweep(s); assert(bodies('dune_blade_pupil').length == 1, 'the pupil was swept')
   g.bladeSwitch(s, p, false); step(40); assert(!bodies('dune_blade_master').length && !bodies('dune_blade_pupil').length, 'bodies while closed')
   g.bladeSwitch(s, p, true)
@@ -397,6 +405,8 @@ const DEFECTS = [
   ['no announced move', engine, 'bladeTurn = () => []'],
   ['no master in the house', 'bladeMasterStand = () => {}'],
   ['bodies never taken back', 'bladeBodySeen = () => true'],
+  ['nobody beside a master outside the walls', 'bladeBeside = () => false'],
+  ['a master heard from anywhere', 'bladeBeside = () => true'],
   ['a squad guard that never rests', 'bladeSquadGuard = (function (old) { return (e, v, foe) => { Object.keys(bladeSquads).forEach(k => bladeSquads[k].rest = {}); return old(e, v, foe) } })(bladeSquadGuard)'],
   ['the pupil teaches from anywhere', 'frontFar = () => 0'],
   ['a pupil swept away', 'bladeStrayBody = en => en.getTags().contains("dune_blade_body") == true']

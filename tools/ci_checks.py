@@ -200,8 +200,16 @@ def check_citizen_skins():
     return errors[:20]
 
 
+# A test that hangs is stopped and named: without a limit the whole check waits for it, and says nothing
+TIME_LIMIT = 900  # seconds
+
+
 def run(command):
-    result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    try:
+        result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=TIME_LIMIT)
+    except subprocess.TimeoutExpired as late:
+        said = (late.stdout or b'').decode('utf8', 'replace')
+        return command, 1, '%s%s: stopped after %d seconds' % (said, ' '.join(command[1:]), TIME_LIMIT)
     return command, result.returncode, result.stdout.decode('utf8', 'replace')
 
 

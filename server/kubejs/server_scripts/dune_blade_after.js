@@ -34,10 +34,12 @@ const bladeTaken = m => Object.keys(bladeMem.bouts).some(id => {
 
 // ---------- the master in his house ----------
 function bladeMasterStand(s, p) {
-  const m = Object.keys(BLADE_MASTERS).find(k => bladeAt(p, BLADE_MASTERS[k].world, BLADE_MASTERS[k].tag))
+  const m = Object.keys(BLADE_MASTERS).find(k => bladeWith(p, BLADE_MASTERS[k].world, BLADE_MASTERS[k].tag))
   if (!m || bladeBodies['m:' + m] || bladeTaken(m) || duelOf(p)) return
-  const at = duelSpot(p.level, p.x, p.y, p.z, 5, 2)
+  // beside the walls he comes back to his own place: a new one each time would walk him away from the house
+  const home = bladeAt(p, BLADE_MASTERS[m].world, BLADE_MASTERS[m].tag), at = home ? duelSpot(p.level, p.x, p.y, p.z, 5, 2) : bladeSpots[m]
   if (!at) return
+  if (home) bladeSpots[m] = { dim: String(p.level.dimension), x: at.x, y: at.y, z: at.z }
   const k = BLADE_MASTERS[m], book = bladeOf(s, p), beaten = BLADE_RUNGS.some((r, i) => r.m == m && book.won[i + 1])
   bladeBodyPut(s, p.level, 'm:' + m, at, 'dune.blade.master.' + m, k.color, k.look, k.blade, 'dune_blade_master')
   if (bladeBodies['m:' + m]) p.tell(TR(beaten ? 'blade.greet' : 'blade.found', bladeMasterName(m)).color('gold'))
