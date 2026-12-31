@@ -10,23 +10,40 @@ const HOUSE_TRAITS = {
   fremen: { hp: 0, heat: 3, water: 1, noise: 0.6, tribute: 80, camp: 1.5 }
 }
 const HOUSE_NEUTRAL = { hp: 0, heat: 0, water: 0, noise: 1, tribute: 64, camp: 1 }
+// one piece of the House's dress each, never the whole set: the hood or the helmet. The Fremen have their stillsuit.
 const HOUSE_KITS = {
-  atreides: [['dune:windtrap', 1], ['minecraft:bread', 8]],
-  corrino: [['dune:solari', 60]],
-  harkonnen: [['minecraft:iron_ingot', 16], ['minecraft:coal', 8], ['dune:plasteel_sheet', 4]],
-  smugglers: [['dune:solari', 30], ['minecraft:spyglass', 1], ['dunemm:spice', 8]],
-  bene_gesserit: [['dune:literjon', 2], ['dunemm:spice', 4]],
+  atreides: [['dune:atreides_helmet', 1], ['dune:windtrap', 1], ['minecraft:bread', 8]],
+  corrino: [['dune:corrino_helmet', 1], ['dune:solari', 60]],
+  harkonnen: [['dune:harkonnen_helmet', 1], ['minecraft:iron_ingot', 16], ['minecraft:coal', 8], ['dune:plasteel_sheet', 4]],
+  smugglers: [['dune:smugglers_helmet', 1], ['dune:solari', 30], ['minecraft:spyglass', 1], ['dunemm:spice', 8]],
+  bene_gesserit: [['dune:bene_gesserit_helmet', 1], ['dune:literjon', 2], ['dunemm:spice', 4]],
   fremen: [['dunemm:stillsuit_helmet', 1], ['dunemm:stillsuit_chestplate', 1], ['dunemm:stillsuit_leggings', 1], ['dunemm:stillsuit_boots', 1], ['dune_worms:thumper', 1]]
 }
 const houseTraits = p => HOUSE_TRAITS[getFaction(p)] || HOUSE_NEUTRAL
 
-// The stillsuit is put on at once: carried in the bag, it does nothing. A slot already taken is left alone.
+// Clothes are put on at once: in the bag, a stillsuit does nothing and nobody sees the House. A slot already taken is left alone.
 const HOUSE_WORN = { helmet: 'head', chestplate: 'chest', leggings: 'legs', boots: 'feet' }
 function houseWear(p, id) {
-  const slot = id.indexOf(':stillsuit_') > 0 ? HOUSE_WORN[id.split('_').pop()] : null
+  const slot = HOUSE_WORN[id.split('_').pop()]
   if (!slot || !p.getItemBySlot(slot).isEmpty()) return false
   p.setItemSlot(slot, Item.of(id))
   return true
+}
+
+// The ship leaves right after the oath: a thing dropped at the feet of a player whose bag is full would be lost.
+// It is kept aside instead (dune_kit_owed, one "id count" per entry) and handed over as soon as there is room.
+function houseGive(p, id, n) {
+  if (p.inventory.getFreeSlot() >= 0) { p.give(Item.of(id, n)); return true }
+  const d = p.persistentData, owed = String(d.getString('dune_kit_owed'))
+  d.putString('dune_kit_owed', (owed === '' ? '' : owed + ';') + id + ' ' + n)
+  return false
+}
+// Every two seconds (dune_welcome.js)
+function houseOwed(p) {
+  const d = p.persistentData, owed = String(d.getString('dune_kit_owed'))
+  if (owed === '' || p.inventory.getFreeSlot() < 0) return
+  d.remove('dune_kit_owed')
+  owed.split(';').forEach(o => houseGive(p, o.split(' ')[0], Number(o.split(' ')[1])))
 }
 
 // Given with the oath, once per player and never again, whatever the House
@@ -34,8 +51,9 @@ function houseKit(p) {
   const kit = HOUSE_KITS[getFaction(p)]
   if (!kit || p.persistentData.getBoolean('dune_house_kit')) return
   p.persistentData.putBoolean('dune_house_kit', true)
-  kit.forEach(k => houseWear(p, k[0]) || p.give(Item.of(k[0], k[1])))
+  kit.forEach(k => houseWear(p, k[0]) || houseGive(p, k[0], k[1]))
   p.tell(TR('oath.kit').color('gold'))
+  if (String(p.persistentData.getString('dune_kit_owed')) !== '') p.tell(TR('oath.kit_owed').color('yellow'))
 }
 
 // Attributes are lost at death: applied again at login and at respawn

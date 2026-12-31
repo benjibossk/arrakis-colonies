@@ -1,8 +1,8 @@
 {
  "name": "Quests",
  "icon": "ftbquests:book",
- "category": "dune:coop",
- "sortnum": 6,
+ "category": "dune:depart",
+ "sortnum": 2,
  "pages": [
   {
    "type": "patchouli:text",

@@ -1,8 +1,8 @@
 {
  "name": "Mando",
  "icon": "minecraft:lever",
- "category": "dune:coop",
- "sortnum": 7,
+ "category": "dune:depart",
+ "sortnum": 3,
  "pages": [
   {
    "type": "patchouli:text",

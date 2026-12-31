@@ -1,7 +1,9 @@
-// Arrival on Arrakis: explanatory text + starter kit (once per player)
+// Arrival: explanatory text + starter kit (once per player).
+// A new player wakes in the hold of a Heighliner (hlOath, dune_heighliner.js), chooses a House there, and only then
+// lands: on the world of the House or at its site on Arrakis. Players of older worlds keep the wreck.
 const GUIDE_BOOK = () => Item.of('patchouli:guide_book', '[patchouli:book="dune:guide"]')
 function showGuide(p) {
-  p.tell(TR('welcome.header').color('gold'))
+  p.tell(TR(hlWaiting(p) ? 'welcome.aboard' : 'welcome.header').color('gold'))
   p.tell(TR('welcome.guide').color('yellow'))
   p.tell(TR('bug.hint').color('gray'))
 }
@@ -51,8 +53,41 @@ function crashSite(server) {
   d.putBoolean('dune_crash_done', true); d.putInt('dune_crash_y', y)
   return y
 }
+// The wreck is still needed, by the Atreides and by the story: it is built while the first player chooses,
+// one chunk at a time, so that nobody's landing freezes the server.
+let wreckWork = false
+function wreckReady(server) {
+  if (wreckWork || server.persistentData.getBoolean('dune_crash_done')) return
+  wreckWork = true
+  const o = duneOrigin(server), chunks = []
+  for (let cx = (o.x >> 4) - 2; cx <= (o.x >> 4) + 1; cx++) for (let cz = (o.z >> 4) - 1; cz <= (o.z >> 4) + 1; cz++) chunks.push([cx, cz])
+  const force = (c, add) => server.runCommandSilent(`execute in dune:arrakis run forceload ${add ? 'add' : 'remove'} ${c[0] * 16} ${c[1] * 16}`)
+  const step = i => {
+    try {
+      if (i < chunks.length) {
+        force(chunks[i], true)
+        server.getLevel('dune:arrakis').getChunk(chunks[i][0], chunks[i][1])
+        server.scheduleInTicks(2, () => step(i + 1))
+        return
+      }
+      crashSite(server)
+    } catch (err) { console.error('[dune] wreck: ' + err) }
+    wreckWork = false
+    chunks.forEach(c => force(c, false))
+  }
+  step(0)
+}
+// New here: no House, and either never seen before or still waiting for the choice
+function newcomer(p) {
+  return getFaction(p) == '' && !p.isCreative() && !p.isSpectator()
+    && (!p.persistentData.getBoolean('dune_arrived') || hlWaiting(p))
+}
 function sendToArrakis(server, p) {
   if (String(p.level.dimension) === 'dune:arrakis') return
+  if (newcomer(p)) {
+    if (hlInHold(p) && hlWaiting(p)) return
+    if (hlOath(server, p)) return
+  }
   const site = landOf(p)
   if (site) landAt(server, p, site)
   else toWreck(server, p)
@@ -97,15 +132,18 @@ const noPatrolNearLanding = e => {
 
 // ---------- The oath ----------
 // A player without a House chooses it on a full screen (mods-src/dune-ui), which gives the oath.
-// Near the wreck, before the choice, and anywhere until the ship leaves, the player cannot be hurt:
+// In the hold or near the wreck, before the choice, and anywhere until the ship leaves, the player cannot be hurt:
 // no damage, no heat, no thirst, no worm (callWorm and sandRhythm ask awaitingOath).
 const OathScreens = Java.loadClass('fr.dune.ui.Oaths')
 const WAIT_RADIUS = 24
 function undecided(p) {
-  return !p.isCreative() && !p.isSpectator() && getFaction(p) == '' && String(p.level.dimension) === 'dune:arrakis'
+  return !p.isCreative() && !p.isSpectator() && getFaction(p) == ''
+    && (String(p.level.dimension) === 'dune:arrakis' || hlInHold(p) && hlWaiting(p))
 }
 function awaitingOath(p) {
-  if (p.isCreative() || p.isSpectator() || String(p.level.dimension) !== 'dune:arrakis') return false
+  if (p.isCreative() || p.isSpectator()) return false
+  if (hlInHold(p)) return hlWaiting(p)
+  if (String(p.level.dimension) !== 'dune:arrakis') return false
   if (getFaction(p) != '') {
     return p.persistentData.getBoolean('dune_site_wait')
       || homePlanet(p) !== '' && !p.persistentData.getBoolean('dune_prologue_there')
@@ -118,6 +156,7 @@ ServerEvents.tick(e => {
   if (e.server.tickCount % 40 != 7) return
   e.server.players.forEach(p => {
     if (!p.isAlive()) return
+    houseOwed(p) // dune_houses.js: what did not fit in the bag
     if (undecided(p)) OathScreens.ask(p) // sent once per connection
     if (!awaitingOath(p)) return
     // A little longer than the interval: the protection ends soon after walking away
@@ -133,6 +172,17 @@ function oathGrace(p) {
   p.server.runCommandSilent(`effect give ${p.username} legendarysurvivaloverhaul:heat_immunity 600 0 true`)
 }
 
+// The first steps on Arrakis, once per player. The title waits for the one of the oath to go.
+function landfall(server, p, wait) {
+  const name = p.username
+  p.persistentData.remove('dune_landfall')
+  server.tell(TR('welcome.arrived', name).color('gold'))
+  server.scheduleInTicks(wait, () => {
+    server.runCommandSilent(`title ${name} title {"text":"Arrakis","color":"gold"}`)
+    server.runCommandSilent(`title ${name} subtitle ${TJ('welcome.subtitle', 'yellow')}`)
+  })
+}
+
 PlayerEvents.respawned(e => {
   if (String(e.player.level.dimension) === 'minecraft:overworld') sendToArrakis(e.server, e.player)
   graceful(e.server, e.player)
@@ -141,6 +191,7 @@ PlayerEvents.respawned(e => {
 PlayerEvents.loggedIn(e => {
   const p = e.player
   if (String(p.level.dimension) === 'minecraft:overworld') sendToArrakis(e.server, p)
+  if (hlWaiting(p)) e.server.scheduleInTicks(100, () => wreckReady(e.server))
   if (!p.persistentData.getBoolean('dune_arrived')) {
     p.persistentData.putBoolean('dune_arrived', true)
     graceful(e.server, p)
@@ -149,9 +200,11 @@ PlayerEvents.loggedIn(e => {
       '6x dunemm:plastic_fibers', // a literjon and a stillsuit hood before the 10 min of heat immunity run out
       '10x minecraft:iron_ingot', '8x minecraft:copper_ingot', '8x minecraft:string', '16x dunemm:mesquite_planks'] // each player's own pickaxe and windtrap: the wreck chest is shared
       .forEach(i => p.give(i))
-    e.server.runCommandSilent(`title ${p.username} title {"text":"Arrakis","color":"gold"}`)
-    e.server.runCommandSilent(`title ${p.username} subtitle ${TJ('welcome.subtitle', 'yellow')}`)
-    e.server.tell(TR('welcome.arrived', p.username).color('gold'))
+    if (hlWaiting(p)) {
+      p.persistentData.putBoolean('dune_landfall', true) // the first steps on Arrakis are still to come
+      e.server.runCommandSilent(`title ${p.username} title ${TJ('heighliner.title', 'gold')}`)
+      e.server.runCommandSilent(`title ${p.username} subtitle ${TJ('welcome.choose', 'yellow')}`)
+    } else landfall(e.server, p, 1)
   } else {
     if (String(p.level.dimension) === 'dune:arrakis') p.tell(TR('welcome.back').color('yellow'))
   }

@@ -6,22 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "En tu primera llegada, una pantalla muestra las seis potencias, su mundo natal, su dificultad y su objetivo: ahí eliges tu bando. La elección es definitiva: un segundo juramento se rechaza.$(br2)Cada uno jura por sí mismo, pero tu equipo comparte el progreso: poneos de acuerdo antes.$(br2)Los mensajes aparecen a la derecha de la pantalla; la tecla $(l)Z$() abre el diario, que los guarda todos."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Fremen",
-   "text": "El pueblo del desierto. Guardan el agua de los muertos, montan a Shai-Hulud y esperan al Lisan al-Gaib.$(br2)Inicio: $(l)+15$() de reputación fremen, un literjon. Historia: sietch Tabr, Stilgar, el cuchillo krys, el sueño de Liet-Kynes."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Atreides",
-   "text": "La Casa del duque Leto, llegada de Caladan para recibir el feudo de Arrakis, que es una trampa.$(br2)Inicio: $(l)+5$(), una espada de plasacero. Historia: Arrakeen, Gurney, Hawat, Duncan Idaho, la traición de Yueh."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Harkonnen",
-   "text": "La Casa del barón Vladimir, dueños de la especia por el miedo. Los fremen te odian ($(l)-50$()): sin caravanas.$(br2)Inicio: una pistola maula. Historia: Carthag, Rabban, Thufir Hawat, la arena de Feyd-Rautha, el tributo a Giedi Prime."
+   "text": "El juramento se presta a bordo del crucero, antes de aterrizar: ver $(l:dune:maisons)Elegir una Casa$(/l). Te compromete: un segundo juramento se rechaza.$(br2)Cada uno jura por sí mismo, pero tu equipo comparte el progreso: poneos de acuerdo antes.$(br2)Los mensajes aparecen a la derecha de la pantalla; la tecla $(l)Z$() abre el diario, que los guarda todos."
   },
   {
    "type": "patchouli:text",
