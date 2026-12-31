@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Ränge: Fremder, Freund des Sietch (10), Wasserbruder (25), Fedaykin (50).$(br2)Ab 5 Punkten ziehen nachts $(l)Fremen-Karawanen$() durch die Wüste. Sie tauschen Wasser gegen Spice, dann je nach Rang Haken, Destillanzüge und Crysmesser."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfarm",
+   "text": "$(l)Die Sietch-Farm$()$(br2)Ernähre den Stamm mit einer Maschine. Lass auf Arrakis, unter einem Dach oder in einer Höhle, einen mechanischen Ernter oder Pflug über ein Feld fahren. Stelle einen $(l)Verpacker$() höchstens 24 Blöcke entfernt auf und melde ihn deinem $(l)Berater$() als Farm.$(br2)Je mehr die Maschine arbeitet, desto mehr darfst du schicken: bis zu $(l)32 Rationen$() am Tag."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfood",
+   "text": "$(l)Den Sietch ernähren$()$(br2)Packe Brot oder Ofenkartoffeln mit der Adresse $(l)sietch$() ein, dazu einen Baumdünger für 8 Rationen. Gib das Paket dem $(l)Naib$(). Das Wasser kommt aus der Zisterne des Stammes: Halte sie gefüllt.$(br2)Der Stamm isst 16 Rationen am Tag. Nach 3, 7 und 14 satten Tagen dankt der Naib allen, die genug geschickt haben."
   }
  ]
 }

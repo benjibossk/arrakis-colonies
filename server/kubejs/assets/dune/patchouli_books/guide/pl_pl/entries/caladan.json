@@ -1,0 +1,40 @@
+{
+ "name": "Dobra Kaladanu",
+ "icon": "dune:cld_crate_sun",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Kaladan żywi inne światy. Zbuduj tam gospodarstwo z własnych bloków, stań pośrodku i poproś $(l)doradcę$() albo $(l)agenta Gildii$(), by je ocenił.$(br2)Każde daje jeden zbiór dziennie. Przygotuj dobra, spakuj $(l)osiem sztuk i beczkę$() w skrzynię, załaduj ją w porcie Kaladanu i dostarcz na inny świat."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Tarasy ryżowe$()$(br2)Trzy stopnie, każdy o blok wyżej. Na każdym co najmniej $(l)8 pól$() ziemi uprawnej i woda. Żadne pole nie może być suche.$(br2)Zmiel ryż niełuskany."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Winnica$()$(br2)$(l)24 krzewy słodkich jagód$() pod gołym niebem, na co najmniej $(l)4 wysokościach$().$(br2)Stok tworzy wino: na południe wino południowe, na wschód wschodnie, inaczej cieniste.$(br2)Sprasuj dwa winogrona w misie, a potem zmieszaj moszcz z butelką."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Sad$()$(br2)$(l)12 drzew$() lub sadzonek $(l)3 gatunków$(). Między drzewami jednego gatunku muszą być dwa bloki.$(br2)Susz melony w wędzarce albo w dymie wentylatora."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Rybołówstwo$()$(br2)$(l)6 beczek$() stykających się z wodą i $(l)8 bloków zbitego lodu$() pod dachem.$(br2)Potnij połów piłą, a potem zmieszaj filet z lodem."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)W drodze$()$(br2)Dobra tracą świeżość, a wtedy są tańsze:$(br2)Ryż: bez wody i deszczu.$(br)Wino: nie biegaj, unikaj pustynnego słońca.$(br)Owoce: nie zwlekaj.$(br)Ryby: jeden blok lodu na minutę.$(br2)Gdy zginiesz, ładunek przepada."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Porty$()$(br2)Arrakin: piraci.$(br)Kartagina: ćwierć zabiera podatek.$(br)Giedi Prime: lubi wino cieniste; rywal codziennie zbija jedną cenę.$(br)Salusa Secundus: jedno antidotum na rodzaj.$(br)Wallach IX: lubi wino wschodnie; weź książkę i pióro.$(br)Kaitain: płaci najlepiej, ale chce wszystkich czterech dóbr."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Inne użycie$()$(br2)Skrzynia może też trafić do twojej kolonii, dla zdrowia i wiary; do Fremenów, w darze z literjonem wody; albo na stół bankietowy na Kaitain, za darmowy głos w CHOAM.$(br2)Pierwsza sprzedaż w porcie pieczętuje traktat: odtąd płaci więcej."
+  }
+ ]
+}

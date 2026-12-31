@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Rangos: Forastero, Amigo del sietch (10), Hermano de agua (25), Fedaykin (50).$(br2)A partir de 5 puntos, las $(l)caravanas fremen$() recorren el desierto de noche. Cambian agua por especia, y según tu rango, ganchos, destiltrajes y cuchillos krys."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfarm",
+   "text": "$(l)La granja del sietch$()$(br2)Alimenta a la tribu con una máquina. En Arrakis, bajo techo o en una cueva, haz pasar una cosechadora mecánica o un arado por un campo. Pon un $(l)empaquetador$() a menos de 24 bloques y di a tu $(l)consejero$() que es tu granja.$(br2)Cuanto más trabaja la máquina, más puedes enviar: hasta $(l)32 raciones$() al día."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfood",
+   "text": "$(l)Alimentar al sietch$()$(br2)Empaqueta pan o patatas asadas con la dirección $(l)sietch$(), y un fertilizante para árboles por cada 8 raciones. Da el paquete al $(l)naib$(). El agua sale de la cisterna de la tribu: mantenla llena.$(br2)La tribu come 16 raciones al día. Tras 3, 7 y 14 días alimentada, el naib da las gracias a quien envió bastante."
   }
  ]
 }

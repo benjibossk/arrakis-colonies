@@ -1,0 +1,40 @@
+{
+ "name": "Güter von Caladan",
+ "icon": "dune:cld_crate_sun",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Caladan ernährt die anderen Welten. Baue dort einen Betrieb aus eigenen Blöcken, stell dich in die Mitte und bitte deinen $(l)Berater$() oder den $(l)Gildenagenten$(), ihn zu prüfen.$(br2)Jeder gibt eine Ernte am Tag. Verarbeite die Güter, packe $(l)acht und ein Fass$() in eine Kiste, lade sie im Hafen von Caladan und liefere sie auf einer anderen Welt ab."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Reisterrassen$()$(br2)Drei Stufen, jede einen Block höher. Auf jeder: mindestens $(l)8 Felder$() Ackerboden und Wasser. Kein Feld darf trocken sein.$(br2)Mahle den Paddy zu Reis."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Weinberg$()$(br2)$(l)24 Süßbeerensträucher$() unter freiem Himmel, auf mindestens $(l)4 Höhen$().$(br2)Der Hang macht den Wein: nach Süden Südwein, nach Osten Ostwein, sonst Schattenwein.$(br2)Presse zwei Trauben in einem Becken, dann mische den Most mit einer Glasflasche."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Obstgarten$()$(br2)$(l)12 Bäume$() oder Setzlinge aus $(l)3 Arten$(). Zwischen zwei Bäumen einer Art müssen zwei Blöcke liegen.$(br2)Trockne die Melonen im Räucherofen oder im Rauch eines Lüfters."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Fischerei$()$(br2)$(l)6 Fässer$(), die Wasser berühren, und $(l)8 Packeis$() unter einem Dach.$(br2)Schneide den Fang mit einer Säge, dann mische das Filet mit Eis."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Unterwegs$()$(br2)Güter verlieren Frische und bringen dann weniger ein:$(br2)Reis: kein Wasser, kein Regen.$(br)Wein: nicht rennen, Wüstensonne meiden.$(br)Obst: nicht trödeln.$(br)Fisch: ein Block Eis je Minute.$(br2)Stirbst du, ist die Ladung verloren."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Die Häfen$()$(br2)Arrakeen: Piraten.$(br)Carthag: ein Viertel geht an die Steuer.$(br)Giedi Primus: mag Schattenwein; ein Rivale halbiert täglich einen Preis.$(br)Salusa Secundus: ein Gegengift je Sorte.$(br)Wallach IX: mag Ostwein; bring Buch und Feder mit.$(br)Kaitain: zahlt am besten, will aber alle vier Güter."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Andere Wege$()$(br2)Eine Kiste kann auch an deine Kolonie gehen, für Gesundheit und Glauben; an die Fremen, als Geschenk mit einem Literjon Wasser; oder an die Banketttafel von Kaitain, für eine freie CHOAM-Stimme.$(br2)Der erste Verkauf in einem Hafen besiegelt einen Vertrag: Danach zahlt er mehr."
+  }
+ ]
+}

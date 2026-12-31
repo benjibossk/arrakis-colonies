@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Ranks: Outsider, Friend of the Sietch (10), Water Brother (25), Fedaykin (50).$(br2)From 5 points, $(l)Fremen caravans$() come into the desert at night. They trade water for spice, then hooks, stillsuits and crysknives depending on your rank."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfarm",
+   "text": "$(l)The sietch farm$()$(br2)Feed the tribe with a machine. On Arrakis, under a roof or in a cave, let a mechanical harvester or plough move over a field. Place a $(l)packager$() within 24 blocks and tell your $(l)counsellor$() it is your farm.$(br2)The more the machine works, the more you may send: up to $(l)32 rations$() a day."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfood",
+   "text": "$(l)Feeding the sietch$()$(br2)Pack bread or baked potatoes with the address $(l)sietch$(), and one tree fertilizer for 8 rations. Give the parcel to the $(l)naib$(). Water comes from the tribe's cistern: keep it filled.$(br2)The tribe eats 16 rations a day. After 3, 7 and 14 days fed, the naib thanks those who sent enough."
   }
  ]
 }

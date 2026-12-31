@@ -1,0 +1,40 @@
+{
+ "name": "Bienes de Caladan",
+ "icon": "dune:cld_crate_sun",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Caladan alimenta a los demás mundos. Construye allí una explotación con tus bloques, ponte en el centro y pide a tu $(l)consejero$() o al $(l)agente de la Cofradía$() que la revise.$(br2)Cada una da una cosecha al día. Prepara los bienes, mete $(l)ocho y un barril$() en una caja, cárgala en el puerto de Caladan y entrégala en otro mundo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Terrazas de arroz$()$(br2)Tres escalones, cada uno un bloque más alto. En cada uno: al menos $(l)8 parcelas$() de tierra de cultivo y agua. Ninguna puede estar seca.$(br2)Muele el arroz con cáscara."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Viñedo$()$(br2)$(l)24 arbustos de bayas dulces$() a cielo abierto, en al menos $(l)4 alturas$().$(br2)La ladera hace el vino: hacia el sur, vino del sur; hacia el este, vino del este; si no, vino de sombra.$(br2)Prensa dos uvas en una cuenca y mezcla el mosto con un frasco."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Huerto$()$(br2)$(l)12 árboles$() o brotes de $(l)3 tipos$(). Dos árboles del mismo tipo necesitan dos bloques entre ellos.$(br2)Seca los melones en un ahumador o en el humo de un ventilador."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Pesquería$()$(br2)$(l)6 barriles$() que toquen agua y $(l)8 bloques de hielo compacto$() bajo techo.$(br2)Corta la pesca con una sierra y mezcla el filete con hielo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)En camino$()$(br2)Los bienes pierden frescura y entonces valen menos:$(br2)Arroz: ni agua ni lluvia.$(br)Vino: no corras y evita el sol del desierto.$(br)Fruta: no te entretengas.$(br)Pescado: un bloque de hielo por minuto.$(br2)Si mueres, pierdes la carga."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Los puertos$()$(br2)Arrakeen: piratas.$(br)Carthag: un cuarto se va en impuestos.$(br)Giedi Prime: le gusta el vino de sombra; un rival rebaja un precio al día.$(br)Salusa Secundus: un antídoto por tipo.$(br)Wallach IX: le gusta el vino del este; lleva libro y pluma.$(br)Kaitain: paga mejor, pero quiere los cuatro bienes."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Otros usos$()$(br2)Una caja también puede ir a tu colonia, para la salud y la fe; a los Fremen, como regalo con un literjón de agua; o a la mesa del banquete de Kaitain, por un voto gratis en la CHOAM.$(br2)La primera venta en un puerto firma un tratado: desde entonces paga más."
+  }
+ ]
+}

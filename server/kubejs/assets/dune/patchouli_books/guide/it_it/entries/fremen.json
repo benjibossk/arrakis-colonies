@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Gradi: Straniero, Amico del Sietch (10), Fratello d'acqua (25), Fedaykin (50).$(br2)Da 5 punti, le $(l)carovane Fremen$() attraversano il deserto di notte. Scambiano acqua contro spezia, poi uncini, tute distillanti e kris in base al tuo grado."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfarm",
+   "text": "$(l)La fattoria del sietch$()$(br2)Nutri la tribù con una macchina. Su Arrakis, sotto un tetto o in una grotta, fai passare una mietitrice meccanica o un aratro su un campo. Metti un $(l)imballatore$() entro 24 blocchi e di' al tuo $(l)consigliere$() che è la tua fattoria.$(br2)Più la macchina lavora, più puoi mandare: fino a $(l)32 razioni$() al giorno."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfood",
+   "text": "$(l)Nutrire il sietch$()$(br2)Imballa pane o patate al forno con l'indirizzo $(l)sietch$(), e un fertilizzante per alberi ogni 8 razioni. Dai il pacco al $(l)naib$(). L'acqua viene dalla cisterna della tribù: tienila piena.$(br2)La tribù mangia 16 razioni al giorno. Dopo 3, 7 e 14 giorni di pasti, il naib ringrazia chi ha mandato abbastanza."
   }
  ]
 }

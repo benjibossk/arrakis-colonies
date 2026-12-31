@@ -1,0 +1,40 @@
+{
+ "name": "Goods of Caladan",
+ "icon": "dune:cld_crate_sun",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Caladan feeds the other worlds. Build a site there with your own blocks, stand in the middle and ask your $(l)counsellor$() or the $(l)Guild agent$() to read it.$(br2)Each site gives one harvest a day. Prepare the goods, pack $(l)eight and a barrel$() into a crate, load it at the port of Caladan, then deliver it on another world."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Rice terraces$()$(br2)Three steps, one block above the other. On each: at least $(l)8 plots$() of farmland and some water. No plot may be dry.$(br2)Mill the paddy to get rice."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Vineyard$()$(br2)$(l)24 sweet berry bushes$() under the open sky, on $(l)4 heights$() at least.$(br2)The slope makes the wine: facing south, south wine; facing east, east wine; any other way, shade wine.$(br2)Press two grapes in a basin, then mix the must with a glass bottle."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Orchard$()$(br2)$(l)12 trees$() or saplings of $(l)3 kinds$(). Two trees of the same kind need two blocks between them.$(br2)Dry the melons in a smoker, or in the smoke of a fan."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Fishery$()$(br2)$(l)6 barrels$() touching water, and $(l)8 packed ice$() under a roof.$(br2)Cut the catch with a saw, then mix the fillet with ice."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)On the road$()$(br2)Goods lose freshness, and stale ones pay less:$(br2)Rice: keep out of water and rain.$(br)Wine: do not run, keep out of the desert sun.$(br)Fruit: do not linger.$(br)Fish: carry ice, one block a minute.$(br2)If you die, the hold is lost."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)The ports$()$(br2)Arrakeen: pirates.$(br)Carthag: a quarter goes to the tax.$(br)Giedi Prime: likes shade wine; a rival halves one price a day.$(br)Salusa Secundus: one antidote for each kind.$(br)Wallach IX: likes east wine; bring a book and quill.$(br)Kaitain: pays best, but wants all four goods."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Other uses$()$(br2)A crate can also go to your colony, for health and faith; to the Fremen, as a gift with a literjon of water; or to the banquet table of Kaitain, for a free CHOAM vote.$(br2)The first sale in a port signs a treaty: it pays more from then on."
+  }
+ ]
+}

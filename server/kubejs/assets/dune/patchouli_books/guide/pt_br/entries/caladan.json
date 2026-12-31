@@ -1,0 +1,40 @@
+{
+ "name": "Bens de Caladan",
+ "icon": "dune:cld_crate_sun",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Caladan alimenta os outros mundos. Construa lá uma área com seus blocos, fique no meio e peça ao seu $(l)conselheiro$() ou ao $(l)agente da Guilda$() para avaliá-la.$(br2)Cada uma dá uma colheita por dia. Prepare os bens, coloque $(l)oito e um barril$() em uma caixa, carregue-a no porto de Caladan e entregue em outro mundo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Terraços de arroz$()$(br2)Três degraus, cada um um bloco acima. Em cada um: pelo menos $(l)8 canteiros$() de terra arada e água. Nenhum pode estar seco.$(br2)Moa o arroz em casca."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Vinhedo$()$(br2)$(l)24 arbustos de bagas doces$() a céu aberto, em pelo menos $(l)4 alturas$().$(br2)A encosta faz o vinho: para o sul, vinho do sul; para o leste, vinho do leste; senão, vinho de sombra.$(br2)Prense duas uvas em uma bacia e misture o mosto com um frasco."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Pomar$()$(br2)$(l)12 árvores$() ou mudas de $(l)3 tipos$(). Duas árvores do mesmo tipo precisam de dois blocos entre elas.$(br2)Seque os melões no defumador ou na fumaça de um ventilador."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Pesqueiro$()$(br2)$(l)6 barris$() encostados na água e $(l)8 blocos de gelo compactado$() sob um teto.$(br2)Corte o pescado com uma serra e misture o filé com gelo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Na estrada$()$(br2)Os bens perdem frescor e então valem menos:$(br2)Arroz: nem água nem chuva.$(br)Vinho: não corra, evite o sol do deserto.$(br)Fruta: não demore.$(br)Peixe: um bloco de gelo por minuto.$(br2)Se você morrer, a carga se perde."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Os portos$()$(br2)Arrakeen: piratas.$(br)Carthag: um quarto vai para o imposto.$(br)Giedi Prime: gosta de vinho de sombra; um rival corta um preço por dia.$(br)Salusa Secundus: um antídoto por tipo.$(br)Wallach IX: gosta de vinho do leste; leve livro e pena.$(br)Kaitain: paga melhor, mas quer os quatro bens."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Outros usos$()$(br2)Uma caixa também pode ir para sua colônia, por saúde e fé; para os Fremen, como presente com um literjon de água; ou para a mesa do banquete de Kaitain, por um voto grátis na CHOAM.$(br2)A primeira venda em um porto assina um tratado: depois disso ele paga mais."
+  }
+ ]
+}

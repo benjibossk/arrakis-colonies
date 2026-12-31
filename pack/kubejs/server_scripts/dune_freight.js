@@ -1,6 +1,6 @@
 // The goods of the homeland: harvest the sites of Caladan, ship crates through the Guild, use them at the end.
 // Rules in dune_freight_engine.js, sites in dune_freight_sites.js. Saved in persistentData 'dune_freight'.
-// Closed until an operator opens it with /dune_freight on.
+// Opens by itself after four missions (dune_lots_engine.js); an operator closes it with /dune_freight off.
 const cldMem = { road: null }
 
 function cldLoadState(s) {
@@ -232,6 +232,11 @@ function cldUse(s, p, where) {
   if (!kind) return cldNo(p, 'nocrate')
   CLD_USES[where](s, p, cldOf(st, p), kind)
   cldSave(s, st)
+}
+
+// The line in the menu of the Guild agent (dune_voyages.js)
+function cldMenuRow(s, p) {
+  if (cldLoadState(s).open) dvTellraw(s, p, [dvButton('cld.card', 'gold', '/dune_freight')])
 }
 
 function cldCard(s, p) {

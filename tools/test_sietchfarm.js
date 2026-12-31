@@ -215,6 +215,22 @@ const GAME_DEFECTS = {
   'the sun is no matter': 'CampHeightmap = {}; sfRecord = (old => (st, u, d, at) => old(st, u, d, at))(sfRecord); Number = x => typeof x == "number" && x == 65 ? 99 : +x',
   'the meal comes again and again': `sfShare = () => ''`
 }
+// the guide says the numbers of the rules, in every language (tools/sietchfarm_guide.py)
+{
+  const fs = require('fs'), path = require('path'), guide = path.join(__dirname, '..', 'server/kubejs/assets/dune/patchouli_books/guide')
+  const c = require('vm').createContext({ console })
+  require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'server/kubejs/server_scripts/dune_sietchfarm_engine.js'), 'utf8') + '\n;this.R = { SF, SF_STEPS }', c)
+  const langs = fs.readdirSync(guide).filter(l => fs.existsSync(path.join(guide, l, 'entries/fremen.json')))
+  assert(langs.length == 11, 'eleven guides')
+  langs.forEach(l => {
+    const pages = JSON.parse(fs.readFileSync(path.join(guide, l, 'entries/fremen.json'), 'utf8')).pages
+    const text = a => (pages.filter(p => p.anchor == a)[0] || { text: '' }).text.replace(/\$\([^)]*\)/g, ' ')
+    const has = (a, n) => assert((text(a).match(/\d+/g) || []).indexOf(String(n)) >= 0, `the guide ${l} says ${n}`)
+    has('sietchfarm', c.R.SF.box); has('sietchfarm', c.R.SF.day); has('sietchfood', c.R.SF.perSoil); has('sietchfood', c.R.SF.eats)
+    c.R.SF_STEPS.forEach(q => has('sietchfood', q.days))
+    assert(text('sietchfood').indexOf(c.R.SF.address) >= 0, `the guide ${l} says the address`)
+  })
+}
 const seen = (what, fn) => { let why = null; try { fn() } catch (err) { why = err } assert(why, 'defect not seen: ' + what); if (process.env.SHOW) console.log(what + ' -> ' + String(why.message).split('\n')[0]) }
 Object.keys(RULE_DEFECTS).forEach(k => seen(k, () => rules(engine(RULE_DEFECTS[k]))))
 Object.keys(GAME_DEFECTS).forEach(k => seen(k, () => play(GAME_DEFECTS[k])))
