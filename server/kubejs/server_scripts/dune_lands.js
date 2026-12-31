@@ -313,6 +313,7 @@ const landsMen = orders => orders.reduce((a, k) => a.concat(FRONT_SQUADS[k]), []
 function landsRepay(s, op) {
   const back = landsRefund(op), id = op.payer
   if (!id) return
+  if (Object.keys(back).length) playNote(s, 'lands|given_back|' + op.land) // dune_playlog.js
   Object.keys(back).forEach(k => {
     if (k != 'order') { fieldGive(s, id, landsItem(k), back[k]); return }
     const kinds = op.orderKinds || []

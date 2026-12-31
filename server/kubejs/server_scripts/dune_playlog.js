@@ -20,6 +20,8 @@ function playLogLook(s) {
 function playNote(s, words) {
   try {
     if (!playLogOn()) return
+    // a player can come in before the first look, which tells nothing: the log must know the document first
+    if (!playLogLooks) PlayLogJava.watch(s, s.persistentData)
     let notes = JSON.parse(String(s.persistentData.getString('dune_notes')) || '{}')
     if (!notes.done) notes.done = {}
     notes.n = (notes.n || 0) + 1

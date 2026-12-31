@@ -18,7 +18,7 @@ public final class Watch {
     private static final String[] RUNS = {"run", "op", "battle", "siege", "front", "raid", "job"};
     /** Fields that hold several, as a list or by name (one per House, one per group). */
     private static final String[] MANY = {"runs", "ops", "trips"};
-    private static final String[] IDS = {"id", "kind", "type", "key", "target", "way"};
+    private static final String[] IDS = {"id", "kind", "type", "key", "target", "way", "ch"};
     /** What a script keeps of the operations that ended. */
     private static final String[] ENDS = {"done", "lost"};
     private static final String[] NUMBERS = {"num", "id"};
@@ -82,7 +82,8 @@ public final class Watch {
         for (String k : new ArrayList<>(runs.keySet())) {
             if (!k.startsWith(key + ".") || found.containsKey(k)) continue;
             Run was = runs.remove(k);
-            boolean unfinished = !was.many && (was.state == null || was.state.equals("run"));
+            // its end was just written above: no state is needed to know it ended well or badly
+            boolean unfinished = !was.many && !told[0] && (was.state == null || was.state.equals("run"));
             out.add(was.what + " " + was.id + " closed" + (unfinished ? " without a final state (stopped, abandoned or failed to end)"
                 : was.state != null ? " (last state " + was.state + ")" : was.step.equals("?") ? "" : " (last step " + was.step + ")")
                 + (was.many && !told[0] && doc.get("done") instanceof Map ? ", not noted as won" : ""));

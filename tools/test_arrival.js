@@ -53,7 +53,7 @@ function world(disk, edit) {
     DV_HOMEWORLD: HOMES, DV_HALF: 16, dvStored: (s, k) => disk.ports[k], dvName: k => k, dvId: p => p.uuid,
     dvPlayer: (s, id) => w.players.find(p => p.uuid === id), playerNamed: (s, n) => w.players.find(p => p.username === n),
     dvSend: (s, p, k) => { disk.ports[k] = { x: 0, y: 80, z: 0 }; move(p, 'dune:' + k, { x: 0, y: 81, z: 0 }); return true },
-    dvTellraw() {}, dvButton: k => k, dvOfferHome() {}, dvInCombat: () => false, dvBusy: () => false,
+    playNote() {}, dvTellraw() {}, dvButton: k => k, dvOfferHome() {}, dvInCombat: () => false, dvBusy: () => false,
     FactionTeams: { api: () => ({ isManagerLoaded: () => false }) },
     getFaction: p => p.persistentData.getString('faction'), duneOrigin: () => ({ x: 0, z: 0 }), sietchSays() {}, cslButton() {}, houseSkills() {}, hydrate() {}, HARKONNEN: [], FREMEN_PATROL: [], BRIGANDS: [], IMM_WORLD_SPAWNS: ['NATURAL'], immInBase: () => false, m10Spares: () => false
   })

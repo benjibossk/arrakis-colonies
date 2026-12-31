@@ -40,6 +40,6 @@ In one page, for one or several files:
 The writer is in `mods-src/dune-pillards/src/main/java/fr/dune/pillards/journal/`. Operations, steps, lots and ages are
 read from the saved state of the scripts (`server/kubejs/server_scripts/dune_playlog.js` hands it over every ten
 seconds): a new front needs no call, as long as its document `dune_<name>` keeps its operation in `run`, `op`, `battle`
-or `siege`. What leaves no such trace (the rally, the storyteller, the intrigue cards) is told with
+or `siege`. What leaves no such trace (the rally, the storyteller, the intrigue cards, what a land given up pays back, the wait in the hold) is told with
 `playNote(server, 'rally|village|spice')`: lowercase words and `|`, 40 characters at most; the log then says
 `notes done: rally village spice`. Test: `node tools/test_play_log.js`.
