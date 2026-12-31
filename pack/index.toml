@@ -26645,7 +26645,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-pillards.pw.toml"
-hash = "ff7782cc75fdda2359cbddad20567381dcb65b8f6be0815c62a34edc41d7fd4c"
+hash = "85a51db57bb0bcdfe471596a5cb4fc9571eab75513e259effc69de1a4b3e75c2"
 metafile = true
 
 [[files]]
