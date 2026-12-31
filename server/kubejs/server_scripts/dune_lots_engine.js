@@ -47,7 +47,7 @@ const LOTS = [
   { id: 'warmap', cmd: 'dune_warmap', wave: 0, open: true, when: { oath: 1 }, says: 'war', key: 'dune_warmap_on', t: 'b' },
   { id: 'villages', cmd: 'dune_villages', wave: 0, open: true, when: { oath: 1 }, says: 'desert', key: 'vil_on', t: 's' },
   { id: 'sietchfarm', cmd: 'dune_sietchfarm', wave: 0, open: true, when: { colony: 1, mission: 1 }, says: 'desert', doc: 'dune_sietchfarm', f: 'open' },
-  { id: 'rockline', cmd: 'dune_rockline', wave: 1, open: false, when: { colony: 1, mission: 3 }, says: 'colony', doc: 'dune_rockline', f: 'open' },
+  { id: 'rockline', cmd: 'dune_rockline', wave: 0, open: true, when: { colony: 1, mission: 3 }, says: 'colony', doc: 'dune_rockline', f: 'open' },
   { id: 'supply', cmd: 'dune_supply', wave: 1, open: false, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_supply', t: 'b' },
   { id: 'appuis', cmd: 'dune_appuis', wave: 1, open: false, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_appuis', t: 'b' },
   { id: 'banners', cmd: 'dune_banners', wave: 0, open: true, when: { colony: 1, mission: 5 }, need: 'villages', says: 'war', key: 'dune_banners_on', t: 'b' },

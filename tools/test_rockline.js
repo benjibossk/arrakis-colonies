@@ -219,6 +219,18 @@ const GAME_DEFECTS = {
   'old raiders come back': "rlMem.raids.some = f => String(f).includes('contains') || rlMem.raids.filter(f).length > 0",
   'the held cargo is forgotten': 'rlSave = (old => (s, st) => { st.lines.forEach(l => { l.held = 0 }); old(s, st) })(rlSave)'
 }
+// the guide says the numbers of the rules, in every language (tools/rockline_guide.py)
+{
+  const guide = path.join(ROOT, 'assets/dune/patchouli_books/guide'), R = engine()
+  LOCALES.forEach(l => {
+    const pages = JSON.parse(fs.readFileSync(path.join(guide, l, 'entries/ressources.json'), 'utf8')).pages
+    const text = a => (pages.filter(p => p.anchor == a)[0] || { text: '' }).text.replace(/\$\([^)]*\)/g, ' ')
+    const has = (a, n) => assert((text(a).match(/\d+/g) || []).indexOf(String(n)) >= 0, `the guide ${l} says ${n}`)
+    has('rockline', R.RL.far); has('rockorders', R.RL.quota); has('rockraid', R.RL.near); has('rockraid', R.RL.raidTime / 60)
+    R.RL_STEPS.forEach(q => has('rockorders', q.orders))
+  })
+  assert(R.RL.loss == 0.25, 'the guide says a quarter')
+}
 const seen = (what, fn) => { let why = null; try { fn() } catch (err) { why = err } assert(why, 'defect not seen: ' + what); if (process.env.SHOW) console.log(what + ' -> ' + String(why.message).split('\n')[0]) }
 Object.keys(RULE_DEFECTS).forEach(k => seen(k, () => rules(engine(RULE_DEFECTS[k]))))
 Object.keys(GAME_DEFECTS).forEach(k => seen(k, () => play(GAME_DEFECTS[k])))

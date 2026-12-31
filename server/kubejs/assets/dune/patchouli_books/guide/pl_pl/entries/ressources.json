@@ -28,6 +28,21 @@
   {
    "type": "patchouli:text",
    "text": "Wiertnica wymaga co najmniej $(l)100 obr./min$(). Samo koło wodne jest za wolne: użyj wiatraka lub silnika parowego i kół zębatych, by przyspieszyć.$(br2)Złoto stawia opór: głównie bruk, mało samorodków. Dwa $(l)Rezonatory$() na wiertnicy dają ich dużo więcej, cztery dają surowe złoto. Ich rezonujący ametyst trafia się czasem w urobku wiertnic."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockline",
+   "text": "$(l)Linia skał$()$(br2)Przemytnicy kupują ładunek, którego nikt nie uniesie. Zbuduj dwie stacje na skałach Arrakis, co najmniej $(l)160 bloków$() od siebie, z otwartym piaskiem pomiędzy. Przy każdej powiedz swojemu $(l)doradcy$(), która jest początkowa, a która końcowa.$(br2)Załaduj pociąg na stacji początkowej: liczy się tylko ten ładunek."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockorders",
+   "text": "$(l)Zamówienia i napady$()$(br2)Zamówienie to $(l)2560$() sztuk jednego surowca, jedno zamówienie dziennie. Doradca powie, którego.$(br2)Prezenty są po 3, 7 i 14 zamówieniach."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rockraid",
+   "text": "Gdy czekasz na stacji końcowej, mogą przyjść rabusie. Zostań w promieniu 64 bloków i pokonaj ich w 3 minuty, inaczej przepadnie ćwierć ładunku. Pociąg nigdy nie ucierpi."
   }
  ]
 }

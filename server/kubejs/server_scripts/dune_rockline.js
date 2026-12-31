@@ -1,5 +1,5 @@
 // The rock line, in the game: /dune_rockline (rules: dune_rockline_engine.js, design: docs/CREATE_LIFE.md).
-// Closed until an operator types /dune_rockline on. The player builds the line and the train; nothing is ever placed or
+// Opens by itself with a colony and three missions (dune_lots_engine.js). The player builds the line and the train; nothing is ever placed or
 // broken here. Only the goods of the order leave the train, at the arrival.
 const rlMem = { open: null, raids: [] }   // raids: in memory only. After a restart the cargo that was held is simply counted
 const rlUid = p => String(p.uuid)
