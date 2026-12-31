@@ -18,6 +18,11 @@
    "type": "patchouli:text",
    "anchor": "supports",
    "text": "$(l)Apoyos en batalla$()$(br2)Entrega morteros, agua purificada, humo o bengalas al $(l)intendente$() del depósito: guarda hasta $(l)4$() apoyos de cada tipo, para todos.$(br2)En batalla, marca un lugar con el $(l)bastón de mando$() y elige el apoyo en su ventana, a $(l)200$() bloques del depósito como máximo, uno cada $(l)10$() segundos.$(br2)El mortero también hiere a tus hombres."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)El estandarte en campaña$()$(br2)Planta el asta de tu Casa en tu colonia: un $(l)portaestandarte$() acudirá a su pie. Alza con él el estandarte y parte llevándolo en la mano.$(br2)Tus hazañas atraen una emboscada. Véncela para ganar un grado, hasta $(l)5$(), y más recompensa. Los compañeros a menos de $(l)64$() bloques participan.$(br2)Vuelve para cobrar. Si caes a solas, solo pierdes la recompensa."
   }
  ]
 }

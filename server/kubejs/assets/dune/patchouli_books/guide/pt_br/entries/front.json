@@ -18,6 +18,11 @@
    "type": "patchouli:text",
    "anchor": "supports",
    "text": "$(l)Apoios em batalha$()$(br2)Entregue morteiros, água purificada, fumaça ou foguetes ao $(l)intendente$() do depósito: ele guarda até $(l)4$() apoios de cada tipo, para todos.$(br2)Na batalha, marque um lugar com o $(l)bastão de comando$() e escolha o apoio na janela, a até $(l)200$() blocos do depósito, um a cada $(l)10$() segundos.$(br2)O morteiro também fere seus homens."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)O estandarte em campanha$()$(br2)Finque o mastro da sua Casa na sua colônia: um $(l)porta-estandarte$() virá até ele. Erga com ele o estandarte e parta com ele na mão.$(br2)Seus feitos atraem uma emboscada. Vença-a para ganhar um grau, até $(l)5$(), e uma recompensa maior. Companheiros a até $(l)64$() blocos participam.$(br2)Volte para receber. Se cair sem ninguém por perto, só perde a recompensa."
   }
  ]
 }

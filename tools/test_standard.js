@@ -134,6 +134,16 @@ const DEFECTS = [
   [GAME, "  bnrSave(s)   // before the pay: a second click finds nothing\n", ''], [GAME, 'list.slice(1).forEach(en => en.discard())', ''], [GAME, 'bnrMem.gone[k] >= 2', 'bnrMem.gone[k] >= 1'], [GAME, 'if (bnrMem.gone[k] >= 2) en.discard()', ''], [GAME, 'bnrBearers(level, m.x, m.y, m.z, BNR_WIDE)', 'bnrBearers(level, m.x, m.y, m.z, 4)'], [GAME, 'if (spot) en.teleportTo', 'if (false) en.teleportTo'], [GAME, 'if (seen[k]) return', ''],
   [GAME, "return councilHere(p) != null && ", 'return '], [GAME, 'if (run.house != house) {', 'if (false) {'], [GAME, " && String(en.nbt.getCompound('item').getString('id')) == id", '']
 ]
+// the entry of the guide says the numbers of the rules, in every language (tools/front_guide.py)
+{
+  const dir = path.join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide'), langs = fs.readdirSync(dir).filter(l => fs.existsSync(dir + '/' + l + '/entries/front.json'))
+  assert.strictEqual(langs.length, 11)
+  langs.forEach(l => {
+    const page = JSON.parse(fs.readFileSync(dir + '/' + l + '/entries/front.json', 'utf8')).pages.filter(p => p.anchor == 'banner')[0]
+    eq(page.text.replace(/\$\([^)]*\)/g, ' ').match(/\d+/g).map(Number), [5, 64], l)
+  })
+  assert(/steps: \[(\d+, ){4}\d+\]/.test(texts[ENGINE]) && /near: 64,/.test(texts[ENGINE]), 'five grades, 64 blocks')
+}
 let seen = 0
 DEFECTS.forEach(([file, from, to]) => {
   const src = texts[file]

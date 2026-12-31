@@ -1,7 +1,7 @@
 // The banner carried into the field, in the game (rules: dune_standard_engine.js). A standard-bearer keeps the foot of the
 // House's flagpole planted in a colony. Raised there, the banner counts what the House owes its carrier while the
 // standard is held in a hand; each grade brings an ambush. The bounty is paid at the foot of the flagpole, nowhere else.
-// Closed until an operator types /dune_banner on. Called by addRep (dune_factions.js).
+// A lot of dune_lots_engine.js: it opens by itself. Called by addRep (dune_factions.js).
 const BnrBox = Java.loadClass('net.minecraft.world.phys.AABB')
 const BNR_LOOKS = { atreides: 'atreidesofficer', harkonnen: 'harkonnenofficer', corrino: 'sardaukarbashar', fremen: 'fremennaib', smugglers: 'smugglercontact', bene_gesserit: 'sistera' }
 // foes: team -> { tag, until, come, down }
