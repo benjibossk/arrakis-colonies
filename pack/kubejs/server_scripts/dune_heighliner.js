@@ -107,6 +107,7 @@ function hlSpawnPoint(server, p, key) {
 // True when the player now waits in the bay of the oath
 function hlOath(server, p) {
   if (!hlBuild(server, 'oath')) return false
+  playNote(server, 'oath|waits_in_the_hold') // dune_playlog.js
   p.persistentData.putBoolean('dune_hold_oath', true)
   hlSeen[String(p.uuid)] = 0
   hlSpawnPoint(server, p, 'oath')

@@ -25166,7 +25166,7 @@ hash = "9e6a93c924c34a0a69c51996728a835fa46a3e235a12031c202620844371af02"
 
 [[files]]
 file = "kubejs/server_scripts/dune_heighliner.js"
-hash = "f9bec6ba1fc87c8ea95ac1879a5d52de979d3fec11bb657994bb2147b1a485d6"
+hash = "45e1dc0c50ddae14fa90c72854424caf34a6a3f25face24486c36dab3f3bf1e0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hlm.js"
@@ -25286,7 +25286,7 @@ hash = "c6f3d45fcf1576d3a7f0e996ecd6129794d00bbe39a8414435c8143c85877278"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands.js"
-hash = "ed467535a61225ad6d5b976d0765d5f89073c96bc6f394d36475f73051cf8341"
+hash = "9ecdb4441047ae03713fa9e4931f1a99008dc71ecadadec9aeda67f210580ee0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_build.js"
@@ -25574,7 +25574,7 @@ hash = "d13375b65a7ef4cee878ed791753c03782d260abea2e3e037556332a469ac3ab"
 
 [[files]]
 file = "kubejs/server_scripts/dune_playlog.js"
-hash = "fac3faf2526934e0714cdeccc9ebefedbd611ce2a5565fa666657576c5c93445"
+hash = "7ca02c497bb918d7c258d58cc044978d3a3a5643a84150421bc29f3b793c57b9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_poison.js"
