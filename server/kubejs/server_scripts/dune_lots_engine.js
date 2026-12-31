@@ -70,7 +70,7 @@ const LOTS = [
   { id: 'lostsietch', cmd: 'dune_lostsietch', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'desert', doc: 'dune_lsi', f: 'open' },
   { id: 'banner', cmd: 'dune_banner', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'war', key: 'dune_banner_on', t: 'b' },
   { id: 'trophies', cmd: 'dune_trophies', wave: 3, open: false, when: { colony: 1, mission: 4 }, says: 'house', key: 'dune_trophies_on', t: 'b' },
-  { id: 'siege', cmd: 'dune_siege', wave: 3, open: false, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },
+  { id: 'siege', cmd: 'dune_siege', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },
   { id: 'provoke', cmd: 'dune_provoke', wave: 3, open: false, when: { colony: 1, mission: 6 }, need: 'siege', says: 'war', key: 'dune_provoke_on', t: 'b' },
   { id: 'salusa', cmd: 'dune_salusa', wave: 3, open: false, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_salusa', f: 'open' },
   // wave 4: the industries and the works of other worlds

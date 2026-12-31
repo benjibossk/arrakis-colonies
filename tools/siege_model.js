@@ -1,8 +1,9 @@
 // A rough model of an assault, for tools/test_siege.js: the men follow the very orders of dune_siege_engine.js, on the very
 // ground, and shoot when nothing stands between them. It sorts the defences from one another; it does not say how a real
-// fight ends. Its figures come from Troop.java and Soldier.java, but the walking speed, the share of shots that hit and the
-// blows were never measured in game.
-const SPEED = 3, REACH = 18, SHOT = 1.9, HIT = 0.6, PATH = 28, BLADE = 4
+// fight ends. Its figures come from Troop.java and Soldier.java. The share of shots that hit (HIT: a guard, HIT_MEN: an
+// enemy) and the blows were set on 16 assaults played on a server, 11 and 18 men: seconds with the enemy ahead in the heart,
+// guards lost and length of the fight. The walking speed was not measured.
+const SPEED = 3, REACH = 18, SHOT = 1.9, HIT = 0.4, HIT_MEN = 0.3, PATH = 28, BLADE = 2
 const ARROW = armor => 3.9 * (1 - armor * 0.04)
 const KIND = { harkonnen_trooper: [24, 4], harkonnen_rifleman: [20, 2], atreides_trooper: [24, 4] }
 
@@ -50,7 +51,7 @@ function play(E, low, opts) {
     if (!best) return
     who.wait = SHOT
     if (who.i !== undefined) run.used[who.i] = true
-    if (rnd() < HIT) best.hp -= ARROW(best.armor)
+    if (rnd() < (who.i === undefined ? HIT_MEN : HIT)) best.hp -= ARROW(best.armor)
   }
   const pathOf = a => {
     let key = run.gen + ':' + a.to.join(',')

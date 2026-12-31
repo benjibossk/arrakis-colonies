@@ -8355,6 +8355,8 @@
   "dune.sge.no.place": "Za blisko zamieszkanego miejsca.",
   "dune.sge.no.built": "Teren musi być pusty: naturalny grunt, żadnych budowli ani wysokich roślin.",
   "dune.sge.no.steep": "Teren jest zbyt stromy. Najwyżej %s bloków między najniższym a najwyższym punktem. Poszukaj solnej równiny.",
+  "dune.sge.flat": "Równy teren: x %1$s z %2$s, %3$s bloków stąd.",
+  "dune.sge.flat.none": "Nie widać równego terenu. Idź dalej i spróbuj na solnej równinie.",
   "dune.sge.no.none": "Nie masz działki.",
   "dune.sge.no.phase": "Nie teraz: poczekaj, aż na działce będzie można budować.",
   "dune.sge.no.outside": "Stań na oznaczonej działce.",
