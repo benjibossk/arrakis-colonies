@@ -19,6 +19,8 @@ public final class Watch {
     /** Fields that hold several, as a list or by name (one per House, one per group). */
     private static final String[] MANY = {"runs", "ops", "trips"};
     private static final String[] IDS = {"id", "kind", "type", "key", "target", "way"};
+    /** What a script keeps of the operations that ended. */
+    private static final String[] ENDS = {"done", "lost"};
     private static final String[] NUMBERS = {"num", "id"};
     private static final String[] KINDS = {"kind", "id", "type"};
     private static final String[] LANDS = {"land"};
@@ -27,7 +29,7 @@ public final class Watch {
     private static final List<String> OVER = List.of("won", "lost", "done", "over", "late", "end", "closed", "stopped");
 
     private static final class Run {
-        String what, id, state, step;
+        String what, id, state, step, plan;
         boolean many;
         long since;
         boolean told;
@@ -57,9 +59,12 @@ public final class Watch {
         }
         // what is won is kept under "done" by most scripts: without a line here, an operation that closes tells nothing of its end
         boolean first = values.put(key + ".known", "") == null;
-        if (doc.get("done") instanceof Map<?, ?> done) done.forEach((k, v) -> {
+        boolean[] told = {false};
+        for (String end : ENDS) if (doc.get(end) instanceof Map<?, ?> all) all.forEach((k, v) -> {
             String what = String.valueOf(k), is = String.valueOf(v);
-            if (!is.equals(values.put(key + ".done." + what, is)) && !first && what.matches("[a-z_|]{1,40}")) out.add(name + " done: " + what.replace('|', ' '));
+            if (is.equals(values.put(key + "." + end + "." + what, is)) || first) return;
+            told[0] = true;
+            if (what.matches("[a-z_|]{1,40}")) out.add(name + " " + end + ": " + what.replace('|', ' '));
         });
         Map<String, Run> found = new LinkedHashMap<>();
         for (String field : RUNS) if (doc.get(field) instanceof Map<?, ?> m)
@@ -79,11 +84,13 @@ public final class Watch {
             Run was = runs.remove(k);
             boolean unfinished = !was.many && (was.state == null || was.state.equals("run"));
             out.add(was.what + " " + was.id + " closed" + (unfinished ? " without a final state (stopped, abandoned or failed to end)"
-                : was.state == null ? " (last step " + was.step + ")" : " (last state " + was.state + ")"));
+                : was.state != null ? " (last state " + was.state + ")" : was.step.equals("?") ? "" : " (last step " + was.step + ")")
+                + (was.many && !told[0] && doc.get("done") instanceof Map ? ", not noted as won" : ""));
         }
         found.forEach((k, run) -> {
             Run was = runs.put(k, run);
             String what = run.what;
+            if (!run.plan.isEmpty() && (was == null || !run.plan.equals(was.plan))) out.add(what + " " + run.id + " plan " + run.plan);
             if (was == null) out.add(what + " " + run.id + " started or found in progress" + (run.state == null ? "" : ", state " + run.state));
             else if (!was.id.equals(run.id)) out.add(what + " " + run.id + " started (replaces " + was.id + ")");
             else if (!String.valueOf(was.state).equals(String.valueOf(run.state))) out.add(what + " " + run.id + " state " + was.state + " -> " + run.state);
@@ -113,7 +120,7 @@ public final class Watch {
 
     public List<String> running() {
         return runs.entrySet().stream().filter(e -> e.getValue().state == null || !OVER.contains(e.getValue().state))
-            .map(e -> e.getValue().what + " " + e.getValue().id + (e.getValue().state == null ? "" : ", state " + e.getValue().state) + " (step " + e.getValue().step + ")").sorted().toList();
+            .map(e -> e.getValue().what + " " + e.getValue().id + (e.getValue().state == null ? "" : ", state " + e.getValue().state) + (e.getValue().step.equals("?") ? "" : " (step " + e.getValue().step + ")")).sorted().toList();
     }
 
     /** Forgets everything: another world is opened. */
@@ -140,6 +147,12 @@ public final class Watch {
         if (!of.isEmpty() && !of.equals(num)) run.id += " " + of;
         run.state = m.get("state") == null ? null : text(m.get("state"));
         run.step = first(m, STEPS);
+        run.plan = m.get("plan") instanceof String s ? plain(s) : "";
+        if (!run.plan.isEmpty() && m.get("paid") instanceof Map<?, ?> paid) {
+            var price = new ArrayList<String>();
+            paid.forEach((k, v) -> { if (v instanceof Number && !plain(String.valueOf(k)).isEmpty()) price.add(k + " " + text(v)); });
+            if (!price.isEmpty()) run.plan += ", paid " + String.join(", ", price);
+        }
         run.since = now;
         return run;
     }

@@ -500,7 +500,11 @@ function landsMurder(op, i) {
 // st changes as after a front that is won or lost (frontClose), never in another way. busy: a front stands on this land
 function landsSettle(d, st, op, won, prize, busy) {
   delete d.ops[op.house]
-  if (!won) return
+  if (!won) { // kept for the play log: a defeat is not the same as an operation given up
+    if (!d.lost) d.lost = {}
+    d.lost[landsKey(op.house, op.land)] = op.id
+    return
+  }
   d.done[landsKey(op.house, op.land)] = { day: st.day, plan: op.plan }
   if (prize == 'take' && !busy) { warTake(st, op.land, op.house); st.men[op.land] = LANDS_HELD[op.plan] }
   if (prize == 'hold') st.men[op.land] = Math.min(24, st.men[op.land] + Math.round(LANDS_HELD[op.plan] / 2))

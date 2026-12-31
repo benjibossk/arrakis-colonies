@@ -149,10 +149,18 @@ public class PlayLogCheck {
         // one operation per House, lists of numbered ones, the front of the war
         String s = w.document("dune_lands", Map.of("ops", Map.of("atreides", Map.of("id", 3.0, "land", "arrakeen", "state", "plan"))), t).toString();
         check(s.contains("lands 3 arrakeen atreides started") && s.contains("state plan"), "ops " + s);
-        s = w.document("dune_lands", Map.of("ops", Map.of("atreides", Map.of("id", 3.0, "land", "arrakeen", "state", "fight"))), t).toString();
-        check(s.contains("state plan -> fight"), "ops state " + s);
+        s = w.document("dune_lands", Map.of("ops", Map.of("atreides", Map.of("id", 3.0, "land", "arrakeen", "state", "fight", "plan", "seize", "paid", Map.of("powder", 2.0)))), t).toString();
+        check(s.contains("state plan -> fight") && s.contains("plan seize, paid powder 2"), "ops state " + s);
         s = w.document("dune_lands", Map.of("ops", Map.of(), "done", Map.of("atreides|arrakeen", Map.of("day", 4.0))), t).toString();
         check(s.contains("lands done: atreides arrakeen") && s.contains("closed (last state fight)") && !s.contains("without"), "ops end " + s);
+        var fight = Map.of("ops", Map.of("atreides", Map.of("id", 4.0, "land", "basin", "state", "fight")), "done", Map.of());
+        w.document("dune_lands", fight, t);
+        check(w.running().toString().contains("lands 4 basin atreides, state fight") && !w.running().toString().contains("?"), "running " + w.running());
+        s = w.document("dune_lands", Map.of("ops", Map.of(), "done", Map.of(), "lost", Map.of("atreides|basin", 4.0)), t).toString();
+        check(s.contains("lands lost: atreides basin") && !s.contains("not noted"), "lost " + s);
+        w.document("dune_lands", fight, t);
+        s = w.document("dune_lands", Map.of("ops", Map.of(), "done", Map.of()), t).toString();
+        check(s.contains("not noted as won"), "given up " + s);
         String who = "0f8fad5b-d9cb-469f-a165-70867728950e";
         var one = Map.of("num", 1.0, "id", "deep", "m", List.of(who), "i", 0.0);
         var two = Map.of("num", 2.0, "id", "deep", "m", List.of(who), "i", 0.0);
