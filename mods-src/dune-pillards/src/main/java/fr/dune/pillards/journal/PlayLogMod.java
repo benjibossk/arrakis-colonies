@@ -93,8 +93,9 @@ public class PlayLogMod {
         events.addListener(PlayLogMod::travelled);
         events.addListener(net.neoforged.bus.api.EventPriority.LOWEST, PlayLogMod::died);
         events.addListener(PlayLogMod::advanced);
-        events.addListener(PlayLogMod::tickBefore);
-        events.addListener(PlayLogMod::tickAfter);
+        // first in, last out: the scripts of the pack run inside these events, their time must count
+        events.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, PlayLogMod::tickBefore);
+        events.addListener(net.neoforged.bus.api.EventPriority.LOWEST, PlayLogMod::tickAfter);
         l.event(null, null, "game started");
         l.flush();
         Thread writer = new Thread(() -> {
