@@ -157,6 +157,10 @@ file = "config/ftbquests/quests/lang/zh_cn.snbt"
 hash = "b2b701ea873a687111f9b7c507703b2db591bce376932b85625f3ad53f480ea4"
 
 [[files]]
+file = "config/jade/server-plugin-overrides.json"
+hash = "8221ba9238089751494a82ce95ac7f343f1b2a0da36b82fe58090a99bd22b5e1"
+
+[[files]]
 file = "config/legendarysurvivaloverhaul-common.toml"
 hash = "ffbbfcb7f084447cf319d91b9e92c468dbce6c3db68ce36496cc17d5c19d458f"
 
@@ -24298,7 +24302,7 @@ hash = "60392faba85a1f627bbbcb993bceeebec036b44eee169f1a5419177aa0e5d2fc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_banners.js"
-hash = "aa2449a37a669939d467caa58e561cda19784bc1263f70fadf7d4d8fd8c95e9f"
+hash = "e9125523eddf5280f157c997891a59fffa5873d15b101be9ec0b7584cdcfe04a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_banners_engine.js"

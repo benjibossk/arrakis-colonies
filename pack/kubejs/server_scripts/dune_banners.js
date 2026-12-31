@@ -6,7 +6,8 @@
 // that the player stands before the right NPC.
 
 const LVB_LOOK = { atreides: 'pnj/atreidesofficer', harkonnen: 'pnj/harkonnenofficer', corrino: 'pnj/sardaukarbashar', fremen: 'pnj/fremennaib', smugglers: 'pnj/smugglerboss' }
-const LVB_FLAG = { atreides: 'green', harkonnen: 'red', corrino: 'yellow', fremen: 'orange', smugglers: 'cyan' }
+// the cloth of each House (data/dune/banner_pattern)
+const LVB_FLAG = { atreides: 'atreides', harkonnen: 'harkonnen', corrino: 'corrino', fremen: 'fremen', smugglers: 'contrebande' }
 const LVB_SEE = 64, LVB_REACH = 8, LVB_FLAGS = 10, LVB_BREAD = 32
 
 const lvbOn = s => s.persistentData.getBoolean('dune_banners_on')
@@ -73,7 +74,7 @@ function lvbStage(s) {
 // the fire burns while the House has a host, and one banner stands for each company at the camp
 function lvbBanners(s, post, site) {
   const h = lvbHost(s), mine = h && h.house == post.house
-  const n = mine ? Math.min(LVB_FLAGS, lvbHere(h).length) : 0, block = 'minecraft:' + LVB_FLAG[post.house] + '_banner'
+  const n = mine ? Math.min(LVB_FLAGS, lvbHere(h).length) : 0, block = 'minecraft:white_banner'
   if (mine) lvbSet(s, post.fire, 'minecraft:campfire[lit=false]', 'minecraft:campfire[lit=true,signal_fire=true]')
   else lvbSet(s, post.fire, 'minecraft:campfire[lit=true]', 'minecraft:campfire[lit=false]')
   while (post.flags.length > n) {
@@ -85,7 +86,7 @@ function lvbBanners(s, post, site) {
     if (!apuLoaded(s, at.x, at.z)) return
     at.y = lvbY(s, site, at)
     at.b = block
-    frontRun(s, `setblock ${at.x} ${at.y} ${at.z} ${block} keep`)
+    frontRun(s, `setblock ${at.x} ${at.y} ${at.z} ${block}{patterns:[{pattern:"dune:maison_${LVB_FLAG[post.house]}_toile",color:"white"}]} keep`)
     post.flags.push(at)
   }
 }
