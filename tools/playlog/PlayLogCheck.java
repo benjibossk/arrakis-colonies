@@ -161,6 +161,17 @@ public class PlayLogCheck {
         }
         if (lag.tick(t += 60_000_000_000L, 10_000_000L).kind() == Lag.Kind.STALL) stall++;
         check(low == 1 && back == 1 && stall == 1, "low " + low + " back " + back + " stall " + stall);
+        // slow scripts: they run after the measured end of the tick, only the late ticks tell
+        lag = new Lag();
+        low = 0;
+        for (int i = 0; i < 420; i++) {
+            Lag.Report r = lag.tick(t += 95_000_000L, 4_000_000L);
+            if (r != null && r.kind() == Lag.Kind.LOW && r.mspt() > 90) low++;
+        }
+        check(low == 1, "slow scripts " + low);
+        // a player who opens the menu again and again in single player: holes between good ticks, not a slow server
+        lag = new Lag();
+        for (int i = 0; i < 3000; i++) check(lag.tick(t += i % 60 == 59 ? 4_000_000_000L : 50_000_000L, 10_000_000L) == null, "pauses are not slowness");
     }
 
     /** The file read by tools/read_play_log.py in the test, and shown as an example. */

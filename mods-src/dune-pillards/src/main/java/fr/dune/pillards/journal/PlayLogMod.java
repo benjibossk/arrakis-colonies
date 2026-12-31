@@ -93,7 +93,7 @@ public class PlayLogMod {
         events.addListener(PlayLogMod::travelled);
         events.addListener(net.neoforged.bus.api.EventPriority.LOWEST, PlayLogMod::died);
         events.addListener(PlayLogMod::advanced);
-        // first in, last out: the scripts of the pack run inside these events, their time must count
+        // first in, last out; KubeJS runs its tick scripts even later (end of tickServer), Lag sees those by the late ticks
         events.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, PlayLogMod::tickBefore);
         events.addListener(net.neoforged.bus.api.EventPriority.LOWEST, PlayLogMod::tickAfter);
         l.event(null, null, "game started");
@@ -315,6 +315,11 @@ public class PlayLogMod {
 
     private static void tickAfter(ServerTickEvent.Post e) {
         if (log == null) return;
+        if (e.getServer().tickRateManager().tickrate() < 20) {
+            // slowed down on purpose, with /tick rate
+            LAG.reset();
+            return;
+        }
         long now = System.nanoTime();
         Lag.Report r = LAG.tick(now, now - tickStart);
         if (r != null) door(l -> slow(l, e.getServer(), r));

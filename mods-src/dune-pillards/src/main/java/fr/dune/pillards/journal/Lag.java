@@ -9,9 +9,9 @@ public final class Lag {
 
     public record Report(Kind kind, double tps, double mspt, long seconds) {}
 
-    private static final long WINDOW = 10_000_000_000L, STALL = 5_000_000_000L;
+    private static final long WINDOW = 10_000_000_000L, STALL = 5_000_000_000L, LATE = 60_000_000L;
     private long from, lastTick, work, lowSince;
-    private int ticks, low;
+    private int ticks, late, low;
     private boolean told;
     private double worst = 20;
 
@@ -23,10 +23,12 @@ public final class Lag {
             tick(now, spent);
             return new Report(Kind.STALL, 0, 0, gap / 1_000_000_000L);
         }
+        if (lastTick != 0 && now - lastTick > LATE) late++;
         lastTick = now;
         if (from == 0) {
             from = now;
             ticks = 0;
+            late = 0;
             work = 0;
             return null;
         }
@@ -36,10 +38,14 @@ public final class Lag {
         if (span < WINDOW) return null;
         double tps = Math.min(20, ticks * 1e9 / span), mspt = work / 1e6 / ticks;
         long started = from;
+        // KubeJS runs the scripts after the end this mod can see: then the ticks come late one after the other, all along
+        boolean spread = late * 2 > ticks;
+        if (spread) mspt = Math.max(mspt, span / 1e6 / ticks);
         from = now;
         ticks = 0;
+        late = 0;
         work = 0;
-        // a server sped down or frozen on purpose does short ticks: slow means slow AND busy
+        // a pause of a few seconds is one long hole between good ticks: slow means slow AND busy
         if (tps < 15 && mspt > 50) {
             if (low++ == 0) lowSince = started;
             worst = Math.min(worst, tps);
