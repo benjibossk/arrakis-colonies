@@ -10426,6 +10426,8 @@
   "dune.net.envoy.answer.green.no": "%1$s a éconduit le facteur à la station %2$s. Ses hommes arrivent.",
   "dune.net.envoy.answer.spice.yes": "%1$s a rendu aux Fremen leur dû à la station %2$s.",
   "dune.net.envoy.answer.spice.no": "%1$s a éconduit le naib. Les Fremen arrêtent la station %2$s : elle est à réparer de nouveau.",
+  "dune.net.band.held": "Occupant armé",
+  "dune.net.band.raid": "Homme du facteur",
   "dune.net.held.3": "Des ferrailleurs dépeçaient le mât. Ils se lèvent du sable et ne comptent pas partager.",
   "dune.net.held.5": "Des coupeurs de fourrage campent ici. Ils ne veulent pas qu'on replante.",
   "dune.net.held.8": "La station cachée a des occupants depuis des années, et ils l'aiment cachée.",
