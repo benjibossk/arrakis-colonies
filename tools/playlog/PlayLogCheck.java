@@ -161,6 +161,9 @@ public class PlayLogCheck {
         w.document("dune_lands", fight, t);
         s = w.document("dune_lands", Map.of("ops", Map.of(), "done", Map.of()), t).toString();
         check(s.contains("not noted as won"), "given up " + s);
+        w.document("dune_outposts", Map.of("raid", Map.of("id", 1.0, "state", "told")), t);
+        s = w.document("dune_outposts", Map.of("lost", Map.of("atreides|raid", "1:4")), t).toString();
+        check(s.contains("outposts lost: atreides raid") && s.contains("closed (last state told)"), "post lost " + s);
         String who = "0f8fad5b-d9cb-469f-a165-70867728950e";
         var one = Map.of("num", 1.0, "id", "deep", "m", List.of(who), "i", 0.0);
         var two = Map.of("num", 2.0, "id", "deep", "m", List.of(who), "i", 0.0);
