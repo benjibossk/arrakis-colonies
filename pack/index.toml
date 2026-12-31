@@ -25402,11 +25402,11 @@ hash = "e00cb1f6b591893e250e9c7f76d6194e02ec02dda3e264adb7b7213d9b36dd42"
 
 [[files]]
 file = "kubejs/server_scripts/dune_outpost.js"
-hash = "65b3e4ffb9ff1312f2f3869d13132b7583eb094dcdfab075f4117e12d6c146fb"
+hash = "f711269e9cbd36afa7a0afd5449533cb86d50aadd7bce3c5d9f83de3c68db867"
 
 [[files]]
 file = "kubejs/server_scripts/dune_outpost_engine.js"
-hash = "3c5b611f16dad4e06132579f0ec5ca02c5b468068d6b8347925b92cdef4c64b3"
+hash = "8700f5eb8ed0f418f7121917d84469565a3dfcd2c4a9201f76df1ebe7c577051"
 
 [[files]]
 file = "kubejs/server_scripts/dune_paths.js"
