@@ -21,6 +21,11 @@
    "type": "patchouli:text",
    "anchor": "titles",
    "text": "$(l)Títulos$()$(br2)Pedidos, missões, duelos, vermes montados e cercos resistidos rendem $(l)títulos$(). Não dão bônus, mas os outros leem o seu ao lado do nome, e alguns habitantes saúdam você assim.$(br2)Escolha um com o $(l)agente da Guilda$() de um espaçoporto ou com seu $(l)conselheiro$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "trophies",
+   "text": "$(l)Sala dos troféus$()$(br2)Coloque o $(l)estrado$() na sua colônia, sob um teto: um guardião aparece. Pendure os troféus dos campeões vencidos em molduras, a até $(l)12$() blocos.$(br2)Antes de partir, o guardião dá uma ajuda a toda a equipe presente, por $(l)40$() minutos de jogo. A próxima escolha vem $(l)20$() minutos depois."
   }
  ]
 }

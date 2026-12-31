@@ -21,6 +21,11 @@
    "type": "patchouli:text",
    "anchor": "titles",
    "text": "$(l)Titel$()$(br2)Bitten, Missionen, Duelle, Wurmritte und gehaltene Belagerungen bringen dir $(l)Titel$(). Sie geben keinen Vorteil, aber die anderen lesen deinen neben deinem Namen, und manche Bewohner grüßen dich damit.$(br2)Wähle einen beim $(l)Gildenagenten$() eines Raumhafens oder bei deinem $(l)Berater$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "trophies",
+   "text": "$(l)Trophäenhalle$()$(br2)Stell das $(l)Podest$() in deiner Kolonie unter ein Dach: Ein Hüter kommt dazu. Häng die Trophäen besiegter Champions in Rahmen, höchstens $(l)12$() Blöcke entfernt.$(br2)Vor dem Aufbruch gibt der Hüter dem ganzen anwesenden Team eine Hilfe für $(l)40$() Spielminuten. Die nächste Wahl folgt $(l)20$() Minuten später."
   }
  ]
 }

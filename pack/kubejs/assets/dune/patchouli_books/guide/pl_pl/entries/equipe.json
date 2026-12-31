@@ -21,6 +21,11 @@
    "type": "patchouli:text",
    "anchor": "titles",
    "text": "$(l)Tytuły$()$(br2)Prośby, misje, pojedynki, jazda na czerwiach i odparte oblężenia dają ci $(l)tytuły$(). Nie dają premii, ale inni widzą twój obok imienia, a niektórzy mieszkańcy tak cię witają.$(br2)Wybierz tytuł u $(l)agenta Gildii$() w porcie kosmicznym albo u swojego $(l)doradcy$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "trophies",
+   "text": "$(l)Sala trofeów$()$(br2)Postaw $(l)podest$() w swojej kolonii, pod dachem: przyjdzie strażnik. Powieś trofea pokonanych czempionów w ramkach, do $(l)12$() bloków.$(br2)Przed wyprawą strażnik daje jedną pomoc całej obecnej drużynie, na $(l)40$() minut gry. Następny wybór po $(l)20$() minutach."
   }
  ]
 }

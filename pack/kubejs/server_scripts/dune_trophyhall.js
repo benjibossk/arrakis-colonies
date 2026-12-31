@@ -1,6 +1,6 @@
 // The trophy hall, in the game (rules: dune_trophyhall_engine.js). The stand is set down in a colony, under a roof; its
 // keeper comes to stand beside it and reads the trophies of champions framed around. Before leaving, the team takes the
-// breath of a single one. Closed until an operator types /dune_trophies on.
+// breath of a single one. An operator closes it with /dune_trophies off.
 // Read by dune_survival.js (thrNoise) and dune_storms.js (thrHas).
 const THR_BLOCK = 'dune:trophy_stand'
 const ThrBox = Java.loadClass('net.minecraft.world.phys.AABB')
