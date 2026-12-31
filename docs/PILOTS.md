@@ -1,6 +1,6 @@
 # Paid flights on Arrakis
 
-Lot `pilots` (wave 2, closed until `/dune_hop on`). A pilot stands at the spaceport, in Arrakeen, Carthag and the
+Lot `pilots` (open to everybody). A pilot stands at the spaceport, in Arrakeen, Carthag and the
 ecological station, and beside the chief of the larger villages. Right click: a window lists the halts you can fly to.
 
 * **Only places you know.** A halt is discovered by walking within 32 blocks of its pilot.

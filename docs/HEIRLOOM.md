@@ -1,4 +1,4 @@
-# The blade that has a history (lot `heirloom`, wave 3, closed)
+# The blade that has a history (lot `heirloom`, open to everybody)
 
 Wave 3: it rewards duels, chiefs, battles and sieges, which are trials-and-war content.
 Open: `/dune_heirloom on|off|status` (operators). Players type nothing: they right click a master, blade in hand.
@@ -28,4 +28,4 @@ is +1, less than one level of Sharpness stacked on better loot (Sharpness III is
 
 ## Limits
 - Repairing two blades together in a crafting grid makes a new item: the history is lost (anvil repair keeps it).
-- The naib and armsmaster window needs the lot open; a bettered blade keeps its damage bonus if the lot is closed again.
+- The naib and armsmaster window needs the lot on; a bettered blade keeps its damage bonus if the lot is closed again.

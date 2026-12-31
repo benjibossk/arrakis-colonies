@@ -99,6 +99,8 @@ function game(defect) {
   w.nbt.hop_on = false; w.players.push(p); w.seconds(40)
   assert(!w.R.hopFlying(p) && money(p) == 130, 'landed once')
   assert.strictEqual(w.sent.filter(c => c.includes('run tp ana')).length, 1, 'one arrival')
+  const [, y, face] = w.sent.find(c => c.includes('run tp ana')).match(/tp ana \S+ (\S+) \S+ facing \S+ (\S+)/)
+  assert.strictEqual(y, face, 'on the floor of the pilot, eyes level')
   assert(p.persistentData.getDouble('hop_rest') > w.clock.time, 'a rest after the flight')
   // closed: no new flight
   p.persistentData.remove('hop_rest'); w.R.hopStart(w.server, p, 2); w.seconds(10)
@@ -164,7 +166,8 @@ const DEFECTS = {
   'death cancelled too early': swap('  p.health = p.maxHealth', '  e.cancel()\n  p.health = p.maxHealth'),
   'death not caught': swap("  else p.persistentData.remove('hop_flight')\n  e.cancel()", "  else p.persistentData.remove('hop_flight')"),
   'passenger can be hurt': swap('v.isPlayer() && hopFlying(v) || ', ''),
-  'friend rides free': swap('b.members[String(p.uuid)] = true', '')
+  'friend rides free': swap('b.members[String(p.uuid)] = true', ''),
+  'lands under the pilot': swap('[[0, 1, -1], [2, -2, 3]]', '[[-2, 0, 1], [-1, 2, 3]]')
 }
 let seen = 0
 for (const name of Object.keys(DEFECTS)) {

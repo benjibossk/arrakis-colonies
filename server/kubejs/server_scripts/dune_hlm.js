@@ -86,7 +86,7 @@ function hlmTalk(p, who) {
   if (!step) { sietchSays(p, who, TR('hlm.done')); return true }
   if (d.ids.length < step.need) { sietchSays(p, who, TR('hlm.young', String(step.need - d.ids.length))); return true }
   sietchSays(p, who, TR('hlm.ready', TR('hlm.lore.step' + (d.t + 1))))
-  hlmCost(d, kind).forEach(c => p.tell(Text.of(' ' + c[1] + ' x ').color('gray').append(Item.of(c[0]).hoverName.copy().color('gray'))))
+  hlmCost(d, kind).forEach(c => p.tell(TR('lnd.count', String(c[1]), Item.of(c[0]).hoverName).color('white')))
   dvTellraw(s, p, [dvButton('hlm.button.work', 'green', '/dune_heirloom work')])
   return true
 }
