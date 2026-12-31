@@ -48,7 +48,7 @@ function thrShown(level, at) {
 function thrRoof(level, at) { return Number(level.getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, at[1], at[3])) > at[2] + 1 }   // dune_terrain.js
 
 // ---------- the keeper ----------
-// A soldier on hold runs up to 12 blocks after an enemy: each keeper carries the place of his stand, and is looked for wide
+// Each keeper carries the place of his stand, and is looked for wide: in an older world he may have run up to 12 blocks after an enemy
 function thrMark(at) { return 'thr_at_' + at[1] + '_' + at[2] + '_' + at[3] }
 function thrKeepers(level, at) {
   let out = [], mark = thrMark(at)
@@ -74,7 +74,12 @@ function thrKeep(s, level, at, p) {
   list.slice(1).forEach(en => en.discard())
   if (list.length) {
     thrMem.gone[k] = 0
-    let en = list[0], spot = Math.hypot(en.x - at[1] - 0.5, en.y - at[2], en.z - at[3] - 0.5) > 3 ? thrSpot(level, at) : null
+    let en = list[0], spot = Math.hypot(en.x - at[1] - 0.5, en.y - at[2], en.z - at[3] - 0.5) > 2 ? thrSpot(level, at) : null
+    // a keeper turns the head but does not walk: a soldier on hold strolls and runs after every enemy
+    if (!en.getTags().contains('thr_still')) {
+      s.runCommandSilent(`execute in ${at[0]} run attribute @e[tag=thr_keeper,tag=${thrMark(at)},limit=1] minecraft:generic.movement_speed base set 0`)
+      en.addTag('thr_still')
+    }
     if (spot) en.teleportTo(spot[0] + 0.5, spot[1], spot[2] + 0.5)
     return
   }

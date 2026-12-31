@@ -26166,7 +26166,7 @@ hash = "4e0284f7aeeb73e4f1e7d4c22a05efbac05e8b82a6e5745e20543f98b2da482d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trophyhall.js"
-hash = "fadc73d5391fd861c816274758bafc0bc9d7c79ea705642dc4f5f97b2a83621d"
+hash = "248149a8af172c8855373d429595585fcfd30cbad25d58bbc13d0cdcefeae5cb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trophyhall_engine.js"
@@ -26218,7 +26218,7 @@ hash = "ae3c1dad63df83fba3aca786552ed37b01d766f8ffd3c4493787b2d3346c0087"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_town.js"
-hash = "8dd16b8a9f4a6e497532e6dfab65c8c86fd5d27fd2a458d5c9e3032394eba0e1"
+hash = "b5b1d3de0c2264bb31c7b30e1b084575e38618452f2708f055aef3b4f0f7ab53"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voice_ready.js"
