@@ -93,6 +93,15 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         // patrols of the dune_creatures mod
         var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
         if (id.getNamespace().equals("dune_creatures")) return PATROUILLES.get(id.getPath());
+        // the people of Chronicle Caravans (caravan master, guards, road builder, mayor) are smugglers
+        if (id.getNamespace().equals("chroniclecaravans")) {
+            return switch (id.getPath()) {
+                case "caravan_master", "town_mayor" -> "dune:contrebande/noble";
+                case "caravan_guard" -> "dune:contrebande/knight";
+                case "road_builder" -> "dune:contrebande/builder";
+                default -> null;
+            };
+        }
         // illagers left in old worlds: drawn as Harkonnen, never with the illager body
         var t = e.getType();
         return t == EntityType.PILLAGER ? "dune:harkonnen/archer" : t == EntityType.VINDICATOR ? "dune:harkonnen/knight"

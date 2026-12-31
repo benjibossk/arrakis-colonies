@@ -1,0 +1,32 @@
+{
+ "name": "Schmugglerkarawanen",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Schmuggler durchqueren Arrakis mit beladenen Kulons. Gib ihnen einen Halt: ein $(l)Karawanen-Steinmal$() aus einem Leuchtglobus, einem Solari und drei glatten Sandsteinen. Rechtsklick zeigt, wann die nächste kommt.$(br2)Ein zweites Steinmal in weniger als $(l)720 Blöcken$() Entfernung eröffnet eine Route. Die Karawanen folgen der Straße, die du zwischen beiden baust."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Rechtsklick auf den $(l)Handelsmeister$(): Er verkauft Wasser, Essen und Raritäten und kauft Kakteen, Leder, Wolle, Glas und Sandstein. Die Preise folgen dem Markt: Schau hin, bevor du kaufst.$(br2)Handle mit den Karawanen und verteidige sie gegen Banditen: Die Schmuggler werden dir mehr vertrauen und bessere Waren zeigen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Baue eine Straße: Karawanen folgen ihr und laufen darauf $(l)30 % schneller$(). Festgetretener Schlamm, Kies, Sandstein und Bretter zählen alle.$(br2)Auch eine Dorfglocke ist ein Halt, sobald du dort warst. Nachts lagern die Karawanen. Stelle ein $(l)Rastschild$() neben ein Bett: Sie schlafen dort und zahlen dir am Morgen. Lass eine Truhe neben dem Schild."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Eilig? Benutze eine $(l)Plasstahl-Platte$() an einem Steinmal: Sofort kommt eine Karawane. Danach brauchen die Schmuggler 10 Minuten bis zum nächsten Auftrag.$(br2)Der Reiter $(l)Dienste$() einer Karawane bietet Arbeit gegen Solari. Ein Straßentrupp baut die Straße zu einem anderen Halt. Ein Geleit zieht mit der Karawane und wehrt Banditen ab."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Der Reiter $(l)Fracht$() schickt für Solari ein Paket zu einem anderen Halt. Es reist mit der nächsten Karawane in seine Richtung.$(br2)Eine $(l)Frachtrampe$() im Umkreis von 8 Blöcken um ein Steinmal macht das allein. Am Amboss nach einem Halt benannt, verschickt sie ihren Inhalt und zahlt mit den Solari darin. Ohne Namen empfängt sie."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Ein $(l)Basarstand$() nahe einem Steinmal handelt mit den Karawanen, während du fort bist. Trichter füllen und leeren ihn.$(br2)Ein Redstone-Impuls an einem Steinmal ruft eine Karawane, bezahlt mit einer Plasstahl-Platte aus einer Truhe daneben. Ein Komparator liest $(l)15$(), solange eine Karawane da ist, und 1 bis 7, während eine unterwegs ist."
+  }
+ ]
+}

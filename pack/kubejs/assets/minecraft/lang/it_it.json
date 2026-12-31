@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "Abitante"
+ "entity.minecraft.villager.nitwit": "Abitante",
+ "subtitles.entity.wandering_trader.ambient": "Contrabbandiere che borbotta",
+ "subtitles.entity.wandering_trader.death": "Contrabbandiere che muore",
+ "subtitles.entity.wandering_trader.disappeared": "Contrabbandiere che scompare",
+ "subtitles.entity.wandering_trader.drink_milk": "Contrabbandiere che beve",
+ "subtitles.entity.wandering_trader.drink_potion": "Contrabbandiere che beve",
+ "subtitles.entity.wandering_trader.hurt": "Contrabbandiere ferito",
+ "subtitles.entity.wandering_trader.no": "Contrabbandiere che rifiuta",
+ "subtitles.entity.wandering_trader.reappeared": "Contrabbandiere che appare",
+ "subtitles.entity.wandering_trader.trade": "Contrabbandiere che commercia",
+ "subtitles.entity.wandering_trader.yes": "Contrabbandiere che accetta",
+ "subtitles.entity.llama.ambient": "Bestia da soma che grugnisce",
+ "subtitles.entity.llama.angry": "Bestia da soma che grugnisce furiosa",
+ "subtitles.entity.llama.chest": "Carichi che vengono legati",
+ "subtitles.entity.llama.death": "Bestia da soma che muore",
+ "subtitles.entity.llama.eat": "Bestia da soma che mangia",
+ "subtitles.entity.llama.hurt": "Bestia da soma ferita",
+ "subtitles.entity.llama.spit": "Bestia da soma che sputa",
+ "subtitles.entity.llama.step": "Passi di bestia da soma"
 }

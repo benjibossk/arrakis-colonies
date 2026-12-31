@@ -62,6 +62,9 @@ function rules(g) {
   const post = { x: 0, z: 0 }
   assert(g.slsSignal([{ x: 20, z: 0 }, { x: 1, z: 1 }], post, false)); assert(!g.slsSignal([{ x: 2, z: 0 }, { x: 1, z: 1 }], post, false))
   assert(!g.slsSignal([{ x: 20, z: 0 }], post, true))
+  // no tiger appears by the post, and one who fights at the way in does not cut the signal: it has to be sought
+  const last = g.SLS_PIECES.last, by = last.spots.post, far = q => Math.hypot(q[0] - by[0], q[1] - by[1]) > g.SLS.signal + 1.5
+  assert(last.foes.every(far), 'a tiger appears by the post'); assert(far([6, 0]), 'the way in is by the post')
   assert(g.slsFollowers(1, true) < g.slsFollowers(1, false))
   // the bag
   const bag = (id, law, food) => g.slsBag([{ id, food }], law || 'carry')
