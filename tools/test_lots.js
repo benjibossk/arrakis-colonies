@@ -6,9 +6,10 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts'), read = f =>
 const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
-const OPEN = ('dfive evening giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
+const OPEN = ('lands rakis dfive evening giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
   'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke').split(' ')
-const WAVES = { 5: 'rakis lands' }
+// a wave holds the lots that wait for their trial, as { 1: 'name name' }. None waits today
+const WAVES = {}
 // switches that are not a lot: the trial mode of an operator
 const NOT_LOTS = { dune_guerrilla_test: 'trial', dune_campaign_test: 'trial', dune_crus_test: 'trial', dune_tactics_test: 'trial', dune_lne_test: 'trial' }
 
@@ -101,7 +102,7 @@ function world(data, group, eng, broken) {
     return out
   }
   w.said = id => vm.runInContext('lotsSaid', ctx)(s, vm.runInContext('lotsFind', ctx)(id))
-  w.opened = () => OPEN.concat(Object.values(WAVES).join(' ').split(' ')).filter(id => w.said(id) === true)
+  w.opened = () => OPEN.concat(Object.values(WAVES).join(' ').split(' ').filter(Boolean)).filter(id => w.said(id) === true)
   w.minutes = n => { for (let i = 0; i < n; i++) w.tick() }
   return w
 }
@@ -143,10 +144,10 @@ function game(R, eng) {
   ;['supply', 'case', 'sea'].forEach(id => assert.strictEqual(w.said(id), true, id)); assert(w.said('lwk') !== true, 'needs the schools')
   // an operator closes a lot that was not open yet
   w = world({}, FULL, eng); assert.deepStrictEqual(w.op('close', 'sea'), ['sea: closed']); w.op('close', 'lands')
-  assert(w.op('', '').some(l => /sea: closed by an operator/.test(l)) && w.op('', '').some(l => /rakis: closed {2}/.test(l))); w.op('open', '5')
-  assert.deepStrictEqual(w.opened(), ['front'].concat(WAVES[5].split(' '))); w.minutes(900); assert.strictEqual(w.said('sea'), false)
+  assert(w.op('', '').some(l => /sea: closed by an operator/.test(l)) && w.op('', '').some(l => /rakis: waits: colony 1, era 5/.test(l))); w.op('open', 'rakis')
+  assert.deepStrictEqual(w.opened().sort(), ['front', 'rakis']); w.minutes(900); assert.strictEqual(w.said('lands'), false, 'closed by an operator before it opened'); assert.strictEqual(w.said('sea'), false)
   w.op('auto', 'sea'); assert(w.op('', '').some(l => /sea: waits/.test(l))); w.minutes(30); assert.strictEqual(w.said('sea'), true, 'given back')
-  w.op('close', '5'); assert.deepStrictEqual(WAVES[5].split(' ').filter(id => w.said(id)), [])
+  w.op('close', '0'); assert.deepStrictEqual(w.opened(), []); assert.deepStrictEqual(w.op('open', '5'), ['No such lot or wave: 5'])
   assert.deepStrictEqual(w.op('open', 'nothing'), ['No such lot or wave: nothing']); assert(!w.root.guard({ hasPermission: n => n < 2 }))
   w = world({}, {}, eng); w.op('open', 'all'); assert.strictEqual(w.opened().length, R.LOTS.length); w.op('close', 'all'); assert.deepStrictEqual(w.opened(), []); assert.deepStrictEqual(w.log, [])
   // the old command of dune_d5x.js, on a lot that waits
@@ -172,7 +173,7 @@ function names() {
 
 const good = engine(); register(good); names(); texts(good); game(good, read('dune_lots_engine.js'))
 const swap = (a, b) => src => src.replace(a, b)
-const DEFECTS = { 'a lot is missing': swap(/ {2}\{ id: 'blade'.*\n/, ''), 'a wave opens': swap("wave: 5, open: false", "wave: 5, open: true"),
+const DEFECTS = { 'a lot is missing': swap(/ {2}\{ id: 'blade'.*\n/, ''), 'a wave opens': swap("cmd: 'dune_lands', wave: 0", "cmd: 'dune_lands', wave: 5"), 'a lot stays shut': swap("cmd: 'dune_rakis', wave: 0, open: true", "cmd: 'dune_rakis', wave: 0, open: false"),
   'a login closes the fall': swap("f: 'on', soft: true", "f: 'on'"),
   'no rest': swap('st.rest = LOTS_REST', 'st.rest = 0'), 'an operator is not heard': swap('now === false && !lot.soft && !st.free[lot.id]', 'false'),
   'the group is not asked': swap('!lotsReady(lot, has)', 'false'), 'need is forgotten': swap("lot.need && said(lotsFind(lot.need)) !== true ||", ''),

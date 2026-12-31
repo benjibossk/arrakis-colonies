@@ -845,3 +845,18 @@ console.log(`lands ok, ${DEFECTS.length} defects put back and all seen`)
   const source = fs.readFileSync(require('path').join(__dirname, '../server/kubejs/server_scripts/dune_lands.js'), 'utf8')
   assert(/putBoolean\('dune_lands_on', what == 'on'\)\s*c\.source\.sendSuccess\(TR\('lnd\.switch\.' \+ what\), true\)/.test(source), '/dune_lands on|off says nothing')
 }
+// the pages of the guide say the numbers of the game (tools/lands_guide.py), and the last fight has no button where Rakis lives
+{
+  const fs = require('fs'), path = require('path'), S = path.join(__dirname, '../server/kubejs/server_scripts'), src = f => fs.readFileSync(path.join(S, f), 'utf8')
+  const num = (f, re) => Number(re.exec(src(f))[1])
+  const lands = new Set((src('dune_war_engine.js').match(/const WAR_LANDS = [\s\S]*?\n\}/) || [''])[0].match(/^ {2}\w+(?=:)/gm) || [])
+  const want = { lands: [lands.size, 3, num('dune_lands_engine.js', /LANDS_IDLE = (\d+)/), num('dune_lands_engine.js', /LANDS_REST = (\d+)/)].join(),
+    rakis: [num('dune_fall_engine.js', /FALL_LENGTH = \{.*\br: (\d+)/) / 60, src('dune_rakis_engine.js').match(/RK_PADS = \[(.*?)\]/)[1].split(',').length].join() }
+  const guide = path.join(S, '../assets/dune/patchouli_books/guide')
+  fs.readdirSync(guide).filter(l => fs.existsSync(path.join(guide, l, 'entries', 'front.json'))).forEach(l => Object.keys(want).forEach(a => {
+    const page = JSON.parse(fs.readFileSync(path.join(guide, l, 'entries', 'front.json'), 'utf8')).pages.find(q => q.anchor == a)
+    assert(page, l + ': no page ' + a)
+    assert.strictEqual(page.text.match(/\$\(l\)\d+\$\(\)/g).map(m => m.replace(/\D/g, '')).join(), want[a], l + ' ' + a + ': other numbers than the game')
+  }))
+  assert(/\['dune_rakis',[^\n]*x\.ron && rakisMay\(s\)/.test(src('dune_counsel.js')), 'the last fight has a button where Rakis was saved')
+}

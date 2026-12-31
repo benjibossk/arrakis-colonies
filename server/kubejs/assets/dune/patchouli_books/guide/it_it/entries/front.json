@@ -38,6 +38,16 @@
    "type": "patchouli:text",
    "anchor": "prisoner",
    "text": "$(l)Prigioniero$()$(br2)Quando un Harkonnen o un Sardaukar ti abbatte, hai $(l)20$() secondi per arrenderti. Se taci, muori come sempre.$(br2)Se ti arrendi, ti svegli in una cella vicino a Carthag con tutte le tue cose. Parla col Fremen accanto, raschia accovacciato la pietra crepata e alzati quando arriva il carceriere. Gli amici possono battere le guardie. Dopo $(l)10$() minuti ti buttano fuori."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "lands",
+   "text": "$(l)Le terre di Arrakis$()$(br2)La mappa di guerra ha $(l)8$() terre, e ognuna si vince a modo suo. Chiedete un'operazione al vostro consigliere: una sola alla volta per Casa.$(br2)Scegliete uno dei $(l)3$() piani, portate il suo prezzo, cercate il fatto nascosto, poi attaccate.$(br2)Dopo $(l)6$() giorni di guerra senza visite si chiude e rende quanto pagato. Una terra vinta riposa $(l)8$() giorni di guerra."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rakis",
+   "text": "$(l)Rakis: l'ultima battaglia$()$(br2)Se Rakis è andata perduta nella vostra storia, il vostro consigliere può chiamare un'ultima grande battaglia, di $(l)22$() minuti.$(br2)Rakis cade qualunque cosa facciate. Rifornite i posti perché arrivino le famiglie dei $(l)3$() quartieri, trainate un verme alla sua nave e tenete i campi fino al decollo. Più salvate, migliore è la paga."
   }
  ]
 }

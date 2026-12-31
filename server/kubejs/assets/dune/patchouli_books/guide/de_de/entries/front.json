@@ -38,6 +38,16 @@
    "type": "patchouli:text",
    "anchor": "prisoner",
    "text": "$(l)Gefangen$()$(br2)Streckt dich ein Harkonnen oder Sardaukar nieder, hast du $(l)20$() Sekunden, um dich zu ergeben. Schweigst du, stirbst du wie sonst.$(br2)Ergibst du dich, erwachst du mit deiner Habe in einer Zelle bei Carthag. Sprich mit dem Fremen nebenan, schab geduckt am rissigen Stein und steh auf, wenn der Wärter kommt. Freunde können die Wachen schlagen. Nach $(l)10$() Minuten wirft man dich hinaus."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "lands",
+   "text": "$(l)Die Länder von Arrakis$()$(br2)Die Kriegskarte hat $(l)8$() Länder, und jedes gewinnt man anders. Bittet euren Berater um eine Operation: nur eine zugleich je Haus.$(br2)Wählt einen der $(l)3$() Pläne, bringt seinen Preis, sucht die verborgene Tatsache, dann greift an.$(br2)Nach $(l)6$() Kriegstagen ohne Besuch endet sie, das Bezahlte kommt zurück. Ein gewonnenes Land ruht $(l)8$() Kriegstage."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rakis",
+   "text": "$(l)Rakis: der letzte Kampf$()$(br2)Ging Rakis in eurer Geschichte verloren, kann euer Berater eine letzte große Schlacht ausrufen: $(l)22$() Minuten.$(br2)Rakis fällt, was ihr auch tut. Versorgt die Posten, damit die Familien der $(l)3$() Viertel ankommen, zieht einen Sandwurm zu seinem Schiff und haltet die Felder bis zum Start. Je mehr ihr rettet, desto besser der Lohn."
   }
  ]
 }

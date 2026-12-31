@@ -25,7 +25,8 @@ checks: `node tools/test_fall_engine.js`, `node tools/test_fall.js`.
 
 ## The last fight for Rakis (chapter r)
 
-A fourth great battle, apart from the three of Arrakeen: its own switch and command, closed by default. Offered only
+A fourth great battle, apart from the three of Arrakeen: its own switch and command. It opens by itself after the fall of
+Arrakeen has opened, once somebody has a colony and the fifth era has begun. Offered only
 in a world where Rakis was lost (the choice of era 5); `/dune_rakis test` works anywhere. 22 minutes. The planet is
 lost whatever happens, and no mission waits for this battle.
 

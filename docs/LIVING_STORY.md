@@ -470,7 +470,7 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 
 ### 5.8 Each land its own rule of war (two lands played; three more written, never played)
 
-**Closed by default.** The button on the war table and the commands stay shut until an operator types `/dune_lands on`; `/dune_lands off` shuts them again, and an operation already begun can still be finished. They open once both battles have been won in play.
+**They open by themselves** once somebody has a colony, seven missions are done and the great battles of Arrakeen are open (`dune_lots_engine.js`). For an operator: `/dune_lands on` and `/dune_lands off`; an operation already begun can still be finished.
 
 **Played twice, by one tester, with teleports and operator commands.** No real length was measured, and nobody has played either land from start to end without help.
 
@@ -556,7 +556,7 @@ The last line was worked out before the three columns existed. It comes from sta
 
 #### The three wild lands (played by testers only)
 
-One tester has tried all three in game, and two players the Polar Cap; not every plan has been played. Code: `dune_lands_wild.js` (what they share) and one `dune_lands_land_*.js` each; tests: `tools/test_lands_wild.js`. Closed by default like the others. These rules are ours, not facts of the books: the wiki export has no page for the ground of the Funeral Plain or of the polar regions.
+One tester has tried all three in game, and two players the Polar Cap; not every plan has been played. Code: `dune_lands_wild.js` (what they share) and one `dune_lands_land_*.js` each; tests: `tools/test_lands_wild.js`. They open with the others. These rules are ours, not facts of the books: the wiki export has no page for the ground of the Funeral Plain or of the polar regions.
 
 | | Funeral Plain | Southern Ergs | Polar Cap |
 | --- | --- | --- | --- |
