@@ -626,4 +626,15 @@ function flight(opt, end) {
   assert(ground({ y: 70, id: 'minecraft:sand' }), 'the sand under the machine is kept')
   assert(!ground({ y: 71, id: 'minecraft:sand' }))
 }
+// ---- the page of the guide says the numbers of the game ----
+{
+  const kube = path.join(__dirname, '../server/kubejs'), langs = fs.readdirSync(path.join(kube, 'assets/dune/lang')).filter(f => f.endsWith('.json'))
+  const want = [g.SPR.men, g.SPR.fee, 3, g.SPR.holdMax, g.SPR.rest / 1200].map(String).sort()
+  assert.strictEqual(plain(g.sprOffer(7, 1)).length, 3, 'three fields are offered')
+  langs.forEach(f => {
+    const page = JSON.parse(fs.readFileSync(path.join(kube, 'assets/dune/patchouli_books/guide', f.slice(0, -5), 'entries/epice.json'), 'utf8')).pages.find(p => p.anchor === 'spicerun')
+    assert(page, f + ': no page')
+    assert.deepStrictEqual([...page.text.matchAll(/\$\(l\)(\d+)\$\(\)/g)].map(m => m[1]).sort(), want, f + ': other numbers than the game')
+  })
+}
 console.log('spicerun: all tests passed')

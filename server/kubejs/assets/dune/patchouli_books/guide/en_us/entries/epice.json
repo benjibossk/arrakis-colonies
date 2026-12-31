@@ -7,6 +7,11 @@
   {
    "type": "patchouli:text",
    "text": "Spice blows are announced in chat with their coordinates.$(br2)Rush to harvest the spice sand: about a minute later, the worm arrives."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "spicerun",
+   "text": "$(l)The spice run$()$(br2)Your counsellor leases a harvester and $(l)6$() men for $(l)40$() solari. Choose one of $(l)3$() fields, place your men, then start.$(br2)Keep a lookout: without one you hear the worm late. Call the carryall in time, or the worm takes everything. The hold keeps $(l)144$() spice, shared by the crew. Next lease after $(l)30$() minutes."
   }
  ]
 }

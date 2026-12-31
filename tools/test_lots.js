@@ -6,9 +6,9 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts'), read = f =>
 const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
-const OPEN = ('scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
+const OPEN = ('spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
   'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke').split(' ')
-const WAVES = { 2: 'spicerun prisoner',
+const WAVES = { 2: 'prisoner',
   4: 'industry network ixian giedi', 5: 'dfive evening rakis lands' }
 // switches that are not a lot: the trial mode of an operator
 const NOT_LOTS = { dune_guerrilla_test: 'trial', dune_campaign_test: 'trial', dune_crus_test: 'trial', dune_tactics_test: 'trial', dune_lne_test: 'trial' }
@@ -122,7 +122,7 @@ function game(R, eng) {
   // everything is done: all the lots of the default, and none of a wave, never two words within the rest
   w = world({}, FULL, eng)
   let last = -99
-  for (let i = 0; i < 600; i++) {
+  for (let i = 0; i < 900; i++) {
     const n = w.told.length; w.minutes(1)
     assert(w.told.length - n <= 1, 'two words at once')
     if (w.told.length > n) { assert(i - last >= R.LOTS_REST, 'words too close: ' + (i - last)); last = i }
@@ -139,12 +139,12 @@ function game(R, eng) {
   ;['breakers', 'belt', 'signet'].forEach(id => assert.strictEqual(again.said(id), false, id + ' was closed by an operator'))
   // an old world, before the register: what was closed by hand stays closed, what was open stays open, and it is not told
   w = world({ dune_breakers: 0, osc_open: 0, dune_belt: '{"open":false,"next":4}', dune_supply: 1, dune_front_off: 1, dune_case: '{"open":true,"runs":[]}', vil_on: '0' }, FULL, eng)
-  w.minutes(600)
+  w.minutes(900)
   ;['breakers', 'oldschools', 'belt', 'front', 'villages'].forEach(id => assert.strictEqual(w.said(id), false, id + ' of an old world'))
   ;['supply', 'case', 'sea'].forEach(id => assert.strictEqual(w.said(id), true, id)); assert(w.said('lwk') !== true, 'needs the schools')
   // an operator closes a lot that was not open yet
   w = world({}, FULL, eng); assert.deepStrictEqual(w.op('close', 'sea'), ['sea: closed']); w.op('close', 'dfive'); w.op('open', '2')
-  assert.deepStrictEqual(w.opened(), ['front'].concat(WAVES[2].split(' '))); w.minutes(600); assert.strictEqual(w.said('sea'), false)
+  assert.deepStrictEqual(w.opened(), ['front'].concat(WAVES[2].split(' '))); w.minutes(900); assert.strictEqual(w.said('sea'), false)
   assert(w.op('', '').some(l => /sea: closed by an operator/.test(l)) && w.op('', '').some(l => /ixian: closed {2}/.test(l)))
   w.op('auto', 'sea'); assert(w.op('', '').some(l => /sea: waits/.test(l))); w.minutes(30); assert.strictEqual(w.said('sea'), true, 'given back')
   w.op('close', '2'); assert.deepStrictEqual(WAVES[2].split(' ').filter(id => w.said(id)), [])
@@ -153,11 +153,11 @@ function game(R, eng) {
   // the old command of dune_d5x.js, on a lot that waits
   w = world({}, FULL, eng); vm.runInContext('lotsSay', w.ctx)(w.s, 'evening'); assert(JSON.parse(w.data.dune_lots).did.evening)
   // the document of the fall is written at the first login, closed: nobody chose, it opens like the others
-  w = world({ dune_fall: '{"on":false,"treason":false,"run":null}' }, FULL, eng); w.minutes(600); assert.strictEqual(w.said('fall'), true, 'the fall opens after a login')
+  w = world({ dune_fall: '{"on":false,"treason":false,"run":null}' }, FULL, eng); w.minutes(900); assert.strictEqual(w.said('fall'), true, 'the fall opens after a login')
   assert(/x\.on = on\n\s+fallSave\(s, x\)\n(?:\s*\/\/.*\n)?\s+lotsSay\(s, 'fall'\)/.test(fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_fall.js'), 'utf8').replace(/\r/g, '')), 'the old command of the fall says that somebody chose')
   // one lot that fails does not stop the others, and its document is not touched
-  w = world({}, FULL, eng, 'bltSwitch'); w.minutes(600); assert(w.said('sea')); assert.strictEqual(w.log.length, 1)
-  w = world({ dune_belt: '{broken' }, FULL, eng); w.minutes(600); assert.strictEqual(w.data.dune_belt, '{broken'); assert(w.said('sea'))
+  w = world({}, FULL, eng, 'bltSwitch'); w.minutes(900); assert(w.said('sea')); assert.strictEqual(w.log.length, 1)
+  w = world({ dune_belt: '{broken' }, FULL, eng); w.minutes(900); assert.strictEqual(w.data.dune_belt, '{broken'); assert(w.said('sea'))
 }
 function texts(R) {
   const want = Array.from(new Set(R.LOTS.filter(l => l.says).map(l => 'dune.lots.news.' + l.says)))

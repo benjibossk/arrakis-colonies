@@ -7,6 +7,11 @@
   {
    "type": "patchouli:text",
    "text": "As erupções de especiaria são anunciadas no chat com suas coordenadas.$(br2)Corra para colher a areia de especiaria: cerca de um minuto depois, o verme chega."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "spicerun",
+   "text": "$(l)A corrida da especiaria$()$(br2)Seu conselheiro aluga uma colheitadeira e $(l)6$() homens por $(l)40$() solari. Escolha um de $(l)3$() campos, posicione os homens e comece.$(br2)Tenha um vigia: sem ele, você ouve o verme tarde. Chame o carryall a tempo, ou o verme leva tudo. O porão guarda $(l)144$() de especiaria, dividida entre vocês. Novo aluguel após $(l)30$() minutos."
   }
  ]
 }

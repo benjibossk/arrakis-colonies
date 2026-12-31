@@ -7,6 +7,11 @@
   {
    "type": "patchouli:text",
    "text": "Le eruzioni di spezia sono annunciate in chat con le coordinate.$(br2)Corri a raccogliere la sabbia di spezia: circa un minuto dopo, arriva il verme."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "spicerun",
+   "text": "$(l)La corsa alla spezia$()$(br2)Il tuo consigliere noleggia una mietitrice e $(l)6$() uomini per $(l)40$() solari. Scegli uno di $(l)3$() campi, disponi gli uomini e comincia.$(br2)Tieni una vedetta: senza, senti tardi il verme. Chiama il carryall in tempo, o il verme prende tutto. La stiva tiene $(l)144$() di spezia, divisa tra voi. Nuovo noleggio dopo $(l)30$() minuti."
   }
  ]
 }

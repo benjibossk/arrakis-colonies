@@ -7,6 +7,11 @@
   {
    "type": "patchouli:text",
    "text": "Spice-Eruptionen werden samt Koordinaten im Chat angekündigt.$(br2)Eile zum Spice-Sand und ernte ihn: Etwa eine Minute später erscheint der Wurm."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "spicerun",
+   "text": "$(l)Die Spice-Fahrt$()$(br2)Dein Berater vermietet einen Ernter und $(l)6$() Mann für $(l)40$() Solari. Wähle eines von $(l)3$() Feldern, stelle deine Leute auf und fang an.$(br2)Halte einen Ausguck: Ohne ihn hörst du den Wurm spät. Ruf den Carryall rechtzeitig, sonst holt der Wurm alles. Der Laderaum fasst $(l)144$() Spice für die ganze Mannschaft. Nächste Miete nach $(l)30$() Minuten."
   }
  ]
 }

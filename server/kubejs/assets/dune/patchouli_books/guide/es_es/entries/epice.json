@@ -7,6 +7,11 @@
   {
    "type": "patchouli:text",
    "text": "Los estallidos de especia se anuncian en el chat con sus coordenadas.$(br2)Corre a recolectar la arena de especia: un minuto después, llega el gusano."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "spicerun",
+   "text": "$(l)La carrera de especia$()$(br2)Tu consejero alquila una cosechadora y $(l)6$() hombres por $(l)40$() solaris. Elige uno de $(l)3$() campos, coloca a tus hombres y empieza.$(br2)Ten un vigía: sin él oyes tarde al gusano. Llama al carryall a tiempo, o el gusano se lo lleva todo. La bodega guarda $(l)144$() de especia, a repartir. Otro alquiler tras $(l)30$() minutos."
   }
  ]
 }
