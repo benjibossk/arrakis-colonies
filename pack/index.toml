@@ -25046,7 +25046,7 @@ hash = "d0d9a679a207cc5a6556b36e547a2b0db0c1c8d5634969127342c31d2a531149"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "528bc6af4c8c016ce5e7814de605e0eae4cb64766ecb3be5a104e5236d25b454"
+hash = "a300404e0e5fcc40047ff8c9df50c8d7f2f9fe78dcc81cca1366f13b0c578ba0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"
@@ -25858,7 +25858,7 @@ hash = "f426b1eed6b221de1f72ac28c6d003e19168646b186a6fad29cf2202b4d38d92"
 
 [[files]]
 file = "kubejs/server_scripts/dune_warmap.js"
-hash = "4ddcb7cb759232d91cc66b0191a296afdaa776a457b11e14408a22e9047d82e4"
+hash = "d95de0199b9a380588b1a722f8423412bbc869e196b18914df4ae3be4fb74423"
 
 [[files]]
 file = "kubejs/server_scripts/dune_warmap_engine.js"
@@ -26244,7 +26244,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-pillards.pw.toml"
-hash = "ff122c0ede5c07019ed85c0c9f453e6d9ff3a226da514ae82465b93985a7e1dc"
+hash = "0b7e80fceed08b657ace2415706aa461409fbf6cde136cec14972d211dd3b6ec"
 metafile = true
 
 [[files]]
@@ -26254,7 +26254,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-ui.pw.toml"
-hash = "f69b0b34896348fe5a0d47671c06eb0a4fae35f179c13b37f33edf4080bf99bb"
+hash = "f0c364305b81a6ca45dcbe7864b469813dcd3ceeed41d984f40e9ec573b26256"
 metafile = true
 
 [[files]]

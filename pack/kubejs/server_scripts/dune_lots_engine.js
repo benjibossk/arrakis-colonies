@@ -44,7 +44,7 @@ const LOTS = [
   // wave 1: the colony and the villages
   // the war table only shows the war, which is open from the first day: one trial with the new dune_ui, early, so that
   // the other lots of the war are tried with the map in hand
-  { id: 'warmap', cmd: 'dune_warmap', wave: 1, open: false, when: { oath: 1 }, says: 'war', key: 'dune_warmap_on', t: 'b' },
+  { id: 'warmap', cmd: 'dune_warmap', wave: 0, open: true, when: { oath: 1 }, says: 'war', key: 'dune_warmap_on', t: 'b' },
   { id: 'villages', cmd: 'dune_villages', wave: 0, open: true, when: { oath: 1 }, says: 'desert', key: 'vil_on', t: 's' },
   { id: 'sietchfarm', cmd: 'dune_sietchfarm', wave: 1, open: false, when: { colony: 1, mission: 1 }, says: 'desert', doc: 'dune_sietchfarm', f: 'open' },
   { id: 'rockline', cmd: 'dune_rockline', wave: 1, open: false, when: { colony: 1, mission: 3 }, says: 'colony', doc: 'dune_rockline', f: 'open' },
