@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "blade_guards",
    "text": "$(li)Guarda do telhado: agache-se logo antes do impacto.$(li)Guarda do calcanhar: pule no momento do impacto.$(li)Guarda lenta: fique agachado um segundo e deixe vir.$(li)Guarda de corte: golpeie logo antes do golpe inimigo.$(li)Guarda imóvel: nem passo nem golpe por um segundo.$(li)Guarda de medida: recue no momento do impacto."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "salusa",
+   "text": "$(l)A provação de Salusa Secundus$()$(br2)O portão fica na velha prisão Corrino, em Salusa Secundus. Um condenado vende o caminho. Vá só ou com amigos, no máximo $(l)8$(): sem escudo, arma de fogo ou comida.$(br2)Percorra $(l)6$() etapas, escolhendo a rota a cada vez, e depois um guardião. Quem cai acorda no portão com tudo.$(br2)Você ganha $(l)40$() solaris, mais $(l)60$() por guardião novo e uma peça de uniforme."
   }
  ]
 }

@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "blade_guards",
    "text": "$(li)Zasłona dachu: kucnij tuż przed uderzeniem.$(li)Zasłona pięty: podskocz w chwili uderzenia.$(li)Wolna zasłona: kucaj sekundę i pozwól mu nadejść.$(li)Zasłona cięcia: uderz tuż przed jego ciosem.$(li)Zasłona bezruchu: przez sekundę ani kroku, ani ciosu.$(li)Zasłona miary: cofnij się w chwili uderzenia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "salusa",
+   "text": "$(l)Próba Salusa Secundus$()$(br2)Brama stoi w starym więzieniu Corrino na Salusa Secundus. Skazaniec sprzedaje drogę. Idź sam lub z przyjaciółmi, najwyżej $(l)8$(): bez tarczy, broni palnej i jedzenia.$(br2)Przejdź $(l)6$() etapów, za każdym razem wybierając drogę, potem czeka strażnik. Kto padnie, budzi się przy bramie ze wszystkim.$(br2)Nagroda: $(l)40$() solari, $(l)60$() więcej za nowego strażnika i część munduru."
   }
  ]
 }

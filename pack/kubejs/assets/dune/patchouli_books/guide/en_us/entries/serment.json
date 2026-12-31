@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "blade_guards",
    "text": "$(li)Roof guard: sneak just before the blow lands.$(li)Heel guard: jump as the blow lands.$(li)Slow guard: stay sneaking for a second and let it come.$(li)Cut guard: strike just before their blow lands.$(li)Still guard: neither move nor strike for a second.$(li)Measure guard: step back as the blow lands."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "salusa",
+   "text": "$(l)The trial of Salusa Secundus$()$(br2)The gate stands in the old Corrino prison, on Salusa Secundus. A convict there sells the way. Come alone or with friends, up to $(l)8$(): no shield, no gun, no food.$(br2)Walk $(l)6$() legs, choosing a road each time, then face a guardian. Whoever falls wakes at the gate with all his things.$(br2)A win pays $(l)40$() solari, and $(l)60$() more for each new guardian, with a part of a sealed uniform."
   }
  ]
 }
