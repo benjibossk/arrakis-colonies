@@ -7,7 +7,7 @@ const dir = path.join(__dirname, '..', 'server', 'kubejs', 'server_scripts')
 const ctx = vm.createContext({ Math, Object, JSON })
 const load = (file, more) => vm.runInContext(fs.readFileSync(path.join(dir, file), 'utf8') + (more || ''), ctx)
 load('dune_battle_engine.js')
-load('dune_banners_engine.js', ';this.api={battleScale,battleNeeds,battleNew,battleStep,battleKill,battleSilence,battleDefuse,battleHurt,' +
+load('dune_banners_engine.js', ';this.api={lvbFloor,battleScale,battleNeeds,battleNew,battleStep,battleKill,battleSilence,battleDefuse,battleHurt,' +
   'battleArmy,battleReserve,battleFoeLeft,lvbNew,lvbHas,lvbHere,lvbSoldiers,lvbCall,lvbClock,lvbLeave,lvbEat,lvbFeed,lvbFought,' +
   'lvbColonySize,lvbVillageSize,lvbRested,lvbRestLeft,LVB_FIRST,LVB_NEXT,LVB_MEAL,LVB_FAMINE,LVB_GOING,LVB_REST}')
 const E = ctx.api
@@ -124,6 +124,13 @@ for (const n of [1, 4, 8]) {
   check(r.both >= r.levy - 2 && r.both <= 97, `${n}: the banners never make victory certain (${r.both})`)
   check(r.hungry < r.some - 10, `${n}: without bread the host goes, and it shows`)
 }
+
+// the camp stands at 96 under an arch from 104 to 108
+const rock = (...spans) => y => spans.some(r => y >= r[0] && y <= r[1])
+check(E.lvbFloor(96, 109, rock([0, 95], [104, 108])) === 96, 'under an arch: the floor of the camp, not the top')
+check(E.lvbFloor(96, 109, rock([0, 97], [104, 108])) === 98, 'under an arch, two blocks higher')
+check(E.lvbFloor(96, 93, rock([0, 92])) === 93, 'lower ground in the open')
+check(E.lvbFloor(96, 120, rock([0, 119])) === 120, 'inside a cliff: its top')
 
 console.log(failed ? failed + ' check(s) failed' : 'banners: ok')
 process.exit(failed ? 1 : 0)

@@ -110,3 +110,13 @@ function lvbFeed(h, b) {
 }
 // The villages whose company has fought: they rest
 const lvbFought = h => h.companies.concat(h.gone).filter(c => c.sent > 0 && c.from.indexOf('v:') == 0).map(c => c.from.slice(2))
+
+// The floor nearest to the height of the camp: under an arch, the top of the relief is out of sight.
+// blocked(y): something solid at that height; top: the height to keep when no floor is near
+function lvbFloor(camp, top, blocked) {
+  for (let i = 0; i <= 16; i++) {
+    let y = camp + (i % 2 ? (i + 1) / 2 : -i / 2)
+    if (y <= top && blocked(y - 1) && !blocked(y) && !blocked(y + 1)) return y
+  }
+  return top
+}

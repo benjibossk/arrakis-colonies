@@ -38,6 +38,7 @@ function lvbSweep(s, scene) {
     return false
   })
 }
+const lvbY = (s, site, at) => lvbFloor(site.y, battleY(s, at), y => frontLevel(s).getBlock(at.x, y, at.z).blockState.blocksMotion() == true)
 function lvbStage(s) {
   const scene = lvbScene(s), was = JSON.stringify(scene)
   const site = battleSite(s), d = battleDepot(s)
@@ -56,9 +57,9 @@ function lvbStage(s) {
     if (!post) {
       let at = battleAt(site, -4, -5), fire = battleAt(site, -6, -5)
       if (apuLoaded(s, at.x, at.z) && apuLoaded(s, fire.x, fire.z)) {
-        fire.y = battleY(s, fire)
+        fire.y = lvbY(s, site, fire)
         scene.n++
-        scene.post = post = { house: wanted, sx: site.x, sz: site.z, x: at.x, y: battleY(s, at), z: at.z, fire: fire, flags: [] }
+        scene.post = post = { house: wanted, sx: site.x, sz: site.z, x: at.x, y: lvbY(s, site, at), z: at.z, fire: fire, flags: [] }
         frontRun(s, `setblock ${fire.x} ${fire.y} ${fire.z} minecraft:campfire[lit=false] keep`)
       }
     }
@@ -82,7 +83,7 @@ function lvbBanners(s, post, site) {
   while (post.flags.length < n) {
     let at = battleAt(site, -8, 2 * post.flags.length - 8)
     if (!apuLoaded(s, at.x, at.z)) return
-    at.y = battleY(s, at)
+    at.y = lvbY(s, site, at)
     at.b = block
     frontRun(s, `setblock ${at.x} ${at.y} ${at.z} ${block} keep`)
     post.flags.push(at)
