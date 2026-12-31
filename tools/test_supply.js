@@ -46,6 +46,22 @@ function texts() {
   })
 }
 
+// the entry of the guide says the numbers of the rules, in every language (tools/front_guide.py)
+function guide() {
+  const fs = require('fs'), dir = require('path').join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide')
+  const c = vm.createContext({})
+  vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_supply_engine.js'].map(read).join('\n') + ';this.R = { SUP, FRONT_DAYS, FRONT_HIRE }', c)
+  const R = c.R, langs = fs.readdirSync(dir).filter(l => fs.existsSync(dir + '/' + l + '/entries/front.json'))
+  assert.strictEqual(langs.length, 11, 'the front in the guide in 11 languages')
+  langs.forEach(l => {
+    const pages = JSON.parse(fs.readFileSync(dir + '/' + l + '/entries/front.json', 'utf8')).pages
+    const said = a => pages.filter(p => p.anchor == a)[0].text.replace(/\$\([^)]*\)/g, ' ')
+    ;[['front', [R.FRONT_DAYS, R.FRONT_HIRE]], ['supply', [R.SUP.close, R.SUP.sight]]].forEach(([a, ns]) =>
+      ns.forEach(n => assert((said(a).match(/\d+/g) || []).indexOf(String(n)) >= 0, l + ' ' + a + ': the guide says ' + n)))
+    assert(said('supply').indexOf(' ' + R.SUP.address + ' ') > 0, l + ': the address')
+  })
+}
+
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_company_engine.js', 'dune_war_engine.js', 'dune_createlife_engine.js', 'dune_supply_engine.js', 'dune_front_engine.js', 'dune_wargoods_engine.js',
   'dune_field.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost.js', 'dune_company.js', 'dune_wargoods.js', 'dune_supply.js']
 const NAMES = ['SUP', 'SUP_LOADS', 'supMem', 'supCard', 'supSwitch', 'supFill', 'supMeet', 'supLoad', 'supMissing', 'supDone', 'frontForceOpen', 'frontCard', 'frontNextWave', 'frontMem', 'frontMen', 'warGet', 'warPut']
@@ -160,7 +176,7 @@ function play(defect) {
   assert.deepStrictEqual(w.bad, [])
 }
 
-rules(); texts(); play()
+rules(); texts(); guide(); play()
 const RULE_DEFECTS = {
   'any address': 'SUP.address = "town"',
   'anything is taken': 'clAdd = (o, part, goods) => Object.assign({}, part, goods)',

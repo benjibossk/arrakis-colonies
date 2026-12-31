@@ -1,0 +1,18 @@
+{
+ "name": "Il fronte",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Quando una Casa prepara un attacco, apre un $(l)deposito di guerra$() per $(l)4$() giorni. Clicca sul barile per vedere il piano.$(br2)Riempilo di pane, acqua, polvere da sparo e lamiere di ferro, e copri ogni posto: la tua Casa, o mercenari a $(l)24 solari$() la squadra.$(br2)Poi attacca: ti aspettano $(l)3$() ondate e un capitano."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Pacchi per il fronte$()$(br2)I pacchi di Create con l'indirizzo $(l)front$() portano due rinforzi in battaglia: razioni, poi armi. Il deposito dice che cosa manca.$(br2)A mano, con un treno o un nastro nel barile, o lanciati accanto dall'aria.$(br2)A piedi, può esserci un'imboscata tra $(l)60$() e $(l)170$() blocchi dal deposito."
+  }
+ ]
+}

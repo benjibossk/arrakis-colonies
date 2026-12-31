@@ -1,0 +1,18 @@
+{
+ "name": "Die Front",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Bereitet ein Haus einen Angriff vor, öffnet es für $(l)4$() Tage ein $(l)Kriegsdepot$(). Klickt auf das Fass, um den Plan zu sehen.$(br2)Füllt es mit Brot, Wasser, Schwarzpulver und Eisenblechen und besetzt jeden Posten: euer Haus oder Söldner für $(l)24 Solari$() je Trupp.$(br2)Dann greift an: $(l)3$() Wellen und ein Hauptmann warten."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Pakete für die Front$()$(br2)Create-Pakete mit der Adresse $(l)front$() bringen zwei Ablösungen in die Schlacht: Rationen, dann Waffen. Das Depot sagt, was fehlt.$(br2)Von Hand, per Zug oder Band ins Fass, oder aus der Luft daneben abgeworfen.$(br2)Zu Fuß droht $(l)60$() bis $(l)170$() Blöcke vor dem Depot ein Hinterhalt."
+  }
+ ]
+}

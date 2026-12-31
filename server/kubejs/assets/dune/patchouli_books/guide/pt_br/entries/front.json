@@ -1,0 +1,18 @@
+{
+ "name": "A frente",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Quando uma Casa prepara um ataque, ela abre um $(l)depósito de guerra$() por $(l)4$() dias. Clique no barril para ver o plano.$(br2)Encha-o de pão, água, pólvora e chapas de ferro e ocupe cada posto: sua Casa, ou mercenários por $(l)24 solari$() o esquadrão.$(br2)Depois ataque: $(l)3$() ondas e um capitão esperam você."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Pacotes para a frente$()$(br2)Pacotes do Create com o endereço $(l)front$() trazem dois reforços à batalha: rações, depois armas. O depósito diz o que falta.$(br2)À mão, por trem ou esteira até o barril, ou largados ao lado pelo ar.$(br2)A pé, pode haver uma emboscada entre $(l)60$() e $(l)170$() blocos do depósito."
+  }
+ ]
+}
