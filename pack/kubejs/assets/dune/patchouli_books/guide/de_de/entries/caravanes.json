@@ -1,0 +1,16 @@
+{
+ "name": "Schmugglerkarawanen",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Schmuggler durchqueren Arrakis mit beladenen Kulons. Gib ihnen einen Halt: ein $(l)Karawanen-Steinmal$() aus einem Leuchtglobus, einem Solari und drei glatten Sandsteinen. Rechtsklick zeigt, wann die nächste kommt.$(br2)Ein zweites Steinmal in weniger als $(l)720 Blöcken$() Entfernung eröffnet eine Route. Die Karawanen folgen der Straße, die du zwischen beiden baust."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Rechtsklick auf den $(l)Handelsmeister$(): Er verkauft Wasser, Essen und Raritäten und kauft Kakteen, Leder, Wolle, Glas und Sandstein. Die Preise folgen dem Markt: Schau hin, bevor du kaufst.$(br2)Handle mit den Karawanen und verteidige sie gegen Banditen: Die Schmuggler werden dir mehr vertrauen und bessere Waren zeigen.$(br2)Halte $(l)W$() über einem Steinmal für die vollständige Anleitung."
+  }
+ ]
+}

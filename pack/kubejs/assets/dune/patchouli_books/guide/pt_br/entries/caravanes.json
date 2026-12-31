@@ -1,0 +1,16 @@
+{
+ "name": "Caravanas de contrabandistas",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Contrabandistas cruzam Arrakis com kulons carregados. Ofereça-lhes uma parada: um $(l)marco de caravanas$(), feito com um luciglobo, um solari e três arenitos lisos. Clique com o botão direito para ver quando vem a próxima.$(br2)Um segundo marco a menos de $(l)720 blocos$() abre uma rota. As caravanas seguem a estrada que você construir entre os dois."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Clique direito no $(l)mestre mercador$(): ele vende água, comida e raridades, e compra cactos, couro, lã, vidro e arenito. Os preços seguem o mercado: olhe antes de comprar.$(br2)Negocie com as caravanas e defenda-as dos bandidos: os contrabandistas vão confiar mais em você e mostrar mercadorias melhores.$(br2)Segure $(l)W$() sobre um marco para ver o guia completo."
+  }
+ ]
+}
