@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "Morador"
+ "entity.minecraft.villager.nitwit": "Morador",
+ "subtitles.entity.wandering_trader.ambient": "Contrabandista resmunga",
+ "subtitles.entity.wandering_trader.death": "Contrabandista morre",
+ "subtitles.entity.wandering_trader.disappeared": "Contrabandista desaparece",
+ "subtitles.entity.wandering_trader.drink_milk": "Contrabandista bebe",
+ "subtitles.entity.wandering_trader.drink_potion": "Contrabandista bebe",
+ "subtitles.entity.wandering_trader.hurt": "Contrabandista se fere",
+ "subtitles.entity.wandering_trader.no": "Contrabandista discorda",
+ "subtitles.entity.wandering_trader.reappeared": "Contrabandista aparece",
+ "subtitles.entity.wandering_trader.trade": "Contrabandista negocia",
+ "subtitles.entity.wandering_trader.yes": "Contrabandista concorda",
+ "subtitles.entity.llama.ambient": "Besta de carga grunhe",
+ "subtitles.entity.llama.angry": "Besta de carga grunhe com raiva",
+ "subtitles.entity.llama.chest": "Fardos são presos",
+ "subtitles.entity.llama.death": "Besta de carga morre",
+ "subtitles.entity.llama.eat": "Besta de carga come",
+ "subtitles.entity.llama.hurt": "Besta de carga se fere",
+ "subtitles.entity.llama.spit": "Besta de carga cospe",
+ "subtitles.entity.llama.step": "Passos de besta de carga"
 }

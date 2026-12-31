@@ -1,0 +1,32 @@
+{
+ "name": "Caravanes de contrebandiers",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Des contrebandiers traversent Arrakis avec des kulons chargés. Offrez-leur une étape : un $(l)cairn caravanier$(), fait d'un brilleur, d'un solari et de trois grès lisses. Clic droit pour savoir quand vient la prochaine.$(br2)Un second cairn à moins de $(l)720 blocs$() ouvre une route. Les caravanes suivent la piste que vous construisez entre les deux."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Clic droit sur le $(l)maître marchand$() : il vend de l'eau, des vivres et des raretés, et achète cactus, cuir, laine, verre et grès. Les prix suivent le marché : regardez avant d'acheter.$(br2)Commercez avec les caravanes et défendez-les contre les bandits : les contrebandiers vous feront confiance et montreront mieux."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Construisez une piste : les caravanes la suivent et y marchent $(l)30 % plus vite$(). Boue tassée, gravier, grès et planches comptent tous.$(br2)La cloche d'un village est aussi une étape, une fois que vous y êtes allé. La nuit, les caravanes bivouaquent. Posez une $(l)enseigne de relais$() près d'un lit : elles y dorment et vous paient au matin. Laissez un coffre à côté de l'enseigne."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Pressé ? Utilisez une $(l)tôle de plastacier$() sur un cairn : une caravane vient aussitôt. Les contrebandiers demandent ensuite 10 minutes avant une nouvelle commande.$(br2)L'onglet $(l)Services$() d'une caravane propose des travaux payés en solari. Une équipe de piste construit la piste vers une autre étape. Une escorte suit la caravane et repousse les bandits."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "L'onglet $(l)Fret$() envoie un colis à une autre étape, payé en solari. Il part avec la prochaine caravane qui va dans sa direction.$(br2)Un $(l)quai de fret$() à moins de 8 blocs d'un cairn le fait tout seul. Nommé comme une étape à l'enclume, il expédie son contenu et paie avec ses solari. Sans nom, il reçoit."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Un $(l)étal de bazar$() près d'un cairn commerce avec les caravanes en votre absence. Des entonnoirs le remplissent et le vident.$(br2)Une impulsion de redstone sur un cairn appelle une caravane, payée avec une tôle de plastacier prise dans un coffre voisin. Un comparateur lit $(l)15$() quand une caravane est là, et 1 à 7 quand elle approche."
+  }
+ ]
+}
