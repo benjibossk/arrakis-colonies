@@ -113,8 +113,10 @@ function townHut(level, col, law, c, e, bp) {
   b.setRotationMirror(Rot.NONE)
   b.setBuildingLevel(lv)
   b.onUpgradeComplete(bp, lv)
-  Java.loadClass('com.minecolonies.api.util.CreativeBuildingStructureHandler').loadAndPlaceStructureWithRotation(level,
-    Java.loadClass('java.util.concurrent.CompletableFuture').completedFuture(bp), pos, Rot.NONE, true, null)
+  // not loadAndPlaceStructureWithRotation: it asks for the plan before it has opened it, and then lays nothing, without a word
+  const Handler = Java.loadClass('com.minecolonies.api.util.CreativeBuildingStructureHandler'), Placer = Java.loadClass('com.ldtteam.structurize.placement.StructurePlacer')
+  const Laying = Java.loadClass('com.ldtteam.structurize.operations.PlaceStructureOperation')
+  Java.loadClass('com.ldtteam.structurize.management.Manager').addToQueue(new Laying(new Placer(new Handler(level, pos, bp, Rot.NONE, true)), null))
 }
 function townColony(s, h, c) {
   const law = VIL_TOWNS[h], dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), st = vilLoad(s), all = townLoad(s)

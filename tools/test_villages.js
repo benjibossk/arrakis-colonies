@@ -114,7 +114,10 @@ function boot(change) {
     'com.minecolonies.api.colony.savedata.IServerColonySaveData': { getOrComputeSaveData: () => ({ createColony: (l, name, at) => { const id = 5 + Object.keys(w.cols).length; w.founded = (w.founded || 0) + 1; return (w.cols[id] = colony(id, name, at)) } }) },
     'com.ldtteam.structurize.storage.StructurePacks': { 'getBlueprint(java.lang.String,java.lang.String,boolean,net.minecraft.core.HolderLookup$Provider)': (pack, f) => (w.noPlan ? null : { getBlockState: () => f, getPrimaryBlockOffset: () => 0 }) },
     'com.ldtteam.structurize.api.RotationMirror': none, 'com.minecolonies.api.colony.permissions.Action': { BREAK_HUTS: 'BREAK_HUTS' }, 'com.minecolonies.core.util.ChunkDataHelper': { claimColonyChunks() {} },
-    'com.minecolonies.api.util.CreativeBuildingStructureHandler': { loadAndPlaceStructureWithRotation() { w.laid = (w.laid || 0) + 1 } }, 'java.util.concurrent.CompletableFuture': { completedFuture: o => o },
+    // as the real one: the shortcut looks for the plan before it has opened it, so it queues nothing and says nothing
+    'com.minecolonies.api.util.CreativeBuildingStructureHandler': Object.assign(function (l, at, plan) { this.plan = plan }, { loadAndPlaceStructureWithRotation() {} }), 'java.util.concurrent.CompletableFuture': { completedFuture: o => o },
+    'com.ldtteam.structurize.placement.StructurePlacer': function (handler) { this.handler = handler }, 'com.ldtteam.structurize.operations.PlaceStructureOperation': function (placer) { this.placer = placer },
+    'com.ldtteam.structurize.management.Manager': { addToQueue: op => { if (op.placer.handler.plan) w.laid = (w.laid || 0) + 1 } },
     'java.util.UUID': { fromString: u => u }, 'java.util.Collections': { singletonList: o => [o] },
     'net.neoforged.neoforge.items.ItemHandlerHelper': { insertItemStacked(inv, i) { inv.box[i.id] = (inv.box[i.id] || 0) + i.count } }
   }
