@@ -218,6 +218,7 @@ Part of the code, scripts and generated assets was made with the help of an AI a
 - NPC voice files: AI-generated, not covered by the two licences above, see `server/kubejs/assets/dune_voice/notice.txt`
 - Third-party mods: each keeps its own licence
 - **Resources**, unmodified and downloaded from its own page: [Create: Rock & Stone](https://modrinth.com/mod/wy2arhik) (LGPL-3.0).
+- **Caravans**, downloaded from its own page and adapted in memory by our own mod: [Chronicle Caravans](https://www.curseforge.com/minecraft/mc-mods/chronicle-caravans) by Loup0007A (MIT).
 - **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT and [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
 - **Controller support**: [Controlify](https://modrinth.com/mod/controlify) and its library [YACL](https://modrinth.com/mod/yacl), by isXander, unmodified.
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.

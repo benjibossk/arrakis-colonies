@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "Habitante"
+ "entity.minecraft.villager.nitwit": "Habitante",
+ "subtitles.entity.wandering_trader.ambient": "Contrabandista murmura",
+ "subtitles.entity.wandering_trader.death": "Contrabandista muere",
+ "subtitles.entity.wandering_trader.disappeared": "Contrabandista desaparece",
+ "subtitles.entity.wandering_trader.drink_milk": "Contrabandista bebe",
+ "subtitles.entity.wandering_trader.drink_potion": "Contrabandista bebe",
+ "subtitles.entity.wandering_trader.hurt": "Contrabandista sufre daño",
+ "subtitles.entity.wandering_trader.no": "Contrabandista se niega",
+ "subtitles.entity.wandering_trader.reappeared": "Contrabandista aparece",
+ "subtitles.entity.wandering_trader.trade": "Contrabandista comercia",
+ "subtitles.entity.wandering_trader.yes": "Contrabandista acepta",
+ "subtitles.entity.llama.ambient": "Bestia de carga gruñe",
+ "subtitles.entity.llama.angry": "Bestia de carga gruñe furiosa",
+ "subtitles.entity.llama.chest": "Se atan los fardos",
+ "subtitles.entity.llama.death": "Bestia de carga muere",
+ "subtitles.entity.llama.eat": "Bestia de carga come",
+ "subtitles.entity.llama.hurt": "Bestia de carga sufre daño",
+ "subtitles.entity.llama.spit": "Bestia de carga escupe",
+ "subtitles.entity.llama.step": "Pasos de bestia de carga"
 }
