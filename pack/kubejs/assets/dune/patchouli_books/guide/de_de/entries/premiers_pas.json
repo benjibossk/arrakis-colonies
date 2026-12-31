@@ -13,7 +13,7 @@
   {
    "type": "patchouli:text",
    "title": "Deine Welt",
-   "text": "Atreides, Harkonnen, Corrino und Bene Gesserit beginnen auf ihrem Planeten. Dein Auftrag wartet hinter dem Schalter der Gilde.$(br2)Das Schiff nach Arrakis ist kostenlos und fliegt, wann du willst: Klicke auf den Knopf im Chat.$(br2)Fremen und Schmuggler landen direkt an ihrem Ort auf Arrakis."
+   "text": "Atreides, Harkonnen, Corrino und Bene Gesserit beginnen auf ihrem Planeten. Dein Auftrag wartet hinter dem Schalter der Gilde.$(br2)Das Schiff nach Arrakis ist kostenlos und fliegt, wann du willst: Ein Knopf bietet es an, die Taste $(l)Z$() holt ihn zurück.$(br2)Fremen und Schmuggler landen direkt an ihrem Ort auf Arrakis."
   },
   {
    "type": "patchouli:text",
@@ -28,7 +28,7 @@
   {
    "type": "patchouli:text",
    "title": "Zuerst zu tun",
-   "text": "$(li)Eine Eisenspitzhacke.$(li)Eine Windfalle für Wasser.$(li)Die Maske des Destillanzugs: Gegen die Hitze ersetzt sie den Helm.$(li)Eine Truhe und ein Bett.$(li)Das Questbuch zeigt, wie es weitergeht.$(br2)Ratlos? Dein Berater hilft: Taste $(l)Z$()."
+   "text": "$(li)Eine Eisenspitzhacke.$(li)Eine Windfalle für Wasser.$(li)Die Maske des Destillanzugs: Gegen die Hitze ersetzt sie den Helm.$(li)Eine Truhe und ein Bett.$(li)Das Questbuch zeigt, wie es weitergeht.$(br2)Ratlos? Schleichen und Rechtsklick mit diesem Buch: Dein Berater hilft."
   }
  ]
 }

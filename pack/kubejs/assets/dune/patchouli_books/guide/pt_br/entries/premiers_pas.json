@@ -13,7 +13,7 @@
   {
    "type": "patchouli:text",
    "title": "Seu mundo",
-   "text": "Atreides, Harkonnen, Corrino e Bene Gesserit começam em seu planeta. Sua missão espera atrás do balcão da Guilda.$(br2)A nave para Arrakis é gratuita e parte quando você quiser: clique no botão do chat.$(br2)Fremen e contrabandistas vão direto ao seu local em Arrakis."
+   "text": "Atreides, Harkonnen, Corrino e Bene Gesserit começam em seu planeta. Sua missão espera atrás do balcão da Guilda.$(br2)A nave para Arrakis é gratuita e parte quando você quiser: um botão a oferece e a tecla $(l)Z$() o reabre.$(br2)Fremen e contrabandistas vão direto ao seu local em Arrakis."
   },
   {
    "type": "patchouli:text",
@@ -28,7 +28,7 @@
   {
    "type": "patchouli:text",
    "title": "O que fazer primeiro",
-   "text": "$(li)Uma picareta de ferro.$(li)Um coletor de vento, para a água.$(li)A máscara do traje destilador: contra o calor, ela substitui o capacete.$(li)Um baú e uma cama.$(li)O livro de missões, que dá o próximo passo.$(br2)Perdido? Seu conselheiro responde: tecla $(l)Z$()."
+   "text": "$(li)Uma picareta de ferro.$(li)Um coletor de vento, para a água.$(li)A máscara do traje destilador: contra o calor, ela substitui o capacete.$(li)Um baú e uma cama.$(li)O livro de missões, que dá o próximo passo.$(br2)Perdido? Agache-se e clique com o direito com este guia: seu conselheiro responde."
   }
  ]
 }

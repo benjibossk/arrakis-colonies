@@ -13,7 +13,7 @@
   {
    "type": "patchouli:text",
    "title": "Tu mundo",
-   "text": "Atreides, Harkonnen, Corrino y Bene Gesserit empiezan en su planeta. Tu misión espera tras el mostrador de la Cofradía.$(br2)La nave a Arrakis es gratis y sale cuando quieras: pulsa el botón del chat.$(br2)Fremen y contrabandistas van directos a su lugar en Arrakis."
+   "text": "Atreides, Harkonnen, Corrino y Bene Gesserit empiezan en su planeta. Tu misión espera tras el mostrador de la Cofradía.$(br2)La nave a Arrakis es gratis y sale cuando quieras: un botón te la ofrece y la tecla $(l)Z$() lo reabre.$(br2)Fremen y contrabandistas van directos a su lugar en Arrakis."
   },
   {
    "type": "patchouli:text",
@@ -28,7 +28,7 @@
   {
    "type": "patchouli:text",
    "title": "Lo primero",
-   "text": "$(li)Un pico de hierro.$(li)Un atrapavientos, para el agua.$(li)La máscara del destiltraje: contra el calor, sustituye al casco.$(li)Un cofre y una cama.$(li)El libro de misiones, que da el siguiente paso.$(br2)¿Perdido? Tu consejero responde: tecla $(l)Z$()."
+   "text": "$(li)Un pico de hierro.$(li)Un atrapavientos, para el agua.$(li)La máscara del destiltraje: contra el calor, sustituye al casco.$(li)Un cofre y una cama.$(li)El libro de misiones, que da el siguiente paso.$(br2)¿Perdido? Agáchate y haz clic derecho con esta guía: tu consejero responde."
   }
  ]
 }

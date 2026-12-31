@@ -13,7 +13,7 @@
   {
    "type": "patchouli:text",
    "title": "Your world",
-   "text": "Atreides, Harkonnen, Corrino and Bene Gesserit start on their own planet. Your mission waits behind the Guild counter.$(br2)The ship to Arrakis is free and leaves when you want: click the button in the chat.$(br2)Fremen and Smugglers go straight to their site on Arrakis."
+   "text": "Atreides, Harkonnen, Corrino and Bene Gesserit start on their own planet. Your mission waits behind the Guild counter.$(br2)The ship to Arrakis is free and leaves when you want: a button offers it, and the $(l)Z$() key brings it back.$(br2)Fremen and Smugglers go straight to their site on Arrakis."
   },
   {
    "type": "patchouli:text",
@@ -28,7 +28,7 @@
   {
    "type": "patchouli:text",
    "title": "First things to do",
-   "text": "$(li)An iron pickaxe.$(li)A windtrap, for water.$(li)The stillsuit helmet: against the heat, it replaces the House's own.$(li)A chest and a bed.$(li)The quest book, which gives the next step.$(br2)Lost? Your counsellor answers: $(l)Z$() key."
+   "text": "$(li)An iron pickaxe.$(li)A windtrap, for water.$(li)The stillsuit helmet: against the heat, it replaces the House's own.$(li)A chest and a bed.$(li)The quest book, which gives the next step.$(br2)Lost? Sneak and right-click with this guide: your counsellor answers."
   }
  ]
 }
