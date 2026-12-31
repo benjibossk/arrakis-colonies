@@ -276,6 +276,8 @@ function play(defect, districts) {
     assert.strictEqual(D(key).step, 'plant', 'not without water')
     sparks.length = 0; run(6)
     if (n == 0) L.basins.forEach(c => assert.ok(sparks.some(q => Math.floor(q[0]) == cx + c[0] && Math.floor(q[2]) == cz + c[1]), 'sparks over a dry basin'))
+    // a dead tree on one side of a basin reads far too high: the other sides still find the water
+    { let st = g.gdiLoad(s); st.d[key].base[(L.basins[1][0] + 1) + ',' + L.basins[1][1]] = GROUND + 8; g.gdiSave(s, st) }
     // the ground is not flat: a basin lies lower or higher than its rim
     L.basins.forEach((c, i) => put(cx + c[0], GROUND + [0, -2, 1, -3][i], cz + c[1], 'minecraft:water'))
     run(6)
@@ -415,6 +417,7 @@ const DEFECTS = {
   'anything may be built on': 'gdiRefuse = () => null',
   'a post stands on top of a dead tree': 'gdiSpot = (s, D, x, z) => [x, z]',
   'only a level basin counts': 'gdiPlantLeft = (function (f) { return function (s, D) { let left = f(s, D), y = gdiBase(s, D, gdiLayout(D.key).basins[1][0] + 1, gdiLayout(D.key).basins[1][1]), a = gdiLayout(D.key).basins[1]; if (opsBlockId(s, D.dim, D.x + a[0], y, D.z + a[1]) != "minecraft:water") left.water = Math.max(1, left.water); return left } })(gdiPlantLeft)',
+  'a dead tree by a basin hides its water': 'gdiPlantLeft = (function (f) { return function (s, D) { let left = f(s, D), a = gdiLayout(D.key).basins[1], y = gdiBase(s, D, a[0] + 1, a[1]); if (![0, 1, -1, 2, -2, 3, -3].some(h => opsBlockId(s, D.dim, D.x + a[0], y + h, D.z + a[1]) == "minecraft:water")) left.water = Math.max(1, left.water); return left } })(gdiPlantLeft)',
   'a blown post stays gone': 'gdiMend = () => {}',
   'nothing shows what is left': 'gdiShow = () => {}',
   'the last piece gives no choice': 'gdiButtons = (function (f) { return function (s, p, st, D) { if (D && D.step == "apart") return; f(s, p, st, D) } })(gdiButtons)',
