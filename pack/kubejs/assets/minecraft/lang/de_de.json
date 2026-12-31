@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "Bewohner"
+ "entity.minecraft.villager.nitwit": "Bewohner",
+ "subtitles.entity.wandering_trader.ambient": "Schmuggler murmelt",
+ "subtitles.entity.wandering_trader.death": "Schmuggler stirbt",
+ "subtitles.entity.wandering_trader.disappeared": "Schmuggler verschwindet",
+ "subtitles.entity.wandering_trader.drink_milk": "Schmuggler trinkt",
+ "subtitles.entity.wandering_trader.drink_potion": "Schmuggler trinkt",
+ "subtitles.entity.wandering_trader.hurt": "Schmuggler nimmt Schaden",
+ "subtitles.entity.wandering_trader.no": "Schmuggler lehnt ab",
+ "subtitles.entity.wandering_trader.reappeared": "Schmuggler erscheint",
+ "subtitles.entity.wandering_trader.trade": "Schmuggler handelt",
+ "subtitles.entity.wandering_trader.yes": "Schmuggler stimmt zu",
+ "subtitles.entity.llama.ambient": "Lasttier grunzt",
+ "subtitles.entity.llama.angry": "Lasttier grunzt wütend",
+ "subtitles.entity.llama.chest": "Lasten werden festgezurrt",
+ "subtitles.entity.llama.death": "Lasttier stirbt",
+ "subtitles.entity.llama.eat": "Lasttier frisst",
+ "subtitles.entity.llama.hurt": "Lasttier nimmt Schaden",
+ "subtitles.entity.llama.spit": "Lasttier spuckt",
+ "subtitles.entity.llama.step": "Lasttier tappt"
 }
