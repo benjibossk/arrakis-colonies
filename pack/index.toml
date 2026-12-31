@@ -24434,11 +24434,11 @@ hash = "a219199188c0d304d3b5cbd0cccb3314b98dfd92969c6098e087230f3da9447d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_blade.js"
-hash = "7e971578212cdfdad5301869182d344c211fecf8d8cfd4f214e944568462bcd5"
+hash = "8fc729804d0672003e982a025b7d6936d7ff9eac8932f2534c7b8c9a47104f71"
 
 [[files]]
 file = "kubejs/server_scripts/dune_blade_after.js"
-hash = "0faf4047f6dd9bfc890dd3923f234aba8887ae54cd22bb63b3028523def9bd82"
+hash = "b45a929f6703b4a73e39d480c6e12d57a5b30e1415f0ebd5446a00946476e483"
 
 [[files]]
 file = "kubejs/server_scripts/dune_blade_engine.js"
