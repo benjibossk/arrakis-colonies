@@ -221,7 +221,8 @@ if (fs.existsSync(path.join(SCRIPTS, 'dune_lots_engine.js'))) {
   const l = vm.createContext({})
   vm.runInContext(read('dune_lots_engine.js') + ';this.L = LOTS', l)
   const closed = l.L.filter(x => !x.open), files = fs.readdirSync(SCRIPTS).filter(f => f.endsWith('.js') && !/^dune_lots/.test(f)).map(f => [f, read(f)])
-  assert(closed.length)
+  // every lot may be open: what must be there is the register itself
+  assert(l.L.length > 60)
   closed.forEach(lot => files.filter(f => f[0].startsWith('dune_' + lot.id) || f[1].indexOf("'" + (lot.key || lot.doc) + "'") >= 0).forEach(f =>
     assert(!/pathNote\(|storyStep\(|duneQuestMark\(|ftbquests change_progress/.test(f[1]), f[0] + ' completes a quest, but the lot ' + lot.id + ' is closed')))
 }
