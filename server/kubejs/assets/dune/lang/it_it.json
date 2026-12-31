@@ -14769,5 +14769,12 @@
   "dune.lvb.v_rest": "La nostra compagnia ha appena combattuto: riposa ancora per %s giorni di guerra.",
   "dune.lvb.on": "La chiamata dei vessilli è aperta.",
   "dune.lvb.off": "La chiamata dei vessilli è chiusa.",
-  "dune.res.factor.how": "Un rilevatore di depositi vi porta; scava dove punta in basso. La tua guida lo spiega, tra i beni di ogni terra."
+  "dune.res.factor.how": "Un rilevatore di depositi vi porta; scava dove punta in basso. La tua guida lo spiega, tra i beni di ogni terra.",
+  "dune.structure.deposit_iron": "Deposito di ferro",
+  "dune.structure.deposit_coal": "Deposito di carbone",
+  "dune.structure.deposit_zinc": "Deposito di zinco",
+  "dune.structure.deposit_copper": "Deposito di rame",
+  "dune.structure.deposit_gold": "Deposito di oro",
+  "dune.structure.deposit_lapis": "Deposito di lapislazzuli",
+  "dune.structure.deposit_redstone": "Deposito di redstone"
 }

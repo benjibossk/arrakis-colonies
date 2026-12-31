@@ -14769,5 +14769,12 @@
   "dune.lvb.v_rest": "Unsere Kompanie hat gerade gekämpft: Sie ruht noch %s Kriegstage.",
   "dune.lvb.on": "Der Ruf der Banner ist geöffnet.",
   "dune.lvb.off": "Der Ruf der Banner ist geschlossen.",
-  "dune.res.factor.how": "Ein Vorkommensucher führt hin; grabt, wo er nach unten zeigt. Euer Handbuch erklärt es bei den Gütern jedes Landes."
+  "dune.res.factor.how": "Ein Vorkommensucher führt hin; grabt, wo er nach unten zeigt. Euer Handbuch erklärt es bei den Gütern jedes Landes.",
+  "dune.structure.deposit_iron": "Eisenvorkommen",
+  "dune.structure.deposit_coal": "Kohlevorkommen",
+  "dune.structure.deposit_zinc": "Zinkvorkommen",
+  "dune.structure.deposit_copper": "Kupfervorkommen",
+  "dune.structure.deposit_gold": "Goldvorkommen",
+  "dune.structure.deposit_lapis": "Lapislazulivorkommen",
+  "dune.structure.deposit_redstone": "Redstonevorkommen"
 }

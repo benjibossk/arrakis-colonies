@@ -14769,5 +14769,12 @@
   "dune.lvb.v_rest": "우리 부대는 막 싸웠소. 전쟁 %s일을 더 쉬어야 하오.",
   "dune.lvb.on": "깃발 소집이 열렸다.",
   "dune.lvb.off": "깃발 소집이 닫혔다.",
-  "dune.res.factor.how": "광상 탐지기가 그곳으로 이끈다. 아래를 가리키는 곳을 파라. 안내서의 각 땅의 산물 쪽에 설명이 있다."
+  "dune.res.factor.how": "광상 탐지기가 그곳으로 이끈다. 아래를 가리키는 곳을 파라. 안내서의 각 땅의 산물 쪽에 설명이 있다.",
+  "dune.structure.deposit_iron": "철 광상",
+  "dune.structure.deposit_coal": "석탄 광상",
+  "dune.structure.deposit_zinc": "아연 광상",
+  "dune.structure.deposit_copper": "구리 광상",
+  "dune.structure.deposit_gold": "금 광상",
+  "dune.structure.deposit_lapis": "청금석 광상",
+  "dune.structure.deposit_redstone": "레드스톤 광상"
 }

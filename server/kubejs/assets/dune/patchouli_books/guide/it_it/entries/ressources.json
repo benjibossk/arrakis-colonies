@@ -13,12 +13,21 @@
    "text": "Ogni mondo ha un bene tutto suo:$(br2)Caladan: $(l)riso, vino, frutta, pesce$()$(br)Giedi Prime: $(l)diamanti$()$(br)Salusa Secundus: $(l)filo shiga$()$(br)Kaitain: $(l)oro$()$(br)Wallach IX: $(l)ametista$()$(br2)Solo le terre mai visitate hanno queste ricchezze."
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "create_rns:deposit_scanner",
+   "recipe2": "create_rns:miner_bearing"
+  },
+  {
    "type": "patchouli:text",
    "text": "Scegli un minerale sul $(l)Rilevatore di depositi$() (accovacciato, con la rotellina), poi clic destro. Girati finché entrambe le antenne si accendono: il deposito è dritto davanti. Più suona in fretta, più sei vicino.$(br2)Quando il quadrante scorre in basso, è sotto i tuoi piedi. Scava fino al rintocco: trovato. La ricerca seguente porta a un altro."
   },
   {
    "type": "patchouli:text",
-   "text": "Sopra il deposito metti un $(l)Supporto della trivella$() con una $(l)Testa di trivellazione$() subito sotto e fallo girare. Arriva a $(l)24 blocchi$() di profondità, attraverso sabbia e roccia, e non si esaurisce. Più gira in fretta, più rende.$(br2)Richiede un frammento di ametista: mescola due quarzi e spezia in un bacile riscaldato."
+   "text": "Scava fino al deposito e fermati sopra. La $(l)Testa di trivellazione$() deve toccarlo: con un solo blocco d'aria in mezzo non esce nulla. Metti il $(l)Supporto della trivella$() subito sopra la testa.$(br2)Da lì arriva $(l)24 blocchi$() più in basso e non si esaurisce. Il supporto richiede un frammento di ametista: mescola due quarzi e spezia in un bacile riscaldato."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "La trivella vuole almeno $(l)100 giri/min$(). Una ruota idraulica da sola è troppo lenta: usa un mulino a vento o un motore a vapore, e ingranaggi per accelerare.$(br2)L'oro resiste: quasi solo pietrisco, poche pepite. Due $(l)Risonatori$() sulla trivella ne danno molte di più, quattro danno oro grezzo. La loro ametista risonante esce a volte dalle trivelle."
   }
  ]
 }

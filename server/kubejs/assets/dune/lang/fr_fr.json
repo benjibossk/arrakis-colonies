@@ -14769,5 +14769,12 @@
   "dune.lvb.v_rest": "Notre compagnie vient de combattre : elle se repose encore %s jours de guerre.",
   "dune.lvb.on": "L'appel des bannières est ouvert.",
   "dune.lvb.off": "L'appel des bannières est fermé.",
-  "dune.res.factor.how": "Un détecteur de gisements y mène ; creusez là où il pointe vers le bas. Votre guide l'explique, à la page des biens de chaque terre."
+  "dune.res.factor.how": "Un détecteur de gisements y mène ; creusez là où il pointe vers le bas. Votre guide l'explique, à la page des biens de chaque terre.",
+  "dune.structure.deposit_iron": "Gisement de fer",
+  "dune.structure.deposit_coal": "Gisement de charbon",
+  "dune.structure.deposit_zinc": "Gisement de zinc",
+  "dune.structure.deposit_copper": "Gisement de cuivre",
+  "dune.structure.deposit_gold": "Gisement d'or",
+  "dune.structure.deposit_lapis": "Gisement de lapis-lazuli",
+  "dune.structure.deposit_redstone": "Gisement de redstone"
 }

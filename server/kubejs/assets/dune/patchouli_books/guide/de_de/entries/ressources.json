@@ -13,12 +13,21 @@
    "text": "Jede Welt hat ein eigenes Gut:$(br2)Caladan: $(l)Reis, Wein, Obst, Fisch$()$(br)Giedi Prime: $(l)Diamanten$()$(br)Salusa Secundus: $(l)Shigadraht$()$(br)Kaitain: $(l)Gold$()$(br)Wallach IX: $(l)Amethyst$()$(br2)Nur nie besuchtes Land birgt diese Güter."
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "create_rns:deposit_scanner",
+   "recipe2": "create_rns:miner_bearing"
+  },
+  {
    "type": "patchouli:text",
    "text": "Wählt am $(l)Vorkommensucher$() ein Erz (schleichen und scrollen), dann Rechtsklick. Dreht euch, bis beide Antennen leuchten: Das Vorkommen liegt geradeaus. Je schneller er piept, desto näher seid ihr.$(br2)Rollt die Anzeige nach unten, liegt es unter euren Füßen. Grabt, bis es läutet: gefunden. Die nächste Suche führt zu einem anderen."
   },
   {
    "type": "patchouli:text",
-   "text": "Setzt über dem Vorkommen ein $(l)Bohranlagenlager$() mit einem $(l)Bohrkopf$() direkt darunter und dreht es. Es reicht $(l)24 Blöcke$() tief, durch Sand und Fels, und versiegt nicht. Je schneller es dreht, desto mehr gibt es.$(br2)Das Lager braucht eine Amethystscherbe: zwei Quarz und Gewürz in einem beheizten Becken mischen."
+   "text": "Grabt bis zum Vorkommen und haltet darauf an. Der $(l)Bohrkopf$() muss es berühren: Ein Block Luft dazwischen, und nichts kommt herauf. Setzt das $(l)Bohranlagenlager$() direkt über den Kopf.$(br2)Von dort reicht er $(l)24 Blöcke$() tiefer und versiegt nicht. Das Lager braucht eine Amethystscherbe: zwei Quarz und Gewürz in einem beheizten Becken mischen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Der Bohrer braucht mindestens $(l)100 U/min$(). Ein Wasserrad allein ist zu langsam: Nehmt eine Windmühle oder Dampfmaschine und Zahnräder zum Beschleunigen.$(br2)Gold ist zäh: meist Bruchstein, wenige Klumpen. Zwei $(l)Resonatoren$() am Bohrer bringen viel mehr, vier bringen Rohgold. Ihr resonanter Amethyst kommt selten aus den Bohrern."
   }
  ]
 }
