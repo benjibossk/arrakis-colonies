@@ -35,13 +35,13 @@ for (const f of ['server_scripts/dune_playlog.js', 'config/arrakis_version.txt']
   require('vm').runInContext(['dune_rally_engine.js', 'dune_teller_engine.js', 'dune_intrigue_engine.js', 'dune_front_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_lands_engine.js'].map(code).join('\n') +
     '\n;this.K = { roles: Object.keys(RLY_ROLES), tales: Object.keys(TLR_TALES).concat("none"), beats: Object.keys(TLR_BEATS).concat("heavy_loss", "raid_refused"), posts: Object.keys(ITG_POSTS), cards: Object.keys(ITG_CARDS), lands: Object.keys(LANDS_RULES) }', got)
   const K = got.K, words = [].concat(
-    K.roles.map(r => 'rally|village|' + r), K.roles.map(r => 'rally|goods_taken|' + r), ['rally|step|three', 'intrigue|cards_given_back', 'oath|waits_in_the_hold'],
+    K.roles.map(r => 'rally|village|' + r), K.roles.map(r => 'rally|goods_taken|' + r), ['rally|step|three', 'intrigue|cards_given_back', 'oath|waits_in_the_hold', 'town|founded|atreides'],
     K.lands.map(l => 'lands|given_back|' + l),
     K.tales.map(t => 'teller|asked|' + t), ...K.tales.map(t => K.beats.map(b => 'teller|' + t + '|' + b)),
     K.posts.map(p => 'intrigue|post_taken|' + p), K.cards.map(k => 'intrigue|card_won|' + k), K.cards.map(k => 'intrigue|card_played|' + k))
   for (const w of words) assert(/^[a-z_|]{1,40}$/.test(w), 'the log would not write ' + w)
-  const calls = ['dune_rally.js', 'dune_teller.js', 'dune_intrigue.js', 'dune_lands.js', 'dune_heighliner.js'].map(f => (code(f).match(/playNote\(/g) || []).length)
-  assert.strictEqual(calls.join(), '3,3,4,1,1', 'notes of the rally, the storyteller, the intrigue, the lands and the hold')
+  const calls = ['dune_rally.js', 'dune_teller.js', 'dune_intrigue.js', 'dune_lands.js', 'dune_heighliner.js', 'dune_villages_town.js'].map(f => (code(f).match(/playNote\(/g) || []).length)
+  assert.strictEqual(calls.join(), '3,3,4,1,1,1', 'notes of the rally, the storyteller, the intrigue, the lands and the hold')
 }
 
 const jdk = [process.env.JAVA_HOME, 'D:/Dev/jdk/jdk-21.0.13.1+2'].filter(Boolean).map(h => path.join(h, 'bin')).concat([''])
