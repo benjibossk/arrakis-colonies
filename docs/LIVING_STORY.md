@@ -468,7 +468,7 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 - The leaders are saved in `dune_war` as `st.lead`; an older save without it loads and gets new leaders. `/dune_leaders off` gives back the war as before.
 - Operators: `/dune_leaders on`, `off`, `reset`, `plan <house> <kind>`. Players: `/dune_leaders`, `chronicle`, `give`, `gift`, `carry`, `watch`, `escort`, `sabotage`, `guard`, `snooper`.
 
-### 5.8 Each land its own rule of war (two lands played; three more written, never played)
+### 5.8 Each land its own rule of war
 
 **They open by themselves** once somebody has a colony, seven missions are done and the great battles of Arrakeen are open (`dune_lots_engine.js`). For an operator: `/dune_lands on` and `/dune_lands off`; an operation already begun can still be finished.
 
