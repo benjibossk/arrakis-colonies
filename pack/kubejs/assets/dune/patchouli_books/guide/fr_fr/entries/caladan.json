@@ -1,0 +1,40 @@
+{
+ "name": "Les denrées de Caladan",
+ "icon": "dune:cld_crate_sun",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Caladan nourrit les autres mondes. Bâtissez-y une exploitation avec vos blocs, placez-vous au milieu et demandez à votre $(l)conseiller$() ou à l'$(l)agent de la Guilde$() de la lire.$(br2)Chacune donne une récolte par jour. Préparez les biens, mettez-en $(l)huit et un tonneau$() en caisse, chargez-la au port de Caladan, puis livrez-la sur un autre monde."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Rizières$()$(br2)Trois marches, chacune un bloc plus haut. Sur chacune : au moins $(l)8 parcelles$() de terre labourée et de l'eau. Aucune parcelle ne doit être sèche.$(br2)Passez le paddy à la meule pour avoir du riz."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Vignoble$()$(br2)$(l)24 buissons de baies sucrées$() à ciel ouvert, sur $(l)4 hauteurs$() au moins.$(br2)La pente fait le vin : tournée au sud, vin du sud ; à l'est, vin de l'est ; autrement, vin d'ombre.$(br2)Pressez deux raisins dans un bassin, puis mélangez le moût à une fiole."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Verger$()$(br2)$(l)12 arbres$() ou pousses de $(l)3 essences$(). Deux arbres de même essence veulent deux blocs entre eux.$(br2)Séchez les melons au fumoir, ou dans la fumée d'un ventilateur."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Pêcherie$()$(br2)$(l)6 tonneaux$() touchant l'eau, et $(l)8 blocs de glace compactée$() sous un toit.$(br2)Coupez la pêche à la scie, puis mélangez le filet à de la glace."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)En route$()$(br2)Les biens perdent leur fraîcheur et se vendent alors moins cher :$(br2)Riz : ni eau ni pluie.$(br)Vin : ne courez pas, évitez le soleil du désert.$(br)Fruits : ne traînez pas.$(br)Poisson : un bloc de glace par minute.$(br2)Si vous mourez, la cargaison est perdue."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Les ports$()$(br2)Arrakeen : des pirates.$(br)Carthag : un quart part en taxe.$(br)Giedi Prime : aime le vin d'ombre ; un rival casse un prix par jour.$(br)Salusa Secundus : un antidote par sorte.$(br)Wallach IX : aime le vin de l'est ; apportez un livre et une plume.$(br)Kaitain : paie le mieux, mais veut les quatre biens."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Autres usages$()$(br2)Une caisse peut aller à votre colonie, pour la santé et la foi ; aux Fremen, en cadeau avec un literjon d'eau ; ou à la table du banquet de Kaitain, pour une voix gratuite à la CHOM.$(br2)La première vente dans un port signe un traité : il paie mieux ensuite."
+  }
+ ]
+}

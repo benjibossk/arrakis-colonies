@@ -1,0 +1,40 @@
+{
+ "name": "Merci di Caladan",
+ "icon": "dune:cld_crate_sun",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Caladan nutre gli altri mondi. Costruisci lì un sito con i tuoi blocchi, mettiti al centro e chiedi al tuo $(l)consigliere$() o all'$(l)agente della Gilda$() di esaminarlo.$(br2)Ognuno dà un raccolto al giorno. Prepara i beni, metti $(l)otto pezzi e un barile$() in una cassa, caricala al porto di Caladan e consegnala su un altro mondo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Terrazze di riso$()$(br2)Tre gradini, ognuno un blocco più in alto. Su ciascuno: almeno $(l)8 zolle$() coltivate e acqua. Nessuna zolla può essere secca.$(br2)Macina il risone per avere il riso."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Vigneto$()$(br2)$(l)24 cespugli di bacche dolci$() a cielo aperto, su almeno $(l)4 altezze$().$(br2)Il pendio fa il vino: verso sud, vino del sud; verso est, vino dell'est; altrimenti vino d'ombra.$(br2)Pressa due grappoli in un bacino, poi mescola il mosto con un'ampolla."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Frutteto$()$(br2)$(l)12 alberi$() o arboscelli di $(l)3 specie$(). Due alberi della stessa specie vogliono due blocchi in mezzo.$(br2)Essicca i meloni nell'affumicatore o nel fumo di una ventola."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Peschiera$()$(br2)$(l)6 barili$() a contatto con l'acqua e $(l)8 blocchi di ghiaccio compatto$() sotto un tetto.$(br2)Taglia il pescato con una sega, poi mescola il filetto con il ghiaccio."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)In viaggio$()$(br2)I beni perdono freschezza e allora rendono meno:$(br2)Riso: niente acqua né pioggia.$(br)Vino: non correre, evita il sole del deserto.$(br)Frutta: non attardarti.$(br)Pesce: un blocco di ghiaccio al minuto.$(br2)Se muori, il carico è perso."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)I porti$()$(br2)Arrakeen: pirati.$(br)Carthag: un quarto va in tasse.$(br)Giedi Primo: ama il vino d'ombra; un rivale dimezza un prezzo al giorno.$(br)Salusa Secundus: un antidoto per tipo.$(br)Wallach IX: ama il vino dell'est; porta libro e penna.$(br)Kaitain: paga di più, ma vuole tutti e quattro i beni."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Altri usi$()$(br2)Una cassa può andare anche alla tua colonia, per salute e fede; ai Fremen, in dono con un literjon d'acqua; o alla tavola del banchetto di Kaitain, per un voto CHOAM gratuito.$(br2)La prima vendita in un porto firma un trattato: da allora paga di più."
+  }
+ ]
+}
