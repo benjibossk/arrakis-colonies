@@ -75,7 +75,7 @@ const LOTS = [
   { id: 'salusa', cmd: 'dune_salusa', wave: 3, open: false, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_salusa', f: 'open' },
   // wave 4: the industries and the works of other worlds
   { id: 'industry', cmd: 'dune_industry', wave: 4, open: false, when: { colony: 1, mission: 4 }, says: 'colony', doc: 'dune_industry', f: 'open' },
-  { id: 'freight', cmd: 'dune_freight', wave: 4, open: false, when: { travel: 1, mission: 4 }, says: 'space', doc: 'dune_freight', f: 'open' },
+  { id: 'freight', cmd: 'dune_freight', wave: 0, open: true, when: { travel: 1, mission: 4 }, says: 'space', doc: 'dune_freight', f: 'open' },
   { id: 'network', cmd: 'dune_network', wave: 4, open: false, when: { colony: 1, mission: 5 }, says: 'desert', doc: 'dune_network', f: 'open' },
   { id: 'ixian', cmd: 'dune_ixian', wave: 4, open: false, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_ixian', f: 'open' },
   { id: 'giedi', cmd: 'dune_giedi', wave: 4, open: false, when: { travel: 1, era: 2 }, says: 'space', doc: 'dune_giedi', f: 'open' },

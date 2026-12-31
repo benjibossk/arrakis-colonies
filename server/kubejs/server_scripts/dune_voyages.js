@@ -426,6 +426,7 @@ function dvMenu(server, p) {
     dvButton('plan.open', 'gold', '/dune_plans'), ' ', dvButton('champ.open', 'gold', '/dune_champion'), ' ', dvButton('ct_open', 'gold', '/dune_contracts'),
     ' ', dvButton('chr.open', 'gold', '/dune_charter')])   // dune_charter.js, dune_trade.js, dune_orders.js, dune_plans.js, dune_champions.js
   if (open && typeof clMenuRow == 'function') clMenuRow(server, p)   // dune_createlife.js
+  if (open && typeof cldMenuRow == 'function') cldMenuRow(server, p)   // dune_freight.js
   if (here !== 'arrakis' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
     dvTellraw(server, p, [dvButton('voyage.menu.emergency', 'aqua', '/dune_voyage rescue')])
   }

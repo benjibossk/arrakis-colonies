@@ -7,9 +7,9 @@ const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
 const OPEN = ('villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
-  'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege').split(' ')
+  'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight').split(' ')
 const WAVES = { 1: 'sietchfarm rockline supply appuis titles', 2: 'createlife buriedrig smugbase scarab spicerun prisoner', 3: 'ranks blade lostsietch banner trophies provoke salusa',
-  4: 'industry freight network ixian giedi', 5: 'dfive evening rakis lands' }
+  4: 'industry network ixian giedi', 5: 'dfive evening rakis lands' }
 // switches that are not a lot: the trial mode of an operator
 const NOT_LOTS = { dune_guerrilla_test: 'trial', dune_campaign_test: 'trial', dune_crus_test: 'trial', dune_tactics_test: 'trial', dune_lne_test: 'trial' }
 
