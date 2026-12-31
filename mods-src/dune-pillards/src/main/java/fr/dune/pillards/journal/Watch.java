@@ -2,6 +2,7 @@ package fr.dune.pillards.journal;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
@@ -13,12 +14,21 @@ import java.util.TreeSet;
  */
 public final class Watch {
     static final long STUCK_MS = 30 * 60_000L;
-    private static final String[] RUNS = {"run", "op", "battle", "siege"};
+    /** Fields that hold one operation. */
+    private static final String[] RUNS = {"run", "op", "battle", "siege", "front", "raid", "job"};
+    /** Fields that hold several, as a list or by name (one per House, one per group). */
+    private static final String[] MANY = {"runs", "ops", "trips"};
     private static final String[] IDS = {"id", "kind", "type", "key", "target", "way"};
+    private static final String[] NUMBERS = {"num", "id"};
+    private static final String[] KINDS = {"kind", "id", "type"};
+    private static final String[] LANDS = {"land"};
     private static final String[] STEPS = {"step", "stage", "phase", "wave", "i"};
 
+    private static final List<String> OVER = List.of("won", "lost", "done", "over", "late", "end", "closed", "stopped");
+
     private static final class Run {
-        String id, state, step;
+        String what, id, state, step;
+        boolean many;
         long since;
         boolean told;
     }
@@ -45,22 +55,35 @@ public final class Watch {
             String before = values.put(key + ".did", String.join(" ", all));
             if (before != null) for (String lot : all) if (!(" " + before + " ").contains(" " + lot + " ")) out.add("lot opened: " + lot);
         }
-        for (String field : RUNS) {
-            String k = key + "." + field;
-            Run was = runs.get(k);
-            String what = name + (field.equals("run") ? "" : " " + field);
-            if (!(doc.get(field) instanceof Map<?, ?> m)) {
-                if (was == null) continue;
-                runs.remove(k);
-                boolean unfinished = was.state == null || was.state.equals("run");
-                out.add(what + " " + was.id + " closed" + (unfinished ? " without a final state (stopped, abandoned or failed to end)" : " (" + was.state + ")"));
-                continue;
+        // what is won is kept under "done" by most scripts: without a line here, an operation that closes tells nothing of its end
+        boolean first = values.put(key + ".known", "") == null;
+        if (doc.get("done") instanceof Map<?, ?> done) done.forEach((k, v) -> {
+            String what = String.valueOf(k), is = String.valueOf(v);
+            if (!is.equals(values.put(key + ".done." + what, is)) && !first && what.matches("[a-z_|]{1,40}")) out.add(name + " done: " + what.replace('|', ' '));
+        });
+        Map<String, Run> found = new LinkedHashMap<>();
+        for (String field : RUNS) if (doc.get(field) instanceof Map<?, ?> m)
+            found.put(key + "." + field, read(m, name + (field.equals("run") ? "" : " " + field), "", false, now));
+        for (String field : MANY) {
+            if (doc.get(field) instanceof Map<?, ?> all) all.forEach((k, v) -> {
+                if (v instanceof Map<?, ?> m) found.put(key + "." + field + "." + k, read(m, name, plain(String.valueOf(k)), true, now));
+            });
+            else if (doc.get(field) instanceof List<?> all) for (int i = 0; i < all.size(); i++) if (all.get(i) instanceof Map<?, ?> m) {
+                // the number of the operation, not its place in the list: the place changes when another one ends
+                String num = first(m, NUMBERS);
+                found.put(key + "." + field + "." + (num.equals("?") ? "at" + i : num), read(m, name, "", true, now));
             }
-            Run run = new Run();
-            run.id = first(m, IDS);
-            run.state = m.get("state") == null ? null : text(m.get("state"));
-            run.step = first(m, STEPS);
-            run.since = now;
+        }
+        for (String k : new ArrayList<>(runs.keySet())) {
+            if (!k.startsWith(key + ".") || found.containsKey(k)) continue;
+            Run was = runs.remove(k);
+            boolean unfinished = !was.many && (was.state == null || was.state.equals("run"));
+            out.add(was.what + " " + was.id + " closed" + (unfinished ? " without a final state (stopped, abandoned or failed to end)"
+                : was.state == null ? " (last step " + was.step + ")" : " (last state " + was.state + ")"));
+        }
+        found.forEach((k, run) -> {
+            Run was = runs.put(k, run);
+            String what = run.what;
             if (was == null) out.add(what + " " + run.id + " started or found in progress" + (run.state == null ? "" : ", state " + run.state));
             else if (!was.id.equals(run.id)) out.add(what + " " + run.id + " started (replaces " + was.id + ")");
             else if (!String.valueOf(was.state).equals(String.valueOf(run.state))) out.add(what + " " + run.id + " state " + was.state + " -> " + run.state);
@@ -69,8 +92,7 @@ public final class Watch {
                 run.since = was.since;
                 run.told = was.told;
             }
-            runs.put(k, run);
-        }
+        });
         return out;
     }
 
@@ -82,16 +104,16 @@ public final class Watch {
         lastLook = now;
         runs.forEach((k, r) -> {
             r.since = Math.min(now, r.since + away);
-            if (r.told || now - r.since < STUCK_MS || r.state != null && !r.state.equals("run")) return;
+            if (r.told || now - r.since < STUCK_MS || r.state != null && !r.state.equals("run") && !r.state.equals("fight")) return;
             r.told = true;
-            out.add(k + " " + r.id + " has stayed on step " + r.step + " for " + (now - r.since) / 60_000 + " min with players online");
+            out.add(r.what + " " + r.id + " has stayed on step " + r.step + " for " + (now - r.since) / 60_000 + " min with players online");
         });
         return out;
     }
 
     public List<String> running() {
-        return runs.entrySet().stream().filter(e -> e.getValue().state == null || e.getValue().state.equals("run"))
-            .map(e -> e.getKey() + " " + e.getValue().id + " (step " + e.getValue().step + ")").sorted().toList();
+        return runs.entrySet().stream().filter(e -> e.getValue().state == null || !OVER.contains(e.getValue().state))
+            .map(e -> e.getValue().what + " " + e.getValue().id + (e.getValue().state == null ? "" : ", state " + e.getValue().state) + " (step " + e.getValue().step + ")").sorted().toList();
     }
 
     /** Forgets everything: another world is opened. */
@@ -107,9 +129,30 @@ public final class Watch {
         if (before != null && !before.equals(now)) out.add(label + before + " -> " + now);
     }
 
+    private static Run read(Map<?, ?> m, String what, String of, boolean many, long now) {
+        Run run = new Run();
+        run.what = what;
+        run.many = many;
+        String num = first(m, NUMBERS), kind = first(m, KINDS), land = first(m, LANDS);
+        run.id = many ? num : first(m, IDS);
+        if (many && !kind.equals("?") && !kind.equals(num)) run.id += " " + kind;
+        if (!land.equals("?")) run.id += " " + land;
+        if (!of.isEmpty() && !of.equals(num)) run.id += " " + of;
+        run.state = m.get("state") == null ? null : text(m.get("state"));
+        run.step = first(m, STEPS);
+        run.since = now;
+        return run;
+    }
+
+    /** A name that can be written: a House or a word, never a player's identifier. */
+    private static String plain(String s) {
+        return s.matches("[a-z_]{1,24}") ? s : "";
+    }
+
     private static String first(Map<?, ?> m, String[] keys) {
         for (String k : keys) {
             Object v = m.get(k);
+            if (v instanceof String s && (s.isEmpty() || s.matches("[0-9a-fA-F-]{32,36}"))) continue;
             if (v instanceof String || v instanceof Number) return text(v);
         }
         return "?";

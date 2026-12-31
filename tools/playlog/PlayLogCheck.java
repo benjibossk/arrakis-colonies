@@ -146,6 +146,24 @@ public class PlayLogCheck {
         check(told == 1, "stuck once: " + told);
         check(w.running().size() == 1, "running");
         check(w.document("dune_raid", Map.of(), t).toString().contains("closed without a final state"), "abnormal end");
+        // one operation per House, lists of numbered ones, the front of the war
+        String s = w.document("dune_lands", Map.of("ops", Map.of("atreides", Map.of("id", 3.0, "land", "arrakeen", "state", "plan"))), t).toString();
+        check(s.contains("lands 3 arrakeen atreides started") && s.contains("state plan"), "ops " + s);
+        s = w.document("dune_lands", Map.of("ops", Map.of("atreides", Map.of("id", 3.0, "land", "arrakeen", "state", "fight"))), t).toString();
+        check(s.contains("state plan -> fight"), "ops state " + s);
+        s = w.document("dune_lands", Map.of("ops", Map.of(), "done", Map.of("atreides|arrakeen", Map.of("day", 4.0))), t).toString();
+        check(s.contains("lands done: atreides arrakeen") && s.contains("closed (last state fight)") && !s.contains("without"), "ops end " + s);
+        String who = "0f8fad5b-d9cb-469f-a165-70867728950e";
+        var one = Map.of("num", 1.0, "id", "deep", "m", List.of(who), "i", 0.0);
+        var two = Map.of("num", 2.0, "id", "deep", "m", List.of(who), "i", 0.0);
+        w.document("dune_crossing", Map.of("runs", List.of(one, two)), t);
+        s = w.document("dune_crossing", Map.of("runs", List.of(two)), t).toString();
+        check(s.contains("crossing 1 deep closed") && !s.contains("crossing 2"), "the second keeps its number: " + s);
+        s = w.document("dune_sortie", Map.of("runs", Map.of(who, Map.of("id", who, "kind", "scout"))), t).toString();
+        check(s.contains("scout") && !s.contains(who), "no identifier of a player: " + s);
+        s = w.document("dune_war", Map.of("front", Map.of("id", 4.0, "land", "carthag", "state", "open")), t).toString();
+        check(s.contains("war front 4 carthag started"), "front " + s);
+        check(w.document("dune_battle", Map.of("ops", Map.of("atreides", 2.0)), t).isEmpty(), "a count is not an operation");
         w.document("dune_lots", Map.of("did", Map.of()), t);
         check(w.document("dune_lots", Map.of("did", Map.of("belt", 1.0)), t).toString().contains("lot opened: belt"), "lot");
         w.document("dune_eras", Map.of("era", 1.0), t);
