@@ -24298,7 +24298,7 @@ hash = "60392faba85a1f627bbbcb993bceeebec036b44eee169f1a5419177aa0e5d2fc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_banners.js"
-hash = "53e54e4c849f611625ff0094821f88ebca6f1b3b70f4870c654d07221da4f5fd"
+hash = "aa2449a37a669939d467caa58e561cda19784bc1263f70fadf7d4d8fd8c95e9f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_banners_engine.js"
@@ -25046,7 +25046,7 @@ hash = "d0d9a679a207cc5a6556b36e547a2b0db0c1c8d5634969127342c31d2a531149"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "a300404e0e5fcc40047ff8c9df50c8d7f2f9fe78dcc81cca1366f13b0c578ba0"
+hash = "8d8e1ea93ad927143088b9907181589374b56b2c1f8ab8b38ac034437ee296ae"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"

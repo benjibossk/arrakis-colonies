@@ -1,5 +1,5 @@
-// The call of the banners, in the game (rules: dune_banners_engine.js). Closed until an operator types
-// /dune_banners on. A war chief of the depot's House stands at the camp of the great battle with a signal fire.
+// The call of the banners, in the game (rules: dune_banners_engine.js). Open; an operator closes it with
+// /dune_banners off. A war chief of the depot's House stands at the camp of the great battle with a signal fire.
 // Whoever has it lit gathers a host: colonies answer at the chief, villages at their own chief (dune_villages.js).
 // No soldier is ever spawned here: a company only adds figures to the reserve of the battle (dune_battle_engine.js),
 // so the field and front caps of dune_battle.js stay as they are. Buttons run commands, and each command checks
