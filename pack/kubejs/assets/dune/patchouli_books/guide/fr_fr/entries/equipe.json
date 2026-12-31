@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Ton équipe partage aussi ses colonies : chaque coéquipier connecté devient $(l)officier$() de la colonie du propriétaire en quelques secondes. Le propriétaire peut changer ce rang dans l'hôtel de ville.$(br2)Quitter l'équipe le retire.$(br2)Les coéquipiers peuvent prêter serment à des Maisons différentes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "requests",
+   "text": "$(l)Petites demandes$()$(br2)Une $(l)marque orange$() au-dessus d'un habitant : il a besoin de quelque chose. Un objet, une personne à retrouver, une escorte, un mot à porter. Cliquez, écoutez, acceptez ou refusez.$(br2)Vous pouvez en garder $(l)3$() à la fois. Elles n'expirent jamais. Elles rapportent jusqu'à $(l)40 solari$() par jour."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "titles",
+   "text": "$(l)Titres$()$(br2)Demandes, missions, duels, vers chevauchés et sièges tenus vous valent des $(l)titres$(). Ils ne donnent aucun bonus, mais les autres lisent le vôtre à côté de votre nom, et certains habitants vous saluent ainsi.$(br2)Choisissez-en un auprès de l'$(l)agent de la Guilde$() d'un astroport ou de votre $(l)conseiller$()."
   }
  ]
 }

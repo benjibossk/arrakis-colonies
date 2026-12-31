@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Your team also shares its colonies: each teammate becomes an $(l)officer$() of the owner's colony within seconds, while online. The owner can change that rank in the town hall.$(br2)Leaving the team removes it.$(br2)Teammates may swear to different Houses."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "requests",
+   "text": "$(l)Small requests$()$(br2)An $(l)orange mark$() over an inhabitant means they need something: an object, a person to find, an escort, a word to carry. Click, listen, accept or refuse.$(br2)You may hold $(l)3$() at once. They never expire. They pay up to $(l)40 solari$() a day."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "titles",
+   "text": "$(l)Titles$()$(br2)Requests, missions, duels, worms ridden and sieges held earn you $(l)titles$(). They give no bonus, but the others read yours next to your name, and some inhabitants greet you by it.$(br2)Choose one at the $(l)Guild agent$() of a spaceport or at your $(l)counsellor$()."
   }
  ]
 }

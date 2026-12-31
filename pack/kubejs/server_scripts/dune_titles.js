@@ -59,25 +59,30 @@ function ttlShow(s, p) {
 }
 
 // ---------- choosing ----------
-const ttlChooser = en => String(en.type) == 'easy_npc:humanoid' && en.tags.contains('dune_npc_guild_agent') || en.tags.contains('dune_csl')
+// the name of the person who changes titles, '' for anybody else
+const ttlWho = en => en.tags.contains('dune_csl') ? 'entity.dune.npc_counsellor'
+  : String(en.type) == 'easy_npc:humanoid' && en.tags.contains('dune_npc_guild_agent') ? 'entity.dune.npc_guild_agent' : ''
 const ttlNear = p => {
-  let near = false
-  errAround(p.level, p.x, p.y, p.z, TTL_REACH).forEach(en => { if (ttlChooser(en)) near = true })
-  return near
+  let who = ''
+  errAround(p.level, p.x, p.y, p.z, TTL_REACH).forEach(en => { who = who || ttlWho(en) })
+  return who
 }
+// the line of the counsellor, page "yourself" (dune_counsel.js): their click never comes down to the listener below
+const ttlAsk = (s, p) => ttlOpen(s) && ttlMine(p, ttlGet(p)).length > 0 && ttlNear(p) != ''
 const ttlButton = (label, color, cmd) => ({ translate: label, color: color, clickEvent: { action: 'run_command', value: cmd } })
 ItemEvents.entityInteracted(e => {
   const p = e.player, s = e.server
-  if (!p || !s || String(e.hand) != 'MAIN_HAND' || p.isCrouching() || !ttlOpen(s) || !ttlChooser(e.target)) return
+  if (!p || !s || String(e.hand) != 'MAIN_HAND' || p.isCrouching() || !ttlOpen(s) || ttlWho(e.target) != 'entity.dune.npc_guild_agent') return
   if (ttlMine(p, ttlGet(p)).length == 0) return
   // after their own words, in the same window
   s.scheduleInTicks(1, () => errButtons(s, p, [ttlButton('dune.ttl.ask', 'gold', '/dune_title menu')]))
 })
 function ttlMenu(s, p) {
-  if (!ttlOpen(s) || !ttlNear(p)) return
+  const who = ttlNear(p)
+  if (!ttlOpen(s) || !who) return
   const st = ttlGet(p), earned = ttlMine(p, st)
   if (earned.length == 0) return
-  p.tell(Text.translate('entity.dune.npc_guild_agent').color('gold').append(Text.of(': ')).append(TR('ttl.menu').color('white')))
+  p.tell(Text.translate(who).color('gold').append(Text.of(': ')).append(TR('ttl.menu').color('white')))
   const list = earned.map(id => ttlButton('dune.ttl.' + id, id == st.bear ? 'green' : 'yellow', '/dune_title pick ' + id))
   if (st.bear) list.push(ttlButton('dune.ttl.none', 'gray', '/dune_title none'))
   errButtons(s, p, list)
