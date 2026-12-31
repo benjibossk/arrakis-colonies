@@ -62,6 +62,7 @@ function rlyAsk(s, p, role) {
   const before = rlyTeamStep(s, w.team)
   rlyChoose(st, k, role, w)
   rlySave(s, st)
+  playNote(s, 'rally|village|' + role)
   const n = rlyCount(st, rlyTrusted(s, w.team)), step = rlyStep(n)
   joueurs(s).forEach(q => { if (w.team.indexOf(String(q.uuid)) >= 0) q.tell(TR('rly.chosen', vilSietch(h.v), TR('rly.role.' + role), n).color(RLY_COLOR[role])) })
   s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:block.bell.use neutral @a[distance=..32] ~ ~ ~ 1 0.8`)
@@ -69,6 +70,7 @@ function rlyAsk(s, p, role) {
   if (step <= before || w.team.some(id => (st.told[id] || 0) >= step)) return
   w.team.forEach(id => { st.told[id] = step })
   rlySave(s, st)
+  playNote(s, 'rally|step|' + ['none', 'one', 'two', 'three'][step])
   s.tell(TR('rly.step.' + step, String(p.username), n).color('light_purple'))
   musicMoment(p, 'victory')
 }
@@ -80,6 +82,7 @@ function rlyTakeCmd(s, p) {
   const goods = rlyTake(st, h.v.k, w.team, w.day, rlyTeamStep(s, w.team))
   if (!goods.length) return rlyNo(p, 'nothing')
   rlySave(s, st)
+  playNote(s, 'rally|goods_taken|' + rlyRole(st, h.v.k))
   goods.forEach(g => {
     p.give(Item.of(g[0], g[1]))
     p.tell(TR('rly.took', g[1], vilThing(g[0])).color('green'))
