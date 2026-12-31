@@ -132,6 +132,7 @@ function vilCard(s, p) {
     dvTellraw(s, p, ['  ', dvButton('vil.give_button', 'green', '/dune_village give')])
   }
   if (typeof lvbVillage == 'function') lvbVillage(s, p, h)   // dune_banners.js
+  if (typeof rlyVillage == 'function') rlyVillage(s, p, h)   // dune_rally.js
   if (mine) {
     p.tell(vilSay(v, 'duty').color('gray'))
     if (v.chief == id && (townHouse(v) || vcoIs(s, v))) p.tell(TR('vil.town.officer').color('aqua'))

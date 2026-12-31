@@ -40,6 +40,7 @@ const CSL_PAGES = {
     ['dune_appuis', 'csl.go.appuis', 'gold', s => apuOn(s)],
     ['dune_banner', 'bnr.title', 'gold', s => bnrOn(s)],
     ['dune_banners', 'lvb.chief', 'gold', s => lvbOn(s)],
+    ['dune_rally', 'rly.title', 'gold', s => rlyOn(s)],
     ['dune_wargoods', 'wg_title', 'gold']
   ],
   town: [

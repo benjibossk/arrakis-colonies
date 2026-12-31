@@ -224,10 +224,11 @@ function lvbAsk(s, p) {
   vilSave(s, here.st)
   if (!h || !lvbMine(h, p)) return p.tell(TR('lvb.v_no_fire').color('gray'))
   if (lvbHas(h, 'v:' + v.k)) return p.tell(TR('lvb.v_already').color('gray'))
-  const team = planTeam(p), size = vilGuest(p, v) && vilAwake(v, vilEra(s)) ? lvbVillageSize(!!v.chief && team.indexOf(v.chief) >= 0, vilTeam(v, team)) : 0
+  const team = planTeam(p), base = vilGuest(p, v) && vilAwake(v, vilEra(s)) ? lvbVillageSize(!!v.chief && team.indexOf(v.chief) >= 0, vilTeam(v, team)) : 0
+  const size = rlyCompany(s, v.k, base, team)   // the role of the village (dune_rally.js)
   if (!size) return p.tell(TR('lvb.v_trust').color('yellow'))
-  const rest = frontJson(s, 'dune_banners_rest', {})
-  if (!lvbRested(rest, v.k, companyDay(s))) return p.tell(TR('lvb.v_rest', lvbRestLeft(rest, v.k, companyDay(s))).color('yellow'))
+  const rest = frontJson(s, 'dune_banners_rest', {}), today = companyDay(s) + rlySooner(s, v.k)
+  if (!lvbRested(rest, v.k, today)) return p.tell(TR('lvb.v_rest', lvbRestLeft(rest, v.k, today)).color('yellow'))
   const call = lvbCall(h, 'v:' + v.k, vilSietch(v), size, LVB_VILLAGE_RATIONS)
   lvbKeep(s, h)
   lvbTeamTell(s, h, TR('lvb.called', call.name, call.size).color('green'))

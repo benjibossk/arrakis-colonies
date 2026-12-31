@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "lostsietch",
    "text": "$(l)The lost sietch$()$(br2)On Arrakis, your counsellor knows of silent sietches under the sand, a new one each time. Leave with your friends, up to $(l)8$().$(br2)Click the $(l)4$() lit candles: each trace rules out one answer. In the council hall, say what emptied the place, in $(l)2$() tries. Smugglers may still live there. A fate named for the first time pays $(l)60$() solari, then $(l)20$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rally",
+   "text": "$(l)The great rally$()$(br2)A village where your team stands at $(l)40$() can take one role: speak to its chief.$(br2)Spice gives goods but fewer soldiers. War gives soldiers and no goods. A green desert gives water, and the spice villages nearby give less. Other worlds have fields.$(br2)A role lasts $(l)3$() days at least. Steps at $(l)3$(), $(l)6$() and $(l)9$() villages bring more of everything."
   }
  ]
 }

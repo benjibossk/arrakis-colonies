@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "lostsietch",
    "text": "$(l)El sietch perdido$()$(br2)En Arrakis, tu consejero conoce sietches mudos bajo la arena, uno nuevo cada vez. Sal con tus amigos, $(l)8$() como máximo.$(br2)Haz clic en las $(l)4$() velas encendidas: cada huella descarta una respuesta. En la sala del consejo, di qué vació el lugar, en $(l)2$() intentos. Quizá vivan contrabandistas. Un destino hallado por primera vez paga $(l)60$() solari, luego $(l)20$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rally",
+   "text": "$(l)La gran alianza$()$(br2)Una aldea donde vuestro equipo vale $(l)40$() puede tomar un papel: hablad con su jefe.$(br2)La especia da bienes, pero menos soldados. La guerra, soldados sin bienes. El desierto verde, agua, y la especia cercana baja. Otros mundos tienen campos.$(br2)Un papel dura al menos $(l)3$() días. Con $(l)3$(), $(l)6$() y $(l)9$() aldeas todo aumenta."
   }
  ]
 }
