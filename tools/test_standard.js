@@ -38,7 +38,8 @@ function game(source) {
     Java: { loadClass: () => function (a, b, c, d, e, f) { this.has = q => q.x >= a && q.x <= d && q.y >= b && q.y <= e && q.z >= c && q.z <= f } },
     resWake: (s, where, type, tags, name) => { w.entities.filter(q => q.tags.contains('bnr_here')).forEach(q => { const k = add(type, q.x, q.y, q.z, tags.replace(/"/g, '').split(',')); k.look = name; q.discard() }) }
   }
-  env.log = []
+  env.log = []; env.notes = {}
+  extra.playNote = (s, words) => { assert(/^[a-z_|]{1,40}$/.test(words), 'the log would not write ' + words); env.notes[words] = (env.notes[words] || 0) + 1 }
   extra.fieldFighters = x => { env.hunted.push(x.username) }
   const add = (type, x, y, z, tags) => { const en = new Entity(w, type, x, y, z, tags); w.entities.push(en); return en }
   const files = ['dune_long.js', ENGINE, GAME], real = fs.readFileSync
@@ -114,9 +115,14 @@ function game(source) {
     party['id-Bob'] = null; g.bnrDo(s, p, 'raise'); go(500, p, q, z); deeds(p, 2); seconds(w, api, 3); assert.strictEqual(foes().length, 3); down(p); assert(!run()); assert.strictEqual(foes().length, 0); assert.strictEqual(last(p), 'bnr.lost'); api = start(); g = api.g; s = api.s; assert(!run(), 'the loss is written')
     // another House: its bounty stays behind
     go(3, p); g.bnrDo(s, p, 'raise'); run().grade = 1; run().pts = 20; run().house = 'atreides'; g.bnrDo(s, p, 'cash'); assert(!run()); eq(env.paid, { Bob: 27, Ann: 28 })
+    // lowered with nothing on it
+    g.bnrDo(s, p, 'raise'); g.bnrDo(s, p, 'cash'); assert(!run()); eq(env.paid, { Bob: 27, Ann: 28 })
     // no flagpole, no bearer
     mast.discard(); seconds(w, api, 14); assert.strictEqual(keepers().length, 0)
     assert.deepStrictEqual(w.bad, [])
+    // what the play log was told (dune_playlog.js)
+    eq(env.notes, { 'banner|raised|fremen': 4, 'banner|ambush|harkonnen': 5, 'banner|grade|one': 1, 'banner|ambush_gone': 2, 'banner|taken': 1, 'banner|taken_after_death': 1,
+      'banner|paid|one': 1, 'banner|lost|death': 1, 'banner|lost|house_left': 1, 'banner|lowered': 1 })
   } finally { fs.readFileSync = real }
 }
 
@@ -126,6 +132,9 @@ rules(f => texts[f]); game(f => texts[f])
 assert(read('dune_factions.js').includes("bnrDeed(p, n, why, f)")); assert(read('dune_ops.js').includes("'bnr_foe'"))
 
 const DEFECTS = [
+  ...["bnrNote(s, 'raised|' + house)", "bnrNote(s, 'ambush|' + foe)", "bnrNote(s, 'grade|' + BNR_WORDS[run.grade])", "bnrNote(s, 'ambush_gone')", "bnrNote(s, 'taken')", "bnrNote(s, 'taken_after_death')",
+    "bnrNote(s, 'lost|death')", "bnrNote(s, 'lost|house_left')", "bnrNote(s, done.sum ? 'paid|' + BNR_WORDS[done.grade] : 'lowered')"].map(note => [GAME, note, '']),
+  [GAME, "'paid|' + BNR_WORDS[done.grade]", "'paid|' + done.grade"],
   [GAME, 'return marks.length > 0 && bnrMasts(', 'return false && bnrMasts('], [GAME, 'return marks.length > 0 && bnrMasts(p.level, p.x, p.y, p.z, house, BNR_WIDE).some(m => marks.indexOf(bnrMark(m)) >= 0)', 'return bnrMasts(p.level, p.x, p.y, p.z, house, BNR_WIDE).length > 0'],
   [GAME, 'house, BNR_WIDE)   // as far', 'house)   // as far'],
   [GAME, '.forEach(p => fieldFighters(p))', ''], [GAME, 'p.isAlive() == true && !p.isCreative()', 'p.isAlive() == true'], [GAME, 'p => p.isAlive() == true && !p', 'p => !p'], [GAME, '    left = true\n', ''],
@@ -148,6 +157,7 @@ const DEFECTS = [
     const page = JSON.parse(fs.readFileSync(dir + '/' + l + '/entries/front.json', 'utf8')).pages.filter(p => p.anchor == 'banner')[0]
     eq(page.text.replace(/\$\([^)]*\)/g, ' ').match(/\d+/g).map(Number), [5, 64], l)
   })
+  assert(/BNR_WORDS = \[('[a-z]+', ){5}'[a-z]+'\]/.test(texts[GAME]), 'a word for no grade and for each of the five')
   assert(/steps: \[(\d+, ){4}\d+\]/.test(texts[ENGINE]) && /near: 64,/.test(texts[ENGINE]), 'five grades, 64 blocks')
 }
 let seen = 0

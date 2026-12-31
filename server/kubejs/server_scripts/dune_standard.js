@@ -30,6 +30,9 @@ function bnrHolds(p, house) {
   return String(p.mainHandItem.id) == id || String(p.offHandItem.id) == id
 }
 function bnrGrade(run) { return TR('bnr.grade.' + run.grade) }
+// Told to the play log (dune_playlog.js): words only, no digit
+function bnrNote(s, words) { playNote(s, 'banner|' + words) }
+const BNR_WORDS = ['none', 'one', 'two', 'three', 'four', 'five']
 function bnrTell(s, id, make) { joueurs(s).forEach(q => { if (bnrId(q) == id) q.tell(make()) }) }
 
 // ---------- deeds ----------
@@ -90,6 +93,7 @@ function bnrAmbush(s, id, run, p) {
   let come = bnrAll(s, tag).length
   if (!come) return false
   bnrMem.foes[id] = { tag: tag, dim: dim, until: bnrSecond(s) + BNR.life, come: come, down: 0 }
+  bnrNote(s, 'ambush|' + foe)
   mates.forEach(q => {
     q.tell(TR('bnr.ambush', String(come), TR('faction.' + foe), direction(at[0] - q.x, at[1] - q.z)).color('red'))   // dune_camps.js
     soundAt(q.level, q.x, q.y, q.z, 'minecraft:event.raid.horn', 'hostile', 1, 1)   // main.js
@@ -129,6 +133,7 @@ EntityEvents.death(e => {
   if (!run) return
   bnrWon(run, bnrSecond(s))
   bnrSave(s)
+  bnrNote(s, 'grade|' + BNR_WORDS[run.grade])
   bnrTell(s, id, () => TR('bnr.won', bnrGrade(run), String(bnrBounty(run))).color('gold'))
   let c = bnrCarrier(s, run)
   if (c) soundAt(c.level, c.x, c.y, c.z, 'minecraft:item.goat_horn.sound.0', 'players', 1, 1)
@@ -145,8 +150,10 @@ EntityEvents.death('minecraft:player', e => {
   bnrSave(s)
   if (!left) {
     bnrRecall(s, id)
+    bnrNote(s, 'lost|death')
     return bnrTell(s, id, () => TR('bnr.lost').color('red'))
   }
+  bnrNote(s, 'taken_after_death')
   bnrTell(s, id, () => TR('bnr.taken', String(next.username), bnrGrade(left)).color('yellow'))
 })
 
@@ -262,6 +269,7 @@ function bnrDo(s, p, what) {
     if (!bnrHolds(p, house)) return p.tell(TR('bnr.empty', TR('faction.' + house)).color('red'))
     bnrRaise(book, id, me, house, now)
     bnrSave(s)
+    bnrNote(s, 'raised|' + house)
     bnrTell(s, id, () => TR('bnr.raised', String(p.username)).color('gold'))
     return soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.goat_horn.sound.0', 'players', 1, 1)
   }
@@ -270,12 +278,14 @@ function bnrDo(s, p, what) {
     bnrFall(book, id, null, now)
     bnrSave(s)
     bnrRecall(s, id)
+    bnrNote(s, 'lost|house_left')
     return bnrTell(s, id, () => TR('bnr.lost').color('red'))
   }
   if (what == 'take') {
     if (bnrCarrier(s, run)) return bnrCard(s, p)
     bnrFall(book, id, me, now)
     bnrSave(s)
+    bnrNote(s, 'taken')
     return bnrTell(s, id, () => TR('bnr.taken', String(p.username), bnrGrade(run)).color('yellow'))
   }
   if (run.by != me) return bnrCard(s, p)
@@ -283,6 +293,7 @@ function bnrDo(s, p, what) {
   let here = bnrMates(s, id, p, BNR.hand), done = bnrCash(book, id, here.map(q => String(q.uuid)))
   bnrSave(s)   // before the pay: a second click finds nothing
   bnrRecall(s, id)
+  bnrNote(s, done.sum ? 'paid|' + BNR_WORDS[done.grade] : 'lowered')
   if (!done.sum) return bnrTell(s, id, () => TR('bnr.lowered').color('gray'))
   done.shares.forEach(x => {
     let q = here.filter(m => String(m.uuid) == x[0])[0]
@@ -304,6 +315,7 @@ ServerEvents.tick(e => {
     if (!run) return
     run.next = now + BNR.calm
     bnrSave(s)
+    bnrNote(s, 'ambush_gone')
     if (c) c.tell(TR('bnr.gone').color('gray'))
   })
   Object.keys(book.runs).forEach(id => {
