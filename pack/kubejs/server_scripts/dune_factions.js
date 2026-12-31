@@ -365,6 +365,7 @@ function serment(p, f) {
   const server = p.server, name = p.username
   server.scheduleInTicks(1, () => server.runCommandSilent(`ftbquests change_progress ${name} complete ${QUEST_IDS[f]}`))
   landOath(p)
+  playNote(p.server, 'oath|' + f + (String(p.persistentData.getString('dune_kit_owed')) === '' ? '' : '|bag_full')) // dune_playlog.js
   return 1
 }
 

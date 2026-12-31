@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Le serment se prête à bord du long-courrier, avant de débarquer : voir $(l:dune:maisons)Choisir sa Maison$(/l). Il engage : un second serment est refusé.$(br2)Chacun jure pour soi, mais ton équipe partage sa progression : mettez-vous d'accord avant.$(br2)Les messages s'affichent à droite de l'écran ; la touche $(l)Z$() ouvre le journal, qui les garde tous."
+   "text": "Le serment se prête à bord du long-courrier, avant de débarquer : voir $(l:dune:maisons)Choisir sa Maison$(/l). Il engage : un second serment est refusé.$(br2)Chacun jure pour soi, mais votre équipe partage sa progression : mettez-vous d'accord avant.$(br2)Les messages s'affichent à droite de l'écran ; la touche $(l)Z$() ouvre le journal, qui les garde tous."
   },
   {
    "type": "patchouli:text",
