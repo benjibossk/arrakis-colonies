@@ -33,6 +33,11 @@
    "type": "patchouli:text",
    "anchor": "bell",
    "text": "$(l)La cloche du fortin$()$(br2)Sur votre terrain, le $(l)maître d'armes$() vous laisse exposer de l'épice : $(l)8$(), $(l)24$() ou $(l)64$(). Sonnez la cloche et une armée vient la voler.$(br2)Ce qui reste à la fin vous revient, avec des solaris par ennemi tombé. Attendez ensuite $(l)10$() minutes. Plus la mise est grosse, plus l'armée est grande."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "prisoner",
+   "text": "$(l)Prisonnier$()$(br2)Quand un Harkonnen ou un Sardaukar vous abat, vous avez $(l)20$() secondes pour vous rendre. Sans réponse, vous mourez comme d'habitude.$(br2)Rendu, vous vous réveillez dans une cellule près de Carthag avec vos affaires. Parlez au Fremen voisin, grattez accroupi la pierre fendue, levez-vous quand le geôlier vient. Des amis peuvent battre les gardes. Après $(l)10$() minutes, on vous jette dehors."
   }
  ]
 }

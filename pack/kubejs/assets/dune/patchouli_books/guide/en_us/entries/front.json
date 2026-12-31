@@ -33,6 +33,11 @@
    "type": "patchouli:text",
    "anchor": "bell",
    "text": "$(l)The bell of the strongpoint$()$(br2)On your plot, the $(l)master-at-arms$() lets you set out spice: $(l)8$(), $(l)24$() or $(l)64$(). Ring the bell and an army comes to steal it.$(br2)What is still there at the end comes back to you, with solari for each enemy who fell. Then wait $(l)10$() minutes. The bigger the stake, the bigger the army."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "prisoner",
+   "text": "$(l)Prisoner$()$(br2)When a Harkonnen or a Sardaukar strikes you down, you have $(l)20$() seconds to surrender. Say nothing and you die as usual.$(br2)If you yield, you wake in a cell near Carthag with all you carry. Speak with the Fremen next door, scrape the cracked stone crouched, and stand when the jailer comes. Friends can beat the guards. After $(l)10$() minutes you are thrown out."
   }
  ]
 }

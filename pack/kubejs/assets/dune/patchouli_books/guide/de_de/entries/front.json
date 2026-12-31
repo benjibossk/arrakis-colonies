@@ -33,6 +33,11 @@
    "type": "patchouli:text",
    "anchor": "bell",
    "text": "$(l)Die Glocke des Stützpunkts$()$(br2)Auf deinem Feld lässt dich der $(l)Waffenmeister$() Spice auslegen: $(l)8$(), $(l)24$() oder $(l)64$(). Läute die Glocke, und eine Armee kommt, um es zu stehlen.$(br2)Was am Ende noch da ist, bekommst du zurück, dazu Solaris je gefallenem Feind. Danach $(l)10$() Minuten warten. Je höher der Einsatz, desto größer die Armee."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "prisoner",
+   "text": "$(l)Gefangen$()$(br2)Streckt dich ein Harkonnen oder Sardaukar nieder, hast du $(l)20$() Sekunden, um dich zu ergeben. Schweigst du, stirbst du wie sonst.$(br2)Ergibst du dich, erwachst du mit deiner Habe in einer Zelle bei Carthag. Sprich mit dem Fremen nebenan, schab geduckt am rissigen Stein und steh auf, wenn der Wärter kommt. Freunde können die Wachen schlagen. Nach $(l)10$() Minuten wirft man dich hinaus."
   }
  ]
 }

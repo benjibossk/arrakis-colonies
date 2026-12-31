@@ -546,7 +546,7 @@ hash = "2a11bea280898f2f4185a197864d755650d8b96eaf5ca4d0d243e57d8a744e63"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "025a729e72851a38c26555c3f1a03105940ffe30cc603ae2bff21b1cc42c3f37"
+hash = "ed43e45679ee45b02ea224d8908ba4642b03b96665ad31af4167383be178ca88"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
@@ -1522,7 +1522,7 @@ hash = "9f08a4b7f6f31fe8eba3a7968c7917fb371722b396f051e66e263f3927a6474c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/front.json"
-hash = "f502b1f31e05ab7c5b14e66f00d57b69c17590ce007a09653bb433d27edc8402"
+hash = "470c17970c5d1e30c6fc6b9fb9059fdbc991c848bce7a7530a86ad22fc62835b"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/landsraad.json"
@@ -1594,7 +1594,7 @@ hash = "d84008d5124c92dad56c47f48ffe2edb4225bf0b53a987b7a780df6b0fd293a8"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/front.json"
-hash = "dfa53e8019d88c17cfb8eea6c3335b7ccbadc64b174a05621d502a4dee0c2840"
+hash = "5772fcae0216a1b7fd4f728f7294cde7de7efe8f9220fa2e23cfc51d00f745a0"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/landsraad.json"
@@ -1666,7 +1666,7 @@ hash = "dc3480a207d0db6a65ae24e28556dfee33acf520eabfd2f47da789ae3c6c42ed"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/front.json"
-hash = "b5a906e1c90dcf01f50314c4e9e42f331290a0d56995d5f3ed54d1e7a245ad71"
+hash = "916e65ba2413d0485dc7881bdadfde5e692741887b3560ecd24ecac44613335c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/landsraad.json"
@@ -1738,7 +1738,7 @@ hash = "d495c7644a562baff634e40e86a9f23a23de9cd8bccf13d99a4c54236e568ccc"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/front.json"
-hash = "2ad116b00b5d09d2bda97d0212b2a4cc35b1e9ac869b7199b91b4b2cdff86472"
+hash = "610cda1b7f6c66a8e7add8d2d04b84bfee0d7fa8de7d69b3202fa2b2985e3dc0"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/landsraad.json"
@@ -1810,7 +1810,7 @@ hash = "4ebc9d9ee9514207a89db6b2acd4a39304b04432226f59e4fd4107b363608a9b"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/front.json"
-hash = "2700f779dd941bb2533e75d33485abc81c37df78954e7a6b8ecbb106a80a284b"
+hash = "946610f0b3ddb83a46f3afb50ef94148ac06cc37aaec2558776358e7feda758e"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/landsraad.json"
@@ -1882,7 +1882,7 @@ hash = "6bfbd1decdb196049e8bf8b2aea92470a3a412d163804b589e788acf41f89f97"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/front.json"
-hash = "91f5b886d5c1755d365f3439645fc5430ce1f8e548df168c64e2615abe2ff4b3"
+hash = "445eb95074b12c4b56d0fc3f8b73b538a015ead6418eec8132bd167987cd5210"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/landsraad.json"
@@ -1954,7 +1954,7 @@ hash = "e1c2e6b82aec596b8dc6a8fd9fc3f9ed6f04d03849e68f112c2ea68527424215"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/front.json"
-hash = "ea806a57ebb2bbaa61d66b27e88f8ac7f8a3fbe6b8667cc2f9ce53659b79d24a"
+hash = "7b0dc2f6c5e3d9ec2fc4e46dc49e7b78bd5b5a2cbdebcb19ac598a7f22c9f2d4"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/landsraad.json"
@@ -2026,7 +2026,7 @@ hash = "6e67d121e6344dcbf3d7fd0e155a5f1da8f2b2524c1b234d704b5092d50a7764"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/front.json"
-hash = "28478146a8a693b0ad7a19346a6cd75b75af6ff8a58d34697a8c75764ea4370b"
+hash = "84bf72c23c5414c4c6246cf90318df6ec0ee9864779bae450e610e4d3b458f87"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/landsraad.json"
@@ -2098,7 +2098,7 @@ hash = "5982a253e0a8a3fda5860c3297ce1879cdeb3902bae6c17c079a45203f794843"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/front.json"
-hash = "9547d5d4b1a3298b75969076941f54d21f0fc1436e2da36a57fc724286e7d969"
+hash = "e38955fcad05066aa4b51692a03cd2ce1993c664e0f64a73943ce47b216fe339"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/landsraad.json"
@@ -2170,7 +2170,7 @@ hash = "f81b43d393fb6783baff6df4d2825282a6c52a96b0b3451d05844a806c54aa18"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/front.json"
-hash = "6883d90360cf8cf379dec3620d3e5272804cd2dea64678335b67e6809d315e15"
+hash = "cb47c540f1babaf4c0dd074760c71d40fe05911bedd3e5fca97eaf0d4719a880"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/landsraad.json"
@@ -2242,7 +2242,7 @@ hash = "d2340f461fff5e4f383764ef9f073d723add6b5a5a39b33fbc7d0497298d2d75"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/front.json"
-hash = "e81cd6a31dc2986522cac1ff92251f041ad19f3661fd0a6a4d1b2b7b27d5a733"
+hash = "82943c76d30a65b6c31fb104ef6a837ff719f88b49401c1942989aca91847127"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/landsraad.json"
@@ -25142,7 +25142,7 @@ hash = "d0d9a679a207cc5a6556b36e547a2b0db0c1c8d5634969127342c31d2a531149"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "6264cdf1d11394c623adecaaafba71785fde9579a6b6f1b24b5572c7c7d28286"
+hash = "684c4932904a0598e87992ba206abe816f184fbe76137e2fa0b12237ad530916"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"
@@ -25310,7 +25310,7 @@ hash = "11c7fbc5621f8b920c91560992e98e47874ee37439aacec66f6cb90c49c13e8c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_prisoner.js"
-hash = "75049d2fb627127dd2bd2242c0c2bc70603c770d89b1c9c7b42e47b3af1afc61"
+hash = "86f5ccb16ca1cacfb639ab7ddc2fd13950460a186b0eaf699e9a5028d42f3610"
 
 [[files]]
 file = "kubejs/server_scripts/dune_prisoner_engine.js"

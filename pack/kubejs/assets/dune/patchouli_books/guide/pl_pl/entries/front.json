@@ -33,6 +33,11 @@
    "type": "patchouli:text",
    "anchor": "bell",
    "text": "$(l)Dzwon umocnienia$()$(br2)Na twojej działce $(l)mistrz broni$() pozwala wystawić przyprawę: $(l)8$(), $(l)24$() albo $(l)64$(). Uderz w dzwon, a armia przyjdzie ją ukraść.$(br2)Co zostanie na końcu, wraca do ciebie, z solarisami za każdego poległego wroga. Potem odczekaj $(l)10$() minut. Im większa stawka, tym większa armia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "prisoner",
+   "text": "$(l)Jeniec$()$(br2)Gdy powali cię Harkonnen lub Sardaukar, masz $(l)20$() sekund, by się poddać. Milczenie to zwykła śmierć.$(br2)Poddany budzisz się w celi pod Carthag z całym dobytkiem. Pomów z Fremenem obok, skrob w kucki pęknięty kamień i wstań, gdy nadchodzi strażnik. Przyjaciele mogą pokonać straże. Po $(l)10$() minutach cię wyrzucą."
   }
  ]
 }

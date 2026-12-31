@@ -33,6 +33,11 @@
    "type": "patchouli:text",
    "anchor": "bell",
    "text": "$(l)La campana del fortín$()$(br2)En tu terreno, el $(l)maestro de armas$() te deja exponer especia: $(l)8$(), $(l)24$() o $(l)64$(). Toca la campana y un ejército vendrá a robarla.$(br2)Lo que quede al final vuelve a ti, con solaris por cada enemigo caído. Luego espera $(l)10$() minutos. Cuanto mayor la apuesta, mayor el ejército."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "prisoner",
+   "text": "$(l)Prisionero$()$(br2)Cuando un Harkonnen o un Sardaukar te abate, tienes $(l)20$() segundos para rendirte. Si callas, mueres como siempre.$(br2)Si te rindes, despiertas en una celda cerca de Carthag con todo lo tuyo. Habla con el Fremen de al lado, raspa agachado la piedra agrietada y levántate cuando venga el carcelero. Tus amigos pueden vencer a los guardias. Tras $(l)10$() minutos te echan."
   }
  ]
 }
