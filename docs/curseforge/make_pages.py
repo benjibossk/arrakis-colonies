@@ -294,6 +294,11 @@ def pillards():
     one('dune-pillards_2', Image.open(ROOT / 'docs/img/tour_armour.jpg').convert('RGB'), 'Armour sets of the Houses, each with its weapon')
     one('dune-pillards_3', Image.open(ROOT / 'docs/img/tour_people.jpg').convert('RGB'), 'Outfits of the people of the Houses')
     one('dune-pillards_4', show('style-atreides-2'), 'One of the colony styles (Atreides of Arrakis), on a test platform')
+    styles = [('atreides', 'Atreides of Arrakis'), ('caladan', 'Atreides of Caladan'), ('harkonnen', 'Harkonnen'),
+              ('corrino', 'Corrino'), ('fremen', 'Fremen'), ('smugglers', 'Smugglers'),
+              ('bene-gesserit', 'Bene Gesserit'), ('emperor-paul', 'Arrakeen of the Emperor')]
+    pics = [(show('style-%s-1' % k), n) for k, n in styles]
+    card('dune-pillards_5', 'EIGHT BUILDING STYLES', 'For MineColonies. Screenshots.', [pics[i:i + 2] for i in range(0, 8, 2)])
 
 
 def creatures():
@@ -314,6 +319,7 @@ def vehicles():
            (old.crop((830, 140, 1180, 440)), 'Ornithopter: 2 seats')]
     card('dune-vehicles_1', 'THE FIRST THREE', 'Model renders made by the project, not screenshots.', [row])
     one('dune-vehicles_2', show('first-week-3'), 'The buggy parked on a spice field')
+    one('dune-vehicles_3', own('scarab'), 'The suspensor scarab, the closed car of a noble House')
 
 
 def worms():
@@ -321,6 +327,7 @@ def worms():
     one('dune-worms_1', show('shai-hulud-1'), 'The four sizes side by side on a test platform')
     one('dune-worms_2', show('atomics-2'), 'Riding a worm (maker hooks come with the modpack)')
     one('dune-worms_3', show('shai-hulud-3'), 'The segmented back of a worm')
+    one('dune-worms_4', show('shai-hulud-2'), 'A player in front of a giant worm')
 
 
 def ships():
@@ -329,6 +336,10 @@ def ships():
     one('dune-ships_2', show('eighteen-ships-1'), 'Model renders of the ships, not screenshots')
     one('dune-ships_3', show('walkable-ships-4'), 'The carryall, model render')
     one('dune-ships_4', show('house-frigates-1'), 'A shuttle and its cutaway, model render')
+    one('dune-ships_5', show('first-flight-1'), 'An ornithopter in flight above the dunes')
+    card('dune-ships_6', 'FOUR HOUSE FRIGATES', 'Model renders with their cutaways, not screenshots.',
+         [[(show('house-frigates-2'), 'Atreides'), (show('house-frigates-3'), 'Harkonnen')],
+          [(show('house-frigates-4'), 'Corrino'), (show('house-frigates-5'), 'Smugglers')]])
 
 
 def interface():
