@@ -79,6 +79,7 @@ const scenarios = {
     t.run(120)
     clean(t, 'end')
     assert.deepStrictEqual(t.f.gifts, [["ana", 60]], "everyone saved but no worm and no ship: the middle tier")
+    assert.strictEqual(JSON.stringify(t.state().done), '{"rakis|fair_end":1}')
   },
   'skip and clean leave a battle of Arrakeen alone': () => {
     told.rakis = 'lost'

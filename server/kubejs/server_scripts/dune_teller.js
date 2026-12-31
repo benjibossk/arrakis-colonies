@@ -24,6 +24,7 @@ const tlrName = tale => TR('tlr.tale.' + tale).color(TLR_TALES[tale].color)
 const tlrMine = (s, team) => joueurs(s).filter(p => tlrTeam(p.uuid) == team)
 const tlrTell = (s, team, text) => tlrMine(s, team).forEach(p => p.tell(text))
 function tlrBeatTold(s, team, t) {
+  playNote(s, 'teller|' + t.tale + '|' + (t.breath ? 'heavy_loss' : t.beat))
   if (t.breath || TLR_TALES[t.tale].told) tlrTell(s, team, TR(t.breath ? 'tlr.loss' : 'tlr.beat.' + t.beat).color(t.beat == 'peak' ? 'red' : 'aqua'))
 }
 
@@ -43,6 +44,7 @@ function tlrColony(s, colony, raids) {
   if (act != 'send') return
   t.raid = false
   tlrSave(s, st)
+  playNote(s, 'teller|' + t.tale + '|raid_' + (raids.canRaid() ? 'sent' : 'refused'))
   if (raids.canRaid()) raids.setRaidNextNight(new RaidReglages(false, RAID_BARBARES, false, null, null))   // dune_raids.js then names the House
 }
 function tlrHurt(s, team) {
@@ -147,6 +149,7 @@ function tlrChoose(s, p, tale) {
   if (why) return tlrNo(p, 'same')
   const t = tlrAsk(st, team, tale, Math.random)
   tlrSave(s, st)
+  playNote(s, 'teller|asked|' + tale)
   tlrTell(s, team, (t ? TR('tlr.asked', p.username, tlrName(tale)) : TR('tlr.ended', p.username)).color('gold'))
   if (t) tlrBeatTold(s, team, t)
   return true

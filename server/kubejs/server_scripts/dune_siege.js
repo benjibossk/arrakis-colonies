@@ -31,9 +31,26 @@ function sgeLoad(s) {
   }
   return sgeMem.st
 }
+// dune_siege_log: only for the play log, no rule reads it. The siege has no field the log knows, and its state is gone once
+// the ground is given back. Written when it changes; the trials of an operator are left out
+function sgeLog(s, end, lost) {
+  try {
+    let st = sgeMem.st, old = s.persistentData.getString('dune_siege_log'), log = old ? JSON.parse(old) : {}
+    // 'run' and 'fight' are the two states the log watches for a siege that does not move any more
+    log.run = st && !st.robot ? { id: st.doctrine || 'none', state: st.phase == 'raise' ? 'run' : st.phase == 'assault' ? 'fight' : st.phase, step: st.bait ? 'spice ' + st.bait.n : 'no spice' } : null
+    if (end && log.run) {
+      let kind = lost ? 'lost' : 'done'
+      if (!log[kind]) log[kind] = {}
+      log[kind][end] = Date.now()
+    }
+    let now = JSON.stringify(log)
+    if (now != old && (old || log.run)) s.persistentData.putString('dune_siege_log', now)
+  } catch (err) { console.warn('[dune] siege not told to the play log: ' + err) }
+}
 function sgePut(s) {
   if (sgeMem.bad) return
   sgeMem.dirty = false
+  sgeLog(s)
   if (!sgeMem.st) {
     Array.from(['dune_siege', 'dune_siege_blocks', 'dune_siege_ground']).forEach(k => s.persistentData.putString(k, ''))
     return
@@ -493,6 +510,7 @@ function sgeOff(s, st, why) {
   if (typeof sghCalledOff == 'function') sghCalledOff(st)
   st.word = !st.robot
   sgePut(s)
+  sgeLog(s, 'assault|called_off|' + why)
   console.info(`SIEGE off ${st.num} ${why}`)
   sgeWord(s, st)
 }
@@ -515,6 +533,7 @@ function sgeOver(s, st, end) {
   // the stake of spice has its own bill (dune_siege_stake.js): no siege is won or lost by it
   const bait = st.bait ? prvOver(s, st, end, live) : null
   if (bait) report.burnt = -1
+  sgeLog(s, bait ? (bait.kept ? 'spice|kept' : 'spice|gone') : end, bait ? !bait.kept : taken)
   if (!st.robot && !bait) {
     let past = sgePast(s), mine = past[st.owner] || (past[st.owner] = {})
     mine.last = st.doctrine

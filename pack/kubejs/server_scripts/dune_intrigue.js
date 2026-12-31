@@ -98,6 +98,7 @@ function itgTakePost(s, p, post) {
   if (why) { itgSave(s, st); return itgNo(p, why, itgMost(n)) }
   itgSit(st, id, post, Math.random())
   itgSave(s, st)
+  playNote(s, 'intrigue|post_taken|' + post)
   s.tell(TR('itg.taken', String(p.username), TR('itg.post.' + post).color(ITG_COLOR[post])).color('gray'))
   itgCard(s, p)
 }
@@ -118,6 +119,7 @@ function itgMine(s, st, p, post) {
 function itgReward(s, st, p, q, strong) {
   const card = itgEarn(st, q, strong, Math.random())
   itgSave(s, st)
+  playNote(s, 'intrigue|card_won|' + card.k)
   // the others learn that the post is held, never which card it gave
   joueurs(s).filter(o => o != p).forEach(o => o.tell(TR('itg.held', String(p.username), TR('itg.post.' + q.post)).color('gray')))
   p.tell(TR('itg.earned', itgNamed(card), TR('itg.does.' + card.k)).color('gold'))
@@ -162,6 +164,7 @@ function itgPlayCard(s, p, k) {
   if (card == 'none') return itgNo(p, 'none')
   if (card == 'wait') return itgNo(p, 'wait', itgWait(st, now))
   itgSave(s, st)
+  playNote(s, 'intrigue|card_played|' + k)
   joueurs(s).filter(o => frontMem.bat.ids.indexOf(frontId(o)) >= 0).forEach(o => {
     o.tell(TR('itg.played', String(p.username), itgNamed(card), TR('itg.does.' + k)).color('gold'))
     s.runCommandSilent(`execute as ${o.username} at @s run playsound minecraft:block.bell.resonate player @s ~ ~ ~ 1 1.3`)
@@ -255,7 +258,9 @@ ServerEvents.tick(e => {
 function itgForget(s) {
   const st = itgLoad(s)
   itgMem.blind = 0
-  if (itgRewind(st)) itgSave(s, st)
+  if (!itgRewind(st)) return
+  itgSave(s, st)
+  playNote(s, 'intrigue|cards_given_back')
 }
 
 // the operator, and the register of the lots (dune_lots.js) with somebody to answer to
