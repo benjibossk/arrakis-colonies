@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "anchor": "buriedrig",
    "text": "$(l)A colheitadeira soterrada$()$(br2)Às vezes o vento descobre uma velha colheitadeira no deserto profundo. O motor vale a viagem: entra num kit de colheitadeira ou de lagarta.$(br2)A areia fundida o prende. Só uma broca do Create a corta: perfure $(l)12$() blocos e ele se solta.$(br2)O verme ouve a broca e passa $(l)2$() minutos depois. Pare-a e suba no casco, ou a areia se funde de novo. Depois, $(l)3$() minutos de calma."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "smugbase",
+   "text": "$(l)A Grota Fria$()$(br2)Os contrabandistas escondem uma base na rocha de Arrakis. Com $(l)10$() de reputação entre eles, o chefe no espaçoporto de Arrakis vende o caminho por $(l)20$() solaris.$(br2)No escritório, o chefe paga $(l)20$() solaris por caixa de contrabando entregue, e um presente com $(l)3$(), $(l)8$() e $(l)15$() entregas. Seus documentos falsos, $(l)40$() solaris, afastam uma patrulha."
   }
  ]
 }

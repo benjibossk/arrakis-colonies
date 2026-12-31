@@ -224,6 +224,16 @@ test('the chart points to a structure that exists', () => {
   const tag = json('data/' + ns + '/tags/worldgen/structure/' + id + '.json')
   tag.values.forEach(v => assert.ok(fs.existsSync(path.join(root, 'data', v.split(':')[0], 'worldgen/structure', v.split(':')[1] + '.json')), v))
 })
+test('the page of the guide says the numbers of the rules', () => {
+  const g = {}
+  vm.runInNewContext(read('dune_smugbase_engine.js') + '\nout.SMB = SMB', { out: g })
+  const want = [g.SMB.chartRep, g.SMB.chart, g.SMB.share, ...g.SMB.gifts.map(q => q[0]), g.SMB.papers]
+  for (const f of fs.readdirSync(path.join(root, 'assets/dune/lang')).filter(f => f.endsWith('.json'))) {
+    const page = json('assets/dune/patchouli_books/guide/' + f.slice(0, -5) + '/entries/sables.json').pages.find(p => p.anchor == 'smugbase')
+    assert.ok(page, f + ' has no page of the Cold Hollow')
+    same((page.text.match(/\$\(l\)\d+/g) || []).map(t => Number(t.slice(4))), want, f)
+  }
+})
 test('11 languages', () => {
   const src = read('dune_smugbase.js') + read('dune_camps.js') + JSON.stringify(json('data/dune/loot_table/gameplay/smugglers_chart.json'))
   const used = new Set([...src.matchAll(/smb\.[a-z_]+(\.[a-z_]+)?/g)].map(m => 'dune.' + m[0]).filter(k => !/[._]$/.test(k)))

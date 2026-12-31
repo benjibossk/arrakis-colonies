@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "anchor": "buriedrig",
    "text": "$(l)La cosechadora enterrada$()$(br2)A veces el viento descubre una vieja cosechadora en el desierto profundo. Su motor vale el viaje: entra en un kit de cosechadora o de oruga.$(br2)La arena fundida lo retiene. Solo un taladro de Create la corta: perfora $(l)12$() bloques y se suelta.$(br2)El gusano oye el taladro y pasa $(l)2$() minutos después. Páralo y sube al casco, o la arena se funde de nuevo. Luego, $(l)3$() minutos de calma."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "smugbase",
+   "text": "$(l)La Hondonada Fría$()$(br2)Los contrabandistas esconden una base en la roca de Arrakis. Con $(l)10$() de reputación entre ellos, su jefe en el puerto espacial de Arrakis te vende el camino por $(l)20$() solaris.$(br2)En el despacho, el jefe paga $(l)20$() solaris por cada caja de contrabando entregada, y un regalo a las $(l)3$(), $(l)8$() y $(l)15$() entregas. Sus papeles falsos, $(l)40$() solaris, alejan a una patrulla."
   }
  ]
 }

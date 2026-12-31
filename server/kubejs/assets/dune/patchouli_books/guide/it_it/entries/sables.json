@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "anchor": "buriedrig",
    "text": "$(l)La mietitrice sepolta$()$(br2)A volte il vento scopre una vecchia mietitrice nel deserto profondo. Il suo motore vale il viaggio: entra in un kit di mietitrice o di cingolato.$(br2)La sabbia fusa lo trattiene. Solo una trivella di Create la taglia: fora $(l)12$() blocchi e si libera.$(br2)Il verme sente la trivella e passa $(l)2$() minuti dopo. Fermala e sali sullo scafo, o la sabbia si risalda. Poi $(l)3$() minuti di calma."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "smugbase",
+   "text": "$(l)La Conca Fredda$()$(br2)I contrabbandieri nascondono una base nella roccia di Arrakis. Con $(l)10$() di reputazione presso di loro, il capo allo spazioporto di Arrakis ti vende la via per $(l)20$() solari.$(br2)Nell'ufficio, il capo paga $(l)20$() solari per ogni cassa di contrabbando consegnata, e un dono a $(l)3$(), $(l)8$() e $(l)15$() consegne. I suoi documenti falsi, $(l)40$() solari, allontanano una pattuglia."
   }
  ]
 }
