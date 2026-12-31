@@ -13,6 +13,11 @@
    "type": "patchouli:text",
    "anchor": "supply",
    "text": "$(l)Paquetes para el frente$()$(br2)Los paquetes de Create con la dirección $(l)front$() traen dos relevos a la batalla: raciones y luego armas. El depósito dice qué falta.$(br2)A mano, en tren o cinta hasta el barril, o lanzados al lado desde el aire.$(br2)A pie, puede haber una emboscada entre $(l)60$() y $(l)170$() bloques del depósito."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Apoyos en batalla$()$(br2)Entrega morteros, agua purificada, humo o bengalas al $(l)intendente$() del depósito: guarda hasta $(l)4$() apoyos de cada tipo, para todos.$(br2)En batalla, marca un lugar con el $(l)bastón de mando$() y elige el apoyo en su ventana, a $(l)200$() bloques del depósito como máximo, uno cada $(l)10$() segundos.$(br2)El mortero también hiere a tus hombres."
   }
  ]
 }

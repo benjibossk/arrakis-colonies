@@ -13,6 +13,11 @@
    "type": "patchouli:text",
    "anchor": "supply",
    "text": "$(l)Pacchi per il fronte$()$(br2)I pacchi di Create con l'indirizzo $(l)front$() portano due rinforzi in battaglia: razioni, poi armi. Il deposito dice che cosa manca.$(br2)A mano, con un treno o un nastro nel barile, o lanciati accanto dall'aria.$(br2)A piedi, può esserci un'imboscata tra $(l)60$() e $(l)170$() blocchi dal deposito."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Supporti in battaglia$()$(br2)Consegna mortai, acqua purificata, fumogeni o razzi al $(l)quartiermastro$() del deposito: conserva fino a $(l)4$() supporti per tipo, per tutti.$(br2)In battaglia, segna un punto con il $(l)bastone del comando$() e scegli il supporto nella finestra, entro $(l)200$() blocchi dal deposito, uno ogni $(l)10$() secondi.$(br2)Il mortaio ferisce anche i tuoi uomini."
   }
  ]
 }

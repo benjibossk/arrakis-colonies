@@ -13,6 +13,11 @@
    "type": "patchouli:text",
    "anchor": "supply",
    "text": "$(l)Colis pour le front$()$(br2)Des colis Create à l'adresse $(l)front$() amènent deux relèves dans la bataille : les vivres, puis les armes. Le dépôt dit ce qui manque.$(br2)À la main, par train ou tapis dans le tonneau, ou jetés à côté depuis les airs.$(br2)À pied, une embuscade peut attendre entre $(l)60$() et $(l)170$() blocs du dépôt."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Appuis en bataille$()$(br2)Donnez mortiers, eau purifiée, fumigènes ou fusées au $(l)quartier-maître$() du dépôt : il garde jusqu'à $(l)4$() appuis de chaque sorte, pour tous.$(br2)En bataille, marquez un lieu avec le $(l)bâton de commandement$() et choisissez l'appui dans sa fenêtre, à $(l)200$() blocs du dépôt au plus, un toutes les $(l)10$() secondes.$(br2)Le mortier blesse aussi vos hommes."
   }
  ]
 }

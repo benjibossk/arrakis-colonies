@@ -1,4 +1,4 @@
-// Supports called in battle, in the game (rules: dune_appuis_engine.js). Closed until an operator types /dune_appuis on.
+// Supports called in battle, in the game (rules: dune_appuis_engine.js). A lot of dune_lots_engine.js: it opens by itself with the front.
 // The quartermaster stands beside the depot of the front (dune_front.js) and of the great battle (dune_battle.js): he
 // keeps the reserve, from the hand of a player or from what the operation leaves in the barrel, so belts and trains
 // feed it. In battle the command baton marks a place and its window calls the support there (dune_baton.js).
