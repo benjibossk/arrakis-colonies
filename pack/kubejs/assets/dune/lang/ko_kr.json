@@ -468,6 +468,7 @@
   "dune.bug.link": "[여기를 클릭해 GitHub에서 버그 신고]",
   "dune.bug.discord": "GitHub 계정이 없나요? Discord에서 알려 주세요(클릭).",
   "dune.bug.hover": "웹 브라우저에서 열립니다",
+  "dune.bug.log": "게임 기록을 첨부해 주세요: 게임의 logs/arrakis 폴더에서 가장 최근 파일입니다(서버에서는 서버의 폴더). 이름과 주소는 들어 있지 않습니다.",
   "block.dune.banner.atreides.white": "아트레이데스 가문",
   "block.dune.banner.atreides.orange": "아트레이데스 가문",
   "block.dune.banner.atreides.magenta": "아트레이데스 가문",

@@ -468,6 +468,7 @@
   "dune.bug.link": "[ここをクリックして GitHub でバグを報告]",
   "dune.bug.discord": "GitHub アカウントがない場合は Discord で教えてください（クリック）。",
   "dune.bug.hover": "ウェブブラウザーで開きます",
+  "dune.bug.log": "プレイログを添付してください：ゲームの logs/arrakis フォルダーにある最新のファイルです（サーバーではサーバー側のもの）。名前やアドレスは含まれません。",
   "block.dune.banner.atreides.white": "アトレイデス家",
   "block.dune.banner.atreides.orange": "アトレイデス家",
   "block.dune.banner.atreides.magenta": "アトレイデス家",

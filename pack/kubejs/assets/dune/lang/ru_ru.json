@@ -468,6 +468,7 @@
   "dune.bug.link": "[Нажмите здесь, чтобы сообщить об ошибке на GitHub]",
   "dune.bug.discord": "Нет аккаунта GitHub? Напишите нам в Discord (нажмите).",
   "dune.bug.hover": "Откроется в браузере",
+  "dune.bug.log": "Приложите журнал игры: самый новый файл в папке logs/arrakis игры (на сервере — сервера). В нём нет ни имён, ни адресов.",
   "block.dune.banner.atreides.white": "Дом Атрейдесов",
   "block.dune.banner.atreides.orange": "Дом Атрейдесов",
   "block.dune.banner.atreides.magenta": "Дом Атрейдесов",

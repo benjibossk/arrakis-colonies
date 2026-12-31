@@ -468,6 +468,7 @@
   "dune.bug.link": "[Clicca qui per segnalare un bug su GitHub]",
   "dune.bug.discord": "Non hai un account GitHub? Scrivici su Discord (clic).",
   "dune.bug.hover": "Si apre nel tuo browser",
+  "dune.bug.log": "Allega il registro della partita: il file più recente nella cartella logs/arrakis del gioco (su un server, quella del server). Non contiene nomi né indirizzi.",
   "block.dune.banner.atreides.white": "Casa Atreides",
   "block.dune.banner.atreides.orange": "Casa Atreides",
   "block.dune.banner.atreides.magenta": "Casa Atreides",
