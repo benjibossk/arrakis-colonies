@@ -4,12 +4,12 @@ const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, seconds, restart, read, GROUND } = require('./fake_game.js')
 const FILES = ['dune_giedi.js', 'dune_giedi_engine.js']   // the game loads them in this order (file names)
 const NAMES = ['GDI', 'GDI_ORDER', 'GDI_DISTRICTS', 'GDI_GROUPS', 'GDI_TARGETS', 'GDI_DEALS', 'GDI_SAPLINGS', 'GDI_GROUND_BLOCK', 'gdiSurvey', 'gdiSolve', 'gdiMachine', 'gdiShortest',
-  'gdiTurn', 'gdiControls', 'gdiPlanting', 'gdiPermutations', 'gdiHolds', 'gdiLayout', 'gdiForest', 'gdiCut', 'gdiNeeds', 'gdiGuards', 'gdiForests', 'gdiLoad', 'gdiRefuse', 'gdiVeterans', 'gdiPlantLeft', 'gdiShelter', 'gdiSave']
+  'gdiTurn', 'gdiControls', 'gdiPlanting', 'gdiPermutations', 'gdiHolds', 'gdiLayout', 'gdiForest', 'gdiCut', 'gdiNeeds', 'gdiGuards', 'gdiForests', 'gdiLoad', 'gdiRefuse', 'gdiVeterans', 'gdiPlantLeft', 'gdiShelter', 'gdiSave', 'gdiClean']
 
 // ---------- the rules ----------
 function rules() {
   const box = vm.createContext({})
-  vm.runInContext(read('dune_giedi_engine.js') + `;this.g = { ${NAMES.slice(0, -6).concat(['gdiForests']).join(', ')} }`, box)
+  vm.runInContext(read('dune_giedi_engine.js') + `;this.g = { ${NAMES.slice(0, -7).concat(['gdiForests']).join(', ')} }`, box)
   const g = box.g
   let slow = 0
   g.GDI_ORDER.forEach(key => {
@@ -398,6 +398,15 @@ function other() {
   t.click(a, t.marks('foundry', 'control', k)[0]); t.run(3)
   assert.ok(t.marks('foundry', 'harm').length, 'a wrong valve burns the ground')
   assert.strictEqual(t.D('foundry').machine.pulls, 0, 'and the machine starts again')
+  // many blocks far from everybody wait, and do not hold back the ones close by
+  const loaded = t.w.loaded, trash = []
+  for (let i = 0; i < 500; i++) trash.push([GIEDI, -9000 - i, 90, 0, 'minecraft:oak_log'])
+  trash.push([GIEDI, 5000, 64, 5000, 'minecraft:rail'])
+  t.w.loaded = x => x > 0
+  const st = { trash: trash }
+  t.g().gdiClean(t.s(), st)
+  assert.strictEqual([st.trash.length, st.trash.some(m => m[1] == 5000)].join(), '500,false', 'far blocks hold back the near ones')
+  t.w.loaded = loaded
   assert.deepStrictEqual(t.w.bad, [])
 }
 
