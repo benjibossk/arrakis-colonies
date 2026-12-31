@@ -1593,9 +1593,9 @@ These are computed from guessed rates, not timed. They are lower than the 10 / 4
 
 Rules in `dune_freight_engine.js`, sites in `dune_freight_sites.js`, recipes in `dune_freight_recipes.js`, game side in
 `dune_freight.js`, tests in `tools/test_freight.js` and `tools/test_freight_game.js`. 22 items, 10 recipes.
-The lot is **open** by default since 31 December 2026. Players reach it from the counsellor and from the Guild agent, by
+The lot opens **by itself** once somebody has travelled and four missions are done (`dune_lots_engine.js`). Players reach it from the counsellor and from the Guild agent, by
 buttons only; the guide has a chapter on it (`tools/freight_guide.py`). An operator closes it with `/dune_freight off`.
-**Tested by scripts; a player has not done the whole road yet.**
+**Tried on a real server by a robot player:** four sites, harvests, hold, clerk of Wallach, pirates of Arrakeen, gift to the Fremen. Not yet by a person.
 
 **The sites** (anywhere on Caladan, laid out with ordinary blocks, `/dune_freight site <good>`, one harvest a day):
 
