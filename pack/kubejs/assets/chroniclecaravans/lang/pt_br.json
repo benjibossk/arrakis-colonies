@@ -258,7 +258,7 @@
   "gui.chroniclecaravans.parcel_to": "Pacote para %s",
   "gui.chroniclecaravans.parcel.from": "De %s · etapas: %s",
   "gui.chroniclecaravans.dock.address": "Endereço",
-  "gui.chroniclecaravans.dock.address_help": "Clique e digite o nome de uma parada: tudo o que for posto na doca é enviado para lá. Vazio: a doca recebe.",
+  "gui.chroniclecaravans.dock.address_help": "Clique e escreva o nome de uma parada: tudo o que for posto na doca é enviado para lá. Vazio: a doca recebe.",
   "gui.chroniclecaravans.dock.legs": "Etapas: %s",
   "gui.chroniclecaravans.dock.receiving": "Recebe entregas",
   "gui.chroniclecaravans.dock.shipments": "Remessas: %s",

@@ -266,7 +266,7 @@ hash = "c095bdc9212f5af6f8ff83a91ef2f645e3acdfb976162c746897d656f641f8a5"
 
 [[files]]
 file = "kubejs/assets/chroniclecaravans/lang/en_us.json"
-hash = "b0f0c2c189744d8ac6102e76762c32063fa2ed50f4e43cd895a8250e9baad999"
+hash = "75ddc72ec4f993ae4e8fbcac22a51bbef0dd892124dcdb4d15a8396e4f7746c0"
 
 [[files]]
 file = "kubejs/assets/chroniclecaravans/lang/es_es.json"
@@ -274,7 +274,7 @@ hash = "96b4ee8da39cb6c2ffaa77c3bdddffbf7f84433f49e585578f524ad014dfaa3e"
 
 [[files]]
 file = "kubejs/assets/chroniclecaravans/lang/fr_fr.json"
-hash = "80562cc9a8e9cbcb14cb632260862863e3588123e3e4a0873e03d9b2d5c37e81"
+hash = "714029f208db2bb4d19172af096b09ab20cdf3e4e6cc6598b93d02c5b50baf2f"
 
 [[files]]
 file = "kubejs/assets/chroniclecaravans/lang/it_it.json"
@@ -294,7 +294,7 @@ hash = "4521efc8ca281a23990ff964636f7e8fe3f9ce0feacc215a1725c82bfd7686bd"
 
 [[files]]
 file = "kubejs/assets/chroniclecaravans/lang/pt_br.json"
-hash = "14b6f451201998c4d7d16fb8ded991854c519d3047f146434b5b5aa75b70ebc3"
+hash = "043a07a96a6d906fca52ce4f727b1ecc5606b7e09dd53d8ff595daeda1d0dbde"
 
 [[files]]
 file = "kubejs/assets/chroniclecaravans/lang/ru_ru.json"
@@ -302,7 +302,7 @@ hash = "7ba8f7106943e5abd21c2499c18e8e98a11a9b16161b1fa399cdcacf8efa655a"
 
 [[files]]
 file = "kubejs/assets/chroniclecaravans/lang/zh_cn.json"
-hash = "c55e13b1b2f92f36ab8f645f85a29bb01a27f5d0e8ed8d0bf299094faae22fad"
+hash = "4bf34873ee8cc727f9202f291df3d5db893badb3289f402c4d7949eb2c5195e1"
 
 [[files]]
 file = "kubejs/assets/chroniclecaravans/models/block/milestone.json"
