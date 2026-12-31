@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "Wyrusza z tą karawaną w stronę: %s.",
   "gui.chroniclecaravans.freight.later": "Czeka na karawanę idącą w tamtą stronę.",
   "gui.chroniclecaravans.freight.header": "Paczki na pokładzie: %s",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "Wysłana z zakładki Fracht stojącej karawany.\nKliknij prawym, aby rozpakować."
+  "item.chroniclecaravans.caravan_parcel.tooltip": "Wysłana z zakładki Fracht stojącej karawany.\nKliknij prawym, aby rozpakować.",
+  "gui.chroniclecaravans.news.shortage": "Wieści (%2$s): %1$s, niedobór, dziś +50%%",
+  "gui.chroniclecaravans.news.surplus": "Wieści (%2$s): %1$s, dziś 25%% taniej"
 }

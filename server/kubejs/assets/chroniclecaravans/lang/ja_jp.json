@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "この隊商で%sへ向かいます。",
   "gui.chroniclecaravans.freight.later": "同じ方向の隊商を待ちます。",
   "gui.chroniclecaravans.freight.header": "積載中の小包：%s個",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "停車中の隊商の貨物タブから送られました。\n右クリックで開封。"
+  "item.chroniclecaravans.caravan_parcel.tooltip": "停車中の隊商の貨物タブから送られました。\n右クリックで開封。",
+  "gui.chroniclecaravans.news.shortage": "%2$sの知らせ：%1$sが品薄、本日+50%%",
+  "gui.chroniclecaravans.news.surplus": "%2$sの知らせ：%1$sが本日25%%安い"
 }

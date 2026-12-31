@@ -302,5 +302,7 @@
   "gui.chroniclecaravans.freight.boards": "随本商队出发，前往%s。",
   "gui.chroniclecaravans.freight.later": "等候顺路商队。",
   "gui.chroniclecaravans.freight.header": "已装载%s个包裹",
-  "item.chroniclecaravans.caravan_parcel.tooltip": "从停靠商队的货运页寄出。\n右键点击拆开。"
+  "item.chroniclecaravans.caravan_parcel.tooltip": "从停靠商队的货运页寄出。\n右键点击拆开。",
+  "gui.chroniclecaravans.news.shortage": "%2$s消息：%1$s紧缺，今日+50%%",
+  "gui.chroniclecaravans.news.surplus": "%2$s消息：%1$s今日便宜25%%"
 }
