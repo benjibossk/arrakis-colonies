@@ -1,5 +1,5 @@
 {
- "name": "I tuoi primi dieci minuti",
+ "name": "I primi minuti",
  "icon": "legendarysurvivaloverhaul:canteen",
  "category": "dune:depart",
  "sortnum": 0,
@@ -27,7 +27,7 @@
   },
   {
    "type": "patchouli:text",
-   "title": "Le prime cose da fare",
+   "title": "Cosa fare subito",
    "text": "$(li)Un piccone di ferro.$(li)Una trappola del vento, per l'acqua.$(li)La maschera della tuta: contro il caldo, sostituisce l'elmo.$(li)Un baule e un letto.$(li)Il libro delle missioni, che indica il seguito.$(br2)Ti sei perso? Accovacciati e fai clic destro con questa guida: il tuo consigliere risponde."
   }
  ]

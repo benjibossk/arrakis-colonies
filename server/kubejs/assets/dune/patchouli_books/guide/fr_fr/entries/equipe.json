@@ -6,11 +6,11 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Ouvre ton inventaire et clique sur le bouton $(l)Équipes$() (icône FTB en haut à gauche).$(br2)Crée ton équipe, puis invite tes amis depuis la même fenêtre. Ils acceptent avec le bouton qui apparaît."
+   "text": "Ouvrez votre inventaire et cliquez sur le bouton $(l)Équipes$() (icône FTB en haut à gauche).$(br2)Créez votre équipe, puis invitez vos amis depuis la même fenêtre. Ils acceptent avec le bouton qui apparaît."
   },
   {
    "type": "patchouli:text",
-   "text": "Ton équipe partage aussi ses colonies : chaque coéquipier connecté devient $(l)officier$() de la colonie du propriétaire en quelques secondes. Le propriétaire peut changer ce rang dans l'hôtel de ville.$(br2)Quitter l'équipe le retire.$(br2)Les coéquipiers peuvent prêter serment à des Maisons différentes."
+   "text": "Votre équipe partage aussi ses colonies : chaque coéquipier connecté devient $(l)officier$() de la colonie du propriétaire en quelques secondes. Le propriétaire peut changer ce rang dans l'hôtel de ville.$(br2)Quitter l'équipe le retire.$(br2)Les coéquipiers peuvent prêter serment à des Maisons différentes."
   },
   {
    "type": "patchouli:text",

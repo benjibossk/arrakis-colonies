@@ -23,7 +23,7 @@ SUIT = 'dunemm:stillsuit_'
 # oath: first paragraph of the entry about the oath. LAND, WATER, HOUSES: links to the entries.
 TEXT = {
  'fr_fr': {
-  'depart': 'Bien débuter', 'steps_name': 'Vos dix premières minutes', 'houses_name': 'Choisir sa Maison', 'start': 'Au départ',
+  'depart': 'Bien débuter', 'steps_name': 'Premières minutes', 'houses_name': 'Choisir sa Maison', 'start': 'Au départ',
   'things': {'bread': 'pain', 'iron_ingot': 'fer', 'coal': 'charbon', 'spyglass': 'longue-vue', 'suit': 'distille complet'},
   'steps': [
    ('Avant de débarquer', "Vous vous éveillez dans la cale d'un long-courrier de la Guilde. Rien ne peut vous y blesser et la soif attend : prenez votre temps.$(br2)Un écran présente les six puissances. Choisissez, jurez, et votre vaisseau part.$(br2)L'écran reste ouvert tant que vous n'avez pas juré."),
@@ -38,7 +38,7 @@ TEXT = {
   'aboard': 'Bienvenue à bord. La Guilde vous mène vers Arrakis.', 'choose': 'Choisissez votre Maison avant de débarquer',
   'envoy': "%s : « Choisissez d'abord votre camp. Nous parlerons ensuite. »", 'owed': "Votre sac est plein : le reste de l'équipement arrivera dès qu'une place se libère."},
  'en_us': {
-  'depart': 'Getting started', 'steps_name': 'Your first ten minutes', 'houses_name': 'Choosing a House', 'start': 'You start with',
+  'depart': 'Getting started', 'steps_name': 'First ten minutes', 'houses_name': 'Choosing a House', 'start': 'You start with',
   'things': {'bread': 'bread', 'iron_ingot': 'iron', 'coal': 'coal', 'spyglass': 'spyglass', 'suit': 'full stillsuit'},
   'steps': [
    ('Before you land', "You wake in the hold of a Guild Heighliner. Nothing can hurt you there and thirst waits: take your time.$(br2)A screen presents the six powers. Choose, swear, and your ship leaves.$(br2)The screen stays open until you have sworn."),
@@ -53,7 +53,7 @@ TEXT = {
   'aboard': 'Welcome aboard. The Guild is taking you to Arrakis.', 'choose': 'Choose your House before you land',
   'envoy': '%s: "Choose your side first. We will talk after that."', 'owed': 'Your bag is full: the rest of the equipment comes as soon as there is room.'},
  'de_de': {
-  'depart': 'Erste Schritte', 'steps_name': 'Deine ersten zehn Minuten', 'houses_name': 'Ein Haus wählen', 'start': 'Zum Start',
+  'depart': 'Erste Schritte', 'steps_name': 'Erste zehn Minuten', 'houses_name': 'Ein Haus wählen', 'start': 'Zum Start',
   'things': {'bread': 'Brot', 'iron_ingot': 'Eisen', 'coal': 'Kohle', 'spyglass': 'Fernrohr', 'suit': 'kompletter Destillanzug'},
   'steps': [
    ('Vor der Landung', "Du erwachst im Frachtraum eines Heighliners der Gilde. Nichts kann dich dort verletzen, der Durst wartet: Lass dir Zeit.$(br2)Ein Bildschirm stellt die sechs Mächte vor. Wähle, schwöre, und dein Schiff legt ab.$(br2)Der Bildschirm bleibt offen, bis du geschworen hast."),
@@ -68,7 +68,7 @@ TEXT = {
   'aboard': 'Willkommen an Bord. Die Gilde bringt dich nach Arrakis.', 'choose': 'Wähle dein Haus vor der Landung',
   'envoy': '%s: „Wähle zuerst deine Seite. Danach reden wir.“', 'owed': 'Deine Tasche ist voll: Der Rest der Ausrüstung kommt, sobald Platz ist.'},
  'es_es': {
-  'depart': 'Primeros pasos', 'steps_name': 'Tus primeros diez minutos', 'houses_name': 'Elegir una Casa', 'start': 'Al empezar',
+  'depart': 'Primeros pasos', 'steps_name': 'Primeros minutos', 'houses_name': 'Elegir una Casa', 'start': 'Al empezar',
   'things': {'bread': 'pan', 'iron_ingot': 'hierro', 'coal': 'carbón', 'spyglass': 'catalejo', 'suit': 'destiltraje completo'},
   'steps': [
    ('Antes de aterrizar', "Despiertas en la bodega de un crucero de la Cofradía. Nada puede herirte allí y la sed espera: tómate tu tiempo.$(br2)Una pantalla presenta las seis potencias. Elige, jura y tu nave parte.$(br2)La pantalla sigue abierta hasta que hayas jurado."),
@@ -83,14 +83,14 @@ TEXT = {
   'aboard': 'Bienvenido a bordo. La Cofradía te lleva a Arrakis.', 'choose': 'Elige tu Casa antes de aterrizar',
   'envoy': '%s: «Elige primero tu bando. Hablaremos después.»', 'owed': 'Tu bolsa está llena: el resto del equipo llegará en cuanto haya sitio.'},
  'it_it': {
-  'depart': 'Primi passi', 'steps_name': 'I tuoi primi dieci minuti', 'houses_name': 'Scegliere una Casa', 'start': 'All\'inizio',
+  'depart': 'Primi passi', 'steps_name': 'I primi minuti', 'houses_name': 'Scegliere una Casa', 'start': 'All\'inizio',
   'things': {'bread': 'pane', 'iron_ingot': 'ferro', 'coal': 'carbone', 'spyglass': 'cannocchiale', 'suit': 'tuta distillante completa'},
   'steps': [
    ('Prima di atterrare', "Ti svegli nella stiva di una nave di linea della Gilda. Lì nulla può ferirti e la sete aspetta: prenditi il tuo tempo.$(br2)Una schermata presenta le sei potenze. Scegli, giura e la tua nave parte.$(br2)La schermata resta aperta finché non hai giurato."),
    ('Il tuo mondo', "Atreides, Harkonnen, Corrino e Bene Gesserit iniziano sul loro pianeta. La tua missione ti aspetta dietro il banco della Gilda.$(br2)La nave per Arrakis è gratuita e parte quando vuoi: un pulsante te la offre e il tasto $(l)Z$() lo riapre.$(br2)Fremen e contrabbandieri vanno dritti al loro sito su Arrakis."),
    ('Su Arrakis', "Resta sulla roccia: $(l:dune:ver)il verme$(/l) sente i passi sulla sabbia. Rinasci al tuo sito finché non dormi in un letto.$(br2)Il caldo ti risparmia per $(l)10$() minuti. Poi servono ombra, $(l:dune:eau)acqua$(/l) e una tuta distillante."),
    ('La tua borsa', "Questa guida, il libro delle missioni, una borraccia, $(l)4$() acque pure, pane, una torcia, ferro, rame, filo, assi, fibre di plastica.$(br2)La tua Casa aggiunge $(l:dune:maisons)il suo equipaggiamento$(/l). Borsa piena? Il resto aspetta che ci sia posto."),
-   ('Le prime cose da fare', "$(li)Un piccone di ferro.$(li)Una trappola del vento, per l'acqua.$(li)La maschera della tuta: contro il caldo, sostituisce l'elmo.$(li)Un baule e un letto.$(li)Il libro delle missioni, che indica il seguito.$(br2)Ti sei perso? Accovacciati e fai clic destro con questa guida: il tuo consigliere risponde."),
+   ('Cosa fare subito', "$(li)Un piccone di ferro.$(li)Una trappola del vento, per l'acqua.$(li)La maschera della tuta: contro il caldo, sostituisce l'elmo.$(li)Un baule e un letto.$(li)Il libro delle missioni, che indica il seguito.$(br2)Ti sei perso? Accovacciati e fai clic destro con questa guida: il tuo consigliere risponde."),
   ],
   'houses': "Sei potenze, sei inizi. L'equipaggiamento iniziale viene dato una sola volta.$(br2)Prima partita? Gli Atreides sono i più facili, i Fremen i più difficili.$(br2)Tra amici, ognuno può scegliere una Casa diversa o la stessa.",
   'oath': "Il giuramento si presta a bordo della nave di linea, prima di atterrare: vedi $(l:dune:maisons)Scegliere una Casa$(/l). Ti impegna: un secondo giuramento viene rifiutato.",
@@ -98,7 +98,7 @@ TEXT = {
   'aboard': 'Benvenuto a bordo. La Gilda ti porta verso Arrakis.', 'choose': 'Scegli la tua Casa prima di atterrare',
   'envoy': '%s: "Prima scegli da che parte stare. Poi parleremo."', 'owed': "La tua borsa è piena: il resto dell'equipaggiamento arriverà appena c'è posto."},
  'pl_pl': {
-  'depart': 'Pierwsze kroki', 'steps_name': 'Twoje pierwsze dziesięć minut', 'houses_name': 'Wybór Rodu', 'start': 'Na start',
+  'depart': 'Pierwsze kroki', 'steps_name': 'Pierwsze minuty', 'houses_name': 'Wybór Rodu', 'start': 'Na start',
   'things': {'bread': 'chleb', 'iron_ingot': 'żelazo', 'coal': 'węgiel', 'spyglass': 'luneta', 'suit': 'pełny filtrfrak'},
   'steps': [
    ('Przed lądowaniem', "Budzisz się w ładowni galeonu Gildii. Nic cię tam nie zrani, a pragnienie poczeka: nie spiesz się.$(br2)Ekran przedstawia sześć potęg. Wybierz, złóż przysięgę, a twój statek odleci.$(br2)Ekran pozostaje otwarty, dopóki nie złożysz przysięgi."),
@@ -113,14 +113,14 @@ TEXT = {
   'aboard': 'Witaj na pokładzie. Gildia wiezie cię na Arrakis.', 'choose': 'Wybierz Ród przed lądowaniem',
   'envoy': '%s: „Najpierw wybierz stronę. Potem porozmawiamy”.', 'owed': 'Twoja torba jest pełna: reszta ekwipunku dotrze, gdy zwolni się miejsce.'},
  'pt_br': {
-  'depart': 'Primeiros passos', 'steps_name': 'Seus primeiros dez minutos', 'houses_name': 'Escolher uma Casa', 'start': 'No início',
+  'depart': 'Primeiros passos', 'steps_name': 'Primeiros minutos', 'houses_name': 'Escolher uma Casa', 'start': 'No início',
   'things': {'bread': 'pão', 'iron_ingot': 'ferro', 'coal': 'carvão', 'spyglass': 'luneta', 'suit': 'traje destilador completo'},
   'steps': [
    ('Antes de pousar', "Você acorda no porão de um cargueiro da Guilda. Nada pode feri-lo ali e a sede espera: vá com calma.$(br2)Uma tela apresenta as seis potências. Escolha, jure, e sua nave parte.$(br2)A tela fica aberta até você jurar."),
    ('Seu mundo', "Atreides, Harkonnen, Corrino e Bene Gesserit começam em seu planeta. Sua missão espera atrás do balcão da Guilda.$(br2)A nave para Arrakis é gratuita e parte quando você quiser: um botão a oferece e a tecla $(l)Z$() o reabre.$(br2)Fremen e contrabandistas vão direto ao seu local em Arrakis."),
    ('Em Arrakis', "Fique na rocha: $(l:dune:ver)o verme$(/l) ouve passos na areia. Você renasce no seu local de pouso até dormir em uma cama.$(br2)O calor poupa você por $(l)10$() minutos. Depois é preciso sombra, $(l:dune:eau)água$(/l) e um traje destilador."),
    ('Sua bolsa', "Este guia, o livro de missões, um cantil, $(l)4$() águas puras, pão, uma tocha, ferro, cobre, linha, tábuas, fibras de plástico.$(br2)Sua Casa acrescenta $(l:dune:maisons)o equipamento dela$(/l). Bolsa cheia? O resto espera até haver espaço."),
-   ('O que fazer primeiro', "$(li)Uma picareta de ferro.$(li)Um coletor de vento, para a água.$(li)A máscara do traje destilador: contra o calor, ela substitui o capacete.$(li)Um baú e uma cama.$(li)O livro de missões, que dá o próximo passo.$(br2)Perdido? Agache-se e clique com o direito com este guia: seu conselheiro responde."),
+   ('Primeiras tarefas', "$(li)Uma picareta de ferro.$(li)Um coletor de vento, para a água.$(li)A máscara do traje destilador: contra o calor, ela substitui o capacete.$(li)Um baú e uma cama.$(li)O livro de missões, que dá o próximo passo.$(br2)Perdido? Agache-se e clique com o direito com este guia: seu conselheiro responde."),
   ],
   'houses': "Seis potências, seis começos. O equipamento inicial só é dado uma vez.$(br2)Primeira partida? Os Atreides são os mais fáceis, os Fremen os mais difíceis.$(br2)Entre amigos, cada um pode escolher uma Casa diferente ou a mesma.",
   'oath': "O juramento é feito a bordo do cargueiro, antes do pouso: veja $(l:dune:maisons)Escolher uma Casa$(/l). Ele compromete: um segundo juramento é recusado.",
@@ -128,7 +128,7 @@ TEXT = {
   'aboard': 'Boas-vindas a bordo. A Guilda leva você a Arrakis.', 'choose': 'Escolha sua Casa antes de pousar',
   'envoy': '%s: "Escolha primeiro o seu lado. Depois conversamos."', 'owed': 'Sua bolsa está cheia: o resto do equipamento chega assim que houver espaço.'},
  'ru_ru': {
-  'depart': 'Первые шаги', 'steps_name': 'Ваши первые десять минут', 'houses_name': 'Выбор Дома', 'start': 'На старте',
+  'depart': 'Первые шаги', 'steps_name': 'Первые минуты', 'houses_name': 'Выбор Дома', 'start': 'На старте',
   'things': {'bread': 'хлеб', 'iron_ingot': 'железо', 'coal': 'уголь', 'spyglass': 'подзорная труба', 'suit': 'полный дистикомбинезон'},
   'steps': [
    ('Перед высадкой', "Вы просыпаетесь в трюме лайнера Гильдии. Там вам ничто не грозит, и жажда подождёт: не спешите.$(br2)Экран представляет шесть сил. Выберите, поклянитесь, и ваш корабль отправится.$(br2)Экран остаётся открытым, пока вы не поклянётесь."),
@@ -261,7 +261,10 @@ def main():
         for house in HOUSES:
             lines = quests['c00s/o_' + house][1]
             text = f"{lines[0]}$(br2){lines[6]}$(br2)$(l){t['start']}$(): {kit_line(kit[house], words, t['things'])}"
-            pages.append(page(text, words['dune.house.' + house], lang + ' ' + house))
+            title = words['dune.house.' + house]
+            if house == 'bene_gesserit':  # the full name is wider than the page
+                title = re.search(r'Bene Gesserit|Бене Гессерит|$', title).group(0) or title
+            pages.append(page(text, title, lang + ' ' + house))
         write(entry('maisons'), {'name': t['houses_name'], 'icon': 'dune:harkonnen_helmet', 'category': 'dune:depart', 'sortnum': 1, 'pages': pages})
 
         for name, category, n in (('quetes', 'dune:depart', 2), ('manette', 'dune:depart', 3), ('landsraad', 'dune:coop', 7), ('bouclier_colonie', 'dune:survie', 5)):

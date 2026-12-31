@@ -1,5 +1,5 @@
 {
- "name": "Seus primeiros dez minutos",
+ "name": "Primeiros minutos",
  "icon": "legendarysurvivaloverhaul:canteen",
  "category": "dune:depart",
  "sortnum": 0,
@@ -27,7 +27,7 @@
   },
   {
    "type": "patchouli:text",
-   "title": "O que fazer primeiro",
+   "title": "Primeiras tarefas",
    "text": "$(li)Uma picareta de ferro.$(li)Um coletor de vento, para a água.$(li)A máscara do traje destilador: contra o calor, ela substitui o capacete.$(li)Um baú e uma cama.$(li)O livro de missões, que dá o próximo passo.$(br2)Perdido? Agache-se e clique com o direito com este guia: seu conselheiro responde."
   }
  ]
