@@ -8355,6 +8355,8 @@
   "dune.sge.no.place": "Too close to a place where people live.",
   "dune.sge.no.built": "The ground must be bare: natural ground, nothing built, no tall plant.",
   "dune.sge.no.steep": "The ground is too steep. No more than %s blocks between its lowest and highest point. Look for a salt flat.",
+  "dune.sge.flat": "Level ground: x %1$s z %2$s, %3$s blocks from here.",
+  "dune.sge.flat.none": "No level ground in sight. Walk on and try again on a salt flat.",
   "dune.sge.no.none": "You hold no plot.",
   "dune.sge.no.phase": "Not now: wait until the plot is free to build on.",
   "dune.sge.no.outside": "Stand inside the marked plot.",

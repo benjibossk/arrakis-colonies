@@ -8355,6 +8355,8 @@
   "dune.sge.no.place": "离有人居住的地方太近。",
   "dune.sge.no.built": "地面必须空旷：天然地面，没有建筑，也没有高大植物。",
   "dune.sge.no.steep": "地面太陡。最低点与最高点之差不得超过%s格。去找一片盐原吧。",
+  "dune.sge.flat": "平坦地面：x %1$s z %2$s，距此 %3$s 格。",
+  "dune.sge.flat.none": "附近没有平坦地面。请继续前进，在盐滩上再试。",
   "dune.sge.no.none": "你没有租地。",
   "dune.sge.no.phase": "现在不行：请等到可以在这块地上建造时。",
   "dune.sge.no.outside": "请站在标出的土地内。",
