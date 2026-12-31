@@ -13,12 +13,21 @@
    "text": "Chaque monde garde un bien à lui :$(br2)Caladan : $(l)riz, vin, fruits, poisson$()$(br)Giedi Prime : $(l)diamants$()$(br)Salusa Secundus : $(l)shigavrille$()$(br)Kaitain : $(l)or$()$(br)Wallach IX : $(l)améthyste$()$(br2)Seules les terres jamais visitées portent ces richesses."
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "create_rns:deposit_scanner",
+   "recipe2": "create_rns:miner_bearing"
+  },
+  {
    "type": "patchouli:text",
    "text": "Choisissez un minerai sur le $(l)Détecteur de gisements$() (accroupi, à la molette), puis clic droit. Tournez jusqu'à ce que ses deux antennes s'allument : le gisement est droit devant. Plus il sonne vite, plus vous êtes près.$(br2)Quand son cadran roule vers le bas, il est sous vos pieds. Creusez jusqu'au tintement : trouvé. La recherche suivante mène à un autre."
   },
   {
    "type": "patchouli:text",
-   "text": "Au-dessus du gisement, posez un $(l)Roulement de foreuse$() avec une $(l)Tête de forage$() collée dessous, et faites-le tourner. Il atteint $(l)24 blocs$() de profondeur, à travers sable et roche, et ne s'épuise pas. Plus il tourne vite, plus il donne.$(br2)Il demande un éclat d'améthyste : deux quartz et de l'épice dans un bassin chauffé."
+   "text": "Creusez jusqu'au gisement et arrêtez-vous dessus. La $(l)Tête de forage$() doit le toucher, car un seul bloc d'air entre les deux et rien ne sort. Posez le $(l)Roulement de foreuse$() juste au-dessus de la tête.$(br2)De là, elle atteint $(l)24 blocs$() plus bas et ne s'épuise pas. Le roulement demande un éclat d'améthyste (deux quartz et de l'épice dans un bassin chauffé)."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "La foreuse demande au moins $(l)100 tr/min$(). Une roue à eau seule est trop lente, prenez un moulin à vent ou une machine à vapeur, et des roues dentées pour accélérer.$(br2)L'or résiste, avec surtout de la pierre et peu de pépites. Deux $(l)Résonateurs$() sur la foreuse en donnent bien plus, quatre donnent de l'or brut. Leur améthyste résonante sort parfois des foreuses."
   }
  ]
 }

@@ -13,12 +13,21 @@
    "text": "Each world keeps something of its own:$(br2)Caladan: $(l)rice, wine, fruit, fish$()$(br)Giedi Prime: $(l)diamonds$()$(br)Salusa Secundus: $(l)shigawire$()$(br)Kaitain: $(l)gold$()$(br)Wallach IX: $(l)amethyst$()$(br2)Only land nobody has visited yet holds these goods."
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "create_rns:deposit_scanner",
+   "recipe2": "create_rns:miner_bearing"
+  },
+  {
    "type": "patchouli:text",
    "text": "Choose an ore on the $(l)Deposit Scanner$() (sneak and scroll), then right-click. Turn until both of its aerials light up: the deposit is straight ahead. The faster it beeps, the closer you are.$(br2)When its dial rolls down, the deposit is under your feet. Dig until it chimes: found. The next search leads to another one."
   },
   {
    "type": "patchouli:text",
-   "text": "Above the deposit, set a $(l)Miner Bearing$() with a $(l)Mine Head$() directly under it, and give it rotation. It reaches $(l)24 blocks$() down, through sand and rock, and never runs dry. The faster it turns, the more it gives.$(br2)The bearing asks for an amethyst shard: mix two quartz and spice in a heated basin."
+   "text": "Dig down to the deposit and stop on it. The $(l)Mine Head$() must touch it: one block of air between them and nothing comes up. Set the $(l)Miner Bearing$() right above the head.$(br2)From there it reaches $(l)24 blocks$() further down and never runs dry. The bearing asks for an amethyst shard: mix two quartz and spice in a heated basin."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The drill needs at least $(l)100 RPM$(), so a water wheel alone is too slow: use a windmill or a steam engine, and cogwheels to speed it up.$(br2)Gold is stubborn: mostly cobblestone, few nuggets. Two $(l)Resonators$() on the drill bring many more, four bring raw gold. Their resonant amethyst turns up, rarely, in what the drills dig."
   }
  ]
 }

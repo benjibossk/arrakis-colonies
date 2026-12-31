@@ -14769,5 +14769,12 @@
   "dune.lvb.v_rest": "部隊は戦ったばかりだ。あと戦の%s日は休む。",
   "dune.lvb.on": "旗の召集を開放した。",
   "dune.lvb.off": "旗の召集を閉じた。",
-  "dune.res.factor.how": "鉱床探知機がそこへ導く。下を指した所を掘るといい。詳しくは手引きの、各地の産物の頁にある。"
+  "dune.res.factor.how": "鉱床探知機がそこへ導く。下を指した所を掘るといい。詳しくは手引きの、各地の産物の頁にある。",
+  "dune.structure.deposit_iron": "鉄の鉱床",
+  "dune.structure.deposit_coal": "石炭の鉱床",
+  "dune.structure.deposit_zinc": "亜鉛の鉱床",
+  "dune.structure.deposit_copper": "銅の鉱床",
+  "dune.structure.deposit_gold": "金の鉱床",
+  "dune.structure.deposit_lapis": "ラピスラズリの鉱床",
+  "dune.structure.deposit_redstone": "レッドストーンの鉱床"
 }
