@@ -33,6 +33,11 @@
    "type": "patchouli:text",
    "anchor": "bell",
    "text": "$(l)La campana del fortino$()$(br2)Sul tuo terreno, il $(l)maestro d'armi$() ti lascia esporre spezia: $(l)8$(), $(l)24$() o $(l)64$(). Suona la campana e un esercito verrà a rubarla.$(br2)Ciò che resta alla fine torna a te, con solaris per ogni nemico caduto. Poi attendi $(l)10$() minuti. Più alta la posta, più grande l'esercito."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "prisoner",
+   "text": "$(l)Prigioniero$()$(br2)Quando un Harkonnen o un Sardaukar ti abbatte, hai $(l)20$() secondi per arrenderti. Se taci, muori come sempre.$(br2)Se ti arrendi, ti svegli in una cella vicino a Carthag con tutte le tue cose. Parla col Fremen accanto, raschia accovacciato la pietra crepata e alzati quando arriva il carceriere. Gli amici possono battere le guardie. Dopo $(l)10$() minuti ti buttano fuori."
   }
  ]
 }

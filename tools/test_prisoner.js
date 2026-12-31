@@ -497,6 +497,19 @@ function run(game, engineSource) {
 const failed = run(GAME)
 if (failed.length) { console.error(failed.join('\n')); process.exit(1) }
 
+// ---------------- the page of the guide says the numbers of the game ----------------
+{
+  const R = engine(ENGINE).PRI_RULES, want = [R.choose, R.max / 60].map(String).sort()
+  const book = path.join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide')
+  const langs = fs.readdirSync(book).filter(l => fs.existsSync(path.join(book, l, 'entries/front.json')))
+  assert.strictEqual(langs.length, 11, 'eleven languages')
+  for (const l of langs) {
+    const page = JSON.parse(fs.readFileSync(path.join(book, l, 'entries/front.json'), 'utf8')).pages.find(p => p.anchor === 'prisoner')
+    assert(page, l + ': no page')
+    assert.deepStrictEqual([...page.text.matchAll(/\$\(l\)(\d+)\$\(\)/g)].map(m => m[1]).sort(), want, l + ': other numbers than the game')
+  }
+}
+
 // ---------------- faults on purpose ----------------
 const FAULTS = [
   ['game', 'the bars are deaf', '  priPlan(s, p, rec)\n  e.cancel()', '  e.cancel()'],

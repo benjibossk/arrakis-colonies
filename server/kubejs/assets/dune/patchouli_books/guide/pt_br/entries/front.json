@@ -33,6 +33,11 @@
    "type": "patchouli:text",
    "anchor": "bell",
    "text": "$(l)O sino do fortim$()$(br2)No seu terreno, o $(l)mestre de armas$() deixa você expor especiaria: $(l)8$(), $(l)24$() ou $(l)64$(). Toque o sino e um exército virá roubá-la.$(br2)O que restar no fim volta para você, com solaris por inimigo caído. Depois espere $(l)10$() minutos. Quanto maior a aposta, maior o exército."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "prisoner",
+   "text": "$(l)Prisioneiro$()$(br2)Quando um Harkonnen ou um Sardaukar o derruba, você tem $(l)20$() segundos para se render. Sem resposta, morre como sempre.$(br2)Rendido, você acorda numa cela perto de Carthag com tudo o que carrega. Fale com o Fremen ao lado, raspe agachado a pedra rachada e levante quando o carcereiro vier. Amigos podem vencer os guardas. Após $(l)10$() minutos, você é posto para fora."
   }
  ]
 }

@@ -4,7 +4,7 @@
 // Leaving during the twenty seconds does not dodge the death: it lands on return, unless the server has stopped
 // or the idea has been closed meanwhile. The ground under the cell is kept and put back when it closes.
 // Nothing is ever taken from or given to the prisoner: the inventory is not touched. Rules: dune_prisoner_engine.js.
-// Closed until an operator opens it: /dune_prisoner on. State: 'dune_prisoner'.
+// An operator closes and opens it: /dune_prisoner off, on. State: 'dune_prisoner'.
 
 const PRI_KEY = 'pri_on'
 const PRI_DX = 115                 // from the start of Carthag: its pieces reach 90 at most
