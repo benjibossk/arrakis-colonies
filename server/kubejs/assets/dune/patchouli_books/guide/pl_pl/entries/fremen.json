@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Rangi: Obcy, Przyjaciel Siczy (10), Brat Wody (25), Fedaykin (50).$(br2)Od 5 punktów $(l)karawany Fremenów$() wyruszają nocą na pustynię. Wymieniają wodę na przyprawę, a potem haki, filtrfraki i krisy, zależnie od twojej rangi."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfarm",
+   "text": "$(l)Farma siczy$()$(br2)Wyżyw plemię maszyną. Na Arrakis, pod dachem albo w jaskini, niech mechaniczny żniwiarz lub pług jeździ po polu. Postaw $(l)pakowacz$() najwyżej 24 bloki dalej i powiedz swojemu $(l)doradcy$(), że to twoja farma.$(br2)Im więcej maszyna pracuje, tym więcej możesz wysłać: do $(l)32 racji$() dziennie."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfood",
+   "text": "$(l)Wyżywić sicz$()$(br2)Zapakuj chleb lub pieczone ziemniaki z adresem $(l)sietch$() i jeden nawóz do drzew na 8 racji. Oddaj paczkę $(l)naibowi$(). Wodę daje cysterna plemienia: dbaj, by była pełna.$(br2)Plemię zjada 16 racji dziennie. Po 3, 7 i 14 sytych dniach naib dziękuje tym, którzy wysłali dość."
   }
  ]
 }

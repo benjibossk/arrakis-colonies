@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Rangs : Étranger, Ami du sietch (10), Frère d'eau (25), Fedaykin (50).$(br2)Dès 5 points, des $(l)caravanes fremen$() viennent la nuit dans le désert. Elles échangent de l'eau contre de l'épice, puis crochets, distilles et krys selon ton rang."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfarm",
+   "text": "$(l)La ferme du sietch$()$(br2)Nourrissez la tribu avec une machine. Sur Arrakis, sous un toit ou dans une grotte, faites passer une moissonneuse mécanique ou une charrue sur un champ. Posez un $(l)emballeur$() à moins de 24 blocs et dites à votre $(l)conseiller$() que c'est votre ferme.$(br2)Plus la machine travaille, plus vous pouvez envoyer : jusqu'à $(l)32 rations$() par jour."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfood",
+   "text": "$(l)Nourrir le sietch$()$(br2)Emballez du pain ou des pommes de terre cuites à l'adresse $(l)sietch$(), et un engrais pour arbres pour 8 rations. Donnez le colis au $(l)naib$(). L'eau vient de la citerne de la tribu : gardez-la remplie.$(br2)La tribu mange 16 rations par jour. Après 3, 7 et 14 jours nourris, le naib remercie ceux qui ont assez envoyé."
   }
  ]
 }

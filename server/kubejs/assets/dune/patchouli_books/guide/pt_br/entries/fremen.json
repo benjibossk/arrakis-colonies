@@ -11,6 +11,16 @@
   {
    "type": "patchouli:text",
    "text": "Patentes: Forasteiro, Amigo do Sietch (10), Irmão de Água (25), Fedaykin (50).$(br2)A partir de 5 pontos, $(l)caravanas Fremen$() percorrem o deserto à noite. Elas trocam água por especiaria e, conforme sua patente, ganchos, trajes destiladores e crysknives."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfarm",
+   "text": "$(l)A fazenda do sietch$()$(br2)Alimente a tribo com uma máquina. Em Arrakis, sob um teto ou em uma caverna, faça uma colheitadeira mecânica ou um arado passar por um campo. Ponha uma $(l)empacotadora$() a até 24 blocos e diga ao seu $(l)conselheiro$() que é a sua fazenda.$(br2)Quanto mais a máquina trabalha, mais você pode enviar: até $(l)32 rações$() por dia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "sietchfood",
+   "text": "$(l)Alimentar o sietch$()$(br2)Embale pão ou batatas assadas com o endereço $(l)sietch$(), e um fertilizante de árvore para cada 8 rações. Dê o pacote ao $(l)naib$(). A água vem da cisterna da tribo: mantenha-a cheia.$(br2)A tribo come 16 rações por dia. Depois de 3, 7 e 14 dias alimentada, o naib agradece a quem enviou o bastante."
   }
  ]
 }
