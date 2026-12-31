@@ -53,7 +53,8 @@ final class TalkScreen extends Screen {
         }
         int rows = Mth.positiveCeilDiv(entry.answers().size() + 1, columns()), room = height - 40 - 40;
         // two answers and the way out stay whole even in the smallest window (320 x 180)
-        pinned = rows * ROW <= Math.max(room >= 90 ? 3 * ROW : ROW, room / 2);
+        // more answers stay in view as long as four lines of text do
+        pinned = rows * ROW <= Math.max(room >= 90 ? 3 * ROW : ROW, Math.max(room / 2, room - 10 - 4 * LINE));
         int below = (pinned ? rows : 1) * ROW;
         content = text.size() * LINE + (pinned ? 0 : 6 + Mth.positiveCeilDiv(entry.answers().size(), columns()) * ROW);
         int h = Mth.clamp(content + 6 + below + 44, entry.house() != null ? 118 : 60, height - 40);

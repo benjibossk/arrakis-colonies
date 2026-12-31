@@ -16,6 +16,7 @@ public final class DuneUi {
     public DuneUi(IEventBus mod) {
         mod.addListener(Clouds::register);
         mod.addListener(Oaths::register);
+        mod.addListener(WarMap::register);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> catchUp(event));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> catchUp(event));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) ->

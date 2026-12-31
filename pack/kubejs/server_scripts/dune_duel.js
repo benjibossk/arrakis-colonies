@@ -122,6 +122,8 @@ function duelEnd(s, id, why) {
   if (why == 'won') {
     soundAt(p.level, p.x, p.y, p.z, 'minecraft:ui.toast.challenge_complete', 'player', 0.8, 0.8)
     musicMoment(p, 'victory')
+    // dune_hlm.js: a blade remembers a duel, not a lesson of the ladder
+    if (typeof hlmWin == 'function' && !DUELS[d.key].spar && d.key.indexOf('blade_') != 0) hlmWin(p, 'duel', d.key, DUELS[d.key].name)
     d.won(s, p)
     if (typeof ttlDeed == 'function') ttlDeed(p, 'duel') // dune_titles.js
   } else if (!d.told) p.tell(TR('duel.lost').color('red'))   // told: whoever opened the duel says it (dune_villages.js)

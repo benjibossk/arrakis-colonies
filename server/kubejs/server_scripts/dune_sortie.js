@@ -104,7 +104,7 @@ function srtTake(s, p, n, index) {
   let home = [Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)]
   let reach = state.fast ? [50, 70] : SRT_REACH[offer.danger]
   let site = srtSite(s, lvl, home, reach[0], reach[1])
-  if (site == null) { sietchSays(p, 'smuggler_boss', TR('srt.boss_full')); return }
+  if (site == null) { sietchSays(p, 'smuggler_boss', TR('srt.boss_nosite')); return }
   // the carryall waits some way back, on the side of the chief
   let back = state.fast ? 30 : 100 + Math.floor(Math.random() * 60)
   let len = Math.max(1, Math.hypot(home[0] - site[0], home[2] - site[1]))
@@ -366,7 +366,7 @@ ItemEvents.entityInteracted(e => {
   if (!e.target.tags.contains('dune_npc_smuggler_boss') || e.target.tags.contains('dune_smb_chief') || !srtOpen(e.server)) return
   let p = e.player, s = e.server
   // after the words of the chief and the buttons of the contracts
-  s.scheduleInTicks(3, () => dvTellraw(s, p, [dvButton('srt.ask', 'gold', '/dune_sortie board')]))
+  s.scheduleInTicks(2, () => dvTellraw(s, p, [dvButton('srt.ask', 'gold', '/dune_sortie board')]))
 })
 
 ServerEvents.commandRegistry(e => {

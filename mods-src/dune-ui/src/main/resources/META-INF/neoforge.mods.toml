@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
 
 [[mods]]
 modId = "dune_ui"
-version = "1.0.2"
+version = "1.1.0"
 authors = "Arrakis Colonies team"
 credits = "Arrakis Colonies contributors. Unofficial fan project; Dune names belong to their owners."
 displayURL = "https://github.com/benjibossk/arrakis-colonies"

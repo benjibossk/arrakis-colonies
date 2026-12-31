@@ -7,13 +7,13 @@ import net.minecraft.network.chat.Component;
 /** What a message is about, from the second part of its key. */
 enum Topic {
     WAR(0xFF5CB8EC, "war", "act", "kanly", "duel", "jihad", "camp", "raid", "arena", "ctg", "boss", "officer", "bout",
-            "landsraad", "defect"),
+            "landsraad", "defect", "prv", "srt", "pri", "lvb", "map"),
     TRADE(0xFFC9A56B, "choam", "merchant", "caravan", "guild", "heighliner", "voyage", "harvest", "smug", "smb", "spr", "lift",
-            "imperium", "livery"),
+            "imperium", "livery", "sur", "hop"),
     PEOPLE(0xFFB09CE8, "house", "sietch", "temple", "npc", "story", "oath", "home", "welcome", "tleilax", "banquet",
-            "agony", "voice", "farok", "school", "team", "faction", "prana"),
+            "agony", "voice", "farok", "school", "team", "faction", "prana", "vil", "dmd", "csl"),
     DANGER(0xFFD63A28, "surv", "storm", "seeker", "poison", "atomic", "noise"),
-    STANDING(0xFF5CAA80, "rep", "why", "rank", "skill", "hskill"),
+    STANDING(0xFF5CAA80, "rep", "why", "rank", "skill", "hskill", "thr", "bnr", "hlm", "ttl"),
     WORLD(0xFFDEBE82);
 
     /** Said by the survival or the poison script without being a warning. */
