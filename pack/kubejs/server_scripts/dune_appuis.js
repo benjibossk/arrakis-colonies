@@ -142,7 +142,7 @@ function apuSmoke(s, field) {
   if (!m) return
   const on = !!field && frontNow(s) < m.until && apuLoaded(s, m.at.x, m.at.z)
   const inside = on ? apuAround(s, m.at, APU.smoke.r, APU_THEIRS) : []
-  m.blind.filter(en => !inside.some(o => String(o.uuid) == String(en.uuid)) && en.isAlive() == true).forEach(en => en.frontNoShot(false))
+  m.blind.filter(en => !inside.some(o => String(o.uuid) == String(en.uuid)) && en.isAlive() == true).forEach(en => en.frontNoShot(typeof itgBlinds == 'function' && itgBlinds(s))) // dune_intrigue.js
   inside.forEach(en => en.frontNoShot(true))
   m.blind = inside
   if (on) frontRun(s, `particle minecraft:campfire_signal_smoke ${m.at.x} ${m.at.y + 1} ${m.at.z} 4 1 4 0.005 30 force`)

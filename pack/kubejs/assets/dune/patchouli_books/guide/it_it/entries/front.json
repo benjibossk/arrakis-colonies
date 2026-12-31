@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "rakis",
    "text": "$(l)Rakis: l'ultima battaglia$()$(br2)Se Rakis è andata perduta nella vostra storia, il vostro consigliere può chiamare un'ultima grande battaglia, di $(l)22$() minuti.$(br2)Rakis cade qualunque cosa facciate. Rifornite i posti perché arrivino le famiglie dei $(l)3$() quartieri, trainate un verme alla sua nave e tenete i campi fino al decollo. Più salvate, migliore è la paga."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "intrigue",
+   "text": "$(l)I posti e le carte$()$(br2)Prima di una battaglia dividetevi quattro posti: rifornimenti, esploratori, sabotaggio, trattativa. Da soli o in due, due a testa.$(br2)Un compito finito dà una carta segreta. L'inviato ascolta una sola parola: leggete cosa dice.$(br2)Giocate le carte in battaglia con il bastone, ogni $(l)20$() secondi per la squadra. Un ufficiale tiene un posto vuoto: carta debole per tutti."
   }
  ]
 }

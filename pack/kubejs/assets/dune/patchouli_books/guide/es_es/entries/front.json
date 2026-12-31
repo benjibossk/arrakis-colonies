@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "rakis",
    "text": "$(l)Rakis: el último combate$()$(br2)Si Rakis se perdió en vuestra historia, vuestro consejero puede convocar una última gran batalla, de $(l)22$() minutos.$(br2)Rakis cae hagáis lo que hagáis. Abasteced los puestos para que lleguen las familias de los $(l)3$() barrios, arrastrad un gusano hasta su nave y defended los campos hasta el despegue. Cuanto más salvéis, mejor será la paga."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "intrigue",
+   "text": "$(l)Los puestos y las cartas$()$(br2)Antes de una batalla, repartid cuatro puestos: suministros, exploradores, sabotaje y negociación. Solo o en pareja, dos cada uno.$(br2)Una tarea terminada da una carta secreta. El enviado solo escucha una palabra: leed lo que dice.$(br2)Jugad las cartas en batalla con el bastón, cada $(l)20$() segundos para el equipo. Un oficial cubre un puesto vacío: carta débil para todos."
   }
  ]
 }

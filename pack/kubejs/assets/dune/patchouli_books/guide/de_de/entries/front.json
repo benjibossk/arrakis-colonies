@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "rakis",
    "text": "$(l)Rakis: der letzte Kampf$()$(br2)Ging Rakis in eurer Geschichte verloren, kann euer Berater eine letzte große Schlacht ausrufen: $(l)22$() Minuten.$(br2)Rakis fällt, was ihr auch tut. Versorgt die Posten, damit die Familien der $(l)3$() Viertel ankommen, zieht einen Sandwurm zu seinem Schiff und haltet die Felder bis zum Start. Je mehr ihr rettet, desto besser der Lohn."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "intrigue",
+   "text": "$(l)Die Posten und die Karten$()$(br2)Teilt vor einer Schlacht vier Posten auf: Nachschub, Späher, Sabotage, Verhandlung. Allein oder zu zweit hat jeder zwei.$(br2)Eine erledigte Aufgabe bringt eine geheime Karte. Der Gesandte hört nur auf ein Wort: Lest, was er sagt.$(br2)Spielt Karten in der Schlacht mit dem Stab, im Team $(l)20$() Sekunden Abstand. Leere Posten besetzt ein Offizier: schwache Karte für alle."
   }
  ]
 }

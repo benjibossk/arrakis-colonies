@@ -20,6 +20,7 @@ const CSL_PAGES = {
     ['dune_war', 'csl.go.war', 'red'],
     ['dune_front', 'csl.go.front', 'red', s => frontLive(warGet(s))],
     ['dune_battle', 'csl.go.battle', 'red', () => !!battleMem.run],
+    ['dune_intrigue', 'itg.title', 'light_purple', s => itgOn(s) && frontLive(warGet(s))],
     ['dune_leaders', 'lead.title', 'gold'],
     ['dune_lands', 'lnd.title', 'gold', s => landsLive(s)],
     ['dune_campaign', 'csl.go.campaign', 'gold', s => cmpOpen(s)],

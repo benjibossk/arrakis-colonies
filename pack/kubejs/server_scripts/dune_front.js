@@ -222,6 +222,7 @@ function frontCard(s, p) {
   const row = [dvButton('front.button.hire', 'yellow', '/dune_front hire', FRONT_HIRE), ' ']
   if (!f.levy) row.push(dvButton('front.button.levy', 'green', '/dune_front levy'), ' ')
   row.push(dvButton('front.button.way', 'aqua', '/dune_front way'), ' ', dvButton(six ? 'sf_button_go' : 'front.button.attack', 'red', '/dune_front attack'))
+  if (typeof itgOn == 'function' && itgOn(s)) row.push(' ', dvButton('itg.button', 'light_purple', '/dune_intrigue')) // dune_intrigue.js
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
     dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy'), ' ',
@@ -594,6 +595,7 @@ function frontReopen(s, st) {
   frontRewind(st.front) // dune_front_engine.js
   if (typeof cwForget == 'function') cwForget(s, st.front) // dune_colonywar.js
   if (typeof apuForget == 'function') apuForget(s) // dune_appuis.js
+  if (typeof itgForget == 'function') itgForget(s) // dune_intrigue.js
   if (typeof vetBattle == 'function') vetBattle(s, 'forget', st.front, {}) // dune_veteran.js
   if (frontSite(s)) frontForce(s, frontSite(s), st.front, false)
   frontFree(s)

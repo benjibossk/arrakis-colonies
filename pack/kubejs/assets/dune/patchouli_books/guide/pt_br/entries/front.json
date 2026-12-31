@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "rakis",
    "text": "$(l)Rakis: a última luta$()$(br2)Se Rakis foi perdida na sua história, seu conselheiro pode chamar uma última grande batalha, de $(l)22$() minutos.$(br2)Rakis cai não importa o que você faça. Abasteça os postos para que cheguem as famílias dos $(l)3$() bairros, puxe um verme até a nave dele e segure os campos até a decolagem. Quanto mais salvar, melhor o pagamento."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "intrigue",
+   "text": "$(l)Os postos e as cartas$()$(br2)Antes de uma batalha, dividam quatro postos: suprimentos, batedores, sabotagem e negociação. Sozinho ou em dupla, dois para cada um.$(br2)Uma tarefa concluída dá uma carta secreta. O enviado só escuta uma palavra: leiam o que ele diz.$(br2)Joguem as cartas na batalha com o bastão, a cada $(l)20$() segundos para a equipe. Um oficial ocupa um posto vazio: carta fraca para todos."
   }
  ]
 }
