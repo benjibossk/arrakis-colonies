@@ -181,7 +181,18 @@ function thrPoll(s) {
     thrForget(book, at)
     changed = true
   })
+  thrStray(book, people)
   if (changed) thrSave(s)
+}
+// The team moved its hall to another stand: the keeper of the first one goes, as soon as somebody is near him
+function thrStray(book, people) {
+  let marks = Object.keys(book.halls).map(id => book.halls[id].at).filter(at => at[0]).map(at => at[0] + ' ' + thrMark(at))
+  people.forEach(p => {
+    let dim = String(p.level.dimension)
+    thrAround(p.level, [dim, Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)], 32, 24).forEach(en => {
+      if (en.getTags().contains('thr_keeper') && !marks.some(m => m.indexOf(dim + ' ') == 0 && en.getTags().contains(m.substring(dim.length + 1)))) en.discard()
+    })
+  })
 }
 function thrQuick(s, p) {
   let r = thrLoad(s).out[String(p.uuid)]
