@@ -1,0 +1,42 @@
+{
+ "name": "Choosing a House",
+ "icon": "dune:harkonnen_helmet",
+ "category": "dune:depart",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Six powers, six beginnings. The starting equipment is given only once.$(br2)First game? The Atreides are the easiest, the Fremen the hardest.$(br2)Among friends, each can choose a different House or the same one."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "House Atreides",
+   "text": "Difficulty: 1 of 5, easy$(br2)Duke Leto received Arrakis from the Emperor: a poisoned gift. With Thufir Hawat, Gurney Halleck and Duncan Idaho, hold Arrakeen and win the trust of the Fremen.$(br2)$(l)You start with$(): Plasteel Sword, Atreides Helmet, Windtrap, bread x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "House Harkonnen",
+   "text": "Difficulty: 2 of 5, normal$(br2)Baron Vladimir Harkonnen wants to retake Arrakis and its spice at any price. The Fremen will hate you (-50): their caravans will no longer come.$(br2)$(l)You start with$(): Maula Pistol, Harkonnen Helmet, iron x16, coal x8, Plasteel Sheet x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "House Corrino",
+   "text": "Difficulty: 2 of 5, normal$(br2)The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies.$(br2)$(l)You start with$(): Sardaukar Blade, Sardaukar Helmet, Solari x60"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Smugglers",
+   "text": "Difficulty: 3 of 5, hard$(br2)Water sellers and spice runners of the pole and the sinks, in the line of Esmar Tuek. No banner, only profit and a code. The Harkonnen and the Emperor want your heads.$(br2)$(l)You start with$(): Smuggler Cutlass, Smuggler Helmet, Solari x30, spyglass, Spice x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Bene Gesserit Sisterhood",
+   "text": "Difficulty: 3 of 5, hard$(br2)The Sisterhood has worked for generations on a bloodline and planted legends among the desert people. No enemies, no open war: patience, voice and poison.$(br2)$(l)You start with$(): Kindjal, Bene Gesserit Helmet, Literjon x2, Spice x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fremen",
+   "text": "Difficulty: 4 of 5, very hard$(br2)The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis.$(br2)$(l)You start with$(): Literjon, full stillsuit, Thumper"
+  }
+ ]
+}

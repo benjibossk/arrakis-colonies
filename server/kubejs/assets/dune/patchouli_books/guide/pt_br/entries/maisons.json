@@ -1,0 +1,42 @@
+{
+ "name": "Escolher uma Casa",
+ "icon": "dune:harkonnen_helmet",
+ "category": "dune:depart",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Seis potências, seis começos. O equipamento inicial só é dado uma vez.$(br2)Primeira partida? Os Atreides são os mais fáceis, os Fremen os mais difíceis.$(br2)Entre amigos, cada um pode escolher uma Casa diferente ou a mesma."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Casa Atreides",
+   "text": "Dificuldade: 1 de 5, fácil$(br2)O Duque Leto recebeu Arrakis do Imperador: um presente envenenado. Com Thufir Hawat, Gurney Halleck e Duncan Idaho, defenda Arrakeen e conquiste a confiança dos Fremen.$(br2)$(l)No início$(): Espada de plasteel, Capacete Atreides, Coletor de Vento, pão x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Casa Harkonnen",
+   "text": "Dificuldade: 2 de 5, normal$(br2)O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais.$(br2)$(l)No início$(): Pistola maula, Capacete Harkonnen, ferro x16, carvão x8, Chapa de Plasteel x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Casa Corrino",
+   "text": "Dificuldade: 2 de 5, normal$(br2)O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos.$(br2)$(l)No início$(): Lâmina Sardaukar, Capacete Sardaukar, Solari x60"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Contrabandistas",
+   "text": "Dificuldade: 3 de 5, difícil$(br2)Vendedores de água e corredores de especiaria dos polos e das baixadas, na linha de Esmar Tuek. Sem estandarte, só lucro e um código. Os Harkonnen e o Imperador querem suas cabeças.$(br2)$(l)No início$(): Alfanje de Contrabandista, Capacete de contrabandista, Solari x30, luneta, Especiaria x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Irmandade Bene Gesserit",
+   "text": "Dificuldade: 3 de 5, difícil$(br2)A Irmandade trabalha há gerações numa linhagem e semeou lendas entre o povo do deserto. Sem inimigos, sem guerra aberta: paciência, voz e veneno.$(br2)$(l)No início$(): Kindjal, Capacete Bene Gesserit, Literjon x2, Especiaria x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fremen",
+   "text": "Dificuldade: 4 de 5, muito difícil$(br2)O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis.$(br2)$(l)No início$(): Literjon, traje destilador completo, Thumper"
+  }
+ ]
+}

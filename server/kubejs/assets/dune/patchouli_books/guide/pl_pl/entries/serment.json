@@ -6,22 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Przy pierwszym przybyciu ekran pokazuje sześć potęg, ich planetę, trudność i cel: tam wybierasz stronę. Wybór jest ostateczny: druga przysięga zostanie odrzucona.$(br2)Każdy przysięga za siebie, ale drużyna dzieli postępy: uzgodnijcie to wcześniej.$(br2)Wiadomości pojawiają się po prawej stronie ekranu; klawisz $(l)Z$() otwiera dziennik, który przechowuje je wszystkie."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Fremeni",
-   "text": "Lud pustyni. Strzegą wody zmarłych, ujeżdżają Shai-Huluda i czekają na Lisan al-Gaiba.$(br2)Start: $(l)+15$() reputacji u Fremenów, literjon. Opowieść: Sicz Tabr, Stilgar, kris, sen Liet-Kynesa."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Atreidzi",
-   "text": "Ród księcia Leto, przybyły z Caladanu, by objąć lenno Arrakis, które jest pułapką.$(br2)Start: $(l)+5$(), miecz z plastalu. Opowieść: Arrakeen, Gurney, Hawat, Duncan Idaho, zdrada Yueha."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Harkonnenowie",
-   "text": "Ród Barona Vladimira, rządzących przyprawą przez strach. Fremeni cię nienawidzą ($(l)-50$()): żadnych karawan.$(br2)Start: pistolet maula. Opowieść: Carthag, Rabban, Thufir Hawat, arena Feyd-Rauthy, danina dla Giedi Prime."
+   "text": "Przysięgę składa się na pokładzie galeonu, przed lądowaniem: zobacz $(l:dune:maisons)Wybór Rodu$(/l). Zobowiązuje: druga przysięga zostanie odrzucona.$(br2)Każdy przysięga za siebie, ale drużyna dzieli postępy: uzgodnijcie to wcześniej.$(br2)Wiadomości pojawiają się po prawej stronie ekranu; klawisz $(l)Z$() otwiera dziennik, który przechowuje je wszystkie."
   },
   {
    "type": "patchouli:text",

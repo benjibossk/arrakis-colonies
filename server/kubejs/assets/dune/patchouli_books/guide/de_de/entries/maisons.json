@@ -1,0 +1,42 @@
+{
+ "name": "Ein Haus wählen",
+ "icon": "dune:harkonnen_helmet",
+ "category": "dune:depart",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Sechs Mächte, sechs Anfänge. Die Startausrüstung gibt es nur einmal.$(br2)Erstes Spiel? Die Atreides sind am leichtesten, die Fremen am schwersten.$(br2)Unter Freunden kann jeder ein anderes Haus wählen oder dasselbe."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Haus Atreides",
+   "text": "Schwierigkeit: 1 von 5, leicht$(br2)Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen.$(br2)$(l)Zum Start$(): Plaststahlschwert, Atreides-Helm, Windfalle, Brot x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Haus Harkonnen",
+   "text": "Schwierigkeit: 2 von 5, normal$(br2)Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr.$(br2)$(l)Zum Start$(): Maula-Pistole, Harkonnen-Helm, Eisen x16, Kohle x8, Plasstahl-Platte x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Haus Corrino",
+   "text": "Schwierigkeit: 2 von 5, normal$(br2)Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde.$(br2)$(l)Zum Start$(): Sardaukar-Klinge, Sardaukar-Helm, Solari x60"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Schmuggler",
+   "text": "Schwierigkeit: 3 von 5, schwer$(br2)Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe.$(br2)$(l)Zum Start$(): Schmuggler-Entermesser, Schmuggler-Helm, Solari x30, Fernrohr, Spice x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Schwesternschaft der Bene Gesserit",
+   "text": "Schwierigkeit: 3 von 5, schwer$(br2)Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift.$(br2)$(l)Zum Start$(): Kindjal, Bene-Gesserit-Helm, Literjon x2, Spice x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fremen",
+   "text": "Schwierigkeit: 4 von 5, sehr schwer$(br2)Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird.$(br2)$(l)Zum Start$(): Literjon, kompletter Destillanzug, Thumper"
+  }
+ ]
+}

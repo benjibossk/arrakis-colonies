@@ -1,0 +1,34 @@
+{
+ "name": "Seus primeiros dez minutos",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:depart",
+ "sortnum": 0,
+ "priority": true,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Antes de pousar",
+   "text": "Você acorda no porão de um cargueiro da Guilda. Nada pode feri-lo ali e a sede espera: vá com calma.$(br2)Uma tela apresenta as seis potências. Escolha, jure, e sua nave parte.$(br2)Fechou a tela? Ela volta sozinha, ou ao falar com um enviado das Casas (clique direito)."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Seu mundo",
+   "text": "Atreides, Harkonnen, Corrino e Bene Gesserit começam em seu planeta. Sua missão espera atrás do balcão da Guilda.$(br2)A nave para Arrakis é gratuita e parte quando você quiser: clique no botão do chat.$(br2)Fremen e contrabandistas vão direto ao seu local em Arrakis."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Em Arrakis",
+   "text": "Fique na rocha: $(l:dune:ver)o verme$(/l) ouve passos na areia. Você renasce no seu local de pouso até dormir em uma cama.$(br2)O calor poupa você por $(l)10$() minutos. Depois é preciso sombra, $(l:dune:eau)água$(/l) e um traje destilador."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Sua bolsa",
+   "text": "Este guia, o livro de missões, um cantil, $(l)4$() águas puras, pão, uma tocha, ferro, cobre, linha, tábuas, fibras de plástico.$(br2)Sua Casa acrescenta $(l:dune:maisons)o equipamento dela$(/l). Bolsa cheia? O resto espera até haver espaço."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "O que fazer primeiro",
+   "text": "$(li)Uma picareta de ferro.$(li)Um coletor de vento, para a água.$(li)A máscara do traje destilador: contra o calor, ela substitui o capacete.$(li)Um baú e uma cama.$(li)O livro de missões, que dá o próximo passo.$(br2)Perdido? Seu conselheiro responde: tecla $(l)Z$()."
+  }
+ ]
+}
