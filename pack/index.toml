@@ -24778,7 +24778,7 @@ hash = "c0f4b85ba1dbf9b56e9f9607c15965804f57d44efa33843cf81daee8af9b96a5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_field.js"
-hash = "f4d63f66b68035ea8bad25d068f6dab9ffd4fd911b0ef1800d1b33b025e7dcf8"
+hash = "9043ef0bca5360ba2b01dcd80279fc464c2cae31b98edc38011db8448cd12206"
 
 [[files]]
 file = "kubejs/server_scripts/dune_first_colony.js"
@@ -25774,7 +25774,7 @@ hash = "5bc470b5791ffbb5aa1acf097d5d0a3f013b269685b161c355daceb084ce1457"
 
 [[files]]
 file = "kubejs/server_scripts/dune_supply.js"
-hash = "c2aceddcace41aff92f801c7924404ce18857829f5e57f7da74175fe774f531e"
+hash = "0344d5d8c800219d8d3095e723d73a87d0cc10800dc29b91e7f0086961c864e0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_supply_engine.js"

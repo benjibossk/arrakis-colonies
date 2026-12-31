@@ -124,14 +124,15 @@ function fieldSecond(s) {
   const spice = typeof sprShown == 'function' && sprShown(s) // dune_spr.js
   const amb = typeof ambShown == 'function' && ambShown(s) // dune_ambush.js
   const guide = typeof mprShown == 'function' && mprShown(s) // dune_missionaria.js
+  const sup = typeof supHunted == 'function' && supHunted(s) // dune_supply.js: its own soldiers, only the tag is kept here
   const busy = cart || post || land || spice || amb || guide
-  if (!busy && !fieldMem.live) { fieldPeace(s); return }
+  if (!busy && !fieldMem.live) { if (!sup) fieldPeace(s); return }
   const ix = fieldScan(s)
   const war = convoySecond(s, ix), siege = outpostSecond(s, ix), day = typeof landsSecond == 'function' && landsSecond(s, ix)
   const harvest = typeof sprSecond == 'function' && sprSecond(s, ix)
   const raid = typeof ambSecond == 'function' && ambSecond(s, ix)
   if (typeof mprSecond == 'function' && guide) mprSecond(s, ix) // guides fight, but nobody is made a target for them
-  if (!war && !siege && !day && !harvest && !raid) fieldPeace(s)
+  if (!war && !siege && !day && !harvest && !raid && !sup) fieldPeace(s)
   fieldMem.live = ix.total
 }
 ServerEvents.tick(e => {
