@@ -6,7 +6,7 @@ const TOWN_KEY = 'vil_towns'
 let townBusy = false   // one founding at a time
 const TOWN = { every: 200, near: 80, people: 14, steep: 8, x: [-8, 72], z: [-27, 53], up: 24, step: 8, hold: 1200 }
 // the search: every so many ticks, so many spots a look, from so far to so far; tries: spots in all, then it gives up
-const TSK = { every: 200, spots: 3, from: 350, to: 900, tries: 600, load: 20, alone: 200 }
+const TSK = { every: 200, spots: 3, from: 350, to: 900, tries: 600, load: 20, wait: 90, colony: 256, alone: 200 }
 const VIL_TOWNS = {
   atreides: {
     k: 'town_atreides_caladan_2:0,0', pack: 'House Atreides - Caladan', owner: 'a7e1de50-0000-4000-8000-00000ca1ada0', name: 'House Atreides',
@@ -235,6 +235,12 @@ function tskSpot(n, x, z) {
   return { x: Math.round(x + Math.cos(a) * far) - 32, z: Math.round(z + Math.sin(a) * far) - 13 }
 }
 const tskAlone = (s, h, c) => !joueurs(s).some(p => String(p.level.dimension) == VIL_HOUSES[h].dim && Math.hypot(p.x - c.x - 32, p.z - c.z - 13) < TSK.alone)
+// MineColonies' own question (isFarEnoughFromColonies) makes the chunk it is asked about, and the server waits: here the centres only
+function tskWild(level, c) {
+  let free = true
+  townMgr().getColonies(level).forEach(o => { let at = o.getCenter(); if (Math.hypot(Number(at.getX()) - c.x - 23, Number(at.getZ()) - c.z - 24) < TSK.colony) free = false })
+  return free
+}
 // the shape of the land, from the noise only: no chunk is made. A column costs some milliseconds: one a tick. good(site) at the end
 function tskSite(s, level, c, good) {
   const src = level.getChunkSource(), gen = src.getGenerator(), rnd = src.randomState(), tops = [], todo = []
@@ -277,7 +283,7 @@ function townSeek(s, h) {
       return tskSave(s, h, one)
     }
     const c = tskSpot(++one.n, x, z)
-    if (!tskAlone(s, h, c) || !townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return next()
+    if (!tskAlone(s, h, c) || !tskWild(level, c)) return next()
     tskSite(s, level, c, site => {
       if (site.why) return next()
       tskBusy = false
@@ -289,9 +295,10 @@ function townSeek(s, h) {
   }
   next()
 }
-// the chunks are made one by one, so that nobody feels it; one that was built on, or lived in, sends the search elsewhere
+// the chunks are made one by one in the background, and forced only once they are there: /forceload alone makes the server wait. One that was built on, or lived in, sends the search elsewhere
 function tskOpen(s, h, one) {
-  const c = one.at, dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), chunks = []
+  const c = one.at, dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), src = level.getChunkSource(), chunks = []
+  let waited = 0
   townBusy = true
   for (let x = (c.x + TOWN.x[0]) >> 4; x <= (c.x + TOWN.x[1]) >> 4; x++) for (let z = (c.z + TOWN.z[0]) >> 4; z <= (c.z + TOWN.z[1]) >> 4; z++) chunks.push([x, z])
   const leave = why => {
@@ -303,12 +310,18 @@ function tskOpen(s, h, one) {
   }
   const next = () => {
     try {
-      let q = chunks.shift()
+      let q = chunks[0]
       if (q) {
+        let at = new $DeepChunk(q[0], q[1])
+        src.addRegionTicket(DEEP_TICKET, at, 2, at)   // dune_storms.js: gone by itself after a minute
+        if (src.getChunkNow(q[0], q[1]) == null) return ++waited > TSK.wait ? leave('the ground does not come') : s.scheduleInTicks(TSK.load, next)
+        waited = 0
+        chunks.shift()
         s.runCommandSilent(`execute in ${dim} run forceload add ${q[0] * 16} ${q[1] * 16}`)
         if (!landFree(level, q[0], q[1])) return leave('not wild')   // dune_landing.js
         return s.scheduleInTicks(TSK.load, next)
       }
+      if (!townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return leave('a colony is close')   // its chunk is there now
       let site = townLand(level, c)
       if (site.why) return leave(site.why)
       if (!vilOn(s) || !tskAlone(s, h, c)) return leave('somebody is close')

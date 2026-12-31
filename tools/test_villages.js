@@ -35,7 +35,7 @@ function boot(change) {
     return t
   }
   const on = { touch: [], tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [], loaded: [] }
-  const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0, cols: {}, ground: () => 64, sea: () => 0, looks: 0, notes: [], info: [], lived: () => false }
+  const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0, cols: {}, ground: () => 64, sea: () => 0, looks: 0, notes: [], info: [], made: {}, far: [], lived: () => false }
   const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0), getBoolean: k => !!d[k], putBoolean: (k, v) => { d[k] = v ? 1 : '' } } }
   const tags = list => { const set = new Set(list); return { contains: t => set.has(t) } }
   const entity = over => {
@@ -49,7 +49,7 @@ function boot(change) {
   // a world and who stands in it. built: { tag, x, z, r }, the structures the scripts look for by their tag
   const land = dim => {
     const here = () => w.entities.filter(e => (e.level || level) === l)
-    const l = { dimension: dim, getChunk() {}, getChunkSource: () => ({ getChunkNow: () => null, randomState: () => 'seed',
+    const l = { dimension: dim, getChunk() {}, getChunkSource: () => ({ addRegionTicket: (kind, at) => { const k = at.x + ',' + at.z; if (!(k in w.made)) w.made[k] = 2 }, getChunkNow: (x, z) => { const k = x + ',' + z; return !(k in w.made) || w.never || --w.made[k] > 0 ? null : { getAllReferences: () => ({ isEmpty: () => true, forEach() {} }) } }, randomState: () => 'seed',
       // the noise: a sea everywhere, unless a test says otherwise
       getGenerator: () => ({ getSeaLevel: () => 63, getBaseHeight: (x, z, kind) => { w.looks++; const top = w.noise ? w.noise(x, z) : 64; return kind == 'floor' && !w.noise ? top - 9 : top } }) }), registryAccess: () => null, hutAt: {}, setBlockAndUpdate(pos, b) { this.hutAt[[pos.x, pos.y, pos.z]] = { pos, setRotationMirror() {}, setPackName(n) { this.pack = n }, setBlueprintPath(f) { this.file = f } } }, getBlockEntity(pos) { return this.hutAt[[pos.x, pos.y, pos.z]] },
       getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }),
@@ -112,7 +112,7 @@ function boot(change) {
         } }) }
   }
   const none = { NONE: 'none' }, mc = {
-    'com.minecolonies.api.colony.IColonyManager': { getInstance: () => ({ getColonyByWorld: id => w.cols[id] || null, isFarEnoughFromColonies: () => !w.close, getColonyByPosFromWorld: () => Object.values(w.cols)[0] || null }) },
+    'com.minecolonies.api.colony.IColonyManager': { getInstance: () => ({ getColonyByWorld: id => w.cols[id] || null, getColonies: () => ({ forEach: f => (w.centres || []).forEach(q => f({ getCenter: () => ({ getX: () => q[0], getZ: () => q[1] }) })) }), isFarEnoughFromColonies: (l, at) => { w.far.push((at.x >> 4) + ',' + (at.z >> 4)); return !w.close }, getColonyByPosFromWorld: () => Object.values(w.cols)[0] || null }) },
     'com.minecolonies.api.colony.savedata.IServerColonySaveData': { getOrComputeSaveData: () => ({ createColony: (l, name, at) => { const id = 5 + Object.keys(w.cols).length; w.founded = (w.founded || 0) + 1; return (w.cols[id] = colony(id, name, at)) } }) },
     'com.ldtteam.structurize.storage.StructurePacks': { 'getBlueprint(java.lang.String,java.lang.String,boolean,net.minecraft.core.HolderLookup$Provider)': (pack, f) => (w.noPlan ? null : { getBlockState: () => f, getPrimaryBlockOffset: () => 0 }) },
     'com.ldtteam.structurize.api.RotationMirror': none, 'com.minecolonies.api.colony.permissions.Action': { BREAK_HUTS: 'BREAK_HUTS' }, 'com.minecolonies.core.util.ChunkDataHelper': { claimColonyChunks() {} },
@@ -125,7 +125,7 @@ function boot(change) {
   }
   const ctx = vm.createContext({
     Java: { loadClass: n => mc[n] || assert.fail('no class ' + n) }, BlockPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, duneHabiller: (c, h) => { c.dressed = h },
-    $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z) => !w.lived(x, z), playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key) => { w.where = at; return new Comp('dune.' + key, ['1', '2']) },
+    DEEP_TICKET: 'deep', $DeepChunk: function (x, z) { this.x = x; this.z = z }, $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z) => !w.lived(x, z), playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key) => { w.where = at; return new Comp('dune.' + key, ['1', '2']) },
     console: { log() {}, info: m => w.info.push(m), warn: m => { throw Error(m) }, error: m => { throw Error(m) } },
     Text: { translate: (k, a) => new Comp(k, a), of: t => new Comp(null, null, String(t)) },
     Item: { of: (id, n) => ({ id, count: n || 1, getDescriptionId: () => 'item.' + id.replace(':', '.') }) },
@@ -160,7 +160,7 @@ function boot(change) {
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
   on.commands.forEach(f => f({ commands: { literal: node, argument: n => Object.assign(node(n), { arg: true }) }, arguments: { INTEGER: { create: () => 0, getResult: c => c.number } }, register: n => { tree[n.name] = n } }))
-  const drain = () => { while (w.later.length) w.later.shift()() }
+  const drain = () => { let n = 0; while (w.later.length) { assert(++n < 1e5, 'it never ends'); w.later.shift()() } }
   const run = (p, line, op) => {
     const words = line.split(' ')
     let n = tree[words[0]], number = null
@@ -694,6 +694,8 @@ test('the ground of a town: dry, level, wild, away from players', b => {
   let t = wild(b); t.w.noise = null; none(t, 'in the sea'); assert.strictEqual(t.w.ran.length, 0, 'a chunk is made for the sea'); assert.strictEqual(seek(t).n, 5 * t.TSK.spots)
   t = wild(b); t.w.noise = x => 64 + Math.floor(x / 4); none(t, 'on a slope'); assert.strictEqual(t.w.ran.length, 0, 'a chunk is made for a slope')
   t = wild(b); t.w.close = true; none(t, 'near a colony')
+  // a colony whose centre is on the first spot: known from its centre, and no chunk is made for it
+  t = wild(b); const f = t.tskSpot(1, t.p.x, t.p.z); t.w.centres = [[f.x + 100, f.z + 24]]; t.tick(200); assert.strictEqual(cols(t).length, 1); assert(Math.hypot(t.v().x - f.x - 100, t.v().z - f.z - 24) > 200, 'a town in a colony'); assert(!(((f.x + 23) >> 4) + ',' + ((f.z + 24) >> 4) in t.w.made), 'a chunk is made beside a colony')
   t = wild(b); t.w.lived = () => true; none(t, 'where people live'); assert.strictEqual(t.w.ran.filter(c => /forceload add/.test(c)).length, 5, 'one chunk is enough to know')
   t = wild(b); t.w.ground = x => 64 + Math.floor(x / 4); none(t, 'where the real ground is steep')
   // a second player stands on the first spot
@@ -703,6 +705,13 @@ test('the ground of a town: dry, level, wild, away from players', b => {
   t = wild(b); t.w.lived = () => { const at = seek(t).at; if (at) Object.assign(t.p, { x: at.x + 32, z: at.z + 13 }); return false }; none(t, 'under the feet of a traveller')
   // the search ends some day
   t = wild(b); t.w.noise = null; const said = t.quiet(); t.s.persistentData.putString('vil_town_seek', JSON.stringify({ atreides: { n: t.TSK.tries - 1 } })); t.tick(200); assert.strictEqual(said.length, 1); t.w.looks = 0; t.tick(1000); assert.strictEqual(t.w.looks, 0, 'it looks for ever')
+})
+test('the server never waits for a chunk', b => {
+  // MineColonies and /forceload make the chunk they are asked about: only for one which came in the background
+  const t = wild(b), run = t.s.runCommandSilent, bad = []
+  t.s.runCommandSilent = c => { const m = /forceload add (-?\d+) (-?\d+)$/.exec(c); if (m && !(t.w.made[(m[1] >> 4) + ',' + (m[2] >> 4)] <= 0)) bad.push(c); return run(c) }
+  t.w.far.push = q => { if (!(t.w.made[q] <= 0)) bad.push('far ' + q) }
+  t.tick(200); assert.strictEqual(cols(t).length, 1); assert.deepEqual(bad, [], 'the server waits for a chunk')
 })
 test('the land is read little by little', b => {
   let t = wild(b)
@@ -716,6 +725,8 @@ test('a search cut short leaves no chunk forced, and goes on', b => {
   let t = wild(b); t.s.persistentData.putString('vil_town_seek', JSON.stringify({ atreides: { n: 4, at: { x: 800, y: 0, z: 800 } } }))
   t.on.loaded.forEach(f => f({ server: t.s })); assert(t.w.ran.some(c => /forceload remove 792 773 872 853$/.test(c)), 'chunks forced after a restart'); assert.strictEqual(seek(t).n, 4); assert(!seek(t).at)
   t.tick(200); assert.strictEqual(cols(t).length, 1, 'the search is stuck')
+  // the ground which never comes: given back, and the search goes on elsewhere
+  t = wild(b); t.w.never = true; t.tick(200); assert.strictEqual(cols(t).length, 0); assert.strictEqual(forced(t), 0); assert.strictEqual(seek(t).n, 1); assert(!seek(t).at); t.w.never = false; t.tick(200); assert.strictEqual(cols(t).length, 1, 'stuck behind a ground which did not come')
   // a founding which breaks: no half town, and another place later
   t = wild(b); t.w.broken = 4; const said = t.quiet(); t.tick(200); assert(said.length); assert.strictEqual(cols(t).length, 0); assert.strictEqual(forced(t), 0); assert(!seek(t).end); assert.deepEqual(t.w.notes, [])
   t.w.broken = null; t.tick(200); assert.strictEqual(cols(t).length, 1, 'one failure stops the search')
@@ -953,10 +964,14 @@ const defects = [
   [T, "tskSave(s, h, { end: 1 })   // once in a world", '// once in a world', 'a deleted town comes back'],
   [T, "if (townLoad(s)[h]) return tskSave", 'if (false) return tskSave', 'a search beside a town of before'],
   [T, "if (!men.length) return", '', 'a search for nobody'],
-  [T, "if (!tskAlone(s, h, c) || !townMgr", 'if (!townMgr', 'a town on the head of a player'],
+  [T, "if (!tskAlone(s, h, c) || !tskWild", 'if (!tskWild', 'a town on the head of a player'],
   [T, "|| !tskAlone(s, h, c)) return leave", ') return leave', 'a town under a traveller'],
   [T, "if (site.why) return next()", '', 'chunks made in the sea'],
-  [T, "|| !townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))", '', 'a town in a colony'],
+  [T, "|| !tskWild(level, c)) return next()", ') return next()', 'a town in a colony'],
+  [T, "|| !tskWild(level, c)) return next()", '|| !townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return next()', 'the server waits for MineColonies'],
+  [T, "if (!townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return leave('a colony is close')", '', 'a town in a colony after all'],
+  [T, "if (src.getChunkNow(q[0], q[1]) == null) return", 'if (false) return', 'the server waits for the chunks'],
+  [T, "++waited > TSK.wait ?", 'false ?', 'a ground waited for ever'],
   [T, "if (!landFree(level, q[0], q[1])) return leave('not wild')", '', 'a town on a village'],
   [T, "if (site.why) return leave(site.why)", '', 'the real ground is not looked at'],
   [T, 's.scheduleInTicks(1, next)', 'next()', 'the land read in one go'],
