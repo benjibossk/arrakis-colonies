@@ -24982,7 +24982,7 @@ hash = "2892ee453d68d6a33beb4f64b1382882a6fc2d65d4def4633f1ff2583545c6e9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_giedi.js"
-hash = "a393147d6f93ea1895a1c461fca606330c2b27ce70b800c520ee9e6573b2ca3e"
+hash = "5142c0dbefa18fa6328c28c4aa319617fad22a73ba8b38b6f80006fa6819f6eb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_giedi_engine.js"

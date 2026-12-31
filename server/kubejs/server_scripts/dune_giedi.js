@@ -97,11 +97,14 @@ function gdiRemove(st, D, test) {
   D.todo = D.todo.filter(t => !test([0, 0, 0, '', t[4], t[5]]))
 }
 function gdiClean(s, st) {
-  let left = GDI.build, wait = []
+  let left = GDI.build, wait = [], near = {}
   st.trash.sort((a, b) => b[2] - a[2])
   while (st.trash.length && left > 0) {
     let m = st.trash.shift()
-    if (!opsLoaded(s, { dim: m[0], x: m[1], z: m[3] })) { wait.push(m); if (wait.length > 200) break; continue }
+    // blocks far from everybody wait, however many: they must not hold back the ones a player can see
+    let chunk = m[0] + ' ' + (m[1] >> 4) + ' ' + (m[3] >> 4)
+    if (near[chunk] === undefined) near[chunk] = !!opsLoaded(s, { dim: m[0], x: m[1], z: m[3] })
+    if (!near[chunk]) { wait.push(m); continue }
     left--
     // "destroy" drops what a barrel holds: nothing a player put in it is lost
     if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} minecraft:air${m[4] == 'minecraft:barrel' ? ' destroy' : ''}`)
