@@ -25,7 +25,7 @@ t('biome.dune.polar_cap', 'Polar Cap|Calotte polaire|Polkappe|Casquete polar|Cal
 t('dune.res.factor.arrakis',
   'Arrakis does not give the same everywhere. Great deposits lie under the ground: iron under the Shield Wall, copper under the erg, redstone and lapis under the salt flats, zinc in the deep desert, coal under the polar cap. A Create miner can draw from them.|'
   "Arrakis ne donne pas la même chose partout. De grands gisements dorment sous le sol : le fer sous le Bouclier, le cuivre sous l'erg, la redstone et le lapis sous les plaines de sel, le zinc dans le désert profond, le charbon sous la calotte polaire. Une foreuse Create sait les exploiter.|"
-  'Arrakis gibt nicht überall dasselbe. Unter dem Boden liegen große Vorkommen: Eisen unter dem Schildwall, Kupfer unter dem Erg, Redstone und Lapis unter den Salzebenen, Zink in der tiefen Wüste, Kohle unter der Polkappe. Ein Create-Bergbauer kann sie abbauen.|'
+  'Arrakis gibt nicht überall dasselbe. Unter dem Boden liegen große Vorkommen: Eisen unter dem Schildwall, Kupfer unter dem Erg, Redstone und Lapis unter den Salzebenen, Zink in der tiefen Wüste, Kohle unter der Polkappe. Eine Create-Bohranlage kann sie abbauen.|'
   'Arrakis no da lo mismo en todas partes. Bajo tierra duermen grandes yacimientos: hierro bajo la Muralla Escudo, cobre bajo el erg, redstone y lapislázuli bajo las salinas, zinc en el desierto profundo, carbón bajo el casquete polar. Una perforadora de Create puede explotarlos.|'
   "Arrakis non dà ovunque le stesse cose. Sottoterra giacciono grandi depositi: ferro sotto il Muro Scudo, rame sotto l'erg, redstone e lapislazzuli sotto le distese di sale, zinco nel deserto profondo, carbone sotto la calotta polare. Una trivella di Create può sfruttarli.|"
   'Arrakis não dá o mesmo em toda parte. Sob o solo há grandes jazidas: ferro sob a Muralha Escudo, cobre sob o erg, redstone e lápis-lazúli sob as salinas, zinco no deserto profundo, carvão sob a calota polar. Uma perfuratriz do Create pode explorá-las.|'
@@ -34,6 +34,18 @@ t('dune.res.factor.arrakis',
   'アラキスはどこでも同じものをくれるわけではない。地下には大きな鉱床が眠っている。遮蔽壁の下には鉄、エルグの下には銅、塩原の下にはレッドストーンとラピスラズリ、深砂漠には亜鉛、極冠の下には石炭。Createの採掘機なら掘り出せる。|'
   '아라키스는 어디서나 같은 것을 주지 않는다. 땅속에는 큰 광상이 잠들어 있다. 방벽산맥 아래에는 철, 에르그 아래에는 구리, 소금 평원 아래에는 레드스톤과 청금석, 깊은 사막에는 아연, 극관 아래에는 석탄. Create 채굴기로 캐낼 수 있다.|'
   '厄拉科斯并非处处出产相同。地下沉睡着大型矿床：屏蔽场城墙下是铁，沙海下是铜，盐沼下是红石和青金石，深漠里是锌，极冠下是煤。用机械动力的采矿机就能开采。')
+t('dune.res.factor.how',
+  "A Deposit Scanner leads to them; dig where it points down. Your guide tells how, under Goods of each land.|"
+  "Un détecteur de gisements y mène ; creusez là où il pointe vers le bas. Votre guide l'explique, à la page des biens de chaque terre.|"
+  "Ein Vorkommensucher führt hin; grabt, wo er nach unten zeigt. Euer Handbuch erklärt es bei den Gütern jedes Landes.|"
+  "Un detector de yacimientos lleva hasta ellos; cava donde señale hacia abajo. Tu guía lo explica, en los bienes de cada tierra.|"
+  "Un rilevatore di depositi vi porta; scava dove punta in basso. La tua guida lo spiega, tra i beni di ogni terra.|"
+  "Um detector de jazidas leva até elas; cave onde ele apontar para baixo. O seu guia explica, nos bens de cada terra.|"
+  "Prowadzi do nich wykrywacz złóż; kop tam, gdzie wskaże w dół. Twój przewodnik wyjaśnia to przy dobrach każdej krainy.|"
+  "К ним ведёт сканер месторождений; копайте там, где он укажет вниз. В путеводителе об этом сказано на странице о дарах каждой земли.|"
+  "鉱床探知機がそこへ導く。下を指した所を掘るといい。詳しくは手引きの、各地の産物の頁にある。|"
+  "광상 탐지기가 그곳으로 이끈다. 아래를 가리키는 곳을 파라. 안내서의 각 땅의 산물 쪽에 설명이 있다.|"
+  "矿藏扫描仪会带你找到它们；在它指向下方的地方挖掘。指南中介绍各地物产的一页有说明。")
 t('dune.res.factor.worlds',
   'And some things come from one world only: diamonds from Giedi Prime, gold in quantity from Kaitain, crystals from Wallach IX, shigawire from Salusa Secundus, rice and wine from Caladan.|'
   'Et certaines choses ne viennent que d\'un monde : les diamants de Giedi Prime, l\'or en quantité de Kaitain, les cristaux de Wallach IX, le shigavrille de Salusa Secundus, le riz et le vin de Caladan.|'
@@ -73,17 +85,29 @@ t('page2',
   '세계마다 고유한 산물이 있다.$(br2)칼라단: $(l)쌀, 포도주, 과일, 생선$()$(br)지에디 프라임: $(l)다이아몬드$()$(br)살루사 세쿤두스: $(l)시가와이어$()$(br)카이테인: $(l)금$()$(br)월락 IX: $(l)자수정$()$(br2)아직 아무도 가 보지 않은 땅에만 있다.|'
   '每个世界各有特产：$(br2)卡拉丹：$(l)稻米、葡萄酒、水果、鱼$()$(br)杰第主星：$(l)钻石$()$(br)萨鲁撒·塞康达斯：$(l)志贺藤丝$()$(br)凯坦：$(l)黄金$()$(br)瓦拉赫九号：$(l)紫水晶$()$(br2)只有从未踏足的土地才有这些。')
 t('page3',
-  'A $(l)Deposit Scanner$() points to the nearest deposit. Dig down to it, set a $(l)Miner Bearing$() just above with a $(l)Mine Head$() directly under it, and give it rotation: it never runs dry.$(br2)The bearing asks for an amethyst shard: mix two quartz and spice in a heated basin.|'
-  "Le $(l)Deposit Scanner$() indique le gisement le plus proche. Creusez jusqu'à lui, posez un $(l)Miner Bearing$() juste au-dessus avec une $(l)Mine Head$() collée dessous, et faites-le tourner : il ne s'épuise pas.$(br2)Le Miner Bearing demande un éclat d'améthyste : deux quartz et de l'épice dans un bassin chauffé.|"
-  'Der $(l)Deposit Scanner$() zeigt zum nächsten Vorkommen. Grabt euch hinab, setzt knapp darüber ein $(l)Miner Bearing$() mit einem $(l)Mine Head$() direkt darunter und dreht es: Es versiegt nicht.$(br2)Das Lager braucht eine Amethystscherbe: zwei Quarz und Gewürz in einem beheizten Becken mischen.|'
-  'El $(l)Deposit Scanner$() señala el yacimiento más cercano. Cava hasta él, coloca justo encima un $(l)Miner Bearing$() con una $(l)Mine Head$() debajo y hazlo girar: no se agota.$(br2)El Miner Bearing pide un fragmento de amatista: mezcla dos cuarzos y especia en una cuenca caliente.|'
-  'Il $(l)Deposit Scanner$() indica il deposito più vicino. Scava fino a raggiungerlo, metti appena sopra un $(l)Miner Bearing$() con una $(l)Mine Head$() sotto e fallo girare: non si esaurisce.$(br2)Il Miner Bearing richiede un frammento di ametista: mescola due quarzi e spezia in un bacile riscaldato.|'
-  'O $(l)Deposit Scanner$() aponta para a jazida mais próxima. Cave até ela, coloque logo acima um $(l)Miner Bearing$() com uma $(l)Mine Head$() por baixo e faça-o girar: não se esgota.$(br2)O Miner Bearing pede um fragmento de ametista: misture dois quartzos e especiaria numa bacia aquecida.|'
-  '$(l)Deposit Scanner$() wskazuje najbliższe złoże. Dokop się do niego, ustaw tuż nad nim $(l)Miner Bearing$() z $(l)Mine Head$() pod spodem i wpraw go w obroty: nie wyczerpie się.$(br2)Miner Bearing wymaga odłamka ametystu: zmieszaj dwa kwarce i przyprawę w ogrzewanej misie.|'
-  '$(l)Сканер месторождений$() указывает на ближайшее месторождение. Прокопайтесь к нему, поставьте чуть выше $(l)Шахтёрный механизм$(), прямо под ним $(l)Шахтёрный бур$() и дайте вращение: оно не иссякнет.$(br2)Механизму нужен осколок аметиста: смешайте два кварца и пряность в нагретой чаше.|'
-  '$(l)Deposit Scanner$()は一番近い鉱床を指す。そこまで掘り下げ、すぐ上に$(l)Miner Bearing$()、その真下に$(l)Mine Head$()を置いて回せば、尽きることなく掘れる。$(br2)Miner Bearingにはアメジストの欠片が要る。加熱した鉢でクォーツ2つとスパイスを混ぜて作る。|'
-  '$(l)Deposit Scanner$()는 가장 가까운 광상을 가리킨다. 거기까지 파 내려가 바로 위에 $(l)Miner Bearing$()을, 그 바로 아래에 $(l)Mine Head$()를 놓고 돌리면 마르지 않는다.$(br2)Miner Bearing에는 자수정 조각이 필요하다. 가열한 대야에 석영 두 개와 스파이스를 섞어 만든다.|'
-  '$(l)矿藏扫描仪$()指向最近的矿床。向下挖到它，在正上方放置$(l)开采轴承$()，紧贴其下装上$(l)采矿钻头$()并让它转动：矿床永不枯竭。$(br2)开采轴承需要紫水晶碎片：在加热的工作盆里用两份石英和香料混合即可。')
+  "Choose an ore on the $(l)Deposit Scanner$() (sneak and scroll), then right-click. Turn until both of its aerials light up: the deposit is straight ahead. The faster it beeps, the closer you are.$(br2)When its dial rolls down, the deposit is under your feet. Dig until it chimes: found. The next search leads to another one.|"
+  "Choisissez un minerai sur le $(l)Détecteur de gisements$() (accroupi, à la molette), puis clic droit. Tournez jusqu'à ce que ses deux antennes s'allument : le gisement est droit devant. Plus il sonne vite, plus vous êtes près.$(br2)Quand son cadran roule vers le bas, il est sous vos pieds. Creusez jusqu'au tintement : trouvé. La recherche suivante mène à un autre.|"
+  "Wählt am $(l)Vorkommensucher$() ein Erz (schleichen und scrollen), dann Rechtsklick. Dreht euch, bis beide Antennen leuchten: Das Vorkommen liegt geradeaus. Je schneller er piept, desto näher seid ihr.$(br2)Rollt die Anzeige nach unten, liegt es unter euren Füßen. Grabt, bis es läutet: gefunden. Die nächste Suche führt zu einem anderen.|"
+  "Elige un mineral en el $(l)Detector de yacimientos$() (agachado, con la rueda) y haz clic derecho. Gira hasta que se enciendan sus dos antenas: el yacimiento está justo delante. Cuanto más rápido suena, más cerca estás.$(br2)Cuando el dial gira hacia abajo, está bajo tus pies. Cava hasta oír el tintineo: encontrado. La siguiente búsqueda lleva a otro.|"
+  "Scegli un minerale sul $(l)Rilevatore di depositi$() (accovacciato, con la rotellina), poi clic destro. Girati finché entrambe le antenne si accendono: il deposito è dritto davanti. Più suona in fretta, più sei vicino.$(br2)Quando il quadrante scorre in basso, è sotto i tuoi piedi. Scava fino al rintocco: trovato. La ricerca seguente porta a un altro.|"
+  "Escolha um minério no $(l)Detector de jazidas$() (agachado, com a roda) e clique com o botão direito. Vire até as duas antenas acenderem: a jazida está bem à frente. Quanto mais rápido ele apita, mais perto você está.$(br2)Quando o mostrador gira para baixo, ela está sob seus pés. Cave até ouvir o tinido: encontrada. A próxima busca leva a outra.|"
+  "Wybierz rudę na $(l)Wykrywaczu złóż$() (skradaj się i przewijaj), potem kliknij prawym przyciskiem. Obracaj się, aż zaświecą się obie anteny: złoże jest na wprost. Im szybciej pika, tym jesteś bliżej.$(br2)Gdy tarcza przewija się w dół, złoże jest pod stopami. Kop, aż zadźwięczy: znalezione. Następne szukanie prowadzi do innego.|"
+  "Выберите руду на $(l)Сканере месторождений$() (крадясь, колесом мыши), затем правый клик. Поворачивайтесь, пока не загорятся обе антенны: месторождение прямо впереди. Чем чаще сигнал, тем оно ближе.$(br2)Если шкала крутится вниз, оно под ногами. Копайте до звона: найдено. Следующий поиск ведёт к другому.|"
+  "$(l)鉱床探知機$()で鉱石を選び（スニークしながらホイール）、右クリックする。両方のアンテナが光る向きを探せば、鉱床はまっすぐ前にある。音が速いほど近い。$(br2)目盛りが下へ回れば、鉱床は足の下だ。音が鳴り響くまで掘れば発見となり、次の探索は別の鉱床へ導く。|"
+  "$(l)광상 탐지기$()에서 광석을 고르고(웅크린 채 휠) 우클릭한다. 두 안테나가 모두 켜질 때까지 몸을 돌리면 광상은 바로 앞쪽에 있다. 소리가 빠를수록 가깝다.$(br2)눈금이 아래로 돌면 광상은 발밑에 있다. 종소리가 날 때까지 파면 발견된 것이다. 다음 탐색은 다른 광상으로 이끈다.|"
+  "在$(l)矿藏扫描仪$()上选择矿石（潜行并滚动滚轮），然后右键。转动身体，直到两根天线都亮起：矿藏就在正前方。响得越快，离得越近。$(br2)当刻度向下滚动时，矿藏就在脚下。一直挖到响起铃声：找到了。下一次搜索会指向另一处。")
+t('page4',
+  "Above the deposit, set a $(l)Miner Bearing$() with a $(l)Mine Head$() directly under it, and give it rotation. It reaches $(l)24 blocks$() down, through sand and rock, and never runs dry. The faster it turns, the more it gives.$(br2)The bearing asks for an amethyst shard: mix two quartz and spice in a heated basin.|"
+  "Au-dessus du gisement, posez un $(l)Roulement de foreuse$() avec une $(l)Tête de forage$() collée dessous, et faites-le tourner. Il atteint $(l)24 blocs$() de profondeur, à travers sable et roche, et ne s'épuise pas. Plus il tourne vite, plus il donne.$(br2)Il demande un éclat d'améthyste : deux quartz et de l'épice dans un bassin chauffé.|"
+  "Setzt über dem Vorkommen ein $(l)Bohranlagenlager$() mit einem $(l)Bohrkopf$() direkt darunter und dreht es. Es reicht $(l)24 Blöcke$() tief, durch Sand und Fels, und versiegt nicht. Je schneller es dreht, desto mehr gibt es.$(br2)Das Lager braucht eine Amethystscherbe: zwei Quarz und Gewürz in einem beheizten Becken mischen.|"
+  "Encima del yacimiento, coloca un $(l)Rodamiento de perforadora$() con un $(l)Cabezal de perforación$() justo debajo y hazlo girar. Llega a $(l)24 bloques$() de profundidad, a través de arena y roca, y no se agota. Cuanto más rápido gira, más da.$(br2)Pide un fragmento de amatista: mezcla dos cuarzos y especia en una cuenca caliente.|"
+  "Sopra il deposito metti un $(l)Supporto della trivella$() con una $(l)Testa di trivellazione$() subito sotto e fallo girare. Arriva a $(l)24 blocchi$() di profondità, attraverso sabbia e roccia, e non si esaurisce. Più gira in fretta, più rende.$(br2)Richiede un frammento di ametista: mescola due quarzi e spezia in un bacile riscaldato.|"
+  "Acima da jazida, coloque um $(l)Rolamento de perfuratriz$() com uma $(l)Cabeça de perfuração$() logo abaixo e faça-o girar. Ele alcança $(l)24 blocos$() de profundidade, através de areia e rocha, e não se esgota. Quanto mais rápido gira, mais rende.$(br2)Ele pede um fragmento de ametista: misture dois quartzos e especiaria em uma bacia aquecida.|"
+  "Nad złożem ustaw $(l)Łożysko wiertnicy$() z $(l)Głowicą wiertniczą$() tuż pod nim i wpraw je w ruch. Sięga $(l)24 bloki$() w głąb, przez piasek i skałę, i nigdy nie wysycha. Im szybciej się kręci, tym więcej daje.$(br2)Wymaga odłamka ametystu: zmieszaj dwa kwarce i przyprawę w podgrzanej misie.|"
+  "Над месторождением поставьте $(l)Шахтёрный механизм$() и $(l)Шахтёрный бур$() прямо под ним, затем дайте вращение. Он достаёт на $(l)24 блока$() вниз сквозь песок и камень и не иссякает. Чем быстрее вращение, тем больше добыча.$(br2)Для механизма нужен осколок аметиста: смешайте два кварца и пряность в нагретой чаше.|"
+  "鉱床の上に$(l)採掘ベアリング$()を置き、その真下に$(l)採掘ヘッド$()を付けて回す。砂も岩も越えて$(l)24ブロック$()下まで届き、尽きることがない。速く回すほど多く採れる。$(br2)ベアリングにはアメジストの欠片が要る。加熱した鉢でクォーツ2つとスパイスを混ぜて作る。|"
+  "광상 위에 $(l)채굴 베어링$()을 놓고 바로 아래에 $(l)채굴 헤드$()를 붙여 돌린다. 모래와 바위를 지나 $(l)24블록$() 아래까지 닿으며 마르지 않는다. 빨리 돌수록 더 많이 나온다.$(br2)베어링에는 자수정 조각이 필요하다. 가열한 대야에 석영 두 개와 스파이스를 섞어 만든다.|"
+  "在矿藏上方放置$(l)开采轴承$()，正下方装上$(l)采矿钻头$()，再提供旋转动力。它能穿过沙子和岩石，向下达到$(l)24格$()，而且永不枯竭。转得越快，产量越高。$(br2)轴承需要紫水晶碎片：在加热的工作盆中混合两份石英和香料。")
 
 for i, lang in enumerate(LANGS):
     path = os.path.join(ASSETS, 'lang', lang + '.json')
@@ -101,7 +125,7 @@ for i, lang in enumerate(LANGS):
         with open(path, 'w', encoding='utf-8', newline='') as f:
             f.write(end[:-1].rstrip() + add + '\n}' + text[len(end):])
     entry = {'name': T['name'][i], 'icon': 'minecraft:raw_iron', 'category': 'dune:survie', 'sortnum': 7,
-             'pages': [{'type': 'patchouli:text', 'text': T[p][i]} for p in ('page1', 'page2', 'page3')]}
+             'pages': [{'type': 'patchouli:text', 'text': T[p][i]} for p in ('page1', 'page2', 'page3', 'page4')]}
     folder = os.path.join(ASSETS, 'patchouli_books', 'guide', lang, 'entries')
     with open(os.path.join(folder, 'ressources.json'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(json.dumps(entry, ensure_ascii=False, indent=1) + '\n')

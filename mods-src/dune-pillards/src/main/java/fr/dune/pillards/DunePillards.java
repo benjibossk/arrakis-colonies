@@ -33,7 +33,6 @@ public class DunePillards {
         var jeu = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
         jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre.class, PnjRenderer::avant);
         jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Post.class, PnjRenderer::apres);
-        jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre.class, fr.dune.pillards.caravanes.BetesClient::avant);
         jeu.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre ev) -> TenueJoueur.avant(ev));
         jeu.addListener((net.neoforged.neoforge.client.event.RenderArmEvent ev) -> TenueJoueur.main(ev));
         jeu.addListener(Tirs::apparition);

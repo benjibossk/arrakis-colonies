@@ -14,7 +14,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Il $(l)Deposit Scanner$() indica il deposito più vicino. Scava fino a raggiungerlo, metti appena sopra un $(l)Miner Bearing$() con una $(l)Mine Head$() sotto e fallo girare: non si esaurisce.$(br2)Il Miner Bearing richiede un frammento di ametista: mescola due quarzi e spezia in un bacile riscaldato."
+   "text": "Scegli un minerale sul $(l)Rilevatore di depositi$() (accovacciato, con la rotellina), poi clic destro. Girati finché entrambe le antenne si accendono: il deposito è dritto davanti. Più suona in fretta, più sei vicino.$(br2)Quando il quadrante scorre in basso, è sotto i tuoi piedi. Scava fino al rintocco: trovato. La ricerca seguente porta a un altro."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Sopra il deposito metti un $(l)Supporto della trivella$() con una $(l)Testa di trivellazione$() subito sotto e fallo girare. Arriva a $(l)24 blocchi$() di profondità, attraverso sabbia e roccia, e non si esaurisce. Più gira in fretta, più rende.$(br2)Richiede un frammento di ametista: mescola due quarzi e spezia in un bacile riscaldato."
   }
  ]
 }

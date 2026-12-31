@@ -1,0 +1,13 @@
+{
+  "block.create_rns.coal_deposit_block": "Месторождение угля",
+  "create_rns.structure.deposit_coal": "Месторождение угля",
+  "block.create_rns.lapis_deposit_block": "Месторождение лазурита",
+  "create_rns.structure.deposit_lapis": "Месторождение лазурита",
+  "block.create_rns.osmium_deposit_block": "Месторождение осмия",
+  "create_rns.structure.deposit_osmium": "Месторождение осмия",
+  "block.create_rns.platinum_deposit_block": "Месторождение платины",
+  "create_rns.structure.deposit_platinum": "Месторождение платины",
+  "block.create_rns.wolframite_deposit_block": "Месторождение вольфрамита",
+  "create_rns.structure.deposit_nether_wolframite": "Месторождение вольфрамита",
+  "subtitle.create_rns.mining_large_head_accent": "Большой шахтёрный бур бурит"
+}

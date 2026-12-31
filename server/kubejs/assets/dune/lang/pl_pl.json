@@ -14768,5 +14768,6 @@
   "dune.lvb.v_trust": "Nie ufamy wam na tyle, by posłać naszych na śmierć u waszego boku.",
   "dune.lvb.v_rest": "Nasza kompania dopiero co walczyła: odpoczywa jeszcze dni wojny: %s.",
   "dune.lvb.on": "Zew chorągwi jest otwarty.",
-  "dune.lvb.off": "Zew chorągwi jest zamknięty."
+  "dune.lvb.off": "Zew chorągwi jest zamknięty.",
+  "dune.res.factor.how": "Prowadzi do nich wykrywacz złóż; kop tam, gdzie wskaże w dół. Twój przewodnik wyjaśnia to przy dobrach każdej krainy."
 }

@@ -1,0 +1,13 @@
+{
+  "block.create_rns.coal_deposit_block": "煤矿矿藏",
+  "create_rns.structure.deposit_coal": "煤矿矿藏",
+  "block.create_rns.lapis_deposit_block": "青金石矿藏",
+  "create_rns.structure.deposit_lapis": "青金石矿藏",
+  "block.create_rns.osmium_deposit_block": "锇矿矿藏",
+  "create_rns.structure.deposit_osmium": "锇矿矿藏",
+  "block.create_rns.platinum_deposit_block": "铂矿矿藏",
+  "create_rns.structure.deposit_platinum": "铂矿矿藏",
+  "block.create_rns.wolframite_deposit_block": "黑钨矿矿藏",
+  "create_rns.structure.deposit_nether_wolframite": "黑钨矿矿藏",
+  "subtitle.create_rns.mining_large_head_accent": "大型采矿钻头:开采"
+}

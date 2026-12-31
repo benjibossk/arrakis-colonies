@@ -1,7 +1,7 @@
 // What each land gives (docs/BALANCE.md, "Resources by land"): the veins are data
 // (worldgen/placed_feature/ores, biome_modifier/dune_ores_*); here the CHOAM factor tells it, and the one use of
 // the crystals of Wallach IX. Test: tools/test_resources.js.
-const RES_LINES = ['dune.res.factor.arrakis', 'dune.res.factor.worlds']
+const RES_LINES = ['dune.res.factor.arrakis', 'dune.res.factor.how', 'dune.res.factor.worlds']
 
 // once a day of the world, at the first word with a factor; the event is left to the trading screen
 ItemEvents.entityInteracted(e => {

@@ -1,9 +1,0 @@
-{
-  "companion_item": "minecraft:command_block",
-  "companion_item_count": 1,
-  "effect_type": "weather",
-  "target": "clear",
-  "radius": -1,
-  "coin_cost": 1,
-  "coin_type": "mctradepost:mctp_coin"
-}

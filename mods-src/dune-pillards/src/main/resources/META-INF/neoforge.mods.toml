@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
 
 [[mods]]
 modId = "dune_pillards"
-version = "1.1.1"
+version = "1.0.10"
 authors = "Arrakis Colonies team"
 credits = "Arrakis Colonies contributors. Unofficial fan project; Dune names belong to their owners."
 displayURL = "https://github.com/benjibossk/arrakis-colonies"
@@ -15,9 +15,6 @@ displayTest = "IGNORE_ALL_VERSION"
 
 [[mixins]]
 config = "dune_pillards.mixins.json"
-
-[[mixins]]
-config = "dune_pillards_caravans.mixins.json"
 
 [[dependencies.dune_pillards]]
 modId = "neoforge"
@@ -38,25 +35,4 @@ modId = "curios"
 type = "required"
 versionRange = "[9.0,)"
 ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies.dune_pillards]]
-modId = "chroniclecaravans"
-type = "optional"
-versionRange = "[2.1.0,2.1.1)"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies.dune_pillards]]
-modId = "mctradepost"
-type = "optional"
-versionRange = "[1.0,)"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies.dune_pillards]]
-modId = "dune_creatures"
-type = "optional"
-versionRange = "[1.0,)"
-ordering = "NONE"
 side = "BOTH"

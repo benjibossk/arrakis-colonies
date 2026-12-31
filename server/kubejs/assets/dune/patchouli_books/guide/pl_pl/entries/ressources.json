@@ -14,7 +14,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(l)Deposit Scanner$() wskazuje najbliższe złoże. Dokop się do niego, ustaw tuż nad nim $(l)Miner Bearing$() z $(l)Mine Head$() pod spodem i wpraw go w obroty: nie wyczerpie się.$(br2)Miner Bearing wymaga odłamka ametystu: zmieszaj dwa kwarce i przyprawę w ogrzewanej misie."
+   "text": "Wybierz rudę na $(l)Wykrywaczu złóż$() (skradaj się i przewijaj), potem kliknij prawym przyciskiem. Obracaj się, aż zaświecą się obie anteny: złoże jest na wprost. Im szybciej pika, tym jesteś bliżej.$(br2)Gdy tarcza przewija się w dół, złoże jest pod stopami. Kop, aż zadźwięczy: znalezione. Następne szukanie prowadzi do innego."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Nad złożem ustaw $(l)Łożysko wiertnicy$() z $(l)Głowicą wiertniczą$() tuż pod nim i wpraw je w ruch. Sięga $(l)24 bloki$() w głąb, przez piasek i skałę, i nigdy nie wysycha. Im szybciej się kręci, tym więcej daje.$(br2)Wymaga odłamka ametystu: zmieszaj dwa kwarce i przyprawę w podgrzanej misie."
   }
  ]
 }

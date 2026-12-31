@@ -115,14 +115,24 @@ function check(defect) {
   // told in the game, in the 11 languages
   LANGS.forEach(l => {
     const lang = json(path.join(ROOT, `assets/dune/lang/${l}.json`))
-    ;['dune.res.factor.arrakis', 'dune.res.factor.worlds', ...ARRAKIS.map(b => 'biome.dune.' + b)].forEach(k => assert(lang[k], `${l}: ${k}`))
+    ;['dune.res.factor.arrakis', 'dune.res.factor.how', 'dune.res.factor.worlds', ...ARRAKIS.map(b => 'biome.dune.' + b)].forEach(k => assert(lang[k], `${l}: ${k}`))
     const page = json(path.join(ROOT, `assets/dune/patchouli_books/guide/${l}/entries/ressources.json`))
-    assert.strictEqual(page.pages.length, 3, `${l}: pages of the guide`)
+    assert.strictEqual(page.pages.length, 4, `${l}: pages of the guide`)
   })
   return files
 }
 
 check()
+
+// the drill reaches the deposits the scanner finds (an erg covers them with 6 to 7 blocks, Kaitain with 17)
+;['server', 'pack'].forEach(d => {
+  const depth = /^miningDepth = (\d+)/m.exec(fs.readFileSync(path.join(__dirname, `../${d}/config/create_rns-server.toml`), 'utf8'))
+  assert(depth && Number(depth[1]) >= 24, `${d}: miningDepth`)
+})
+// the mod speaks the 11 languages: English, Russian and Chinese are its own, ours complete them
+const names = LANGS.filter(l => l !== 'en_us').map(l => [l, Object.keys(json(path.join(ROOT, `assets/create_rns/lang/${l}.json`)))])
+const full = names.find(n => n[0] === 'fr_fr')[1]
+names.forEach(([l, keys]) => assert.strictEqual(keys.length, /^(ru|zh)_/.test(l) ? 11 : full.length, `create_rns ${l}`))
 
 // the templates are in the jar of the mod
 const jar = [process.env.RNS_JAR, path.join(__dirname, '../server/mods/create_rns-1.3.1-1.21.1-6.jar'), 'D:/Dev/tmp/mods_commerce/jars/create_rns-1.3.1-1.21.1-6.jar'].find(f => f && fs.existsSync(f))

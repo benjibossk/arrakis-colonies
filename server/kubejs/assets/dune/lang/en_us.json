@@ -14768,5 +14768,6 @@
   "dune.lvb.v_trust": "We do not trust you enough to send our own to die beside you.",
   "dune.lvb.v_rest": "Our company has just fought: it rests for %s more war days.",
   "dune.lvb.on": "The call of the banners is open.",
-  "dune.lvb.off": "The call of the banners is closed."
+  "dune.lvb.off": "The call of the banners is closed.",
+  "dune.res.factor.how": "A Deposit Scanner leads to them; dig where it points down. Your guide tells how, under Goods of each land."
 }
