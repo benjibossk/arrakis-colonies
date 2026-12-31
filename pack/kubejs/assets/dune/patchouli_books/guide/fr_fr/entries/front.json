@@ -1,0 +1,18 @@
+{
+ "name": "Le front",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Quand une Maison prépare une attaque, elle ouvre un $(l)dépôt de guerre$() pour $(l)4$() jours. Cliquez sur son tonneau pour voir le plan.$(br2)Remplissez-le de pain, d'eau, de poudre et de tôles de fer, et tenez chaque poste : votre Maison, ou des mercenaires à $(l)24 solaris$() l'escouade.$(br2)Puis attaquez : $(l)3$() vagues et un capitaine vous attendent."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Colis pour le front$()$(br2)Des colis Create à l'adresse $(l)front$() amènent deux relèves dans la bataille : les vivres, puis les armes. Le dépôt dit ce qui manque.$(br2)À la main, par train ou tapis dans le tonneau, ou jetés à côté depuis les airs.$(br2)À pied, une embuscade peut attendre entre $(l)60$() et $(l)170$() blocs du dépôt."
+  }
+ ]
+}

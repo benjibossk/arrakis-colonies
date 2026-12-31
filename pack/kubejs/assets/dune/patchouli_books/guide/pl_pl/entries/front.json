@@ -1,0 +1,18 @@
+{
+ "name": "Front",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Gdy Ród szykuje atak, otwiera $(l)skład wojenny$() na $(l)4$() dni. Kliknij beczkę, aby zobaczyć plan.$(br2)Napełnij go chlebem, wodą, prochem i blachami żelaznymi i obsadź każdy posterunek: twój Ród albo najemnicy za $(l)24 solari$() za oddział.$(br2)Potem atakuj: czekają $(l)3$() fale i kapitan."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Paczki na front$()$(br2)Paczki z Create z adresem $(l)front$() sprowadzają do bitwy dwie zmiany: najpierw racje, potem broń. Skład mówi, czego brakuje.$(br2)Ręcznie, pociągiem lub taśmą do beczki albo zrzucone obok z powietrza.$(br2)Pieszo możesz trafić na zasadzkę od $(l)60$() do $(l)170$() bloków od składu."
+  }
+ ]
+}

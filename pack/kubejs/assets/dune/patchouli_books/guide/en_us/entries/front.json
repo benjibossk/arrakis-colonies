@@ -1,0 +1,18 @@
+{
+ "name": "The front",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "When a House prepares an attack, it opens a $(l)war depot$() for $(l)4$() days. Click its barrel to see the plan.$(br2)Fill the depot with bread, water, gunpowder and iron sheets, and man every post: your House, or mercenaries for $(l)24 solari$() a squad.$(br2)Then attack: $(l)3$() waves and a captain await you."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Parcels for the front$()$(br2)Goods in Create parcels, address $(l)front$(), bring two relief waves into the battle: rations, then arms. The depot tells what is missing.$(br2)By hand, by train or belt into the barrel, or dropped beside it from the air.$(br2)On foot, an ambush may wait $(l)60$() to $(l)170$() blocks from the depot."
+  }
+ ]
+}
