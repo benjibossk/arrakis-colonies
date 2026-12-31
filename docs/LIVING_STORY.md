@@ -1400,6 +1400,25 @@ Low: 3 games of each still feel new, with half the preparation. Probable: 5 game
 
 These hours are not measured. The test: time one game of each aim, then ask after the third front of the evening whether it was still new.
 
+### 9.13 The posts and the intrigue cards
+
+Before the battle of an operation the friends share four posts, from the counsellor or the plan of the depot. A finished task gives one card, known to its owner only, played in the battle from the command baton.
+
+| Post | Task | Cards |
+| --- | --- | --- |
+| Supply | 16 loaves and 4 bottles of pure water, brought to the depot | Rest (health given back), Courage (harder to hurt) |
+| Scouts | 20 seconds on foot near the enemy camp, then back to the depot | Seen (enemies glow, our men hit harder), Lost (enemies slowed) |
+| Sabotage | A charge laid near the camp in 8 seconds | Powder (enemies cannot shoot), Mines (some enemies hurt) |
+| Talks | One word to the envoy: gold, honour or threat. He listens to one only | Bought (some enemies go home, never a captain), Doubt (enemies hit less hard) |
+
+- One or two players hold two posts each, more players one each. One more place at each post for every four players.
+- An officer holds the posts nobody finished: a weak card, which everybody may play.
+- 20 seconds between two cards of the team. A battle started again gives the cards back. Another operation empties the hands.
+- The cards touch soldiers only, never a block. They are not in the great battle.
+- The rules are in `dune_intrigue_engine.js`, the game in `dune_intrigue.js`, the test in `tools/test_intrigue.js`. The secret hand comes from the board game Dune: Imperium; the cards and their numbers are the pack's own.
+
+Operators: `/dune_intrigue on`, `off`, `state`, `reset`, `give <post>`.
+
 ## 10. Risks
 
 | Risk | Answer |

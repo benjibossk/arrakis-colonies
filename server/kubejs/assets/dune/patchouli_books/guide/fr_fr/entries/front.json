@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "rakis",
    "text": "$(l)Rakis : le dernier combat$()$(br2)Si Rakis a été perdue dans votre histoire, votre conseiller peut appeler une dernière grande bataille, de $(l)22$() minutes.$(br2)Rakis tombe quoi que vous fassiez. Ravitaillez les postes pour que les familles des $(l)3$() quartiers arrivent, tirez un ver jusqu'à son vaisseau, et tenez les terrains jusqu'au départ. Plus vous sauvez, mieux c'est payé."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "intrigue",
+   "text": "$(l)Les postes et les cartes$()$(br2)Avant une bataille, partagez-vous quatre postes : ravitaillement, éclaireurs, sabotage, négociation. Seul ou à deux, vous en tenez deux chacun.$(br2)Une tâche finie donne une carte secrète. L'envoyé n'écoute qu'un seul mot : lisez ce qu'il dit.$(br2)Jouez vos cartes au combat avec le bâton, à $(l)20$() secondes d'écart pour l'équipe. Un officier tient un poste vide : carte faible, pour tous."
   }
  ]
 }

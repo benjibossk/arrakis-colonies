@@ -114,7 +114,7 @@ function wgSecond(s, st, mine, foes) {
   // hidden players: the smoke only covers their approach (sixHaze in dune_sixfronts.js)
   if (on('smoke') && bat.wave > 0) {
     let hides = !!run && !run.x.lanes, blind = hides ? quiet : t <= wgFx(f, 'smoke', 'blind'), c = wgFrom(s, run), x = Math.floor(c.x), z = Math.floor(c.z)
-    if (!hides) foes.forEach(en => en.frontNoShot(blind || typeof apuBlinds == 'function' && apuBlinds(en))) // dune_appuis.js
+    if (!hides) foes.forEach(en => en.frontNoShot(blind || typeof apuBlinds == 'function' && apuBlinds(en) || typeof itgBlinds == 'function' && itgBlinds(s))) // dune_appuis.js, dune_intrigue.js
     if (blind && t % 3 == 0) frontRun(s, `particle minecraft:campfire_signal_smoke ${x} ${frontHigh(frontLevel(s), x, z) + 1} ${z} 6 1 6 0.01 30 force`)
   }
   if (on('fuel') && t == WAR_GOODS.fuel.fx.at && foes.length) {

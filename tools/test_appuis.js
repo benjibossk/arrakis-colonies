@@ -182,7 +182,7 @@ const TESTS = {
     assert.deepStrictEqual([foe.blind, !!other.blind], [true, false])
     assert.deepStrictEqual([t.g.apuBlinds(foe), t.g.apuBlinds(other)], [true, false], 'what the war goods ask')
     const goods = fs.readFileSync(require('path').join(__dirname, '../server/kubejs/server_scripts/dune_wargoods.js'), 'utf8')
-    assert(goods.split('.frontNoShot(').length == 2 && /frontNoShot\(blind \|\| [^\n]*apuBlinds\(en\)\)/.test(goods), 'the war goods lift the smoke of a support')
+    assert(goods.split('.frontNoShot(').length == 2 && /frontNoShot\(blind \|\| [^\n]*apuBlinds\(en\)( \|\| [^\n]*itgBlinds\(s\))?\)/.test(goods), 'the war goods lift the smoke of a support')
     foe.x += 20; wait(t, 1)
     assert.strictEqual(foe.blind, false, 'out of the smoke it shoots again')
     foe.x -= 20; wait(t, 2)

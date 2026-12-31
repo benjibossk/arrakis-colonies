@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "rakis",
    "text": "$(l)Rakis: ostatnia walka$()$(br2)Jeśli Rakis przepadła w waszej historii, doradca może wezwać do ostatniej wielkiej bitwy: $(l)22$() minuty.$(br2)Rakis upadnie, cokolwiek zrobicie. Zaopatrujcie posterunki, by dotarły rodziny z $(l)3$() dzielnic, zaciągnijcie czerwia do jego statku i brońcie pól aż do startu. Im więcej ocalicie, tym lepsza zapłata."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "intrigue",
+   "text": "$(l)Posterunki i karty$()$(br2)Przed bitwą podzielcie cztery posterunki: zaopatrzenie, zwiadowcy, sabotaż, rozmowy. Samemu lub we dwoje każdy ma dwa.$(br2)Wykonane zadanie daje tajną kartę. Wysłannik słucha tylko jednego słowa: czytajcie, co mówi.$(br2)W bitwie zagrywajcie karty buławą, drużyna co $(l)20$() sekund. Pusty posterunek obsadza oficer: słaba karta dla wszystkich."
   }
  ]
 }

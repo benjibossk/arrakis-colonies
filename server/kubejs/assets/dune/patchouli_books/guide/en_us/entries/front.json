@@ -48,6 +48,11 @@
    "type": "patchouli:text",
    "anchor": "rakis",
    "text": "$(l)Rakis: the last fight$()$(br2)If Rakis was lost in your story, your counsellor can call one more great battle, of $(l)22$() minutes.$(br2)Rakis falls whatever you do. Supply the posts so that the families of the $(l)3$() quarters arrive, haul a sandworm to its ship, and hold the fields until the ships lift off. The more you save, the better the pay."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "intrigue",
+   "text": "$(l)The posts and the cards$()$(br2)Before a battle, share four posts: supply, scouts, sabotage and talks. Alone or with one friend, you hold two each.$(br2)A finished task gives you a secret card. The envoy listens to one word only: read what he says.$(br2)Play your cards in battle with the baton, $(l)20$() seconds apart for the whole team. An officer fills an empty post with a weak card for everybody."
   }
  ]
 }
