@@ -13,7 +13,7 @@
   {
    "type": "patchouli:text",
    "title": "Votre monde",
-   "text": "Atréides, Harkonnen, Corrino et Bene Gesserit commencent sur leur planète. Votre mission vous attend derrière le comptoir de la Guilde.$(br2)Le vaisseau pour Arrakis est gratuit et part quand vous voulez : cliquez sur le bouton dans le chat.$(br2)Fremen et contrebandiers vont droit à leur site d'Arrakis."
+   "text": "Atréides, Harkonnen, Corrino et Bene Gesserit commencent sur leur planète. Votre mission vous attend derrière le comptoir de la Guilde.$(br2)Le vaisseau pour Arrakis est gratuit et part quand vous voulez : un bouton vous l'offre, et la touche $(l)Z$() le rouvre.$(br2)Fremen et contrebandiers vont droit à leur site d'Arrakis."
   },
   {
    "type": "patchouli:text",
@@ -28,7 +28,7 @@
   {
    "type": "patchouli:text",
    "title": "Les premiers gestes",
-   "text": "$(li)Une pioche en fer.$(li)Un piège à vent, pour l'eau.$(li)La capuche de distille : contre la chaleur, elle remplace le casque.$(li)Un coffre et un lit.$(li)Le livre de quêtes, qui donne la suite.$(br2)Perdu ? Votre conseiller répond : touche $(l)Z$()."
+   "text": "$(li)Une pioche en fer.$(li)Un piège à vent, pour l'eau.$(li)La capuche de distille : contre la chaleur, elle remplace le casque.$(li)Un coffre et un lit.$(li)Le livre de quêtes, qui donne la suite.$(br2)Perdu ? Accroupi, clic droit avec ce guide : votre conseiller répond."
   }
  ]
 }

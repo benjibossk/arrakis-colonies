@@ -13,7 +13,7 @@
   {
    "type": "patchouli:text",
    "title": "Twój świat",
-   "text": "Atrydzi, Harkonnenowie, Corrino i Bene Gesserit zaczynają na swojej planecie. Zadanie czeka za ladą Gildii.$(br2)Statek na Arrakis jest darmowy i odlatuje, kiedy chcesz: kliknij przycisk na czacie.$(br2)Fremeni i przemytnicy lądują od razu w swoim miejscu na Arrakis."
+   "text": "Atrydzi, Harkonnenowie, Corrino i Bene Gesserit zaczynają na swojej planecie. Zadanie czeka za ladą Gildii.$(br2)Statek na Arrakis jest darmowy i odlatuje, kiedy chcesz: proponuje go przycisk, a klawisz $(l)Z$() go przywraca.$(br2)Fremeni i przemytnicy lądują od razu w swoim miejscu na Arrakis."
   },
   {
    "type": "patchouli:text",
@@ -28,7 +28,7 @@
   {
    "type": "patchouli:text",
    "title": "Od czego zacząć",
-   "text": "$(li)Żelazny kilof.$(li)Łapacz wiatru, żeby mieć wodę.$(li)Maska filtrfraka: na upał zastępuje hełm.$(li)Skrzynia i łóżko.$(li)Księga zadań, która podaje następny krok.$(br2)Nie wiesz, co dalej? Twój doradca odpowie: klawisz $(l)Z$()."
+   "text": "$(li)Żelazny kilof.$(li)Łapacz wiatru, żeby mieć wodę.$(li)Maska filtrfraka: na upał zastępuje hełm.$(li)Skrzynia i łóżko.$(li)Księga zadań, która podaje następny krok.$(br2)Nie wiesz, co dalej? Kucnij i kliknij prawym z tym przewodnikiem: doradca odpowie."
   }
  ]
 }
