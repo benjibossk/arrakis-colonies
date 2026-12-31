@@ -13,6 +13,11 @@
    "type": "patchouli:text",
    "anchor": "supply",
    "text": "$(l)Paczki na front$()$(br2)Paczki z Create z adresem $(l)front$() sprowadzają do bitwy dwie zmiany: najpierw racje, potem broń. Skład mówi, czego brakuje.$(br2)Ręcznie, pociągiem lub taśmą do beczki albo zrzucone obok z powietrza.$(br2)Pieszo możesz trafić na zasadzkę od $(l)60$() do $(l)170$() bloków od składu."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Wsparcie w bitwie$()$(br2)Oddaj moździerze, oczyszczoną wodę, dym lub race $(l)kwatermistrzowi$() przy składzie: trzyma do $(l)4$() wsparć każdego rodzaju, dla wszystkich.$(br2)W bitwie wskaż miejsce $(l)buławą dowódcy$() i wybierz wsparcie w jej oknie, do $(l)200$() bloków od składu, jedno co $(l)10$() sekund.$(br2)Moździerz rani też twoich ludzi."
   }
  ]
 }
