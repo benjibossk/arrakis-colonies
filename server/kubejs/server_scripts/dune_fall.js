@@ -262,6 +262,14 @@ function fallPay(s, x, p) {
 }
 
 // ---------- the end ----------
+// For the play log, which reads done and lost: the retaking is won or lost, the others have a poor, fair or good end
+const FALL_NAMES = { a: 'arrakeen', c: 'tabr', b: 'retaking', r: 'rakis' }
+function fallOutcome(x, ch, tier, won) {
+  const how = ch == 'b' && !won ? 'lost' : 'done'
+  x.ends = (x.ends || 0) + 1
+  if (!x[how]) x[how] = {}
+  x[how][FALL_NAMES[ch] + (ch == 'b' ? '' : '|' + ['poor', 'fair', 'good'][tier] + '_end')] = x.ends
+}
 function fallEnd(s, x) {
   const run = x.run, b = run.b, ch = run.ch
   const tier = ch == 'r' ? rakisTier(b) : ch == 'b' ? (b.result == 'won' ? 2 : 0) : fallTier(b)
@@ -272,6 +280,7 @@ function fallEnd(s, x) {
   }
   if (ch == 'c') x.c = Math.max(x.c === null ? 0 : x.c, tier)
   if (b.result == 'won') x.won = true
+  fallOutcome(x, ch, tier, b.result == 'won')
   // once by chapter and by player
   run.ids.forEach(id => {
     const key = ch + ':' + id

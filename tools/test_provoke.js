@@ -78,6 +78,9 @@ const CASES = {
     const st = game.g.sgeMem.st
     assert(p.items[SPICE] == 76 && st.bait.n == 24 && st.doctrine == 'blockade+sappers' && st.was == 'mass')
     assert(JSON.parse(w.data.dune_siege).bait.n == 24, 'not saved')
+    // what the play log reads
+    const log = () => JSON.parse(w.data.dune_siege_log)
+    assert.strictEqual(JSON.stringify(log().run), '{"id":"blockade+sappers","state":"build","step":"spice 24"}')
     assert(!game.g.sgwOn(st), 'a column or a traitor for a stake')
     // the piles and the master, one of each, and he does not come twice
     seconds(w, game.api, 14)
@@ -112,6 +115,7 @@ const CASES = {
     seconds(w, game.api, 14)
     assert(p.items[SPICE] == 100 && !tagged('prv_thing').length, 'something left')
     assert.strictEqual(world(w), before)
+    assert(log().run === null && !log().done && !log().lost, 'a siege given back is closed, with no winner')
     clean(game)
   },
   // rung, held: the stake and the pay, once, and the plot is still ours
@@ -134,6 +138,7 @@ const CASES = {
     const few = live.men.length + live.reserve.length
     assert.strictEqual(few, SMALL, 'the men of a small stake')
     for (let i = 0; i < 200 && game.g.sgeMem.live; i++) { foes(game).forEach(en => kill(w, game.api, en)); seconds(w, game.api, 1) }
+    assert.strictEqual(Object.keys(JSON.parse(w.data.dune_siege_log).done).join(), 'spice|kept', 'the play log knows how it ended')
     assert(told(p, 'prv.end.2') && !told(p, 'sge.back.all') && !told(p, 'sge.back.half'))
     assert.strictEqual(p.items[SPICE], 100)
     assert.strictEqual(p.items[SOLARI], 940 + SMALL * 4)
@@ -214,6 +219,7 @@ const CASES = {
     assert(st.phase == 'build' && st.bait.n == 24 && st.doctrine == 'blockade+sappers' && p.items[SPICE] == 76)
     seconds(w, game.api, 14)
     assert(w.entities.filter(e => e.tags.contains('prv_master')).length == 1)
+    assert.strictEqual(Object.keys(JSON.parse(w.data.dune_siege_log).done).join(), 'assault|called_off|restart')
     game.g.prvDo(game.s, p, 'back')
     assert.strictEqual(p.items[SPICE], 100)
   },

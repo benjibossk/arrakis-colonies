@@ -15,7 +15,7 @@ const G = require('./fake_game.js')
 
 const DIM = 'dune:arrakeen_war', HOME = 'dune:arrakis'
 const FILES = ['dune_battle_engine.js', 'dune_fall_engine.js', 'dune_fall.js']
-const NAMES = ['fallStart', 'fallJoin', 'fallLeave', 'fallLoad', 'fallSave', 'fallSupply', 'fallCard', 'fallCommand', 'fallThumper', 'fallStop',
+const NAMES = ['fallStart', 'fallJoin', 'fallLeave', 'fallLoad', 'fallSave', 'fallSupply', 'fallCard', 'fallCommand', 'fallThumper', 'fallStop', 'fallOutcome',
   'fallReset', 'fallSkip', 'fallBusy', 'fallLive', 'fallMay', 'fallMem', 'FALL_SIZE', 'FALL_REAL', 'FALL_DEPOT', 'fallAt']
 const dimOf = name => ({ toString: () => name })
 
@@ -224,6 +224,7 @@ const scenarios = {
     t.run(700, () => !!t.state().run)
     t.run(120, () => t.state().clean.length > 0)
     assert.strictEqual(t.f.left(), 0)
+    assert.ok(!t.state().done && !t.state().lost, 'given up: neither won nor lost')
     t.w.players.push(p)
     t.api.fire('PlayerEvents.loggedIn', { player: p, server: t.api.s })
     t.run(5)
@@ -289,6 +290,14 @@ const scenarios = {
       t.end()
     }
     assert.strictEqual(t.f.gifts.length, 1)
+    // what the play log reads
+    const x = t.state(), keys = Object.keys(x.done)
+    assert.ok(!x.lost && keys.every(k => /^arrakeen\|(poor|fair|good)_end$/.test(k)), 'the end is noted: ' + keys)
+    assert.strictEqual(Math.max.apply(null, keys.map(k => x.done[k])), 2, 'each end is a new one')
+    const y = {}
+    t.api.g.fallOutcome(y, 'b', 2, true)
+    t.api.g.fallOutcome(y, 'b', 0, false)
+    assert.strictEqual(JSON.stringify(y), '{"ends":2,"done":{"retaking":1},"lost":{"retaking":2}}')
   },
   'supplies and crates': () => {
     const t = world(['ana'])
@@ -398,6 +407,7 @@ const DEFECTS = [
   ['the battle runs with nobody', "  if (!here.length) {\n    fallLeft(b)", "  if (false) {\n    fallLeft(b)"],
   ['nobody sent back after a restart or an end', "      else fallBack(s, p, x)\n    } else", "    } else"],
   ['death not refused', "    fallDepot(e.server, en)\n", "    return\n"],
+  ['the end is not noted', "  fallOutcome(x, ch, tier, b.result == 'won')\n", ""],
   ['paid again', "if (x.paid[key] || (ch == 'b' && b.result != 'won')) return", "if (ch == 'b' && b.result != 'won') return"],
   ['orders kept after leaving', "    fallLeft(x.run.b, frontId(p))\n", ""],
   ['the base can be dug', "BlockEvents.broken(e => { if (String(e.level.dimension) == FALL_DIM && ", "BlockEvents.broken(e => { if ("],
