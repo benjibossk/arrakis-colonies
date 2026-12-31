@@ -77,3 +77,8 @@ As an operator, standing where the NPC should appear:
 | `jamis` | Jamis, in the sietch of Stilgar |
 | `farok` | Farok, veteran of the Jihad, in his house of the veterans' quarter |
 | `sand_watcher` | Fremen in a jubba over the stillsuit, hood up: third guard of a sietch |
+
+## Looking at the player
+Villagers with no AI (chiefs, factors, officers, seat guards) turn their head to the nearest player within 6 blocks, and
+look ahead again once left alone (`server/kubejs/server_scripts/dune_look.js`, rules in `tools/test_look.js`). Their own
+yaw is never changed. A figure whose pose matters goes in `LOK_STILL`, by tag. Spectators and invisible players are not seen.
