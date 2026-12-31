@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "title": "Harkonnen",
    "text": "La Casa del Barone Vladimir, padroni della spezia attraverso la paura. I Fremen ti odiano ($(l)-50$()): niente carovane.$(br2)Inizio: una pistola maula. Storia: Carthag, Rabban, Thufir Hawat, l'arena di Feyd-Rautha, il tributo a Giedi Primo."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Gradi della tua Casa$()$(br2)La tua Casa ti dà un grado secondo reputazione e vittorie: accampamenti nemici distrutti, battaglie vinte per lei, assedi respinti.$(br2)Ogni grado apre un servizio, una volta al giorno: una guardia da $(l)2$() a $(l)4$() uomini per $(l)5$() minuti, un rapporto di spie, poi un ordine di guerra. Chiedi al tuo consigliere. Le Bene Gesserit seguono la loro via."
   }
  ]
 }

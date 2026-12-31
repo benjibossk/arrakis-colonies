@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "title": "Harkonnen",
    "text": "The House of Baron Vladimir, masters of the spice through fear. The Fremen hate you ($(l)-50$()): no caravans.$(br2)Start: a maula pistol. Story: Carthag, Rabban, Thufir Hawat, Feyd-Rautha's arena, the tribute to Giedi Prime."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Ranks of your House$()$(br2)Your House gives you a rank for your standing and your victories: enemy camps broken, battles won for it, sieges held.$(br2)Each rank opens a service, once a day: a guard of $(l)2$() to $(l)4$() men for $(l)5$() minutes, a spy report on enemy camps, then a war order. Ask your counsellor for your rank. The Bene Gesserit follow their own path."
   }
  ]
 }
