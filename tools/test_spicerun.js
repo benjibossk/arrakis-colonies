@@ -626,6 +626,8 @@ function flight(opt, end) {
   assert(ground({ y: 70, id: 'minecraft:sand' }), 'the sand under the machine is kept')
   assert(!ground({ y: 71, id: 'minecraft:sand' }))
 }
+// a carryall kept overhead costs a little of any field, never the whole harvest
+Object.keys(g.SPR_FIELDS).forEach(k => assert(g.SPR.fuel * 60 <= g.SPR_FIELDS[k].spice / 3, k + ': the circling carryall eats the harvest'))
 // ---- the page of the guide says the numbers of the game ----
 {
   const kube = path.join(__dirname, '../server/kubejs'), langs = fs.readdirSync(path.join(kube, 'assets/dune/lang')).filter(f => f.endsWith('.json'))

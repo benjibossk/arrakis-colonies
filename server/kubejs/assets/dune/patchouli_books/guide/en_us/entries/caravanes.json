@@ -1,0 +1,32 @@
+{
+ "name": "Smuggler caravans",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Smugglers cross Arrakis with laden kulons. Give them a place to stop: a $(l)Caravan Cairn$(), made of a glowglobe, a solari and three smooth sandstone. Right-click it to see when the next one is due.$(br2)A second cairn less than $(l)720 blocks$() away opens a route. Caravans follow the road you build between the two."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click the $(l)trade master$(): he sells water, food and rarities, and buys cactus, leather, wool, glass and sandstone. Prices follow the market: look before you buy.$(br2)Trade with the caravans and defend them against bandits: the smugglers will trust you more and show better goods."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Build a road: caravans follow it and walk $(l)30% faster$() on it. Packed mud, gravel, sandstone and planks all count.$(br2)The bell of a village is a stop too, once you have been there. At night the caravans make camp. Put a $(l)Waystation Sign$() near a bed and they sleep there, then pay you in the morning: leave a chest beside the sign."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "In a hurry? Use a $(l)Plasteel Sheet$() on a cairn: a caravan comes at once. The smugglers then need 10 minutes before the next order.$(br2)The $(l)Services$() tab of a caravan gives work for solari. A road crew builds the road to another stop. An escort walks with the caravan and fights off bandits."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The $(l)Freight$() tab sends a parcel to another stop, paid in solari. It leaves with the next caravan going its way.$(br2)A $(l)Freight Dock$() within 8 blocks of a cairn does it alone. Named after a stop with an anvil, it ships what you put in and pays with the solari inside. Without a name, it receives."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A $(l)Bazaar Stall$() near a cairn trades with the caravans while you are away. Hoppers fill and empty it.$(br2)A redstone pulse on a cairn calls a caravan, paid with a plasteel sheet from a chest beside it. A comparator reads $(l)15$() while a caravan is there, and 1 to 7 while one is on its way."
+  }
+ ]
+}

@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "Mieszkaniec"
+ "entity.minecraft.villager.nitwit": "Mieszkaniec",
+ "subtitles.entity.wandering_trader.ambient": "Przemytnik mamrocze",
+ "subtitles.entity.wandering_trader.death": "Przemytnik umiera",
+ "subtitles.entity.wandering_trader.disappeared": "Przemytnik znika",
+ "subtitles.entity.wandering_trader.drink_milk": "Przemytnik pije",
+ "subtitles.entity.wandering_trader.drink_potion": "Przemytnik pije",
+ "subtitles.entity.wandering_trader.hurt": "Przemytnik zostaje zraniony",
+ "subtitles.entity.wandering_trader.no": "Przemytnik odmawia",
+ "subtitles.entity.wandering_trader.reappeared": "Przemytnik się pojawia",
+ "subtitles.entity.wandering_trader.trade": "Przemytnik handluje",
+ "subtitles.entity.wandering_trader.yes": "Przemytnik się zgadza",
+ "subtitles.entity.llama.ambient": "Zwierzę juczne chrząka",
+ "subtitles.entity.llama.angry": "Zwierzę juczne gniewnie chrząka",
+ "subtitles.entity.llama.chest": "Juki zostają przypięte",
+ "subtitles.entity.llama.death": "Zwierzę juczne umiera",
+ "subtitles.entity.llama.eat": "Zwierzę juczne je",
+ "subtitles.entity.llama.hurt": "Zwierzę juczne zostaje zranione",
+ "subtitles.entity.llama.spit": "Zwierzę juczne pluje",
+ "subtitles.entity.llama.step": "Kroki zwierzęcia jucznego"
 }
