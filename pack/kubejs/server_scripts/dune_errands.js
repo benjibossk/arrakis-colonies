@@ -26,7 +26,7 @@ function errAround(level, x, y, z, r) {
 }
 // who asks, from what the inhabitant is; null: not one of those who ask
 function errKind(en) {
-  if (!en.isAlive() || en.tags.contains('dune_err') || en.tags.contains('arb_npc') || en.tags.contains('dune_csl')) return null
+  if (!en.isAlive() || en.tags.contains('dune_err') || en.tags.contains('arb_npc') || en.tags.contains('dune_csl') || en.tags.contains('dune_tlr')) return null
   const type = String(en.type)
   if (type == 'easy_npc:humanoid') return en.tags.contains('dune_npc_water_seller') ? 'city' : en.tags.contains('dune_npc_smuggler_contact') ? 'port' : null
   if (type != 'minecraft:villager' || en.tags.contains('dune_seat_guard')) return null

@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "trophies",
    "text": "$(l)Salle des trophées$()$(br2)Posez l'$(l)estrade$() dans votre colonie, sous un toit : un gardien vient s'y tenir. Accrochez les trophées des champions vaincus dans des cadres, à moins de $(l)12$() blocs.$(br2)Avant de partir, le gardien donne une aide à toute l'équipe présente, pour $(l)40$() minutes de jeu. Choix suivant $(l)20$() minutes plus tard."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "teller",
+   "text": "$(l)Le conteur$()$(br2)Il est à la taverne de votre colonie, ou près du naib d'un sietch.$(br2)Il propose trois récits à l'équipe. La saga : le danger monte, éclate, puis retombe. Le récit calme : de longs moments tranquilles. L'imprévisible : aucun signe.$(br2)Le récit règle la fréquence des camps et les raids sur la colonie. Après une lourde perte : $(l)30$() minutes de répit. Changement possible après $(l)20$() minutes de jeu."
   }
  ]
 }

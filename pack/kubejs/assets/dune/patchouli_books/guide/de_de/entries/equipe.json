@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "trophies",
    "text": "$(l)Trophäenhalle$()$(br2)Stell das $(l)Podest$() in deiner Kolonie unter ein Dach: Ein Hüter kommt dazu. Häng die Trophäen besiegter Champions in Rahmen, höchstens $(l)12$() Blöcke entfernt.$(br2)Vor dem Aufbruch gibt der Hüter dem ganzen anwesenden Team eine Hilfe für $(l)40$() Spielminuten. Die nächste Wahl folgt $(l)20$() Minuten später."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "teller",
+   "text": "$(l)Der Erzähler$()$(br2)Ihr findet ihn in der Taverne eurer Kolonie oder beim Naib eines Sietch.$(br2)Er kennt drei Geschichten. Die Saga: Gefahr wächst, bricht herein, dann Ruhe. Die ruhige: lange stille Zeiten. Die wilde: keine Warnung.$(br2)Sie bestimmt, wie oft Lager auftauchen und wann Überfälle kommen. Nach schweren Verlusten: $(l)30$() Minuten Ruhe. Wechsel nach $(l)20$() Minuten Spielzeit."
   }
  ]
 }

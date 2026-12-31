@@ -47,6 +47,7 @@ const CSL_PAGES = {
   town: [
     ['dune_council', 'csl.go.council', 'gold'],
     ['dune_quarters', 'csl.go.quarters', 'gold'],
+    ['dune_teller', 'tlr.title', 'light_purple', s => tlrOn(s)],
     ['dune_commission', 'csl.go.commission', 'gold'],
     ['dune_tender', 'csl.go.tender', 'gold'],
     ['dune_industry', 'csl.go.industry', 'gold', s => indLoad(s).open],
@@ -251,20 +252,21 @@ function cslSpot(level, at) {
 function cslSummon(s, level, at) {
   const spot = cslSpot(level, at)
   if (!spot) return
-  const look = CSL_LOOK[at.house] || CSL_LOOK.other, pos = `${spot.x + 0.5} ${spot.y} ${spot.z + 0.5}`
+  const look = at.look || CSL_LOOK[at.house] || CSL_LOOK.other, tag = at.tag || CSL_TAG, pos = `${spot.x + 0.5} ${spot.y} ${spot.z + 0.5}`
   const run = c => s.runCommandSilent(`execute in ${at.dim} positioned ${pos} run ${c}`)
-  const mine = `type=easy_npc:humanoid,tag=${CSL_TAG},tag=csl_${at.id},distance=..2,limit=1`
+  const mine = `type=easy_npc:humanoid,tag=${tag},tag=csl_${at.id},distance=..2,limit=1`
   run(`easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${look[0]}.npc.snbt ${pos}`)
-  run(`tag @e[type=easy_npc:humanoid,tag=dune_npc_${look[0]},tag=!${CSL_TAG},distance=..1,limit=1,sort=nearest] add ${CSL_TAG}`)
-  run(`tag @e[type=easy_npc:humanoid,tag=${CSL_TAG},distance=..1,limit=1,sort=nearest] add csl_${at.id}`)
+  run(`tag @e[type=easy_npc:humanoid,tag=dune_npc_${look[0]},tag=!${tag},distance=..1,limit=1,sort=nearest] add ${tag}`)
+  run(`tag @e[type=easy_npc:humanoid,tag=${tag},distance=..1,limit=1,sort=nearest] add csl_${at.id}`)
   run(`tag @e[${mine}] remove dune_npc_${look[0]}`)
-  run(`data merge entity @e[${mine}] {CustomName:'${JSON.stringify({ translate: CSL_WHO, insertion: look[1] })}'}`)
+  run(`data merge entity @e[${mine}] {CustomName:'${JSON.stringify({ translate: at.who || CSL_WHO, insertion: look[1] })}'}`)
 }
 const cslStands = (en, at) => en.isAlive() && !en.isRemoved() && Math.hypot(en.x - at.x, en.z - at.z) < 9 && Math.abs(en.y - at.y) < 5 &&
   !en.level.getBlock(Math.floor(en.x), Math.floor(en.y + 0.1), Math.floor(en.z)).blockState.blocksMotion()
 // One at each place, never two; walled in by a new building or gone: put back
 function cslPeople(s) {
-  cslPlaces(s).forEach(at => {
+  // the storyteller is kept the same way (dune_teller.js)
+  cslPlaces(s).concat(typeof tlrPlaces == 'function' ? tlrPlaces(s) : []).forEach(at => {
     const level = s.getLevel(at.dim)
     if (!level || !level.isLoaded(new FrontPos(at.x, at.y, at.z))) return
     let one = cslMem.folk[at.id]
@@ -287,7 +289,7 @@ ServerEvents.tick(e => {
   if (e.server.tickCount % 100 == 37) cslTry('people', null, () => cslPeople(e.server))
 })
 // Read back from a chunk: put back fresh at the next round. A new one gets its tag after it has appeared
-EntityEvents.spawned('easy_npc:humanoid', e => { if (e.entity.getTags().contains(CSL_TAG)) e.cancel() })
+EntityEvents.spawned('easy_npc:humanoid', e => { if (e.entity.getTags().contains(CSL_TAG) || e.entity.getTags().contains('dune_tlr')) e.cancel() })
 ItemEvents.entityInteracted(e => {
   const p = e.player, s = e.server
   if (!p || !s || String(e.hand) != 'MAIN_HAND' || String(e.target.type) != 'easy_npc:humanoid' || !e.target.tags.contains(CSL_TAG)) return

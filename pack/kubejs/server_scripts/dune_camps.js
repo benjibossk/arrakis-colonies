@@ -334,10 +334,14 @@ const lancerCamp = (p, force, f) => {
 // Periodic spawning
 ServerEvents.tick(e => {
   const s = e.server
-  if (s.tickCount % CAMP.periode != 0 || Math.random() > difficulty(s).camp) return
+  if (s.tickCount % CAMP.periode != 0) return
+  // one draw: first against the most any tale gives, then against the tale of the team it falls on (dune_teller.js)
+  const told = typeof tlrCamp == 'function', roll = Math.random(), chance = difficulty(s).camp
+  if (roll > chance * (told ? tlrMost(s) : 1)) return
   const ps = joueurs(s).filter(p => !p.isSpectator() && !p.isCreative())
   if (ps.length == 0) return
   const p = fairPick(ps, 'camp', q => houseTraits(q).camp)
+  if (told && roll > chance * tlrCamp(s, p)) return
   if (houseSkill(p, 'camp') && Math.random() < 0.4) return // skill of the House: this camp settles nowhere
   lancerCamp(p, false, null)
 })

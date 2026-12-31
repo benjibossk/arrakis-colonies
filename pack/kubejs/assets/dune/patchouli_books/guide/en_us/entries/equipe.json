@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "trophies",
    "text": "$(l)Trophy hall$()$(br2)Set a $(l)Trophy Hall Stand$() in your colony, under a roof: a keeper comes to it. Hang the trophies of beaten champions in item frames within $(l)12$() blocks.$(br2)Before leaving, the keeper gives one help to all the team standing there, for $(l)40$() minutes of play. The next choice comes $(l)20$() minutes later."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "teller",
+   "text": "$(l)The storyteller$()$(br2)Find them in the tavern of your colony, or beside the naib of a sietch.$(br2)They tell three tales to your team. The saga: danger grows, breaks in a wave, then rests. The calm tale: long quiet times. The wild tale: no warning.$(br2)The tale changes how often camps appear and when your colony is raided. After a heavy loss you rest for $(l)30$() minutes. You may change after $(l)20$() minutes of play."
   }
  ]
 }

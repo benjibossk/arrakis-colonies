@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "trophies",
    "text": "$(l)Sala de trofeos$()$(br2)Coloca el $(l)estrado$() en tu colonia, bajo techo: acude un guardián. Cuelga los trofeos de los campeones vencidos en marcos, a menos de $(l)12$() bloques.$(br2)Antes de partir, el guardián da una ayuda a todo el equipo presente, durante $(l)40$() minutos de juego. La siguiente elección llega $(l)20$() minutos después."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "teller",
+   "text": "$(l)El narrador$()$(br2)Está en la taberna de vuestra colonia o junto al naib de un sietch.$(br2)Ofrece tres relatos. La saga: el peligro crece, estalla y descansa. El tranquilo: largos ratos de calma. El imprevisible: sin aviso.$(br2)El relato decide cada cuánto surgen campamentos y cuándo atacan la colonia. Tras una gran pérdida: $(l)30$() minutos de descanso. Se puede cambiar tras $(l)20$() minutos de juego."
   }
  ]
 }

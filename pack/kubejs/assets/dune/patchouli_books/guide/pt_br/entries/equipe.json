@@ -26,6 +26,11 @@
    "type": "patchouli:text",
    "anchor": "trophies",
    "text": "$(l)Sala dos troféus$()$(br2)Coloque o $(l)estrado$() na sua colônia, sob um teto: um guardião aparece. Pendure os troféus dos campeões vencidos em molduras, a até $(l)12$() blocos.$(br2)Antes de partir, o guardião dá uma ajuda a toda a equipe presente, por $(l)40$() minutos de jogo. A próxima escolha vem $(l)20$() minutos depois."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "teller",
+   "text": "$(l)O contador de histórias$()$(br2)Ele fica na taverna da colônia ou ao lado do naib de um sietch.$(br2)Oferece três histórias. A saga: o perigo cresce, estoura e descansa. A calma: longos períodos tranquilos. A imprevisível: sem aviso.$(br2)A história decide a frequência dos acampamentos e dos ataques à colônia. Após uma grande perda: $(l)30$() minutos de descanso. Troca possível após $(l)20$() minutos de jogo."
   }
  ]
 }
