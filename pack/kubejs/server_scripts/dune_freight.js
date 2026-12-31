@@ -265,6 +265,8 @@ function cldButtons(s, p, me) {
   }
   if (me.hold) dvPick(s, p, home ? [['csl.do.cld_unload', '/dune_freight unload']] : [['csl.do.cld_deliver', '/dune_freight deliver']], 'gold')
   if (kind && !home) dvPick(s, p, Object.keys(CLD_USES).map(u => ['csl.do.cld_' + u, '/dune_freight use ' + u]))
+  // With no button at all dune_ui makes one paragraph of the lines: one button keeps the card a window
+  if (!home && !kind && !me.hold) dvPick(s, p, [['cld.card', '/dune_freight']])
 }
 function cldSwitch(s, p, open) {
   const st = cldLoadState(s)
