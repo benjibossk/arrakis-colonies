@@ -143,4 +143,14 @@ DEFECTS.forEach(([file, from, to]) => {
   if (process.env.SHOW) console.log(from.slice(0, 50), '->', caught)
   seen++
 })
+// the page of the guide says the numbers of the rules, in every language (tools/trophyhall_guide.py)
+{
+  const dir = path.join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide'), langs = fs.readdirSync(dir).filter(l => fs.existsSync(dir + '/' + l + '/entries/equipe.json'))
+  const n = k => { const m = texts[ENGINE].match(new RegExp('[{ ]' + k + ': (\\d+)')); return Number(m[1]) }
+  assert.strictEqual(langs.length, 11)
+  langs.forEach(l => {
+    const page = JSON.parse(fs.readFileSync(dir + '/' + l + '/entries/equipe.json', 'utf8')).pages.filter(p => p.anchor == 'trophies')[0]
+    eq(page.text.replace(/\$\([^)]*\)/g, ' ').match(/\d+/g).map(Number), [n('reach'), n('last') / 1200, n('wait') / 1200], l)
+  })
+}
 console.log('trophy hall: rules, stand, keeper, choice, road; ' + seen + ' injected defects seen')

@@ -21,6 +21,11 @@
    "type": "patchouli:text",
    "anchor": "titles",
    "text": "$(l)Titres$()$(br2)Demandes, missions, duels, vers chevauchés et sièges tenus vous valent des $(l)titres$(). Ils ne donnent aucun bonus, mais les autres lisent le vôtre à côté de votre nom, et certains habitants vous saluent ainsi.$(br2)Choisissez-en un auprès de l'$(l)agent de la Guilde$() d'un astroport ou de votre $(l)conseiller$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "trophies",
+   "text": "$(l)Salle des trophées$()$(br2)Posez l'$(l)estrade$() dans votre colonie, sous un toit : un gardien vient s'y tenir. Accrochez les trophées des champions vaincus dans des cadres, à moins de $(l)12$() blocs.$(br2)Avant de partir, le gardien donne une aide à toute l'équipe présente, pour $(l)40$() minutes de jeu. Choix suivant $(l)20$() minutes plus tard."
   }
  ]
 }
