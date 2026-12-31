@@ -1838,11 +1838,11 @@ hash = "2a490bed5eda7e90db9126a5fb9132893410d131ff8475802b8219b6b9ef2c20"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/caladan.json"
-hash = "b2bfde40f28fa284eafa7811eea0b1ab9b7fbce5ec1316d9d829a84b4564674e"
+hash = "a53e691d687154dfea550b68c1a7095e11fa9caf7a5adcb9fd7b40b9b38dc325"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/caravanes.json"
-hash = "bb241209429742db4c2f6c81dca023f1a265a54557b17742b09ee7473fb5a31c"
+hash = "7046b4dccfecf482857763c64684c71a0c1d615b573901e23cb842fcb723e6e7"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/eau.json"
@@ -24794,7 +24794,7 @@ hash = "3ffa6e7e48db41b2d19c394eb7d5c5ac622e15e2f9705aa9c4c2df13f1a88c0a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_chz.js"
-hash = "4c65017ac86634439fc02cf1453fe5ae96d8289526425ee20682fd3a7ac201f5"
+hash = "133bde0e0b00f210ee0742bfd6ee2480554e00952df3eee483088dc6f31f5e67"
 
 [[files]]
 file = "kubejs/server_scripts/dune_chz_engine.js"
