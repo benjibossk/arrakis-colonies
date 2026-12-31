@@ -1,5 +1,5 @@
 // Shield breakers and the enchantments against Dune foes, in the game. Settings and rules: dune_breakers_engine.js.
-// /dune_breakers on|off (operator), closed by default. Closed: the launcher does nothing, enchantments are the game's own,
+// /dune_breakers on|off (operator); the lots open it (dune_lots_engine.js). Closed: the launcher does nothing, enchantments are the game's own,
 // nothing is capped or given. The launcher and the rocket can still be crafted.
 //
 // The rocket is slow: a field stops what is fast. It flies to the locked target, slows at the field, and takes its time to

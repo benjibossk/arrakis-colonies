@@ -1,4 +1,4 @@
-// Seal rings in game (rules: dune_signet_engine.js). Closed by default: /dune_signet on|off (operators).
+// Seal rings in game (rules: dune_signet_engine.js). Opened by the lots (dune_lots_engine.js), or /dune_signet on|off (operators).
 // The seal is given by the story of one's House. /dune_signet seal <office> writes a sealed order for a
 // comrade of the same House; the office is spent when sealed. The siege order only hands over the orders
 // given to the hired men during the assault: never the building, never the stock.

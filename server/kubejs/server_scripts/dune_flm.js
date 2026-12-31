@@ -1,5 +1,5 @@
 // The Cinder Rake in the game. Settings and rules: dune_flm_engine.js.
-// /dune_flm on|off (operator), closed by default. Closed: the items can be crafted and do nothing; jets stop, sleds come
+// /dune_flm on|off (operator); the lots open it (dune_lots_engine.js). Closed: the items can be crafted and do nothing; jets stop, sleds come
 // back to their owners and an armed soldier is a plain soldier again. No block is ever set alight, placed or broken.
 
 let flmJets = {}       // who holds a burning nozzle -> { who, until, steps, hose: [] }

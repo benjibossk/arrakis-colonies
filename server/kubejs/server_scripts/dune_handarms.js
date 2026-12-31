@@ -1,5 +1,5 @@
 // Non-lethal hand weapons and lingering poisons, in the game. Settings and rules: dune_handarms_engine.js.
-// /dune_handarms on|off and /dune_handarms pvp on|off (operator), both closed by default. Closed: the items can be
+// /dune_handarms on|off and /dune_handarms pvp on|off (operator); the lots open the first (dune_lots_engine.js), the second starts closed. Closed: the items can be
 // crafted and do nothing; every creature gets its AI back and every lingering poison is removed.
 
 const HNA_DAZE_TAG = 'dune_hna_dazed'

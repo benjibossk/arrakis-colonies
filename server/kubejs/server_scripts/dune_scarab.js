@@ -1,5 +1,5 @@
-// The suspensor scarab, the closed car of the noble Houses, is closed by default: its plan is sold by the smugglers
-// only once an operator has opened it with /dune_scarab on. The car lives in the vehicle mod and its recipe in
+// The suspensor scarab, the closed car of the noble Houses, has its plan sold by the smugglers
+// once its lot is open (dune_lots_engine.js, or an operator with /dune_scarab on). The car lives in the vehicle mod and its recipe in
 // dune_recipes.js.
 
 const scarabOpen = s => s.persistentData.getBoolean('dune_scarab')
