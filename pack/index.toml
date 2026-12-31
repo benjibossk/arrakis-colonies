@@ -24566,7 +24566,7 @@ hash = "c73f01dfe4b2515d1aa66974a60b447c779e88429f1a4bd17260748247d075c5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hlm.js"
-hash = "316cd84bec4ab18553b2d041bc953af00079706bb4074b62a688a12477773e3a"
+hash = "ee61cb59c8e1c27538fd73aa9eb69234c99cd4dffd4767b7c50a3470b519b133"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hlm_engine.js"
@@ -24578,7 +24578,7 @@ hash = "078fa6ed3e03d0afd914f6fab68a79be2bae6575b61e425e78228b0004151499"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hop.js"
-hash = "eba3ee53c90836da780b4477968960ce36a145ad636dc186506c420ebc433d1c"
+hash = "fcc427495fed5e126dcbb2e0d5c7fe19aededc2cd8e0e6abac44761fadde19a5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hop_engine.js"
@@ -24806,7 +24806,7 @@ hash = "d0d9a679a207cc5a6556b36e547a2b0db0c1c8d5634969127342c31d2a531149"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "759987676f7e2cb6866b6462ab868f9c35a62135cf33d3173a16ab22109e3ed3"
+hash = "02f31969d0c16fe3d62ade8d89c35fd8a653c25c53090a766eccffbd98bead32"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"
@@ -25775,6 +25775,10 @@ hash = "473a958c795999dc6db7bdb790ad65efafcb9bfa1a759c9753052527aa2ff26a"
 [[files]]
 file = "kubejs/startup_scripts/dune_lure_items.js"
 hash = "774a3fbe6f5c07e4c705ba1f1b315925b4b86683d27d1feb15c073ba1d37e1c5"
+
+[[files]]
+file = "kubejs/startup_scripts/dune_npc_clicks.js"
+hash = "333887299ffed16c436091d367a06fd80b2c9a00fcd33a15556dfa9ea844ac22"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_props2_blocks.js"
