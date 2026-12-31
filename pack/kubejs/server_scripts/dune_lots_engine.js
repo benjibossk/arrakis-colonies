@@ -55,7 +55,7 @@ const LOTS = [
   { id: 'titles', cmd: 'dune_titles', wave: 0, open: true, when: { oath: 1 }, need: 'errands', says: 'folk', key: 'dune_titles_on', t: 'b' },
   { id: 'surplus', cmd: 'dune_surplus', wave: 0, open: true, when: { colony: 1, mission: 3 }, says: 'colony', key: 'dune_surplus_on', t: 'b' },
   // wave 2: work and danger in the desert
-  { id: 'createlife', cmd: 'dune_works', wave: 2, open: false, when: { colony: 1, mission: 2 }, says: 'colony', doc: 'dune_works', f: 'open' },
+  { id: 'createlife', cmd: 'dune_works', wave: 0, open: true, when: { colony: 1, mission: 2 }, says: 'colony', doc: 'dune_works', f: 'open' },
   { id: 'buriedrig', cmd: 'dune_buriedrig', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_buriedrig', f: 'open' },
   { id: 'smugbase', cmd: 'dune_smugbase', wave: 2, open: false, when: { oath: 1, mission: 3 }, says: 'smugglers', key: 'dune_smb_open', t: 'b' },
   { id: 'sortie', cmd: 'dune_sortie', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'smugglers', key: 'srt_on', t: 'b' },

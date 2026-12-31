@@ -43,6 +43,11 @@
    "type": "patchouli:text",
    "anchor": "rockraid",
    "text": "Saqueadores podem vir se você esperar na chegada. Fique a até 64 blocos e vença-os em 3 minutos, ou um quarto da carga se perde. O trem nunca é danificado."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "works",
+   "text": "$(l)As oficinas$()$(br2)$(l)12$() encomendas esperam suas máquinas do Create: fazendas, exploração, combate. A lista abre no terminal de um espaçoporto.$(br2)Embale com uma $(l)empacotadora$(), com o nome do mundo na placa, e entregue o pacote no terminal desse mundo.$(br2)Uma encomenda é um voo por $(l)4$() marcas. A última: defender uma oficina de $(l)2$() ondas, longe de qualquer colônia."
   }
  ]
 }

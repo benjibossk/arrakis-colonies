@@ -43,6 +43,11 @@
    "type": "patchouli:text",
    "anchor": "rockraid",
    "text": "Gdy czekasz na stacji końcowej, mogą przyjść rabusie. Zostań w promieniu 64 bloków i pokonaj ich w 3 minuty, inaczej przepadnie ćwierć ładunku. Pociąg nigdy nie ucierpi."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "works",
+   "text": "$(l)Warsztaty$()$(br2)$(l)12$() zleceń czeka na twoje maszyny Create: farmy, odkrywanie, walka. Lista otwiera się przy terminalu portu kosmicznego.$(br2)Spakuj towar $(l)pakowaczem$(), z nazwą świata na tabliczce, i oddaj paczkę przy terminalu tego świata.$(br2)Jedno zlecenie to lot obok $(l)4$() znaków. Ostatnie: obronić warsztat przed $(l)2$() falami, z dala od kolonii."
   }
  ]
 }

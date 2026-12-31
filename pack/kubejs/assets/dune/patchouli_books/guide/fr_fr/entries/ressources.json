@@ -43,6 +43,11 @@
    "type": "patchouli:text",
    "anchor": "rockraid",
    "text": "Des pillards peuvent venir si vous attendez à l'arrivée. Restez à moins de 64 blocs et battez-les en 3 minutes, sinon un quart du chargement est perdu. Le train n'est jamais abîmé."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "works",
+   "text": "$(l)Les ateliers$()$(br2)$(l)12$() commandes attendent vos machines Create : fermes, exploration, combat. La liste s'ouvre au terminal d'un port spatial.$(br2)Emballez avec un $(l)emballeur$(), sa pancarte au nom du monde, puis remettez le colis au terminal de ce monde.$(br2)Une commande est un vol entre $(l)4$() repères. La dernière : tenir un atelier contre $(l)2$() vagues de pillards, loin de toute colonie."
   }
  ]
 }

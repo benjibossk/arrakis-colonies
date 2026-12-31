@@ -43,6 +43,11 @@
    "type": "patchouli:text",
    "anchor": "rockraid",
    "text": "Pueden venir saqueadores si esperas en la llegada. Quédate a menos de 64 bloques y véncelos en 3 minutos, o se pierde un cuarto de la carga. El tren nunca sufre daños."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "works",
+   "text": "$(l)Los talleres$()$(br2)$(l)12$() encargos esperan a tus máquinas de Create: granjas, exploración, combate. La lista se abre en la terminal de un puerto espacial.$(br2)Embala con un $(l)empaquetador$(), con el nombre del mundo en su cartel, y entrega el paquete en la terminal de ese mundo.$(br2)Un encargo es un vuelo por $(l)4$() marcas. El último: defender un taller de $(l)2$() oleadas, lejos de toda colonia."
   }
  ]
 }
