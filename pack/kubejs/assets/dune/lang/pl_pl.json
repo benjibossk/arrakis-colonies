@@ -14771,5 +14771,12 @@
   "dune.lvb.v_rest": "Nasza kompania dopiero co walczyła: odpoczywa jeszcze dni wojny: %s.",
   "dune.lvb.on": "Zew chorągwi jest otwarty.",
   "dune.lvb.off": "Zew chorągwi jest zamknięty.",
-  "dune.res.factor.how": "Prowadzi do nich wykrywacz złóż; kop tam, gdzie wskaże w dół. Twój przewodnik wyjaśnia to przy dobrach każdej krainy."
+  "dune.res.factor.how": "Prowadzi do nich wykrywacz złóż; kop tam, gdzie wskaże w dół. Twój przewodnik wyjaśnia to przy dobrach każdej krainy.",
+  "dune.structure.deposit_iron": "Złoże żelaza",
+  "dune.structure.deposit_coal": "Złoże węgla",
+  "dune.structure.deposit_zinc": "Złoże cynku",
+  "dune.structure.deposit_copper": "Złoże miedzi",
+  "dune.structure.deposit_gold": "Złoże złota",
+  "dune.structure.deposit_lapis": "Złoże lazurytu",
+  "dune.structure.deposit_redstone": "Złoże czerwonego pyłu"
 }

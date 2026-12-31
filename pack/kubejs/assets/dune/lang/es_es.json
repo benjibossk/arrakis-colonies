@@ -14771,5 +14771,12 @@
   "dune.lvb.v_rest": "Nuestra compañía acaba de combatir: descansa %s días de guerra más.",
   "dune.lvb.on": "La llamada de los estandartes está abierta.",
   "dune.lvb.off": "La llamada de los estandartes está cerrada.",
-  "dune.res.factor.how": "Un detector de yacimientos lleva hasta ellos; cava donde señale hacia abajo. Tu guía lo explica, en los bienes de cada tierra."
+  "dune.res.factor.how": "Un detector de yacimientos lleva hasta ellos; cava donde señale hacia abajo. Tu guía lo explica, en los bienes de cada tierra.",
+  "dune.structure.deposit_iron": "Yacimiento de hierro",
+  "dune.structure.deposit_coal": "Yacimiento de carbón",
+  "dune.structure.deposit_zinc": "Yacimiento de zinc",
+  "dune.structure.deposit_copper": "Yacimiento de cobre",
+  "dune.structure.deposit_gold": "Yacimiento de oro",
+  "dune.structure.deposit_lapis": "Yacimiento de lapislázuli",
+  "dune.structure.deposit_redstone": "Yacimiento de redstone"
 }

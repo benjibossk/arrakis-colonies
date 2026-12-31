@@ -17,6 +17,7 @@ const biomesOf = (files, dim) => {
   return [...new Set((source.biomes || [{ biome: source.biome }]).map(b => b.biome || b))]
 }
 
+const DEPOSITS = 'iron coal zinc copper gold lapis redstone'.split(' ')
 const ARRAKIS = ['shield_wall', 'erg', 'salt_flats', 'deep_desert', 'polar_cap']
 // most veins per chunk a land may keep: far under what the vanilla features it replaces gave
 const MOST = { coal: 16, copper: 10, iron: 10, redstone: 4, lapis: 2 }
@@ -117,7 +118,8 @@ function check(defect) {
     const lang = json(path.join(ROOT, `assets/dune/lang/${l}.json`))
     ;['dune.res.factor.arrakis', 'dune.res.factor.how', 'dune.res.factor.worlds', ...ARRAKIS.map(b => 'biome.dune.' + b)].forEach(k => assert(lang[k], `${l}: ${k}`))
     const page = json(path.join(ROOT, `assets/dune/patchouli_books/guide/${l}/entries/ressources.json`))
-    assert.strictEqual(page.pages.length, 4, `${l}: pages of the guide`)
+    assert.strictEqual(page.pages.length, 6, `${l}: pages of the guide`)
+    DEPOSITS.forEach(k => assert(lang['dune.structure.deposit_' + k], `${l}: name of the ${k} deposit`))
   })
   return files
 }
@@ -133,6 +135,31 @@ check()
 const names = LANGS.filter(l => l !== 'en_us').map(l => [l, Object.keys(json(path.join(ROOT, `assets/create_rns/lang/${l}.json`)))])
 const full = names.find(n => n[0] === 'fr_fr')[1]
 names.forEach(([l, keys]) => assert.strictEqual(keys.length, /^(ru|zh)_/.test(l) ? 11 : full.length, `create_rns ${l}`))
+
+// a drill brings something out of every deposit that is generated, without resonators. As read in the game on 31/12:
+// the mod does it for three of them, holds the others back until resonators are on the drill, and has nothing for lapis
+{
+  const y = (item, ...catalysts) => ({ chance: 0.5, items: [{ item }], catalysts: catalysts.concat('overclock').map(c => 'create_rns:' + c) })
+  const recipes = {}
+  ;['iron', 'coal', 'copper'].forEach(k => { recipes[`create_rns:${k}_deposit_block`] = { deposit_block: `create_rns:${k}_deposit_block`, yields: [{ items: [{ item: 'minecraft:cobblestone' }] }, y(k)] } })
+  ;['zinc', 'gold', 'redstone'].forEach(k => { recipes[`create_rns:${k}_deposit_block`] = { deposit_block: `create_rns:${k}_deposit_block`, yields: [{ items: [{ item: 'minecraft:cobblestone' }] }, y(k, 'faint_resonance')] } })
+  const event = {
+    shapeless: () => ({ id() {} }),
+    forEachRecipe: (f, use) => { if (recipes[f.id]) use({ json: JSON.stringify(recipes[f.id]) }) },
+    remove: f => { delete recipes[f.id] },
+    custom: json => ({ id: n => { recipes[n] = JSON.parse(JSON.stringify(json)) } })
+  }
+  const warned = []
+  require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'server_scripts/dune_resources.js'), 'utf8'), {
+    ItemEvents: { entityInteracted() {} }, ServerEvents: { recipes: f => f(event) }, console: { warn: t => warned.push(t) } })
+  assert.deepStrictEqual(warned, [])
+  DEPOSITS.forEach(k => {
+    const own = Object.values(recipes).filter(v => v.deposit_block === `create_rns:${k}_deposit_block`)
+    assert.strictEqual(own.length, 1, `${k}: ${own.length} drill recipes`)
+    assert(own[0].yields.some(v => !/cobblestone|resonant/.test(v.items[0].item) && !(v.catalysts || []).some(c => /resonance/.test(c))), `${k}: nothing without resonators`)
+  })
+  assert.deepStrictEqual(Object.keys(load()).filter(f => f.startsWith('dune/worldgen/structure/deposit_')).map(f => path.basename(f, '.json').slice(8)).sort(), [...DEPOSITS].sort())
+}
 
 // the templates are in the jar of the mod
 const jar = [process.env.RNS_JAR, path.join(__dirname, '../server/mods/create_rns-1.3.1-1.21.1-6.jar'), 'D:/Dev/tmp/mods_commerce/jars/create_rns-1.3.1-1.21.1-6.jar'].find(f => f && fs.existsSync(f))

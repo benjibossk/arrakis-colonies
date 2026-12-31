@@ -13,12 +13,21 @@
    "text": "Każdy świat ma coś własnego:$(br2)Kaladan: $(l)ryż, wino, owoce, ryby$()$(br)Giedi Prime: $(l)diamenty$()$(br)Salusa Secundus: $(l)shigadrut$()$(br)Kaitain: $(l)złoto$()$(br)Wallach IX: $(l)ametyst$()$(br2)Tylko nigdy nieodwiedzone ziemie kryją te dobra."
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "create_rns:deposit_scanner",
+   "recipe2": "create_rns:miner_bearing"
+  },
+  {
    "type": "patchouli:text",
    "text": "Wybierz rudę na $(l)Wykrywaczu złóż$() (skradaj się i przewijaj), potem kliknij prawym przyciskiem. Obracaj się, aż zaświecą się obie anteny: złoże jest na wprost. Im szybciej pika, tym jesteś bliżej.$(br2)Gdy tarcza przewija się w dół, złoże jest pod stopami. Kop, aż zadźwięczy: znalezione. Następne szukanie prowadzi do innego."
   },
   {
    "type": "patchouli:text",
-   "text": "Nad złożem ustaw $(l)Łożysko wiertnicy$() z $(l)Głowicą wiertniczą$() tuż pod nim i wpraw je w ruch. Sięga $(l)24 bloki$() w głąb, przez piasek i skałę, i nigdy nie wysycha. Im szybciej się kręci, tym więcej daje.$(br2)Wymaga odłamka ametystu: zmieszaj dwa kwarce i przyprawę w podgrzanej misie."
+   "text": "Kop aż do złoża i zatrzymaj się na nim. $(l)Głowica wiertnicza$() musi go dotykać: jeden blok powietrza pomiędzy i nic nie wyjdzie. $(l)Łożysko wiertnicy$() postaw tuż nad głowicą.$(br2)Stamtąd sięga $(l)24 bloki$() niżej i nigdy nie wysycha. Łożysko wymaga odłamka ametystu: zmieszaj dwa kwarce i przyprawę w podgrzanej misie."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Wiertnica wymaga co najmniej $(l)100 obr./min$(). Samo koło wodne jest za wolne: użyj wiatraka lub silnika parowego i kół zębatych, by przyspieszyć.$(br2)Złoto stawia opór: głównie bruk, mało samorodków. Dwa $(l)Rezonatory$() na wiertnicy dają ich dużo więcej, cztery dają surowe złoto. Ich rezonujący ametyst trafia się czasem w urobku wiertnic."
   }
  ]
 }
