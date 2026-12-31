@@ -24778,7 +24778,7 @@ hash = "c0f4b85ba1dbf9b56e9f9607c15965804f57d44efa33843cf81daee8af9b96a5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_field.js"
-hash = "9043ef0bca5360ba2b01dcd80279fc464c2cae31b98edc38011db8448cd12206"
+hash = "4b91f5b04f1eb6b7167f521b7e98472f65aa2e890d31638e7dd675af1779996c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_first_colony.js"
