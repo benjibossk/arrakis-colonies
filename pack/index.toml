@@ -25274,7 +25274,7 @@ hash = "57f45e8bfcdfc01452383dcbab2b233f41342b5201489e4a5a63acb4d4d474e6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_landing.js"
-hash = "a7a68563d2c812195fa478ea31e63401445f07a580262e2f199b24fbca34b498"
+hash = "97c65c3402e3a1950243d95189aa20f43e7b814f5f45b16026e4bac10e4b8840"
 
 [[files]]
 file = "kubejs/server_scripts/dune_landorders.js"
@@ -26274,7 +26274,7 @@ hash = "a371cc1946244bc8f6720949dffc7240a49c5df4ec976165cc87965d2a08e44a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"
-hash = "d696b6764d6755a017c1b950f9edd9cb8096c948ecde94c3e73beda7a3e4a1c7"
+hash = "a3bf63aae38e8100623bc48b4df097f9a1a8f694602aa887be6606a531144262"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wensicia.js"
