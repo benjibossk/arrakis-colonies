@@ -11,6 +11,21 @@
   {
    "type": "patchouli:text",
    "text": "Tu equipo también comparte sus colonias: cada compañero conectado pasa a ser $(l)oficial$() de la colonia del propietario en segundos. El propietario puede cambiar ese rango en el ayuntamiento.$(br2)Al dejar el equipo se pierde.$(br2)Los compañeros pueden jurar lealtad a Casas distintas."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "requests",
+   "text": "$(l)Pequeñas peticiones$()$(br2)Una $(l)marca naranja$() sobre un habitante indica que necesita algo: un objeto, una persona perdida, una escolta, un recado. Haz clic, escucha, acepta o rechaza.$(br2)Puedes tener $(l)3$() a la vez. Nunca caducan. Dan hasta $(l)40 solari$() al día."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "titles",
+   "text": "$(l)Títulos$()$(br2)Peticiones, misiones, duelos, gusanos montados y asedios resistidos te dan $(l)títulos$(). No dan ventaja, pero los demás leen el tuyo junto a tu nombre y algunos habitantes te saludan con él.$(br2)Elige uno con el $(l)agente de la Cofradía$() de un astropuerto o con tu $(l)consejero$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "trophies",
+   "text": "$(l)Sala de trofeos$()$(br2)Coloca el $(l)estrado$() en tu colonia, bajo techo: acude un guardián. Cuelga los trofeos de los campeones vencidos en marcos, a menos de $(l)12$() bloques.$(br2)Antes de partir, el guardián da una ayuda a todo el equipo presente, durante $(l)40$() minutos de juego. La siguiente elección llega $(l)20$() minutos después."
   }
  ]
 }

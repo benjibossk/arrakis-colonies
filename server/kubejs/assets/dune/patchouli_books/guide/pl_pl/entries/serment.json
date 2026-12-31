@@ -22,6 +22,21 @@
    "type": "patchouli:text",
    "title": "Harkonnenowie",
    "text": "Ród Barona Vladimira, rządzących przyprawą przez strach. Fremeni cię nienawidzą ($(l)-50$()): żadnych karawan.$(br2)Start: pistolet maula. Opowieść: Carthag, Rabban, Thufir Hawat, arena Feyd-Rauthy, danina dla Giedi Prime."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Rangi twojego Rodu$()$(br2)Ród daje ci rangę za reputację i zwycięstwa: rozbite obozy wroga, bitwy wygrane dla niego, odparte oblężenia.$(br2)Każda ranga otwiera jedną usługę, raz dziennie: straż od $(l)2$() do $(l)4$() ludzi na $(l)5$() minut, raport szpiegów, potem rozkaz wojenny. Zapytaj doradcę. Bene Gesserit idą własną drogą."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade",
+   "text": "$(l)Drabina ostrzy$()$(br2)Sześciu mistrzów uczy ostrza, każdy u siebie: Kaladan, Giedi Prime, sicz na Arrakis, Wallach IX, Kaitain, Salusa Secundus.$(br2)Pozdrów mistrza, obejrzyj walkę, potem walcz z ostrzem w dłoni i wyłączoną tarczą. $(l)12$() stopni i $(l)3$() turnieje dają rangę $(l)Mistrza Miecza$(), który szkoli oddziały. Pierwsza wygrana: $(l)40$() do $(l)80$() solari, turniej: $(l)150$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade_guards",
+   "text": "$(li)Zasłona dachu: kucnij tuż przed uderzeniem.$(li)Zasłona pięty: podskocz w chwili uderzenia.$(li)Wolna zasłona: kucaj sekundę i pozwól mu nadejść.$(li)Zasłona cięcia: uderz tuż przed jego ciosem.$(li)Zasłona bezruchu: przez sekundę ani kroku, ani ciosu.$(li)Zasłona miary: cofnij się w chwili uderzenia."
   }
  ]
 }

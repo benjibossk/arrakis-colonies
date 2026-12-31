@@ -1,0 +1,38 @@
+{
+ "name": "Il fronte",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Quando una Casa prepara un attacco, apre un $(l)deposito di guerra$() per $(l)4$() giorni. Clicca sul barile per vedere il piano.$(br2)Riempilo di pane, acqua, polvere da sparo e lamiere di ferro, e copri ogni posto: la tua Casa, o mercenari a $(l)24 solari$() la squadra.$(br2)Poi attacca: ti aspettano $(l)3$() ondate e un capitano."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Pacchi per il fronte$()$(br2)I pacchi di Create con l'indirizzo $(l)front$() portano due rinforzi in battaglia: razioni, poi armi. Il deposito dice che cosa manca.$(br2)A mano, con un treno o un nastro nel barile, o lanciati accanto dall'aria.$(br2)A piedi, può esserci un'imboscata tra $(l)60$() e $(l)170$() blocchi dal deposito."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Supporti in battaglia$()$(br2)Consegna mortai, acqua purificata, fumogeni o razzi al $(l)quartiermastro$() del deposito: conserva fino a $(l)4$() supporti per tipo, per tutti.$(br2)In battaglia, segna un punto con il $(l)bastone del comando$() e scegli il supporto nella finestra, entro $(l)200$() blocchi dal deposito, uno ogni $(l)10$() secondi.$(br2)Il mortaio ferisce anche i tuoi uomini."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)Lo stendardo in campo$()$(br2)Pianta l'asta della tua Casata nella tua colonia: un $(l)portastendardo$() verrà ai suoi piedi. Alza con lui lo stendardo e parti tenendolo in mano.$(br2)Le tue imprese attirano un'imboscata. Vincila per salire di grado, fino a $(l)5$(), e avere una taglia più alta. I compagni entro $(l)64$() blocchi partecipano.$(br2)Torna per essere pagato. Se cadi da solo, perdi solo la taglia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)La piazzaforte$()$(br2)Su sabbia piana, a $(l)250$() blocchi da ogni colonia, il tuo consigliere ti affitta un terreno per $(l)60$() solaris. Costruisci mura, assolda guardie, poi chiama l'assalto: tieni il centro per $(l)5$() minuti al massimo.$(br2)Se cade, metà dei suoi blocchi è persa. La tua colonia non viene mai toccata."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)La campana del fortino$()$(br2)Sul tuo terreno, il $(l)maestro d'armi$() ti lascia esporre spezia: $(l)8$(), $(l)24$() o $(l)64$(). Suona la campana e un esercito verrà a rubarla.$(br2)Ciò che resta alla fine torna a te, con solaris per ogni nemico caduto. Poi attendi $(l)10$() minuti. Più alta la posta, più grande l'esercito."
+  }
+ ]
+}

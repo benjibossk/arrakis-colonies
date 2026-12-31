@@ -46,6 +46,22 @@ function texts() {
   })
 }
 
+// the entry of the guide says the numbers of the rules, in every language (tools/front_guide.py)
+function guide() {
+  const fs = require('fs'), dir = require('path').join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide')
+  const c = vm.createContext({})
+  vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_supply_engine.js'].map(read).join('\n') + ';this.R = { SUP, FRONT_DAYS, FRONT_HIRE }', c)
+  const R = c.R, langs = fs.readdirSync(dir).filter(l => fs.existsSync(dir + '/' + l + '/entries/front.json'))
+  assert.strictEqual(langs.length, 11, 'the front in the guide in 11 languages')
+  langs.forEach(l => {
+    const pages = JSON.parse(fs.readFileSync(dir + '/' + l + '/entries/front.json', 'utf8')).pages
+    const said = a => pages.filter(p => p.anchor == a)[0].text.replace(/\$\([^)]*\)/g, ' ')
+    ;[['front', [R.FRONT_DAYS, R.FRONT_HIRE]], ['supply', [R.SUP.close, R.SUP.sight]]].forEach(([a, ns]) =>
+      ns.forEach(n => assert((said(a).match(/\d+/g) || []).indexOf(String(n)) >= 0, l + ' ' + a + ': the guide says ' + n)))
+    assert(said('supply').indexOf(' ' + R.SUP.address + ' ') > 0, l + ': the address')
+  })
+}
+
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_company_engine.js', 'dune_war_engine.js', 'dune_createlife_engine.js', 'dune_supply_engine.js', 'dune_front_engine.js', 'dune_wargoods_engine.js',
   'dune_field.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost.js', 'dune_company.js', 'dune_wargoods.js', 'dune_supply.js']
 const NAMES = ['SUP', 'SUP_LOADS', 'supMem', 'supCard', 'supSwitch', 'supFill', 'supMeet', 'supLoad', 'supMissing', 'supDone', 'frontForceOpen', 'frontCard', 'frontNextWave', 'frontMem', 'frontMen', 'warGet', 'warPut']
@@ -136,8 +152,10 @@ function play(defect) {
   try_('without a parcel', () => { p.held = p.bag; p.bag = [] }, () => { p.bag = p.held })
   try_('far away', () => { p.x += 300 }, () => { p.x -= 300 })
   p.told.length = 0; seconds(w, api, 3); assert.strictEqual(foes(), 3, 'nobody waits for the carrier'); assert(told('ambush'))
+  seconds(w, api, 2); assert(p.tags.has('dune_front_fighter'), 'the ambush does not aim at the carrier')
   assert.strictEqual(tagged(w, 'dune_front_theirs').length, tagged(w, 'dune_front_theirs').filter(e => !e.tags.contains('sup_foe')).length, 'they count in the battle')
   tagged(w, 'sup_foe').forEach(e => { e.discard() }); seconds(w, api, 10); assert.strictEqual(foes(), 0, 'a second ambush for the same load')
+  assert(!p.tags.has('dune_front_fighter'), 'still a target after the ambush')
   assert.strictEqual(g.supMem.foes.length, 0)
 
   // by air: a parcel lying beside the depot
@@ -160,7 +178,7 @@ function play(defect) {
   assert.deepStrictEqual(w.bad, [])
 }
 
-rules(); texts(); play()
+rules(); texts(); guide(); play()
 const RULE_DEFECTS = {
   'any address': 'SUP.address = "town"',
   'anything is taken': 'clAdd = (o, part, goods) => Object.assign({}, part, goods)',
@@ -178,6 +196,8 @@ const GAME_DEFECTS = {
   'relief only on paper': 'frontStand = () => {}',
   'the holes stay empty': 'frontSummon = () => {}; supMen = () => ({ list: [], how: "care" })',
   'nobody is ambushed': 'supAmbush = () => false',
+  'the ambush only looks': 'supHunted = () => false',
+  'a target for ever': 'fieldPeace = () => {}',
   'fliers are ambushed': 'SUP.high = 999',
   'the ambush never leaves': 'SUP.life = 1e9',
   'towns are not spared': 'crsTowns = () => []',

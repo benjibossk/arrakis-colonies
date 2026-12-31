@@ -22,6 +22,21 @@
    "type": "patchouli:text",
    "title": "Harkonnen",
    "text": "La Casa del Barone Vladimir, padroni della spezia attraverso la paura. I Fremen ti odiano ($(l)-50$()): niente carovane.$(br2)Inizio: una pistola maula. Storia: Carthag, Rabban, Thufir Hawat, l'arena di Feyd-Rautha, il tributo a Giedi Primo."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Gradi della tua Casa$()$(br2)La tua Casa ti dà un grado secondo reputazione e vittorie: accampamenti nemici distrutti, battaglie vinte per lei, assedi respinti.$(br2)Ogni grado apre un servizio, una volta al giorno: una guardia da $(l)2$() a $(l)4$() uomini per $(l)5$() minuti, un rapporto di spie, poi un ordine di guerra. Chiedi al tuo consigliere. Le Bene Gesserit seguono la loro via."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade",
+   "text": "$(l)La scala delle lame$()$(br2)Sei maestri insegnano la lama, ognuno nel suo luogo: Caladan, Giedi Prime, un sietch di Arrakis, Wallach IX, Kaitain, Salusa Secundus.$(br2)Saluta un maestro, osserva un incontro, poi combatti, lama in mano e scudo spento. $(l)12$() gradini e $(l)3$() tornei fanno un $(l)Maestro di Spada$(), che addestra squadre. Prima vittoria: da $(l)40$() a $(l)80$() solari; torneo: $(l)150$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade_guards",
+   "text": "$(li)Guardia del tetto: abbassati appena prima dell'impatto.$(li)Guardia del tallone: salta nel momento dell'impatto.$(li)Guardia lenta: resta abbassato un secondo e lascialo venire.$(li)Guardia di taglio: colpisci appena prima del suo colpo.$(li)Guardia immobile: né un passo né un colpo per un secondo.$(li)Guardia di misura: arretra nel momento dell'impatto."
   }
  ]
 }

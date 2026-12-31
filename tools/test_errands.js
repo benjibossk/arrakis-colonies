@@ -187,7 +187,28 @@ function texts(R) {
   return new Set(keys).size
 }
 
+// the guide says the numbers of the rules, in every language (tools/titles_guide.py)
+function guide(R) {
+  const dir = path.join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide')
+  const langs = fs.readdirSync(dir).filter(l => fs.existsSync(path.join(dir, l, 'entries/equipe.json')))
+  assert.strictEqual(langs.length, 11, 'the guide in 11 languages')
+  langs.forEach(l => {
+    const pages = JSON.parse(fs.readFileSync(path.join(dir, l, 'entries/equipe.json'), 'utf8')).pages
+    const page = a => { const p = pages.filter(x => x.anchor == a); assert.strictEqual(p.length, 1, l + ': one page ' + a); return p[0].text }
+    const said = page('requests').replace(/\$\([^)]*\)/g, ' ').match(/\d+/g)
+    ;[R.ERR.max, R.ERR.solari].forEach(n => assert(said.indexOf(String(n)) >= 0, l + ': the guide says ' + n))
+    page('titles')
+  })
+}
+// both people who change titles have their button: the click on the counsellor is cancelled by dune_counsel.js, so theirs is a line of the page
+function doors() {
+  assert(/self: \[[^\]]*(\][^\]]*)*'dune_title menu', 'ttl\.ask'/.test(read('dune_counsel.js')), 'the counsellor offers the titles')
+  const t = read('dune_titles.js')
+  ;['dune_csl', 'dune_npc_guild_agent'].forEach(tag => assert(t.indexOf("tags.contains('" + tag + "')") > 0, 'the menu answers near ' + tag))
+}
+
 const R = engine()
+guide(R); doors()
 requests(R); play(R); titles(R)
 const count = texts(R)
 

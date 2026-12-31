@@ -1,0 +1,38 @@
+{
+ "name": "Die Front",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Bereitet ein Haus einen Angriff vor, öffnet es für $(l)4$() Tage ein $(l)Kriegsdepot$(). Klickt auf das Fass, um den Plan zu sehen.$(br2)Füllt es mit Brot, Wasser, Schwarzpulver und Eisenblechen und besetzt jeden Posten: euer Haus oder Söldner für $(l)24 Solari$() je Trupp.$(br2)Dann greift an: $(l)3$() Wellen und ein Hauptmann warten."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Pakete für die Front$()$(br2)Create-Pakete mit der Adresse $(l)front$() bringen zwei Ablösungen in die Schlacht: Rationen, dann Waffen. Das Depot sagt, was fehlt.$(br2)Von Hand, per Zug oder Band ins Fass, oder aus der Luft daneben abgeworfen.$(br2)Zu Fuß droht $(l)60$() bis $(l)170$() Blöcke vor dem Depot ein Hinterhalt."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Unterstützung im Kampf$()$(br2)Gebt Mörser, gereinigtes Wasser, Rauch oder Leuchtraketen dem $(l)Quartiermeister$() am Depot: Er hält je Art bis zu $(l)4$() bereit, für alle.$(br2)Markiert im Kampf mit dem $(l)Kommandostab$() einen Ort und wählt die Hilfe im Fenster, höchstens $(l)200$() Blöcke vom Depot, eine alle $(l)10$() Sekunden.$(br2)Mörser treffen auch eigene Männer."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)Das Banner im Feld$()$(br2)Pflanzt den Fahnenmast eures Hauses in eurer Kolonie auf: Ein $(l)Bannerträger$() kommt. Hisst bei ihm das Banner und zieht mit der Kriegsstandarte in der Hand los.$(br2)Taten für euer Haus locken einen Hinterhalt an. Schlagt ihn für einen Rang, bis zu $(l)5$(), und mehr Prämie. Gefährten im Umkreis von $(l)64$() Blöcken zählen mit.$(br2)Kehrt zurück für den Lohn. Wer allein fällt, verliert nur die Prämie."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)Die Festung$()$(br2)Auf ebenem Sand, $(l)250$() Blöcke von jeder Kolonie entfernt, vermietet dir dein Berater ein Feld für $(l)60$() Solaris. Bau Mauern, heuere Wachen an und ruf den Angriff: Halte die Mitte höchstens $(l)5$() Minuten.$(br2)Fällt sie, ist die Hälfte ihrer Blöcke verloren. Deine Kolonie bleibt immer verschont."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)Die Glocke des Stützpunkts$()$(br2)Auf deinem Feld lässt dich der $(l)Waffenmeister$() Spice auslegen: $(l)8$(), $(l)24$() oder $(l)64$(). Läute die Glocke, und eine Armee kommt, um es zu stehlen.$(br2)Was am Ende noch da ist, bekommst du zurück, dazu Solaris je gefallenem Feind. Danach $(l)10$() Minuten warten. Je höher der Einsatz, desto größer die Armee."
+  }
+ ]
+}

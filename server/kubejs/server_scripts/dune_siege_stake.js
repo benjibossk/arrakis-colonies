@@ -1,7 +1,7 @@
 // The assault a player calls upon himself, in the game (rules: dune_siege_stake_engine.js). On a rented plot the
 // master-at-arms stands by the middle. Two piles of spice are set out before the enemy, the bell is rung, and the
 // ordinary assault of the strongpoint comes to steal them. Only the stake, and the hired men who fall, can be lost.
-// Closed until an operator types /dune_provoke on. Called by dune_siege.js, one line in each place.
+// Opened by the register of lots (dune_lots_engine.js), after the strongpoint itself. Called by dune_siege.js, one line in each place.
 const PrvBox = Java.loadClass('net.minecraft.world.phys.AABB')
 let prvMem = { none: 0, missing: [0, 0] }
 function prvOpen(s) { return s.persistentData.getBoolean('dune_provoke_on') == true }

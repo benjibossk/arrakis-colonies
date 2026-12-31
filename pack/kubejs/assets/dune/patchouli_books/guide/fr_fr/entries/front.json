@@ -1,0 +1,38 @@
+{
+ "name": "Le front",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Quand une Maison prépare une attaque, elle ouvre un $(l)dépôt de guerre$() pour $(l)4$() jours. Cliquez sur son tonneau pour voir le plan.$(br2)Remplissez-le de pain, d'eau, de poudre et de tôles de fer, et tenez chaque poste : votre Maison, ou des mercenaires à $(l)24 solaris$() l'escouade.$(br2)Puis attaquez : $(l)3$() vagues et un capitaine vous attendent."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Colis pour le front$()$(br2)Des colis Create à l'adresse $(l)front$() amènent deux relèves dans la bataille : les vivres, puis les armes. Le dépôt dit ce qui manque.$(br2)À la main, par train ou tapis dans le tonneau, ou jetés à côté depuis les airs.$(br2)À pied, une embuscade peut attendre entre $(l)60$() et $(l)170$() blocs du dépôt."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Appuis en bataille$()$(br2)Donnez mortiers, eau purifiée, fumigènes ou fusées au $(l)quartier-maître$() du dépôt : il garde jusqu'à $(l)4$() appuis de chaque sorte, pour tous.$(br2)En bataille, marquez un lieu avec le $(l)bâton de commandement$() et choisissez l'appui dans sa fenêtre, à $(l)200$() blocs du dépôt au plus, un toutes les $(l)10$() secondes.$(br2)Le mortier blesse aussi vos hommes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)La bannière portée$()$(br2)Plantez le grand mât de votre Maison dans votre colonie : un $(l)porte-étendard$() vient à son pied. Levez la bannière avec lui, puis partez l'étendard en main.$(br2)Vos exploits attirent une embuscade. Battez-la pour gagner un grade, jusqu'à $(l)5$(), et une prime plus forte. Vos compagnons à moins de $(l)64$() blocs y participent.$(br2)Revenez pour être payé. Si vous tombez seul, seule la prime est perdue."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)La place forte$()$(br2)Sur du sable plat, à $(l)250$() blocs de toute colonie, votre conseiller vous loue un terrain pour $(l)60$() solaris. Bâtissez des murs, engagez des gardes, puis appelez l'assaut : tenez le milieu $(l)5$() minutes au plus.$(br2)Si elle tombe, la moitié de ses blocs est perdue. Votre colonie n'est jamais touchée."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)La cloche du fortin$()$(br2)Sur votre terrain, le $(l)maître d'armes$() vous laisse exposer de l'épice : $(l)8$(), $(l)24$() ou $(l)64$(). Sonnez la cloche et une armée vient la voler.$(br2)Ce qui reste à la fin vous revient, avec des solaris par ennemi tombé. Attendez ensuite $(l)10$() minutes. Plus la mise est grosse, plus l'armée est grande."
+  }
+ ]
+}

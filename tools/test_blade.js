@@ -53,6 +53,16 @@ function rules(g) {
   })
   assert.strictEqual(new Set(R.map(r => r.teach).filter(Boolean)).size, 6, 'six guards, each taught once')
   assert.strictEqual(R.filter(r => r.teach).length, 6)
+  // the pages of the guide say these numbers and these guards, in every language (tools/blade_guide.py)
+  const dune = root + '/server/kubejs/assets/dune/', nums = [R.length, g.BLADE_CUPS.length, g.BLADE.pay[0], g.BLADE.pay[2], g.BLADE.cup].sort((x, y) => x - y).join()
+  const books = fs.readdirSync(dune + 'patchouli_books/guide').filter(l => /^[a-z]{2}_[a-z]{2}$/.test(l))
+  assert.strictEqual(books.length, 11)
+  books.forEach(l => {
+    const pages = JSON.parse(fs.readFileSync(`${dune}patchouli_books/guide/${l}/entries/serment.json`, 'utf8')).pages, page = a => pages.find(p => p.anchor == a).text
+    const words = JSON.parse(fs.readFileSync(`${dune}lang/${l}.json`, 'utf8'))
+    assert.strictEqual(page('blade').match(/\$\(l\)\d+/g).map(x => +x.slice(4)).sort((x, y) => x - y).join(), nums, l)
+    Object.keys(g.BLADE_GUARDS).forEach(k => assert(page('blade_guards').indexOf(words['dune.blade.guard.' + k]) >= 0, l + ' ' + k))
+  })
   // the guards needed by a strict master have been taught before him
   const known = {}
   R.forEach((r, i) => {
@@ -342,6 +352,14 @@ function game(defect) {
   api.ctx.HERE = false; p.x = 200; step(40); p.x = 0.5
   assert(!bodies('dune_blade_master').length && !bodies('dune_blade_pupil').length, 'bodies left behind')
   api.ctx.HERE = true; step(40); assert(bodies('dune_blade_pupil').length == 1 && bodies('dune_blade_master').length == 1)
+  // he may stand outside the walls: beside him one is still with him, and he always comes back to the same place
+  const stood = bodies('dune_blade_master')[0], home = [stood.x, stood.z], from = p.x
+  api.ctx.HERE = false; p.x = stood.x + 2; delete book().found.vey; sent.length = 0
+  g.bladeFind(s, p); assert(book().found.vey && !told('blade.no.nobody'), 'nobody beside the master')
+  vm.runInContext("bladeBodyDrop('m:vey')", api.ctx); p.x = stood.x + 6; step(40)
+  assert(bodies('dune_blade_master').length == 1 && bodies('dune_blade_master')[0].x == home[0] && bodies('dune_blade_master')[0].z == home[1], 'the master walked away from his house')
+  p.x = stood.x + 9; sent.length = 0; g.bladeFind(s, p); assert(told('blade.no.nobody'), 'a master heard from too far')
+  p.x = from; api.ctx.HERE = true; step(40)
   g.duelSweep(s); assert(bodies('dune_blade_pupil').length == 1, 'the pupil was swept')
   g.bladeSwitch(s, p, false); step(40); assert(!bodies('dune_blade_master').length && !bodies('dune_blade_pupil').length, 'bodies while closed')
   g.bladeSwitch(s, p, true)
@@ -387,6 +405,8 @@ const DEFECTS = [
   ['no announced move', engine, 'bladeTurn = () => []'],
   ['no master in the house', 'bladeMasterStand = () => {}'],
   ['bodies never taken back', 'bladeBodySeen = () => true'],
+  ['nobody beside a master outside the walls', 'bladeBeside = () => false'],
+  ['a master heard from anywhere', 'bladeBeside = () => true'],
   ['a squad guard that never rests', 'bladeSquadGuard = (function (old) { return (e, v, foe) => { Object.keys(bladeSquads).forEach(k => bladeSquads[k].rest = {}); return old(e, v, foe) } })(bladeSquadGuard)'],
   ['the pupil teaches from anywhere', 'frontFar = () => 0'],
   ['a pupil swept away', 'bladeStrayBody = en => en.getTags().contains("dune_blade_body") == true']

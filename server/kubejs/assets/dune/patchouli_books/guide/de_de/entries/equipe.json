@@ -11,6 +11,21 @@
   {
    "type": "patchouli:text",
    "text": "Dein Team teilt auch seine Kolonien: Jedes Mitglied, das online ist, wird in Sekunden $(l)Offizier$() der Kolonie des Besitzers. Dieser kann den Rang im Rathaus ändern.$(br2)Wer das Team verlässt, verliert ihn.$(br2)Mitglieder dürfen verschiedenen Häusern Treue schwören."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "requests",
+   "text": "$(l)Kleine Bitten$()$(br2)Ein $(l)orangefarbenes Zeichen$() über einem Bewohner heißt: Er braucht etwas. Einen Gegenstand, eine vermisste Person, Geleit, eine Nachricht. Klicke, höre zu, nimm an oder lehne ab.$(br2)Du kannst $(l)3$() zugleich haben. Sie verfallen nie. Sie bringen bis zu $(l)40 Solari$() am Tag."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "titles",
+   "text": "$(l)Titel$()$(br2)Bitten, Missionen, Duelle, Wurmritte und gehaltene Belagerungen bringen dir $(l)Titel$(). Sie geben keinen Vorteil, aber die anderen lesen deinen neben deinem Namen, und manche Bewohner grüßen dich damit.$(br2)Wähle einen beim $(l)Gildenagenten$() eines Raumhafens oder bei deinem $(l)Berater$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "trophies",
+   "text": "$(l)Trophäenhalle$()$(br2)Stell das $(l)Podest$() in deiner Kolonie unter ein Dach: Ein Hüter kommt dazu. Häng die Trophäen besiegter Champions in Rahmen, höchstens $(l)12$() Blöcke entfernt.$(br2)Vor dem Aufbruch gibt der Hüter dem ganzen anwesenden Team eine Hilfe für $(l)40$() Spielminuten. Die nächste Wahl folgt $(l)20$() Minuten später."
   }
  ]
 }

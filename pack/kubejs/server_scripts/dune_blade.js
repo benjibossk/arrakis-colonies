@@ -63,6 +63,17 @@ function bladeAt(p, world, tag) {
   } catch (err) { console.error('[dune] the house of a master was not read: ' + err); return false }
 }
 
+// The master may stand a few steps outside the walls: beside the place where he was stood, one is still with him.
+const BLADE_BESIDE = 8         // blocks around the master
+const bladeSpots = {}          // master: { dim, x, y, z }, set only from inside the house
+function bladeBeside(p, m) {
+  const at = bladeSpots[m]
+  return !!at && String(p.level.dimension) == at.dim && Math.hypot(p.x - at.x, p.z - at.z) <= BLADE_BESIDE && Math.abs(p.y - at.y) <= BLADE_BESIDE
+}
+function bladeWith(p, world, tag) {
+  return bladeAt(p, world, tag) || Object.keys(BLADE_MASTERS).some(k => BLADE_MASTERS[k].world == world && BLADE_MASTERS[k].tag == tag && bladeBeside(p, k))
+}
+
 // ---------- the card ----------
 function bladeCard(s, p) {
   const st = bladeLoad(s), book = bladeOf(s, p)
@@ -91,7 +102,7 @@ function bladeCard(s, p) {
 function bladeFind(s, p) {
   const st = bladeLoad(s), book = bladeOf(s, p)
   if (!st.open) return bladeNo(p, 'closed')
-  const m = Object.keys(BLADE_MASTERS).find(k => bladeAt(p, BLADE_MASTERS[k].world, BLADE_MASTERS[k].tag))
+  const m = Object.keys(BLADE_MASTERS).find(k => bladeWith(p, BLADE_MASTERS[k].world, BLADE_MASTERS[k].tag))
   if (!m) return bladeNo(p, 'nobody')
   const beaten = BLADE_RUNGS.some((r, i) => r.m == m && book.won[i + 1])
   book.found[m] = 1
@@ -125,7 +136,7 @@ function bladeWatch(s, p, n, test) {
   const st = bladeLoad(s), book = bladeOf(s, p), id = String(p.uuid), r = BLADE_RUNGS[n - 1], m = BLADE_MASTERS[r.m]
   if (!test && !st.open) return bladeNo(p, 'closed')
   if (!test && bladeWhy(book, n)) return bladeNo(p, bladeWhy(book, n))
-  if (!test && !bladeAt(p, m.world, m.tag)) return bladeNo(p, 'here')
+  if (!test && !bladeWith(p, m.world, m.tag)) return bladeNo(p, 'here')
   if (bladeMem.demos[id] || duelOf(p)) return bladeNo(p, 'busy')
   const level = p.level, dim = String(level.dimension), spot = duelSpot(level, p.x, p.y, p.z, 6, 3)
   if (!spot) return bladeNo(p, 'room')
@@ -173,7 +184,7 @@ function bladeStart(s, p, kind, n, test, extra) {
     if (kind == 'again' && !book.won[n]) return bladeNo(p, 'order')
     let why = kind == 'cup' ? bladeCupWhy(book, n) : kind == 'rung' ? bladeWhy(book, n) : null
     if (why) return bladeNo(p, why)
-    if (!bladeAt(p, cup ? cup.world : m.world, cup ? cup.tag : m.tag)) return bladeNo(p, 'here')
+    if (!bladeWith(p, cup ? cup.world : m.world, cup ? cup.tag : m.tag)) return bladeNo(p, 'here')
   }
   if (bladeMem.demos[id]) bladeDemoEnd(s, id)
   if (duelOf(p) || boutOf(p)) return bladeNo(p, 'busy')
@@ -240,7 +251,7 @@ function bladeCup(s, p, i, test) {
   const st = bladeLoad(s), book = bladeOf(s, p), id = String(p.uuid)
   if (!test && !st.open) return bladeNo(p, 'closed')
   if (!test && bladeCupWhy(book, i)) return bladeNo(p, bladeCupWhy(book, i))
-  if (!test && !bladeAt(p, cup.world, cup.tag)) return bladeNo(p, 'here')
+  if (!test && !bladeWith(p, cup.world, cup.tag)) return bladeNo(p, 'here')
   if (duelOf(p) || boutOf(p)) return bladeNo(p, 'busy')
   // the same words until a bout is fought: asking again teaches nothing new
   if (!bladeMem.drug[id]) bladeMem.drug[id] = { i: i, test: !!test, puzzle: bladeDrug(id + ':' + (book.tries || 0)) }

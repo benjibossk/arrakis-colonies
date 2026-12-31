@@ -11,6 +11,21 @@
   {
    "type": "patchouli:text",
    "text": "La squadra condivide anche le colonie: ogni compagno connesso diventa $(l)ufficiale$() della colonia del proprietario in pochi secondi. Il proprietario può cambiare il grado nel municipio.$(br2)Chi lascia la squadra lo perde.$(br2)I compagni possono giurare fedeltà a Casate diverse."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "requests",
+   "text": "$(l)Piccole richieste$()$(br2)Un $(l)segno arancione$() sopra un abitante indica che ha bisogno di qualcosa: un oggetto, una persona da ritrovare, una scorta, un messaggio. Clicca, ascolta, accetta o rifiuta.$(br2)Puoi averne $(l)3$() insieme. Non scadono mai. Rendono fino a $(l)40 solari$() al giorno."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "titles",
+   "text": "$(l)Titoli$()$(br2)Richieste, missioni, duelli, vermi cavalcati e assedi respinti ti danno dei $(l)titoli$(). Non danno vantaggi, ma gli altri leggono il tuo accanto al nome e alcuni abitanti ti salutano così.$(br2)Scegline uno dall'$(l)agente della Gilda$() di uno spazioporto o dal tuo $(l)consigliere$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "trophies",
+   "text": "$(l)Sala dei trofei$()$(br2)Posa la $(l)pedana$() nella tua colonia, sotto un tetto: arriva un custode. Appendi i trofei dei campioni battuti in cornici, entro $(l)12$() blocchi.$(br2)Prima di partire, il custode dà un aiuto a tutta la squadra presente, per $(l)40$() minuti di gioco. La scelta successiva arriva $(l)20$() minuti dopo."
   }
  ]
 }

@@ -538,7 +538,12 @@ function sgeOver(s, st, end) {
   pay.forEach(q => fieldGive(s, q[0], 'dune:solari', q[1]))
   // dune_hlm.js: those who held it, and are there to hear it
   if (!taken && !st.robot && typeof hlmWin == 'function') joueurs(s).filter(p => pay.some(q => q[0] == String(p.uuid))).forEach(p => hlmWin(p, 'siege', st.doctrine, 'dune.sge.army.' + sgeName(st.doctrine)))
-  if (typeof ttlDeed == 'function') pay.forEach(q => { const d = frontOnline(s, q[0]); if (d) ttlDeed(d, 'siege') }) // dune_titles.js
+  // the holder is paid twice, for the defence and for the lease: one siege all the same
+  pay.map(q => String(q[0])).filter((id, i, all) => all.indexOf(id) == i).forEach(id => {
+    const d = frontOnline(s, id)
+    if (d && typeof ttlDeed == 'function') ttlDeed(d, 'siege') // dune_titles.js
+    if (d && typeof rnkDeed == 'function') rnkDeed(d) // dune_ranks.js
+  })
   if (bait) prvPay(s, st, bait)
   else if (typeof cmpSiege == 'function') cmpSiege(s, st, end, pay) // dune_campaign.js
   console.info('SIEGE report ' + st.num + ' ' + sgeMem.slow + ' ms ' + JSON.stringify(report))

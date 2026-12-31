@@ -1,6 +1,6 @@
 // The trophy hall, in the game (rules: dune_trophyhall_engine.js). The stand is set down in a colony, under a roof; its
 // keeper comes to stand beside it and reads the trophies of champions framed around. Before leaving, the team takes the
-// breath of a single one. Closed until an operator types /dune_trophies on.
+// breath of a single one. An operator closes it with /dune_trophies off.
 // Read by dune_survival.js (thrNoise) and dune_storms.js (thrHas).
 const THR_BLOCK = 'dune:trophy_stand'
 const ThrBox = Java.loadClass('net.minecraft.world.phys.AABB')
@@ -181,7 +181,18 @@ function thrPoll(s) {
     thrForget(book, at)
     changed = true
   })
+  thrStray(book, people)
   if (changed) thrSave(s)
+}
+// The team moved its hall to another stand: the keeper of the first one goes, as soon as somebody is near him
+function thrStray(book, people) {
+  let marks = Object.keys(book.halls).map(id => book.halls[id].at).filter(at => at[0]).map(at => at[0] + ' ' + thrMark(at))
+  people.forEach(p => {
+    let dim = String(p.level.dimension)
+    thrAround(p.level, [dim, Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)], 32, 24).forEach(en => {
+      if (en.getTags().contains('thr_keeper') && !marks.some(m => m.indexOf(dim + ' ') == 0 && en.getTags().contains(m.substring(dim.length + 1)))) en.discard()
+    })
+  })
 }
 function thrQuick(s, p) {
   let r = thrLoad(s).out[String(p.uuid)]

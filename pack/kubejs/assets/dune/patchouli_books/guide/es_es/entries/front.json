@@ -1,0 +1,38 @@
+{
+ "name": "El frente",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Cuando una Casa prepara un ataque, abre un $(l)depósito de guerra$() durante $(l)4$() días. Haz clic en su barril para ver el plan.$(br2)Llénalo de pan, agua, pólvora y láminas de hierro, y cubre cada puesto: tu Casa, o mercenarios por $(l)24 solari$() la escuadra.$(br2)Luego ataca: te esperan $(l)3$() oleadas y un capitán."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Paquetes para el frente$()$(br2)Los paquetes de Create con la dirección $(l)front$() traen dos relevos a la batalla: raciones y luego armas. El depósito dice qué falta.$(br2)A mano, en tren o cinta hasta el barril, o lanzados al lado desde el aire.$(br2)A pie, puede haber una emboscada entre $(l)60$() y $(l)170$() bloques del depósito."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Apoyos en batalla$()$(br2)Entrega morteros, agua purificada, humo o bengalas al $(l)intendente$() del depósito: guarda hasta $(l)4$() apoyos de cada tipo, para todos.$(br2)En batalla, marca un lugar con el $(l)bastón de mando$() y elige el apoyo en su ventana, a $(l)200$() bloques del depósito como máximo, uno cada $(l)10$() segundos.$(br2)El mortero también hiere a tus hombres."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)El estandarte en campaña$()$(br2)Planta el asta de tu Casa en tu colonia: un $(l)portaestandarte$() acudirá a su pie. Alza con él el estandarte y parte llevándolo en la mano.$(br2)Tus hazañas atraen una emboscada. Véncela para ganar un grado, hasta $(l)5$(), y más recompensa. Los compañeros a menos de $(l)64$() bloques participan.$(br2)Vuelve para cobrar. Si caes a solas, solo pierdes la recompensa."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)La plaza fuerte$()$(br2)Sobre arena llana, a $(l)250$() bloques de toda colonia, tu consejero te alquila un terreno por $(l)60$() solaris. Levanta muros, contrata guardias y llama al asalto: defiende el centro $(l)5$() minutos como máximo.$(br2)Si cae, se pierde la mitad de sus bloques. Tu colonia nunca corre peligro."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)La campana del fortín$()$(br2)En tu terreno, el $(l)maestro de armas$() te deja exponer especia: $(l)8$(), $(l)24$() o $(l)64$(). Toca la campana y un ejército vendrá a robarla.$(br2)Lo que quede al final vuelve a ti, con solaris por cada enemigo caído. Luego espera $(l)10$() minutos. Cuanto mayor la apuesta, mayor el ejército."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "Front",
+ "icon": "minecraft:shield",
+ "category": "dune:coop",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "anchor": "front",
+   "text": "Gdy Ród szykuje atak, otwiera $(l)skład wojenny$() na $(l)4$() dni. Kliknij beczkę, aby zobaczyć plan.$(br2)Napełnij go chlebem, wodą, prochem i blachami żelaznymi i obsadź każdy posterunek: twój Ród albo najemnicy za $(l)24 solari$() za oddział.$(br2)Potem atakuj: czekają $(l)3$() fale i kapitan."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supply",
+   "text": "$(l)Paczki na front$()$(br2)Paczki z Create z adresem $(l)front$() sprowadzają do bitwy dwie zmiany: najpierw racje, potem broń. Skład mówi, czego brakuje.$(br2)Ręcznie, pociągiem lub taśmą do beczki albo zrzucone obok z powietrza.$(br2)Pieszo możesz trafić na zasadzkę od $(l)60$() do $(l)170$() bloków od składu."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Wsparcie w bitwie$()$(br2)Oddaj moździerze, oczyszczoną wodę, dym lub race $(l)kwatermistrzowi$() przy składzie: trzyma do $(l)4$() wsparć każdego rodzaju, dla wszystkich.$(br2)W bitwie wskaż miejsce $(l)buławą dowódcy$() i wybierz wsparcie w jej oknie, do $(l)200$() bloków od składu, jedno co $(l)10$() sekund.$(br2)Moździerz rani też twoich ludzi."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "banner",
+   "text": "$(l)Sztandar w polu$()$(br2)Postaw maszt swojego Rodu w kolonii: przyjdzie do niego $(l)chorąży$(). Wznieś u niego sztandar i rusz z nim w dłoni.$(br2)Czyny dla Rodu ściągają zasadzkę. Pokonaj ją, by zdobyć stopień, najwyżej $(l)5$(), i większą nagrodę. Towarzysze w promieniu $(l)64$() bloków też biorą udział.$(br2)Wróć po zapłatę. Jeśli padniesz w samotności, przepada tylko nagroda."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)Warownia$()$(br2)Na równym piasku, $(l)250$() bloków od każdej kolonii, doradca wynajmie ci działkę za $(l)60$() solarisów. Zbuduj mury, najmij strażników i wezwij szturm: utrzymaj środek najwyżej $(l)5$() minut.$(br2)Jeśli padnie, tracisz połowę jej bloków. Twoja kolonia jest zawsze bezpieczna."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)Dzwon umocnienia$()$(br2)Na twojej działce $(l)mistrz broni$() pozwala wystawić przyprawę: $(l)8$(), $(l)24$() albo $(l)64$(). Uderz w dzwon, a armia przyjdzie ją ukraść.$(br2)Co zostanie na końcu, wraca do ciebie, z solarisami za każdego poległego wroga. Potem odczekaj $(l)10$() minut. Im większa stawka, tym większa armia."
+  }
+ ]
+}

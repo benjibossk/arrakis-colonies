@@ -1,5 +1,5 @@
 // Supply under fire, in the game: /dune_supply (rules: dune_supply_engine.js, design: docs/CREATE_LIFE.md).
-// Closed until an operator types /dune_supply on. Three ways for a parcel: in the hand at the barrel of the depot, into
+// A lot of dune_lots_engine.js: it opens by itself with the front. Three ways for a parcel: in the hand at the barrel of the depot, into
 // that barrel by a machine (a train that unloads, a belt, a chute), or dropped from the air beside it.
 // Called by dune_front.js and dune_sixfronts.js: supLine (card of the front), supWave (a wave begins).
 const supMem = { foes: [], summoning: false }
@@ -129,6 +129,14 @@ function supAmbush(s, st, p, site) {
     soundAt(q.level, q.x, q.y, q.z, 'minecraft:event.raid.horn', 'hostile', 1, 1)
   })
   return true
+}
+// Every second, from dune_field.js, which takes the tag back. true: men of the ambush are in the world, and they aim at those near them
+function supHunted(s) {
+  if (!supMem.foes.length) return false
+  let men = supFoesLeft(s)
+  joueurs(s).filter(p => p.isAlive() == true && !p.isCreative() && !p.isSpectator() && String(p.level.dimension) == FRONT_DIM &&
+    men.some(en => frontFar(p, en.x, en.z) <= 48)).forEach(p => fieldFighters(p))
+  return men.length > 0
 }
 // One that comes back with its ground was left behind by a restart
 Object.keys(FRONT_CHIEFS).reduce((l, h) => l.concat(FRONT_FOES[h]), []).filter((t, i, l) => l.indexOf(t) == i).forEach(type => {

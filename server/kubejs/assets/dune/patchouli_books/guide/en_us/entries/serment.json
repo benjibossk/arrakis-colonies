@@ -22,6 +22,21 @@
    "type": "patchouli:text",
    "title": "Harkonnen",
    "text": "The House of Baron Vladimir, masters of the spice through fear. The Fremen hate you ($(l)-50$()): no caravans.$(br2)Start: a maula pistol. Story: Carthag, Rabban, Thufir Hawat, Feyd-Rautha's arena, the tribute to Giedi Prime."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Ranks of your House$()$(br2)Your House gives you a rank for your standing and your victories: enemy camps broken, battles won for it, sieges held.$(br2)Each rank opens a service, once a day: a guard of $(l)2$() to $(l)4$() men for $(l)5$() minutes, a spy report on enemy camps, then a war order. Ask your counsellor for your rank. The Bene Gesserit follow their own path."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade",
+   "text": "$(l)The ladder of blades$()$(br2)Six masters teach the blade, each in one place: Caladan, Giedi Prime, a sietch of Arrakis, Wallach IX, Kaitain, Salusa Secundus.$(br2)Greet a master, watch a bout, then fight, blade in hand and shield off. $(l)12$() steps and $(l)3$() tournaments make a $(l)Swordmaster$(), who trains squads. Each first win pays $(l)40$() to $(l)80$() solari, a tournament $(l)150$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade_guards",
+   "text": "$(li)Roof guard: sneak just before the blow lands.$(li)Heel guard: jump as the blow lands.$(li)Slow guard: stay sneaking for a second and let it come.$(li)Cut guard: strike just before their blow lands.$(li)Still guard: neither move nor strike for a second.$(li)Measure guard: step back as the blow lands."
   }
  ]
 }

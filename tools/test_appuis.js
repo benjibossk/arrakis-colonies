@@ -73,6 +73,19 @@ const clean = t => assert.deepStrictEqual(t.w.bad, [])
 const wait = (t, n) => seconds(t.w, t.api, n)
 
 const TESTS = {
+  // the entry of the guide says the numbers of the rules, in every language (tools/front_guide.py)
+  guide() {
+    const w = makeWorld(1), g = boot(w, FILES, NAMES.concat('APU_REACH', 'APU_REST'), extra(w)).g
+    const dir = require('path').join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide')
+    const langs = fs.readdirSync(dir).filter(l => fs.existsSync(dir + '/' + l + '/entries/front.json'))
+    assert.strictEqual(langs.length, 11, 'the supports in the guide in 11 languages')
+    langs.forEach(l => {
+      const page = JSON.parse(fs.readFileSync(dir + '/' + l + '/entries/front.json', 'utf8')).pages.filter(p => p.anchor == 'supports')[0]
+      const said = page.text.replace(/\$\([^)]*\)/g, ' ').match(/\d+/g).map(Number)
+      assert(g.APU_KINDS.every(k => g.APU[k].max == said[0]), l + ': the supports kept')
+      assert.deepStrictEqual(said.slice(1), [g.APU_REACH, g.APU_REST], l + ': the reach and the wait')
+    })
+  },
   rules() {
     const w = makeWorld(1), g = boot(w, FILES, NAMES, extra(w)).g
     const st = g.apuFix(null), q = k => ({ kind: k, x: 1, z: 2, by: 'a', key: 'f1' })
