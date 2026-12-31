@@ -1,6 +1,6 @@
 // Three industries, in the game: the places of the raw goods, the workshops of the town, the two buyers and the proofs.
 // Rules and recipes in dune_industry_engine.js. Saved in persistentData 'dune_industry' { open, runs, paid, sold, trash, num }.
-// The recipes are always open; the places and the commands are closed until an operator writes /dune_industry on.
+// The recipes are always open; the places and the commands open with the lot (dune_lots_engine.js).
 // Blocks go in the air only, on natural ground that is nobody's, are noted, and are taken back; one no longer ours is left alone.
 
 const IColonyManagerInd = Java.loadClass('com.minecolonies.api.colony.IColonyManager')

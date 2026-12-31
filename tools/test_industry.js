@@ -146,6 +146,21 @@ function check(defect) {
   return { recipes, items, all }
 }
 
+// the page of the guide says the numbers of the game
+{
+  const g = vm.createContext({})
+  vm.runInContext(read('server_scripts/dune_industry_engine.js') + '\nthis.want = [IND.sources, IND.lot, IND.proofPay].map(String).sort()', g)
+  const book = path.join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide')
+  const langs = fs.readdirSync(book).filter(l => fs.existsSync(path.join(book, l, 'entries/ressources.json')))
+  assert.strictEqual(langs.length, 11, 'eleven languages')
+  langs.forEach(l => {
+    const page = JSON.parse(fs.readFileSync(path.join(book, l, 'entries/ressources.json'), 'utf8')).pages.find(p => p.anchor === 'industry')
+    assert(page, l + ': no page')
+    const said = page.text.match(/\$\(l\)\d+\$\(\)/g).map(m => m.replace(/\D/g, '')).sort()
+    assert.strictEqual(said.join(), Array.from(g.want).join(), l + ': other numbers than the game')
+  })
+}
+
 const out = check()
 // each fault put back must be seen
 const DEFECTS = [
