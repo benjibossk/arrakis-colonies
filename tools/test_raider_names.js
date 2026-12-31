@@ -20,6 +20,8 @@ const WRITTEN = [
   ['dune_camps.js', 'dune.npc.${f}_captain', src => { const c = table(src, 'dune_camps.js', 'DUNE_CAMPS'); return Object.keys(c).filter(f => c[f].chief).map(f => `dune.npc.${f}_captain`) }],
   // the opponents of the ladder of blades: the lines of dune_blade.js which added() reads
   ['dune_blade.js', '${k.name}', src => added({ 'dune_blade.js': src['dune_blade.js'] })],
+  // the armed men of the network of Kynes: every name given to netMan, in both scripts
+  ['dune_network.js', '${name}', src => [].concat(...['dune_network.js', 'dune_network_after.js'].map(f => [...src[f].matchAll(/ netMan\(s, [^'\n]*'([^']+)'( \+ kind)?/g)].map(m => m[2] ? [.../NET_BAND = \{([^}]*)\}/.exec(src['dune_network_engine.js'])[1].matchAll(/(\w+):/g)].map(k => k[1]).map(k => m[1] + k) : [m[1]]))).flat()],
   // the enemies of the trial of Salusa Secundus: one key for each kind of SLS_FOES
   ['dune_salusa.js', 'dune.salusa.foe.${kind}', () => ['hunter', 'prisoner', 'sardaukar', 'operator', 'head'].map(k => 'dune.salusa.foe.' + k)],
   // the master in his house and the pupil: NoAI and invulnerable, nobody dies by them
@@ -39,7 +41,7 @@ const added = src => {
   return out
 }
 // where a raider is called, and how many times in each script
-const PLACES = { 'dune_rockline.js': 1, 'dune_blade.js': 1, 'dune_blade_after.js': 1, 'dune_ixian.js': 1, 'dune_jihad.js': 1, 'dune_network.js': 1, 'dune_network_after.js': 1, 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_freight.js': 1, 'dune_imperium.js': 1, 'dune_industry.js': 1, 'dune_lostsietch.js': 1, 'dune_salusa.js': 1, 'dune_sea.js': 1, 'dune_dig_rivals.js': 1, 'dune_createlife.js': 1 }
+const PLACES = { 'dune_rockline.js': 1, 'dune_blade.js': 1, 'dune_blade_after.js': 1, 'dune_ixian.js': 1, 'dune_jihad.js': 1, 'dune_network.js': 1, 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_freight.js': 1, 'dune_imperium.js': 1, 'dune_industry.js': 1, 'dune_lostsietch.js': 1, 'dune_salusa.js': 1, 'dune_sea.js': 1, 'dune_dig_rivals.js': 1, 'dune_createlife.js': 1 }
 // a call: the body written out, or any top-level constant of any script which holds a MineColonies body (or DUEL_TYPE)
 const raider = src => {
   const consts = ['DUEL_TYPE']
@@ -93,5 +95,6 @@ seen('a new champion', put('dune_champions_engine.js', "  atreides: { world: 'ca
 seen('a champion under another key', put('dune_champions.js', 'dune.champ.name.${k}', 'dune.champ.title.${k}'), files, /add it to WRITTEN/)
 seen('a new kind of opponent', put('dune_tleilax.js', "name: 'dune.tleilax.dancer'", "name: 'dune.tleilax.other'"), files, /dune\.tleilax\.other/)
 seen('a body under a constant of its own', Object.assign({}, real, { 'dune_new.js': "const NEW_BODY = 'minecolonies:barbarian'\nconst x = `summon ${NEW_BODY} ~ ~ ~`\n" }), files, /add it to PLACES/)
+seen('another man of the network', put('dune_network_after.js', "'dune.net.band.' + kind", "'dune.net.gang.' + kind"), files, /dune\.net\.gang/)
 seen('a raider called elsewhere', Object.assign({}, real, { 'dune_new.js': 'const x = `summon minecolonies:barbarian ~ ~ ~`\n' }), files, /add it to PLACES/)
 console.log(`raider names ok, ${defects} defects put back and all seen`)
