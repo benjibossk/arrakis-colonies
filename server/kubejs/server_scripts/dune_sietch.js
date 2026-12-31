@@ -79,6 +79,7 @@ function naibTalk(p) {
   if (sietchGuest(p) && getRep(p, 'fremen') >= SIETCH_ROOMS.workshop) dvTellraw(p.server, p, [dvButton('sietch.rooms_button', 'gold', '/dune_sietch rooms')])
   sroomTalk(p)   // dune_sietchrooms.js: the common cistern
   if (typeof vilTalk == 'function') vilTalk(p)   // dune_villages.js
+  if (typeof hlmTalk == 'function') hlmTalk(p, 'fremen_naib')   // dune_hlm.js: a krys, or a blade in hand
 }
 function masterTalk(server, p) {
   const state = p.persistentData.getInt('dune_trial'), rep = getRep(p, 'fremen')
