@@ -53,7 +53,10 @@ function boot(change) {
       getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }),
       structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (at, tag) => {
         const b = w.built.find(o => 'dune:' + o.tag == tag && Math.abs(o.x - at.x) <= o.r && Math.abs(o.z - at.z) <= o.r)
-        return b ? { isValid: () => true, getPieces: () => ({ get: () => ({ getRotation: () => b.turn || 'NONE' }) }), getChunkPos: () => ({ x: b.x >> 4, z: b.z >> 4 }), getBoundingBox: () => ({ minX: () => b.x - b.r, maxX: () => b.x + b.r, minY: () => 63, minZ: () => b.z - b.r, maxZ: () => b.z + b.r }) } : null
+        if (!b) return null
+        // like the game: a structure which shapes the ground gives a box 12 blocks larger than its piece
+        const box = more => ({ minX: () => b.x - b.r - more, maxX: () => b.x + b.r + more, minY: () => 63 - more, minZ: () => b.z - b.r - more, maxZ: () => b.z + b.r + more })
+        return { isValid: () => true, getPieces: () => ({ get: () => ({ getRotation: () => b.turn || 'NONE', getBoundingBox: () => box(0) }) }), getChunkPos: () => ({ x: b.x >> 4, z: b.z >> 4 }), getBoundingBox: () => box(12) }
       } }) }
     return l
   }
