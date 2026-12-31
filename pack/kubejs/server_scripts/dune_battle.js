@@ -931,7 +931,10 @@ function battleOver(s) {
     warPut(s, st)
     battleKeep(s, data)
     if (due) warCrown(s, st, crowned, h)
-    joueurs(s).filter(p => run.ids.indexOf(frontId(p)) >= 0).forEach(p => p.give(Item.of('dune:solari', 32)))
+    joueurs(s).filter(p => run.ids.indexOf(frontId(p)) >= 0).forEach(p => {
+      p.give(Item.of('dune:solari', 32))
+      if (typeof hlmWin == 'function') hlmWin(p, 'battle', h, 'dune.house.' + h) // dune_hlm.js
+    })
     // dune_eras.js counts the great battle of the place it was fought: this one is for Arrakeen
     if (typeof eraDeed === 'function') eraDeed(s, (battleSite(s) || {}).place == 'enfeil' ? 'battle_enfeil' : 'battle_arrakeen')
   } else {
