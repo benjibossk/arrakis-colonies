@@ -11,8 +11,9 @@ ItemEvents.entityInteracted(e => {
   const day = Math.floor(Number(e.server.overworld().time) / 24000) + 1
   if (p.persistentData.getInt('res_told') == day) return
   p.persistentData.putInt('res_told', day)
-  RES_LINES.forEach(k => p.tell(Text.translate('entity.dune.npc_choam_factor').color('gold')
-    .append(Text.of(': ').color('gold')).append(Text.translate(k).color('gray'))))
+  // one card each: said at once they would be one card, and only its first lines are shown (mods-src/dune-ui, Messages)
+  RES_LINES.forEach((k, i) => e.server.scheduleInTicks(1 + i * 20, () => p.tell(Text.translate('entity.dune.npc_choam_factor').color('gold')
+    .append(Text.of(': ').color('gold')).append(Text.translate(k).color('gray')))))
 })
 
 // The crystals of Wallach IX spare the redstone of rose quartz (electron tubes, the works of the late eras).
