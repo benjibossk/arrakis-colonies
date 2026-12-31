@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 /** What a message is about, from the second part of its key. */
 enum Topic {
     WAR(0xFF5CB8EC, "war", "act", "kanly", "duel", "jihad", "camp", "raid", "arena", "ctg", "boss", "officer", "bout",
-            "landsraad", "defect", "prv", "srt", "pri"),
+            "landsraad", "defect", "prv", "srt", "pri", "lvb", "map"),
     TRADE(0xFFC9A56B, "choam", "merchant", "caravan", "guild", "heighliner", "voyage", "harvest", "smug", "smb", "spr", "lift",
             "imperium", "livery", "sur", "hop"),
     PEOPLE(0xFFB09CE8, "house", "sietch", "temple", "npc", "story", "oath", "home", "welcome", "tleilax", "banquet",
