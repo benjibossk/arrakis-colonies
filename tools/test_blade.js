@@ -53,6 +53,16 @@ function rules(g) {
   })
   assert.strictEqual(new Set(R.map(r => r.teach).filter(Boolean)).size, 6, 'six guards, each taught once')
   assert.strictEqual(R.filter(r => r.teach).length, 6)
+  // the pages of the guide say these numbers and these guards, in every language (tools/blade_guide.py)
+  const dune = root + '/server/kubejs/assets/dune/', nums = [R.length, g.BLADE_CUPS.length, g.BLADE.pay[0], g.BLADE.pay[2], g.BLADE.cup].sort((x, y) => x - y).join()
+  const books = fs.readdirSync(dune + 'patchouli_books/guide').filter(l => /^[a-z]{2}_[a-z]{2}$/.test(l))
+  assert.strictEqual(books.length, 11)
+  books.forEach(l => {
+    const pages = JSON.parse(fs.readFileSync(`${dune}patchouli_books/guide/${l}/entries/serment.json`, 'utf8')).pages, page = a => pages.find(p => p.anchor == a).text
+    const words = JSON.parse(fs.readFileSync(`${dune}lang/${l}.json`, 'utf8'))
+    assert.strictEqual(page('blade').match(/\$\(l\)\d+/g).map(x => +x.slice(4)).sort((x, y) => x - y).join(), nums, l)
+    Object.keys(g.BLADE_GUARDS).forEach(k => assert(page('blade_guards').indexOf(words['dune.blade.guard.' + k]) >= 0, l + ' ' + k))
+  })
   // the guards needed by a strict master have been taught before him
   const known = {}
   R.forEach((r, i) => {

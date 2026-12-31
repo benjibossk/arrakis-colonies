@@ -27,6 +27,16 @@
    "type": "patchouli:text",
    "anchor": "ranks",
    "text": "$(l)Ränge deines Hauses$()$(br2)Dein Haus gibt dir einen Rang nach Ansehen und Siegen: zerstörte Feindlager, für das Haus gewonnene Schlachten, gehaltene Belagerungen.$(br2)Jeder Rang öffnet einen Dienst, einmal am Tag: eine Garde von $(l)2$() bis $(l)4$() Mann für $(l)5$() Minuten, einen Spähbericht, dann einen Kriegsbefehl. Frag deinen Berater. Die Bene Gesserit gehen ihren eigenen Weg."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade",
+   "text": "$(l)Die Leiter der Klingen$()$(br2)Sechs Meister lehren die Klinge, jeder an seinem Ort: Caladan, Giedi Prime, ein Sietch auf Arrakis, Wallach IX, Kaitain, Salusa Secundus.$(br2)Grüße einen Meister, sieh einem Kampf zu, dann kämpfe, Klinge in der Hand, Schild aus. $(l)12$() Stufen und $(l)3$() Turniere machen den $(l)Schwertmeister$(), der Trupps schult. Erster Sieg: $(l)40$() bis $(l)80$() Solari, Turnier: $(l)150$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade_guards",
+   "text": "$(li)Dachdeckung: ducke dich kurz vor dem Treffer.$(li)Fersendeckung: springe, wenn der Hieb trifft.$(li)Langsame Deckung: bleib eine Sekunde geduckt und lass ihn kommen.$(li)Schnittdeckung: schlag kurz vor dem Hieb des Gegners.$(li)Stille Deckung: eine Sekunde weder gehen noch schlagen.$(li)Maßdeckung: weiche zurück, wenn der Hieb trifft."
   }
  ]
 }

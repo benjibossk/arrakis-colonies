@@ -27,6 +27,16 @@
    "type": "patchouli:text",
    "anchor": "ranks",
    "text": "$(l)Les rangs de votre Maison$()$(br2)Votre Maison vous donne un rang selon votre réputation et vos victoires : camps ennemis détruits, batailles gagnées pour elle, sièges tenus.$(br2)Chaque rang ouvre un service, une fois par jour : une garde de $(l)2$() à $(l)4$() hommes pendant $(l)5$() minutes, un rapport d'espions, puis un ordre de guerre. Demandez à votre conseiller. Le Bene Gesserit suit sa propre voie."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade",
+   "text": "$(l)L'échelle des lames$()$(br2)Six maîtres enseignent la lame, chacun chez lui : Caladan, Giedi Prime, un sietch d'Arrakis, Wallach IX, Kaitain, Salusa Secundus.$(br2)Saluez un maître, observez un combat, puis battez-vous, lame en main et bouclier éteint. $(l)12$() échelons et $(l)3$() tournois font un $(l)maître d'armes$(), qui forme des escouades. Première victoire : $(l)40$() à $(l)80$() solari ; tournoi : $(l)150$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade_guards",
+   "text": "$(li)Garde du toit : accroupissez-vous juste avant l'impact.$(li)Garde du talon : sautez au moment de l'impact.$(li)Garde lente : restez accroupi une seconde et laissez venir.$(li)Garde de taille : frappez juste avant son coup.$(li)Garde immobile : ni pas ni coup pendant une seconde.$(li)Garde de mesure : reculez au moment de l'impact."
   }
  ]
 }
