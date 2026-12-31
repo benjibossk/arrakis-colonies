@@ -16,7 +16,9 @@ const SOLD = ['goods', 'treasures', 'SUPPLIES', 'TREASURES']
 const sold = SOLD.flatMap(l => wares[l].map(w => Object.assign({ list: l }, w)))
 const cost = w => (w.solari + (w.with ? w.with_count * 11 / 4 : 0)) / (w.count || 1)
 
-test('the pack ships the file of the server', () => assert.strictEqual(read('pack/config/dune-caravans.json'), read('server/config/dune-caravans.json')))
+// git may write one of the two with Windows line ends
+const lf = t => t.replace(/\r\n/g, '\n')
+test('the pack ships the file of the server', () => assert.strictEqual(lf(read('pack/config/dune-caravans.json')), lf(read('server/config/dune-caravans.json'))))
 
 test('a stall can be filled: 3 basics and 5 better wares, 2 supplies, 3 wants, treasures', () => {
   assert.deepStrictEqual(Object.keys(wares).sort(), SOLD.concat('wants').sort())
