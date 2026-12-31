@@ -10,7 +10,7 @@ const SGE_AT_HAND = 64, SGE_AROUND = 96   // blocks from the middle: a player wh
 const SGE_KEPT = 48 * 3600 * 1000         // a plot its holder has not come back to for two real days is given back
 const SGE_OPS = 2
 // live: the assault under way, never written down: after a restart there is none, and none begins by itself
-const sgeMem = { read: false, st: null, bad: false, blocks: {}, ground: null, dirty: false, live: null, clock: 0, summoning: false, confirm: {}, looked: {}, wait: 0, told: '', slow: 0 }
+const sgeMem = { read: false, st: null, bad: false, blocks: {}, ground: null, dirty: false, live: null, clock: 0, summoning: false, confirm: {}, shown: {}, looked: {}, wait: 0, told: '', slow: 0 }
 
 // ---------- saved data ----------
 // dune_siege: the state; dune_siege_blocks: { "x,y,z": [kind, 2 for a double slab, gone] } on the square, gone: the state it had when
@@ -197,6 +197,8 @@ function sgeFlat(s, x, z, why) {
   }
   return null
 }
+// The plot named is good to the block: whoever walks there and stops a few blocks away means that one
+const SGE_SHOWN = 8
 // a refusal for the ground says where to go instead
 function sgeNoGround(s, p, key, x, z) {
   sgeNo(p, key, key == 'steep' ? SGE_SLOPE : '')
@@ -205,6 +207,7 @@ function sgeNoGround(s, p, key, x, z) {
   if (sgeMem.looked[id] !== undefined && sgeMem.clock - sgeMem.looked[id] < 5) return false
   sgeMem.looked[id] = sgeMem.clock
   const q = sgeFlat(s, x, z)
+  if (q) sgeMem.shown[id] = q
   p.tell((q ? TR('sge.flat', q.x, q.z, q.far) : TR('sge.flat.none')).color('yellow'))
   return false
 }
@@ -228,7 +231,8 @@ function sgeRent(s, p) {
   const left = sgeNextDoctrine(past), next = left || (typeof prvOpen == 'function' && prvOpen(s) ? 'mass' : null)
   if (!next) return sgeNo(p, 'done')
   if (dvCount(p, 'dune:solari') < SGE_LEASE) return sgeNo(p, 'solari', SGE_LEASE)
-  const x = Math.floor(p.x) - SGE_HEART, z = Math.floor(p.z) - SGE_HEART
+  const shown = sgeMem.shown[id], there = shown && Math.hypot(shown.x + 0.5 - p.x, shown.z + 0.5 - p.z) <= SGE_SHOWN
+  const x = (there ? shown.x : Math.floor(p.x)) - SGE_HEART, z = (there ? shown.z : Math.floor(p.z)) - SGE_HEART
   if (!sgeReady(s, { x: x, z: z })) return sgeNo(p, 'far')
   const off = sgeKeepOff(s, x, z)
   if (off == 'place') return sgeNoGround(s, p, off, x, z)

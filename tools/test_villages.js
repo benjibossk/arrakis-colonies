@@ -791,6 +791,9 @@ test('the ground of the town: inside its bounds, small enough for one command', 
   const t = town(b), law = t.VIL_TOWNS.atreides, cmds = t.townGround(law, { x: 0, y: 64, z: 0 })
   cmds.filter(c => c.startsWith('fill')).forEach(c => { const n = c.split(' ').slice(1, 7).map(Number); assert((n[3] - n[0] + 1) * (n[4] - n[1] + 1) * (n[5] - n[2] + 1) <= 32768, c) })
   assert(cmds.filter(c => c.startsWith('fill')).every(c => { const n = c.split(' ').slice(1, 7).map(Number); return n[0] >= t.TOWN.x[0] && n[3] <= t.TOWN.x[1] && n[2] >= t.TOWN.z[0] && n[5] <= t.TOWN.z[1] }))
+  // the great spruces of Caladan are over 30 blocks high: a lower cut left their tops in the air
+  const cut = {}; cmds.filter(c => /minecraft:air( |$)/.test(c)).forEach(c => { const n = c.split(' ').slice(1, 7).map(Number); for (let y = n[1]; y <= n[4]; y++) cut[y] = true })
+  for (let y = 65; y <= 64 + 48; y++) assert(cut[y], 'the tops of the trees stay in the air: ' + y)
   // the fisher finds water in every town: 5 by 5 and 2 deep, under no street
   const w = cmds.find(c => c.endsWith('minecraft:water')).split(' ').slice(1, 7).map(Number); assert(w[3] - w[0] >= 4 && w[5] - w[2] >= 4 && w[4] - w[1] >= 1 && w[1] > 60 && w[4] == 64)
   law.streets.forEach(r => assert(r[2] < w[0] || r[0] > w[3] || r[3] < w[2] || r[1] > w[5], 'a street in the pond'))
@@ -981,6 +984,7 @@ const defects = [
   [T, "    delete all[h].at\n", '', 'a search stuck after a restart'],
   [T, "tskTold[id] = 1", '', 'the town is spoken of all the time'],
   [T, "if (tskTold[id] || p.persistentData.getBoolean('dune_town_' + h)", 'if (tskTold[id]', 'the town is spoken of to who knows it'],
+  [T, 'up: 48', 'up: 24', 'the tops of the trees stay in the air'],
   [T, "playNote(s, 'town|founded|' + h)", '', 'the log does not know the town'],
   [T, 'if (VIL_TOWNS[h]) townRelease(s, h)', '', 'chunks forced after a stop'],
   [T, '&& !seen.contains(p)', '', 'the player is counted again at each look'],

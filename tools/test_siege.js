@@ -254,9 +254,15 @@ const CASES = {
       assert(q && q.x > X && q.far <= 48, JSON.stringify(q))
       p.told.length = 0
       assert(!game.g.sgeRent(game.s, p) && !told(p, 'sge.flat'), 'searched at every press')
-      p.x = q.x + 0.5
+      // on foot nobody stops on the very block: a tall plant would spoil the plot four blocks further, not the one named
+      w.blocks[[q.x + 30, GROUND, q.z].join(',')] = { id: 'minecraft:tall_grass', soft: true }
+      p.x = q.x + 12.5
       p.z = q.z + 0.5
+      assert(!game.g.sgeRent(game.s, p), 'the plot named is given from too far')
+      p.x = q.x + 4.5
       assert(game.g.sgeRent(game.s, p), 'the plot named is refused: ' + p.told)
+      const got = game.g.sgeLoad(game.s)
+      assert(got.x == q.x - E.SGE_HEART && got.z == q.z - E.SGE_HEART, 'another plot than the one named')
     }
     // ore at the surface and cactuses are no obstacle: these go while the plot is held, through a restart, and come back
     {
@@ -953,6 +959,7 @@ if (!only) {
     clean(game)
   }
   FAULTS[7] = ['nine blocks put back at once', G, 'gone.slice(0, SGE_PACE).forEach', 'gone.forEach', 'pace']
+  FAULTS.push(['the plot named is good on its very block only', G, '<= SGE_SHOWN', '< 0', 'refusals'], ['the plot named is given from anywhere', G, '<= SGE_SHOWN', '< 1e6', 'refusals'])
   CASES.rules(); CASES.stranger(); CASES.pace()
   let missed = []
   FAULTS.forEach(([what, file, from, to, where]) => {
