@@ -283,3 +283,18 @@ if (!only) {
   })
   console.log('provoked assault: ' + seen + ' of ' + DEFECTS.length + ' injected defects seen')
 }
+// the two pages of the guide say the numbers of the rules, in every language (tools/strongpoint_guide.py)
+{
+  const dir = path.join(__dirname, '../server/kubejs/assets/dune/patchouli_books/guide'), langs = fs.readdirSync(dir).filter(l => fs.existsSync(dir + '/' + l + '/entries/front.json'))
+  const siege = text('dune_siege_engine.js'), stake = text(ENGINE), n = (src, re) => Number(src.match(re)[1])
+  const want = {
+    strongpoint: [n(siege, /SGE_KEEP_OFF = (\d+)/), n(siege, /SGE_LEASE = (\d+)/), n(siege, /SGE_TIME = (\d+)/) / 60],
+    bell: ['small', 'mid', 'big'].map(k => n(stake, new RegExp(k + ': \\{ spice: (\\d+)'))).concat(n(stake, /calm: (\d+)/) / 60000)
+  }
+  assert.strictEqual(langs.length, 11)
+  langs.forEach(l => Object.keys(want).forEach(k => {
+    const page = JSON.parse(plain(dir + '/' + l + '/entries/front.json', 'utf8')).pages.filter(p => p.anchor == k)[0]
+    assert.deepStrictEqual(page.text.replace(/\$\([^)]*\)/g, ' ').match(/\d+/g).map(Number), want[k], l + ' ' + k)
+  }))
+  console.log('guide: strongpoint ' + want.strongpoint + ', bell ' + want.bell)
+}

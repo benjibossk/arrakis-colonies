@@ -23,6 +23,16 @@
    "type": "patchouli:text",
    "anchor": "banner",
    "text": "$(l)El estandarte en campaña$()$(br2)Planta el asta de tu Casa en tu colonia: un $(l)portaestandarte$() acudirá a su pie. Alza con él el estandarte y parte llevándolo en la mano.$(br2)Tus hazañas atraen una emboscada. Véncela para ganar un grado, hasta $(l)5$(), y más recompensa. Los compañeros a menos de $(l)64$() bloques participan.$(br2)Vuelve para cobrar. Si caes a solas, solo pierdes la recompensa."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "strongpoint",
+   "text": "$(l)La plaza fuerte$()$(br2)Sobre arena llana, a $(l)250$() bloques de toda colonia, tu consejero te alquila un terreno por $(l)60$() solaris. Levanta muros, contrata guardias y llama al asalto: defiende el centro $(l)5$() minutos como máximo.$(br2)Si cae, se pierde la mitad de sus bloques. Tu colonia nunca corre peligro."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "bell",
+   "text": "$(l)La campana del fortín$()$(br2)En tu terreno, el $(l)maestro de armas$() te deja exponer especia: $(l)8$(), $(l)24$() o $(l)64$(). Toca la campana y un ejército vendrá a robarla.$(br2)Lo que quede al final vuelve a ti, con solaris por cada enemigo caído. Luego espera $(l)10$() minutos. Cuanto mayor la apuesta, mayor el ejército."
   }
  ]
 }
