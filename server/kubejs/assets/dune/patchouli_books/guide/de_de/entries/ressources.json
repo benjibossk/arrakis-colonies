@@ -43,6 +43,11 @@
    "type": "patchouli:text",
    "anchor": "rockraid",
    "text": "Wartest du am Ziel, können Plünderer kommen. Bleib innerhalb von 64 Blöcken und besiege sie in 3 Minuten, sonst ist ein Viertel der Ladung verloren. Der Zug bleibt immer heil."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "works",
+   "text": "$(l)Die Werke$()$(br2)$(l)12$() Aufträge warten auf deine Create-Maschinen: Farmen, Erkundung, Kampf. Die Liste öffnet sich am Terminal eines Raumhafens.$(br2)Verpacke die Waren mit einem $(l)Verpacker$(), auf dem Schild der Name der Welt, und gib das Paket an deren Terminal ab.$(br2)Ein Auftrag ist ein Flug an $(l)4$() Marken vorbei. Der letzte: eine Werkstatt fern jeder Kolonie gegen $(l)2$() Wellen halten."
   }
  ]
 }

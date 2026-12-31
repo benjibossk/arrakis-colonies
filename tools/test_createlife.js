@@ -257,7 +257,15 @@ function engine(defect) {
   if (defect) vm.runInContext(defect, ctx)
   return vm.runInContext(`;({ ${NAMES.join(', ')} })`, ctx)
 }
-rules(engine()); texts(engine()); play()
+// the page of the guide says the numbers of the rules, in every language (tools/works_guide.py)
+function guide(g) {
+  LOCALES.forEach(l => {
+    const page = JSON.parse(read(`assets/dune/patchouli_books/guide/${l}/entries/ressources.json`)).pages.find(p => p.anchor == 'works')
+    assert(page, l + ': no page of the works')
+    assert.deepStrictEqual((page.text.match(/\$\(l\)\d+/g) || []).map(t => Number(t.slice(4))), [g.CL_ORDERS.length, g.CL.marks, g.CL.waves.length], l)
+  })
+}
+rules(engine()); texts(engine()); guide(engine()); play()
 
 const over = body => `{ const old = clRecipes; clRecipes = function () { const l = old(); ${body}; return l } }`
 const RULE_DEFECTS = {
@@ -283,6 +291,7 @@ const GAME_DEFECTS = {
   'a colony is no matter': 'crsTowns = () => []'
 }
 const seen = (what, fn) => { let ok = false; try { fn() } catch (err) { ok = true } assert(ok, 'defect not seen: ' + what) }
+seen('a guide with an old number', () => guide(engine('CL.marks = 5')))
 Object.keys(RULE_DEFECTS).forEach(k => seen(k, () => rules(engine(RULE_DEFECTS[k]))))
 Object.keys(GAME_DEFECTS).forEach(k => seen(k, () => play(GAME_DEFECTS[k])))
-console.log(`createlife: 5 recipes, ${engine().CL_ORDERS.length} orders, 11 languages, ${Object.keys(RULE_DEFECTS).length + Object.keys(GAME_DEFECTS).length} defects seen`)
+console.log(`createlife: 5 recipes, ${engine().CL_ORDERS.length} orders, 11 languages, ${Object.keys(RULE_DEFECTS).length + Object.keys(GAME_DEFECTS).length + 1} defects seen`)

@@ -43,6 +43,11 @@
    "type": "patchouli:text",
    "anchor": "rockraid",
    "text": "Raiders may come when you wait at the arrival. Stay within 64 blocks and defeat them in 3 minutes, or a quarter of the cargo is lost. The train is never harmed."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "works",
+   "text": "$(l)The works$()$(br2)$(l)12$() orders wait for your Create machines: farms, exploration, combat. The list opens at the terminal of a spaceport.$(br2)Pack the goods with a $(l)packager$(), its sign bearing the name of the world, then hand the parcel over at that world's terminal.$(br2)One order is a flight past $(l)4$() marks. The last one asks you to hold a workshop against $(l)2$() waves of raiders, away from any colony."
   }
  ]
 }
