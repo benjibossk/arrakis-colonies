@@ -13,7 +13,7 @@ const SLS = {
   team: 16,                // blocks from the leader within which a friend joins at the gate
   hurt: { gust: 4, tower: 6, cold: 2, run: 4, thorn: 4, burden: 2 },
   gust: { period: 12, warn: 3 }, tower: { period: 8, warn: 2 }, watch: { period: 10, look: 6 }, cold: 4,
-  baitRest: 20, baitFar: 7, cover: 3, signal: 6,
+  baitRest: 20, baitFar: 7, cover: 3, signal: 3,
   laid: 24,                // blocks of a work noted in one leg
   formed: 0.75,            // share of a blow which gets through three in formation
   men: 4                   // soldiers of the great battle for each different mark among the fighters
