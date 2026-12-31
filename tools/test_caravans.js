@@ -83,5 +83,17 @@ test('told in the 11 languages, with the same keys and placeholders, and in the 
   })
 })
 
+test('the button that builds a road is 30 pixels wide: its word fits, and no article before the name of a region', () => {
+  const dir = path.join(JS, 'assets/chroniclecaravans/lang')
+  // widths of the vanilla font, the space after the letter included
+  const wide = c => c.charCodeAt(0) > 0x2E80 ? 9 : 'i!.,:'.includes(c) ? 2 : 'l'.includes(c) ? 3 : 'It'.includes(c) ? 4 : 'fk'.includes(c) ? 5 : 6
+  fs.readdirSync(dir).forEach(f => {
+    const l = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+    const w = [...l['gui.chroniclecaravans.build']].reduce((s, c) => s + wide(c), 0)
+    assert.ok(w <= 27, `${f}: ${w}`)
+    assert.ok(!/^(De la|Von der|Dalla|Da) %s/.test(l['gui.chroniclecaravans.from']), f)
+  })
+})
+
 if (failed) process.exit(1)
 console.log(`caravans: ${sold.length} wares sold, ${wares.wants.length} bought, no easy solari`)
