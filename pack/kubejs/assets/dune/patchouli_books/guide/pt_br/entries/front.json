@@ -13,6 +13,11 @@
    "type": "patchouli:text",
    "anchor": "supply",
    "text": "$(l)Pacotes para a frente$()$(br2)Pacotes do Create com o endereço $(l)front$() trazem dois reforços à batalha: rações, depois armas. O depósito diz o que falta.$(br2)À mão, por trem ou esteira até o barril, ou largados ao lado pelo ar.$(br2)A pé, pode haver uma emboscada entre $(l)60$() e $(l)170$() blocos do depósito."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "supports",
+   "text": "$(l)Apoios em batalha$()$(br2)Entregue morteiros, água purificada, fumaça ou foguetes ao $(l)intendente$() do depósito: ele guarda até $(l)4$() apoios de cada tipo, para todos.$(br2)Na batalha, marque um lugar com o $(l)bastão de comando$() e escolha o apoio na janela, a até $(l)200$() blocos do depósito, um a cada $(l)10$() segundos.$(br2)O morteiro também fere seus homens."
   }
  ]
 }
