@@ -24466,7 +24466,7 @@ hash = "032e1894aafe4b8ab147233c27800b75cad5e6759a7e7529fab80975ac077a67"
 
 [[files]]
 file = "kubejs/server_scripts/dune_buriedrig.js"
-hash = "54035c50b2f6c9a5b69a96bc99c39d85dae69b3b2616c7e944e77cf9ccf20f0d"
+hash = "dd4e9bff38ea34d4f73bf144cf8f5588c42a55a66aad79360eab74f2c09f9cb0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_buriedrig_engine.js"
