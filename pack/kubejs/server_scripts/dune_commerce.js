@@ -15,7 +15,7 @@ ServerEvents.recipes(e => {
     caravan('loading_dock', ['minecraft:barrel', 'minecraft:hopper', 'dune:plasteel_sheet'])
     caravan('relay_charter', ['minecraft:paper', '2x dune:solari', 'dune:plasteel_sheet'])
     caravan('trading_post', ['minecraft:chest', 'minecraft:comparator', 'dune:plasteel_sheet', 'dune:solari'])
-    e.shaped('chroniclecaravans:milestone', ['L', 'E', 'SSS'], {
+    e.shaped('chroniclecaravans:milestone', [' L ', ' E ', 'SSS'], {
       L: 'dune:glowglobe',
       E: 'dune:solari',
       S: 'minecraft:smooth_sandstone'
