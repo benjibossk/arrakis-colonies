@@ -8,7 +8,7 @@
   {
    "type": "patchouli:text",
    "title": "Antes de aterrizar",
-   "text": "Despiertas en la bodega de un crucero de la Cofradía. Nada puede herirte allí y la sed espera: tómate tu tiempo.$(br2)Una pantalla presenta las seis potencias. Elige, jura y tu nave parte.$(br2)¿La has cerrado? Vuelve sola, o al hablar con un enviado de las Casas (clic derecho)."
+   "text": "Despiertas en la bodega de un crucero de la Cofradía. Nada puede herirte allí y la sed espera: tómate tu tiempo.$(br2)Una pantalla presenta las seis potencias. Elige, jura y tu nave parte.$(br2)La pantalla sigue abierta hasta que hayas jurado."
   },
   {
    "type": "patchouli:text",

@@ -8,7 +8,7 @@
   {
    "type": "patchouli:text",
    "title": "Przed lądowaniem",
-   "text": "Budzisz się w ładowni galeonu Gildii. Nic cię tam nie zrani, a pragnienie poczeka: nie spiesz się.$(br2)Ekran przedstawia sześć potęg. Wybierz, złóż przysięgę, a twój statek odleci.$(br2)Ekran zamknięty? Wróci sam albo po rozmowie z wysłannikiem Rodów (prawy przycisk)."
+   "text": "Budzisz się w ładowni galeonu Gildii. Nic cię tam nie zrani, a pragnienie poczeka: nie spiesz się.$(br2)Ekran przedstawia sześć potęg. Wybierz, złóż przysięgę, a twój statek odleci.$(br2)Ekran pozostaje otwarty, dopóki nie złożysz przysięgi."
   },
   {
    "type": "patchouli:text",

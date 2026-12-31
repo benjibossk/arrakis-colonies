@@ -26,7 +26,7 @@ TEXT = {
   'depart': 'Bien débuter', 'steps_name': 'Vos dix premières minutes', 'houses_name': 'Choisir sa Maison', 'start': 'Au départ',
   'things': {'bread': 'pain', 'iron_ingot': 'fer', 'coal': 'charbon', 'spyglass': 'longue-vue', 'suit': 'distille complet'},
   'steps': [
-   ('Avant de débarquer', "Vous vous éveillez dans la cale d'un long-courrier de la Guilde. Rien ne peut vous y blesser et la soif attend : prenez votre temps.$(br2)Un écran présente les six puissances. Choisissez, jurez, et votre vaisseau part.$(br2)Écran fermé ? Il revient seul, ou en parlant à un envoyé des Maisons (clic droit)."),
+   ('Avant de débarquer', "Vous vous éveillez dans la cale d'un long-courrier de la Guilde. Rien ne peut vous y blesser et la soif attend : prenez votre temps.$(br2)Un écran présente les six puissances. Choisissez, jurez, et votre vaisseau part.$(br2)L'écran reste ouvert tant que vous n'avez pas juré."),
    ('Votre monde', "Atréides, Harkonnen, Corrino et Bene Gesserit commencent sur leur planète. Votre mission vous attend derrière le comptoir de la Guilde.$(br2)Le vaisseau pour Arrakis est gratuit et part quand vous voulez : un bouton vous l'offre, et la touche $(l)Z$() le rouvre.$(br2)Fremen et contrebandiers vont droit à leur site d'Arrakis."),
    ('Sur Arrakis', "Restez sur la roche : $(l:dune:ver)le ver$(/l) entend les pas sur le sable. Votre site est votre point de réapparition, jusqu'à ce que vous dormiez dans un lit.$(br2)La chaleur vous épargne $(l)10$() minutes. Ensuite il faut de l'ombre, $(l:dune:eau)de l'eau$(/l) et un distille."),
    ('Votre sac', "Ce guide, le livre de quêtes, une gourde, $(l)4$() eaux pures, du pain, une torche, du fer, du cuivre, du fil, des planches, des fibres de plastique.$(br2)Votre Maison ajoute $(l:dune:maisons)son équipement$(/l). Sac plein ? Le reste attend qu'une place se libère."),
@@ -41,7 +41,7 @@ TEXT = {
   'depart': 'Getting started', 'steps_name': 'Your first ten minutes', 'houses_name': 'Choosing a House', 'start': 'You start with',
   'things': {'bread': 'bread', 'iron_ingot': 'iron', 'coal': 'coal', 'spyglass': 'spyglass', 'suit': 'full stillsuit'},
   'steps': [
-   ('Before you land', "You wake in the hold of a Guild Heighliner. Nothing can hurt you there and thirst waits: take your time.$(br2)A screen presents the six powers. Choose, swear, and your ship leaves.$(br2)Closed the screen? It comes back by itself, or when you talk to an envoy of the Houses (right click)."),
+   ('Before you land', "You wake in the hold of a Guild Heighliner. Nothing can hurt you there and thirst waits: take your time.$(br2)A screen presents the six powers. Choose, swear, and your ship leaves.$(br2)The screen stays open until you have sworn."),
    ('Your world', "Atreides, Harkonnen, Corrino and Bene Gesserit start on their own planet. Your mission waits behind the Guild counter.$(br2)The ship to Arrakis is free and leaves when you want: a button offers it, and the $(l)Z$() key brings it back.$(br2)Fremen and Smugglers go straight to their site on Arrakis."),
    ('On Arrakis', "Stay on rock: $(l:dune:ver)the worm$(/l) hears steps on sand. Your site is your respawn point until you sleep in a bed.$(br2)The heat spares you for $(l)10$() minutes. After that you need shade, $(l:dune:eau)water$(/l) and a stillsuit."),
    ('Your bag', "This guide, the quest book, a canteen, $(l)4$() purified waters, bread, a torch, iron, copper, string, planks, plastic fibers.$(br2)Your House adds $(l:dune:maisons)its equipment$(/l). Bag full? The rest waits until there is room."),
@@ -56,7 +56,7 @@ TEXT = {
   'depart': 'Erste Schritte', 'steps_name': 'Deine ersten zehn Minuten', 'houses_name': 'Ein Haus wählen', 'start': 'Zum Start',
   'things': {'bread': 'Brot', 'iron_ingot': 'Eisen', 'coal': 'Kohle', 'spyglass': 'Fernrohr', 'suit': 'kompletter Destillanzug'},
   'steps': [
-   ('Vor der Landung', "Du erwachst im Frachtraum eines Heighliners der Gilde. Nichts kann dich dort verletzen, der Durst wartet: Lass dir Zeit.$(br2)Ein Bildschirm stellt die sechs Mächte vor. Wähle, schwöre, und dein Schiff legt ab.$(br2)Geschlossen? Er kommt von selbst zurück oder wenn du einen Gesandten ansprichst (Rechtsklick)."),
+   ('Vor der Landung', "Du erwachst im Frachtraum eines Heighliners der Gilde. Nichts kann dich dort verletzen, der Durst wartet: Lass dir Zeit.$(br2)Ein Bildschirm stellt die sechs Mächte vor. Wähle, schwöre, und dein Schiff legt ab.$(br2)Der Bildschirm bleibt offen, bis du geschworen hast."),
    ('Deine Welt', "Atreides, Harkonnen, Corrino und Bene Gesserit beginnen auf ihrem Planeten. Dein Auftrag wartet hinter dem Schalter der Gilde.$(br2)Das Schiff nach Arrakis ist kostenlos und fliegt, wann du willst: Ein Knopf bietet es an, die Taste $(l)Z$() holt ihn zurück.$(br2)Fremen und Schmuggler landen direkt an ihrem Ort auf Arrakis."),
    ('Auf Arrakis', "Bleib auf Fels: $(l:dune:ver)Der Wurm$(/l) hört Schritte im Sand. Du erscheinst an deinem Landeplatz wieder, bis du in einem Bett schläfst.$(br2)Die Hitze verschont dich $(l)10$() Minuten. Danach brauchst du Schatten, $(l:dune:eau)Wasser$(/l) und einen Destillanzug."),
    ('Deine Tasche', "Dieser Führer, das Questbuch, eine Feldflasche, $(l)4$() reine Wasser, Brot, eine Fackel, Eisen, Kupfer, Faden, Bretter, Plastikfasern.$(br2)Dein Haus gibt $(l:dune:maisons)seine Ausrüstung$(/l) dazu. Tasche voll? Der Rest wartet, bis Platz ist."),
@@ -71,7 +71,7 @@ TEXT = {
   'depart': 'Primeros pasos', 'steps_name': 'Tus primeros diez minutos', 'houses_name': 'Elegir una Casa', 'start': 'Al empezar',
   'things': {'bread': 'pan', 'iron_ingot': 'hierro', 'coal': 'carbón', 'spyglass': 'catalejo', 'suit': 'destiltraje completo'},
   'steps': [
-   ('Antes de aterrizar', "Despiertas en la bodega de un crucero de la Cofradía. Nada puede herirte allí y la sed espera: tómate tu tiempo.$(br2)Una pantalla presenta las seis potencias. Elige, jura y tu nave parte.$(br2)¿La has cerrado? Vuelve sola, o al hablar con un enviado de las Casas (clic derecho)."),
+   ('Antes de aterrizar', "Despiertas en la bodega de un crucero de la Cofradía. Nada puede herirte allí y la sed espera: tómate tu tiempo.$(br2)Una pantalla presenta las seis potencias. Elige, jura y tu nave parte.$(br2)La pantalla sigue abierta hasta que hayas jurado."),
    ('Tu mundo', "Atreides, Harkonnen, Corrino y Bene Gesserit empiezan en su planeta. Tu misión espera tras el mostrador de la Cofradía.$(br2)La nave a Arrakis es gratis y sale cuando quieras: un botón te la ofrece y la tecla $(l)Z$() lo reabre.$(br2)Fremen y contrabandistas van directos a su lugar en Arrakis."),
    ('En Arrakis', "Quédate en la roca: $(l:dune:ver)el gusano$(/l) oye los pasos en la arena. Reapareces en tu lugar de aterrizaje hasta que duermas en una cama.$(br2)El calor te perdona $(l)10$() minutos. Después necesitas sombra, $(l:dune:eau)agua$(/l) y un destiltraje."),
    ('Tu bolsa', "Esta guía, el libro de misiones, una cantimplora, $(l)4$() aguas puras, pan, una antorcha, hierro, cobre, hilo, tablones, fibras de plástico.$(br2)Tu Casa añade $(l:dune:maisons)su equipo$(/l). ¿Bolsa llena? El resto espera a que haya sitio."),
@@ -86,7 +86,7 @@ TEXT = {
   'depart': 'Primi passi', 'steps_name': 'I tuoi primi dieci minuti', 'houses_name': 'Scegliere una Casa', 'start': 'All\'inizio',
   'things': {'bread': 'pane', 'iron_ingot': 'ferro', 'coal': 'carbone', 'spyglass': 'cannocchiale', 'suit': 'tuta distillante completa'},
   'steps': [
-   ('Prima di atterrare', "Ti svegli nella stiva di una nave di linea della Gilda. Lì nulla può ferirti e la sete aspetta: prenditi il tuo tempo.$(br2)Una schermata presenta le sei potenze. Scegli, giura e la tua nave parte.$(br2)L'hai chiusa? Torna da sola, o parlando con un inviato delle Case (clic destro)."),
+   ('Prima di atterrare', "Ti svegli nella stiva di una nave di linea della Gilda. Lì nulla può ferirti e la sete aspetta: prenditi il tuo tempo.$(br2)Una schermata presenta le sei potenze. Scegli, giura e la tua nave parte.$(br2)La schermata resta aperta finché non hai giurato."),
    ('Il tuo mondo', "Atreides, Harkonnen, Corrino e Bene Gesserit iniziano sul loro pianeta. La tua missione ti aspetta dietro il banco della Gilda.$(br2)La nave per Arrakis è gratuita e parte quando vuoi: un pulsante te la offre e il tasto $(l)Z$() lo riapre.$(br2)Fremen e contrabbandieri vanno dritti al loro sito su Arrakis."),
    ('Su Arrakis', "Resta sulla roccia: $(l:dune:ver)il verme$(/l) sente i passi sulla sabbia. Rinasci al tuo sito finché non dormi in un letto.$(br2)Il caldo ti risparmia per $(l)10$() minuti. Poi servono ombra, $(l:dune:eau)acqua$(/l) e una tuta distillante."),
    ('La tua borsa', "Questa guida, il libro delle missioni, una borraccia, $(l)4$() acque pure, pane, una torcia, ferro, rame, filo, assi, fibre di plastica.$(br2)La tua Casa aggiunge $(l:dune:maisons)il suo equipaggiamento$(/l). Borsa piena? Il resto aspetta che ci sia posto."),
@@ -101,7 +101,7 @@ TEXT = {
   'depart': 'Pierwsze kroki', 'steps_name': 'Twoje pierwsze dziesięć minut', 'houses_name': 'Wybór Rodu', 'start': 'Na start',
   'things': {'bread': 'chleb', 'iron_ingot': 'żelazo', 'coal': 'węgiel', 'spyglass': 'luneta', 'suit': 'pełny filtrfrak'},
   'steps': [
-   ('Przed lądowaniem', "Budzisz się w ładowni galeonu Gildii. Nic cię tam nie zrani, a pragnienie poczeka: nie spiesz się.$(br2)Ekran przedstawia sześć potęg. Wybierz, złóż przysięgę, a twój statek odleci.$(br2)Ekran zamknięty? Wróci sam albo po rozmowie z wysłannikiem Rodów (prawy przycisk)."),
+   ('Przed lądowaniem', "Budzisz się w ładowni galeonu Gildii. Nic cię tam nie zrani, a pragnienie poczeka: nie spiesz się.$(br2)Ekran przedstawia sześć potęg. Wybierz, złóż przysięgę, a twój statek odleci.$(br2)Ekran pozostaje otwarty, dopóki nie złożysz przysięgi."),
    ('Twój świat', "Atrydzi, Harkonnenowie, Corrino i Bene Gesserit zaczynają na swojej planecie. Zadanie czeka za ladą Gildii.$(br2)Statek na Arrakis jest darmowy i odlatuje, kiedy chcesz: proponuje go przycisk, a klawisz $(l)Z$() go przywraca.$(br2)Fremeni i przemytnicy lądują od razu w swoim miejscu na Arrakis."),
    ('Na Arrakis', "Trzymaj się skały: $(l:dune:ver)czerw$(/l) słyszy kroki na piasku. Odradzasz się w miejscu lądowania, dopóki nie prześpisz się w łóżku.$(br2)Upał oszczędza cię przez $(l)10$() minut. Potem potrzebujesz cienia, $(l:dune:eau)wody$(/l) i filtrfraka."),
    ('Twoja torba', "Ten przewodnik, księga zadań, manierka, $(l)4$() czyste wody, chleb, pochodnia, żelazo, miedź, nić, deski, włókna plastikowe.$(br2)Twój Ród dokłada $(l:dune:maisons)swój ekwipunek$(/l). Pełna torba? Reszta poczeka na miejsce."),
@@ -116,7 +116,7 @@ TEXT = {
   'depart': 'Primeiros passos', 'steps_name': 'Seus primeiros dez minutos', 'houses_name': 'Escolher uma Casa', 'start': 'No início',
   'things': {'bread': 'pão', 'iron_ingot': 'ferro', 'coal': 'carvão', 'spyglass': 'luneta', 'suit': 'traje destilador completo'},
   'steps': [
-   ('Antes de pousar', "Você acorda no porão de um cargueiro da Guilda. Nada pode feri-lo ali e a sede espera: vá com calma.$(br2)Uma tela apresenta as seis potências. Escolha, jure, e sua nave parte.$(br2)Fechou a tela? Ela volta sozinha, ou ao falar com um enviado das Casas (clique direito)."),
+   ('Antes de pousar', "Você acorda no porão de um cargueiro da Guilda. Nada pode feri-lo ali e a sede espera: vá com calma.$(br2)Uma tela apresenta as seis potências. Escolha, jure, e sua nave parte.$(br2)A tela fica aberta até você jurar."),
    ('Seu mundo', "Atreides, Harkonnen, Corrino e Bene Gesserit começam em seu planeta. Sua missão espera atrás do balcão da Guilda.$(br2)A nave para Arrakis é gratuita e parte quando você quiser: um botão a oferece e a tecla $(l)Z$() o reabre.$(br2)Fremen e contrabandistas vão direto ao seu local em Arrakis."),
    ('Em Arrakis', "Fique na rocha: $(l:dune:ver)o verme$(/l) ouve passos na areia. Você renasce no seu local de pouso até dormir em uma cama.$(br2)O calor poupa você por $(l)10$() minutos. Depois é preciso sombra, $(l:dune:eau)água$(/l) e um traje destilador."),
    ('Sua bolsa', "Este guia, o livro de missões, um cantil, $(l)4$() águas puras, pão, uma tocha, ferro, cobre, linha, tábuas, fibras de plástico.$(br2)Sua Casa acrescenta $(l:dune:maisons)o equipamento dela$(/l). Bolsa cheia? O resto espera até haver espaço."),
@@ -131,7 +131,7 @@ TEXT = {
   'depart': 'Первые шаги', 'steps_name': 'Ваши первые десять минут', 'houses_name': 'Выбор Дома', 'start': 'На старте',
   'things': {'bread': 'хлеб', 'iron_ingot': 'железо', 'coal': 'уголь', 'spyglass': 'подзорная труба', 'suit': 'полный дистикомбинезон'},
   'steps': [
-   ('Перед высадкой', "Вы просыпаетесь в трюме лайнера Гильдии. Там вам ничто не грозит, и жажда подождёт: не спешите.$(br2)Экран представляет шесть сил. Выберите, поклянитесь, и ваш корабль отправится.$(br2)Закрыли экран? Он вернётся сам или после разговора с посланником Домов (правая кнопка)."),
+   ('Перед высадкой', "Вы просыпаетесь в трюме лайнера Гильдии. Там вам ничто не грозит, и жажда подождёт: не спешите.$(br2)Экран представляет шесть сил. Выберите, поклянитесь, и ваш корабль отправится.$(br2)Экран остаётся открытым, пока вы не поклянётесь."),
    ('Ваш мир', "Атрейдесы, Харконнены, Коррино и Бене Гессерит начинают на своей планете. Задание ждёт за стойкой Гильдии.$(br2)Корабль на Арракис бесплатный и улетает, когда захотите: его предложит кнопка, а клавиша $(l)Z$() вернёт её.$(br2)Фремены и контрабандисты летят прямо к своему месту на Арракисе."),
    ('На Арракисе', "Держитесь скал: $(l:dune:ver)червь$(/l) слышит шаги по песку. Вы возрождаетесь на месте посадки, пока не поспите в кровати.$(br2)Жара щадит вас $(l)10$() минут. Потом нужны тень, $(l:dune:eau)вода$(/l) и дистикомбинезон."),
    ('Ваша сумка', "Этот путеводитель, книга заданий, фляга, $(l)4$() чистые воды, хлеб, факел, железо, медь, нить, доски, пластиковые волокна.$(br2)Ваш Дом добавляет $(l:dune:maisons)своё снаряжение$(/l). Сумка полна? Остальное подождёт, пока освободится место."),
@@ -146,7 +146,7 @@ TEXT = {
   'depart': 'はじめに', 'steps_name': '最初の十分間', 'houses_name': '家を選ぶ', 'start': '初期装備',
   'things': {'bread': 'パン', 'iron_ingot': '鉄', 'coal': '石炭', 'spyglass': '望遠鏡', 'suit': 'スティルスーツ一式'},
   'steps': [
-   ('着陸の前に', "ギルドのハイライナーの船倉で目を覚ます。ここでは傷つくことも渇くこともない。ゆっくり選ぼう。$(br2)画面に六つの勢力が示される。選んで誓えば、船が出発する。$(br2)画面を閉じても自然に戻る。各家の使節に話しかけても（右クリック）また開く。"),
+   ('着陸の前に', "ギルドのハイライナーの船倉で目を覚ます。ここでは傷つくことも渇くこともない。ゆっくり選ぼう。$(br2)画面に六つの勢力が示される。選んで誓えば、船が出発する。$(br2)誓いを立てるまで、画面は開いたままになる。"),
    ('故郷の星', "アトレイデス、ハルコンネン、コリノ、ベネ・ゲセリットは自分の星から始まる。任務はギルドのカウンターの奥で待っている。$(br2)アラキス行きの船は無料で、いつでも出発できる。ボタンが表示され、$(l)Z$()キーでもう一度開ける。$(br2)フレメンと密輸業者はアラキスの拠点へ直行する。"),
    ('アラキスにて', "岩の上にいよう。$(l:dune:ver)ワーム$(/l)は砂の上の足音を聞く。ベッドで眠るまでは着陸地点でリスポーンする。$(br2)最初の$(l)10$()分間は暑さに守られている。その後は日陰と$(l:dune:eau)水$(/l)とスティルスーツが必要だ。"),
    ('持ち物', "このガイド、クエストブック、水筒、浄水$(l)4$()本、パン、松明、鉄、銅、糸、板材、プラスチック繊維。$(br2)家からも$(l:dune:maisons)装備$(/l)が届く。持ち物がいっぱいなら、残りは空きができるまで待っている。"),
@@ -161,7 +161,7 @@ TEXT = {
   'depart': '시작하기', 'steps_name': '처음 10분', 'houses_name': '가문 고르기', 'start': '시작 장비',
   'things': {'bread': '빵', 'iron_ingot': '철', 'coal': '석탄', 'spyglass': '망원경', 'suit': '스틸슈트 한 벌'},
   'steps': [
-   ('착륙하기 전에', "길드 하이라이너의 선창에서 깨어납니다. 여기서는 다치지도 목마르지도 않으니 천천히 고르세요.$(br2)화면에 여섯 세력이 나옵니다. 고르고 맹세하면 배가 떠납니다.$(br2)화면을 닫아도 저절로 돌아오며, 가문의 사절에게 말을 걸어도(우클릭) 다시 열립니다."),
+   ('착륙하기 전에', "길드 하이라이너의 선창에서 깨어납니다. 여기서는 다치지도 목마르지도 않으니 천천히 고르세요.$(br2)화면에 여섯 세력이 나옵니다. 고르고 맹세하면 배가 떠납니다.$(br2)맹세할 때까지 화면은 열려 있습니다."),
    ('당신의 행성', "아트레이데스, 하코넨, 코리노, 베네 게세리트는 자기 행성에서 시작합니다. 임무는 길드 카운터 뒤에서 기다립니다.$(br2)아라키스행 배는 무료이며 원할 때 떠납니다. 버튼이 나타나며, $(l)Z$() 키로 다시 열 수 있습니다.$(br2)프레멘과 밀수꾼은 아라키스의 거점으로 바로 갑니다."),
    ('아라키스에서', "바위 위에 머무르세요. $(l:dune:ver)웜$(/l)은 모래 위의 발소리를 듣습니다. 침대에서 자기 전까지는 착륙지에서 부활합니다.$(br2)처음 $(l)10$()분 동안은 더위를 타지 않습니다. 그 뒤에는 그늘과 $(l:dune:eau)물$(/l), 스틸슈트가 필요합니다."),
    ('가방', "이 안내서, 퀘스트 책, 수통, 정화된 물 $(l)4$()병, 빵, 횃불, 철, 구리, 실, 판자, 플라스틱 섬유.$(br2)가문이 $(l:dune:maisons)장비$(/l)를 더해 줍니다. 가방이 가득 찼다면 나머지는 자리가 날 때까지 기다립니다."),
@@ -176,7 +176,7 @@ TEXT = {
   'depart': '新手入门', 'steps_name': '最初的十分钟', 'houses_name': '选择家族', 'start': '初始装备',
   'things': {'bread': '面包', 'iron_ingot': '铁', 'coal': '煤炭', 'spyglass': '望远镜', 'suit': '全套蒸馏服'},
   'steps': [
-   ('着陆之前', "你在公会巨型运输舰的货舱中醒来。在这里你不会受伤，也不会口渴：慢慢来。$(br2)界面会介绍六大势力。选择、宣誓，你的飞船便会启程。$(br2)关掉了界面？它会自动重新出现，与各家族的使节交谈（右键）也能再次打开。"),
+   ('着陆之前', "你在公会巨型运输舰的货舱中醒来。在这里你不会受伤，也不会口渴：慢慢来。$(br2)界面会介绍六大势力。选择、宣誓，你的飞船便会启程。$(br2)在你宣誓之前，界面会一直打开。"),
    ('你的母星', "阿崔迪、哈克南、科瑞诺和贝尼·杰瑟里特从自己的星球开始。你的任务在公会柜台后面等着你。$(br2)前往厄拉科斯的飞船免费，随时可以出发：会出现一个按钮，按$(l)Z$()键可再次打开。$(br2)弗雷曼人和走私者直接前往厄拉科斯上的据点。"),
    ('在厄拉科斯', "待在岩石上：$(l:dune:ver)沙虫$(/l)听得见沙地上的脚步。在床上睡觉之前，你会在着陆点重生。$(br2)前 $(l)10$() 分钟酷热不会伤害你。之后你需要阴凉、$(l:dune:eau)水$(/l)和蒸馏服。"),
    ('你的背包', "本指南、任务书、水壶、$(l)4$() 瓶净水、面包、火把、铁、铜、线、木板、塑料纤维。$(br2)你的家族还会送来$(l:dune:maisons)装备$(/l)。背包满了？其余物品会等到有空位时再送来。"),

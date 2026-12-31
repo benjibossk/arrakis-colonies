@@ -90,6 +90,7 @@ function world(disk, edit) {
   w.swear = (p, house) => { p.persistentData.putString('faction', house); ctx.houseGive(p, 'gift:' + house, 1); ctx.houseKit(p); ctx.landOath(p) }
   return w
 }
+const talk = (w, p) => ({ player: p, server: w.server, hand: 'MAIN_HAND', target: { type: 'easy_npc:humanoid', level: p.level, tags: { contains: t => t === 'dune_envoy' || t === 'dune_env_atreides' } }, cancel() {} })
 const disk = () => ({ server: {}, players: {}, sites: {}, ports: {} })
 const helmets = p => p.disk.bag.concat(Object.values(p.disk.worn).map(i => i.id)).filter(i => /helmet/.test(i)).length
 
@@ -115,6 +116,9 @@ function order(edit) {
     } else {
       assert.strictEqual(p.disk.dim, HOLD, 'waits in the hold while the site is built')
       assert(w.R.awaitingOath(p), 'nothing hurts who waits for the ship')
+      const asked = w.asks.length
+      w.on.use.forEach(f => f(talk(w, p)))
+      assert(p.told.includes('landing.wait') && !p.told.includes('welcome.envoy') && w.asks.length === asked, 'asked to choose again after the oath')
       w.built(house)
     }
     w.pass(200)
@@ -139,7 +143,7 @@ function comesBack() {
   assert(!p.disk.seen.includes(SAND))
   assert(d.server.dune_crash_done, 'the wreck is built even after a restart')
   // an envoy opens the choice again after the screen was closed
-  w.on.use.forEach(f => f({ player: p, server: w.server, hand: 'MAIN_HAND', target: { type: 'easy_npc:humanoid', level: p.level, tags: { contains: t => t === 'dune_envoy' || t === 'dune_env_atreides' } }, cancel() {} }))
+  w.on.use.forEach(f => f(talk(w, p)))
   assert.strictEqual(w.asks.length, 2, 'the envoy does not open the choice'); assert(p.told.includes('welcome.envoy'))
   // a death in the hold
   w.on.death.forEach(f => f({ entity: p, player: p, server: w.server, cancel() {} })); w.pass(5)

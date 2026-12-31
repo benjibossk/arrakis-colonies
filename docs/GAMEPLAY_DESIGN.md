@@ -190,7 +190,7 @@ Then rewrite the two false texts: c00.2 "The sand hides little iron. The wreck, 
 
 ### 5.1 The choice comes first
 
-**Built, 2026-12-31: the choice is made before any world.** A new player wakes in a bay of the Heighliner hold (`hlOath`, `dune_heighliner.js`), protected, Arrakis behind the glass and the six envoys around. The House screen opens by itself, and an envoy opens it again. After the oath the ship leaves for the home world, or waits in the hold while the site on Arrakis is built. Disconnection, restart and death all come back to the hold. Players who already know Arrakis keep the wreck and what follows; so does everybody if the hold cannot be placed.
+**Built, 2026-12-31: the choice is made before any world.** A new player wakes in a bay of the Heighliner hold (`hlOath`, `dune_heighliner.js`), protected, Arrakis behind the glass and the six envoys around. The House screen opens by itself and stays until the oath (Esc only opens the game menu); an envoy also opens it, as a safety net. After the oath the ship leaves for the home world, or waits in the hold while the site on Arrakis is built. Disconnection, restart and death all come back to the hold. Players who already know Arrakis keep the wreck and what follows; so does everybody if the hold cannot be placed.
 
 `c00s` moves in front of `c00`: `o_info` loses its dependency, `c00/wake` and `c01/literjon` depend on the oath. A player without a House stands in a **waiting state**: invulnerable, no thirst, no worm, no movement limit, within 24 blocks of the crash, for as long as reading takes. After 10 minutes without a choice, a message proposes Atreides; nothing is chosen for the player.
 

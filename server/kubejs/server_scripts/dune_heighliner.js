@@ -277,8 +277,11 @@ ItemEvents.entityInteracted(e => {
     var house = ''
     HL_ENVOYS.forEach(w => { if (t.tags.contains('dune_env_' + w.house)) house = w.house })
     if (house !== '' && hlWaiting(p)) {
-      p.tell(TR('welcome.envoy', TR('faction.' + house)).color('yellow'))
-      if (undecided(p)) { OathScreens.done(p); OathScreens.ask(p) } // dune_welcome.js: the choice opens again
+      if (undecided(p)) { // dune_welcome.js: the choice opens again
+        p.tell(TR('welcome.envoy', TR('faction.' + house)).color('yellow'))
+        OathScreens.done(p)
+        OathScreens.ask(p)
+      } else p.tell(TR('landing.wait').color('gray')) // sworn, the ship is getting ready
     } else if (house !== '') {
       if (getFaction(p) === house) p.tell(TR('heighliner.own_house').color('gray'))
       else {
