@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "title": "Harkonnen",
    "text": "La Maison du baron Vladimir, maîtres de l'épice par la peur. Les Fremen te haïssent ($(l)-50$()) : pas de caravane.$(br2)Départ : un pistolet maula. Histoire : Carthag, Rabban, Thufir Hawat, l'arène de Feyd-Rautha, le tribut à Giedi Prime."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Les rangs de votre Maison$()$(br2)Votre Maison vous donne un rang selon votre réputation et vos victoires : camps ennemis détruits, batailles gagnées pour elle, sièges tenus.$(br2)Chaque rang ouvre un service, une fois par jour : une garde de $(l)2$() à $(l)4$() hommes pendant $(l)5$() minutes, un rapport d'espions, puis un ordre de guerre. Demandez à votre conseiller. Le Bene Gesserit suit sa propre voie."
   }
  ]
 }

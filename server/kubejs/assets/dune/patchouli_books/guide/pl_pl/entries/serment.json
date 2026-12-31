@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "title": "Harkonnenowie",
    "text": "Ród Barona Vladimira, rządzących przyprawą przez strach. Fremeni cię nienawidzą ($(l)-50$()): żadnych karawan.$(br2)Start: pistolet maula. Opowieść: Carthag, Rabban, Thufir Hawat, arena Feyd-Rauthy, danina dla Giedi Prime."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Rangi twojego Rodu$()$(br2)Ród daje ci rangę za reputację i zwycięstwa: rozbite obozy wroga, bitwy wygrane dla niego, odparte oblężenia.$(br2)Każda ranga otwiera jedną usługę, raz dziennie: straż od $(l)2$() do $(l)4$() ludzi na $(l)5$() minut, raport szpiegów, potem rozkaz wojenny. Zapytaj doradcę. Bene Gesserit idą własną drogą."
   }
  ]
 }

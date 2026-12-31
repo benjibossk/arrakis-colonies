@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "title": "Harkonnen",
    "text": "Das Haus von Baron Vladimir, Herren über das Spice durch Furcht. Die Fremen hassen dich ($(l)-50$()): keine Karawanen.$(br2)Start: eine Maula-Pistole. Geschichte: Carthag, Rabban, Thufir Hawat, Feyd-Rauthas Arena, der Tribut nach Giedi Prime."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Ränge deines Hauses$()$(br2)Dein Haus gibt dir einen Rang nach Ansehen und Siegen: zerstörte Feindlager, für das Haus gewonnene Schlachten, gehaltene Belagerungen.$(br2)Jeder Rang öffnet einen Dienst, einmal am Tag: eine Garde von $(l)2$() bis $(l)4$() Mann für $(l)5$() Minuten, einen Spähbericht, dann einen Kriegsbefehl. Frag deinen Berater. Die Bene Gesserit gehen ihren eigenen Weg."
   }
  ]
 }

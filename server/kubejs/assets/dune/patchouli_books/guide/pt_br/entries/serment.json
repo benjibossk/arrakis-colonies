@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "title": "Harkonnen",
    "text": "A Casa do Barão Vladimir, senhores da especiaria pelo medo. Os Fremen odeiam você ($(l)-50$()): sem caravanas.$(br2)Início: uma pistola maula. História: Carthag, Rabban, Thufir Hawat, a arena de Feyd-Rautha, o tributo a Giedi Prime."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Patentes da sua Casa$()$(br2)Sua Casa lhe dá uma patente pela reputação e pelas vitórias: acampamentos inimigos destruídos, batalhas vencidas por ela, cercos resistidos.$(br2)Cada patente abre um serviço, uma vez por dia: uma guarda de $(l)2$() a $(l)4$() homens por $(l)5$() minutos, um relatório de espiões e uma ordem de guerra. Pergunte ao seu conselheiro. As Bene Gesserit seguem seu próprio caminho."
   }
  ]
 }

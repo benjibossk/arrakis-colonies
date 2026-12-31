@@ -20,10 +20,11 @@ function rnkPromote(p, st) {
   musicMoment(p, 'victory')
   return true
 }
-// called by dune_camps.js when an enemy camp falls
-function rnkDeed(p) {
+// called when an enemy camp falls (dune_camps.js), and when a battle or a siege is won: those are fought for a
+// House, and only its own men are credited
+function rnkDeed(p, house) {
   const st = rnkRead(p)
-  if (!RNK[st.h]) return
+  if (!RNK[st.h] || (house && house != st.h)) return
   st.deeds++
   if (rnkOn(p.server)) rnkPromote(p, st)
   rnkKeep(p, st)

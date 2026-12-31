@@ -64,7 +64,7 @@ const LOTS = [
   { id: 'spicerun', cmd: 'dune_spicerun', wave: 2, open: false, when: { colony: 1, mission: 5 }, says: 'colony', key: 'spr_on', t: 'b' },
   { id: 'pilots', cmd: 'dune_hop', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'desert', key: 'hop_on', t: 'b' },
   // wave 3: trials and war
-  { id: 'ranks', cmd: 'dune_ranks', wave: 3, open: false, when: { oath: 1, mission: 2 }, says: 'house', key: 'rnk_on', t: 's' },
+  { id: 'ranks', cmd: 'dune_ranks', wave: 0, open: true, when: { oath: 1, mission: 2 }, says: 'house', key: 'rnk_on', t: 's' },
   { id: 'blade', cmd: 'dune_blade', wave: 3, open: false, when: { oath: 1, mission: 3 }, says: 'house', doc: 'dune_blade', f: 'open' },
   { id: 'heirloom', cmd: 'dune_heirloom', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'house', key: 'hlm_on', t: 'b' },
   { id: 'lostsietch', cmd: 'dune_lostsietch', wave: 3, open: false, when: { oath: 1, mission: 4 }, says: 'desert', doc: 'dune_lsi', f: 'open' },

@@ -933,6 +933,7 @@ function battleOver(s) {
     if (due) warCrown(s, st, crowned, h)
     joueurs(s).filter(p => run.ids.indexOf(frontId(p)) >= 0).forEach(p => {
       p.give(Item.of('dune:solari', 32))
+      if (typeof rnkDeed == 'function') rnkDeed(p, h) // dune_ranks.js
       if (typeof hlmWin == 'function') hlmWin(p, 'battle', h, 'dune.house.' + h) // dune_hlm.js
     })
     // dune_eras.js counts the great battle of the place it was fought: this one is for Arrakeen

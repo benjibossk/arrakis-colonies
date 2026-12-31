@@ -22,6 +22,11 @@
    "type": "patchouli:text",
    "title": "Harkonnen",
    "text": "La Casa del barón Vladimir, dueños de la especia por el miedo. Los fremen te odian ($(l)-50$()): sin caravanas.$(br2)Inicio: una pistola maula. Historia: Carthag, Rabban, Thufir Hawat, la arena de Feyd-Rautha, el tributo a Giedi Prime."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ranks",
+   "text": "$(l)Rangos de tu Casa$()$(br2)Tu Casa te da un rango según tu reputación y tus victorias: campamentos enemigos destruidos, batallas ganadas por ella, asedios resistidos.$(br2)Cada rango abre un servicio, una vez al día: una guardia de $(l)2$() a $(l)4$() hombres durante $(l)5$() minutos, un informe de espías y una orden de guerra. Pregunta a tu consejero. Las Bene Gesserit siguen su propio camino."
   }
  ]
 }

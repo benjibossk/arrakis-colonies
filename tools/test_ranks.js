@@ -166,4 +166,21 @@ langs.forEach(f => {
 })
 // the camps feed the deeds
 assert(read('dune_camps.js').indexOf("typeof rnkDeed == 'function') rnkDeed(q)") >= 0)
+// so do the battles and the sieges; a battle won for another House does not
+{
+  const r = boot(), q = r.player('Duncan', 'atreides', 50)
+  r.rnkDeed(q, 'harkonnen'); assert.strictEqual(r.rnkRead(q).deeds, 0, 'won for another House')
+  r.rnkDeed(q, 'atreides'); assert.strictEqual(r.rnkRead(q).deeds, 1)
+}
+[['dune_front.js', 'rnkDeed(p, f.house)'], ['dune_lands.js', 'rnkDeed(p, op.house)'], ['dune_battle.js', 'rnkDeed(p, h)'], ['dune_siege.js', 'rnkDeed(d)']]
+  .forEach(h => assert(read(h[0]).indexOf("typeof rnkDeed == 'function') " + h[1]) >= 0, h[0]))
+// the holder of a siege is paid twice and counted once
+assert(read('dune_siege.js').indexOf('.filter((id, i, all) => all.indexOf(id) == i).forEach(id => {') >= 0)
+// the page of the guide says the numbers of the rules, in every language (tools/ranks_guide.py)
+langs.forEach(f => {
+  const dir = path.join(LANGS, '../patchouli_books/guide', f.slice(0, -5), 'entries/serment.json')
+  const page = JSON.parse(fs.readFileSync(dir, 'utf8')).pages.filter(p => p.anchor == 'ranks')[0]
+  const men = vm.runInNewContext(read('dune_ranks_engine.js') + ';JSON.stringify([RNK_GUARD.men[1], RNK_GUARD.men[4], RNK_GUARD.minutes])')
+  assert.strictEqual(JSON.stringify(page.text.replace(/\$\([^)]*\)/g, ' ').match(/\d+/g).map(Number)), men, f)
+})
 console.log('test_ranks: ok')

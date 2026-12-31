@@ -514,6 +514,7 @@ function landsWon(s, op) {
     let p = frontOnline(s, id)
     fieldGive(s, id, 'dune:solari', LANDS_SHARE + more)
     if (p) { p.tell(TR('front.paid', LANDS_SHARE + more).color('yellow')); addRep(p, 4, 'front', op.house) }
+    if (p && typeof rnkDeed == 'function') rnkDeed(p, op.house) // dune_ranks.js
   })
 }
 function landsLost(s, op) {
