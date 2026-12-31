@@ -19,7 +19,7 @@ const SPR = {
   absent: 600,                        // seconds with nobody near before the machine is sent home
   gone: 120,                          // seconds with no one of the crew in the game, once the worm is heard
   towed: 0.5,                         // what is paid when the machine is towed home without the carryall
-  fuel: 0.2,                          // spice a second while the carryall waits overhead
+  fuel: 0.05,                         // spice a second, a quarter of the poorest field, while the carryall waits overhead
   early: 20,                          // a lookout sees raiders this long before they come
   raidMost: 9,
   rest: 36000                         // ticks between two harvests of a server: 30 minutes

@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "주민"
+ "entity.minecraft.villager.nitwit": "주민",
+ "subtitles.entity.wandering_trader.ambient": "밀수업자가 중얼거림",
+ "subtitles.entity.wandering_trader.death": "밀수업자가 죽음",
+ "subtitles.entity.wandering_trader.disappeared": "밀수업자가 사라짐",
+ "subtitles.entity.wandering_trader.drink_milk": "밀수업자가 마심",
+ "subtitles.entity.wandering_trader.drink_potion": "밀수업자가 마심",
+ "subtitles.entity.wandering_trader.hurt": "밀수업자가 아파함",
+ "subtitles.entity.wandering_trader.no": "밀수업자가 거절함",
+ "subtitles.entity.wandering_trader.reappeared": "밀수업자가 나타남",
+ "subtitles.entity.wandering_trader.trade": "밀수업자가 거래함",
+ "subtitles.entity.wandering_trader.yes": "밀수업자가 수락함",
+ "subtitles.entity.llama.ambient": "짐승이 끙끙거림",
+ "subtitles.entity.llama.angry": "짐승이 화내며 끙끙거림",
+ "subtitles.entity.llama.chest": "짐이 묶임",
+ "subtitles.entity.llama.death": "짐승이 죽음",
+ "subtitles.entity.llama.eat": "짐승이 먹음",
+ "subtitles.entity.llama.hurt": "짐승이 아파함",
+ "subtitles.entity.llama.spit": "짐승이 침을 뱉음",
+ "subtitles.entity.llama.step": "짐승의 발소리"
 }
