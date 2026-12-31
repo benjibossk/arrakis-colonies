@@ -27,6 +27,16 @@
    "type": "patchouli:text",
    "anchor": "ranks",
    "text": "$(l)Rangos de tu Casa$()$(br2)Tu Casa te da un rango según tu reputación y tus victorias: campamentos enemigos destruidos, batallas ganadas por ella, asedios resistidos.$(br2)Cada rango abre un servicio, una vez al día: una guardia de $(l)2$() a $(l)4$() hombres durante $(l)5$() minutos, un informe de espías y una orden de guerra. Pregunta a tu consejero. Las Bene Gesserit siguen su propio camino."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade",
+   "text": "$(l)La escalera de las hojas$()$(br2)Seis maestros enseñan la hoja, cada uno en su lugar: Caladan, Giedi Prime, un sietch de Arrakis, Wallach IX, Kaitain, Salusa Secundus.$(br2)Saluda a un maestro, observa un combate y lucha, hoja en mano y escudo apagado. $(l)12$() peldaños y $(l)3$() torneos hacen un $(l)Maestro de Armas$(), que forma escuadras. Primera victoria: $(l)40$() a $(l)80$() solari; torneo: $(l)150$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade_guards",
+   "text": "$(li)Guardia del tejado: agáchate justo antes del impacto.$(li)Guardia del talón: salta en el momento del impacto.$(li)Guardia lenta: quédate agachado un segundo y deja que llegue.$(li)Guardia de corte: golpea justo antes de su golpe.$(li)Guardia quieta: ni un paso ni un golpe durante un segundo.$(li)Guardia de medida: retrocede en el momento del impacto."
   }
  ]
 }

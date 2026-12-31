@@ -27,6 +27,16 @@
    "type": "patchouli:text",
    "anchor": "ranks",
    "text": "$(l)Patentes da sua Casa$()$(br2)Sua Casa lhe dá uma patente pela reputação e pelas vitórias: acampamentos inimigos destruídos, batalhas vencidas por ela, cercos resistidos.$(br2)Cada patente abre um serviço, uma vez por dia: uma guarda de $(l)2$() a $(l)4$() homens por $(l)5$() minutos, um relatório de espiões e uma ordem de guerra. Pergunte ao seu conselheiro. As Bene Gesserit seguem seu próprio caminho."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade",
+   "text": "$(l)A escada das lâminas$()$(br2)Seis mestres ensinam a lâmina, cada um em seu lugar: Caladan, Giedi Prime, um sietch de Arrakis, Wallach IX, Kaitain, Salusa Secundus.$(br2)Saúde um mestre, assista a um combate e lute, lâmina na mão e escudo desligado. $(l)12$() degraus e $(l)3$() torneios fazem um $(l)Mestre Espadachim$(), que treina esquadrões. Primeira vitória: $(l)40$() a $(l)80$() solari; torneio: $(l)150$()."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "blade_guards",
+   "text": "$(li)Guarda do telhado: agache-se logo antes do impacto.$(li)Guarda do calcanhar: pule no momento do impacto.$(li)Guarda lenta: fique agachado um segundo e deixe vir.$(li)Guarda de corte: golpeie logo antes do golpe inimigo.$(li)Guarda imóvel: nem passo nem golpe por um segundo.$(li)Guarda de medida: recue no momento do impacto."
   }
  ]
 }
