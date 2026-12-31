@@ -16,7 +16,7 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 | Dune - House Outfits and Shields | 1899756 | Approved | 10704695 (1.0.0) | - |
 | Dune - Sandworms | 1899762 | Approved | 10704700 (1.0.0) | - |
 | Dune - Ships | 1915589 | Approved | 10704706 (1.0.0), 10720031 (1.1.0) | - |
-| Dune - Interface | 1915594 | Approved | 10704686 (1.0.0), 10720035 (1.0.2) | - |
+| Dune - Interface | 1915594 | Approved | 10704686 (1.0.0), 10720035 (1.0.2), 10755430 (1.1.0, waiting) | - |
 
 ## Summaries and relations
 
