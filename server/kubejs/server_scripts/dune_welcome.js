@@ -124,7 +124,7 @@ const noPatrolNearLanding = e => {
   if (String(e.level.dimension) !== 'dune:arrakis') return
   const o = duneOrigin(e.level.server)
   const dx = e.x - o.x, dz = e.z - o.z
-  if (dx * dx + dz * dz < SAFE_RADIUS * SAFE_RADIUS || landNear(e.level.server, e.x, e.z, LAND_CALM)) e.cancel()
+  if (dx * dx + dz * dz < SAFE_RADIUS * SAFE_RADIUS || landNear(e.level.server, e.x, e.z, LAND_PATROL)) e.cancel()
 }
 ;[].concat(HARKONNEN.filter(t => t.indexOf('dune_creatures:') == 0), FREMEN_PATROL, BRIGANDS,
   'dune_creatures:sardaukar', 'dune_creatures:war_hound', 'dune_creatures:scorpion')
@@ -152,7 +152,23 @@ function awaitingOath(p) {
   const dx = p.x - o.x, dz = p.z - o.z
   return dx * dx + dz * dz < WAIT_RADIUS * WAIT_RADIUS
 }
+// A patrol born beyond the calm ground still walks in, and killed a newcomer who stood at the door of the sietch.
+// Around the wreck and the sites, a natural patrol is gone before it sees who lives there. Troops of a battle, a camp or a
+// mission carry a tag or are kept for good: they stay.
+function patrolsKeepOut(server) {
+  const o = duneOrigin(server), sites = landAll(server), homes = [{ cx: o.x, cz: o.z }]
+  Object.keys(sites).forEach(f => homes.push(sites[f]))
+  const there = []
+  server.players.forEach(p => { if (String(p.level.dimension) === 'dune:arrakis') there.push(p) })
+  homes.forEach(h => {
+    if (!there.some(p => Math.abs(p.x - h.cx) < SAFE_RADIUS && Math.abs(p.z - h.cz) < SAFE_RADIUS)) return
+    server.runCommandSilent(`execute in dune:arrakis positioned ${Math.floor(h.cx) - LAND_KEEP} -64 ${Math.floor(h.cz) - LAND_KEEP} as `
+      + `@e[type=#dune:patrols,tag=,dx=${LAND_KEEP * 2},dy=400,dz=${LAND_KEEP * 2},nbt=!{PersistenceRequired:1b}] at @s run tp @s ~ -400 ~`)
+  })
+}
+
 ServerEvents.tick(e => {
+  if (e.server.tickCount % 20 == 3) patrolsKeepOut(e.server)
   if (e.server.tickCount % 40 != 7) return
   e.server.players.forEach(p => {
     if (!p.isAlive()) return

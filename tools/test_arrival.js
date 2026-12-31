@@ -14,7 +14,7 @@ const text = k => ({ key: k, color() { return this }, append() { return this }, 
 
 // disk: what a restart keeps. A second world() on the same disk is the server started again.
 function world(disk, edit) {
-  const on = { login: [], respawn: [], tick: [], hurt: [], death: [], use: [], entity: [] }
+  const on = { login: [], respawn: [], tick: [], hurt: [], death: [], use: [], entity: [], spawn: [] }
   const later = [], w = { on: on, players: [], prep: [], asks: [], said: [], cmds: [], holdFails: false }
   const server = w.server = { tickCount: 7000, persistentData: data(disk.server), players: w.players,
     getTickCount: () => server.tickCount, scheduleInTicks: (n, f) => { later.push([server.tickCount + n, f]) },
@@ -40,7 +40,7 @@ function world(disk, edit) {
     console: { error: t => { throw new Error(t) }, info() {}, log() {} }, JSON: JSON, Math: Math,
     PlayerEvents: { loggedIn: ev(on.login), respawned: ev(on.respawn), loggedOut() {}, tick() {} },
     ServerEvents: { tick: ev(on.tick), commandRegistry() {}, loaded() {} },
-    EntityEvents: { beforeHurt: ev(on.hurt), death: ev(on.death), spawned: ev([]), checkSpawn: ev([]), afterHurt: ev([]) },
+    EntityEvents: { beforeHurt: ev(on.hurt), death: ev(on.death), spawned: ev([]), checkSpawn: ev(on.spawn), afterHurt: ev([]) },
     ItemEvents: { entityInteracted: ev(on.use), rightClicked: ev([]) }, BlockEvents: { rightClicked: ev([]), broken: ev([]), placed: ev([]) },
     LevelEvents: { beforeExplosion() {} }, NativeEvents: { onEvent() {} },
     Java: { loadClass: n => n === 'fr.dune.ui.Oaths' ? {
@@ -55,7 +55,7 @@ function world(disk, edit) {
     dvSend: (s, p, k) => { disk.ports[k] = { x: 0, y: 80, z: 0 }; move(p, 'dune:' + k, { x: 0, y: 81, z: 0 }); return true },
     dvTellraw() {}, dvButton: k => k, dvOfferHome() {}, dvInCombat: () => false, dvBusy: () => false,
     FactionTeams: { api: () => ({ isManagerLoaded: () => false }) },
-    getFaction: p => p.persistentData.getString('faction'), duneOrigin: () => ({ x: 0, z: 0 }), sietchSays() {}, cslButton() {}, houseSkills() {}, hydrate() {}, HARKONNEN: [], FREMEN_PATROL: [], BRIGANDS: [], m10Spares: () => false
+    getFaction: p => p.persistentData.getString('faction'), duneOrigin: () => ({ x: 0, z: 0 }), sietchSays() {}, cslButton() {}, houseSkills() {}, hydrate() {}, HARKONNEN: [], FREMEN_PATROL: [], BRIGANDS: [], IMM_WORLD_SPAWNS: ['NATURAL'], immInBase: () => false, m10Spares: () => false
   })
   FILES.forEach(f => {
     let src = fs.readFileSync(path.join(DIR, f), 'utf8')
@@ -225,9 +225,32 @@ function others() {
   assert.deepStrictEqual(p.disk.bag.slice(n).sort(), ['dune:solari', 'dunemm:spice', 'gift:smugglers', 'minecraft:spyglass'])
 }
 
-order(); comesBack(); friends(); old(); others()
+// The ground around the landing sites: no patrol appears, and one that walks in is gone; the sweep costs nothing when nobody is home.
+function calm(edit) {
+  const d = disk()
+  d.sites.fremen = { cx: 5000, cz: 5000, x: 5000, y: 90, z: 5000 }
+  d.players.ana = { dim: SAND, x: 5010, y: 90, z: 5000, seen: [], bag: [], worn: {}, full: false, spawn: null, data: { dune_arrived: true, faction: 'fremen', dune_site: 'fremen', dune_house_kit: true } }
+  const w = world(d, edit), p = w.join('ana'), born = (x, z) => {
+    let stopped = false
+    w.on.spawn.forEach(f => f({ type: 'NATURAL', level: p.level, x: x, z: z, entity: {}, cancel() { stopped = true } }))
+    return stopped
+  }
+  assert(born(5000, 5060) && born(4940, 5000), 'a patrol appears at the door')
+  assert(!born(5000, 5070), 'the desert is empty')
+  const sweeps = () => w.cmds.filter(c => /type=#dune:patrols/.test(c) && /positioned/.test(c))
+  w.cmds.length = 0; w.pass(40)
+  assert.strictEqual(sweeps().length, 2)
+  assert(sweeps()[0].includes('positioned 4952 -64 4952') && sweeps()[0].includes('tag=,dx=96,dy=400,dz=96') && sweeps()[0].includes('nbt=!{PersistenceRequired:1b}'), sweeps()[0])
+  p.disk.x = 5100; w.cmds.length = 0; w.pass(40)
+  assert.strictEqual(sweeps().length, 0, 'a sweep with nobody home')
+  p.disk.x = 5010; p.disk.dim = 'dune:caladan'; w.pass(40)
+  assert.strictEqual(sweeps().length, 0, 'a sweep for a player on another world')
+}
+
+order(); comesBack(); friends(); old(); others(); calm()
 // the test sees the faults it is made for
 assert.throws(() => order((f, s) => f === 'dune_welcome.js' ? s.replace('if (hlOath(server, p)) return', '') : s))
 assert.throws(() => order((f, s) => f === 'dune_landing.js' ? s.replace('if (hlWaiting(q)) {', 'if (false) {') : s))
 assert.throws(() => old((f, s) => f === 'dune_welcome.js' ? s.replace("(!p.persistentData.getBoolean('dune_arrived') || hlWaiting(p))", 'true') : s))
+assert.throws(() => calm((f, s) => f === 'dune_welcome.js' ? s.replace('e.z, LAND_PATROL)', 'e.z, LAND_CALM)') : s))
 console.log('arrival: ok')
