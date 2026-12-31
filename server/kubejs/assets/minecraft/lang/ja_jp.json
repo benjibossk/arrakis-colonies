@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "住人"
+ "entity.minecraft.villager.nitwit": "住人",
+ "subtitles.entity.wandering_trader.ambient": "密輸商がつぶやく",
+ "subtitles.entity.wandering_trader.death": "密輸商が死ぬ",
+ "subtitles.entity.wandering_trader.disappeared": "密輸商が消える",
+ "subtitles.entity.wandering_trader.drink_milk": "密輸商が飲む",
+ "subtitles.entity.wandering_trader.drink_potion": "密輸商が飲む",
+ "subtitles.entity.wandering_trader.hurt": "密輸商がダメージを受ける",
+ "subtitles.entity.wandering_trader.no": "密輸商が断る",
+ "subtitles.entity.wandering_trader.reappeared": "密輸商が現れる",
+ "subtitles.entity.wandering_trader.trade": "密輸商が取引する",
+ "subtitles.entity.wandering_trader.yes": "密輸商が承諾する",
+ "subtitles.entity.llama.ambient": "荷運び獣がうなる",
+ "subtitles.entity.llama.angry": "荷運び獣が怒ってうなる",
+ "subtitles.entity.llama.chest": "荷がくくり付けられる",
+ "subtitles.entity.llama.death": "荷運び獣が死ぬ",
+ "subtitles.entity.llama.eat": "荷運び獣が食べる",
+ "subtitles.entity.llama.hurt": "荷運び獣がダメージを受ける",
+ "subtitles.entity.llama.spit": "荷運び獣が唾を吐く",
+ "subtitles.entity.llama.step": "荷運び獣の足音"
 }

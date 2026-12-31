@@ -1,0 +1,32 @@
+{
+ "name": "Caravanas de contrabandistas",
+ "icon": "chroniclecaravans:milestone",
+ "category": "dune:survie",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Los contrabandistas cruzan Arrakis con kulones cargados. Ofréceles una parada: un $(l)mojón caravanero$(), hecho con un glóbulo de luz, un solari y tres areniscas lisas. Haz clic derecho para saber cuándo llega la próxima.$(br2)Un segundo mojón a menos de $(l)720 bloques$() abre una ruta. Las caravanas siguen el camino que construyas entre los dos."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Clic derecho en el $(l)maestro mercader$(): vende agua, comida y rarezas, y compra cactus, cuero, lana, vidrio y arenisca. Los precios siguen al mercado: mira antes de comprar.$(br2)Comercia con las caravanas y defiéndelas de los bandidos: los contrabandistas confiarán más en ti y te mostrarán mejores mercancías."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Construye un camino: las caravanas lo siguen y andan por él $(l)un 30 % más rápido$(). Valen el barro compacto, la grava, la arenisca y los tablones.$(br2)La campana de una aldea también es una parada, una vez que hayas estado allí. De noche las caravanas acampan. Pon un $(l)letrero de parada$() cerca de una cama: dormirán allí y te pagarán por la mañana. Deja un cofre junto al letrero."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "¿Con prisa? Usa una $(l)lámina de plasacero$() en un mojón: llega una caravana al instante. Después, los contrabandistas necesitan 10 minutos antes del siguiente encargo.$(br2)La pestaña $(l)Servicios$() de una caravana ofrece trabajos por solaris. Una cuadrilla construye el camino a otra parada. Una escolta acompaña a la caravana y rechaza a los bandidos."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "La pestaña de $(l)Carga$() envía un paquete a otra parada, pagado en solaris. Sale con la próxima caravana que vaya hacia allí.$(br2)Un $(l)muelle de carga$() a menos de 8 bloques de un mojón lo hace solo. Con el nombre de una parada puesto con un yunque, envía lo que metas y paga con los solaris que contiene. Sin nombre, recibe."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Un $(l)puesto de bazar$() cerca de un mojón comercia con las caravanas mientras no estás. Las tolvas lo llenan y vacían.$(br2)Un pulso de redstone en un mojón llama a una caravana, pagada con una lámina de plasacero de un cofre contiguo. Un comparador marca $(l)15$() mientras hay una caravana, y de 1 a 7 mientras viene en camino."
+  }
+ ]
+}

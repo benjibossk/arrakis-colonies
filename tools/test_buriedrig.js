@@ -168,8 +168,9 @@ function play(defect) {
   p.x = X + 20; p.z = Z + 30; q.x = X + 22; q.z = Z + 32
   g.brgCard(s, p); assert(p.told.includes('brg.where') && told('left'))
   // the pick is refused, a machine and an operator in creative are not
-  const cut = who => { let no = false; api.on['BlockEvents.broken'].filter(a => a[0] == g.BRG.sand).forEach(a => a[1]({ player: who, server: s, cancel: () => { no = true } })); return no }
+  const cut = (who, what) => { let no = false; api.on['BlockEvents.broken'].filter(a => a[0] == (what || g.BRG.sand)).forEach(a => a[1]({ player: who, server: s, cancel: () => { no = true } })); return no }
   assert(cut(p) && !cut(null), 'a pick cuts the plug, or a drill does not')
+  assert(cut(p, g.BRG.stuck) && !cut(null, g.BRG.stuck), 'a pick takes the engine the sand still holds')
   // the drill, then the worm while it still works
   reads = 0; seconds(w, api, 60); assert(reads > 0 && reads <= 27 * 13, 'too many blocks read: ' + reads)
   drill(1); seconds(w, api, 6); assert(told('heard') && wakes == 1, 'the worm does not hear the drill')

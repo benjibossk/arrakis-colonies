@@ -1,3 +1,21 @@
 {
- "entity.minecraft.villager.nitwit": "Житель"
+ "entity.minecraft.villager.nitwit": "Житель",
+ "subtitles.entity.wandering_trader.ambient": "Контрабандист бормочет",
+ "subtitles.entity.wandering_trader.death": "Контрабандист умирает",
+ "subtitles.entity.wandering_trader.disappeared": "Контрабандист исчезает",
+ "subtitles.entity.wandering_trader.drink_milk": "Контрабандист пьёт",
+ "subtitles.entity.wandering_trader.drink_potion": "Контрабандист пьёт",
+ "subtitles.entity.wandering_trader.hurt": "Контрабандист ранен",
+ "subtitles.entity.wandering_trader.no": "Контрабандист не согласен",
+ "subtitles.entity.wandering_trader.reappeared": "Контрабандист появляется",
+ "subtitles.entity.wandering_trader.trade": "Контрабандист торгует",
+ "subtitles.entity.wandering_trader.yes": "Контрабандист согласен",
+ "subtitles.entity.llama.ambient": "Вьючный зверь фыркает",
+ "subtitles.entity.llama.angry": "Вьючный зверь сердито фыркает",
+ "subtitles.entity.llama.chest": "Вьюки закрепляют",
+ "subtitles.entity.llama.death": "Вьючный зверь умирает",
+ "subtitles.entity.llama.eat": "Вьючный зверь ест",
+ "subtitles.entity.llama.hurt": "Вьючный зверь ранен",
+ "subtitles.entity.llama.spit": "Вьючный зверь плюётся",
+ "subtitles.entity.llama.step": "Шаги вьючного зверя"
 }
