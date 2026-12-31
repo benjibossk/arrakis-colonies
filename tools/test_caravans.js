@@ -77,7 +77,9 @@ test('told in the 11 languages, with the same keys and placeholders, and in the 
     assert.deepStrictEqual(Object.keys(l).sort(), Object.keys(en).sort(), f)
     Object.keys(en).forEach(k => assert.strictEqual(holes(l[k]), holes(en[k]), `${f} ${k}`))
     const page = json(path.join(JS, `assets/dune/patchouli_books/guide/${f.slice(0, 5)}/entries/caravanes.json`))
-    assert.strictEqual(page.pages.length, 2, f)
+    assert.strictEqual(page.pages.length, 6, f)
+    page.pages.forEach(q => assert.ok(!/\$\(l\)W\$\(\)/.test(q.text), f + ': the key W'))
+    assert.ok(Object.keys(l).length > 290, f + ': the words of the author show through')
   })
 })
 

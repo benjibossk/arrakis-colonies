@@ -14,6 +14,10 @@ Its jar is neither changed nor redistributed: `mods-src/dune-pillards` (1.1.2 or
 - The wares come from `config/dune-caravans.json` (`Marchandises.java`).
 - Every rewrite has an exact count, and the mod version is limited to [2.1.0, 2.1.1). If the author changes the code, the
   game stops at startup with the name of the class. Then: read the new jar, fix `Reecriture.java`, widen the range.
+- The trade master answers a click inside a colony too. MineColonies refuses the clicks of a player who has no rank there,
+  and the caravans halt at the village bells: `Caravanes.java` lets the master answer first, him and nobody else.
+- The guide of the author (llamas, green grass, merchant towns) never opens: its key and its buttons lead to the page
+  "Smuggler caravans" of the Dune guide (`GuideClient.java`).
 - Without Chronicle Caravans, the module does nothing.
 
 ## The wares: `config/dune-caravans.json`
@@ -45,7 +49,8 @@ A cairn beside a bell takes the place of the bell.
 ## Texts
 
 `server/kubejs/assets/chroniclecaravans/lang`: 11 languages, same keys. They replace the author's words that do not fit
-(milestone, emerald, guild: the "guild" is the trust of the smugglers, not the Spacing Guild).
+(milestone, emerald, guild: the "guild" is the trust of the smugglers, not the Spacing Guild), and give the others in the
+nine languages the author does not have. The words of the merchant towns, closed, are left out.
 
 ## Closed
 
