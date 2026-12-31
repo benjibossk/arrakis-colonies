@@ -25077,6 +25077,10 @@ file = "kubejs/server_scripts/dune_long.js"
 hash = "551006ee5f8d6aae5d4e3360e28c20da9bf7e3b2e561f5123e27844e2d9c39bb"
 
 [[files]]
+file = "kubejs/server_scripts/dune_look.js"
+hash = "a8706354e023c4be001b39cf913b79cf7ebff22fde6713f3aec9482d8b925179"
+
+[[files]]
 file = "kubejs/server_scripts/dune_lostsietch.js"
 hash = "95d78e13f24e7358f977dbabef38a8e3ab290ef0a40c1ffd1c159afb576f5ec8"
 
