@@ -10167,6 +10167,7 @@
   "dune.ixn.raided": "被盗贼损坏的机器：%s。停用战争日数：%s。",
   "dune.ixn.found": "被发现：%s封存%s个战争日。",
   "dune.ixn.thieves": "盗贼冲着%s来了，阻止他们。",
+  "dune.ixn.thief": "机器窃贼",
   "dune.ixn.dealer": "伊克斯商人",
   "dune.ixn.dealer.hello": "成套零件。带培育的塑钢和志贺丝来。",
   "dune.ixn.dealer.known": "给你便宜些。",

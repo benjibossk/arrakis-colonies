@@ -53,6 +53,11 @@
    "type": "patchouli:text",
    "anchor": "industry",
    "text": "$(l)Trzy rzemiosła$()$(br2)Doradca wie, gdzie na Arrakis jest stravidium i kreozot, a na Salusie Secundus pnącze szigastruny.$(br2)Przepędź szabrowników i zabierz $(l)6$() bloków. Pnącze tnij nożycami. Potem Gildia sprzedaje po $(l)16$() sztuk.$(br2)Resztę robią maszyny Create: każdy wyrób podaje następny krok. Za pierwsze dobre wyroby dostaniesz $(l)30$() solari."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ixian",
+   "text": "$(l)Maszyny ixiańskie$()$(br2)Ixiański handlarz, wezwany przez doradcę, sprzedaje sześć myślących maszyn w częściach. Postaw mosiężną obudowę i podaj wał, literjon i redstone we właściwej kolejności. Tabliczka mówi, co nigdy nie jest pierwsze.$(br2)Działająca budzi podejrzenia. Przy $(l)6$() zapowiada się inspektor.$(br2)Odłącz ją i zamuruj, zgłoś albo zapłać, najwyżej $(l)2$() razy. Znaleziona: zapieczętowana na $(l)3$() dni wojny."
   }
  ]
 }

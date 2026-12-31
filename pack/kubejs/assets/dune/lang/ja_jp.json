@@ -10167,6 +10167,7 @@
   "dune.ixn.raided": "盗賊に壊された機械：%s。使用不能の戦争日数：%s。",
   "dune.ixn.found": "発見: %sは%s戦日封印。",
   "dune.ixn.thieves": "盗賊が%sを狙う。阻止せよ。",
+  "dune.ixn.thief": "機械泥棒",
   "dune.ixn.dealer": "イックスの商人",
   "dune.ixn.dealer.hello": "部品の機械だ。培養プラスチールとシガワイヤーを。",
   "dune.ixn.dealer.known": "あんたには安くしておく。",

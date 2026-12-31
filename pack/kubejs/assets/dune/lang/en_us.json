@@ -10167,6 +10167,7 @@
   "dune.ixn.raided": "The thieves broke it: %s, out of use for %s war days.",
   "dune.ixn.found": "Found: the %s is sealed for %s war days.",
   "dune.ixn.thieves": "Thieves come for the %s. Stop them.",
+  "dune.ixn.thief": "Machine thief",
   "dune.ixn.dealer": "Ixian dealer",
   "dune.ixn.dealer.hello": "Machines, in parts. Bring grown plasteel and shigawire.",
   "dune.ixn.dealer.known": "For you, a better price.",

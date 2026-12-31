@@ -53,6 +53,11 @@
    "type": "patchouli:text",
    "anchor": "industry",
    "text": "$(l)Tres industrias$()$(br2)Tu consejero sabe dónde hay stravidium y creosota en Arrakis, y enredadera de shigahilo en Salusa Secundus.$(br2)Echa a los saqueadores y toma los $(l)6$() bloques. La enredadera pide tijeras. Después, la Cofradía te vende $(l)16$() cada vez.$(br2)Las máquinas de Create hacen el resto: cada producto dice el paso siguiente. Tus primeras piezas finas valen $(l)30$() solaris."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ixian",
+   "text": "$(l)Máquinas ixianas$()$(br2)Un comerciante ixiano, llamado por tu consejero, vende seis máquinas pensantes en piezas. Pon una carcasa de latón y dale eje, literjon y redstone en el orden correcto. Su placa dice cuál nunca va primero.$(br2)En marcha, despierta sospechas. Con $(l)6$(), se anuncia un inspector.$(br2)Apágala y tápiala, declárala o paga, $(l)2$() veces como mucho. Si la halla, queda sellada $(l)3$() días de guerra."
   }
  ]
 }

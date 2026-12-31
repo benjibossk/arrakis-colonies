@@ -53,6 +53,11 @@
    "type": "patchouli:text",
    "anchor": "industry",
    "text": "$(l)Três indústrias$()$(br2)Seu conselheiro sabe onde há stravidium e creosoto em Arrakis, e a vinha de shigafio em Salusa Secundus.$(br2)Expulse os saqueadores e pegue os $(l)6$() blocos. A vinha pede tesouras. Depois, a Guilda lhe vende $(l)16$() por vez.$(br2)As máquinas do Create fazem o resto: cada produto diz o próximo passo. Suas primeiras peças finas rendem $(l)30$() solaris."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "ixian",
+   "text": "$(l)Máquinas ixianas$()$(br2)Um mercador ixiano, chamado pelo seu conselheiro, vende seis máquinas pensantes em peças. Ponha uma carcaça de latão e dê a ela eixo, literjon e redstone na ordem certa. A placa diz qual nunca vem primeiro.$(br2)Ligada, ela atrai suspeitas. Com $(l)6$(), um inspetor é anunciado.$(br2)Desligue e emparede, declare ou pague, no máximo $(l)2$() vezes. Achada, fica lacrada por $(l)3$() dias de guerra."
   }
  ]
 }

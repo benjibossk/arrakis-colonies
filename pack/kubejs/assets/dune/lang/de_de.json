@@ -10167,6 +10167,7 @@
   "dune.ixn.raided": "Von den Dieben beschädigt: %s. Kriegstage außer Betrieb: %s.",
   "dune.ixn.found": "Gefunden: %s ist %s Kriegstage versiegelt.",
   "dune.ixn.thieves": "Diebe wollen %s. Halte sie auf.",
+  "dune.ixn.thief": "Maschinendieb",
   "dune.ixn.dealer": "Ixianischer Händler",
   "dune.ixn.dealer.hello": "Maschinen in Teilen. Bring gezüchteten Plaststahl und Shigadraht.",
   "dune.ixn.dealer.known": "Für dich ein besserer Preis.",
