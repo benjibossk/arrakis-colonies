@@ -235,6 +235,7 @@ function hopTakeOff(server, p, from, to) {
 // in the air: nothing to see, nowhere to run
 function hopVeil(server, p, secs) {
   server.runCommandSilent(`effect give ${p.username} minecraft:darkness ${secs + 2} 0 true`)
+  server.runCommandSilent(`effect give ${p.username} minecraft:blindness ${secs + 2} 0 true`)
   server.runCommandSilent(`effect give ${p.username} minecraft:slowness ${secs + 1} 6 true`)
 }
 
@@ -244,12 +245,14 @@ function hopRefund(p, amount) {
   while (left > 0) { p.give(Item.of('dune:solari', Math.min(64, left))); left -= 64 }
 }
 function hopSpotNear(lvl, f) {
-  var r, dx, dz, dy
-  for (r = 2; r <= 6; r++) {   // the pilot stands on the halt itself: land beside them, not inside
-    for (dx = -r; dx <= r; dx++) {
-      for (dz = -r; dz <= r; dz++) {
-        if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue
-        for (dy = -2; dy <= 3; dy++) if (dvSafe(lvl, f.x + dx, f.y + dy, f.z + dz)) return { x: f.x + dx, y: f.y + dy, z: f.z + dz }
+  var r, dx, dz, i, j, steps = [[0, 1, -1], [2, -2, 3]]   // first the floor of the pilot, then the ledges
+  for (i = 0; i < 2; i++) {
+    for (r = 2; r <= 6; r++) {   // the pilot stands on the halt itself: land beside them, not inside
+      for (dx = -r; dx <= r; dx++) {
+        for (dz = -r; dz <= r; dz++) {
+          if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue
+          for (j = 0; j < 3; j++) if (dvSafe(lvl, f.x + dx, f.y + steps[i][j], f.z + dz)) return { x: f.x + dx, y: f.y + steps[i][j], z: f.z + dz }
+        }
       }
     }
   }
@@ -265,7 +268,7 @@ function hopLand(server, p, f, force) {
       hopRefund(p, f.paid)
       p.tell(TR('hop.refund', String(f.paid)).color('yellow'))
       hopNo(p, why)
-      ;['darkness', 'slowness'].forEach(e => server.runCommandSilent(`effect clear ${p.username} minecraft:${e}`))
+      ;['darkness', 'blindness', 'slowness'].forEach(e => server.runCommandSilent(`effect clear ${p.username} minecraft:${e}`))
       return
     }
   }
@@ -277,9 +280,10 @@ function hopLand(server, p, f, force) {
   const spot = hopSpotNear(lvl, f)
   if (p.isPassenger()) server.runCommandSilent(`ride ${n} dismount`)
   // the halt has been built over: the spaceport, whose arrival circle is always clear
-  if (spot) server.runCommandSilent(`execute in ${HOP_DIM} run tp ${n} ${spot.x + 0.5} ${spot.y} ${spot.z + 0.5} facing ${f.x + 0.5} ${f.y + 1.5} ${f.z + 0.5}`)
+  // the game measures the angle from the feet: aim at the feet of the pilot to see their face
+  if (spot) server.runCommandSilent(`execute in ${HOP_DIM} run tp ${n} ${spot.x + 0.5} ${spot.y} ${spot.z + 0.5} facing ${f.x + 0.5} ${f.y} ${f.z + 0.5}`)
   else dvSend(server, p, 'arrakis')
-  ;['darkness', 'slowness'].forEach(e => server.runCommandSilent(`effect clear ${n} minecraft:${e}`))
+  ;['darkness', 'blindness', 'slowness'].forEach(e => server.runCommandSilent(`effect clear ${n} minecraft:${e}`))
   const label = String(p.persistentData.getString('hop_label'))
   if (label && spot) server.runCommandSilent(`title ${n} title ${label}`)
   server.runCommandSilent(`title ${n} subtitle ${TJ('hop.landed', 'yellow')}`)

@@ -462,47 +462,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "ddd6eaf08dbd9ca8d5506f852e4dcd53943c7efd10f13b9de2cede5d39a2ade4"
+hash = "9a96437ab9c1dd084dbd7a2d4eebcf4df1670bcf14309e83b093f0395541b778"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "bda3fe7c32f8373e265c4c0eacfd21f1bca81add279e379a1234f1cf478d4d8f"
+hash = "3a783732a8cf7d66d53789f3206f1b52bd3206a5a9be60926167c44de96e2c05"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "39a5b0d4d03126bf3460d5378bdfef3130f8c887589e0c2332f0d955d8a8af62"
+hash = "a4c9db26fb1ba30f66f3ed76422ad6a5d33079c937defeafe077de3d990bd20d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "edc4e48e2aca49845474e5f4a0f5d654172532901855b8d3eb94a7f030e6749f"
+hash = "dbcc451873035acba6f5c1f40bb63709549419ec7f4c4e7cb510a93243fea11e"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "5ebd1c6c5d0451ba7adb36818fe1699ccab5e8695943ca4d6957024ef1df9de5"
+hash = "964975d1f555d9dcb667fc0c6d9c36cb809c1048c8cbd4f030b00d47766c825d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "c30ee9ea89654a0d22a8b860be8f5dc54af93caf8238eea862afdbe1bd7b903b"
+hash = "ac819ebaed03f2b705f09116def9cd778e61b8e3ec7d80221c5b50a792036ee1"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "44d2d4ecd9898dbcc0d340325f03995d9972a28e3c3d8e5b1168b9d86f2ccd2a"
+hash = "c9e6ac3fc52b3519d330e0c62837ff83b24c648f6627817e1c92f78971740235"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "daa8d59e454c7b6348548c773ec47cc108d081d3ba67e1b57af274b6c9a5cf59"
+hash = "442712220f5237838994fac573fd001743c21e2caf0383170b7135b4ed4bbd64"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "ea148968bdd698981839ee85428be5089b801ab3ac1ba5e0c53eaa379b17687c"
+hash = "a676a04a047132ae64b457b3d1d9a317bebde521b67cfbc7397857c93f10854d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "16a06c129c2781db383385c639deb0c7bb45b7e36fae0cbf2aa6bfd8fd35965a"
+hash = "886ec0f601d75f83fd622128fe0edf686551655d2cbd4858485df48e653edbd7"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "9cd376185465a1529f770ddb5352a921fcced43a212abdb13d7e9b89444e3811"
+hash = "761d46050ddd578b95cddc2309490831525c8e1493c6935bb5835e7e5059811d"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/chz_box.json"
@@ -24057,6 +24057,14 @@ file = "kubejs/server_scripts/dune_atomics.js"
 hash = "60392faba85a1f627bbbcb993bceeebec036b44eee169f1a5419177aa0e5d2fc"
 
 [[files]]
+file = "kubejs/server_scripts/dune_banners.js"
+hash = "53e54e4c849f611625ff0094821f88ebca6f1b3b70f4870c654d07221da4f5fd"
+
+[[files]]
+file = "kubejs/server_scripts/dune_banners_engine.js"
+hash = "335bdd1d7be85aec74bcf73dc7a5234ff10266f4078d065d633c95a04b0ea6ca"
+
+[[files]]
 file = "kubejs/server_scripts/dune_banquet.js"
 hash = "23017cc7344869261a5765f7934e9afeb447c2e44e1b3995ca082ceec37713f6"
 
@@ -24262,7 +24270,7 @@ hash = "b9faaafed8a516b8908842e93ad6774f552e007a6b5ce43a39699a56e8a0a637"
 
 [[files]]
 file = "kubejs/server_scripts/dune_counsel.js"
-hash = "66d1cf5871b1874188291fa0aacceae00fe87abf7969e453ce7cbcb124d53841"
+hash = "679398a8f4a8efed78063b1b24beb34214fda8563e9697a1fa37772b11524544"
 
 [[files]]
 file = "kubejs/server_scripts/dune_createlife.js"
@@ -24798,7 +24806,7 @@ hash = "d0d9a679a207cc5a6556b36e547a2b0db0c1c8d5634969127342c31d2a531149"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "888c7a7580e09973e42b66b81f2e0659fea1116a1d66b11ee1ce1f77897fbd18"
+hash = "759987676f7e2cb6866b6462ab868f9c35a62135cf33d3173a16ab22109e3ed3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"
@@ -25534,7 +25542,7 @@ hash = "d9402280ad610ecbeb2c12509264bef4a1f99e8d84290b4e512a5f74ac5045c5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages.js"
-hash = "2c84a4d9a0b753f9fce137e565b4e95521064fad18ab9c996fcfa26466a6b67c"
+hash = "b54d22ab005253ea8fb7b6c79957596e3d1aad2212b2d7dd883e35f50897221a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_colonies.js"
