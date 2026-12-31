@@ -852,7 +852,7 @@ PlayerEvents.loggedIn(e => {
 })
 
 // ---------- commands ----------
-// Closed until the battles have been won in play: an operator opens them with /dune_lands on
+// The lot 'lands' (dune_lots_engine.js) opens them; an operator: /dune_lands on|off
 function landsLive(s) { return s.persistentData.getBoolean('dune_lands_on') == true }
 function landsGate(s, p, fn) {
   // an operation already begun can always be finished

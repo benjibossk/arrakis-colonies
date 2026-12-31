@@ -38,6 +38,16 @@
    "type": "patchouli:text",
    "anchor": "prisoner",
    "text": "$(l)Prisonnier$()$(br2)Quand un Harkonnen ou un Sardaukar vous abat, vous avez $(l)20$() secondes pour vous rendre. Sans réponse, vous mourez comme d'habitude.$(br2)Rendu, vous vous réveillez dans une cellule près de Carthag avec vos affaires. Parlez au Fremen voisin, grattez accroupi la pierre fendue, levez-vous quand le geôlier vient. Des amis peuvent battre les gardes. Après $(l)10$() minutes, on vous jette dehors."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "lands",
+   "text": "$(l)Les terres d'Arrakis$()$(br2)La carte de guerre a $(l)8$() terres, et chacune se gagne à sa manière. Demandez une opération à votre conseiller : une seule à la fois par Maison.$(br2)Choisissez un des $(l)3$() plans, apportez son prix, cherchez le fait caché, puis attaquez.$(br2)Sans visite pendant $(l)6$() jours de guerre, elle ferme et rend ce qui fut payé. Une terre gagnée se repose $(l)8$() jours de guerre."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rakis",
+   "text": "$(l)Rakis : le dernier combat$()$(br2)Si Rakis a été perdue dans votre histoire, votre conseiller peut appeler une dernière grande bataille, de $(l)22$() minutes.$(br2)Rakis tombe quoi que vous fassiez. Ravitaillez les postes pour que les familles des $(l)3$() quartiers arrivent, tirez un ver jusqu'à son vaisseau, et tenez les terrains jusqu'au départ. Plus vous sauvez, mieux c'est payé."
   }
  ]
 }

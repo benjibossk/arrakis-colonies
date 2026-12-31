@@ -38,7 +38,7 @@ const LOTS = [
   { id: 'flm', cmd: 'dune_flm', wave: 0, open: true, when: { colony: 1, mission: 5 }, says: 'smugglers', key: 'dune_flm', t: 'b' },
   { id: 'betrayal', cmd: 'dune_betrayal', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'house', key: 'dune_betrayal_on', t: 'b' },
   { id: 'fall', cmd: 'dune_fall', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'war', doc: 'dune_fall', f: 'on', soft: true },
-  { id: 'lands', cmd: 'dune_lands', wave: 5, open: false, when: { colony: 1, mission: 7 }, need: 'fall', says: 'war', key: 'dune_lands_on', t: 'b' },
+  { id: 'lands', cmd: 'dune_lands', wave: 0, open: true, when: { colony: 1, mission: 7 }, need: 'fall', says: 'war', key: 'dune_lands_on', t: 'b' },
   { id: 'crusade', cmd: 'dune_crusade', wave: 0, open: true, when: { travel: 1, era: 2 }, says: 'war', key: 'dune_crus_on', t: 'b' },
 
   // wave 1: the colony and the villages
@@ -82,7 +82,7 @@ const LOTS = [
   // wave 5: chapters seen by jumps only, to be played from end to end
   { id: 'dfive', cmd: 'dune_dfive', wave: 0, open: true, quiet: true, when: { oath: 1 }, doc: 'dune_d5x', f: 'open', soft: true },
   { id: 'evening', cmd: 'dune_evening', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_d5x', f: 'evenings', soft: true },
-  { id: 'rakis', cmd: 'dune_rakis', wave: 5, open: false, when: { colony: 1, era: 5 }, need: 'fall', says: 'war', doc: 'dune_fall', f: 'ron' }
+  { id: 'rakis', cmd: 'dune_rakis', wave: 0, open: true, when: { colony: 1, era: 5 }, need: 'fall', says: 'war', doc: 'dune_fall', f: 'ron' }
 ]
 const LOTS_LOOK = 60        // seconds between two looks
 const LOTS_REST = 12        // looks with somebody online between two openings that are told

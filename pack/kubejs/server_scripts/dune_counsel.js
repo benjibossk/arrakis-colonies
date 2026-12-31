@@ -74,7 +74,7 @@ const CSL_PAGES = {
     ['dune_landsraad', 'csl.go.landsraad', 'gold', s => lctOpen(s)],
     ['dune_salusa', 'salusa.title', 'gold', (s, p) => slsLoad(s).open || !!slsRunOf(slsLoad(s), p)],
     ['dune_fall', 'fall.title', 'red', s => fallLoad(s).on || !!fallLoad(s).run],
-    ['dune_rakis', 'rks.title', 'red', s => { const x = fallLoad(s); return x.ron || !!(x.run && x.run.ch == 'r') }],
+    ['dune_rakis', 'rks.title', 'red', s => { const x = fallLoad(s); return x.ron && rakisMay(s) || !!(x.run && x.run.ch == 'r') }],
     ['dune_quota', 'csl.go.quota', 'gold', s => quotaIn(eraLoad(s).era)],
     ['dune_exodus', 'e5_ex.title', 'gold', s => exodusIn(eraLoad(s).era)],
     ['dune_dry', 'e6_dry.title', 'gold', s => dryIn(eraLoad(s).era)],

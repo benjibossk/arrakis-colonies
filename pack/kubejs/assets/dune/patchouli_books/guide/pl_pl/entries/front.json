@@ -38,6 +38,16 @@
    "type": "patchouli:text",
    "anchor": "prisoner",
    "text": "$(l)Jeniec$()$(br2)Gdy powali cię Harkonnen lub Sardaukar, masz $(l)20$() sekund, by się poddać. Milczenie to zwykła śmierć.$(br2)Poddany budzisz się w celi pod Carthag z całym dobytkiem. Pomów z Fremenem obok, skrob w kucki pęknięty kamień i wstań, gdy nadchodzi strażnik. Przyjaciele mogą pokonać straże. Po $(l)10$() minutach cię wyrzucą."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "lands",
+   "text": "$(l)Ziemie Arrakis$()$(br2)Mapa wojny ma $(l)8$() ziem, a każdą zdobywa się inaczej. Poproście doradcę o operację: każdy Ród prowadzi tylko jedną naraz.$(br2)Wybierzcie jeden z $(l)3$() planów, przynieście jego cenę, znajdźcie ukryty fakt i atakujcie.$(br2)Po $(l)6$() dniach wojny bez odwiedzin operacja się kończy, a zapłata wraca. Zdobyta ziemia odpoczywa $(l)8$() dni wojny."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "rakis",
+   "text": "$(l)Rakis: ostatnia walka$()$(br2)Jeśli Rakis przepadła w waszej historii, doradca może wezwać do ostatniej wielkiej bitwy: $(l)22$() minuty.$(br2)Rakis upadnie, cokolwiek zrobicie. Zaopatrujcie posterunki, by dotarły rodziny z $(l)3$() dzielnic, zaciągnijcie czerwia do jego statku i brońcie pól aż do startu. Im więcej ocalicie, tym lepsza zapłata."
   }
  ]
 }
