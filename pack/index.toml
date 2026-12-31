@@ -25598,11 +25598,11 @@ hash = "39b7112ce3422e585c7b0636819c49ee9136e05c02513b16ef30946801dab1ee"
 
 [[files]]
 file = "kubejs/server_scripts/dune_spr.js"
-hash = "0f9ab15c7b747c3813ef28ced5bf3ef579b704c0cf55775c5be76c04d374e8f5"
+hash = "0590c5c3cf1077c0de2838625b55538fabb7d1c85c1a0374c41f7e73c1b1f6fc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_spr_engine.js"
-hash = "ea7f0b21581cffa05625969cfd9158addf63b2e19b2dbf0a13617559c5a3d49b"
+hash = "242f20b1eff6e91f563c00a4505cd52dc620b7fe21d4f90297a3d521de077f63"
 
 [[files]]
 file = "kubejs/server_scripts/dune_spr_ferry.js"
