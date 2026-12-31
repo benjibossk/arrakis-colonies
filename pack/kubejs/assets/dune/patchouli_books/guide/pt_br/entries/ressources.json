@@ -52,7 +52,7 @@
   {
    "type": "patchouli:text",
    "anchor": "industry",
-   "text": "$(l)Três indústrias$()$(br2)Seu conselheiro sabe onde há stravidium e creosoto em Arrakis, e a vinha de shigafio em Salusa Secundus.$(br2)Expulse os saqueadores e pegue os $(l)6$() blocos. A vinha pede tesouras. Depois, a Guilda lhe vende $(l)16$() por vez.$(br2)As máquinas do Create fazem o resto: cada produto diz o próximo passo. Suas primeiras peças finas rendem $(l)30$() solaris."
+   "text": "$(l)Três indústrias$()$(br2)Seu conselheiro sabe onde há stravidium e creosoto em Arrakis, e a vinha de fio shiga em Salusa Secundus.$(br2)Expulse os saqueadores e pegue os $(l)6$() blocos. A vinha pede tesouras. Depois, a Guilda lhe vende $(l)16$() por vez.$(br2)As máquinas do Create fazem o resto: cada produto diz o próximo passo. Suas primeiras peças finas rendem $(l)30$() solaris."
   },
   {
    "type": "patchouli:text",
