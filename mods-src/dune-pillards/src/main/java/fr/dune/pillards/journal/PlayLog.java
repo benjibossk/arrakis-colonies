@@ -29,17 +29,17 @@ public final class PlayLog {
     static final int KEEP_FILES = 10;
     static final int MAX_BYTES = 400_000;
     static final int FIRST_EVENTS = 150, LAST_EVENTS = 1500;
-    static final int MAX_PROBLEMS = 80, MAX_OTHERS = 40, CONTEXT = 8, DETAIL = 10, LINE = 400;
+    static final int MAX_PROBLEMS = 80, MAX_OTHERS = 40, CONTEXT = 8, DETAIL = 10, LINE = 400, ALIKE = 40;
     private static final String PREFIX = "session-", SUFFIX = ".log";
     private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private static final class Problem {
-        String title, level, source, first, last;
+        String title, whole, level, source, first, last;
         final List<String> detail = new ArrayList<>(), before = new ArrayList<>();
         int count;
-        boolean ours;
+        boolean ours, alike;
     }
 
     private final Path gameDir, dir, file;
@@ -288,6 +288,8 @@ public final class PlayLog {
         String title = clean(head);
         String cause = trace.isEmpty() ? "" : clean(trace.get(0));
         String key = level + "|" + source + "|" + DIGITS.matcher(title + "|" + cause).replaceAll("#");
+        // another mod can say the same thing of 300 blocks: one entry, or it hides all the others
+        if (!ours) key = level + "|" + source + "|" + title.substring(0, Math.min(ALIKE, title.length()));
         String now = TIME.format(clock.get());
         dirty = true;
         Problem p = problems.get(key);
@@ -305,6 +307,7 @@ public final class PlayLog {
             p.source = source;
             p.first = now;
             p.ours = ours;
+            p.whole = title;
             if (ours) {
                 for (String l : message.lines().skip(1).limit(4).toList()) p.detail.add(clean(l.strip()));
                 for (String t : trace) if (p.detail.size() < DETAIL) p.detail.add(clean(t.strip()));
@@ -314,6 +317,10 @@ public final class PlayLog {
             problems.put(key, p);
         }
         p.count++;
+        if (!ours && !p.alike && !title.equals(p.whole)) {
+            p.alike = true;
+            p.detail.add("(and others that begin the same way)");
+        }
         p.last = now;
         latest = p;
         return fresh;

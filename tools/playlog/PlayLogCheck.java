@@ -78,6 +78,12 @@ public class PlayLogCheck {
         String text = read(l);
         check(text.contains("5000x ERROR [KubeJS Server]"), "one kind, counted");
         check(text.indexOf("broken value") == text.lastIndexOf("broken value"), "written once");
+        // one mod with the same error for 300 blocks must not hide the others
+        PlayLog k = open(Files.createTempDirectory(game, "alike"));
+        for (int i = 0; i < 300; i++) k.problem("ERROR", "LootDataType", "Couldn't parse element ResourceKey[minecraft:loot_table]:railways:blocks/track_" + "abcdefghij".charAt(i % 10) + "abcdefghij".charAt(i / 10 % 10) + "abc".charAt(i / 100), List.of());
+        k.problem("ERROR", "Other", "the one that matters", List.of());
+        String alike = read(k);
+        check(alike.contains("300x ERROR [LootDataType]") && alike.contains("(and others that begin the same way)") && alike.contains("the one that matters"), "alike: " + alike);
         for (int i = 0; i < 1000; i++) l.problem("ERROR", "Other", "kind " + "abcdefghij".charAt(i % 10) + "abcdefghij".charAt(i / 10 % 10) + "abcdefghij".charAt(i / 100), List.of());
         for (int i = 0; i < 20000; i++) l.event("Steve", "dune:arrakis 1 2 3", "event " + i + " " + "é".repeat(200));
         for (int i = 0; i < 50; i++) l.event(null, null, "same thing");
