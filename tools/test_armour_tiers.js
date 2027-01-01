@@ -49,7 +49,8 @@ if (art) {
   H.forEach(h => STEPS.forEach(t => {
     const j = JSON.parse(fs.readFileSync(path.join(relief, `tenue_${set(h, t)}.json`), 'utf8'))
     PIECES.forEach(p => {
-      assert(j.parts.some(q => q.slot == p && !q.shell), `${set(h, t)} ${p}: nothing in volume`)
+      // the robe of a Sister comes down to the ground: her boots are only the cloth layer
+      if (set(h, t) + p != 'bene_gesseritboots') assert(j.parts.some(q => q.slot == p && !q.shell), `${set(h, t)} ${p}: nothing in volume`)
       assert(fs.existsSync(path.join(kube, 'assets/dune/textures/item', `${set(h, t)}_${p}.png`)), `no icon ${set(h, t)}_${p}`)
     })
     ;[1, 2].forEach(n => assert(fs.existsSync(path.join(kube, 'assets/dune/textures/models/armor', `${set(h, t)}_layer_${n}.png`))))

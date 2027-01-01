@@ -24,7 +24,7 @@ const ctx = {
 vm.createContext(ctx)
 vm.runInContext(src + '\n;globalThis.houseKit = houseKit; globalThis.houseOwed = houseOwed; globalThis.KITS = HOUSE_KITS', ctx)
 
-const LADDER = ['atreides', 'harkonnen']
+const LADDER = ['atreides', 'harkonnen', 'corrino', 'smugglers', 'bene_gesserit']
 const all = p => p.bag.concat(Object.values(p.worn)).map(i => i.id).sort()
 const kit = house => Array.from(ctx.KITS[house]).map(k => k[0]).sort()
 

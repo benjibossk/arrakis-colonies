@@ -247,13 +247,13 @@ Common to all (existing): guide, quest book, canteen, 4 water bottles, 8 bread, 
 | House | Extra kit | Oath item (existing, kept) |
 | --- | --- | --- |
 | Atreides | the recruit outfit (4 pieces, `dune:atreides_recruit_*`), 1 `dune:windtrap`, 8 bread | `dunemm:plasteel_sword` |
-| Corrino | `dune:corrino_helmet`, 60 `dune:solari` | `dune:lame_sardaukar` |
+| Corrino | the recruit outfit (4 pieces, `dune:corrino_recruit_*`), 60 `dune:solari` | `dune:lame_sardaukar` |
 | Harkonnen | the recruit outfit (4 pieces, `dune:harkonnen_recruit_*`), 16 iron_ingot, 8 coal, 4 `dune:plasteel_sheet` | `dunemm:maula_pistol` |
-| Smugglers | `dune:smugglers_helmet`, 30 `dune:solari`, 1 spyglass, 8 `dunemm:spice` | `dune:lame_contrebande` |
-| Bene Gesserit | `dune:bene_gesserit_helmet`, 2 `dune:literjon`, 4 `dunemm:spice` | `dune:lame_kindjal` |
+| Smugglers | the recruit outfit (4 pieces, `dune:smugglers_recruit_*`), 30 `dune:solari`, 1 spyglass, 8 `dunemm:spice` | `dune:lame_contrebande` |
+| Bene Gesserit | the recruit outfit (4 pieces, `dune:bene_gesserit_recruit_*`), 2 `dune:literjon`, 4 `dunemm:spice` | `dune:lame_kindjal` |
 | Fremen | full stillsuit (4 pieces), 1 `dune_worms:thumper`; **without** the 6 iron and 8 copper | literjon |
 
-The helmet is put on at once: one piece of the dress, never the whole set, which is still to be earned. Atreides and Harkonnen have five levels (recruit, trooper, guard, elite, champion): they start with the whole recruit outfit, and the four levels above are made by hand, each from the piece below. The kit is given once, guarded by a flag (`dune_house_kit`), like `dune_arrived`. What does not fit in a full bag is kept (`dune_kit_owed`) and given when there is room.
+The clothes are put on at once. Every House has five levels of armour (recruit, trooper, guard, elite, champion): the oath gives the whole recruit outfit (the Fremen get their stillsuit instead), and the four levels above are made by hand, each from the piece below. The two last ones are forged at the smithing table with the pennant, then the war standard of the House. The kit is given once, guarded by a flag (`dune_house_kit`), like `dune_arrived`. What does not fit in a full bag is kept (`dune_kit_owed`) and given when there is room.
 
 ### 5.5 Friends of different or enemy Houses
 

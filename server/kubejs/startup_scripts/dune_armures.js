@@ -6,12 +6,12 @@ const DUNE_ARMURES = {
   // defense: helmet, chestplate, leggings, boots; dur: durability factor (iron = 15, diamond = 33)
   atreides: { nom: 'Atreides', defense: [3, 7, 6, 2], dur: 28, ench: 12, tough: 1.5, kb: 0, repair: 'dune:plasteel_sheet' },
   harkonnen: { nom: 'Harkonnen', defense: [3, 7, 6, 2], dur: 28, ench: 9, tough: 1, kb: 0.05, repair: 'dune:plasteel_sheet' },
-  corrino: { nom: 'Sardaukar', defense: [3, 8, 6, 3], dur: 30, ench: 10, tough: 2, kb: 0, repair: 'dune:plasteel_sheet' },
+  corrino: { nom: 'Sardaukar', defense: [3, 8, 6, 3], dur: 30, ench: 10, tough: 1.5, kb: 0, repair: 'dune:plasteel_sheet' },
   fremen: { nom: 'Fremen', defense: [2, 6, 5, 2], dur: 24, ench: 15, tough: 1, kb: 0, repair: 'dunemm:plastic_fibers' },
   // worn off Arrakis: no recipe, no loot, no quest yet (docs/FREMEN_WAR.md); counts as a stillsuit, see isStillsuit in dune_survival.js
   fremen_war: { nom: 'Fremen War', defense: [3, 7, 6, 2], dur: 28, ench: 12, tough: 1, kb: 0, repair: 'dune:plasteel_sheet' },
-  smugglers: { nom: 'Smuggler', defense: [2, 5, 4, 2], dur: 18, ench: 14, tough: 0, kb: 0, repair: 'minecraft:leather' },
-  bene_gesserit: { nom: 'Bene Gesserit', defense: [2, 5, 4, 1], dur: 20, ench: 25, tough: 1, kb: 0, repair: 'dunemm:plastic_fibers' },
+  smugglers: { nom: 'Smuggler', defense: [2, 6, 5, 2], dur: 22, ench: 14, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  bene_gesserit: { nom: 'Bene Gesserit', defense: [2, 5, 5, 2], dur: 20, ench: 25, tough: 1, kb: 0, repair: 'dunemm:plastic_fibers' },
   // costumes of the late eras: level of leather, no recipe, sold by the caravans once their mission is won (ERA_OUTFITS in dune_factions.js)
   fishspeaker: { nom: 'Fish Speaker', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
   fishcommander: { nom: 'Fish Speaker Commander', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
@@ -41,7 +41,7 @@ DUNE_ARMURES.salusa = { nom: 'Salusa Sealed', defense: [1, 3, 2, 1], dur: 10, en
 // The ladder of a House, as leather, chain, iron, diamond and netherite: dune:<house>_<tier>_<piece>. The set dune:<house>_<piece>
 // above is the third step. Recipes: server_scripts/dune_recettes_armures.js. The first step is given by the oath (dune_houses.js).
 // MineColonies ranks armour by its protection, so that the guards of a colony take every step.
-const DUNE_TIER_HOUSES = ['atreides', 'harkonnen']
+const DUNE_TIER_HOUSES = ['atreides', 'harkonnen', 'corrino', 'fremen', 'smugglers', 'bene_gesserit']
 const DUNE_TIERS = {
   recruit: { nom: 'Recruit', defense: [1, 3, 2, 1], dur: 10, tough: 0, kb: 0, repair: 'minecraft:leather' },
   trooper: { nom: 'Trooper', defense: [2, 5, 4, 1], dur: 18, tough: 0, kb: 0, repair: 'minecraft:iron_ingot' },
