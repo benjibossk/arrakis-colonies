@@ -19,7 +19,7 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 | frigate_smugglers | 25 x 14 x 46 | 3580 | 3339 | 14 | 24 | flown |
 | troop_transport | 35 x 22 x 51 | 8873 | 7381 | 10 | 18 | flown |
 | fremen_transport | 27 x 9 x 30 | 2534 | 2005 | 12 | 28 | flown |
-| harkonnen_transport | 27 x 13 x 37 | 3004 | 2469 | 13 | 28 | not flown (new hull) |
+| harkonnen_transport | 41 x 18 x 45 | 6020 | 5112 | 13 | 28 | not flown (new hull) |
 | escape_pod | 9 x 5 x 21 | 316 | 244 | 10 | 45 | flown |
 | worm_tractor | 35 x 20 x 17 | 2405 | 2013 | 6 | 18 | flown |
 | irulan_ship | 15 x 14 x 47 | 2892 | 2335 | 16 | 30 | flown |

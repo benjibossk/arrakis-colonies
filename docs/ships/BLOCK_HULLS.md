@@ -10,7 +10,7 @@ The five ships fly in the game (`FLYING_SHIPS.md`). The checks read the block gr
 
 | Ship | Size x, y, z | Blocks | Mass (kpg) | Block entities | Places | Use |
 |---|---|---|---|---|---|---|
-| `block_harkonnen_transport` | 27 x 13 x 37 | 3004 | 2469 | 5 | 2 crew, 12 troopers | not flown since the new hull |
+| `block_harkonnen_transport` | 41 x 18 x 45 | 6020 | 5112 | 5 | 2 crew, 12 troopers | not flown since the new hull |
 | `block_escape_pod` | 9 x 5 x 21 | 316 | 243 | 2 | pilot, 4 survivors | can be tried in flight |
 | `block_worm_tractor` | 35 x 20 x 17 | 2405 | 2013 | 15 | 4 crew, 4 bunks | can be tried in flight |
 | `block_irulan_ship` | 15 x 14 x 47 | 2892 | 2334 | 20 | 2 crew, 4 guests, 2 attendants | can be tried in flight |
@@ -21,8 +21,8 @@ Conventions are those of BLOCK_FLYERS.md: the nose points to -z, coordinates are
 
 ## block_harkonnen_transport
 
-- **Crew**: pilot (11, 3, 8), copilot (15, 3, 8), troopers at x = 10 and 16, y = 3, z = 11, 13, 15, 17, 19, 21.
-- **Controls**: steering wheel (11, 3, 7), throttle levers (15, 3, 7). **Mounts**: engines (10 and 16, 4, 27).
+- **Crew**: pilot (17, 3, 8), copilot (23, 3, 8), troopers at x = 16 and 24, y = 3, z = 13, 16, 19, 22, 25, 28.
+- **Controls**: steering wheel (17, 3, 7), throttle levers (23, 3, 7). **Mounts**: engines (16 and 24, 4, 33).
 - One deck in the middle nacelle: cockpit, hold with two facing rows, armoury at the stern, ramp at the front. The two lobes are empty shells of one block, without a way in.
 
 | From the pictures | Ours |
@@ -31,7 +31,9 @@ Conventions are those of BLOCK_FLYERS.md: the nose points to -z, coordinates are
 
 The pictures used are a 2021 concept view and one still of the ship in flight; the back and the inside are made up.
 
-### The first hull
+### The earlier hulls
+
+The second hull (27 x 13 x 37, thin dark lobes) stays as `block_harkonnen_transport_v2.nbt` under the same rule as the first.
 
 Ships of the first hull (15 x 11 x 38, one egg) already built in a world keep their blocks and fly as before. The old template stays as `block_harkonnen_transport_v1.nbt`, listed under `previous` in the ship definition, so such a ship still folds into its kit; the kit then unfolds the new hull. It has no generator: do not delete or rebuild it.
 
