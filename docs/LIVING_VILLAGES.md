@@ -105,8 +105,10 @@ Today a player earns at most 16 a day. No reset, no slow loss.
 |---|---|---|
 | Stranger | 0 | the need of the day |
 | Guest | 15 | rumours |
-| Friend | 40 | later: better prices, a bed, a guide |
+| Friend | 40 | the trader of the day asks about a third less; a bed: who dies comes back in the village; a guide to the last rumour heard |
 | Kin | 70 | the right to claim the village, in its own way |
+
+*Built for the friend* (`dune_villages_friends.js`): two buttons on the card of the chief. The bed holds until the player sleeps elsewhere. The guide gives the way above the hotbar until the place is reached or the next day is over, and the same button sends them away. The price is the discount of the game itself (hero of the village, one second, when the stall opens). Nothing of this for a day after a raid lost. Even with the discount, eight goods cost at least what a crate of them pays.
 
 The need changes each day and is the same for everybody. Many needs are Create goods, so a workshop at home feeds a village: pipes, shafts, iron sheets, andesite alloy. Later, a taken town may receive them by train or by a depot, with nobody present.
 
@@ -116,7 +118,7 @@ The need changes each day and is the same for everybody. Many needs are Create g
 - **Needs.** Said by the chief, then repeated by a passer-by, so that the need is met before the menu. *Built* (`dune_villages_rumours.js`): a passer-by of a colony village speaks once a day to a player who is known there and stays a few seconds.
 - **Rumours.** One line a day: a wreck seen, a convoy coming, a neighbour's quarrel. *Built:* the line names a real structure of the world 160 to 900 blocks away, with its direction and distance, found from the seed without making any ground. Going there earns 4 of standing in the village which spoke of it, once for each place. The great places of the story are never told. A village with nothing around it keeps the old sayings. Events are not built.
 - **Visits.** A trader, a Sister or a tax officer stays a day. One visitor at a time in each village. *Built for the seven towns:* each day a trader from another world stands in the street of the steward and sells a few goods for solaris (`TOWN_GUESTS`). Small stock, new tomorrow, always dearer than what the freight pays.
-- **Attacks.** Only when a player is there, never more than one a day, and the village never dies. Losing costs a day of trade. *Built for every people* (`dune_villages_raids.js`): one village in three each day, when a player who is known there has stood near the chief for half a minute. Twenty seconds of alarm, then four minutes at most against a rival House or brigands; two guards of the village fight with the players. Held: standing, a few goods, and the people speak of it for ten days. Lost: no gifts, no share and no trader for a day. Around a cave the enemies wait outside. Never in peaceful, during a war or a duel, and nothing is broken.
+- **Attacks.** Only when a player is there, never more than one a day, and the village never dies. Losing costs a day of trade. *Built for every people* (`dune_villages_raids.js`): one village in three each day, when a player who is known there has stood near the chief for half a minute. Twenty seconds of alarm, then four minutes at most against a rival House or brigands; two guards of the village fight with the players. Held: standing, a few goods, and the people speak of it for ten days. Lost: no gifts, no share and no trader for a day. Who falls is carried back beside the leader once in an attack, with ten seconds of protection; a second death is not forgiven. Around a cave the enemies wait outside. Never in peaceful, during a war or a duel, and nothing is broken.
 - **Memory.** After a takeover the people say so: they greet the chief, and speak of the one before. *Built:* the last change is kept (beaten, sworn, dead or gone) and a passer-by speaks of it, in turn with the need.
 
 Limit: at most 12 living NPCs of ours around one player, no scan every tick.
