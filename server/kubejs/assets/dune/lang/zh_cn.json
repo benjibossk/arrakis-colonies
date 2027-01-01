@@ -13956,6 +13956,7 @@
   "dune.vil.raid.out": "敌人正在外面集结。出去迎战，否则储备会被夺走。",
   "dune.vil.raid.begin": "敌人进攻了。敌人数量：%s。",
   "dune.vil.raid.aid": "两名村庄守卫与你并肩作战。",
+  "dune.vil.raid.carried": "%s的人们把你抬回了首领身边。他们无法再做第二次。",
   "dune.vil.raid.left": "剩余敌人：%s　剩余时间：%s秒",
   "dune.vil.raid.won": "%s安全了。你在此地的声望：%s。",
   "dune.vil.raid.lost": "劫匪抢空了%s的储备。一天之内这里没有贸易，也不收礼物。",

@@ -13956,6 +13956,7 @@
   "dune.vil.raid.out": "Eles se reúnem lá fora. Saia para enfrentá-los, ou levarão os estoques.",
   "dune.vil.raid.begin": "Eles atacam. Inimigos: %s.",
   "dune.vil.raid.aid": "Dois guardas da vila lutam ao seu lado.",
+  "dune.vil.raid.carried": "O povo de %s levou você de volta para junto do líder. Não poderá fazer isso duas vezes.",
   "dune.vil.raid.left": "Inimigos restantes: %s. Tempo restante: %s s",
   "dune.vil.raid.won": "%s está a salvo. Sua reputação aqui: %s.",
   "dune.vil.raid.lost": "Os saqueadores esvaziaram os estoques de %s. Sem comércio nem presentes aqui por um dia.",

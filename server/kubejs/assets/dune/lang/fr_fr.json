@@ -13956,6 +13956,7 @@
   "dune.vil.raid.out": "Ils se rassemblent dehors. Sortez les affronter, sinon ils prennent les réserves.",
   "dune.vil.raid.begin": "Ils attaquent. Ennemis : %s.",
   "dune.vil.raid.aid": "Deux gardes du village se battent avec vous.",
+  "dune.vil.raid.carried": "Les gens de %s vous ont ramené auprès de leur chef. Ils ne pourront pas le refaire.",
   "dune.vil.raid.left": "Ennemis restants : %s. Temps restant : %s s",
   "dune.vil.raid.won": "%s est sauvé. Votre réputation ici : %s.",
   "dune.vil.raid.lost": "Les pillards ont vidé les réserves de %s. Ni commerce ni dons ici pendant un jour.",

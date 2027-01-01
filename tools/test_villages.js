@@ -157,7 +157,7 @@ function boot(change) {
     BOUCLIER: { isOn: p => !!p.shield }, boutOf: () => null, shieldIsShot: () => false, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
     musicTell() {}, musicMoment() {}, npcVoice() {}, templeTold() {}, agonyOffer() {}, sroomTalk() {}, actStray: () => false, champStray: () => false,
     joueurs: () => w.players.slice(), getFaction: p => p.house, getRep: p => p.rep, addRep: (p, n, why, f) => { p.rep += n; p.why = why; p.repTo = f },
-    landsBusy: () => !!w.war, cmpRaidLive: () => !!w.war, cmpSiegeLive: () => !!w.siege, opsCmd: (sv, dim, cmd) => sv.runCommandSilent(`execute in ${dim} run ${cmd}`),
+    opsFar: (p, at) => String(p.level.dimension) == at.dim ? Math.hypot(p.x - at.x, p.z - at.z) : 1e9, landsBusy: () => !!w.war, cmpRaidLive: () => !!w.war, cmpSiegeLive: () => !!w.siege, opsCmd: (sv, dim, cmd) => sv.runCommandSilent(`execute in ${dim} run ${cmd}`),
     opsLoaded: () => !w.unloaded, opsHigh: (sv, at, x, z) => w.ground(x, z), opsBlockId: () => w.top || 'minecraft:sand', opsRoom: (sv, dim, n) => Math.min(n, w.room || 99),
     opsSoldiers: (sv, dim, tag) => w.entities.filter(e => e.level === world(dim) && e.tags.contains(tag) && e.isAlive()),
     TRIAL_REP: 15, SIETCH_ROOMS: { workshop: 9999 }, isStillsuit: (p, slot) => p.suit == slot,
@@ -1233,6 +1233,19 @@ test('who leaves, falls or stops', b => {
   // a soldier of a raid which is over comes back with its chunk
   t = raid(b, 'atreides'); let shut = false; t.on.spawned['dune_creatures:brigand'].forEach(f => f({ entity: t.entity({ tags: t.tagset(['vrd']) , getTags() { return this.tags } }), cancel() { shut = true } })); assert(shut, 'a lost soldier')
 })
+test('who falls in a raid is carried back, once', b => {
+  const fall = (t, home) => { t.p.hp = 0; t.sec(3); t.p.hp = 20; Object.assign(t.p, { x: 600, z: 0, lit: undefined }, home) }
+  const carried = t => t.w.ran.filter(c => c.includes(' run tp ' + t.p.username + ' ')).length
+  let t = raid(b, 'atreides'); t.come(); fall(t); t.sec(1); assert(!carried(t), 'before the spaceport'); t.sec(2)
+  const v = t.v(); assert(t.w.ran.includes(`execute in ${v.dim} run tp ${t.p.username} ${v.x + 0.5} ${v.y} ${v.z + 0.5}`), 'not carried')
+  assert(t.heard(t.p, 'vil.raid.carried')); assert.strictEqual(t.p.lit, 'minecraft:resistance'); assert(t.p.litFor[0] <= 200)
+  t.p.x = 1; t.sec(40); assert(t.vrdMem.run, 'carried and still lost')
+  fall(t); t.sec(10); assert.strictEqual(carried(t), 1, 'carried twice'); t.sec(25); assert(!t.vrdMem.run); assert(t.v().rl !== undefined, 'nobody can lose')
+  t = raid(b, 'atreides'); t.come(); fall(t, { x: 20 }); t.sec(5); assert(!carried(t), 'a bed in the village')
+  t = raid(b, 'atreides'); t.come(); fall(t, { isSpectator: () => true }); t.sec(5); assert(!carried(t), 'a spectator')
+  t = raid(b, 'atreides'); t.come(); t.p.x = 500; t.sec(5); assert(!carried(t), 'who walks away is fetched')
+  t = raid(b, 'atreides'); t.come(); const q = t.player('Far', { x: 900, hp: 0 }); t.sec(2); q.hp = 20; t.sec(5); assert(!t.heard(q, 'vil.raid.carried'), 'a stranger to the fight')
+})
 test('no raid', b => {
   const never = (why, f, over) => { const t = raid(b, 'atreides', over); f(t); t.tick(1300); assert(!t.vrdMem.run, why) }
   never('peaceful', t => { t.w.hard = 0 }); never('closed', t => t.run(t.p, 'dune_villages off', true)); never('rule 0', t => { t.VIL.raid = 0 }); never('war', t => { t.w.war = true }); never('siege', t => { t.w.siege = true })
@@ -1306,6 +1319,14 @@ const defects = [
   [T, "if (vilRaided(v, vrdTime(s)))", "if (false)", 'a trader after a raid lost'],
   [G, "if (vilRaided(h.v, vrdTime(s))) return vilNo(p, 'raid.shut')\n", "\n", 'gifts after a raid lost'],
   [G, "shut = vilRaided(v, vrdTime(s))", "shut = false", 'the card hides the closed trade'],
+  [V, "  if (run.fight) vrdCarry(s, run)\n", "", "who falls is left far away"],
+  [V, "run.fell[id] >= VRD.up || ", "", "carried back every time"],
+  [V, "++run.fell[id] < VRD.up", "++run.fell[id] < 1", "carried before the spaceport"],
+  [V, "if (!run.men[id]) return\n", "\n", "a stranger is carried"],
+  [V, "p.isSpectator() || opsFar(p, v) <= VRD.field", "p.isSpectator()", "carried out of a bed in the village"],
+  [V, "p.isSpectator() || opsFar(p, v) <= VRD.field", "opsFar(p, v) <= VRD.field", "a spectator is carried"],
+  [V, "run.fell[id] === undefined || run.fell[id] >=", "run.fell[id] >=", "who walks away is carried"],
+  [V, "  p.potionEffects.add('minecraft:resistance', VRD.guard, 2, false, true)\n", "", "carried back to die"],
   [V, "v.rd !== day && ", "", "two raids in a day"],
   [V, "v.rl !== undefined && time >= v.rl && ", "v.rl !== undefined && ", "a clock set back keeps the trade closed"],
   [V, "time - v.rl < VRD.shut", "true", "the trade closed for ever"],

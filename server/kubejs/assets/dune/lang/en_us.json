@@ -13956,6 +13956,7 @@
   "dune.vil.raid.out": "They gather outside. Go out and meet them, or they take the stores.",
   "dune.vil.raid.begin": "They attack. Enemies: %s.",
   "dune.vil.raid.aid": "Two guards of the village stand with you.",
+  "dune.vil.raid.carried": "The people of %s carried you back beside their leader. They cannot do it twice.",
   "dune.vil.raid.left": "Enemies left: %s. Time left: %s s",
   "dune.vil.raid.won": "%s is safe. Your standing here: %s.",
   "dune.vil.raid.lost": "The raiders emptied the stores of %s. No trade and no gifts here for a day.",

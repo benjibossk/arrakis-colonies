@@ -13956,6 +13956,7 @@
   "dune.vil.raid.out": "Zbierają się na zewnątrz. Wyjdź im naprzeciw, inaczej zabiorą zapasy.",
   "dune.vil.raid.begin": "Atakują. Wrogowie: %s.",
   "dune.vil.raid.aid": "Dwóch strażników wioski walczy u twego boku.",
+  "dune.vil.raid.carried": "Mieszkańcy osady %s przynieśli cię z powrotem do swojego przywódcy. Drugi raz tego nie zrobią.",
   "dune.vil.raid.left": "Pozostali wrogowie: %s. Pozostały czas: %s s",
   "dune.vil.raid.won": "%s: osada ocalona. Twoja reputacja tutaj: %s.",
   "dune.vil.raid.lost": "Napastnicy opróżnili zapasy osady %s. Przez jeden dzień bez handlu i darów.",

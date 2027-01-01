@@ -13956,6 +13956,7 @@
   "dune.vil.raid.out": "Sie sammeln sich draußen. Geh hinaus und stell sie, sonst nehmen sie die Vorräte.",
   "dune.vil.raid.begin": "Sie greifen an. Feinde: %s.",
   "dune.vil.raid.aid": "Zwei Wachen des Dorfes stehen dir bei.",
+  "dune.vil.raid.carried": "Die Leute von %s haben dich zu ihrem Anführer zurückgetragen. Ein zweites Mal können sie es nicht.",
   "dune.vil.raid.left": "Feinde übrig: %s. Zeit übrig: %s s",
   "dune.vil.raid.won": "%s ist gerettet. Dein Ansehen hier: %s.",
   "dune.vil.raid.lost": "Die Plünderer haben die Vorräte von %s geleert. Einen Tag lang kein Handel und keine Gaben.",

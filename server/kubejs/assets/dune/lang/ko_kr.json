@@ -13956,6 +13956,7 @@
   "dune.vil.raid.out": "적이 밖에 모여 있습니다. 나가서 맞서지 않으면 비축품을 빼앗깁니다.",
   "dune.vil.raid.begin": "적이 공격합니다. 적의 수: %s.",
   "dune.vil.raid.aid": "마을 경비병 두 명이 함께 싸웁니다.",
+  "dune.vil.raid.carried": "%s 사람들이 당신을 우두머리 곁으로 다시 데려왔습니다. 두 번은 할 수 없습니다.",
   "dune.vil.raid.left": "남은 적: %s. 남은 시간: %s초",
   "dune.vil.raid.won": "%s을(를) 지켜 냈습니다. 이곳의 평판: %s.",
   "dune.vil.raid.lost": "약탈자들이 %s의 비축품을 모두 가져갔습니다. 하루 동안 거래와 선물이 없습니다.",

@@ -13956,6 +13956,7 @@
   "dune.vil.raid.out": "敵は外に集まっている。外へ出て迎え撃たなければ、蓄えを奪われる。",
   "dune.vil.raid.begin": "敵が攻めてきた。敵の数：%s。",
   "dune.vil.raid.aid": "村の護衛が二人、ともに戦う。",
+  "dune.vil.raid.carried": "%sの人々があなたを長のそばまで運び戻した。二度目はない。",
   "dune.vil.raid.left": "残りの敵：%s　残り時間：%s秒",
   "dune.vil.raid.won": "%sは守られた。ここでの評判：%s。",
   "dune.vil.raid.lost": "襲撃者が%sの蓄えを奪い去った。一日のあいだ、取引も贈り物もできない。",
