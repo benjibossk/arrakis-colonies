@@ -104,6 +104,7 @@ const CSL_PAGES = {
     ['dune_distrans', 'csl.go.distrans', 'aqua']
   ],
   self: [
+    ['dune_ladder', 'csl.go.ladder', 'gold'],
     ['dune_rank', 'csl.go.rank', 'gold', s => rnkOn(s)],
     ['dune_title menu', 'ttl.ask', 'gold', (s, p) => ttlAsk(s, p)],
     ['dune_signet', 'csl.go.signet', 'gold', s => sgnOn(s)],

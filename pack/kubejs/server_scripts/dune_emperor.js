@@ -103,6 +103,8 @@ function empTalk(p, who) {
   if (empEnemy(p)) return sietchSays(p, who, TR('emp.refused.' + (who == 'sardaukar_guard' || who == 'sardaukar_bashar' ? 'guard' : 'court')))
   const won = who == 'shaddam' && opsLoad(p.server).done.emp_audience
   sietchSays(p, who, TR('emp.say.' + who + (won ? '.won' : '')))
+  // the head of a House who has all it takes claims the throne here (dune_ladder.js); after the words, in the same window
+  if (won && typeof ladCourt == 'function') p.server.scheduleInTicks(1, () => ladCourt(p.server, p))
 }
 
 ItemEvents.entityInteracted(e => {

@@ -9,7 +9,9 @@ const TTL = [
   ttlRow('duellist', 'duel', 1), ttlRow('blademaster', 'duel', 8),
   ttlRow('rider', 'worm', 1), ttlRow('sandrider', 'worm', 8),
   ttlStory('sworn', 'war_first'), ttlRow('walls', 'siege', 1),
-  ttlStory('victor', 'war_aim'), ttlStory('hand', 'last')
+  ttlStory('victor', 'war_aim'), ttlStory('hand', 'last'),
+  // the ladder of power (dune_ladder.js sets these flags)
+  ttlStory('chief', 'lad_chief'), ttlStory('region', 'lad_region'), ttlStory('heir', 'lad_heir'), ttlStory('ruler', 'lad_head')
 ]
 const ttlFind = id => TTL.filter(t => t.id == id)[0] || null
 function ttlRead(raw) {
