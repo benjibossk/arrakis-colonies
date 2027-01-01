@@ -248,7 +248,7 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
             return (2 * corner + far) / 2 - corner;
         }
 
-        private static BlockPos turned(Rotation turn, int x, int z) {
+        static BlockPos turned(Rotation turn, int x, int z) {
             return StructureTemplate.transform(new BlockPos(x, 0, z), Mirror.NONE, turn, BlockPos.ZERO);
         }
 
@@ -268,7 +268,7 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
         }
 
         /** Highest solid block to one block, looked for from a little above the last point's: the ground rarely jumps. */
-        private static int surface(DensityFunction density, int x, int z, int last) {
+        static int surface(DensityFunction density, int x, int z, int last) {
             int y = Math.min(256, last + 24);
             if (solid(density, x, y, z)) {
                 while (y < 256 && solid(density, x, y + 4, z)) {
