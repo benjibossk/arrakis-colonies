@@ -17,7 +17,7 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 | gunship_harkonnen | 23 x 31 x 19 | 3354 | 2816 | 9 | 15 | not flown yet |
 | frigate_corrino | 23 x 28 x 60 | 4396 | 3891 | 12 | 16 | flown |
 | frigate_smugglers | 25 x 14 x 46 | 3580 | 3339 | 14 | 24 | flown |
-| troop_transport | 25 x 18 x 41 | 5665 | 5150 | 10 | 18 | flown |
+| troop_transport | 35 x 22 x 51 | 8873 | 7381 | 10 | 18 | flown |
 | fremen_transport | 27 x 9 x 30 | 2534 | 2005 | 12 | 28 | flown |
 | harkonnen_transport | 27 x 13 x 37 | 3004 | 2469 | 13 | 28 | not flown (new hull) |
 | escape_pod | 9 x 5 x 21 | 316 | 244 | 10 | 45 | flown |
@@ -27,7 +27,7 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 | manta | 41 x 11 x 52 | 2026 | 1661 | 14 | 30 | flown |
 
 - **Size limits**: a Sable plot is 128 x 128 chunks (2048 x 2048 blocks), and nothing in `dune_ships` caps a ship. No
-  ship had to be reduced. The real limit is the cost, and the harvester, already flown, is heavier than every frigate.
+  ship had to be reduced. The real limit is the cost: the heaviest one, the Atreides frigate, is already flown.
 - **The heighliner does not fly.** It has no definition: 31030 blocks, a fixed place.
 - **The Fremen ramp stays open.** Its hinge is an ordinary block, so the ramp is part of the hull. A moving ramp would be a
   second body with its own contacts and saving: not worth it before the ship has flown.

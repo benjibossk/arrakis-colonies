@@ -20,7 +20,7 @@ flown in the game yet. Everything said here about weight is a judgement from the
 | `block_frigate_harkonnen` | 43 x 23 x 46 | 6815 | 28 | 1439 | 5 | 6 beds, 4 seats | landed base until weight is measured |
 | `block_frigate_corrino` | 23 x 28 x 60 | 4396 | 23 | 636 | 5 | 6 beds, 2 seats, throne | second group to try |
 | `block_frigate_smugglers` | 25 x 14 x 46 | 3592 | 23 | 460 | 5 | 5 beds | second group to try |
-| `block_troop_transport` | 25 x 18 x 41 | 5665 | 36 | 1233 | 19 | 12 bunks; 14 of the 19 are trooper seats | landed base until weight is measured |
+| `block_troop_transport` | 35 x 22 x 51 | 8873 | 36 | 2704 | 33 | 12 bunks; 28 of the 33 are trooper seats | 7381 kpg: as slow to answer as the Atreides frigate |
 | `block_heighliner` | 53 x 41 x 91 | 31030 | 4 | 2888 | 3 | gallery seats | fixed place, never assembled |
 
 ## How to read the coordinates
@@ -229,50 +229,66 @@ Five beds for five stations.
 
 ## Troop transport (Sardaukar or Harkonnen): `block_troop_transport`
 
-25 x 18 x 41 blocks (x, y, z), 5665 blocks, 36 block entities.
+35 x 22 x 51 blocks (x, y, z), 8873 blocks, 36 block entities. The first version, 25 x 18 x 41, is kept as `block_troop_transport_v1`: a transport
+already built from it still folds into its kit, and the decor of the battle of Rakis is copied from it.
 
-A dark hexagonal prism with a cut-gem bow, chevron ribs with copper lines, one red eye slot and three glowing drives.
+A wide, low gem after the troopship: roof and keel each rise to a ridge, both ends are cut in triangles, dark beams run along every edge.
+A red slot and two pairs of lamps on the flat bow, thin copper veins on the plates, two ribbed drums on each flank, three drives across the stern.
 
-- **Deck 4**: troop deck, 14 seats facing each other, seven-wide bow ramp, stores aft.
-- **Deck 8**: gun deck with a gunner on each side, dormitory with 12 bunks on two levels, mess.
-- **Deck 12**: bridge, staff room with a table. Stairs are three wide.
+- **Deck 4**: troop deck, 18 seats facing each other, bow ramp, yellow and black lane to the stairs, stores aft.
+- **Deck 8**: gun deck with a gunner on each side, 10 more trooper seats, 12 bunks on two levels, mess.
+- **Deck 12**: bridge behind the red slot, staff room with a table. Stairs are three wide.
 
 | Station | Seat | Controls | Faces |
 |---|---|---|---|
-| Commander | 12, 13, 14 | 12, 13, 13 | north |
-| Pilot | 10, 13, 11 | 10, 13, 10 | north |
-| Copilot | 14, 13, 11 | 14, 13, 10 | north |
-| Gunner port | 5, 9, 10 | 4, 9, 10 | west |
-| Gunner starboard | 19, 9, 10 | 20, 9, 10 | east |
-| Trooper | 6, 5, 10 | - | - |
-| Trooper | 6, 5, 12 | - | - |
-| Trooper | 6, 5, 14 | - | - |
-| Trooper | 6, 5, 16 | - | - |
-| Trooper | 6, 5, 19 | - | - |
-| Trooper | 6, 5, 21 | - | - |
-| Trooper | 6, 5, 23 | - | - |
-| Trooper | 18, 5, 10 | - | - |
-| Trooper | 18, 5, 12 | - | - |
-| Trooper | 18, 5, 14 | - | - |
-| Trooper | 18, 5, 16 | - | - |
-| Trooper | 18, 5, 19 | - | - |
-| Trooper | 18, 5, 21 | - | - |
-| Trooper | 18, 5, 23 | - | - |
+| Commander | 17, 13, 14 | 17, 13, 13 | north |
+| Pilot | 15, 13, 10 | 15, 13, 9 | north |
+| Copilot | 19, 13, 10 | 19, 13, 9 | north |
+| Gunner port | 5, 9, 17 | 4, 9, 17 | west |
+| Gunner starboard | 29, 9, 17 | 30, 9, 17 | east |
+| Trooper | 11, 5, 16 | - | - |
+| Trooper | 11, 5, 18 | - | - |
+| Trooper | 11, 5, 20 | - | - |
+| Trooper | 11, 5, 22 | - | - |
+| Trooper | 11, 5, 24 | - | - |
+| Trooper | 11, 5, 26 | - | - |
+| Trooper | 11, 5, 28 | - | - |
+| Trooper | 11, 5, 30 | - | - |
+| Trooper | 11, 5, 32 | - | - |
+| Trooper | 23, 5, 16 | - | - |
+| Trooper | 23, 5, 18 | - | - |
+| Trooper | 23, 5, 20 | - | - |
+| Trooper | 23, 5, 22 | - | - |
+| Trooper | 23, 5, 24 | - | - |
+| Trooper | 23, 5, 26 | - | - |
+| Trooper | 23, 5, 28 | - | - |
+| Trooper | 23, 5, 30 | - | - |
+| Trooper | 23, 5, 32 | - | - |
+| Trooper | 12, 9, 8 | - | - |
+| Trooper | 12, 9, 10 | - | - |
+| Trooper | 12, 9, 12 | - | - |
+| Trooper | 12, 9, 14 | - | - |
+| Trooper | 12, 9, 16 | - | - |
+| Trooper | 22, 9, 8 | - | - |
+| Trooper | 22, 9, 10 | - | - |
+| Trooper | 22, 9, 12 | - | - |
+| Trooper | 22, 9, 14 | - | - |
+| Trooper | 22, 9, 16 | - | - |
 
 | Room | Standing point |
 |---|---|
-| Troop deck | 12, 5, 19 |
-| Gun deck | 12, 9, 10 |
-| Dormitory | 12, 9, 19 |
-| Mess | 16, 9, 33 |
-| Staff room | 16, 13, 27 |
+| Troop deck | 17, 5, 26 |
+| Gun deck | 26, 9, 17 |
+| Dormitory | 24, 9, 26 |
+| Mess | 21, 9, 40 |
+| Staff room | 20, 13, 34 |
 
 | Source | What it says | How it is used here |
 |---|---|---|
-| Wiki | `Desert_War`, `Thufir_Hawat`: a troop carrier with about 300 Sardaukar was destroyed by a Fremen ornithopter. | Function of the ship. Reduced to 14 seats and 12 bunks at our scale. |
+| Wiki | `Desert_War`, `Thufir_Hawat`: a troop carrier with about 300 Sardaukar was destroyed by a Fremen ornithopter. | Function of the ship. Reduced to 28 seats and 12 bunks at our scale. |
 | Wiki | `Battle_of_Arrakeen`: Fremen boarded captured Sardaukar ships under Atreides banners. | No fixed crest on the hull, so it can change hands. |
-| Film | Dark, sharp-edged, monolithic military ships. | Hexagonal section, deepslate, one eye slot. |
-| Ours | - | Capacity, side guns, dormitory, mess, staff room, tuff and deepslate faces, yellow and black lane on the troop deck. |
+| Film | The Sardaukar troopship: a faceted hull wider than it is high, triangular cuts at both ends, beams along the edges, drums on the flanks. | Shape and proportions of the hull. |
+| Ours | - | Capacity, side guns, dormitory, mess, staff room, tuff and deepslate faces, red slot, lane on the troop deck. |
 
 ## Guild heighliner (docking hall section): `block_heighliner`
 
