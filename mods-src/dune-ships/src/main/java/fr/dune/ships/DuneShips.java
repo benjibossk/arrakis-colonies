@@ -34,8 +34,6 @@ public final class DuneShips {
     public static final String MODID = "dune_ships";
     public static final Logger LOGGER = LoggerFactory.getLogger("Dune Ships");
 
-    /** Same fuels as the vehicles of dune_vehicles. */
-
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
