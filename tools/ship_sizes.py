@@ -10,7 +10,7 @@ from nbtlib import load
 import ship_check, ship_render
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFS = ROOT + '/mods-src/dune-ships/src/main/resources/data/dune_ships/dune_ships/ship/'
-NAMES = dict(escape_pod='Capsule de sauvetage', scout='Ornithoptère éclaireur', crawler='Chenille des sables', assault="Ornithoptère d'assaut", fremen_transport='Transport Fremen', shuttle='Navette',
+NAMES = dict(assault_atreides="Ornithoptère d'assaut Atréides", assault_harkonnen="Ornithoptère d'assaut Harkonnen", escape_pod='Capsule de sauvetage', scout='Ornithoptère éclaireur', crawler='Chenille des sables', assault="Ornithoptère d'assaut", fremen_transport='Transport Fremen', shuttle='Navette',
              transport='Ornithoptère de transport', worm_tractor='Tracteur attrape-ver', carryall='Porteur', harkonnen_transport='Transport Harkonnen', manta='Ornithoptère Manta', gunship_harkonnen='Canonnière Harkonnen',
              frigate_smugglers='Frégate des contrebandiers', irulan_ship="Vaisseau d'Irulan", troop_transport='Transport Sardaukar', frigate_atreides='Frégate Atréides', frigate_harkonnen='Frégate Harkonnen',
              harvester='Moissonneuse', sisterhood_ship='Vaisseau des Sœurs', frigate_corrino='Frégate Corrino')

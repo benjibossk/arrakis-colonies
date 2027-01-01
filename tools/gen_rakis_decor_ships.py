@@ -7,8 +7,7 @@ import nbtrw
 HERE = os.path.dirname(os.path.abspath(__file__))
 STRUCTURES = os.path.join(HERE, '..', 'server', 'kubejs', 'data', 'dune', 'structure')
 # name of the copy: (source, half turn so that the bow faces south)
-# the field was laid out for the first troop transport, 25 x 18 x 41: the larger one of today would not fit its aprons
-COPIES = {'rakis_apron_transport': ('block_troop_transport_v1', True), 'rakis_apron_noship': ('no_ship', False)}
+COPIES = {'rakis_apron_transport': ('block_troop_transport', True), 'rakis_apron_noship': ('no_ship', False)}
 OPPOSITE = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 # beds, seats and doors leave a hole, anything that holds or turns becomes plain plate
 HOLES = ('_bed', '_seat', 'cushion', '_door')

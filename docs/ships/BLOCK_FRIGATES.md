@@ -42,6 +42,7 @@ The script ends with an error, and does not write the faulty ship, if one of the
 - Walking simulation from the ground: every station and room can be reached on foot, and no walkable edge drops dangerously.
 - Headroom of 3 on the decks (2 only in declared low zones), no dark cell inside, no hole to the sky except declared doors.
 - Heighliner only: the smugglers' frigate fits in the docking hall.
+- No ship flies into the heighliner: a passage moves the players alone, so nothing in the game needs the Atreides frigate (larger than the hall) to fit. Should ships be carried one day, those wider than the hall moor outside, before the open mouth.
 
 ## Sources and labels
 
