@@ -863,6 +863,7 @@ test('the plots of every town: no hut on another, on a street, on a lamp or out 
     assert(!boxes.concat(lamps).some(p => hit(p, [law.steward[0], law.steward[1], law.steward[0], law.steward[1]])), h + ': the steward in a wall')
     assert.strictEqual(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mods-src', 'dune-pillards', 'src', 'main', 'resources', 'blueprints', 'dune_pillards', packs[h], 'pack.json'), 'utf8')).name, law.pack)
     assert(law.k.startsWith(t.VIL_HOUSES[h].town + ':')); assert(!owners[law.owner], 'two Houses, one owner'); owners[law.owner] = 1
+    law.huts.forEach(e => assert(+e[1].slice(-1) >= 3, h + ': an empty hall: ' + e[1]))   // the furniture comes with the levels
     const beds = { tavern: 4, guardtower: 1 }, room = law.huts.reduce((n, e) => n + (e[0] == 'residence' ? +e[1].slice(-1) : beds[e[0]] || 0), 0); assert(room >= t.TOWN.people - 3, h + ': no beds: ' + room)
   })
 })
@@ -1160,7 +1161,8 @@ const defects = [
   [T, "tskTold[h + id] = 1", '', 'the town is spoken of all the time'],
   [T, "  tskTold[h + id] = 1", '  Object.keys(VIL_TOWNS).forEach(o => { tskTold[o + id] = 1 })', 'the second town is never spoken of'],
   [T, ", vilSietch(v)))   // dune_ops.js", ", 'Orsa'))", 'the town under another name'],
-  [T, "'fundamentals/miner1', 17,", "'fundamentals/miner1', 13,", 'a hut on a street'],
+  [T, "['mechanic', 'craftsmanship/metallurgy/mechanic3'", "['mechanic', 'craftsmanship/metallurgy/mechanic1'", 'a hut without its furniture'],
+  [T, "'fundamentals/miner3', 17,", "'fundamentals/miner3', 13,", 'a hut on a street'],
   [T, ' || tskHomes(level, c)', '', 'chunks made for a place already taken'],
   [T, ".startsWith('dune:') &&", ".startsWith('') &&", 'the free side is never found'],
   [T, "q[1], VIL_TOWNS[h].scenery)", 'q[1])', 'a natural vent taken for a camp'],
