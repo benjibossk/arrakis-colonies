@@ -16,7 +16,7 @@ flown in the game yet. Everything said here about weight is a judgement from the
 | Ship | Size x, y, z | Blocks | Block entities | Walkable cells | Crew stations | Other places | Suggested use |
 |---|---|---|---|---|---|---|---|
 | `block_shuttle` | 15 x 12 x 26 | 1243 | 4 | 136 | 6 | 4 of the 6 are passenger seats | first one to try in flight |
-| `block_frigate_atreides` | 25 x 19 x 52 | 6352 | 28 | 1076 | 5 | 6 beds, 3 mess seats, 6 hold seats | landed base until weight is measured |
+| `block_frigate_atreides` | 29 x 31 x 62 | 9383 | 29 | 2165 | 6 | 6 beds, 24 hold seats, 6 mess seats, 6 council seats | the heaviest ship of the pack |
 | `block_frigate_harkonnen` | 43 x 23 x 46 | 6815 | 28 | 1439 | 5 | 6 beds, 4 seats | landed base until weight is measured |
 | `block_frigate_corrino` | 23 x 28 x 60 | 4396 | 23 | 636 | 5 | 6 beds, 2 seats, throne | second group to try |
 | `block_frigate_smugglers` | 25 x 14 x 46 | 3592 | 23 | 460 | 5 | 5 beds | second group to try |
@@ -41,7 +41,7 @@ The script ends with an error, and does not write the faulty ship, if one of the
 - Every block id exists in the 1.21.1 jar or the pack's mods (needs `DUNE_CLIENT_DIR`; skipped without it).
 - Walking simulation from the ground: every station and room can be reached on foot, and no walkable edge drops dangerously.
 - Headroom of 3 on the decks (2 only in declared low zones), no dark cell inside, no hole to the sky except declared doors.
-- Heighliner only: the Atreides frigate fits in the docking hall.
+- Heighliner only: the smugglers' frigate fits in the docking hall.
 
 ## Sources and labels
 
@@ -83,37 +83,45 @@ An off-white faceted wedge with a stepped belt, an undercut belly, a raked grey 
 
 ## Atreides frigate: `block_frigate_atreides`
 
-25 x 19 x 52 blocks (x, y, z), 6352 blocks, 28 block entities.
+29 x 31 x 62 blocks (x, y, z), 9383 blocks, 29 block entities, 7635 kpg computed.
 
-A long grey-green hull with a pale edge, olive bands, the white eagle of the house banner on both flanks, twin swept fins and two glowing drives.
+A tall concrete-grey slab on skids, after the landing ships of the film. The roof climbs by steps to the bow, where two
+flared shoulders lean out over the field with the bridge windows at their top. Between them a pale sloping face comes down
+to the ramp. Casting joints, water marks and the white hawk on both flanks break up the concrete.
 
-- **Deck 4**: hold with crates and six green seats, engine room aft with two copper machines. The entrance is the ramp under the chin.
-- **Deck 8**: mess at the bow, a gun sponson on each side, crew quarters with 6 beds, a free cabin aft to furnish.
-- **Deck 12**: bridge with commander, pilot and copilot behind the front window.
+- **Deck 4**: a hold seven blocks high with 24 green seats, engine room aft. The entrance is the ramp under the chin.
+- **Deck 12**: mess and a gun post in each shoulder, crew quarters with 6 beds, armoury aft.
+- **Deck 18**: council room with its table.
+- **Deck 24**: bridge across both shoulders: commander, pilot, copilot, navigator.
+
+The hull of before (25 x 19 x 52) is kept as `block_frigate_atreides_v1`: the mod still recognises ships built with it.
 
 | Station | Seat | Controls | Faces |
 |---|---|---|---|
-| Commander | 12, 13, 15 | 12, 13, 14 | north |
-| Pilot | 10, 13, 12 | 10, 13, 11 | north |
-| Copilot | 14, 13, 12 | 14, 13, 11 | north |
-| Gunner port | 3, 9, 12 | 2, 9, 12 | west |
-| Gunner starboard | 21, 9, 12 | 22, 9, 12 | east |
+| Commander | 14, 25, 14 | 14, 25, 13 | north |
+| Pilot | 14, 25, 10 | 14, 25, 9 | north |
+| Copilot | 21, 25, 6 | 21, 25, 5 | north |
+| Navigator | 7, 25, 6 | 7, 25, 5 | north |
+| Gunner port | 6, 13, 12 | 5, 13, 12 | west |
+| Gunner starboard | 22, 13, 12 | 23, 13, 12 | east |
 
 | Room | Standing point |
 |---|---|
-| Hold | 15, 5, 24 |
-| Engine room | 12, 5, 42 |
-| Mess | 13, 9, 6 |
-| Quarters | 16, 9, 30 |
-| Free cabin | 12, 9, 42 |
+| Hold | 14, 5, 32 |
+| Engine room | 14, 5, 51 |
+| Mess | 19, 13, 22 |
+| Quarters | 20, 13, 39 |
+| Armoury | 14, 13, 50 |
+| Council room | 18, 19, 27 |
+| Bridge | 17, 25, 17 |
 
 | Source | What it says | How it is used here |
 |---|---|---|
 | Wiki | `Hawk`: the red (sometimes green) hawk is worn on uniforms and ships. | The banner of the pack, and the films, show a pale eagle on green: that one is used, on both flanks. |
-| Wiki | House colours green, black and red. | Olive bands, white eagle on a green field, dark waterline. |
+| Wiki | House colours green, black and red. | White hawk on a green field on both flanks, green seats and beds inside. |
 | Wiki | `Shield`: ships can carry Holtzman shields. | Not built: there is no matching block. |
-| Film | Heavy, sober, stone-like Atreides ships. | Tuff hull, few openings. |
-| Ours | - | Fins, sponsons, all rooms and the crew of 5. Roof seams, inlaid panels, radiators, sensor boxes and hatch. |
+| Film | Heavy, sober, concrete-like Atreides ships, taller at the bow, a pale sloping face over the ramp. | Tuff hull in steps, flared shoulders, few openings. |
+| Ours | - | Gun posts, all rooms and the crew of 6, casting joints and water marks. |
 
 ## Harkonnen frigate: `block_frigate_harkonnen`
 
@@ -274,8 +282,8 @@ A dark hexagonal prism with a cut-gem bow, chevron ribs with copper lines, one r
 place and must not be assembled. It is an oval tunnel with ring ribs, open to the north, closed at the south end.
 
 - **Ground**: nine-wide stairs up to the mouth.
-- **Deck 8**: docking hall, about 27 wide, 62 long and 25 high, with lights along the pad. The Atreides frigate fits
-  inside by calculation; this is the only frigate checked.
+- **Deck 8**: docking hall, about 27 wide, 62 long and 25 high, with lights along the pad. The smugglers' frigate
+  fits inside by calculation; this is the only frigate checked. The Atreides frigate is now too tall for it.
 - **Deck 16**: balcony at the end of the hall (two flights of stairs), a passenger gallery along each side with bays
   over the hall and orange portholes, and the Navigator's chamber behind the balcony: an orange tank with a pale figure
   in it, one attendant seat and two Steersman seats, barrels.
