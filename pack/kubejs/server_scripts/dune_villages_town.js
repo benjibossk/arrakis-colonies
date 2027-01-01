@@ -11,13 +11,13 @@ const VIL_TOWNS = {
   atreides: {
     k: 'town_atreides_caladan_2:0,0', pack: 'House Atreides - Caladan', owner: 'a7e1de50-0000-4000-8000-00000ca1ada0', name: 'House Atreides',
     steward: [17, -1],
-    // hut, plan, corner of the plan in the town (x, z), its hut block in the plan (x, z). The doors look north, on the streets
+    // hut, plan, corner of the plan in the town (x, z), its hut block in the plan (x, z). The doors look north, on the streets. Level 3 at least: below, the large rooms are empty
     huts: [
-      ['townhall', 'fundamentals/townhall1', 0, 0, 23, 24], ['cook', 'fundamentals/cook1', 35, 0, 13, 15],
+      ['townhall', 'fundamentals/townhall3', 0, 0, 23, 24], ['cook', 'fundamentals/cook3', 35, 0, 13, 15],
       ['residence', 'fundamentals/residence3', 0, 31, 9, 9], ['residence', 'fundamentals/residence3', 16, 31, 9, 9],
-      ['residence', 'fundamentals/residence3', 32, 31, 9, 9], ['tavern', 'fundamentals/tavern1', 48, 31, 11, 13],
-      ['builder', 'fundamentals/builder1', 0, -19, 11, 12], ['fisherman', 'agriculture/husbandry/fisherman1', 19, -19, 16, 13],
-      ['lumberjack', 'fundamentals/lumberjack1', 43, -19, 9, 12], ['guardtower', 'military/guardtower1', 56, 0, 5, 5]
+      ['residence', 'fundamentals/residence3', 32, 31, 9, 9], ['tavern', 'fundamentals/tavern3', 48, 31, 11, 13],
+      ['builder', 'fundamentals/builder3', 0, -19, 11, 12], ['fisherman', 'agriculture/husbandry/fisherman3', 19, -19, 16, 13],
+      ['lumberjack', 'fundamentals/lumberjack3', 43, -19, 9, 12], ['guardtower', 'military/guardtower3', 56, 0, 5, 5]
     ],
     streets: [[-2, -3, 66, -1], [-2, 28, 66, 30], [-2, -23, 66, -20], [39, -19, 42, -4], [31, 0, 34, 27]],   // x, z to x, z
     ground: ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:dirt_path'],   // under, plots, streets
@@ -30,13 +30,13 @@ const VIL_TOWNS = {
     k: 'town_harkonnen_giedi_2:0,0', pack: 'House Harkonnen - Giedi Prime', owner: 'a7e1de50-0000-4000-8000-00006ed1ade0', name: 'House Harkonnen',
     steward: [14, -1],
     huts: [
-      ['townhall', 'fundamentals/townhall1', -3, 0, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse1', 30, 0, 19, 21],
-      ['cook', 'fundamentals/cook1', 55, 0, 13, 15], ['guardtower', 'military/guardtower1', 59, 19, 5, 5],
+      ['townhall', 'fundamentals/townhall3', -3, 0, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse3', 30, 0, 19, 21],
+      ['cook', 'fundamentals/cook3', 55, 0, 13, 15], ['guardtower', 'military/guardtower3', 59, 19, 5, 5],
       ['residence', 'fundamentals/residence3', 7, 31, 9, 9], ['residence', 'fundamentals/residence3', 22, 31, 9, 9],
-      ['residence', 'fundamentals/residence3', 37, 31, 9, 9], ['tavern', 'fundamentals/tavern1', 53, 31, 11, 13],
-      ['builder', 'fundamentals/builder1', 0, -20, 11, 14], ['miner', 'fundamentals/miner1', 17, -20, 17, 14],
-      ['smeltery', 'craftsmanship/metallurgy/smeltery1', 40, -20, 11, 12], ['deliveryman', 'craftsmanship/storage/deliveryman1', 57, -20, 9, 8],
-      ['guardtower', 'military/guardtower1', -5, 31, 5, 5]
+      ['residence', 'fundamentals/residence3', 37, 31, 9, 9], ['tavern', 'fundamentals/tavern3', 53, 31, 11, 13],
+      ['builder', 'fundamentals/builder3', 0, -20, 11, 14], ['miner', 'fundamentals/miner3', 17, -20, 17, 14],
+      ['smeltery', 'craftsmanship/metallurgy/smeltery3', 40, -20, 11, 12], ['deliveryman', 'craftsmanship/storage/deliveryman3', 57, -20, 9, 8],
+      ['guardtower', 'military/guardtower3', -5, 31, 5, 5]
     ],
     streets: [[-6, -3, 70, -1], [-6, 28, 70, 30], [-6, -24, 70, -21], [28, 0, 28, 27], [54, 0, 54, 27], [55, 18, 67, 18], [15, -20, 15, -4], [38, -20, 38, -4], [55, -20, 56, -4]],
     scenery: ['minecraft:campfire'],   // the natural vents of Giedi Prime (worldgen: scenery/giedi_vent): nobody's camp
@@ -50,12 +50,12 @@ const VIL_TOWNS = {
     k: 'town_corrino_kaitain_2:0,0', pack: 'House Corrino - Kaitain', owner: 'a7e1de50-0000-4000-8000-0000ca17a1e0', name: 'House Corrino',
     steward: [30, -1],
     huts: [
-      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['cook', 'fundamentals/cook1', -5, 0, 13, 15],
-      ['library', 'education/library1', 51, 0, 17, 19], ['tavern', 'fundamentals/tavern1', 25, 31, 11, 13],
+      ['townhall', 'fundamentals/townhall3', 17, 0, 23, 24], ['cook', 'fundamentals/cook3', -5, 0, 13, 15],
+      ['library', 'education/library3', 51, 0, 17, 19], ['tavern', 'fundamentals/tavern3', 25, 31, 11, 13],
       ['residence', 'fundamentals/residence3', -6, 31, 9, 10], ['residence', 'fundamentals/residence3', 10, 31, 9, 10],
       ['residence', 'fundamentals/residence3', 42, 31, 9, 10], ['residence', 'fundamentals/residence3', 58, 31, 9, 10],
-      ['guardtower', 'military/guardtower1', -8, -22, 5, 6], ['builder', 'fundamentals/builder1', 4, -22, 11, 12],
-      ['florist', 'agriculture/horticulture/florist1', 45, -22, 14, 13], ['guardtower', 'military/guardtower1', 64, -22, 5, 6]
+      ['guardtower', 'military/guardtower3', -8, -22, 5, 6], ['builder', 'fundamentals/builder3', 4, -22, 11, 12],
+      ['florist', 'agriculture/horticulture/florist3', 45, -22, 14, 13], ['guardtower', 'military/guardtower3', 64, -22, 5, 6]
     ],
     streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -23], [26, -22, 27, -4], [37, -22, 38, -4], [14, 0, 16, 27], [48, 0, 50, 27],
       [28, -20, 36, -20], [28, -7, 36, -7], [28, -19, 28, -8], [36, -19, 36, -8]],   // the last four: the rim of the water
@@ -74,10 +74,10 @@ const VIL_TOWNS = {
     k: 'town_bene_gesserit_wallach_2:0,0', pack: 'Bene Gesserit - Wallach IX', owner: 'a7e1de50-0000-4000-8000-0000be9e55e0', name: 'Bene Gesserit',
     steward: [30, -1],
     huts: [
-      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['library', 'education/library1', -7, 0, 17, 19], ['cook', 'fundamentals/cook1', 51, 0, 13, 15],
-      ['builder', 'fundamentals/builder1', -4, 31, 11, 13], ['residence', 'fundamentals/residence4', 12, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
-      ['residence', 'fundamentals/residence4', 40, 31, 9, 10], ['school', 'education/school1', 54, 31, 11, 14],
-      ['guardtower', 'military/guardtower1', 9, -22, 8, 6], ['guardtower', 'military/guardtower1', 43, -22, 8, 6]
+      ['townhall', 'fundamentals/townhall3', 17, 0, 23, 24], ['library', 'education/library3', -7, 0, 17, 19], ['cook', 'fundamentals/cook3', 51, 0, 13, 15],
+      ['builder', 'fundamentals/builder3', -4, 31, 11, 13], ['residence', 'fundamentals/residence4', 12, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['residence', 'fundamentals/residence4', 40, 31, 9, 10], ['school', 'education/school3', 54, 31, 11, 14],
+      ['guardtower', 'military/guardtower3', 9, -22, 8, 6], ['guardtower', 'military/guardtower3', 43, -22, 8, 6]
     ],
     streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -23], [14, 0, 16, 27], [48, 0, 50, 27], [22, -22, 22, -4], [42, -22, 42, -4]],
     ground: ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:stone_bricks'],
@@ -92,11 +92,11 @@ const VIL_TOWNS = {
     k: 'town_corrino_salusa_2:0,0', pack: 'House Corrino - Kaitain', owner: 'a7e1de50-0000-4000-8000-00005a105ae0', name: 'House Corrino', dress: 'corrino',
     steward: [30, -1],
     huts: [
-      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['blacksmith', 'craftsmanship/metallurgy/blacksmith1', -4, 0, 13, 12],
-      ['miner', 'fundamentals/miner1', 51, 0, 17, 14], ['guardtower', 'military/guardtower1', 2, 19, 5, 6], ['guardtower', 'military/guardtower1', 54, 19, 5, 6],
-      ['cook', 'fundamentals/cook1', -8, 31, 13, 15], ['residence', 'fundamentals/residence4', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
-      ['residence', 'fundamentals/residence4', 41, 31, 9, 10], ['builder', 'fundamentals/builder1', 56, 31, 11, 12],
-      ['combatacademy', 'military/combatacademy1', -7, -24, 17, 17], ['archery', 'military/archery1', 51, -24, 18, 17]
+      ['townhall', 'fundamentals/townhall3', 17, 0, 23, 24], ['blacksmith', 'craftsmanship/metallurgy/blacksmith3', -4, 0, 13, 12],
+      ['miner', 'fundamentals/miner3', 51, 0, 17, 14], ['guardtower', 'military/guardtower3', 2, 19, 5, 6], ['guardtower', 'military/guardtower3', 54, 19, 5, 6],
+      ['cook', 'fundamentals/cook3', -8, 31, 13, 15], ['residence', 'fundamentals/residence4', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['residence', 'fundamentals/residence4', 41, 31, 9, 10], ['builder', 'fundamentals/builder3', 56, 31, 11, 12],
+      ['combatacademy', 'military/combatacademy3', -7, -24, 17, 17], ['archery', 'military/archery3', 51, -24, 18, 17]
     ],
     // the sixth is the court; the last two lead to the towers
     streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -25], [14, -24, 15, -4], [49, -24, 50, -4], [19, -24, 45, -4],
@@ -114,11 +114,11 @@ const VIL_TOWNS = {
     k: 'town_fremen_arrakis_2:0,0', pack: 'Fremen - Sietch', owner: 'a7e1de50-0000-4000-8000-0000f4e3e705', name: 'Fremen',
     steward: [30, -1],
     huts: [
-      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['miner', 'fundamentals/miner1', -7, 0, 17, 14], ['blacksmith', 'craftsmanship/metallurgy/blacksmith1', 52, 0, 13, 12],
-      ['guardtower', 'military/guardtower1', 0, 19, 5, 5], ['guardtower', 'military/guardtower1', 56, 19, 5, 5],
-      ['builder', 'fundamentals/builder1', -7, 31, 11, 12], ['residence', 'fundamentals/residence4', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
-      ['residence', 'fundamentals/residence3', 41, 31, 9, 10], ['cook', 'fundamentals/cook1', 56, 31, 13, 15],
-      ['school', 'education/school1', -8, -24, 11, 14], ['combatacademy', 'military/combatacademy1', 52, -24, 17, 17]
+      ['townhall', 'fundamentals/townhall3', 17, 0, 23, 24], ['miner', 'fundamentals/miner3', -7, 0, 17, 14], ['blacksmith', 'craftsmanship/metallurgy/blacksmith3', 52, 0, 13, 12],
+      ['guardtower', 'military/guardtower3', 0, 19, 5, 5], ['guardtower', 'military/guardtower3', 56, 19, 5, 5],
+      ['builder', 'fundamentals/builder3', -7, 31, 11, 12], ['residence', 'fundamentals/residence4', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['residence', 'fundamentals/residence3', 41, 31, 9, 10], ['cook', 'fundamentals/cook3', 56, 31, 13, 15],
+      ['school', 'education/school3', -8, -24, 11, 14], ['combatacademy', 'military/combatacademy3', 52, -24, 17, 17]
     ],
     streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -25], [7, -24, 8, -4], [50, -24, 51, -4], [29, -24, 31, -23], [29, -5, 31, -4],
       [14, 0, 15, 27], [49, 0, 50, 27], [0, 17, 13, 18], [51, 17, 64, 18]],
@@ -134,10 +134,10 @@ const VIL_TOWNS = {
     k: 'town_smugglers_arrakis_2:0,0', pack: 'Smugglers - Canyon Town', owner: 'a7e1de50-0000-4000-8000-0000504d1e06', name: 'Smugglers',
     steward: [32, 20],
     huts: [
-      ['townhall', 'fundamentals/townhall1', 17, 23, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse1', -8, -8, 19, 21], ['deliveryman', 'craftsmanship/storage/deliveryman1', -8, 23, 9, 8],
-      ['tavern', 'fundamentals/tavern1', -8, -26, 11, 13], ['guardtower', 'military/guardtower1', 6, 23, 5, 5], ['guardtower', 'military/guardtower1', 63, -26, 5, 5],
-      ['builder', 'fundamentals/builder1', 47, -26, 11, 12], ['residence', 'fundamentals/residence4', 47, -9, 9, 9], ['residence', 'fundamentals/residence4', 60, -9, 9, 9],
-      ['residence', 'fundamentals/residence4', 47, 6, 9, 9], ['mechanic', 'craftsmanship/metallurgy/mechanic1', 60, 6, 9, 12], ['cook', 'fundamentals/cook1', 50, 23, 13, 15]
+      ['townhall', 'fundamentals/townhall3', 17, 23, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse3', -8, -8, 19, 21], ['deliveryman', 'craftsmanship/storage/deliveryman3', -8, 23, 9, 8],
+      ['tavern', 'fundamentals/tavern3', -8, -26, 11, 13], ['guardtower', 'military/guardtower3', 6, 23, 5, 5], ['guardtower', 'military/guardtower3', 63, -26, 5, 5],
+      ['builder', 'fundamentals/builder3', 47, -26, 11, 12], ['residence', 'fundamentals/residence4', 47, -9, 9, 9], ['residence', 'fundamentals/residence4', 60, -9, 9, 9],
+      ['residence', 'fundamentals/residence4', 47, 6, 9, 9], ['mechanic', 'craftsmanship/metallurgy/mechanic3', 60, 6, 9, 12], ['cook', 'fundamentals/cook3', 50, 23, 13, 15]
     ],
     streets: [[18, -27, 19, 22], [45, -27, 46, 22], [-8, 21, 72, 22], [-8, -10, 19, -9], [45, -11, 72, -10], [45, 4, 72, 5], [-8, -27, 17, -27], [47, -27, 72, -27]],
     ground: ['minecraft:sandstone', 'minecraft:sand', 'minecraft:packed_mud'],
