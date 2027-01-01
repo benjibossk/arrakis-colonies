@@ -52,6 +52,7 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 | `atreides` | House guard | `at_garde` |
 | `harkonnen` | House guard | `hk_garde` |
 | `corrino` | Sardaukar | `co_garde` |
+| `<house>_recruit`, `_trooper`, `_elite`, `_champion` (Atreides, Harkonnen) | House tiers 1, 2, 4, 5 (see below) | `at_*` / `hk_*`, `tools/paliers_dune.py` |
 | `kaitain` | Imperial court guard (Kaitain) | `co_kaitain`, `tools/sardaukar_tenues.py` |
 | `salusa` | Sardaukar in sealed suit (Salusa Secundus) | `co_salusa`, `tools/sardaukar_tenues.py` |
 | `fremen` | Fedaykin guard | `fr_garde` |
@@ -71,6 +72,9 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 - The bare stillsuit (`dunemm:stillsuit_*`) follows the same path without an NPC: `tools/tenue_distille.py` draws it with the shared engine, `tools/tenues_joueur.py` cuts it. It is the close-fitting suit alone: muted olive-khaki ribbed pads, nose tube, filter mask worn low, hood rolled on the nape, heel pumps. Bare head and no robe keep it apart from `fremen` (sand robe, turban) and `fremen_war` (helmet, pack, pale tubes). `tools/armures_dune.py` writes its four icons over those of dunemm.
 - The late era sets are costumes: leather level, no recipe. A caravan sells each of them once its mission is won (`ERA_OUTFITS` in `dune_factions.js`). The bare-headed ones have a hood (Face Dancer) or a collar (Honored Matre) as head piece.
 - `kaitain` and `salusa` are costumes: leather level, no recipe, not sold. Ivory (`corrino`) stays the Sardaukar combat dress. The Sardaukar guards wear the court dress on Kaitain and the sealed suit on Salusa (`dune_camps.js`, `dune_salusa.js`).
+- **House armour tiers** (`tools/paliers_dune.py`, pilot: Atreides and Harkonnen). Five sets per House, read by the silhouette first: `recruit` (cloth, light straps, bare shoulders), `trooper` (padded jacket, small shoulders), the existing guard outfit = tier 3 (id and look unchanged), `elite` (heavy plate, very wide shoulders, no cape), `champion` (finest of the House, cape, high collar). Same palette as the guard. Guards wear them through the jobs `recruitguard`, `trooperguard`, `eliteguard`, `championguard` of `_regles.json`. Only the tiers are written by `paliers_dune.py <assets/dune_pillards> <assets/minecolonies>`.
+  - Atreides: 1 = exhibited House uniform and soldiers' caps (Part One); 2 = padded combat suit of Christensen's Duncan Idaho concept; 4 = Christensen's Atreides soldier concept and the stills of the armour on the wall; 5 = helmet, collar and hawk banner of the army on Caladan (still, Part One), cape and tabard derived from the House banner.
+  - Harkonnen: 1 = Christensen's hooded variant and the exhibited black suit (attribution not confirmed); 2 = troops in the orange desert (still, Part Two); 4 = Feyd / Rabban type armour (set photo, Part Two), helmet crest from concept art; 5 = armoured Baron concept (Marantz), hard wing cases derived from the "insect carapace" idea of the costume designers.
 - The convict, the spinner and the gardener of Salusa Secundus (`tools/salusa_dune.py`) are characters, not costumes. The books do not describe such clothes: they are our invention.
 - A new wearable set needs an entry in `REFS` and in the `PIECE` pattern of `TenueJoueur.java`.
 
