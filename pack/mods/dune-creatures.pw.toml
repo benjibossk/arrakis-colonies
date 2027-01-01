@@ -1,13 +1,13 @@
 name = "Dune - Creatures"
-filename = "dune-creatures-1.0.4.jar"
+filename = "dune-creatures-1.0.5.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "f9100635dd9f6de8082e594a16c7d8034b925d61"
+hash = "1034cbed8fd0c6fca4ba0d840c5265a3d30f681d"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10735360
+file-id = 10812564
 project-id = 1899755
