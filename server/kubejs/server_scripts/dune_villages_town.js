@@ -85,6 +85,28 @@ const VIL_TOWNS = {
     cloister: [32, -13],
     lamps: [[-4, -4], [10, -4], [18, -4], [46, -4], [54, -4], [68, -4], [-4, 27], [8, 27], [24, 27], [40, 27], [56, 27], [68, 27], [-4, -27], [14, -27], [50, -27], [68, -27]],
     plants: [['flared_needle_2', -8, -22, -2], ['flared_needle_2', 56, -22, -2], ['wind_tree_1', -4, 48, 1], ['wind_tree_1', 14, 48, 1], ['wind_tree_1', 43, 48, 1], ['wind_tree_1', 61, 48, 1]]
+  },
+  // a garrison of the prison world, as strict as Kaitain and without its garden: the two schools of arms on each side of
+  // a review court between two high walls (x = 32). Nobody keeps an inn there, and no water lies open
+  salusa: {
+    k: 'town_corrino_salusa_2:0,0', pack: 'House Corrino - Kaitain', owner: 'a7e1de50-0000-4000-8000-00005a105ae0', name: 'House Corrino', dress: 'corrino',
+    steward: [30, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['blacksmith', 'craftsmanship/metallurgy/blacksmith1', -4, 0, 13, 12],
+      ['miner', 'fundamentals/miner1', 51, 0, 17, 14], ['guardtower', 'military/guardtower1', 2, 19, 5, 6], ['guardtower', 'military/guardtower1', 54, 19, 5, 6],
+      ['cook', 'fundamentals/cook1', -8, 31, 13, 15], ['residence', 'fundamentals/residence4', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['residence', 'fundamentals/residence4', 41, 31, 9, 10], ['builder', 'fundamentals/builder1', 56, 31, 11, 12],
+      ['combatacademy', 'military/combatacademy1', -7, -24, 17, 17], ['archery', 'military/archery1', 51, -24, 18, 17]
+    ],
+    // the sixth is the court; the last two lead to the towers
+    streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -25], [14, -24, 15, -4], [49, -24, 50, -4], [19, -24, 45, -4],
+      [14, 0, 15, 27], [49, 0, 50, 27], [2, 17, 13, 18], [51, 17, 62, 18]],
+    ground: ['minecraft:tuff', 'minecraft:coarse_dirt', 'minecraft:polished_deepslate'],
+    lamp: ['minecraft:polished_deepslate_wall', 'minecraft:lantern'],
+    lamps: [[-6, -4], [6, -4], [58, -4], [70, -4], [-4, 27], [12, 27], [52, 27], [68, 27], [-4, -27], [12, -27], [26, -27], [38, -27], [52, -27], [68, -27]],
+    slabs: [[17, -23, 18, -5, 11], [46, -23, 47, -5, 11]],
+    wall: ['minecraft:polished_deepslate', 'minecraft:deepslate_tiles', 'minecraft:polished_tuff'],   // the slabs: body, foot, band
+    standards: [[20, -20, 12], [20, -14, 12], [20, -8, 12], [44, -20, 4], [44, -14, 4], [44, -8, 4]]   // x, z, side of the cloth (4: west, 12: east)
   }
 }
 // what a hut must hold: brought again once a day, when somebody comes. [thing, how many it should have]
@@ -97,6 +119,8 @@ const TOWN_STOCK = {
   library: [['minecraft:paper', 32], ['minecraft:book', 8]],
   school: [['minecraft:paper', 32]],
   florist: [['minecolonies:compost', 32], ['minecraft:shears', 1]],
+  combatacademy: [['minecraft:stone_sword', 1], ['minecraft:shield', 1]],
+  archery: [['minecraft:bow', 1]],
   smeltery: [['minecraft:raw_iron', 16], ['minecraft:coal', 16]],
   builder: [['minecraft:stone_axe', 1], ['minecraft:stone_pickaxe', 1], ['minecraft:stone_shovel', 1], ['minecraft:stone_hoe', 1]]
 }
@@ -214,7 +238,7 @@ function townColony(s, h, c) {
 }
 function townWhole(s, h) {
   const all = townLoad(s)
-  duneHabiller(townCol(s, h, all[h]), h)   // dune_colonies.js: the clothes and the names of the House
+  duneHabiller(townCol(s, h, all[h]), VIL_TOWNS[h].dress || h)   // dune_colonies.js: the clothes and the names of the House
   delete all[h].half
   townSave(s, all)
 }
@@ -271,9 +295,15 @@ function townGround(law, c) {
   })
   if (law.slabs) law.slabs.forEach(k => {
     const box = (ya, yb, what) => out.push(`fill ${c.x + k[0]} ${c.y + ya} ${c.z + k[1]} ${c.x + k[2]} ${c.y + yb} ${c.z + k[3]} ${what}`)
-    box(1, k[4], 'minecraft:white_concrete')
-    box(1, 1, 'minecraft:smooth_quartz')
-    box(k[4] - 2, k[4] - 2, 'minecraft:gold_block')
+    const wall = law.wall || ['minecraft:white_concrete', 'minecraft:smooth_quartz', 'minecraft:gold_block']
+    box(1, k[4], wall[0])
+    box(1, 1, wall[1])
+    box(k[4] - 2, k[4] - 2, wall[2])
+  })
+  // the colours of the House, on a post
+  if (law.standards) law.standards.forEach(k => {
+    out.push(`setblock ${c.x + k[0]} ${c.y + 1} ${c.z + k[1]} ${law.lamp[0]}`)
+    out.push(`setblock ${c.x + k[0]} ${c.y + 2} ${c.z + k[1]} minecraft:white_banner[rotation=${k[2]}]{patterns:[{pattern:"dune:maison_${law.dress}_toile",color:"white"}]}`)
   })
   if (law.cloister) townCloister(c.x + law.cloister[0], c.y, c.z + law.cloister[1]).forEach(o => out.push(o))
   if (law.plants) law.plants.forEach(q => out.push(`place template dune:scenery/${q[0]} ${c.x + q[1]} ${c.y + q[3]} ${c.z + q[2]}`))

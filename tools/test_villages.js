@@ -850,7 +850,7 @@ function plantSize(name) {
   return [raw.readInt32BE(at), raw.readInt32BE(at + 8)]
 }
 test('the plots of every town: no hut on another, on a street, on a lamp or out of bounds', b => {
-  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime', corrino: 'corrino_kaitain', bene_gesserit: 'bene_gesserit_wallach' }, owners = {}
+  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime', corrino: 'corrino_kaitain', bene_gesserit: 'bene_gesserit_wallach', salusa: 'corrino_kaitain' }, owners = {}
   assert.deepEqual(Object.keys(t.VIL_TOWNS), Object.keys(packs))
   Object.keys(packs).forEach(h => {
     const law = t.VIL_TOWNS[h], boxes = law.huts.map(e => { const q = planSize(packs[h], e[1]); assert(e[4] < q[0] && e[5] < q[1]); return [e[2], e[3], e[2] + q[0] - 1, e[3] + q[1] - 1, e[0]] })
@@ -895,6 +895,20 @@ test('the garden town of Kaitain: born by itself, on one axis, with its bailiff'
   t.tick(1000); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.corrino').length, 1)
   Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); const box = n => col.huts.find(h => h.getSchematicName() == n).box
   assert.strictEqual(col.ppl.length, 14); assert.strictEqual(box('florist')['minecolonies:compost'], 32); assert.strictEqual(box('library')['minecraft:paper'], 32); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_corrino_bailiff')).length, 1)
+})
+test('the garrison of Salusa Secundus: born by itself, a dry court between two walls, the clothes of Corrino', b => {
+  const SAL = 'dune:salusa_secundus', t = boot(b), p = t.player('Ann', { level: t.world(SAL), x: 32, z: 13, house: 'corrino', blockPosition: () => 0 }), law = t.VIL_TOWNS.salusa; t.w.noise = () => 64; t.open(); t.tick(400)
+  const col = Object.values(t.w.cols)[0], v = t.list().find(o => o.k == law.k); assert(col && v, 'no town on Salusa Secundus'); assert.strictEqual(t.w.founded, 1)
+  assert.strictEqual(col.huts.length, 12); assert.strictEqual(col.dressed, 'corrino', 'the clothes of no House'); assert.deepEqual(col.perm.ranks, { [law.owner]: 'owner' }); assert.strictEqual(v.dim, SAL); assert.strictEqual(t.vilHouse(v), 'salusa')
+  assert(t.w.ran.filter(c => / (fill|setblock|forceload|place) /.test(c)).every(c => c.includes('in ' + SAL)), 'the ground of another world')
+  const cmds = t.townGround(law, { x: 0, y: 64, z: 0 }); assert(!cmds.some(c => /water|grass|white_concrete|gold|undefined|NaN/.test(c)), 'a garden in the prison world')
+  // everything of the court has its twin on the other side of the axis; each colour looks at the middle, on its post
+  law.slabs.concat(law.standards.map(k => [k[0], k[1], k[0], k[1], 0])).forEach((q, i, all) => assert(all.some(o => o[0] == 64 - q[2] && o[2] == 64 - q[0] && o[1] == q[1] && o[4] == q[4]), 'off the axis: ' + q))
+  const flags = cmds.filter(c => c.includes('dune:maison_corrino_toile')); assert.strictEqual(flags.length, 6)
+  law.standards.forEach(k => { assert.strictEqual(k[2], k[0] < 32 ? 12 : 4, 'a colour turned to the wall'); assert(cmds.includes(`setblock ${k[0]} 65 ${k[1]} ${law.lamp[0]}`), 'a colour in the air') })
+  t.tick(1000); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.salusa').length, 1)
+  Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); const box = n => col.huts.find(h => h.getSchematicName() == n).box
+  assert.strictEqual(col.ppl.length, 14); assert.strictEqual(box('combatacademy')['minecraft:shield'], 1); assert.strictEqual(box('archery')['minecraft:bow'], 1); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_salusa_warden')).length, 1)
 })
 test('the school town of Wallach IX: born by itself, a round cloister between two needles', b => {
   const WAL = 'dune:wallach_ix', t = boot(b), p = t.player('Ann', { level: t.world(WAL), x: 32, z: 13, house: 'bene_gesserit', blockPosition: () => 0 }), law = t.VIL_TOWNS.bene_gesserit; t.w.noise = () => 64; t.open(); t.tick(400)
@@ -1125,6 +1139,10 @@ const defects = [
   [T, 'band(5.5, 9.5, 5,', 'band(6.5, 9.5, 5,', 'posts which hold nothing'],
   [T, "['flared_needle_2', 56, -22, -2]", "['flared_needle_2', 55, -22, -2]", 'a needle off the axis'],
   [T, "  school: [['minecraft:paper', 32]],\n", '', 'nothing for the school'],
+  [H, "town: 'town_corrino_salusa_2',", '', 'the garrison of Salusa belongs to nobody'],
+  [T, 'VIL_TOWNS[h].dress || h', 'h', 'the garrison wears the clothes of no House'],
+  [T, "[44, -14, 4]", '[44, -14, 12]', 'a colour turned to the wall'],
+  [T, "law.wall || ['minecraft", "['minecraft", 'white walls in the prison world'],
   [H, "town: 'town_corrino_kaitain_2',", '', 'the town of the Emperor belongs to nobody'],
   [T, '[42, -21, 44, -20, 16]', '[41, -21, 43, -20, 16]', 'a gate off the axis'],
   [T, "['topiary_1', 4, 19, 0]", "['topiary_1', 4, 15, 0]", 'a bush in the kitchen'],

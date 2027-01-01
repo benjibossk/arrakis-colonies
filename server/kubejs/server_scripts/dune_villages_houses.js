@@ -52,6 +52,7 @@ const VIL_HOUSES = {
   salusa: {
     npc: 'dune_npc_salusa_warden', hand: 'warden', preset: 'salusa_warden', dim: 'dune:salusa_secundus',
     places: ['colony_salusa_1', 'colony_salusa_2', 'colony_salusa_3'],
+    town: 'town_corrino_salusa_2',   // dune_villages_town.js
     foes: ['atreides', 'fremen', 'smugglers'], eras: [1, 3], words: 'corrino', rep: 'corrino', champ: 'patent_trial', prey: 'brigands', rumours: 3,
     look: { naib: 'dune:corrino/knight', keeper: 'dune:corrino/noble' },
     needs: [['minecraft:iron_ingot', 12], ['create:andesite_alloy', 12], ['minecraft:leather', 8], ['minecraft:arrow', 32], ['create:iron_sheet', 10], ['minecraft:bread', 16]],
