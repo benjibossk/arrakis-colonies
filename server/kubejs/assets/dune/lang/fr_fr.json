@@ -15101,7 +15101,7 @@
   "dune.pot.reward": "Cagnotte : %s solaris à partager",
   "dune.pot.share": "Votre part de la cagnotte : %s solaris (équipe de %s).",
   "dune.pot.away": "Pendant votre absence, l'équipe vous a gardé %s solaris.",
-  "dune.found.brief": "Pour fonder votre propre ville sur Caladan, gagnez-en le droit : aidez ses habitants, puis parlez à l'officier du duc.",
+  "dune.found.brief": "Une ville sur Caladan se mérite : aidez ses gens, puis voyez l'officier.",
   "dune.found.trust": "Confiance de la ville : %s/%s demandes rendues.",
   "dune.found.card_trust": "Officier : on ne confie pas une ville à des inconnus. Rendez service aux gens de Caladan, d'abord aux pêcheurs sur le quai : %s/%s demandes.",
   "dune.found.card_offer": "Officier : la ville dit du bien de vous. La garde a faim, des rumeurs courent, la porte est guettée. Nous aiderez-vous ?",
