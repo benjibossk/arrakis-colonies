@@ -3,7 +3,7 @@
 // The sietches keep their numbers in VIL (dune_villages_engine.js); a House listed here replaces what it names.
 // People and places which are not in the books are ours: docs/LIVING_VILLAGES.md marks them [INV].
 const VIL_HOUSES = {
-  fremen: { npc: 'dune_npc_fremen_naib', hand: 'naib', eras: [1, 3], rep: 'fremen' },
+  fremen: { npc: 'dune_npc_fremen_naib', hand: 'naib', preset: 'fremen_naib', dim: 'dune:arrakis', places: [], town: 'town_fremen_arrakis_2', eras: [1, 3], rep: 'fremen' },
   // the steward of a fishing hamlet: an affair to settle, then the word of the Duke. No fight
   atreides: {
     npc: 'dune_npc_caladan_steward', hand: 'steward', preset: 'caladan_steward', dim: 'dune:caladan', anchor: 'caladan', folk: 'fisher', guard: 'atreides/knight',

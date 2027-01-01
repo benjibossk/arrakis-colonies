@@ -146,6 +146,7 @@ function sandRhythm(p, t) {
   if (wormPending[k]) { if (n > 0) wormHear(p); st.noise = 0; st.warned = false; return }
   if (n > 0) n *= houseTraits(p).noise * difficulty(p.server).noise * (typeof thrNoise == 'function' ? thrNoise(p) : 1) * (houseSkill(p, 'noise') ? 0.75 : 1) * (houseSkill(p, 'noise2') ? 0.75 : 1)
   st.noise = Math.max(0, st.noise + n)
+  if (st.noise >= 12 && immInBase(p)) { st.noise = 0; return }   // no worm comes into a base or a town (callWorm): no false alarm
   if (st.noise >= 12 && !st.warned) { st.warned = true; p.tell(TR('surv.steps_regular').color('yellow')) }
   if (st.noise >= 20) {
     st.noise = 6; st.warned = false
