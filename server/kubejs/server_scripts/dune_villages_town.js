@@ -20,8 +20,29 @@ const VIL_TOWNS = {
       ['lumberjack', 'fundamentals/lumberjack1', 43, -19, 9, 12], ['guardtower', 'military/guardtower1', 56, 0, 5, 5]
     ],
     streets: [[-2, -3, 66, -1], [-2, 28, 66, 30], [-2, -23, 66, -20], [39, -19, 42, -4], [31, 0, 34, 27]],   // x, z to x, z
+    ground: ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:dirt_path'],   // under, plots, streets
+    lamp: ['minecraft:spruce_fence', 'minecraft:lantern'],
     pond: [55, 13, 65, 23],   // for the fisher: 5 by 5 and 2 deep at the least (MineColonies)
     lamps: [[16, -4], [57, -4], [53, 0], [5, 27], [25, 27], [45, 27], [60, 27], [5, -24], [28, -24], [49, -24], [62, -24]]
+  },
+  // the works: a hall, a mine and a furnace under three stacks. No pond: Giedi Prime has no water
+  harkonnen: {
+    k: 'town_harkonnen_giedi_2:0,0', pack: 'House Harkonnen - Giedi Prime', owner: 'a7e1de50-0000-4000-8000-00006ed1ade0', name: 'House Harkonnen',
+    steward: [14, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', -3, 0, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse1', 30, 0, 19, 21],
+      ['cook', 'fundamentals/cook1', 55, 0, 13, 15], ['guardtower', 'military/guardtower1', 59, 19, 5, 5],
+      ['residence', 'fundamentals/residence3', 7, 31, 9, 9], ['residence', 'fundamentals/residence3', 22, 31, 9, 9],
+      ['residence', 'fundamentals/residence3', 37, 31, 9, 9], ['tavern', 'fundamentals/tavern1', 53, 31, 11, 13],
+      ['builder', 'fundamentals/builder1', 0, -20, 11, 14], ['miner', 'fundamentals/miner1', 17, -20, 17, 14],
+      ['smeltery', 'craftsmanship/metallurgy/smeltery1', 40, -20, 11, 12], ['deliveryman', 'craftsmanship/storage/deliveryman1', 57, -20, 9, 8],
+      ['guardtower', 'military/guardtower1', -5, 31, 5, 5]
+    ],
+    streets: [[-6, -3, 70, -1], [-6, 28, 70, 30], [-6, -24, 70, -21], [28, 0, 28, 27], [54, 0, 54, 27], [55, 18, 67, 18], [15, -20, 15, -4], [38, -20, 38, -4], [55, -20, 56, -4]],
+    ground: ['minecraft:blackstone', 'minecraft:gray_concrete_powder', 'minecraft:polished_deepslate'],
+    lamp: ['minecraft:polished_blackstone_wall', 'minecraft:soul_lantern'],
+    lamps: [[-5, -4], [16, -4], [39, -4], [54, -4], [29, 13], [53, 13], [5, 27], [20, 27], [45, 27], [70, 27], [5, -25], [22, -25], [39, -25], [56, -25], [69, -25]],
+    stacks: [[58, -8, 14], [63, -8, 19], [68, -8, 12]]   // chimneys, 3 by 3: corner x, z, height
   }
 }
 // what a hut must hold: brought again once a day, when somebody comes. [thing, how many it should have]
@@ -30,6 +51,8 @@ const TOWN_STOCK = {
   lumberjack: [['minecraft:stone_axe', 2], ['minecraft:stone_hoe', 2], ['minecraft:oak_sapling', 16]],
   cook: [['minecraft:bread', 32], ['minecraft:cooked_cod', 32], ['minecraft:coal', 16]],
   guardtower: [['minecraft:stone_sword', 1], ['minecraft:leather_helmet', 1], ['minecraft:leather_chestplate', 1], ['minecraft:leather_leggings', 1], ['minecraft:leather_boots', 1]],
+  miner: [['minecraft:stone_pickaxe', 2], ['minecraft:stone_shovel', 1], ['minecraft:ladder', 16], ['minecraft:cobblestone', 32], ['minecraft:torch', 16], ['minecraft:oak_planks', 32], ['minecraft:oak_fence', 16]],
+  smeltery: [['minecraft:raw_iron', 16], ['minecraft:coal', 16]],
   builder: [['minecraft:stone_axe', 1], ['minecraft:stone_pickaxe', 1], ['minecraft:stone_shovel', 1], ['minecraft:stone_hoe', 1]]
 }
 
@@ -149,20 +172,28 @@ function townColony(s, h, c) {
 
 // ---------- the founding ----------
 const townForce = (s, h, t, word) => s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run forceload ${word} ${t.x + TOWN.x[0]} ${t.z + TOWN.z[0]} ${t.x + TOWN.x[1]} ${t.z + TOWN.z[1]}`)
-// the commands which make the ground: earth under the holes, a lawn, the air above, streets and lamps
+// the commands which make the ground: earth under the holes, the plots, the air above, streets, lamps and stacks
 function townGround(law, c) {
   const out = [], x0 = c.x + TOWN.x[0], x1 = c.x + TOWN.x[1], z0 = c.z + TOWN.z[0], z1 = c.z + TOWN.z[1]
   const fill = (ya, yb, what) => out.push(`fill ${x0} ${ya} ${z0} ${x1} ${yb} ${z1} ${what}`)
   for (let y = TOWN.up; y > 0; y -= 4) fill(c.y + y - 3, c.y + y, 'minecraft:air')
   fill(c.y - 12, c.y - 9, 'minecraft:stone replace #minecraft:replaceable')
   fill(c.y - 8, c.y - 5, 'minecraft:stone replace #minecraft:replaceable')
-  fill(c.y - 4, c.y - 1, 'minecraft:dirt')
-  fill(c.y, c.y, 'minecraft:grass_block')
-  law.streets.forEach(r => out.push(`fill ${c.x + r[0]} ${c.y} ${c.z + r[1]} ${c.x + r[2]} ${c.y} ${c.z + r[3]} minecraft:dirt_path`))
-  out.push(`fill ${c.x + law.pond[0]} ${c.y - 2} ${c.z + law.pond[1]} ${c.x + law.pond[2]} ${c.y} ${c.z + law.pond[3]} minecraft:water`)
+  fill(c.y - 4, c.y - 1, law.ground[0])
+  fill(c.y, c.y, law.ground[1])
+  law.streets.forEach(r => out.push(`fill ${c.x + r[0]} ${c.y} ${c.z + r[1]} ${c.x + r[2]} ${c.y} ${c.z + r[3]} ${law.ground[2]}`))
+  if (law.pond) out.push(`fill ${c.x + law.pond[0]} ${c.y - 2} ${c.z + law.pond[1]} ${c.x + law.pond[2]} ${c.y} ${c.z + law.pond[3]} minecraft:water`)
   law.lamps.forEach(l => {
-    out.push(`setblock ${c.x + l[0]} ${c.y + 1} ${c.z + l[1]} minecraft:spruce_fence`)
-    out.push(`setblock ${c.x + l[0]} ${c.y + 2} ${c.z + l[1]} minecraft:lantern`)
+    out.push(`setblock ${c.x + l[0]} ${c.y + 1} ${c.z + l[1]} ${law.lamp[0]}`)
+    out.push(`setblock ${c.x + l[0]} ${c.y + 2} ${c.z + l[1]} ${law.lamp[1]}`)
+  })
+  // hay under the fire: its smoke goes up high enough to be seen from far
+  if (law.stacks) law.stacks.forEach(k => {
+    const x = c.x + k[0], z = c.z + k[1], top = c.y + k[2]
+    out.push(`fill ${x} ${c.y + 1} ${z} ${x + 2} ${top} ${z + 2} minecraft:polished_deepslate`)
+    out.push(`fill ${x} ${top - 2} ${z} ${x + 2} ${top - 2} ${z + 2} minecraft:black_concrete`)
+    out.push(`setblock ${x + 1} ${top} ${z + 1} minecraft:hay_block`)
+    out.push(`setblock ${x + 1} ${top + 1} ${z + 1} minecraft:campfire[lit=true,signal_fire=true]`)
   })
   return out
 }
@@ -342,9 +373,11 @@ const tskTold = {}
 function townHeard(s, h, t, p, near) {
   const id = String(p.uuid)
   if (near) { if (!p.persistentData.getBoolean('dune_town_' + h)) p.persistentData.putBoolean('dune_town_' + h, true); return }
-  if (tskTold[id] || p.persistentData.getBoolean('dune_town_' + h) || t.hold) return
-  tskTold[id] = 1
-  p.tell(opsWhere(p, { dim: VIL_HOUSES[h].dim, x: t.x + 32, y: t.y, z: t.z + 13 }, 'vil.town.heard'))   // dune_ops.js
+  if (tskTold[h + id] || p.persistentData.getBoolean('dune_town_' + h) || t.hold) return
+  const v = vilGet(vilLoad(s), VIL_TOWNS[h].k)   // its name depends on the villages found before it
+  if (!v) return
+  tskTold[h + id] = 1
+  p.tell(opsWhere(p, { dim: VIL_HOUSES[h].dim, x: t.x + 32, y: t.y, z: t.z + 13 }, 'vil.town.heard.' + h, vilSietch(v)))   // dune_ops.js
 }
 // a founding that broke in the middle leaves no colony behind
 function townUndo(s, h) {

@@ -1,6 +1,6 @@
 // Living villages: the rules (dune_villages_engine.js) and the game side (dune_villages.js) on a small false server,
 // with the real duels (dune_duel.js) and the real words of the naib (dune_sietch.js). Ends with injected defects.
-const assert = require('assert'), fs = require('fs'), vm = require('vm'), path = require('path')
+const assert = require('assert'), fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib')
 const DIR = path.join(__dirname, '../server/kubejs/server_scripts')
 const LANGS = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r/g, '')
@@ -125,7 +125,7 @@ function boot(change) {
   }
   const ctx = vm.createContext({
     Java: { loadClass: n => mc[n] || assert.fail('no class ' + n) }, BlockPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, duneHabiller: (c, h) => { c.dressed = h },
-    DEEP_TICKET: 'deep', $DeepChunk: function (x, z) { this.x = x; this.z = z }, $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z) => !w.lived(x, z), playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key) => { w.where = at; return new Comp('dune.' + key, ['1', '2']) },
+    DEEP_TICKET: 'deep', $DeepChunk: function (x, z) { this.x = x; this.z = z }, $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z) => !w.lived(x, z), playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key, name) => { w.where = at; w.named = name; return new Comp('dune.' + key, ['1', '2']) },
     console: { log() {}, info: m => w.info.push(m), warn: m => { throw Error(m) }, error: m => { throw Error(m) } },
     Text: { translate: (k, a) => new Comp(k, a), of: t => new Comp(null, null, String(t)) },
     Item: { of: (id, n) => ({ id, count: n || 1, getDescriptionId: () => 'item.' + id.replace(':', '.') }) },
@@ -732,8 +732,8 @@ test('a search cut short leaves no chunk forced, and goes on', b => {
   t.w.broken = null; t.tick(200); assert.strictEqual(cols(t).length, 1, 'one failure stops the search')
 })
 test('the town is spoken of once in a session, until it is seen', b => {
-  const t = wild(b), told = p => p.said.filter(m => m.key == 'dune.vil.town.heard').length
-  t.tick(1000); assert.strictEqual(told(t.p), 1); assert(Math.hypot(t.w.where.x - t.v().x, t.w.where.z - t.v().z) < 40, 'the way to somewhere else'); assert.strictEqual(t.w.where.dim, SEA)
+  const t = wild(b), told = p => p.said.filter(m => m.key == 'dune.vil.town.heard.atreides').length
+  t.tick(1000); assert.strictEqual(told(t.p), 1); assert(Math.hypot(t.w.where.x - t.v().x, t.w.where.z - t.v().z) < 40, 'the way to somewhere else'); assert.strictEqual(t.w.where.dim, SEA); assert.strictEqual(t.w.named, t.vilSietch(t.v()), 'the town under another name')
   const q = t.player('Bob', { level: t.world(OPS) }); t.tick(400); assert.strictEqual(told(q), 0, 'told on another world')
   // seen, and a new session
   const at = t.v(); Object.assign(t.p, { x: at.x, z: at.z }); t.tick(400); Object.assign(t.p, { x: 5000, z: 5000 }); t.p.uuid = 'u-again'; t.p.said.length = 0; t.tick(400); assert.strictEqual(told(t.p), 0, 'told to who knows it')
@@ -799,6 +799,42 @@ test('the ground of the town: inside its bounds, small enough for one command', 
   law.streets.forEach(r => assert(r[2] < w[0] || r[0] > w[3] || r[3] < w[2] || r[1] > w[5], 'a street in the pond'))
   law.huts.forEach(h => assert(Object.keys(t.TOWN_STOCK).concat('townhall', 'residence', 'tavern').includes(h[0]) && h[1].split('/').pop().startsWith(h[0]), h[0]))
 })
+// the size of a plan, read from its file
+function planSize(pack, plan) {
+  const root = path.join(__dirname, '..', 'mods-src', 'dune-pillards', 'src', 'main', 'resources', 'blueprints', 'dune_pillards'), raw = zlib.gunzipSync(fs.readFileSync(path.join(root, pack, plan + '.blueprint')))
+  const num = k => raw.readInt16BE(raw.indexOf(k, 0, 'latin1') + k.length)
+  return [num('size_x'), num('size_z')]
+}
+test('the plots of every town: no hut on another, on a street, on a lamp or out of bounds', b => {
+  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime' }, owners = {}
+  assert.deepEqual(Object.keys(t.VIL_TOWNS), Object.keys(packs))
+  Object.keys(packs).forEach(h => {
+    const law = t.VIL_TOWNS[h], boxes = law.huts.map(e => { const q = planSize(packs[h], e[1]); assert(e[4] < q[0] && e[5] < q[1]); return [e[2], e[3], e[2] + q[0] - 1, e[3] + q[1] - 1, e[0]] })
+    const hit = (p, q) => p[0] <= q[2] && q[0] <= p[2] && p[1] <= q[3] && q[1] <= p[3], lamps = law.lamps.map(l => [l[0], l[1], l[0], l[1], 'lamp']), stacks = (law.stacks || []).map(k => [k[0], k[1], k[0] + 2, k[1] + 2, 'stack'])
+    const all = boxes.concat(lamps, stacks, law.pond ? [law.pond] : [])
+    all.forEach((p, i) => {
+      assert(p[0] >= t.TOWN.x[0] && p[2] <= t.TOWN.x[1] && p[1] >= t.TOWN.z[0] && p[3] <= t.TOWN.z[1], h + ': out of bounds: ' + p)
+      all.slice(i + 1).forEach(q => assert(!hit(p, q), h + ': ' + p + ' on ' + q)); law.streets.forEach(q => assert(!hit(p, q), h + ': ' + p + ' on the street ' + q))
+    })
+    assert(!boxes.concat(lamps).some(p => hit(p, [law.steward[0], law.steward[1], law.steward[0], law.steward[1]])), h + ': the steward in a wall')
+    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mods-src', 'dune-pillards', 'src', 'main', 'resources', 'blueprints', 'dune_pillards', packs[h], 'pack.json'), 'utf8')).name, law.pack)
+    assert(law.k.startsWith(t.VIL_HOUSES[h].town + ':')); assert(!owners[law.owner], 'two Houses, one owner'); owners[law.owner] = 1
+    const beds = { residence: 3, tavern: 4, guardtower: 1 }, room = law.huts.reduce((n, e) => n + (beds[e[0]] || 0), 0); assert(room >= t.TOWN.people - 3, h + ': no beds: ' + room)
+  })
+})
+test('the works of Giedi Prime: born by itself, its own ground, its own overseer', b => {
+  const t = boot(b), p = t.player('Ann', { level: t.world(SOOT), x: 32, z: 13, house: 'harkonnen', blockPosition: () => 0 }), law = t.VIL_TOWNS.harkonnen; t.w.noise = () => 64; t.open(); t.tick(400)
+  const col = Object.values(t.w.cols)[0], v = t.list().find(o => o.k == law.k); assert(col && v, 'no town on Giedi Prime'); assert.strictEqual(t.w.founded, 1)
+  assert.strictEqual(col.huts.length, 13); assert.strictEqual(col.dressed, 'harkonnen'); assert.deepEqual(col.perm.ranks, { [law.owner]: 'owner' }); assert.strictEqual(v.dim, SOOT); assert.strictEqual(t.vilHouse(v), 'harkonnen'); assert.strictEqual(t.vilSize(v), 2)
+  assert(t.w.ran.filter(c => / (fill|setblock|forceload) /.test(c)).every(c => c.includes('in ' + SOOT)), 'the ground of another world'); assert.deepEqual(t.w.notes, ['town|founded|harkonnen'])
+  const cmds = t.townGround(law, { x: 0, y: 64, z: 0 }); assert(!cmds.some(c => /water|grass|dirt|undefined/.test(c)), 'a garden on Giedi Prime')
+  assert.strictEqual(cmds.filter(c => c.includes('signal_fire=true')).length, 3); law.stacks.forEach(k => assert(cmds.includes(`setblock ${k[0] + 1} ${65 + k[2]} ${k[1] + 1} minecraft:campfire[lit=true,signal_fire=true]`), 'a fire beside its stack'))
+  t.tick(1000); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.harkonnen').length, 1); assert.strictEqual(t.w.named, t.vilSietch(v))
+  // and who knows both worlds hears of both towns
+  p.level = t.world(SEA); t.tick(1400); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.atreides').length, 1, 'the second town is never spoken of')
+  p.level = t.world(SOOT); Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); const tools = n => col.huts.find(h => h.getSchematicName() == n).box
+  assert.strictEqual(col.ppl.length, 14); assert.strictEqual(tools('miner')['minecraft:stone_pickaxe'], 2); assert.strictEqual(tools('smeltery')['minecraft:raw_iron'], 16); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_giedi_overseer')).length, 1)
+})
 // ---------- the colony villages of the other peoples (dune_villages_others.js) ----------
 // a village which is already a colony: its place in the register and its chief, in its own world
 function hold(b, house, dim, tag, over) {
@@ -863,10 +899,10 @@ function checkTexts() {
   ;['steward', 'duke', 'orders', 'gurney'].forEach(k => add('atreides.' + k))
   Object.keys(t.VIL_HOUSES).forEach(h => (t.VIL_HOUSES[h].own || []).forEach(k => add((t.VIL_HOUSES[h].words || h) + '.' + k)))
   vm.runInNewContext(/^const VIL_COMMON = .*$/m.exec(read('dune_villages_houses.js'))[0].replace('const VIL_COMMON =', '')).forEach(k => add('v.' + k))
-  ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k))
+  ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k)); ['atreides', 'harkonnen'].forEach(k => add('town.heard.' + k))
   t.peoples.forEach(h => add('folk.' + h))
   ;['corrino.bailiff', 'smugglers.captain', 'bene_gesserit.proctor'].forEach(add)   // the presets of their chiefs
-  ;['vil_on', 'vil_towns', 'vil_town_seek', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k))
+  ;['vil_on', 'vil_towns', 'vil_town_seek', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k)); seen.delete('dune.vil.town.heard.')
   assert.deepEqual([keys.filter(k => !seen.has(k)), [...seen].filter(k => !keys.includes(k))], [[], []], 'texts nobody says, words without text')
   const files = fs.readdirSync(LANGS).filter(f => f.endsWith('.json'))
   assert.strictEqual(files.length, 11)
@@ -982,8 +1018,15 @@ const defects = [
   [T, "if (one.n >= TSK.tries)", 'if (false)', 'a search for ever'],
   [T, "if (!townLoad(s)[h]) townForce(s, h, all[h].at, 'remove')", '', 'chunks forced after a restart'],
   [T, "    delete all[h].at\n", '', 'a search stuck after a restart'],
-  [T, "tskTold[id] = 1", '', 'the town is spoken of all the time'],
-  [T, "if (tskTold[id] || p.persistentData.getBoolean('dune_town_' + h)", 'if (tskTold[id]', 'the town is spoken of to who knows it'],
+  [T, "tskTold[h + id] = 1", '', 'the town is spoken of all the time'],
+  [T, "  tskTold[h + id] = 1", '  Object.keys(VIL_TOWNS).forEach(o => { tskTold[o + id] = 1 })', 'the second town is never spoken of'],
+  [T, ", vilSietch(v)))   // dune_ops.js", ", 'Orsa'))", 'the town under another name'],
+  [T, "'fundamentals/miner1', 17,", "'fundamentals/miner1', 13,", 'a hut on a street'],
+  [T, '[63, -8, 19]', '[60, -8, 19]', 'a stack in another'],
+  [T, '${top + 1} ${z + 1} minecraft:campfire', '${top + 2} ${z + 1} minecraft:campfire', 'a fire in the air'],
+  [T, "'minecraft:blackstone', 'minecraft:gray_concrete_powder'", "'minecraft:blackstone', 'minecraft:grass_block'", 'a lawn on Giedi Prime'],
+  [H, "town: 'town_harkonnen_giedi_2',", '', 'the town of the Harkonnens belongs to nobody'],
+  [T, "if (tskTold[h + id] || p.persistentData.getBoolean('dune_town_' + h)", 'if (tskTold[h + id]', 'the town is spoken of to who knows it'],
   [T, 'up: 48', 'up: 24', 'the tops of the trees stay in the air'],
   [T, "playNote(s, 'town|founded|' + h)", '', 'the log does not know the town'],
   [T, 'if (VIL_TOWNS[h]) townRelease(s, h)', '', 'chunks forced after a stop'],

@@ -21,6 +21,7 @@ const VIL_HOUSES = {
   // the overseer of a works on Giedi Prime: a quota, a false ledger, then the knife. Asleep once the House has fallen
   harkonnen: {
     npc: 'dune_npc_giedi_overseer', hand: 'overseer', preset: 'giedi_overseer', dim: 'dune:giedi_prime', folk: 'worker', guard: 'harkonnen/knight',
+    town: 'town_harkonnen_giedi_2',   // dune_villages_town.js
     places: ['giedi_factory', 'seat_harkonnen_giedi_prime_1', 'seat_harkonnen_giedi_prime_2', 'seat_harkonnen_giedi_prime_3', 'colony_harkonnen_1', 'colony_harkonnen_2', 'colony_harkonnen_3'],
     spots: { giedi_factory: [31, 1, 35] },   // where the structure has no marker: a clear floor of the template, inside the gate
     officer: 'dune_npc_harkonnen_officer', foes: ['atreides', 'fremen'], eras: [1, 1], sleeps: true, rep: 'harkonnen', rumours: 4, champ: 'overseer_champ',
