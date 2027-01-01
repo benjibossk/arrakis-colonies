@@ -63,6 +63,16 @@
    "type": "patchouli:text",
    "anchor": "giedi",
    "text": "$(l)Giedi Prime refaite$()$(br2)Sur Giedi Prime, en terrain plat et libre, votre conseiller fait étudier l'un des $(l)5$() quartiers. Lisez le pupitre et le feu, puis nommez trois poteaux.$(br2)Battez les gardes, arrêtez la machine, cassez son cuivre, ôtez le pétrole, plantez, versez l'eau. Des étincelles montrent le reste.$(br2)Logez un ou deux groupes. Chaque quartier paie $(l)150$() solari une fois, puis sa forêt pousse."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "kits",
+   "text": "$(l)Les kits de véhicule$()$(br2)Faites un clic droit sur une moto ou un buggy avec un kit : il se voit sur la machine. Accroupi, la clé de Create retire le dernier posé.$(br2)Sacoches : $(l)9$() cases de plus. Réservoir : un tiers de carburant en plus. Blindage, buggy seul : $(l)55$() points de vie. Moteur, moto seule : plus de vitesse.$(br2)Blindage et moteur consomment plus, et le ver les entend mieux."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "fuels",
+   "text": "$(l)Deux carburants$()$(br2)$(l)L'huile de graines$() est le carburant des premières heures. Pressez des graines avec Create, puis un bec verseur remplit un bidon vide. Elle nourrit la moto, le buggy, la voiture de sol et la navette.$(br2)$(l)Le carburant à l'épice$() va dans tous les moteurs et dure plus. Les ornithoptères refusent l'huile, les autres vaisseaux n'acceptent que lui.$(br2)Clic droit sur le véhicule, ou sur la barre du vaisseau."
   }
  ]
 }
