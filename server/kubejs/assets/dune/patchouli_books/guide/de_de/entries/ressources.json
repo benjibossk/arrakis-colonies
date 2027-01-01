@@ -72,7 +72,7 @@
   {
    "type": "patchouli:text",
    "anchor": "fuels",
-   "text": "$(l)Zwei Treibstoffe$()$(br2)$(l)Samenöl$() ist der Treibstoff der ersten Stunden. Presse Samen mit Create, dann füllt ein Ausguss den leeren Kanister. Für Sandbike, Buggy, Bodenwagen und Fähre.$(br2)$(l)Spice-Treibstoff$() passt in jeden Motor und hält länger. Ornithopter nehmen kein Samenöl, die anderen Schiffe nur Spice-Treibstoff.$(br2)Rechtsklick auf das Fahrzeug oder auf das Steuer des Schiffs."
+   "text": "$(l)Zwei Treibstoffe$()$(br2)$(l)Samenöl$() ist der Treibstoff der ersten Stunden. Presse Samen mit Create, dann füllt ein Ausguss den leeren Kanister.$(br2)$(l)Spice-Treibstoff$() passt in jeden Motor und hält länger. Außer der Fähre nehmen Schiffe und Ornithopter nur diesen.$(br2)Rechtsklick auf das Fahrzeug oder auf das Steuer des Schiffs."
   }
  ]
 }
