@@ -20,6 +20,8 @@ function hskCategory(h) {
   return c.isPresent() ? c.get() : null
 }
 
+const hskTelling = {}
+
 // Opens the tree of the player's House, closes the others, and brings the points up to date
 function houseSkills(p) {
   const mine = getFaction(p)
@@ -36,5 +38,12 @@ function houseSkills(p) {
   const n = hskEarned(p, mine), had = c.getExtraPoints(p)
   if (n == had) return
   c.setExtraPoints(p, n)
-  if (n > had) p.server.runCommandSilent(`tellraw ${p.username} {"translate":"dune.hskill.point","color":"gold","with":[{"keybind":"key.puffish_skills.open"}]}`)
+  const s = p.server, name = String(p.username)
+  if (n < had || hskTelling[name]) return
+  // one deed can pay several steps at once: one line for them all
+  hskTelling[name] = true
+  s.scheduleInTicks(40, () => {
+    delete hskTelling[name]
+    s.runCommandSilent(`tellraw ${name} {"translate":"dune.hskill.point","color":"gold","with":[{"keybind":"key.puffish_skills.open"}]}`)
+  })
 }

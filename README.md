@@ -119,7 +119,7 @@ The pack is assembled from general mods. What does not belong to the setting is 
 - Generic dimensions, portals, vanilla villages and dungeons, vanilla raids, wandering traders, phantoms and off-theme mobs are blocked. Blocked resources have a spice-based recipe.
 - Ad Astra rockets only reach the Dune worlds. Cataclysm only serves the ancient desert quest.
 - Waystones, Balm, Create Diesel Generators and Stylecolonies are removed.
-- Still open: our own jars must be published or approved on CurseForge. Release files are built by `tools/build_release.py`.
+- The pack is published on CurseForge. Release files are built by `tools/build_release.py`.
 
 ## What is in this repository
 
@@ -133,11 +133,11 @@ It contains no Minecraft files, no third-party mod jars, no film or game images 
 
 ## Installing
 
-The pack is in early beta. Until the first release is approved on CurseForge, you can only build it yourself (see below). Full steps: [docs/INSTALL.md](docs/INSTALL.md).
+The pack is in early beta and free on [CurseForge](https://www.curseforge.com/minecraft/modpacks/arrakis-colonies). This repository is ahead of the published release. Full steps: [docs/INSTALL.md](docs/INSTALL.md).
 
 ### Players
 
-1. In the CurseForge App, search for **Arrakis Colonies** and install it (available once the project is approved).
+1. In the CurseForge App, search for **Arrakis Colonies** and install it.
 2. Set the memory for the pack to about 8192 MB.
 3. Press Play and create a new world: you arrive on Arrakis with a guide book.
 

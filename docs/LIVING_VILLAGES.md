@@ -228,6 +228,7 @@ No duty done, no share that day. That is the whole punishment. The share is smal
 | `dune_villages_harkonnen.js` | the ledger, the knife, the word to the Baron |
 | `dune_villages_colonies.js` | villages of the world which become colonies |
 | `dune_villages_roads.js` | the roads between them |
+| `dune_villages_escort.js` | the caravan of the day: a walk on a road with three loaded animals, one or two ambushes, and pay by what is left of the load (`tools/test_village_escort.js`) |
 | `dune_villages_others.js` | the patent, the shares, the lesson of the Sisters |
 | `dune_villages_town.js` | the real MineColonies towns: one of House Atreides on Caladan, one of House Harkonnen on Giedi Prime, one of House Corrino on Kaitain, one of the Bene Gesserit on Wallach IX, one garrison of House Corrino on Salusa Secundus, one great sietch of the Fremen and one port of the smugglers on Arrakis |
 | `dune_rally_engine.js`, `dune_rally.js` | the great rally: the role of each village (section 10) |

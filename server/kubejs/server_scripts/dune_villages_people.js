@@ -39,6 +39,13 @@ function vilPlaceAt(level, x, y, z, house) {
   return { spot: spot, k: kind + ':' + Number(c.x) + ',' + Number(c.z), r: Math.ceil(wide / 2) + 16,
     x: Math.floor((Number(b.minX()) + Number(b.maxX())) / 2), z: Math.floor((Number(b.minZ()) + Number(b.maxZ())) / 2) }
 }
+// A chief whose chunk loaded very late came back beside the one put in their place: the closest to the post stays
+function vilTwins(list, v, k) {
+  if (list.length < 2) return
+  const far = en => Math.hypot(en.x - v.x, en.z - v.z)
+  list.sort((a, b) => far(a) - far(b)).slice(1).forEach(en => en.discard())
+  console.info(`[dune] village ${k}: ${list.length - 1} second chief taken away`)
+}
 // Two looks in a row must miss the person: the entities of a chunk may come later than its blocks
 function vilSettle(s, p, house) {
   const law = VIL_HOUSES[house], at = vilPlaceAt(p.level, p.x, p.y, p.z, house)

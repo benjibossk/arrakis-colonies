@@ -63,6 +63,8 @@ function sgePutGround(s, g) {
   frontKeep(s, 'dune_siege_ground', { base: g.base, low: g.low.map(y => String(y - g.base)).join(''), plants: g.plants, tall: g.tall })
 }
 const sgePast = s => frontJson(s, 'dune_siege_past', {})
+// the men who would come if the holder called the assault now, alone
+const sgeExpected = (s, st) => sgeMen(sgeCount(frontScale(1).waves, FRONT_DIFFICULTY[difficultyName(s)]), sgePast(s)[st.owner], st.posts.length)
 const sgeOpen = s => s.persistentData.getBoolean('dune_siege_on') == true
 const sgeMid = st => ({ dim: FRONT_DIM, x: st.x + SGE_HEART, z: st.z + SGE_HEART })
 const sgeNo = (p, key, a, b) => { p.tell(TR('sge.no.' + key, a === undefined ? '' : a, b === undefined ? '' : b).color('red')); return false }
@@ -246,7 +248,10 @@ function sgeRent(s, p) {
   if (off == 'place' || off == 'road') return sgeNoGround(s, p, off, x, z)
   if (off) return sgeNo(p, off, SGE_KEEP_OFF)
   const g = sgeSurvey(s, x, z)
-  if (g.no) return sgeNoGround(s, p, g.no, x, z)
+  if (g.no) {
+    console.info(`SIEGE plot refused at ${x} ${z}: ${g.no} ${g.of || ''}`)
+    return sgeNoGround(s, p, g.no, x, z)
+  }
   const sides = sgeSidesOf(g.low)
   if (!sides.length) return sgeNoGround(s, p, 'steep', x, z)
   dvTake(p, 'dune:solari', SGE_LEASE)
@@ -341,6 +346,7 @@ function sgePost(s, p) {
   st.posts.push(at)
   sgePut(s)
   p.tell(TR('sge.post', st.posts.length, SGE_POSTS).color('green'))
+  if (!st.bait) p.tell(TR('sge.match', sgeExpected(s, st)).color('gray'))
   return true
 }
 function sgeUnpost(s, p) {
@@ -386,7 +392,7 @@ function sgeStart(s, st) {
   if (!sgeStand(m, sgeAt(SGE_HEART, SGE_HEART), sgeHeartOf(low).y)) return 'shut'
   if (st.posts.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'badpost'
   if (sgeHas(st.doctrine, 'blockade') && st.stores.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'store'
-  let near = sgeClose(s, st, SGE_AT_HAND), all = sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]), n = sgeMen(all, sgePast(s)[st.owner])
+  let near = sgeClose(s, st, SGE_AT_HAND), all = sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]), n = sgeMen(all, sgePast(s)[st.owner], st.posts.length)
   if (st.bait) n = prvMen(st.bait.size, sgeHost(all)) // dune_siege_stake_engine.js: the stake sets the number, not the first sieges
   if (opsRoom(s, FRONT_DIM, n + st.posts.length) < n + st.posts.length) return 'room'
   sgeForce(s, st, true)

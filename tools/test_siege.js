@@ -53,6 +53,9 @@ const KEYS = (() => {
   // the first assault is lighter, the fifth and the last ones come in full; never above the ceiling
   assert.deepStrictEqual(Array.from([0, 1, 4, 6].map(k => E.sgeMen(15, Object.fromEntries(Array.from(E.SGE_DOCTRINES).slice(0, k).map(d => ['held_' + d, 1]))))), [14, 17, 24, 24])
   assert.strictEqual(E.sgeMen(4, undefined), 6)
+  // the enemy counts the guards, up to the ceiling; few guards never make an assault lighter
+  assert.deepStrictEqual([0, 4, 8, 10, 12].map(g => E.sgeMen(10, undefined, g)), [11, 11, 14, 18, 22])
+  assert.strictEqual(E.sgeMen(10, undefined, 40), E.SGE_FOES)
   for (const w of [1, 1.5, 2, 4, 9]) for (const d of [0.75, 1, 1.25]) assert(E.sgeCount(w, d) <= 24)
   const at = (x, y, z) => ({ x, y, z })
   same([E.sgeRefuse('build', at(20, 64, 20), 64, 0), E.sgeRefuse('assault', at(20, 64, 20), 64, 0), E.sgeRefuse('build', at(5, 64, 20), 64, 0), E.sgeRefuse('build', at(28, 64, 28), 64, 0),
@@ -87,6 +90,19 @@ if (!only) {
   // the answer to one is not the answer to the other
   assert(won['winding mass'] < SEEDS / 2 && won['winding sappers'] > SEEDS / 2, JSON.stringify(won))
   console.log('taken out of ' + SEEDS + ' (model, 10 men):', JSON.stringify(won))
+  // guards on bare ground do not hold the first assault by themselves, whatever their number.
+  // The model is harsher than the game: twelve guards on bare ground lose to 19 men here, while on a real server twelve guards, with or without walls, held six times of six.
+  // SGE_MATCH comes from the server, so what walls are worth is read at 19 men, where the model still tells the two apart.
+  const WALLS_AT = 19
+  const bare = (design, side) => ({ cells: [], posts: E.sgeDesign(design, side).posts.map(p => [p[0], p[1], 0]) }), alone = {}
+  const fell = (walls, n, posts) => Array.from({ length: 12 }, (_, i) => play(E, flat, { doctrine: 'mass', side: i % 4, n: n, seed: i + 1, posts: posts, design: walls ? 'winding' : bare('winding', i % 4) })).filter(r => r.end == 'taken').length
+  for (const posts of [8, 10, 12]) {
+    alone[posts] = [fell(false, E.sgeMen(10, undefined, posts), posts)]
+    assert(alone[posts][0] >= 8, posts + ' guards hold without a wall: ' + alone[posts][0])
+  }
+  const walls = [fell(false, WALLS_AT, 12), fell(true, WALLS_AT, 12)]
+  assert(walls[1] <= 5 && walls[0] >= walls[1] + 4, 'walls are of no use: ' + walls)
+  console.log('first assault, nobody helps, taken out of 12 on bare ground:', JSON.stringify(alone), 'twelve guards against ' + WALLS_AT + ' [bare, winding]:', JSON.stringify(walls))
 }
 
 // ---------- the game ----------

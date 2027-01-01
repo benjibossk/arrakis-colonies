@@ -266,7 +266,7 @@ def check_extraction(client, server, mods):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
         game, host = folder / "client" / "overrides", folder / "server"
-        for name in ("Install.java", "README.txt", "eula.txt", "mods.txt", "server.properties", "start.bat",
+        for name in ("Install.java", "Backup.java", "README.txt", "eula.txt", "mods.txt", "server.properties", "start.bat",
                      "start.sh", "user_jvm_args.txt"):
             if not (host / name).is_file():
                 bad(f"server pack: {name} is missing")
@@ -294,12 +294,13 @@ def check_extraction(client, server, mods):
             notes.append("the client pack has no music (build_release.py --music)")
         javac = shutil.which("javac", path=os.path.join(os.environ.get("JAVA_HOME", ""), "bin")) or shutil.which("javac")
         if not javac:
-            notes.append("no javac: Install.java not compiled")
+            notes.append("no javac: Install.java and Backup.java not compiled")
         else:
-            result = subprocess.run([javac, "-d", str(folder / "classes"), str(host / "Install.java")],
-                                    capture_output=True, text=True)
-            if result.returncode:
-                bad("server pack: Install.java does not compile: " + result.stderr[:200])
+            for source in ("Install.java", "Backup.java"):
+                result = subprocess.run([javac, "-d", str(folder / "classes"), str(host / source)],
+                                        capture_output=True, text=True)
+                if result.returncode:
+                    bad(f"server pack: {source} does not compile: " + result.stderr[:200])
 
 
 # ---------------------------------------------------------------- platforms
