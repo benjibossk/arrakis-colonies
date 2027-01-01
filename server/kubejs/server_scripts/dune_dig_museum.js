@@ -47,7 +47,7 @@ function dmuEarnedList(s) {
 }
 const dmuSherd = id => { const part = id.split('.'); return DMU_HALLS[part[0]].pieces.filter(q => q[0] == part[1])[0][1] }
 function dmuGive(s, p, id) {
-  s.runCommandSilent(`give ${p.username} minecraft:${dmuSherd(id)}_pottery_sherd[minecraft:custom_data={dune_find:"${id}"},minecraft:custom_name='{"translate":"dune.dgw.find.${id}","italic":false,"color":"gold"}'] 1`)
+  dvGive(s, p, `minecraft:${dmuSherd(id)}_pottery_sherd[minecraft:custom_data={dune_find:"${id}"},minecraft:custom_name='{"translate":"dune.dgw.find.${id}","italic":false,"color":"gold"}']`, 1)
 }
 function dmuCarried(p) {
   const out = [], inv = p.getInventory()

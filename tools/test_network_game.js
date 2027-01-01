@@ -16,7 +16,7 @@ const COMMON = w => { const MORE = {
     opsFind: () => null, opsHandsOff: (p, key) => p.told.push(key), eraLoad: () => ({ era: w.era === undefined ? 4 : w.era }),
     eraDeed: (s, what) => { (w.deeds = w.deeds || []).push(what) },
     DUEL_TYPE: 'minecolonies:camppirate', duelSpot: (level, x, y, z) => ({ x, y, z }),
-    dvCount: (p, id) => p.items[id] || 0, addReps: (p, m, why) => { for (const f in m) MORE.addRep(p, m[f], why, f) },
+    dvGive: require('./fake_give.js'), dvCount: (p, id) => p.items[id] || 0, addReps: (p, m, why) => { for (const f in m) MORE.addRep(p, m[f], why, f) },
     addRep: (p, n, why, f) => { w.rep = w.rep || {}; const k = p.username + ':' + f; w.rep[k] = (w.rep[k] || 0) + n }
   }; return MORE }
 

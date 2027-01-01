@@ -131,7 +131,7 @@ function game(src) {
     soundAt: (l, x, y, z, id, source) => { assert(l && l.server, 'soundAt takes a level'); assert(['block', 'player', 'neutral'].indexOf(source) >= 0) },
     dvKeyOfDim: d => Object.keys(DIMS).find(k => DIMS[k] === String(d)) || null, dvStored: () => ({ x: 0, z: 0 }),
     dvPick: () => {}, dvTellraw: () => {}, dvButton: k => { TR(k); return {} },
-    dvCount: (p, id) => p.items[id] || 0, dvTake: (p, id, n) => { assert((p.items[id] || 0) >= n, 'took more than carried: ' + id); p.items[id] -= n },
+    dvGive: require('./fake_give.js'), dvCount: (p, id) => p.items[id] || 0, dvTake: (p, id, n) => { assert((p.items[id] || 0) >= n, 'took more than carried: ' + id); p.items[id] -= n },
     addRep: (p, n, why, f) => { assert(lang.fr_fr['dune.why.' + why], 'no reason text: ' + why); p.rep[f] = (p.rep[f] || 0) + n },
     routesPay: (p, n) => { p.items['dune:solari'] = (p.items['dune:solari'] || 0) + n },
     planGift: () => true, eraDeed: () => {},

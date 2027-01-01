@@ -21,7 +21,7 @@ function world() {
     console: { log() {}, info() {}, warn() {}, error() {} }, Java: { loadClass: () => Any }, Text: { of: text }, TR: text,
     ServerEvents: { tick: fn => w.ticks.push(fn), commandRegistry() {}, loaded() {}, unloaded() {} }, PlayerEvents: { loggedIn: fn => w.logins.push(fn), loggedOut() {}, tick() {}, respawned() {} },
     dvId: p => p.id, getFaction: p => p.faction, getRep: p => p.rep, dvButton: (k, col, cmd) => cmd,
-    dvPick: () => {}, dvTellraw: (s, p, l) => w.buttons.push([p.id, l[0]]), dvSend: (s, p, to) => w.sent.push([p.id, to]), graceful() {}, dvCount: p => p.burner || 0, TJ: k => k,
+    dvGive: require('./fake_give.js'), dvPick: () => {}, dvTellraw: (s, p, l) => w.buttons.push([p.id, l[0]]), dvSend: (s, p, to) => w.sent.push([p.id, to]), graceful() {}, dvCount: p => p.burner || 0, TJ: k => k,
     smugNear: () => false, dvKeyOfDim: () => null, soundAt() {}, musicMoment() {}, direction: () => 'n',
     dvPlayer: (s, id) => s.players.filter(q => q.id == id)[0] || null
   }

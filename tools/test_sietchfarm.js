@@ -102,7 +102,7 @@ function play(defect) {
     clCrate: p => { const k = Object.keys(w.blocks).find(b => w.blocks[b].id == 'create:packager' && Math.hypot(b.split(',')[0] - p.x, b.split(',')[2] - p.z) <= 8); return k ? k.split(',').map(Number) : null },
     clParcel: st => !st.box || st.isEmpty() ? null : { address: st.address, goods: Object.fromEntries(st.box.map(i => [i.id, i.getCount()])) },
     dvTellraw: (s, p, parts) => { JSON.stringify(parts); assert(parts.every(x => x !== undefined)) }, dvButton: (k, c, cmd) => ({ translate: k, clickEvent: cmd }),
-    addRep: (p, n) => { p.rep = (p.rep || 0) + n },
+    dvGive: require('./fake_give.js'), addRep: (p, n) => { p.rep = (p.rep || 0) + n },
     opsLoaded: (s, at) => w.loaded(at.x, at.z), opsBlockId: (s, dim, x, y, z) => s.getLevel(dim).getBlock(x, y, z).id,
     AABB: { of: (...a) => a }, Vec3d: function (x, y, z) { return vec(x, y, z) }
   })

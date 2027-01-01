@@ -131,7 +131,7 @@ function smugContact(server, p) {
   smugClose(p, SMUG_DAY)
   p.persistentData.putInt('smug_done', p.persistentData.getInt('smug_done') + 1)
   dvTake(p, SMUG_CRATE, 1)
-  server.runCommandSilent(`give ${p.username} ${DV_MONEY.solari} ${run.pay + SMUG_DEPOSIT}`)
+  dvGive(server, p, DV_MONEY.solari, run.pay + SMUG_DEPOSIT)
   sietchSays(p, 'smuggler_contact', TR('smug.contact_paid', run.pay, SMUG_DEPOSIT))
   addRep(p, run.gain, 'contraband', 'smugglers')
   if (typeof pathNote == 'function') pathNote(server, p.uuid, 'runs', 1) // dune_paths.js
