@@ -362,7 +362,7 @@ def thopter_manta():
     body = hull([(-14, 4.2, 3.9, 7.8, 1.6), (-8, 6, 2.0, 8.4, 1.55), (-4, 6.7, 1, 8.7, 1.55), (9, 7.2, 1, 8.8, 1.55), (13, 5.4, 1, 8.2, 1.5)])
     hump = hull([(-6, 1.8, 7, 9.2, 1.6), (-2, 4.8, 7, 10.4, 1.5), (5, 4.8, 7, 10.4, 1.5), (9, 2.6, 7, 9.2, 1.6)])
     def skin(x, y, z):
-        if y >= 9: return BLACK if x == 0 or z == 2 else SAND
+        if y >= 9: return SCORCH if x == 0 or z == 2 else DRIP
         if y <= 1: return SCORCH
         if (z + 14) % 7 == 0 or y == 5 and abs(x) > 4 and z % 2: return BLACK
         return (DEEP, CDEEP, DEEP, TUFF, DEEP)[((z + 14) // 7 * 2 + (y > 5) + (y > 7)) % 5]
@@ -409,9 +409,12 @@ def thopter_manta():
             if (7, y, z) not in v.b: v.sym(7, y, z, BLACK[0])
     v.sym(8, 6, 9, IRON); v.sym(7, 3, 8, IRON)
     v.mount('wing engine, left', -8, 6, 2); v.mount('wing engine, right', 8, 6, 2)
-    for i, (x, y, L, sw, ri) in enumerate(((8, 8, 17, .30, .13), (10, 6, 18, .52, .05), (9, 4, 15, .42, -.04))):
-        v.sym(x, y, 9, IRON)
-        v.pair(f'wing_{i + 1}', blade(x, y + (.5 if i < 2 else 0), 10, L, sw, ri, DEEP, BLACK, wide=3, arm=4, along='z', tip=SCORCH), [(x, y, 9)])
+    # four long blades on each engine: only the stubs are blocks, the mod draws and moves the blades (`wings` of the ship)
+    v.wings = [(11, 7, 3, 'front up'), (11, 5, 3, 'front low'), (11, 7, 8, 'rear up'), (11, 5, 8, 'rear low')]; v.blade = 30
+    v.vane, v.spar, v.hub = DEEP[0], BLACK[0], (11, 6)
+    for z in (3, 8):
+        for y in (5, 6, 7): v.sym(10, y, z, SCORCH[0])
+    for x, y, z, _ in v.wings: v.sym(x, y, z, IRON)
     # --- crew and hold
     v.station('pilot', -1, 4, -10, 'black'); v.control('steering wheel', -1, 4, -11)
     v.station('copilot', 1, 4, -10, 'black'); v.control('throttle lever', 1, 4, -11)
