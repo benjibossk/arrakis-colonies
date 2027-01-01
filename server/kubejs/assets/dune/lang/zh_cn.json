@@ -13973,6 +13973,7 @@
   "dune.vil.escort.unknown": "邻近的村庄",
   "dune.vil.escort.go": "前往%s的商队在村外的路上等候。你与它同行时它才会前进。",
   "dune.vil.escort.none": "今天没有商队与你同行。",
+  "dune.vil.escort.trust": "村庄还不够了解你,不能把商队托付给你。先帮助村庄吧。",
   "dune.vil.escort.busy": "现在道路不安全。请稍后再来。",
   "dune.vil.escort.find": "商队在等候：%s，%s格",
   "dune.vil.escort.bar": "前往%s的商队。剩余%s格。货物：%s / 100",

@@ -72,7 +72,7 @@ const TESTS = {
     const w = world(c), ben = w.player('ben', 12, 5), other = w.player('new', 12, 5)
     w.t.vesCard(w.s, ben, w.villages[0], {}); w.t.vesCard(w.s, other, w.villages[0], {})
     assert.strictEqual(ben.button, '/dune_village escort'); assert.strictEqual(ben.said[0].args[0], 'Sietch b'); assert.strictEqual(other.button, undefined)
-    w.t.vesAsk(w.s, other); assert(!w.run()); assert.deepStrictEqual(keys(other), ['escort.none'])
+    w.t.vesAsk(w.s, other); assert(!w.run()); assert.deepStrictEqual(keys(other), ['escort.trust'])
   },
   'not in peaceful, nor while the soldiers are needed elsewhere, nor twice a day'(c) {
     const w = world(c), p = w.player('ben', 12, 5)

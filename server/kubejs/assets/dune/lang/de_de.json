@@ -13973,6 +13973,7 @@
   "dune.vil.escort.unknown": "das nächste Dorf",
   "dune.vil.escort.go": "Die Karawane nach %s wartet auf der Straße vor dem Dorf. Sie zieht weiter, wenn du mit ihr gehst.",
   "dune.vil.escort.none": "Heute zieht keine Karawane mit dir los.",
+  "dune.vil.escort.trust": "Das Dorf kennt dich nicht gut genug, um dir seine Karawane anzuvertrauen. Hilf ihm zuerst.",
   "dune.vil.escort.busy": "Die Straßen sind gerade nicht sicher. Frag später noch einmal.",
   "dune.vil.escort.find": "Die Karawane wartet: %s, %s Blöcke",
   "dune.vil.escort.bar": "Karawane nach %s. Noch %s Blöcke. Ladung: %s / 100",

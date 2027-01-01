@@ -13973,6 +13973,7 @@
   "dune.vil.escort.unknown": "the next village",
   "dune.vil.escort.go": "The caravan for %s waits on the road, outside the streets. It moves when you walk with it.",
   "dune.vil.escort.none": "No caravan leaves with you today.",
+  "dune.vil.escort.trust": "The village does not know you well enough to trust you with its caravan. Help it first.",
   "dune.vil.escort.busy": "The roads are not safe now. Ask again later.",
   "dune.vil.escort.find": "The caravan waits: %s, %s blocks",
   "dune.vil.escort.bar": "Caravan for %s. Blocks left: %s. Load left: %s / 100",

@@ -13973,6 +13973,7 @@
   "dune.vil.escort.unknown": "隣の村",
   "dune.vil.escort.go": "%sへ向かう隊商が、村の外の道で待っています。あなたが一緒に歩くと進みます。",
   "dune.vil.escort.none": "今日、あなたと出発する隊商はありません。",
+  "dune.vil.escort.trust": "村はまだあなたをよく知らないため、隊商を任せられません。まず村を助けてください。",
   "dune.vil.escort.busy": "今は街道が安全ではありません。後でまた来てください。",
   "dune.vil.escort.find": "隊商が待っています：%s、%sブロック",
   "dune.vil.escort.bar": "%s行きの隊商。残り%sブロック。積み荷：%s / 100",

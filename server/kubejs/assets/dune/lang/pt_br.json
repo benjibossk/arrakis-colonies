@@ -13973,6 +13973,7 @@
   "dune.vil.escort.unknown": "a vila vizinha",
   "dune.vil.escort.go": "A caravana para %s espera na estrada, fora das ruas. Ela avança quando você anda com ela.",
   "dune.vil.escort.none": "Nenhuma caravana parte com você hoje.",
+  "dune.vil.escort.trust": "A aldeia não conhece você o bastante para confiar a caravana a você. Ajude-a primeiro.",
   "dune.vil.escort.busy": "As estradas não estão seguras agora. Volte mais tarde.",
   "dune.vil.escort.find": "A caravana espera: %s, %s blocos",
   "dune.vil.escort.bar": "Caravana para %s. Blocos restantes: %s. Carga: %s / 100",

@@ -13973,6 +13973,7 @@
   "dune.vil.escort.unknown": "sąsiednia wioska",
   "dune.vil.escort.go": "Karawana czeka na drodze za zabudowaniami. Cel: %s. Rusza, gdy idziesz razem z nią.",
   "dune.vil.escort.none": "Dziś żadna karawana z tobą nie wyrusza.",
+  "dune.vil.escort.trust": "Wioska nie zna cię na tyle, by powierzyć ci karawanę. Najpierw jej pomóż.",
   "dune.vil.escort.busy": "Drogi nie są teraz bezpieczne. Zapytaj później.",
   "dune.vil.escort.find": "Karawana czeka: %s, bloki: %s",
   "dune.vil.escort.bar": "Karawana, cel: %s. Pozostało bloków: %s. Ładunek: %s / 100",
