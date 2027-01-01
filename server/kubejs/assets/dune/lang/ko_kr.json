@@ -13930,6 +13930,7 @@
   "dune.vil.town.work": "도시의 터를 다지는 중입니다.",
   "dune.vil.town.done": "%s 도시가 세워졌습니다. 누군가 머무는 동안 주민이 찾아옵니다.",
   "dune.vil.town.heard.atreides": "아트레이데스 가문의 새 도시 %3$s에 대한 소문이 돈다: %1$s블록, %2$s.",
+  "dune.vil.town.heard.bene_gesserit": "안개 속에 회색 첨탑 두 개가 보인다: 베네 게세리트의 새 학교 도시 %3$s, %1$s블록, %2$s.",
   "dune.vil.town.heard.corrino": "나무 위로 흰 돌이 보인다: 코리노 가문의 새 정원 도시 %3$s, %1$s블록, %2$s.",
   "dune.vil.town.heard.harkonnen": "지평선에 연기가 보인다: 하코넨 가문의 새 공업 도시 %3$s, %1$s블록, %2$s.",
   "dune.vil.town.steep": "이곳은 땅이 너무 고르지 않습니다. 높이 차 %s블록, 최대 %s블록입니다.",

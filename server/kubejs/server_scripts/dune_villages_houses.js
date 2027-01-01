@@ -76,6 +76,7 @@ const VIL_HOUSES = {
   bene_gesserit: {
     npc: 'dune_npc_wallach_proctor', hand: 'proctor', preset: 'wallach_proctor', dim: 'dune:wallach_ix',
     places: ['colony_bene_gesserit_1', 'colony_bene_gesserit_2', 'colony_bene_gesserit_3'],
+    town: 'town_bene_gesserit_wallach_2',   // dune_villages_town.js
     foes: [], eras: [0, 0], never: true, rep: 'bene_gesserit', gift: ['minecraft:experience_bottle', 4], prey: 'brigands', rumours: 3,
     look: { naib: 'dune:benegesserit/noble', keeper: 'dune:benegesserit/noble' },
     needs: [['minecraft:paper', 16], ['minecraft:book', 4], ['minecraft:candle', 8], ['minecraft:white_wool', 12], ['minecraft:glass_bottle', 8], ['create:shaft', 12]],

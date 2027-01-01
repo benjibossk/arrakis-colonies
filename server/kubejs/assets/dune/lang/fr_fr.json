@@ -13930,6 +13930,7 @@
   "dune.vil.town.work": "Le terrain de la ville se prépare.",
   "dune.vil.town.done": "La ville de %s est fondée. Ses habitants arrivent tant que quelqu'un est là.",
   "dune.vil.town.heard.atreides": "On parle d'une nouvelle ville de la Maison Atréides, %3$s : à %1$s blocs, %2$s.",
+  "dune.vil.town.heard.bene_gesserit": "Deux aiguilles grises dans la brume : %3$s, nouvelle ville-école du Bene Gesserit, à %1$s blocs, %2$s.",
   "dune.vil.town.heard.corrino": "De la pierre blanche au-dessus des arbres : %3$s, nouvelle ville-jardin de la Maison Corrino, à %1$s blocs, %2$s.",
   "dune.vil.town.heard.harkonnen": "De la fumée à l'horizon : %3$s, nouvelle ville ouvrière de la Maison Harkonnen, à %1$s blocs, %2$s.",
   "dune.vil.town.steep": "Le terrain est trop inégal ici : %s blocs d'écart, %s au plus.",

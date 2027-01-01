@@ -68,6 +68,23 @@ const VIL_TOWNS = {
     plants: [['cypress_1', 23, -18, 1], ['cypress_1', 23, -13, 1], ['cypress_1', 23, -8, 1], ['cypress_1', 39, -18, 1], ['cypress_1', 39, -13, 1], ['cypress_1', 39, -8, 1],
       ['topiary_1', -5, 19, 0], ['topiary_1', 4, 19, 0], ['cypress_1', 53, 23, 1], ['cypress_1', 60, 23, 1], ['cypress_1', 67, 23, 1],
       ['cypress_2', -2, 47, 1], ['cypress_2', 14, 47, 1], ['cypress_2', 46, 47, 1], ['cypress_2', 62, 47, 1]]
+  },
+  // a school of the Sisterhood: a round cloister between two needles. No tavern
+  bene_gesserit: {
+    k: 'town_bene_gesserit_wallach_2:0,0', pack: 'Bene Gesserit - Wallach IX', owner: 'a7e1de50-0000-4000-8000-0000be9e55e0', name: 'Bene Gesserit',
+    steward: [30, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['library', 'education/library1', -7, 0, 17, 19], ['cook', 'fundamentals/cook1', 51, 0, 13, 15],
+      ['builder', 'fundamentals/builder1', -4, 31, 11, 13], ['residence', 'fundamentals/residence4', 12, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['residence', 'fundamentals/residence4', 40, 31, 9, 10], ['school', 'education/school1', 54, 31, 11, 14],
+      ['guardtower', 'military/guardtower1', 9, -22, 8, 6], ['guardtower', 'military/guardtower1', 43, -22, 8, 6]
+    ],
+    streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -23], [14, 0, 16, 27], [48, 0, 50, 27], [22, -22, 22, -4], [42, -22, 42, -4]],
+    ground: ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:stone_bricks'],
+    lamp: ['minecraft:polished_deepslate_wall', 'minecraft:lantern'],
+    cloister: [32, -13],
+    lamps: [[-4, -4], [10, -4], [18, -4], [46, -4], [54, -4], [68, -4], [-4, 27], [8, 27], [24, 27], [40, 27], [56, 27], [68, 27], [-4, -27], [14, -27], [50, -27], [68, -27]],
+    plants: [['flared_needle_2', -8, -22, -2], ['flared_needle_2', 56, -22, -2], ['wind_tree_1', -4, 48, 1], ['wind_tree_1', 14, 48, 1], ['wind_tree_1', 43, 48, 1], ['wind_tree_1', 61, 48, 1]]
   }
 }
 // what a hut must hold: brought again once a day, when somebody comes. [thing, how many it should have]
@@ -78,6 +95,7 @@ const TOWN_STOCK = {
   guardtower: [['minecraft:stone_sword', 1], ['minecraft:leather_helmet', 1], ['minecraft:leather_chestplate', 1], ['minecraft:leather_leggings', 1], ['minecraft:leather_boots', 1]],
   miner: [['minecraft:stone_pickaxe', 2], ['minecraft:stone_shovel', 1], ['minecraft:ladder', 16], ['minecraft:cobblestone', 32], ['minecraft:torch', 16], ['minecraft:oak_planks', 32], ['minecraft:oak_fence', 16]],
   library: [['minecraft:paper', 32], ['minecraft:book', 8]],
+  school: [['minecraft:paper', 32]],
   florist: [['minecolonies:compost', 32], ['minecraft:shears', 1]],
   smeltery: [['minecraft:raw_iron', 16], ['minecraft:coal', 16]],
   builder: [['minecraft:stone_axe', 1], ['minecraft:stone_pickaxe', 1], ['minecraft:stone_shovel', 1], ['minecraft:stone_hoe', 1]]
@@ -200,6 +218,31 @@ function townColony(s, h, c) {
 // ---------- the founding ----------
 const townForce = (s, h, t, word) => s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run forceload ${word} ${t.x + TOWN.x[0]} ${t.z + TOWN.z[0]} ${t.x + TOWN.x[1]} ${t.z + TOWN.z[1]}`)
 // the commands which make the ground: earth under the holes, the plots, the air above, streets, lamps, stacks, slabs and plants
+// a round walk under a roof, open on a garden with still water: what lies between two distances of its middle, row by row
+const CLOISTER = { r: 9, posts: [[6, 2], [2, 6], [5, 5], [9, 2], [2, 9], [7, 6], [6, 7]] }
+function townCloister(x, y, z) {
+  const out = [], r = CLOISTER.r
+  const band = (from, to, h, what) => {
+    for (let dz = -r; dz <= r; dz++) {
+      let a = null
+      for (let dx = -r; dx <= r + 1; dx++) {
+        let d = Math.sqrt(dx * dx + dz * dz), on = dx <= r && d > from && d <= to
+        if (on && a === null) a = dx
+        if (!on && a !== null) { out.push(`fill ${x + a} ${y + h} ${z + dz} ${x + dx - 1} ${y + h} ${z + dz} ${what}`); a = null }
+      }
+    }
+  }
+  band(-1, 4.5, -1, 'minecraft:stone')
+  band(-1, 3.5, 0, 'minecraft:water')
+  band(3.5, 4.5, 0, 'minecraft:polished_andesite')
+  band(5.5, 9.5, 0, 'minecraft:stone_bricks')
+  band(5.5, 9.5, 5, 'minecraft:smooth_stone')
+  CLOISTER.posts.forEach(p => [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(s => {
+    out.push(`fill ${x + p[0] * s[0]} ${y + 1} ${z + p[1] * s[1]} ${x + p[0] * s[0]} ${y + 4} ${z + p[1] * s[1]} minecraft:polished_andesite`)
+  }))
+  ;[[7, 0], [-7, 0], [0, 7], [0, -7]].forEach(p => out.push(`setblock ${x + p[0]} ${y + 4} ${z + p[1]} minecraft:lantern[hanging=true]`))
+  return out
+}
 function townGround(law, c) {
   const out = [], x0 = c.x + TOWN.x[0], x1 = c.x + TOWN.x[1], z0 = c.z + TOWN.z[0], z1 = c.z + TOWN.z[1]
   const fill = (ya, yb, what) => out.push(`fill ${x0} ${ya} ${z0} ${x1} ${yb} ${z1} ${what}`)
@@ -228,6 +271,7 @@ function townGround(law, c) {
     box(1, 1, 'minecraft:smooth_quartz')
     box(k[4] - 2, k[4] - 2, 'minecraft:gold_block')
   })
+  if (law.cloister) townCloister(c.x + law.cloister[0], c.y, c.z + law.cloister[1]).forEach(o => out.push(o))
   if (law.plants) law.plants.forEach(q => out.push(`place template dune:scenery/${q[0]} ${c.x + q[1]} ${c.y + q[3]} ${c.z + q[2]}`))
   return out
 }

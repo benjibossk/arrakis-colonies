@@ -13930,6 +13930,7 @@
   "dune.vil.town.work": "Der Baugrund der Stadt wird vorbereitet.",
   "dune.vil.town.done": "Die Stadt %s ist gegründet. Ihre Bewohner kommen, solange jemand dort ist.",
   "dune.vil.town.heard.atreides": "Man spricht von einer neuen Stadt des Hauses Atreides, %3$s: %1$s Blöcke entfernt, %2$s.",
+  "dune.vil.town.heard.bene_gesserit": "Zwei graue Nadeln im Nebel: %3$s, eine neue Schulstadt der Bene Gesserit, %1$s Blöcke entfernt, %2$s.",
   "dune.vil.town.heard.corrino": "Weißer Stein über den Bäumen: %3$s, eine neue Gartenstadt des Hauses Corrino, %1$s Blöcke entfernt, %2$s.",
   "dune.vil.town.heard.harkonnen": "Rauch am Horizont: %3$s, eine neue Arbeiterstadt des Hauses Harkonnen, %1$s Blöcke entfernt, %2$s.",
   "dune.vil.town.steep": "Der Boden ist hier zu uneben: %s Blöcke Unterschied, höchstens %s.",

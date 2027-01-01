@@ -13930,6 +13930,7 @@
   "dune.vil.town.work": "Trwa przygotowanie terenu pod miasto.",
   "dune.vil.town.done": "Miasto %s zostało założone. Mieszkańcy przybywają, gdy ktoś tam jest.",
   "dune.vil.town.heard.atreides": "Mówi się o nowym mieście rodu Atreidów: %3$s, odległość %1$s bloków, %2$s.",
+  "dune.vil.town.heard.bene_gesserit": "Dwie szare iglice we mgle: %3$s, nowe miasto-szkoła Bene Gesserit, odległość %1$s bloków, %2$s.",
   "dune.vil.town.heard.corrino": "Biały kamień ponad drzewami: %3$s, nowe miasto-ogród rodu Corrino, odległość %1$s bloków, %2$s.",
   "dune.vil.town.heard.harkonnen": "Dym na horyzoncie: %3$s, nowe miasto robotnicze rodu Harkonnenów, odległość %1$s bloków, %2$s.",
   "dune.vil.town.steep": "Teren jest tu zbyt nierówny: różnica %s bloków, najwyżej %s.",

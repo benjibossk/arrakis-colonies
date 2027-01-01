@@ -832,12 +832,12 @@ function plantSize(name) {
   return [raw.readInt32BE(at), raw.readInt32BE(at + 8)]
 }
 test('the plots of every town: no hut on another, on a street, on a lamp or out of bounds', b => {
-  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime', corrino: 'corrino_kaitain' }, owners = {}
+  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime', corrino: 'corrino_kaitain', bene_gesserit: 'bene_gesserit_wallach' }, owners = {}
   assert.deepEqual(Object.keys(t.VIL_TOWNS), Object.keys(packs))
   Object.keys(packs).forEach(h => {
     const law = t.VIL_TOWNS[h], boxes = law.huts.map(e => { const q = planSize(packs[h], e[1]); assert(e[4] < q[0] && e[5] < q[1]); return [e[2], e[3], e[2] + q[0] - 1, e[3] + q[1] - 1, e[0]] })
     const hit = (p, q) => p[0] <= q[2] && q[0] <= p[2] && p[1] <= q[3] && q[1] <= p[3], lamps = law.lamps.map(l => [l[0], l[1], l[0], l[1], 'lamp']), stacks = (law.stacks || []).map(k => [k[0], k[1], k[0] + 2, k[1] + 2, 'stack'])
-    const all = boxes.concat(lamps, stacks, law.pond ? [law.pond] : [], law.slabs || [], (law.plants || []).map(q => { const d = plantSize(q[0]); return [q[1], q[2], q[1] + d[0] - 1, q[2] + d[1] - 1, q[0]] }))
+    const all = boxes.concat(lamps, stacks, law.pond ? [law.pond] : [], law.slabs || [], law.cloister ? [[law.cloister[0] - 9, law.cloister[1] - 9, law.cloister[0] + 9, law.cloister[1] + 9, 'cloister']] : [], (law.plants || []).map(q => { const d = plantSize(q[0]); return [q[1], q[2], q[1] + d[0] - 1, q[2] + d[1] - 1, q[0]] }))
     all.forEach((p, i) => {
       assert(p[0] >= t.TOWN.x[0] && p[2] <= t.TOWN.x[1] && p[1] >= t.TOWN.z[0] && p[3] <= t.TOWN.z[1], h + ': out of bounds: ' + p)
       all.slice(i + 1).forEach(q => assert(!hit(p, q), h + ': ' + p + ' on ' + q)); law.streets.forEach(q => assert(!hit(p, q), h + ': ' + p + ' on the street ' + q))
@@ -845,7 +845,7 @@ test('the plots of every town: no hut on another, on a street, on a lamp or out 
     assert(!boxes.concat(lamps).some(p => hit(p, [law.steward[0], law.steward[1], law.steward[0], law.steward[1]])), h + ': the steward in a wall')
     assert.strictEqual(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mods-src', 'dune-pillards', 'src', 'main', 'resources', 'blueprints', 'dune_pillards', packs[h], 'pack.json'), 'utf8')).name, law.pack)
     assert(law.k.startsWith(t.VIL_HOUSES[h].town + ':')); assert(!owners[law.owner], 'two Houses, one owner'); owners[law.owner] = 1
-    const beds = { residence: 3, tavern: 4, guardtower: 1 }, room = law.huts.reduce((n, e) => n + (beds[e[0]] || 0), 0); assert(room >= t.TOWN.people - 3, h + ': no beds: ' + room)
+    const beds = { tavern: 4, guardtower: 1 }, room = law.huts.reduce((n, e) => n + (e[0] == 'residence' ? +e[1].slice(-1) : beds[e[0]] || 0), 0); assert(room >= t.TOWN.people - 3, h + ': no beds: ' + room)
   })
 })
 test('the works of Giedi Prime: born by itself, its own ground, its own overseer', b => {
@@ -877,6 +877,31 @@ test('the garden town of Kaitain: born by itself, on one axis, with its bailiff'
   t.tick(1000); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.corrino').length, 1)
   Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); const box = n => col.huts.find(h => h.getSchematicName() == n).box
   assert.strictEqual(col.ppl.length, 14); assert.strictEqual(box('florist')['minecolonies:compost'], 32); assert.strictEqual(box('library')['minecraft:paper'], 32); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_corrino_bailiff')).length, 1)
+})
+test('the school town of Wallach IX: born by itself, a round cloister between two needles', b => {
+  const WAL = 'dune:wallach_ix', t = boot(b), p = t.player('Ann', { level: t.world(WAL), x: 32, z: 13, house: 'bene_gesserit', blockPosition: () => 0 }), law = t.VIL_TOWNS.bene_gesserit; t.w.noise = () => 64; t.open(); t.tick(400)
+  const col = Object.values(t.w.cols)[0], v = t.list().find(o => o.k == law.k); assert(col && v, 'no town on Wallach IX'); assert.strictEqual(t.w.founded, 1)
+  assert.strictEqual(col.huts.length, 10); assert.strictEqual(col.dressed, 'bene_gesserit'); assert.deepEqual(col.perm.ranks, { [law.owner]: 'owner' }); assert.strictEqual(v.dim, WAL); assert.strictEqual(t.vilHouse(v), 'bene_gesserit')
+  assert(t.w.ran.filter(c => / (fill|setblock|forceload|place) /.test(c)).every(c => c.includes('in ' + WAL)), 'the ground of another world')
+  // the ground, block by block, round the cloister
+  const cmds = t.townGround(law, { x: 0, y: 64, z: 0 }), at = {}; assert(!cmds.some(c => /undefined|NaN/.test(c)))
+  cmds.slice(cmds.findIndex(c => /^fill \d+ 63 .*minecraft:stone$/.test(c))).forEach(c => {
+    const q = c.split(' ')
+    if (q[0] == 'setblock') at[q.slice(1, 4)] = q[4]
+    if (q[0] == 'fill') for (let x = +q[1]; x <= +q[4]; x++) for (let y = +q[2]; y <= +q[5]; y++) for (let z = +q[3]; z <= +q[6]; z++) at[[x, y, z]] = q[7]
+  })
+  const is = (x, y, z) => at[[x, y, z]] || ''
+  Object.keys(at).forEach(k => { const [x, y, z] = k.split(',').map(Number); assert.strictEqual(is(64 - x, y, z), at[k], 'off the axis: ' + k); assert(x >= 23 && x <= 41 && z >= -22 && z <= -4, 'out of its court: ' + k)
+    if (at[k] == 'minecraft:water') [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => assert(/water|andesite/.test(is(x + d[0], y, z + d[1])), 'the water runs out')), assert(/stone/.test(is(x, y - 1, z)), 'no bottom')
+    if (y == 65) { assert(/stone_bricks/.test(is(x, 64, z)), 'a post in the grass: ' + k); assert(/smooth_stone/.test(is(x, 69, z)), 'a post which holds nothing: ' + k) }
+    if (/lantern/.test(at[k])) assert(/smooth_stone/.test(is(x, y + 1, z)), 'a lantern in the air') })
+  for (let z = -4; z > -13; z--) assert(!is(32, 65, z), 'the way in is closed')
+  assert.strictEqual(Object.values(at).filter(o => /lantern/.test(o)).length, 4); assert(is(32, 64, -13).includes('water'))
+  const twins = law.plants.map(q => [q[1], q[2], plantSize(q[0])[0]]); twins.forEach(q => assert(twins.some(o => o[0] == 64 - q[0] - q[2] + 1 && o[1] == q[1]), 'off the axis: ' + q))
+  law.plants.forEach(q => assert.strictEqual(q[3], q[0].startsWith('flared') ? -2 : 1, q[0]))
+  t.tick(1000); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.bene_gesserit').length, 1)
+  Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); const box = n => col.huts.find(h => h.getSchematicName() == n).box
+  assert.strictEqual(col.ppl.length, 14); assert.strictEqual(box('school')['minecraft:paper'], 32); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_wallach_proctor')).length, 1)
 })
 // ---------- the colony villages of the other peoples (dune_villages_others.js) ----------
 // a village which is already a colony: its place in the register and its chief, in its own world
@@ -1072,6 +1097,12 @@ const defects = [
   [T, '${top + 1} ${z + 1} minecraft:campfire', '${top + 2} ${z + 1} minecraft:campfire', 'a fire in the air'],
   [T, "'minecraft:blackstone', 'minecraft:gray_concrete_powder'", "'minecraft:blackstone', 'minecraft:grass_block'", 'a lawn on Giedi Prime'],
   [H, "town: 'town_harkonnen_giedi_2',", '', 'the town of the Harkonnens belongs to nobody'],
+  [H, "town: 'town_bene_gesserit_wallach_2',", '', 'the town of the Sisterhood belongs to nobody'],
+  [T, 'if (law.cloister) townCloister', 'if (false) townCloister', 'no cloister'],
+  [T, 'band(3.5, 4.5, 0,', 'band(3.9, 4.5, 0,', 'the water of the cloister runs out'],
+  [T, 'band(5.5, 9.5, 5,', 'band(6.5, 9.5, 5,', 'posts which hold nothing'],
+  [T, "['flared_needle_2', 56, -22, -2]", "['flared_needle_2', 55, -22, -2]", 'a needle off the axis'],
+  [T, "  school: [['minecraft:paper', 32]],\n", '', 'nothing for the school'],
   [H, "town: 'town_corrino_kaitain_2',", '', 'the town of the Emperor belongs to nobody'],
   [T, '[42, -21, 44, -20, 16]', '[41, -21, 43, -20, 16]', 'a gate off the axis'],
   [T, "['topiary_1', 4, 19, 0]", "['topiary_1', 4, 15, 0]", 'a bush in the kitchen'],
