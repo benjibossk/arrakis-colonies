@@ -266,7 +266,7 @@ function seaFight(s, st, run, here) {
   })
   if (!here.some(q => seaInSite(run.site, q.x, q.z, 8))) return
   for (let i = list.length; i < run.foes; i++) {
-    let en = seaSummon(s, run, spots[i % spots.length], 'foe', 'seafoe', `PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:iron_sword",count:1},{}],HandDropChances:[0f,0f],Health:20f,attributes:[${attribut('minecraft:generic.max_health', 20)},${attribut('minecolonies:mc_mob_damage', 3)}]`)
+    let en = seaSummon(s, run, spots[i % spots.length], 'foe', 'seafoe', `PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"dune:lame_contrebande",count:1},{}],HandDropChances:[0f,0f],Health:20f,attributes:[${attribut('minecraft:generic.max_health', 20)},${attribut('minecolonies:mc_mob_damage', 3)}]`)
     if (!en) return
     list.push(en)
   }

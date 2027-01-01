@@ -20,6 +20,7 @@ let raidsTick = 0
 
 // House of a colony, in the words of the war ('' = no House of ours)
 const raidMaison = colonie => {
+  if (cdrFree(colonie)) return '' // dune_colony_dress.js
   const m = duneMaison(colonie.getTextureStyleId())
   return m == 'contrebande' ? 'smugglers' : WAR_HOUSES[m] ? m : ''
 }

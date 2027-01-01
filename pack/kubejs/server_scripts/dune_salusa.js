@@ -166,7 +166,7 @@ function slsSummon(s, run, kind, x, y, z, hp) {
   } else {
     let k = SLS_FOES[kind], life = hp || k.hp
     opsCmd(s, run.dim, `summon minecolonies:camppirate ${x} ${y} ${z} {CustomName:'{"translate":"dune.salusa.foe.${kind}","insertion":"dune:${k.look}"}',CustomNameVisible:1b,` +
-      `Tags:${tags},PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:iron_sword",count:1},{}],HandDropChances:[0f,0f],Health:${life}f,` +
+      `Tags:${tags},PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"${k.look == 'corrino/salusaguard' || kind == 'head' ? 'dune:lame_sardaukar' : 'dune:lame_contrebande'}",count:1},{}],HandDropChances:[0f,0f],Health:${life}f,` +
       `attributes:[${attribut('minecraft:generic.max_health', life)},${attribut('minecolonies:mc_mob_damage', k.hit)}]}`)
   }
   slsMem.coming = false
