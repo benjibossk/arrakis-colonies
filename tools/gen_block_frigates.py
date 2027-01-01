@@ -16,7 +16,7 @@ TUFF = fam(M + 'polished_tuff'); LIME = fam(C + 'polished_cut_limestone'); LBRIC
 DARK = fam(M + 'polished_deepslate'); TILE = fam(M + 'deepslate_tiles'); DBRICK = fam(M + 'deepslate_bricks'); BLACK = fam(M + 'polished_blackstone'); BBRICK = fam(M + 'polished_blackstone_bricks')
 RED = fam(M + 'red_nether_bricks'); AND = fam(M + 'polished_andesite'); STONE = fam(M + 'smooth_stone', M + 'stone_stairs', M + 'smooth_stone_slab'); SCORIA = fam(C + 'polished_cut_scoria')
 QUARTZ = fam(M + 'smooth_quartz'); COPPER = fam(M + 'waxed_cut_copper'); XCOPPER = fam(M + 'waxed_exposed_cut_copper'); GREEN = fam(M + 'waxed_weathered_cut_copper')
-OCH = fam(C + 'polished_cut_ochrum'); DRIP = fam(C + 'polished_cut_dripstone'); SAND = fam(M + 'smooth_sandstone'); MUD = fam(M + 'mud_bricks')
+OLV = fam(C + 'cut_tuff'); OCH = fam(C + 'polished_cut_ochrum'); DRIP = fam(C + 'polished_cut_dripstone'); SAND = fam(M + 'smooth_sandstone'); MUD = fam(M + 'mud_bricks')
 OLIVE = (M + 'green_terracotta',) * 3
 IRON = C + 'industrial_iron_block'
 FAMS = {k: i for fm in list(globals().values()) if isinstance(fm, tuple) and len(fm) == 3 and all(isinstance(k, str) for k in fm) for i, k in reversed(list(enumerate(fm)))}
@@ -561,11 +561,15 @@ def harkonnen():
         a = abs(x)
         if a >= 14 and abs(z + 5.5) < 6: return DARK if a >= 20 or y in (8, 10, 12) else TUFF
         if out and (field(x, y, z) and (z < -5 or y <= 3) or a <= 6 and y < 9 and z < -14): return BLACK
-        if a <= 1 and y > 14: return DARK if z % 6 else TUFF                         # keel line over the crown
-        s = z - abs(y - 10) * .5                                                     # overlapping side plates
-        if int(s + 60) % 11 == 0: return DARK
-        if y <= 5: return TILE
-        return CTUFF if int(s + 60) // 11 % 2 else TUFF
+        if a >= 14 and abs(z + 5.5) < 6: return TUFF
+        # curved plates as on the drawings of 2021: rings round the egg, each ring cut into shields of uneven length, dark joints
+        ring = int((z + 40 - abs(y - 11) * .35) // 6); inring = int(z + 40 - abs(y - 11) * .35) % 6
+        row = int((y + (ring % 2) * 2) // 4); inrow = int(y + (ring % 2) * 2) % 4
+        if y in (9, 14) and a > 6 and out and ring % 3 != 1 and -4 < z < 24: return BLACK            # long dark slits
+        if inring == 0: return DARK if (row + ring) % 3 else TILE
+        if inrow == 0 and y < 18: return TUFF
+        if y <= 5: return TILE if (ring + row) % 2 else DARK
+        return (OLV, CTUFF, OLV, CTUFF, TUFF, OLV, CTUFF)[(ring * 3 + row * 5 + (a > 8)) % 7]
     v.paint(coat)
     for x in range(-9, 10):                                                          # the spheres, in staggered rows
         for y in range(8, 16):
@@ -582,17 +586,17 @@ def harkonnen():
     v.ladder(0, 9, 16, -3, 'north', TBRICK[0])
     v.wallz(8, 8, TBRICK[0]); v.wallz(17, 8, TBRICK[0]); v.wallz(6, 4, TBRICK[0])
     for x in (-5, -4, -3, -2, 2, 3, 4, 5):                                           # two eyes over the breast
-        for y in (18, 19): v.bore(x, y, -40, 'south', M + 'red_stained_glass', 5)
+        for y in (18, 19): v.bore(x, y, -40, 'south', M + 'gray_stained_glass', 5)
     v.station('Commander', 0, 17, -5, 'north', 'red'); v.station('Pilot', -2, 17, -7, 'north', 'red', st(DARK, 'south', 'top')); v.station('Copilot', 2, 17, -7, 'north', 'red', st(DARK, 'south', 'top'))
     v.station('Gunner port', -18, 9, -6, 'west', 'red'); v.station('Gunner starboard', 18, 9, -6, 'east', 'red')
-    for y in (10, 11): v.bore(-40, y, -6, 'east', M + 'red_stained_glass', 4); v.bore(40, y, -6, 'west', M + 'red_stained_glass', 4)
+    for y in (10, 11): v.bore(-40, y, -6, 'east', M + 'gray_stained_glass', 4); v.bore(40, y, -6, 'west', M + 'gray_stained_glass', 4)
     v.lights(4, M + 'shroomlight', (-5, 0, 5), (-9, -4, 2, 8, 13)); v.lights(8, M + 'shroomlight', (-17, -13, -8, -4, 0, 4, 8, 13, 17), (-10, -6, -2, 4, 12, 20)); v.lights(16, M + 'shroomlight', (0,), (-10, -5))
     for x, z in ((8, -9), (7, 13)): v.leg(x, z, TILE, DARK[0], 1)
     v.store((-5, 5, -6), (-4, 5, -6), (-3, 5, -6), (6, 5, -5), (6, 5, -4), (4, 5, 4), (4, 5, 5), (-4, 5, 5), (-6, 5, 9), (-6, 5, 10), (-6, 6, 9), (6, 5, 9), (6, 5, 12), (5, 5, 12), (5, 9, 15), (-5, 9, 15))
     for x in (-7, 7):
         for z in (9, 11, 13): v.bed(x, 9, z, 'south', 'black')
     for x in range(-3, 4): v.set(x, 9, -13, st(DARK, 'north', 'top'))
-    v.seats('black', [(x, 9, -12) for x in (-3, -1, 1, 3)]); v.side_windows(10, (12, 14, 19, 20), M + 'red_stained_glass')
+    v.seats('black', [(x, 9, -12) for x in (-3, -1, 1, 3)]); v.side_windows(10, (12, 14, 19, 20), M + 'gray_stained_glass')
     for x in (-7, -6, -5, 5, 6, 7):                                                  # drives sunk in the stern
         for y in (7, 8, 9):
             k = v.skin(x, y, 40, 'north')
@@ -604,7 +608,11 @@ def harkonnen():
     v.seats('red', [(x, 9, z) for x in (6, 8) for z in (-7, -3)])
     for x in (-10, -9, 9, 10): v.set(x, 9, 7, IRON); v.set(x, 10, 7, M + 'polished_blackstone_wall')
     for x in (-3, 3): v.set(x, 9, 22, M + 'dark_oak_slab[type=top]'); v.seats('black', [(x, 9, 20)])
-    emblem(v, 6, 17, RAM, RAM_PAINT)
+    # red only where one goes in: the jambs of the mouth, and the port and stern lights
+    for x in (-5, 5):
+        for y in range(5, 9):
+            k = v.skin(x, y, -40, 'south')
+            if k and k[2] < -8: v.set(*k, RED[0])
     v.rooms = [('hold', 0, 5, -2), ('great cabin', 0, 9, -9), ('quarters', 0, 9, 12), ('tail room', 0, 9, 20)]
     return v
 

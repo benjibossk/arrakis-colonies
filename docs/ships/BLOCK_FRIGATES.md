@@ -128,15 +128,16 @@ The hull of before (25 x 19 x 52) is kept as `block_frigate_atreides_v1`: the mo
 
 43 x 23 x 46 blocks (x, y, z), 6815 blocks, 28 block entities.
 
-A plated egg lying on its side: dark seams, red bridge windows like two eyes over a dark field, rows of pale spheres under the
-belly, a ribbed roller on each side that holds a gunner, the ram's head of the house banner, black on red, on both flanks.
+A plated egg lying on its side: overlapping dark plates, grey bridge windows, rows of pale spheres under the belly, a ribbed
+roller on each side that holds a gunner. No emblem on the hull: none is seen on the ship of the reference.
+`block_frigate_harkonnen_v1` is the former hull, same size, with red glass and the ram's head.
 
 The egg of the reference stands **upright**. Inside this footprint (23 blocks high, stations kept in place) it cannot, so the
 ship keeps its lying orientation.
 
 - **Deck 4**: hold, entered by a five-wide ramp under the bow.
 - **Deck 8**: war room with a table and 4 red seats, a corridor through each roller to its gunner, weapon racks, quarters with 6 beds, tail room free to furnish.
-- **Deck 16**: bridge in a closed box behind the red windows, reached by a ladder from deck 8.
+- **Deck 16**: bridge in a closed box behind the grey windows, reached by a ladder from deck 8.
 
 | Station | Seat | Controls | Faces |
 |---|---|---|---|
