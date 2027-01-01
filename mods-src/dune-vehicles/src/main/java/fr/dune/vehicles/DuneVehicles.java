@@ -28,6 +28,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class DuneVehicles {
     public static final String MODID = "dune_vehicles";
 
+    /** Takes a kit off a vehicle: a sneaking right-click with it. */
+    public static final TagKey<Item> KIT_TOOL = TagKey.create(Registries.ITEM, id("kit_tool"));
     public static final TagKey<Item> REPAIR = TagKey.create(Registries.ITEM, id("repair"));
     public static final TagKey<Block> SAND = TagKey.create(Registries.BLOCK, id("sand"));
     /** Sand on which the worm hears a vehicle: also the sands that do not let it reach its full speed. */
@@ -46,9 +48,15 @@ public final class DuneVehicles {
     private static final DeferredItem<FuelCanItem> FUEL_CAN = ITEMS.register("fuel_can",
             () -> new FuelCanItem(new Item.Properties().stacksTo(16)));
     private static final DeferredItem<FuelCanItem> SEED_OIL_CAN = ITEMS.register("seed_oil_can",
-            () -> new FuelCanItem(new Item.Properties().stacksTo(16)));
+            () -> new FuelCanItem(new Item.Properties().stacksTo(16).craftRemainder(FUEL_CAN.get())));
+
+    private static final Map<Kit, DeferredItem<KitItem>> KIT_ITEMS = new EnumMap<>(Kit.class);
 
     static {
+        for (Kit kit : Kit.values()) {
+            KIT_ITEMS.put(kit, ITEMS.register("kit_" + kit.id,
+                    () -> new KitItem(kit, new Item.Properties().stacksTo(16))));
+        }
         for (VehicleKind kind : VehicleKind.values()) {
             TYPES.put(kind, ENTITIES.register(kind.id, () -> EntityType.Builder
                     .<VehicleEntity>of((type, level) -> new VehicleEntity(type, level, kind), MobCategory.MISC)
@@ -73,6 +81,7 @@ public final class DuneVehicles {
                     out.accept(item(VehicleKind.SUSPENSOR_SCARAB));
                     out.accept(FUEL_CAN.get());
                     out.accept(SEED_OIL_CAN.get());
+                    KIT_ITEMS.values().forEach(kit -> out.accept(kit.get()));
                     for (int variant = 0; variant < VehicleEntity.VARIANTS.length; variant++) {
                         ItemStack stack = new ItemStack(item(VehicleKind.ORNITHOPTER));
                         if (variant > 0) {
@@ -110,6 +119,10 @@ public final class DuneVehicles {
 
     public static EntityType<VehicleEntity> type(VehicleKind kind) {
         return TYPES.get(kind).get();
+    }
+
+    public static KitItem item(Kit kit) {
+        return KIT_ITEMS.get(kit).get();
     }
 
     public static VehicleItem item(VehicleKind kind) {

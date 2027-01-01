@@ -105,7 +105,7 @@ test('a ground vehicle: it neither flies nor floats, and is lit', () => {
   assert.ok(java('client/VehicleRenderer.java').includes('entityTranslucent'), 'smoked glass needs a translucent layer')
 })
 test('trunk, fuel and deep water', () => {
-  assert.ok(entity.includes('kind != VehicleKind.SUSPENSOR_SCARAB) {'))
+  assert.ok(entity.includes('KitRules.trunkSlots(kind.id, kitMask()) / 9'))   // the rows: KitRulesTest
   assert.ok(entity.includes('ScarabRules.burn(tickCount)'))
   assert.ok(/deepWaterAhead\(Math\.signum\(target\)\)\) \{\s*target = ScarabRules\.throttle\(target, true\);\s*speed = 0;/.test(entity))
 })
@@ -132,7 +132,7 @@ test('the page of the guide says the numbers of the game', () => {
   run('on')
   const plan = offers('smugglers', 35)[0], kind = java('VehicleKind.java').split('SUSPENSOR_SCARAB("')[1].split(';')[0].split('/**')[0]
   assert.strictEqual(offers('smugglers', 34).length, 0)
-  const want = [35, plan.a[1] + plan.b[1], (kind.match(/new Vec3/g) || []).length, Number(/trunk = new SimpleContainer\((\d+)\)/.exec(java('VehicleEntity.java'))[1])]
+  const want = [35, plan.a[1] + plan.b[1], (kind.match(/new Vec3/g) || []).length, Number(/case "suspensor_scarab" -> (\d+);/.exec(java('KitRules.java'))[1])]
   fs.readdirSync(path.join(kube, 'assets/dune/lang')).filter(f => f.endsWith('.json')).forEach(f => {
     const page = json(path.join(kube, 'assets/dune/patchouli_books/guide', f.slice(0, -5), 'entries/sables.json')).pages.find(p => p.anchor === 'scarab')
     assert.ok(page, f + ' has no page of the scarab')

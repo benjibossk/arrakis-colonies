@@ -29,5 +29,19 @@
  "item.dune_vehicles.seed_oil_can": "籽油罐",
  "tooltip.dune_vehicles.fuel_can": "在机械动力的注液器下装入籽油。",
  "tooltip.dune_vehicles.seed_oil_can": "沙地摩托、越野车和地面车的燃料。",
- "message.dune_vehicles.refined_only": "这台引擎不能用籽油"
+ "message.dune_vehicles.refined_only": "这台引擎不能用籽油",
+ "item.dune_vehicles.kit_bag": "鞍包套件",
+ "item.dune_vehicles.kit_tank": "副油箱套件",
+ "item.dune_vehicles.kit_armor": "装甲套件",
+ "item.dune_vehicles.kit_engine": "引擎套件",
+ "tooltip.dune_vehicles.kit_bag": "沙地摩托或越野车：后备箱增加九格。右键点击载具。",
+ "tooltip.dune_vehicles.kit_tank": "沙地摩托或越野车：油箱容量增加三分之一。右键点击载具。",
+ "tooltip.dune_vehicles.kit_armor": "越野车：更坚固，受到伤害减少15%，但更耗油且更容易被沙虫听到。右键点击载具。",
+ "tooltip.dune_vehicles.kit_engine": "沙地摩托：速度更快，但更耗油且更容易被沙虫听到。右键点击载具。",
+ "message.dune_vehicles.kit_fitted": "已安装%s。潜行并用扳手右键点击即可拆下。",
+ "message.dune_vehicles.kit_already": "%s已经安装。",
+ "message.dune_vehicles.kit_no_slot": "这辆载具装不了%s。",
+ "message.dune_vehicles.kit_loaned": "借来的载具不能改装。",
+ "message.dune_vehicles.kit_off": "已拆下%s。",
+ "message.dune_vehicles.kit_tank_full": "先消耗一些燃料，才能拆下副油箱。"
 }

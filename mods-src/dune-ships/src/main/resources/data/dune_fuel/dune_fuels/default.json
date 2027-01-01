@@ -33,7 +33,7 @@
    ]
   },
   {
-   "item": "dunemm:spice_fuel",
+   "tag": "dune_fuel:refined_spice",
    "units": 6000,
    "classes": [
     "light",
@@ -42,12 +42,11 @@
    ]
   },
   {
-   "item": "dune_vehicles:seed_oil_can",
+   "tag": "dune_fuel:vegetable_fuel",
    "units": 4800,
    "classes": [
     "light"
-   ],
-   "empty": "dune_vehicles:fuel_can"
+   ]
   }
  ]
 }

@@ -29,5 +29,19 @@
  "item.dune_vehicles.seed_oil_can": "Bidón de aceite de semillas",
  "tooltip.dune_vehicles.fuel_can": "Llénalo de aceite de semillas bajo un surtidor de Create.",
  "tooltip.dune_vehicles.seed_oil_can": "Combustible para la moto, el buggy y el coche terrestre.",
- "message.dune_vehicles.refined_only": "Este motor no funciona con aceite de semillas"
+ "message.dune_vehicles.refined_only": "Este motor no funciona con aceite de semillas",
+ "item.dune_vehicles.kit_bag": "Kit de alforjas",
+ "item.dune_vehicles.kit_tank": "Kit de depósito extra",
+ "item.dune_vehicles.kit_armor": "Kit de blindaje",
+ "item.dune_vehicles.kit_engine": "Kit de motor",
+ "tooltip.dune_vehicles.kit_bag": "Moto o buggy: nueve huecos más de maletero. Clic derecho en el vehículo.",
+ "tooltip.dune_vehicles.kit_tank": "Moto o buggy: un tercio más de depósito. Clic derecho en el vehículo.",
+ "tooltip.dune_vehicles.kit_armor": "Buggy: más resistente, 15 % menos de daño, gasta más y el gusano lo oye más. Clic derecho en el vehículo.",
+ "tooltip.dune_vehicles.kit_engine": "Moto: más rápida, gasta más y el gusano la oye más. Clic derecho en el vehículo.",
+ "message.dune_vehicles.kit_fitted": "%s montado. Para quitarlo, agáchate y haz clic derecho con una llave.",
+ "message.dune_vehicles.kit_already": "%s ya está montado.",
+ "message.dune_vehicles.kit_no_slot": "Este vehículo no admite: %s.",
+ "message.dune_vehicles.kit_loaned": "Un vehículo prestado no se modifica.",
+ "message.dune_vehicles.kit_off": "%s retirado.",
+ "message.dune_vehicles.kit_tank_full": "Gasta combustible antes de quitar el depósito extra."
 }

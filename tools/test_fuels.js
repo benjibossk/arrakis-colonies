@@ -12,19 +12,25 @@ const table = 'resources/data/dune_fuel/dune_fuels/default.json'
 
 assert.strictEqual(read(vehicles + table), read(ships + table), 'the two mods must ship the same fuel table')
 const fuels = {}
-for (const f of JSON.parse(read(vehicles + table)).fuels) fuels[f.item] = f
-assert.strictEqual(fuels['dunemm:spice_fuel'].units, 6000)
+for (const f of JSON.parse(read(vehicles + table)).fuels) fuels[f.item || '#' + f.tag] = f
+assert.strictEqual(fuels['#dune_fuel:refined_spice'].units, 6000)
 assert.strictEqual(fuels['dunemm:spice'].units, 2400)
 assert.ok(fuels['minecraft:coal'].units <= 300 && fuels['minecraft:charcoal'].units <= 300, 'coal is a last resort')
-assert.deepStrictEqual(Object.keys(fuels).filter(i => fuels[i].classes.includes('ship')), ['dunemm:spice_fuel'],
+assert.deepStrictEqual(Object.keys(fuels).filter(i => fuels[i].classes.includes('ship')), ['#dune_fuel:refined_spice'],
   'ships only take the refined fuel')
-const can = fuels['dune_vehicles:seed_oil_can']
+const can = fuels['#dune_fuel:vegetable_fuel']
 assert.deepStrictEqual(can.classes, ['light'], 'seed oil is for the ground engines only')
-assert.strictEqual(can.empty, 'dune_vehicles:fuel_can')
+assert.ok(read(vehicles + 'java/fr/dune/vehicles/DuneVehicles.java').includes('craftRemainder(FUEL_CAN.get())'))
+// more fuels come in through the tags, without code
+const tag = (mod, n) => JSON.parse(read(mod + 'resources/data/dune_fuel/tags/' + n + '.json')).values
+assert.strictEqual(tag(vehicles, 'item/vegetable_fuel')[0], 'dune_vehicles:seed_oil_can')
+assert.strictEqual(tag(vehicles, 'item/refined_spice')[0].id, 'dunemm:spice_fuel')
+assert.deepStrictEqual(tag(ships, 'item/refined_spice'), tag(vehicles, 'item/refined_spice'))
+assert.strictEqual(tag(vehicles, 'fluid/vegetable_fuel')[0].id, '#c:plantoil')
 
 // the tanks keep their size, so a full vehicle or ship loses nothing
 const entity = read(vehicles + 'java/fr/dune/vehicles/VehicleEntity.java')
-assert.ok(/MAX_FUEL = 24000;/.test(entity))
+assert.ok(/MAX_FUEL = KitRules\.TANK;/.test(entity) && read(vehicles + 'java/fr/dune/vehicles/KitRules.java').includes('int TANK = 24000;'))
 assert.ok(!/fuelValue|4800|1600/.test(entity), 'no hard-coded worth in the vehicles')
 assert.ok(entity.includes('source.accepts(kind.fuelClass())'))
 const helm = read(ships + 'java/fr/dune/ships/HelmBlockEntity.java')
@@ -38,7 +44,7 @@ assert.ok(!fs.existsSync(path.join(root, vehicles, 'resources/data/dune_vehicles
 const recipe = n => JSON.parse(read(vehicles + 'resources/data/dune_vehicles/recipe/' + n + '.json'))
 const fill = recipe('seed_oil_can')
 assert.strictEqual(fill.type, 'create:filling')
-assert.ok(fill.ingredients.some(i => i.tag === 'c:plantoil' && i.amount === 500))
+assert.ok(fill.ingredients.some(i => i.tag === 'dune_fuel:vegetable_fuel' && i.amount === 500))
 const empty = recipe('fuel_can')
 assert.deepStrictEqual(Object.values(empty.key).map(k => k.item).sort(), ['create:iron_sheet', 'minecraft:iron_nugget'])
 assert.ok(!read('tools/build_quests.py').includes("('minecraft:coal', 16), ('dunemm:spiced_ration'"))

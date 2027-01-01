@@ -29,5 +29,19 @@
  "item.dune_vehicles.seed_oil_can": "씨앗 기름통",
  "tooltip.dune_vehicles.fuel_can": "Create 주둥이 아래에서 씨앗 기름을 채웁니다.",
  "tooltip.dune_vehicles.seed_oil_can": "모래 바이크, 버기, 지상차의 연료입니다.",
- "message.dune_vehicles.refined_only": "이 엔진은 씨앗 기름으로 작동하지 않습니다"
+ "message.dune_vehicles.refined_only": "이 엔진은 씨앗 기름으로 작동하지 않습니다",
+ "item.dune_vehicles.kit_bag": "안장 가방 키트",
+ "item.dune_vehicles.kit_tank": "보조 연료통 키트",
+ "item.dune_vehicles.kit_armor": "장갑 키트",
+ "item.dune_vehicles.kit_engine": "엔진 키트",
+ "tooltip.dune_vehicles.kit_bag": "샌드바이크 또는 버기: 짐칸 9칸 추가. 차량에 우클릭.",
+ "tooltip.dune_vehicles.kit_tank": "샌드바이크 또는 버기: 연료통 3분의 1 증가. 차량에 우클릭.",
+ "tooltip.dune_vehicles.kit_armor": "버기: 더 튼튼해지고 피해 15% 감소, 연료를 더 쓰고 벌레에게 더 잘 들립니다. 우클릭.",
+ "tooltip.dune_vehicles.kit_engine": "샌드바이크: 더 빨라지지만 연료를 더 쓰고 벌레에게 더 잘 들립니다. 우클릭.",
+ "message.dune_vehicles.kit_fitted": "%s 장착. 떼려면 웅크리고 렌치로 우클릭.",
+ "message.dune_vehicles.kit_already": "%s은(는) 이미 장착되어 있습니다.",
+ "message.dune_vehicles.kit_no_slot": "이 차량에는 %s을(를) 달 수 없습니다.",
+ "message.dune_vehicles.kit_loaned": "빌린 차량은 개조할 수 없습니다.",
+ "message.dune_vehicles.kit_off": "%s 제거.",
+ "message.dune_vehicles.kit_tank_full": "보조 연료통을 떼기 전에 연료를 쓰세요."
 }
