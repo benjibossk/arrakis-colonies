@@ -90,15 +90,19 @@ if (!only) {
   // the answer to one is not the answer to the other
   assert(won['winding mass'] < SEEDS / 2 && won['winding sappers'] > SEEDS / 2, JSON.stringify(won))
   console.log('taken out of ' + SEEDS + ' (model, 10 men):', JSON.stringify(won))
-  // guards on bare ground do not hold the first assault by themselves, whatever their number; twelve of them behind a winding way do
+  // guards on bare ground do not hold the first assault by themselves, whatever their number.
+  // The model is harsher than the game: twelve guards on bare ground lose to 19 men here, while on a real server twelve guards, with or without walls, held six times of six.
+  // SGE_MATCH comes from the server, so what walls are worth is read at 19 men, where the model still tells the two apart.
+  const WALLS_AT = 19
   const bare = (design, side) => ({ cells: [], posts: E.sgeDesign(design, side).posts.map(p => [p[0], p[1], 0]) }), alone = {}
+  const fell = (walls, n, posts) => Array.from({ length: 12 }, (_, i) => play(E, flat, { doctrine: 'mass', side: i % 4, n: n, seed: i + 1, posts: posts, design: walls ? 'winding' : bare('winding', i % 4) })).filter(r => r.end == 'taken').length
   for (const posts of [8, 10, 12]) {
-    const n = E.sgeMen(10, undefined, posts), fell = walls => Array.from({ length: 12 }, (_, i) => play(E, flat, { doctrine: 'mass', side: i % 4, n: n, seed: i + 1, posts: posts, design: walls ? 'winding' : bare('winding', i % 4) })).filter(r => r.end == 'taken').length
-    alone[posts] = [fell(false), fell(true)]
+    alone[posts] = [fell(false, E.sgeMen(10, undefined, posts), posts)]
     assert(alone[posts][0] >= 8, posts + ' guards hold without a wall: ' + alone[posts][0])
   }
-  assert(alone[12][1] <= 5, 'walls are of no use: ' + alone[12][1])
-  console.log('first assault, nobody helps, taken out of 12 [bare, winding]:', JSON.stringify(alone))
+  const walls = [fell(false, WALLS_AT, 12), fell(true, WALLS_AT, 12)]
+  assert(walls[1] <= 5 && walls[0] >= walls[1] + 4, 'walls are of no use: ' + walls)
+  console.log('first assault, nobody helps, taken out of 12 on bare ground:', JSON.stringify(alone), 'twelve guards against ' + WALLS_AT + ' [bare, winding]:', JSON.stringify(walls))
 }
 
 // ---------- the game ----------
