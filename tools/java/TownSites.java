@@ -32,6 +32,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 public final class TownSites {
     public static void main(String[] a) throws Exception {
         SharedConstants.tryDetectVersion();
+        net.neoforged.fml.loading.LoadingModList.of(List.of(), List.of(), List.of(), List.of(), java.util.Map.of());   // NeoForge asks for it
         Bootstrap.bootStrap();
         var info = new PackLocationInfo("town", Component.literal("town"), PackSource.BUILT_IN, Optional.empty());
         var files = new MultiPackResourceManager(PackType.SERVER_DATA, List.of(ServerPacksSource.createVanillaPackSource(), new PathPackResources(info, Path.of(a[0]))));

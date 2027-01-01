@@ -143,13 +143,19 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
             return Rotation.getRandom(random);
         }
 
+        /** The middle of the piece a start in this chunk puts down, whichever way it turned. */
+        BlockPos middle(long seed, int chunkX, int chunkZ) {
+            BlockPos corner = new BlockPos(chunkX * 16, 0, chunkZ * 16);
+            BlockPos far = turned(rotation(seed, chunkX, chunkZ), width - 1, depth - 1);
+            return corner.offset(mid(corner.getX(), far.getX()), 0, mid(corner.getZ(), far.getZ()));
+        }
+
         /** The points read, in blocks: the middle of the piece first, then the corners, sides and centre of the part, then a grid. */
         List<BlockPos> points(long seed, int chunkX, int chunkZ) {
             Rotation turn = rotation(seed, chunkX, chunkZ);
             BlockPos corner = new BlockPos(chunkX * 16, 0, chunkZ * 16);
-            BlockPos far = turned(turn, width - 1, depth - 1);
             List<BlockPos> points = new ArrayList<>();
-            points.add(corner.offset(mid(corner.getX(), far.getX()), 0, mid(corner.getZ(), far.getZ())));
+            points.add(middle(seed, chunkX, chunkZ));
             for (int i = 0; i <= 2; i++) {
                 for (int k = 0; k <= 2; k++) {
                     points.add(corner.offset(turned(turn, x1 + (x2 - x1) * i / 2, z1 + (z2 - z1) * k / 2)));
