@@ -21850,7 +21850,7 @@ hash = "a3a79dac05d426f051a66df459c34312d1746ec787e2e8fcb0a357dae3a45204"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/caladan_keep.json"
-hash = "2b33ba2d53a55b78fa5afe1ce5fc09daeb4287f0013ef8dec7a8dd2b571bf2d5"
+hash = "5ae56879e3e2e3f520da1449172bdd29e715c698653fb56b66e1233cc962507d"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/caladan_village.json"
@@ -23090,7 +23090,7 @@ hash = "04b44616c79008d88a0670939a2c85c0d976d22cbcdc20ec5cc25e68aa997862"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/caladan_keep.json"
-hash = "ba39a726dd4bb537b1ca45c176ea71e055275571d60e749ead38be6c1d39ca71"
+hash = "da5260c4c7adcf92609d6dbc9ba3d06f64688f02013a8243409b6528a222225b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/carryall_drop.json"
@@ -23490,19 +23490,19 @@ hash = "e48c2eafb5ba99969c28688c1b9ae2b6c8a6de50f29fc4a2c465e2474df970fa"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_hamlet.json"
-hash = "905947cc7b461cea881384d84f28a834a2c7c13ab6fac94d8ed3d46cbe9729ce"
+hash = "2a7e611afa0c36fc7073f754a892be3f92757600c2750b7c9969aa97d4828e46"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_keep.json"
-hash = "fecce9872e64a3851b92900cb36c691941da7b5a53cf66ce0a8315a786b681e5"
+hash = "0dd95aa24e8c69d1708b7092265678c4688cac5d0dffbd2d9ac79805c1b0be57"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_seats.json"
-hash = "c09eecb6da7cd586656a5d0b2ef9b4bf99172c9d98ee6c2d148d2e3391c30f86"
+hash = "badae390d2eac299a2945b97eb6eb65fc3ba6491279f02a9e7c4a3e2019ebd20"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_village.json"
-hash = "80155b4af554bb5e261f27015a34e50b071f20f03dea9b55c6ed88718261c0f9"
+hash = "f74a582bb7876cd72d7c5c2b60c0ae8345623fe42aaf041178a6875b4ec088a7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carryall_drop.json"
@@ -23622,7 +23622,7 @@ hash = "fb51f1a57d852454c2f56655ab614851d88dbbcfc793cd9ed0cb0c4928e4ccfb"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/osc_ginaz.json"
-hash = "bde2daefd34a90faa5265f1db931aef1a8579ef1e484a43b9165c01f289a81b7"
+hash = "59c03309504e07a60c4e5aa64a7f8ad16a0e250503f97a8bdd8eb70c6b29e851"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/osc_wood.json"
@@ -27514,7 +27514,7 @@ hash = "2c9369fbcdb39b3a345b1789582e47235d873b1647a22aaea825ca524a90f80f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_rumours.js"
-hash = "3ae12a1f8f1320a46c9527aaaa1f3a94340c3ea116b35d64b04a6ff284f742bb"
+hash = "31790e04cdf31b053636117fced8012282b5aaef1ceb6de0714712e490f31536"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_town.js"
