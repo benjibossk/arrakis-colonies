@@ -49,7 +49,7 @@ function boot(change) {
   // a world and who stands in it. built: { tag, x, z, r }, the structures the scripts look for by their tag
   const land = dim => {
     const here = () => w.entities.filter(e => (e.level || level) === l)
-    const l = { dimension: dim, getChunk() {}, getChunkSource: () => ({ addRegionTicket: (kind, at) => { const k = at.x + ',' + at.z; if (!(k in w.made)) w.made[k] = 2 }, getChunkNow: (x, z) => { const k = x + ',' + z; return !(k in w.made) || w.never || --w.made[k] > 0 ? null : { getAllReferences: () => ({ isEmpty: () => true, forEach() {} }) } }, randomState: () => 'seed',
+    const l = { dimension: dim, getChunk() {}, getChunkSource: () => ({ getGeneratorState: () => ({ possibleStructureSets: () => ['dune:works', 'minecraft:mineshafts'].map(k => ({ getRegisteredName: () => k })), hasStructureChunkInRange: (o, x, z, far) => { assert(far >= 4); return o.getRegisteredName() != 'dune:works' || !!(w.works && w.works(x, z)) } }), addRegionTicket: (kind, at) => { const k = at.x + ',' + at.z; if (!(k in w.made)) w.made[k] = 2 }, getChunkNow: (x, z) => { const k = x + ',' + z; return !(k in w.made) || w.never || --w.made[k] > 0 ? null : { getAllReferences: () => ({ isEmpty: () => true, forEach() {} }) } }, randomState: () => 'seed',
       // the noise: a sea everywhere, unless a test says otherwise
       getGenerator: () => ({ getSeaLevel: () => 63, getBaseHeight: (x, z, kind) => { w.looks++; const top = w.noise ? w.noise(x, z) : 64; return kind == 'floor' && !w.noise ? top - 9 : top } }) }), registryAccess: () => null, hutAt: {}, setBlockAndUpdate(pos, b) { this.hutAt[[pos.x, pos.y, pos.z]] = { pos, setRotationMirror() {}, setPackName(n) { this.pack = n }, setBlueprintPath(f) { this.file = f } } }, getBlockEntity(pos) { return this.hutAt[[pos.x, pos.y, pos.z]] },
       getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }),
@@ -125,7 +125,7 @@ function boot(change) {
   }
   const ctx = vm.createContext({
     Java: { loadClass: n => mc[n] || assert.fail('no class ' + n) }, BlockPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, duneHabiller: (c, h) => { c.dressed = h },
-    DEEP_TICKET: 'deep', $DeepChunk: function (x, z) { this.x = x; this.z = z }, $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z) => !w.lived(x, z), playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key, name) => { w.where = at; w.named = name; return new Comp('dune.' + key, ['1', '2']) },
+    DEEP_TICKET: 'deep', $DeepChunk: function (x, z) { this.x = x; this.z = z }, $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z, own) => { w.scenery = own; return !w.lived(x, z) }, playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key, name) => { w.where = at; w.named = name; return new Comp('dune.' + key, ['1', '2']) },
     console: { log() {}, info: m => w.info.push(m), warn: m => { throw Error(m) }, error: m => { throw Error(m) } },
     Text: { translate: (k, a) => new Comp(k, a), of: t => new Comp(null, null, String(t)) },
     Item: { of: (id, n) => ({ id, count: n || 1, getDescriptionId: () => 'item.' + id.replace(':', '.') }) },
@@ -799,6 +799,19 @@ test('the ground of the town: inside its bounds, small enough for one command', 
   law.streets.forEach(r => assert(r[2] < w[0] || r[0] > w[3] || r[3] < w[2] || r[1] > w[5], 'a street in the pond'))
   law.huts.forEach(h => assert(Object.keys(t.TOWN_STOCK).concat('townhall', 'residence', 'tavern').includes(h[0]) && h[1].split('/').pop().startsWith(h[0]), h[0]))
 })
+test('the search: a place known from the seed is left alone before any chunk is made', b => {
+  const t = boot(b); t.player('Ann', { level: t.world(SOOT), x: 32, z: 13, house: 'harkonnen', blockPosition: () => 0 }); t.w.noise = () => 64; t.w.works = () => true; t.open(); t.tick(1000)
+  assert.deepEqual(Object.keys(t.w.made), [], 'chunks made for a place already taken'); assert(!t.w.founded)
+  t.w.works = (x, z) => x < 0; t.tick(3000); assert.strictEqual(t.w.founded, 1, 'the free side is never found'); assert(t.list().find(o => o.k == t.VIL_TOWNS.harkonnen.k).x > 0)
+})
+// the two real lines of dune_landing.js which tell a camp from the scenery
+test('a natural vent is not a camp, a barrel is', () => {
+  const src = read('dune_landing.js'), box = { LandBlockPos: function () {}, ImmChunkPos: function () {}, ImmColonies: { getInstance: () => ({ getColonyByPosFromWorld: () => null }) }, ImmClaims: { api: () => ({ isManagerLoaded: () => false }) } }
+  const free = vm.runInNewContext('(' + /function landFree[\s\S]*?\n}/.exec(src.replace(/\r/g, ''))[0] + ')', box)
+  const at = (ids, own, more) => free({ getBlock: x => ({ id: ids[x] }), getChunk: () => Object.assign({ hasAnyStructureReferences: () => false, getInhabitedTime: () => 0, getBlockEntitiesPos: () => ids.map((k, i) => ({ getX: () => i, getY: () => 0, getZ: () => 0 })) }, more) }, 0, 0, own)
+  const F = 'minecraft:campfire', B = 'minecraft:barrel'
+  assert.deepEqual([at([]), at([F]), at([F], [F]), at([F, B], [F]), at([B]), at([], [F], { hasAnyStructureReferences: () => true }), at([], [F], { getInhabitedTime: () => 80000 })], [true, false, true, false, false, false, false])
+})
 // the size of a plan, read from its file
 function planSize(pack, plan) {
   const root = path.join(__dirname, '..', 'mods-src', 'dune-pillards', 'src', 'main', 'resources', 'blueprints', 'dune_pillards'), raw = zlib.gunzipSync(fs.readFileSync(path.join(root, pack, plan + '.blueprint')))
@@ -825,6 +838,7 @@ test('the plots of every town: no hut on another, on a street, on a lamp or out 
 test('the works of Giedi Prime: born by itself, its own ground, its own overseer', b => {
   const t = boot(b), p = t.player('Ann', { level: t.world(SOOT), x: 32, z: 13, house: 'harkonnen', blockPosition: () => 0 }), law = t.VIL_TOWNS.harkonnen; t.w.noise = () => 64; t.open(); t.tick(400)
   const col = Object.values(t.w.cols)[0], v = t.list().find(o => o.k == law.k); assert(col && v, 'no town on Giedi Prime'); assert.strictEqual(t.w.founded, 1)
+  assert.deepEqual([...t.w.scenery], ['minecraft:campfire'], 'a natural vent taken for a camp')
   assert.strictEqual(col.huts.length, 13); assert.strictEqual(col.dressed, 'harkonnen'); assert.deepEqual(col.perm.ranks, { [law.owner]: 'owner' }); assert.strictEqual(v.dim, SOOT); assert.strictEqual(t.vilHouse(v), 'harkonnen'); assert.strictEqual(t.vilSize(v), 2)
   assert(t.w.ran.filter(c => / (fill|setblock|forceload) /.test(c)).every(c => c.includes('in ' + SOOT)), 'the ground of another world'); assert.deepEqual(t.w.notes, ['town|founded|harkonnen'])
   const cmds = t.townGround(law, { x: 0, y: 64, z: 0 }); assert(!cmds.some(c => /water|grass|dirt|undefined/.test(c)), 'a garden on Giedi Prime')
@@ -1006,12 +1020,12 @@ const defects = [
   [T, "if (!tskAlone(s, h, c) || !tskWild", 'if (!tskWild', 'a town on the head of a player'],
   [T, "|| !tskAlone(s, h, c)) return leave", ') return leave', 'a town under a traveller'],
   [T, "if (site.why) return next()", '', 'chunks made in the sea'],
-  [T, "|| !tskWild(level, c)) return next()", ') return next()', 'a town in a colony'],
-  [T, "|| !tskWild(level, c)) return next()", '|| !townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return next()', 'the server waits for MineColonies'],
+  [T, "|| !tskWild(level, c) ||", '||', 'a town in a colony'],
+  [T, "|| !tskWild(level, c) ||", '|| !townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24)) ||', 'the server waits for MineColonies'],
   [T, "if (!townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return leave('a colony is close')", '', 'a town in a colony after all'],
   [T, "if (src.getChunkNow(q[0], q[1]) == null) return", 'if (false) return', 'the server waits for the chunks'],
   [T, "++waited > TSK.wait ?", 'false ?', 'a ground waited for ever'],
-  [T, "if (!landFree(level, q[0], q[1])) return leave('not wild')", '', 'a town on a village'],
+  [T, "if (!landFree(level, q[0], q[1], VIL_TOWNS[h].scenery)) return leave('not wild')", '', 'a town on a village'],
   [T, "if (site.why) return leave(site.why)", '', 'the real ground is not looked at'],
   [T, 's.scheduleInTicks(1, next)', 'next()', 'the land read in one go'],
   [T, "if (townBusy || townLoad(s)[h]) return   //", '//', 'a second town beside the one of an operator'],
@@ -1022,6 +1036,9 @@ const defects = [
   [T, "  tskTold[h + id] = 1", '  Object.keys(VIL_TOWNS).forEach(o => { tskTold[o + id] = 1 })', 'the second town is never spoken of'],
   [T, ", vilSietch(v)))   // dune_ops.js", ", 'Orsa'))", 'the town under another name'],
   [T, "'fundamentals/miner1', 17,", "'fundamentals/miner1', 13,", 'a hut on a street'],
+  [T, ' || tskHomes(level, c)', '', 'chunks made for a place already taken'],
+  [T, ".startsWith('dune:') &&", ".startsWith('') &&", 'the free side is never found'],
+  [T, "q[1], VIL_TOWNS[h].scenery)", 'q[1])', 'a natural vent taken for a camp'],
   [T, '[63, -8, 19]', '[60, -8, 19]', 'a stack in another'],
   [T, '${top + 1} ${z + 1} minecraft:campfire', '${top + 2} ${z + 1} minecraft:campfire', 'a fire in the air'],
   [T, "'minecraft:blackstone', 'minecraft:gray_concrete_powder'", "'minecraft:blackstone', 'minecraft:grass_block'", 'a lawn on Giedi Prime'],

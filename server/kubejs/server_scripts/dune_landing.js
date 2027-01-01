@@ -107,9 +107,12 @@ function landChunks(f, x, z) {
   return list
 }
 // A chunk is free without natural structure, container, colony, claim or long presence of players
-function landFree(lvl, cx, cz) {
+// scenery (optional): blocks with a memory that the world itself puts down, no sign of a dweller
+function landFree(lvl, cx, cz, scenery) {
   const c = lvl.getChunk(cx, cz), pos = new LandBlockPos(cx * 16 + 8, 64, cz * 16 + 8)
-  if (c.hasAnyStructureReferences() || c.getBlockEntitiesPos().size() > 0 || c.getInhabitedTime() > 72000) return false
+  let lived = 0
+  c.getBlockEntitiesPos().forEach(at => { if (!scenery || scenery.indexOf(String(lvl.getBlock(at.getX(), at.getY(), at.getZ()).id)) < 0) lived++ })
+  if (c.hasAnyStructureReferences() || lived > 0 || c.getInhabitedTime() > 72000) return false
   if (ImmColonies.getInstance().getColonyByPosFromWorld(lvl, pos) != null) return false
   const claims = ImmClaims.api()
   return !claims.isManagerLoaded() || claims.getManager().getChunk(new ImmChunkPos(lvl, pos)) == null

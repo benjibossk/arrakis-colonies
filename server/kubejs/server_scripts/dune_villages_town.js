@@ -6,7 +6,7 @@ const TOWN_KEY = 'vil_towns'
 let townBusy = false   // one founding at a time
 const TOWN = { every: 200, near: 80, people: 14, steep: 8, x: [-8, 72], z: [-27, 53], up: 48, step: 8, hold: 1200 }
 // the search: every so many ticks, so many spots a look, from so far to so far; tries: spots in all, then it gives up
-const TSK = { every: 200, spots: 3, from: 350, to: 900, tries: 600, load: 20, wait: 90, colony: 256, alone: 200 }
+const TSK = { every: 200, spots: 3, from: 350, to: 900, tries: 600, load: 20, wait: 90, colony: 256, alone: 200, homes: 5 }   // homes: chunks
 const VIL_TOWNS = {
   atreides: {
     k: 'town_atreides_caladan_2:0,0', pack: 'House Atreides - Caladan', owner: 'a7e1de50-0000-4000-8000-00000ca1ada0', name: 'House Atreides',
@@ -39,6 +39,7 @@ const VIL_TOWNS = {
       ['guardtower', 'military/guardtower1', -5, 31, 5, 5]
     ],
     streets: [[-6, -3, 70, -1], [-6, 28, 70, 30], [-6, -24, 70, -21], [28, 0, 28, 27], [54, 0, 54, 27], [55, 18, 67, 18], [15, -20, 15, -4], [38, -20, 38, -4], [55, -20, 56, -4]],
+    scenery: ['minecraft:campfire'],   // the natural vents of Giedi Prime (worldgen: scenery/giedi_vent): nobody's camp
     ground: ['minecraft:blackstone', 'minecraft:gray_concrete_powder', 'minecraft:polished_deepslate'],
     lamp: ['minecraft:polished_blackstone_wall', 'minecraft:soul_lantern'],
     lamps: [[-5, -4], [16, -4], [39, -4], [54, -4], [29, 13], [53, 13], [5, 27], [20, 27], [45, 27], [70, 27], [5, -25], [22, -25], [39, -25], [56, -25], [69, -25]],
@@ -272,6 +273,15 @@ function tskWild(level, c) {
   townMgr().getColonies(level).forEach(o => { let at = o.getCenter(); if (Math.hypot(Number(at.getX()) - c.x - 23, Number(at.getZ()) - c.z - 24) < TSK.colony) free = false })
   return free
 }
+// a place of ours may stand there: known from the seed alone, before any chunk is made. Giedi Prime is full of works
+function tskHomes(level, c) {
+  const state = level.getChunkSource().getGeneratorState()
+  let near = false
+  state.possibleStructureSets().forEach(o => {
+    if (!near && String(o.getRegisteredName()).startsWith('dune:') && state.hasStructureChunkInRange(o, (c.x + 32) >> 4, (c.z + 13) >> 4, TSK.homes) == true) near = true
+  })
+  return near
+}
 // the shape of the land, from the noise only: no chunk is made. A column costs some milliseconds: one a tick. good(site) at the end
 function tskSite(s, level, c, good) {
   const src = level.getChunkSource(), gen = src.getGenerator(), rnd = src.randomState(), tops = [], todo = []
@@ -314,7 +324,7 @@ function townSeek(s, h) {
       return tskSave(s, h, one)
     }
     const c = tskSpot(++one.n, x, z)
-    if (!tskAlone(s, h, c) || !tskWild(level, c)) return next()
+    if (!tskAlone(s, h, c) || !tskWild(level, c) || tskHomes(level, c)) return next()
     tskSite(s, level, c, site => {
       if (site.why) return next()
       tskBusy = false
@@ -349,7 +359,7 @@ function tskOpen(s, h, one) {
         waited = 0
         chunks.shift()
         s.runCommandSilent(`execute in ${dim} run forceload add ${q[0] * 16} ${q[1] * 16}`)
-        if (!landFree(level, q[0], q[1])) return leave('not wild')   // dune_landing.js
+        if (!landFree(level, q[0], q[1], VIL_TOWNS[h].scenery)) return leave('not wild')   // dune_landing.js
         return s.scheduleInTicks(TSK.load, next)
       }
       if (!townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return leave('a colony is close')   // its chunk is there now
