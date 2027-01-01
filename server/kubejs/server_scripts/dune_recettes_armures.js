@@ -18,4 +18,16 @@ ServerEvents.recipes(e => {
       e.shaped('dune:' + f + '_' + p, formes[p], { M: tissus[f][0], D: tissus[f][1] })
     })
   })
+  // The ladder (DUNE_TIERS in startup_scripts/dune_armures.js): each step is made from the piece below. The two last ones are forged
+  // at the smithing table, which keeps the enchantments: the pennant and a diamond, then the war standard and a tooth of the worm.
+  ;['atreides', 'harkonnen'].forEach(f => {
+    Object.keys(formes).forEach(p => {
+      const at = t => 'dune:' + f + (t ? '_' + t : '') + '_' + p
+      e.shaped(at('recruit'), formes[p], { M: 'minecraft:leather', D: tissus[f][1] })
+      e.shaped(at('trooper'), [' M ', 'MXM'], { M: 'minecraft:iron_ingot', X: at('recruit') })
+      e.shaped(at(''), [' M ', 'MXM'], { M: P, X: at('trooper') }).id('dune:' + f + '_' + p + '_from_trooper')
+      e.smithing(at('elite'), 'dune:fanion_' + f, at(''), 'minecraft:diamond')
+      e.smithing(at('champion'), 'dune:etendard_' + f, at('elite'), 'dunemm:wormteeth')
+    })
+  })
 })

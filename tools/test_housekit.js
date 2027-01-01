@@ -24,6 +24,7 @@ const ctx = {
 vm.createContext(ctx)
 vm.runInContext(src + '\n;globalThis.houseKit = houseKit; globalThis.houseOwed = houseOwed; globalThis.KITS = HOUSE_KITS', ctx)
 
+const LADDER = ['atreides', 'harkonnen']
 const all = p => p.bag.concat(Object.values(p.worn)).map(i => i.id).sort()
 const kit = house => Array.from(ctx.KITS[house]).map(k => k[0]).sort()
 
@@ -43,15 +44,17 @@ assert(dressed.bag.some(i => i.id == 'dunemm:stillsuit_chestplate'), 'a piece wa
 Object.keys(ctx.KITS).filter(h => h != 'fremen').forEach(h => {
   const p = player(h)
   ctx.houseKit(p)
-  // one piece of the House's dress, worn at once; never the armour
-  assert.deepStrictEqual(Object.keys(p.worn), ['head'], h)
-  assert.strictEqual(p.worn.head.id, 'dune:' + h + '_helmet')
+  // the dress of the House, worn at once; never its real armour
+  assert.deepStrictEqual(Object.keys(p.worn), LADDER.includes(h) ? ['head', 'chest', 'legs', 'feet'] : ['head'], h)
+  assert.strictEqual(p.worn.head.id, 'dune:' + h + (LADDER.includes(h) ? '_recruit' : '') + '_helmet')
   assert.deepStrictEqual(all(p), kit(h))
-  assert(!kit(h).some(id => /_(chestplate|leggings|boots)$/.test(id)), h + ': an armour')
+  // the oath gives the first step of the ladder and nothing better (dune_armures.js); a House without a ladder yet gives its helmet
+  if (LADDER.includes(h)) kit(h).filter(id => /_(helmet|chestplate|leggings|boots)$/.test(id)).forEach(id => assert(id.startsWith(`dune:${h}_recruit_`), id + ': too good for a recruit'))
+  else assert(!kit(h).some(id => /_(chestplate|leggings|boots)$/.test(id)), h + ': an armour')
   const hat = player(h, { head: item('minecraft:iron_helmet') })
   ctx.houseKit(hat)
   assert.strictEqual(hat.worn.head.id, 'minecraft:iron_helmet', 'the worn piece was replaced')
-  assert(hat.bag.some(i => i.id == 'dune:' + h + '_helmet'), 'the helmet was lost')
+  assert(hat.bag.some(i => i.id == 'dune:' + h + (LADDER.includes(h) ? '_recruit' : '') + '_helmet'), 'the helmet was lost')
 })
 
 // a full bag: the rest is kept, and comes once, as room is made

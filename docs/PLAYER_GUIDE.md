@@ -12,8 +12,8 @@ Short version of how a game goes. The quest book in the game says the same thing
 
 | House | Difficulty | You start with | You live with |
 | --- | --- | --- | --- |
-| Atreides | easy | a sword, the House helmet, a windtrap, bread | a little less heat |
-| Harkonnen | normal | a pistol, the House helmet, iron, coal, plasteel | 2 more hearts; more heat and thirst; the worm hears you sooner |
+| Atreides | easy | a sword, the recruit outfit of the House, a windtrap, bread | a little less heat |
+| Harkonnen | normal | a pistol, the recruit outfit of the House, iron, coal, plasteel | 2 more hearts; more heat and thirst; the worm hears you sooner |
 | Corrino | normal | a Sardaukar blade and helmet, 60 solari | half the tribute, and a fine instead of soldiers |
 | Smugglers | hard | a blade, a smuggler helmet, solari, spice, a spyglass | cheaper caravans, a lighter step |
 | Bene Gesserit | hard | a kindjal, the Sisterhood's headdress, 2 literjons, spice | heat is easier, camps look for you less; 2 hearts fewer |

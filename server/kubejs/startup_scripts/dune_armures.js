@@ -38,6 +38,19 @@ DUNE_ARMURES.emperor = { nom: 'Imperial Court', defense: [1, 3, 2, 1], dur: 12, 
 // Sardaukar court dress and Salusa sealed suit (tools/sardaukar_tenues.py): costumes, level of leather, no recipe yet
 DUNE_ARMURES.kaitain = { nom: 'Kaitain Court', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
 DUNE_ARMURES.salusa = { nom: 'Salusa Sealed', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
+// The ladder of a House, as leather, chain, iron, diamond and netherite: dune:<house>_<tier>_<piece>. The set dune:<house>_<piece>
+// above is the third step. Recipes: server_scripts/dune_recettes_armures.js. The first step is given by the oath (dune_houses.js).
+// MineColonies ranks armour by its protection, so that the guards of a colony take every step.
+const DUNE_TIER_HOUSES = ['atreides', 'harkonnen']
+const DUNE_TIERS = {
+  recruit: { nom: 'Recruit', defense: [1, 3, 2, 1], dur: 10, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  trooper: { nom: 'Trooper', defense: [2, 5, 4, 1], dur: 18, tough: 0, kb: 0, repair: 'minecraft:iron_ingot' },
+  elite: { nom: 'Elite', defense: [3, 8, 6, 3], dur: 33, tough: 2, kb: 0, repair: 'dune:plasteel_sheet' },
+  champion: { nom: 'Champion', defense: [3, 8, 6, 3], dur: 40, tough: 3, kb: 0.1, repair: 'dune:plasteel_sheet' }
+}
+DUNE_TIER_HOUSES.forEach(h => Object.keys(DUNE_TIERS).forEach(t => {
+  DUNE_ARMURES[h + '_' + t] = Object.assign({}, DUNE_TIERS[t], { nom: DUNE_ARMURES[h].nom + ' ' + DUNE_TIERS[t].nom, ench: DUNE_ARMURES[h].ench })
+}))
 // piece: [English label, durability unit (vanilla values)]
 const DUNE_PIECES = { helmet: ['Helmet', 11], chestplate: ['Chestplate', 16], leggings: ['Leggings', 15], boots: ['Boots', 13] }
 
