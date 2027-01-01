@@ -50,7 +50,7 @@ function boot(change) {
       isAlive() { return this.hp > 0 && !this.gone }, isPlayer: () => false, setHealth(n) { this.hp = n }, getTags() { return this.tags }, getHealth() { return this.hp }, getMaxHealth() { return this.max },
       distanceToSqr(o) { return (this.x - o.x) ** 2 + (this.y - o.y) ** 2 + (this.z - o.z) ** 2 }, onGround: () => true,
       isCreative: () => false, isSpectator: () => false, marks: new Set(), addTag(k) { this.marks.add(k) }, removeTag(k) { this.marks.delete(k) }, teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z }, setTarget() {}, discard() { this.gone = true; w.entities = w.entities.filter(e => e !== this) } }, over)
-    en.potionEffects = { add(k) { en.lit = k } }
+    en.potionEffects = { add(k, n, more) { en.lit = k; en.litFor = [n, more] } }
     return en
   }
   // a world and who stands in it. built: { tag, x, z, r }, the structures the scripts look for by their tag
@@ -161,6 +161,7 @@ function boot(change) {
     opsLoaded: () => !w.unloaded, opsHigh: (sv, at, x, z) => w.ground(x, z), opsBlockId: () => w.top || 'minecraft:sand', opsRoom: (sv, dim, n) => Math.min(n, w.room || 99),
     opsSoldiers: (sv, dim, tag) => w.entities.filter(e => e.level === world(dim) && e.tags.contains(tag) && e.isAlive()),
     TRIAL_REP: 15, SIETCH_ROOMS: { workshop: 9999 }, isStillsuit: (p, slot) => p.suit == slot,
+    tentSet: (p, text, forced) => { p.bed = text.split(' ').map((n, i) => (i ? Number(n) : n)).concat([forced]) },   // dune_landing.js
     planTeam: p => p.team.map(q => q.uuid), eraLoad: () => ({ era: w.era }),
     mprPlaceAt: (l, x, y, z) => w.places.find(q => Math.hypot(q.x - x, q.z - z) < q.r) || null,
     dvCount: (p, id) => p.bag[id] || 0, dvTake: (p, id, n) => { p.bag[id] -= n },
@@ -173,11 +174,11 @@ function boot(change) {
     .concat([cut('dune_storyplaces.js', 'stpAt')])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => runIn(t, ctx, ''))
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js', 'dune_villages_raids.js', 'dune_villages_rumours.js'].forEach(f => runIn(src(f), ctx, f))
+  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js', 'dune_villages_raids.js', 'dune_villages_rumours.js', 'dune_villages_friends.js'].forEach(f => runIn(src(f), ctx, f))
   // the places of the world: w.sites, by set, [square x, square z, x, z]
   ctx.vruSpan = () => 1024; ctx.vruSite = (l, set, rx, rz) => { w.asked = (w.asked || 0) + 1; if (w.sites == 'broken') throw new Error('no world'); const o = ((w.sites || {})[set] || []).find(o => o[0] == rx && o[1] == rz); return o ? [o[2], o[3]] : null }
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilSeat, vilRing, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilOwn, vilNeed, vilRumour, vilTier, vilTeam,
-    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, TOWN_GUESTS, townSite, townGrows, townChief, townGround, townLoad, VRD, VRD_SIDES, VRD_TROOPS, vrdMem, vrdFoe, vrdCount, vrdDue, vilRaided, VRU, VRU_WORLDS, vruMem, vruPick, vruHear, vruFind, vruFar, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, TOWN_GUESTS, townSite, townGrows, townChief, townGround, townLoad, VRD, VRD_SIDES, VRD_TROOPS, vrdMem, vrdFoe, vrdCount, vrdDue, vilRaided, VRU, VRU_WORLDS, vruMem, VFR, vfrGuide, vruPick, vruHear, vruFind, vruFar, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -197,7 +198,8 @@ function boot(change) {
     return true
   }
   const player = (name, over) => {
-    const p = entity(Object.assign({ username: name, uuid: 'u-' + name, house: 'atreides', rep: 60, level, server: s, isPlayer: () => true, isPassenger: () => false, isCrouching: () => false, said: [], shown: [], bag: {}, got: {},
+    const p = entity(Object.assign({ username: name, uuid: 'u-' + name, house: 'atreides', rep: 60, level, server: s, isPlayer: () => true, isPassenger: () => false, isCrouching: () => false, said: [], shown: [], bag: {}, got: {}, bed: null, blockPosition() { return { getX: () => Math.floor(this.x), getY: () => Math.floor(this.y), getZ: () => Math.floor(this.z) } },
+      getRespawnPosition() { return this.bed && { getX: () => this.bed[1], getZ: () => this.bed[3] } }, getRespawnDimension() { return { location: () => this.bed[0] } },
       tell(m) { this.said.push(m) }, setStatusMessage(m) { this.status = m }, give(i) { this.got[i.id] = (this.got[i.id] || 0) + i.count } }, over))
     p.team = [p]
     w.players.push(p)
@@ -1104,6 +1106,49 @@ test('the search is asked once, a square a tick, and a world which fails is left
   o.run(o.p, 'dune_village'); assert(o.p.said.some(m => /rumour/.test(m.key)))
   const far = told(b, RUMOUR_SITES, { x: 400 }); far.look(4); assert(!far.w.asked, 'nobody is near')
 })
+// ---------- what a village does for a friend ----------
+const friend = (b, n, sites, over) => { const t = told(b, sites || RUMOUR_SITES, over); t.edit(st => { t.vilMan(st.list[0], t.p.uuid).p = n }); t.look(3); return t }
+const button = (p, k) => p.shown.some(o => o.translate == 'dune.vil.' + k)
+test('a bed for a friend', b => {
+  const s = friend(b, 39); s.run(s.p, 'dune_village'); assert(!button(s.p, 'bed_button') && !button(s.p, 'guide_button'), 'a guest is a friend')
+  s.run(s.p, 'dune_village bed'); assert(s.heard(s.p, 'vil.friend_no')); assert.strictEqual(s.p.bed, null, 'a bed for a guest')
+  s.run(s.p, 'dune_village guide'); assert(s.heard(s.p, 'vil.friend_no')); assert.strictEqual(s.vfrGuide(s.p), null)
+  const t = friend(b, 40), { p } = t
+  t.run(p, 'dune_village'); assert(button(p, 'bed_button')); p.onGround = () => false; t.run(p, 'dune_village bed'); assert.strictEqual(p.bed, null, 'a bed in the air')
+  p.onGround = () => true; t.run(p, 'dune_village bed'); assert(t.heard(p, 'vil.bed')); assert.deepEqual(p.bed, ['dune:caladan', 0, 64, -7, true])
+  t.run(p, 'dune_village'); assert(!button(p, 'bed_button'), 'the same bed again')
+  p.bed = [OPS, 0, 64, -7, true]; t.run(p, 'dune_village'); assert(button(p, 'bed_button'), 'a bed of another world'); p.bed = ['dune:caladan', 90, 64, -7, true]; t.run(p, 'dune_village'); assert(button(p, 'bed_button'), 'a bed far away')
+  p.bed = null; t.edit(st => { st.list[0].rl = t.w.time }); t.run(p, 'dune_village'); assert(!button(p, 'bed_button'), 'a bed after a raid lost')
+  t.run(p, 'dune_village bed'); assert(t.heard(p, 'vil.raid.shut')); assert.strictEqual(p.bed, null)
+})
+test('a guide to the rumour', b => {
+  const t = friend(b, 40), { p } = t
+  t.run(p, 'dune_village guide'); assert(t.heard(p, 'vil.guide_none'), 'nothing was heard yet')
+  t.run(p, 'dune_village'); assert(button(p, 'guide_button')); t.tick(40); assert(!p.status, 'nobody was asked')
+  t.run(p, 'dune_village guide'); assert(t.heard(p, 'vil.guide')); t.tick(20)
+  assert.strictEqual(p.status.key, 'dune.vil.guide_bar'); assert.deepEqual([p.status.args[0].key, p.status.args[1].key, p.status.args[2]], ['dune.vil.place.village', 'dune.dir.1', 510])
+  t.run(p, 'dune_village'); assert(button(p, 'guide_stop_button') && !button(p, 'guide_button'))
+  p.status = null; p.level = t.world(OPS); t.tick(40); assert(!p.status, 'a way in another world'); p.level = t.world('dune:caladan')
+  p.x = 300; p.z = 200; t.tick(20); assert.deepEqual([p.status.args[1].key, p.status.args[2]], ['dune.dir.2', 200])
+  p.z = 330; t.tick(20); assert.strictEqual(p.status.key, 'dune.vil.guide_there'); assert.strictEqual(t.vfrGuide(p), null); t.look(2); assert(t.heard(p, 'vil.found'), 'led to a place which is not found')
+  // sent away from anywhere; gone by themselves after the next day; lost without a noise
+  const o = friend(b, 40), q = o.p, ask = () => { q.x = 0; q.z = -7; o.run(q, 'dune_village'); o.run(q, 'dune_village guide'); assert(o.vfrGuide(q)) }
+  ask(); q.x = 5000; o.run(q, 'dune_village guide'); assert(o.heard(q, 'vil.guide_left')); assert.strictEqual(o.vfrGuide(q), null)
+  ask(); o.w.time += 24000; o.tick(20); assert(o.vfrGuide(q), 'gone too early'); o.w.time += 24000; q.said.length = 0; o.tick(20); assert(o.heard(q, 'vil.guide_left')); assert.strictEqual(o.vfrGuide(q), null)
+  q.persistentData.putString('dune_guide', '{'); const said = o.quiet(); o.tick(60); assert.strictEqual(said.length, 1, 'an error every second')
+})
+test('the price of a friend', b => {
+  const t = town(b); t.found(); t.tick(600); const k = t.v().k, hero = 'minecraft:hero_of_the_village', man = t.w.entities.find(e => e.type == 'minecraft:villager' && e.tags.contains('vil_guest'))
+  const click = en => { t.p.lit = null; assert(!t.touch(t.p, en), 'the stall is closed'); return t.p.lit }, know = n => t.edit(st => { t.vilMan(t.vilGet(st, k), t.p.uuid).p = n })
+  assert(man); know(39); assert.strictEqual(click(man), null, 'for a guest'); know(40); assert.strictEqual(click(man), hero); assert.deepEqual(t.p.litFor, [20, 0], 'it lasts')
+  assert.strictEqual(click(t.put('minecraft:villager', ['caladan'], man.x, man.z, SEA)), null, 'for every villager')
+  t.p.house = 'harkonnen'; assert.strictEqual(click(man), null, 'for an enemy'); t.p.house = 'atreides'
+  t.edit(st => { t.vilGet(st, k).rl = t.w.time }); assert.strictEqual(click(man), null, 'after a raid lost'); t.edit(st => { delete t.vilGet(st, k).rl })
+  t.p.said.length = 0; t.w.time += 24000; t.tick(200); assert(t.heard(t.p, 'vil.guest.friend')); know(39); t.p.said.length = 0; t.w.time += 24000; t.tick(200); assert(t.heard(t.p, 'vil.guest.here') && !t.heard(t.p, 'vil.guest.friend'))
+  // the discount of the game: three tenths, one at least. Nobody buys a crate of it here to send it there
+  const code = read('dune_freight_engine.js'), crates = vm.runInNewContext('(' + /^const CLD_CRATES = ([\s\S]*?\n\})/m.exec(code)[1] + ')')
+  Object.values(t.TOWN_GUESTS).forEach(g => g[2].forEach(o => { const low = o[2] - Math.max(1, Math.floor(o[2] * 0.3)), c = Object.values(crates).find(q => q.from == o[0]); assert(low > 0); if (c) assert(low / o[1] * 8 >= c.pay, o[0] + ': bought here, sold there') }))
+})
 test('the worlds of the rumours', b => {
   const t = boot(b), sets = fs.readdirSync(path.join(DIR, '../data/dune/worldgen/structure_set'))
   Object.keys(RAID_AT).forEach(h => assert(t.VRU_WORLDS[RAID_AT[h]], h))
@@ -1217,7 +1262,7 @@ test('the operator calls a raid', b => {
 })
 
 function checkTexts() {
-  const code = read('dune_villages.js') + read('dune_villages_raids.js') + read('dune_villages_rumours.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
+  const code = read('dune_villages.js') + read('dune_villages_raids.js') + read('dune_villages_rumours.js') + read('dune_villages_friends.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
   const keys = Object.keys(EN).filter(k => k.startsWith('dune.vil.')).concat('dune.why.village')
   const seen = new Set(['dune.why.village']), add = k => seen.add('dune.vil.' + k), t = boot()
   for (const m of code.matchAll(/["'](?:dune\.)?(vil\.[a-z0-9_.]+)["']/g)) if (!m[1].endsWith('.')) seen.add('dune.' + m[1])
@@ -1457,6 +1502,26 @@ const defects = [
   [H, 'eras: [0, 0], never', 'eras: [1, 4], never', 'the Sisterhood can be taken'],
   [H, "VIL_HOUSES[h].words || h) + '.' + key", "h) + '.' + key", 'the warden has no words'],
   [G, "if (vilLaw(h.v).shares) return smgClaim(s, p, h)", '', 'a duel for a cave'],
+  ['dune_villages_friends.js', "&& vilTier(vilTeam(v, planTeam(p))) >= VFR.tier", "", "a stranger has a bed"],
+  ['dune_villages_friends.js', "=> vilGuest(p, v) && ", "=> ", "an enemy has a better price"],
+  ['dune_villages_friends.js', " && !vilRaided(v, vrdTime(s))\n", "\n", "a better price after a raid lost"],
+  ['dune_villages_friends.js', "m.h[m.h.length - 1]", "null", "nobody knows the way"],
+  ['dune_villages_friends.js', "String(p.getRespawnDimension().location()) == v.dim && ", "", "a bed of another world is this one"],
+  ['dune_villages_friends.js', " && Math.hypot(at.getX() - v.x, at.getZ() - v.z) <= VFR.home", "", "a bed far away is this one"],
+  ['dune_villages_friends.js', "if (!vfrSleeps(p, v)) row", "if (true) row", "the bed is offered again"],
+  ['dune_villages_friends.js', "if (vilRaided(h.v, vrdTime(s))) return vilNo(p, 'raid.shut') || null\n", "\n", "the raid is not the reason told"],
+  ['dune_villages_friends.js', "return vfrFriend(s, p, h.v) ? h.v", "return true ? h.v", "the command forgets the standing"],
+  ['dune_villages_friends.js', "if (!p.onGround()) return vilNo(p, 'bed_ground')", "", "a bed in the air"],
+  ['dune_villages_friends.js', "if (day > g.d + 1)", "if (false)", "a guide for ever"],
+  ['dune_villages_friends.js', "if (day > g.d + 1)", "if (day > g.d)", "a guide for an evening"],
+  ['dune_villages_friends.js', "if (String(p.level.dimension) != g.dim) return", "", "a way in another world"],
+  ['dune_villages_friends.js', "if (far > VFR.near) return", "return", "the guide never stops"],
+  ['dune_villages_friends.js', "directionKey(dx, dz)", "directionKey(dz, dx)", "the wrong way"],
+  ['dune_villages_friends.js', "      p.persistentData.putString(VFR_KEY, '')\n    }\n  })", "    }\n  })", "an error every second"],
+  ['dune_villages_friends.js', "en.tags.contains('vil_guest') != true || ", "", "every villager is cheap"],
+  ['dune_villages_friends.js', "VFR.deal, 0, true", "VFR.deal, 1, true", "a larger discount"],
+  ['dune_villages_friends.js', "if (v && vfrFriend(s, p, v)) p.potion", "if (v) p.potion", "a discount for everybody"],
+  [T, "if (vfrFriend(s, p, v)) p.tell(", "if (true) p.tell(", 'a guest is told of a lower price'],
   ['dune_villages_rumours.js', "left.length ? left[", "places.length ? places[", "a place found is spoken of again"],
   ['dune_villages_rumours.js', "+ day) % left.length", ") % left.length", "the same rumour every day"],
   ['dune_villages_rumours.js', ".slice(-VRU.heard)", "", "rumours kept without end"],

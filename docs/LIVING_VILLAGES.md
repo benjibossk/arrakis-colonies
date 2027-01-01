@@ -105,8 +105,10 @@ Today a player earns at most 16 a day. No reset, no slow loss.
 |---|---|---|
 | Stranger | 0 | the need of the day |
 | Guest | 15 | rumours |
-| Friend | 40 | later: better prices, a bed, a guide |
+| Friend | 40 | the trader of the day asks about a third less; a bed: who dies comes back in the village; a guide to the last rumour heard |
 | Kin | 70 | the right to claim the village, in its own way |
+
+*Built for the friend* (`dune_villages_friends.js`): two buttons on the card of the chief. The bed holds until the player sleeps elsewhere. The guide gives the way above the hotbar until the place is reached or the next day is over, and the same button sends them away. The price is the discount of the game itself (hero of the village, one second, when the stall opens). Nothing of this for a day after a raid lost. Even with the discount, eight goods cost at least what a crate of them pays.
 
 The need changes each day and is the same for everybody. Many needs are Create goods, so a workshop at home feeds a village: pipes, shafts, iron sheets, andesite alloy. Later, a taken town may receive them by train or by a depot, with nobody present.
 
