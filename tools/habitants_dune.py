@@ -390,6 +390,8 @@ if __name__ == '__main__':
     import salusa_dune; regles['citoyens']['salusa'] = salusa_dune.ecrire(reliefs, mc)  # people of Salusa Secundus
     import tenue_guerre_fremen; regles['citoyens']['fremenwar'] = tenue_guerre_fremen.ecrire(reliefs, mc)  # war dress worn beyond Arrakis
     import sardaukar_tenues; regles['citoyens']['corrino'].update(sardaukar_tenues.ecrire(reliefs, mc))  # court and Salusa Sardaukar
+    import paliers_dune                                       # House tiers: recruit, trooper, elite, champion
+    for m, j in paliers_dune.ecrire(reliefs, mc).items(): regles['citoyens'][m].update(j)
     import tenues_joueur; tenues_joueur.ecrire(reliefs)  # the armour worn by players, cut out of the NPC outfits above
     for d in reliefs: json.dump(regles, open(d+'/relief/_regles.json', 'w'), indent=1)
     if len(sys.argv) > 4:
