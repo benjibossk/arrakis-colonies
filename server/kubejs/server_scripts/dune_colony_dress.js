@@ -57,12 +57,12 @@ ServerEvents.tick(event => {
 // They take the look of the House (marker read by dune-pillards) and its blade; the armour stays on them, unseen.
 // Their blows do not depend on the weapon. Called by the sweep of dune_pillards.js.
 function cdrMercenary(ent) {
-  const named = ent.getCustomName()
-  if (named != null && String(named.getStyle().getInsertion() || '').indexOf('dune:') == 0) return
   const c = ent.getColony(), style = c == null ? 'default' : String(c.getTextureStyleId())
   let house = duneMaison(style)
   if (!DUNE_LAME_GARDE[house]) house = 'contrebande'
-  ent.setCustomName(Component.literal('Mercenary').insertion('dune:' + cdrStyle(house) + '/knight'))
+  const look = 'dune:' + cdrStyle(house) + '/knight', named = ent.getCustomName()
+  if (named != null && String(named.getStyle().getInsertion() || '') == look) return   // those hired before an oath change with it
+  ent.setCustomName(Component.literal('Mercenary').insertion(look))
   ent.setItemSlot('mainhand', Item.of('dune:' + DUNE_LAME_GARDE[house]))
   ent.setDropChance('mainhand', 0)
 }

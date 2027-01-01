@@ -64,6 +64,11 @@ function check(source) {
   w.wait()
   assert.deepStrictEqual([a, b, d].map(m => [m.name.getStyle().getInsertion(), m.hand, m.drop, m.n]), [
     ['dune:corrino/knight', 'dune:lame_sardaukar', 0, 1], ['dune:contrebande/knight', 'dune:lame_contrebande', 0, 1], ['dune:benegesserit/knight', 'dune:lame_gom_jabbar', 0, 1]])
+  w.wait()
+  assert.strictEqual(a.n, 1, 'dressed once')
+  chosen.style = 'harkonnen'   // the colony changes its House: those already hired change too
+  w.wait()
+  assert.deepStrictEqual([a.name.getStyle().getInsertion(), a.hand, a.n, b.n], ['dune:harkonnen/knight', 'dune:' + w.ctx.lames.harkonnen, 2, 1])
 }
 const script = read('dune_colony_dress.js')
 check(script)
