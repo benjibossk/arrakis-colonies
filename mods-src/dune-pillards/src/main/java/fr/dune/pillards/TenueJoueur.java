@@ -204,23 +204,24 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
     /** A dark lining over the skin, or its colours show between the plates (neck, hips, hands). */
     private static void doublure(PlayerModel<?> m, PoseStack pose, MultiBufferSource buf, int light, LivingEntity e) {
         var tete = portee(e, EquipmentSlot.HEAD);
-        if (tete != null && tete.fermee) doubler(m.head, pose, buf, light);
+        if (tete != null && tete.fermee) doubler(m.head, 0.08F, pose, buf, light);
         if (portee(e, EquipmentSlot.CHEST) != null) {
-            doubler(m.body, pose, buf, light);
-            doubler(m.leftArm, pose, buf, light);
-            doubler(m.rightArm, pose, buf, light);
+            doubler(m.body, -0.12F, pose, buf, light);
+            doubler(m.leftArm, -0.12F, pose, buf, light);
+            doubler(m.rightArm, -0.12F, pose, buf, light);
         }
         if (portee(e, EquipmentSlot.LEGS) != null) {
-            doubler(m.leftLeg, pose, buf, light);
-            doubler(m.rightLeg, pose, buf, light);
+            doubler(m.leftLeg, -0.12F, pose, buf, light);
+            doubler(m.rightLeg, -0.12F, pose, buf, light);
         }
     }
 
-    private static void doubler(ModelPart os, PoseStack pose, MultiBufferSource buf, int light) {
-        float x = os.xScale, y = os.yScale, z = os.zScale;
-        os.xScale = x * 1.02F; os.yScale = y * 1.005F; os.zScale = z * 1.03F;
+    /** dy, in pixels: a part grows from its joint, so its end there would stay in the plane of the skin and flicker. */
+    private static void doubler(ModelPart os, float dy, PoseStack pose, MultiBufferSource buf, int light) {
+        float x = os.xScale, y = os.yScale, z = os.zScale, h = os.y;
+        os.xScale = x * 1.02F; os.yScale = y * 1.02F; os.zScale = z * 1.03F; os.y = h + dy;
         os.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(BLANC)), light, OverlayTexture.NO_OVERLAY, TISSU);
-        os.xScale = x; os.yScale = y; os.zScale = z;
+        os.xScale = x; os.yScale = y; os.zScale = z; os.y = h;
     }
 
     private static java.lang.reflect.Field cape;
