@@ -106,9 +106,15 @@ public class VehicleEntity extends Entity {
     private double lerpYRot;
     private double lerpXRot;
 
+    /** About 23 degrees: the widest turn that keeps the front wheels clear of the bodies. */
+    private static final float MAX_STEER = 0.4F;
+
     // Animation state, only meaningful on clients.
     public float wheelAngle;
     public float wheelAngleO;
+    /** Front wheels, radians, to the right when positive. */
+    public float steer;
+    public float steerO;
     public float flapPhase;
     public float flapPhaseO;
 
@@ -899,12 +905,16 @@ public class VehicleEntity extends Entity {
     private void animate() {
         wheelAngleO = wheelAngle;
         flapPhaseO = flapPhase;
+        steerO = steer;
         double dx = getX() - xo;
         double dz = getZ() - zo;
         if (kind.wheelRadius > 0) {
             Vec3 forward = Vec3.directionFromRotation(0, getYRot());
             double travelled = dx * forward.x + dz * forward.z;
             wheelAngle += (float) (travelled / (kind.wheelRadius / 16.0));
+            // read from the turn itself: every client sees it, not only the driver's
+            float turn = Mth.clamp(Mth.wrapDegrees(getYRot() - yRotO) / kind.turnRate, -1, 1);
+            steer += ((travelled < -0.01 ? -turn : turn) * MAX_STEER - steer) * 0.35F;
         }
         if (isFlapping()) {
             flapPhase += 1.1F;

@@ -77,9 +77,12 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
             }
         } else {
             float angle = Mth.lerp(partialTick, entity.wheelAngleO, entity.wheelAngle);
+            float steer = Mth.lerp(partialTick, entity.steerO, entity.steer);
             model.bones.forEach((name, part) -> {
                 if (name.startsWith("wheel")) {
                     part.xRot = angle;
+                } else if (name.startsWith("steer")) {
+                    part.yRot = steer;
                 }
             });
         }
