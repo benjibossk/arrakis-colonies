@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "Homens que não eram pescadores perguntavam quantos guardam o castelo à noite.",
   "dune.found.clue_2": "Vi caixas desembarcadas no escuro, marcadas com um grifo.",
   "dune.found.clue_3": "Siga as marcas de carroça terra adentro. Elas acabam onde ninguém pesca.",
-  "dune.found.officer_far": "Chegue mais perto do oficial do duque."
+  "dune.found.officer_far": "Chegue mais perto do oficial do duque.",
+  "dune.csl.step.found_trust": "Direito de fundar: fale com o oficial do duque no porto de Caladan. A cidade precisa confiar em você: %s/%s pedidos dos moradores.",
+  "dune.csl.step.found_offer": "A cidade fala bem de você: volte ao oficial do duque, no porto de Caladan, para a missão.",
+  "dune.csl.step.found_tasks": "Missão: pão %s/%s e bacalhau assado %s/%s para o oficial, pistas %s/%s com moradores, portão do castelo %s/%s s.",
+  "dune.csl.step.found_cache": "O esconderijo harkonnen foi localizado: vá tomá-lo.",
+  "dune.csl.step.found_buy": "O esconderijo foi tomado: compre o título com o oficial do duque, %s solari."
 }

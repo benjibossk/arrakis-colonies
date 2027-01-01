@@ -14,6 +14,9 @@ const fndStage = st => st.r ? 'title' : !st.m ? (st.t >= FND.trust ? 'offer' : '
 const fndWaveSize = n => 2 + Math.max(0, n - 1)
 const fndGuards = n => 4 + 2 * Math.max(0, n - 1)
 
+// the requests closed by somebody (never touched: the lot is still to open): nobody is held up then
+const fndShut = s => s.persistentData.contains('dune_errands') && !s.persistentData.getBoolean('dune_errands')
+
 function fndKey(p) {
   const api = FactionTeams.api()
   if (api.isManagerLoaded()) {
@@ -39,7 +42,7 @@ const fndTell = (list, text) => list.forEach(q => q.tell(text))
 
 // at the oath (dune_factions.js)
 function fndOath(p, f) {
-  if (f != 'atreides' || fndOwns(p)) return
+  if (f != 'atreides' || fndShut(p.server) || fndOwns(p)) return
   p.persistentData.putBoolean('dune_found_due', true)
   p.tell(TR('found.brief').color('gold'))
 }
@@ -235,7 +238,7 @@ function fndSecond(s) {
   joueurs(s).forEach(p => {
     if (!fndDue(p)) return
     const key = fndKey(p), st = fndState(s, key)
-    if (st.r) { fndFree(s, p); return }
+    if (st.r || fndShut(s)) { fndFree(s, p); return }
     fndKeep(s, p)
     if (done[key] || !st.m) return
     done[key] = true

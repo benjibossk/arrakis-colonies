@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "漁師ではない男たちが、夜の城の衛兵は何人かと聞いていた。",
   "dune.found.clue_2": "闇の中で荷揚げされた箱を見た。グリフィンの印があった。",
   "dune.found.clue_3": "荷車の跡を内陸へたどれ。誰も漁をしない所で途切れる。",
-  "dune.found.officer_far": "公爵の士官にもっと近づいてください。"
+  "dune.found.officer_far": "公爵の士官にもっと近づいてください。",
+  "dune.csl.step.found_trust": "建設権：カラダンの港にいる公爵の士官に会おう。まず町の信頼が必要だ：住民の頼み %s/%s。",
+  "dune.csl.step.found_offer": "町の評判は上々だ。カラダンの港の公爵の士官のもとへ戻り、任務を受けよう。",
+  "dune.csl.step.found_tasks": "任務：士官へパン %s/%s と焼き鱈 %s/%s、住民から手がかり %s/%s、城門の防衛 %s/%s 秒。",
+  "dune.csl.step.found_cache": "ハルコンネンの隠し場所が判明した。奪いに行こう。",
+  "dune.csl.step.found_buy": "隠し場所を奪った。公爵の士官から称号を買おう：%s ソラリ。"
 }

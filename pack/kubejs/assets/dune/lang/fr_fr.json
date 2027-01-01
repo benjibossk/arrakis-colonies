@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "Des hommes qui n'étaient pas des pêcheurs demandaient combien de gardes veillent au château la nuit.",
   "dune.found.clue_2": "J'ai vu des caisses débarquées de nuit, marquées d'un griffon.",
   "dune.found.clue_3": "Suivez les traces de charrette vers les terres. Elles s'arrêtent là où personne ne pêche.",
-  "dune.found.officer_far": "Approchez-vous de l'officier du duc."
+  "dune.found.officer_far": "Approchez-vous de l'officier du duc.",
+  "dune.csl.step.found_trust": "Le droit de fonder : voyez l'officier du duc au port de Caladan. La ville doit d'abord vous faire confiance : %s/%s demandes d'habitants.",
+  "dune.csl.step.found_offer": "La ville dit du bien de vous : retournez voir l'officier du duc, au port de Caladan, pour la mission.",
+  "dune.csl.step.found_tasks": "Mission : pain %s/%s et morue cuite %s/%s pour l'officier, indices %s/%s chez les habitants, porte du château tenue %s/%s s.",
+  "dune.csl.step.found_cache": "La cache harkonnen est repérée : allez la prendre.",
+  "dune.csl.step.found_buy": "La cache est prise : achetez le titre à l'officier du duc, %s solaris."
 }

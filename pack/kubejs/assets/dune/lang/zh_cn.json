@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "几个不像渔民的男人打听夜里城堡有多少守卫。",
   "dune.found.clue_2": "我见过有人摸黑卸下几口箱子,上面有狮鹫标记。",
   "dune.found.clue_3": "沿着车辙往内陆走,在没人打鱼的地方就断了。",
-  "dune.found.officer_far": "请靠近公爵的军官。"
+  "dune.found.officer_far": "请靠近公爵的军官。",
+  "dune.csl.step.found_trust": "建城权：去卡拉丹港口见公爵的军官。须先赢得城镇信任：居民请求 %s/%s。",
+  "dune.csl.step.found_offer": "城里人对你赞誉有加：回卡拉丹港口见公爵的军官，接受任务。",
+  "dune.csl.step.found_tasks": "任务：交给军官面包 %s/%s、熟鳕鱼 %s/%s，向居民打听线索 %s/%s，守住城门 %s/%s 秒。",
+  "dune.csl.step.found_cache": "哈克南的藏匿点已查明：去拿下它。",
+  "dune.csl.step.found_buy": "藏匿点已拿下：向公爵的军官购买头衔，%s 索拉里。"
 }
