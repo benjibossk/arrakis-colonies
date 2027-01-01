@@ -4,6 +4,7 @@
 // - raid planned for the next night: its attacker is chosen here, among the foes of the House;
 // - norsemen are always Sardaukar; barbarians are Harkonnen, unless another House attacks:
 //   they are then tagged with it, and dune_pillards.js gives them its outfit and blade;
+// - a colony without a guard is never raided; the others are warned a whole day before, with the name of the attacker;
 // - Sardaukar already on their way to a colony of the Emperor or of his allies: called off, a foe comes instead.
 const RAID_BARBARES = 'barbarian_raid', RAID_SARDAUKAR = 'norsemen_raid'
 const RAID_SARDAUKAR_ALL = ['norsemen_raid', 'norsemen_ship_raid']
@@ -41,6 +42,27 @@ function raidCurrent(server, colonie, maison) {
     server.persistentData.putString(raidKey(colonie), by)
   }
   return by
+}
+
+// Guards of a colony, whatever their building
+function raidGuards(colonie) {
+  let n = 0
+  colonie.getCitizenManager().getCitizens().forEach(c => { let job = c.getJob(); if (job && job.isGuard()) n++ })
+  return n
+}
+// Without a guard the raid is called off, and the owners are told why, once
+function raidSpare(server, raids, colonie) {
+  raids.setRaidNextNight(null)
+  const told = raidKey(colonie).replace('_by_', '_spared_')
+  if (server.persistentData.getBoolean(told)) return
+  const there = colonie.getMessagePlayerEntities()
+  if (there.isEmpty()) return // nobody to tell yet
+  server.persistentData.putBoolean(told, true)
+  there.forEach(p => p.tell(TR('raid.spared', colonie.getName()).color('gold')))
+}
+function raidAlert(server, colonie, guards) {
+  const by = warHouse(String(server.persistentData.getString(raidKey(colonie))))
+  colonie.getMessagePlayerEntities().forEach(p => p.tell(TR('raid.alert', by, colonie.getName(), guards).color('red')))
 }
 
 // kept apart: Rhino refuses a const declared in a block that runs more than once
@@ -95,9 +117,12 @@ ServerEvents.tick(event => {
     const id = raidKey(colonie), maison = raidMaison(colonie)
     const raids = colonie.getRaiderManager()
     if (typeof tlrColony == 'function') tlrColony(server, colonie, raids) // dune_teller.js: may hold the raid back, or bring one
+    const guards = raids.willRaidTonight() ? raidGuards(colonie) : 0
+    if (!guards && raids.willRaidTonight()) raidSpare(server, raids, colonie)
     if (!raids.willRaidTonight()) delete raidsPrevus[id]
     else if (raidsPrevus[id] !== maison) {
       raidPrevoir(server, raids, colonie, maison)
+      raidAlert(server, colonie, guards)
       raidsPrevus[id] = maison
     }
     if (raidFriendOfThrone(maison)) raidRappeler(server, raids, colonie, maison)

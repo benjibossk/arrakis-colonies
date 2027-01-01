@@ -820,6 +820,8 @@
   "dune.hskill.bene_gesserit.truth": "Senso da verdade",
   "dune.hskill.bene_gesserit.mother": "Reverenda Madre",
   "dune.raid.attacker": "Ataque a %s. Agressor: %s.",
+  "dune.raid.alert": "Batedores (%1$s) observam %2$s: eles atacam no próximo anoitecer. Seus guardas: %3$s.",
+  "dune.raid.spared": "%s não tem guardas: os saqueadores a deixam em paz. Eles virão quando você contratar o primeiro guarda.",
   "dune.raid.recalled_small": "%s: os Sardaukar foram chamados de volta. Nenhum outro inimigo vem: a colônia ainda é pequena demais para atrair um ataque.",
   "dune.raid.recalled": "%s: os Sardaukar foram chamados de volta. Desta vez nenhum outro inimigo conseguiu alcançar a colônia.",
   "dune.duel.shield_off": "Não há escudo neste duelo: desligue o seu.",
