@@ -9,7 +9,7 @@
  "hud.dune_vehicles.fuel": "Carburant %s%%",
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Coque %s%%",
- "hud.dune_vehicles.no_fuel": "Plus de carburant : clic droit avec du charbon, de la poudre de blaze ou de l’épice",
+ "hud.dune_vehicles.no_fuel": "Plus de carburant : faites un clic droit avec du carburant à l’épice, de l’épice ou un bidon d’huile de graines",
  "hud.dune_vehicles.flight_help": "%s : monter, %s : descendre (manette : A / L3)",
  "message.dune_vehicles.fuel": "Carburant : %s%%",
  "tooltip.dune_vehicles.fuel": "Carburant : %s%%",
@@ -24,5 +24,10 @@
  "item.dune_vehicles.suspensor_sled": "Traîneau à suspenseurs",
  "entity.dune_vehicles.suspensor_sled": "Traîneau à suspenseurs",
  "item.dune_vehicles.suspensor_scarab": "Scarabée à suspenseurs",
- "entity.dune_vehicles.suspensor_scarab": "Scarabée à suspenseurs"
+ "entity.dune_vehicles.suspensor_scarab": "Scarabée à suspenseurs",
+ "item.dune_vehicles.fuel_can": "Bidon vide",
+ "item.dune_vehicles.seed_oil_can": "Bidon d’huile de graines",
+ "tooltip.dune_vehicles.fuel_can": "Remplissez-le d’huile de graines sous un bec verseur Create.",
+ "tooltip.dune_vehicles.seed_oil_can": "Carburant de la moto, du buggy et de la voiture de sol.",
+ "message.dune_vehicles.refined_only": "Ce moteur ne tourne pas à l’huile de graines"
 }

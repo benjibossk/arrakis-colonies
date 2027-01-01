@@ -9,7 +9,7 @@
  "hud.dune_vehicles.fuel": "Combustible %s%%",
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Casco %s%%",
- "hud.dune_vehicles.no_fuel": "Sin combustible: clic derecho con carbón, polvo de blaze o especia",
+ "hud.dune_vehicles.no_fuel": "Sin combustible: clic derecho con combustible de especia, especia o un bidón de aceite de semillas",
  "hud.dune_vehicles.flight_help": "%s: subir, %s: bajar (mando: A / L3)",
  "message.dune_vehicles.fuel": "Combustible: %s%%",
  "tooltip.dune_vehicles.fuel": "Combustible: %s%%",
@@ -24,5 +24,10 @@
  "item.dune_vehicles.suspensor_sled": "Trineo de suspensores",
  "entity.dune_vehicles.suspensor_sled": "Trineo de suspensores",
  "item.dune_vehicles.suspensor_scarab": "Escarabajo de suspensores",
- "entity.dune_vehicles.suspensor_scarab": "Escarabajo de suspensores"
+ "entity.dune_vehicles.suspensor_scarab": "Escarabajo de suspensores",
+ "item.dune_vehicles.fuel_can": "Bidón vacío",
+ "item.dune_vehicles.seed_oil_can": "Bidón de aceite de semillas",
+ "tooltip.dune_vehicles.fuel_can": "Llénalo de aceite de semillas bajo un surtidor de Create.",
+ "tooltip.dune_vehicles.seed_oil_can": "Combustible para la moto, el buggy y el coche terrestre.",
+ "message.dune_vehicles.refined_only": "Este motor no funciona con aceite de semillas"
 }

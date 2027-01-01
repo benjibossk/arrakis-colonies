@@ -9,7 +9,7 @@
  "hud.dune_vehicles.fuel": "Treibstoff %s%%",
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Rumpf %s%%",
- "hud.dune_vehicles.no_fuel": "Kein Treibstoff: Rechtsklick mit Kohle, Lohenstaub oder Spice",
+ "hud.dune_vehicles.no_fuel": "Kein Treibstoff: Rechtsklick mit Spice-Treibstoff, Spice oder einem Kanister Samenöl",
  "hud.dune_vehicles.flight_help": "%s: steigen, %s: sinken (Gamepad: A / L3)",
  "message.dune_vehicles.fuel": "Treibstoff: %s%%",
  "tooltip.dune_vehicles.fuel": "Treibstoff: %s%%",
@@ -24,5 +24,10 @@
  "item.dune_vehicles.suspensor_sled": "Suspensorschlitten",
  "entity.dune_vehicles.suspensor_sled": "Suspensorschlitten",
  "item.dune_vehicles.suspensor_scarab": "Suspensorkäfer",
- "entity.dune_vehicles.suspensor_scarab": "Suspensorkäfer"
+ "entity.dune_vehicles.suspensor_scarab": "Suspensorkäfer",
+ "item.dune_vehicles.fuel_can": "Kanister",
+ "item.dune_vehicles.seed_oil_can": "Samenöl-Kanister",
+ "tooltip.dune_vehicles.fuel_can": "Unter einem Create-Ausguss mit Samenöl füllen.",
+ "tooltip.dune_vehicles.seed_oil_can": "Treibstoff für Sandbike, Buggy und Bodenwagen.",
+ "message.dune_vehicles.refined_only": "Dieser Motor läuft nicht mit Samenöl"
 }

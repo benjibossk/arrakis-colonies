@@ -1,0 +1,45 @@
+// Checks the fuels of the vehicles and ships: one data file, who burns what, and no hard-coded worth left.
+// Usage: node tools/test_fuels.js
+const fs = require('fs')
+const path = require('path')
+const assert = require('assert')
+
+const root = path.join(__dirname, '..')
+const read = p => fs.readFileSync(path.join(root, p), 'utf8')
+const vehicles = 'mods-src/dune-vehicles/src/main/'
+const ships = 'mods-src/dune-ships/src/main/'
+const table = 'resources/data/dune_fuel/dune_fuels/default.json'
+
+assert.strictEqual(read(vehicles + table), read(ships + table), 'the two mods must ship the same fuel table')
+const fuels = {}
+for (const f of JSON.parse(read(vehicles + table)).fuels) fuels[f.item] = f
+assert.strictEqual(fuels['dunemm:spice_fuel'].units, 6000)
+assert.strictEqual(fuels['dunemm:spice'].units, 2400)
+assert.ok(fuels['minecraft:coal'].units <= 300 && fuels['minecraft:charcoal'].units <= 300, 'coal is a last resort')
+assert.deepStrictEqual(Object.keys(fuels).filter(i => fuels[i].classes.includes('ship')), ['dunemm:spice_fuel'],
+  'ships only take the refined fuel')
+const can = fuels['dune_vehicles:seed_oil_can']
+assert.deepStrictEqual(can.classes, ['light'], 'seed oil is for the ground engines only')
+assert.strictEqual(can.empty, 'dune_vehicles:fuel_can')
+
+// the tanks keep their size, so a full vehicle or ship loses nothing
+const entity = read(vehicles + 'java/fr/dune/vehicles/VehicleEntity.java')
+assert.ok(/MAX_FUEL = 24000;/.test(entity))
+assert.ok(!/fuelValue|4800|1600/.test(entity), 'no hard-coded worth in the vehicles')
+assert.ok(entity.includes('source.accepts(kind.fuelClass())'))
+const helm = read(ships + 'java/fr/dune/ships/HelmBlockEntity.java')
+assert.ok(!/worth\(|4800|1600/.test(helm), 'no hard-coded worth in the ships')
+assert.ok(helm.includes('source.accepts("ship")'))
+const reader = p => read(p).replace(/^package .*$/m, '')
+assert.strictEqual(reader(vehicles + 'java/fr/dune/vehicles/Fuels.java'), reader(ships + 'java/fr/dune/ships/Fuels.java'))
+assert.ok(!fs.existsSync(path.join(root, vehicles, 'resources/data/dune_vehicles/tags/item/fuel.json')))
+
+// the plant fuel needs nothing from Arrakis: seeds pressed with Create, a can of iron sheets, a spout
+const recipe = n => JSON.parse(read(vehicles + 'resources/data/dune_vehicles/recipe/' + n + '.json'))
+const fill = recipe('seed_oil_can')
+assert.strictEqual(fill.type, 'create:filling')
+assert.ok(fill.ingredients.some(i => i.tag === 'c:plantoil' && i.amount === 500))
+const empty = recipe('fuel_can')
+assert.deepStrictEqual(Object.values(empty.key).map(k => k.item).sort(), ['create:iron_sheet', 'minecraft:iron_nugget'])
+assert.ok(!read('tools/build_quests.py').includes("('minecraft:coal', 16), ('dunemm:spiced_ration'"))
+console.log('fuels ok')

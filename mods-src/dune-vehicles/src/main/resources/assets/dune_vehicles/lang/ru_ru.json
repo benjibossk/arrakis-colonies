@@ -9,7 +9,7 @@
  "hud.dune_vehicles.fuel": "Топливо %s%%",
  "hud.dune_vehicles.speed": "%s км/ч",
  "hud.dune_vehicles.hull": "Корпус %s%%",
- "hud.dune_vehicles.no_fuel": "Нет топлива: ПКМ с углём, огненным порошком или пряностью",
+ "hud.dune_vehicles.no_fuel": "Нет топлива: ПКМ с пряным топливом, пряностью или канистрой семенного масла",
  "hud.dune_vehicles.flight_help": "%s: вверх, %s: вниз (геймпад: A / L3)",
  "message.dune_vehicles.fuel": "Топливо: %s%%",
  "tooltip.dune_vehicles.fuel": "Топливо: %s%%",
@@ -24,5 +24,10 @@
  "item.dune_vehicles.suspensor_sled": "Суспензорные сани",
  "entity.dune_vehicles.suspensor_sled": "Суспензорные сани",
  "item.dune_vehicles.suspensor_scarab": "Суспензорный скарабей",
- "entity.dune_vehicles.suspensor_scarab": "Суспензорный скарабей"
+ "entity.dune_vehicles.suspensor_scarab": "Суспензорный скарабей",
+ "item.dune_vehicles.fuel_can": "Пустая канистра",
+ "item.dune_vehicles.seed_oil_can": "Канистра семенного масла",
+ "tooltip.dune_vehicles.fuel_can": "Наполните семенным маслом под разливочным краном Create.",
+ "tooltip.dune_vehicles.seed_oil_can": "Топливо для мотоцикла, багги и наземного автомобиля.",
+ "message.dune_vehicles.refined_only": "Этот двигатель не работает на семенном масле"
 }

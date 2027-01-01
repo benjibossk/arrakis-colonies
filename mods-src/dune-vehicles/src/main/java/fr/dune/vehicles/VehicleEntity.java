@@ -38,7 +38,6 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
@@ -393,10 +392,17 @@ public class VehicleEntity extends Entity {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (stack.is(DuneVehicles.FUEL) && fuel() < MAX_FUEL - 200) {
+        // the fuel table is server data: a client that joined a server falls through, and the server decides
+        Fuels.Fuel source = Fuels.of(stack);
+        if (source != null && fuel() < MAX_FUEL - 200) {
             if (!level().isClientSide) {
-                setFuel(fuel() + fuelValue(stack));
+                if (!source.accepts(kind.fuelClass())) {
+                    player.displayClientMessage(Component.translatable("message.dune_vehicles.refined_only"), true);
+                    return InteractionResult.CONSUME;
+                }
+                setFuel(fuel() + source.units());
                 stack.consume(1, player);
+                source.giveBack(player, 1);
                 sound(SoundEvents.BOTTLE_FILL);
                 player.displayClientMessage(Component.translatable("message.dune_vehicles.fuel",
                         fuel() * 100 / MAX_FUEL), true);
@@ -450,16 +456,6 @@ public class VehicleEntity extends Entity {
             case ORANGE, BROWN -> 3;
             default -> -1;
         };
-    }
-
-    private static int fuelValue(ItemStack stack) {
-        if (stack.is(Items.COAL) || stack.is(Items.CHARCOAL)) {
-            return 1600;
-        }
-        if (stack.getItem().builtInRegistryHolder().key().location().getPath().equals("spice")) {
-            return 4800;
-        }
-        return 1200;
     }
 
     private void sound(SoundEvent event) {

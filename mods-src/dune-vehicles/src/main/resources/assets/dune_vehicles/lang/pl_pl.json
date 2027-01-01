@@ -9,7 +9,7 @@
  "hud.dune_vehicles.fuel": "Paliwo %s%%",
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Kadłub %s%%",
- "hud.dune_vehicles.no_fuel": "Brak paliwa: kliknij prawym, trzymając węgiel, płomienny proszek lub przyprawę",
+ "hud.dune_vehicles.no_fuel": "Brak paliwa: kliknij prawym, trzymając paliwo przyprawowe, przyprawę lub kanister oleju z nasion",
  "hud.dune_vehicles.flight_help": "%s: w górę, %s: w dół (pad: A / L3)",
  "message.dune_vehicles.fuel": "Paliwo: %s%%",
  "tooltip.dune_vehicles.fuel": "Paliwo: %s%%",
@@ -24,5 +24,10 @@
  "item.dune_vehicles.suspensor_sled": "Sanie na dryfach",
  "entity.dune_vehicles.suspensor_sled": "Sanie na dryfach",
  "item.dune_vehicles.suspensor_scarab": "Skarabeusz na dryfach",
- "entity.dune_vehicles.suspensor_scarab": "Skarabeusz na dryfach"
+ "entity.dune_vehicles.suspensor_scarab": "Skarabeusz na dryfach",
+ "item.dune_vehicles.fuel_can": "Pusty kanister",
+ "item.dune_vehicles.seed_oil_can": "Kanister oleju z nasion",
+ "tooltip.dune_vehicles.fuel_can": "Napełnij olejem z nasion pod wylewką z Create.",
+ "tooltip.dune_vehicles.seed_oil_can": "Paliwo do motocykla, łazika i wozu naziemnego.",
+ "message.dune_vehicles.refined_only": "Ten silnik nie pracuje na oleju z nasion"
 }

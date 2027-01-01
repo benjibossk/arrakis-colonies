@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vehicles_mod_models as vm
 from vehicles_mod_data import write_data
+from vehicles_mod_icons import write_icons
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mods-src', 'dune-vehicles')
 RES = os.path.join(ROOT, 'src', 'main', 'resources')
@@ -410,6 +411,7 @@ def main():
                 sheet.save(os.path.join(preview, name + suffix + '.png'))
         print(name, 'texture', size, 'cubes', sum(len(b['cubes']) for b in model.bones))
     write_data(RES, save_json, list(VARIANTS))
+    write_icons(ASSETS)
 
 
 if __name__ == '__main__':

@@ -16,7 +16,6 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
@@ -313,25 +312,21 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
 
     // ---------- fuel ----------
 
-    /** Same worth as in the vehicles of dune_vehicles. */
-    private static int worth(ItemStack stack) {
-        return switch (BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath()) {
-            case "coal", "charcoal" -> 1600;
-            case "spice" -> 4800;
-            default -> 1200;
-        };
-    }
-
     void refuel(ServerPlayer player, ItemStack stack) {
         ShipDefinition def = definition();
-        if (def == null) {
+        Fuels.Fuel source = Fuels.of(stack);
+        if (def == null || source == null) {
             return;
         }
-        int each = worth(stack);
-        int count = Math.min(stack.getCount(), (int) ((def.tank() - fuel) / each));
+        if (!source.accepts("ship")) {
+            player.displayClientMessage(Component.translatable("message.dune_ships.refined_only"), true);
+            return;
+        }
+        int count = Math.min(stack.getCount(), (int) ((def.tank() - fuel) / source.units()));
         if (count > 0) {
-            fuel += (double) count * each;
+            fuel += (double) count * source.units();
             stack.consume(count, player);
+            source.giveBack(player, count);
             setChanged();
         }
         player.displayClientMessage(Component.translatable("message.dune_ships.fuel", percent(def)), true);

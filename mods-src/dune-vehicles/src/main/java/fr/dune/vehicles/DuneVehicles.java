@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -27,7 +28,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class DuneVehicles {
     public static final String MODID = "dune_vehicles";
 
-    public static final TagKey<Item> FUEL = TagKey.create(Registries.ITEM, id("fuel"));
     public static final TagKey<Item> REPAIR = TagKey.create(Registries.ITEM, id("repair"));
     public static final TagKey<Block> SAND = TagKey.create(Registries.BLOCK, id("sand"));
     /** Sand on which the worm hears a vehicle: also the sands that do not let it reach its full speed. */
@@ -42,6 +42,11 @@ public final class DuneVehicles {
     private static final Map<VehicleKind, DeferredHolder<EntityType<?>, EntityType<VehicleEntity>>> TYPES =
             new EnumMap<>(VehicleKind.class);
     private static final Map<VehicleKind, DeferredItem<VehicleItem>> VEHICLE_ITEMS = new EnumMap<>(VehicleKind.class);
+
+    private static final DeferredItem<FuelCanItem> FUEL_CAN = ITEMS.register("fuel_can",
+            () -> new FuelCanItem(new Item.Properties().stacksTo(16)));
+    private static final DeferredItem<FuelCanItem> SEED_OIL_CAN = ITEMS.register("seed_oil_can",
+            () -> new FuelCanItem(new Item.Properties().stacksTo(16)));
 
     static {
         for (VehicleKind kind : VehicleKind.values()) {
@@ -66,6 +71,8 @@ public final class DuneVehicles {
                     out.accept(item(VehicleKind.GROUNDCAR));
                     out.accept(item(VehicleKind.SUSPENSOR_SLED));
                     out.accept(item(VehicleKind.SUSPENSOR_SCARAB));
+                    out.accept(FUEL_CAN.get());
+                    out.accept(SEED_OIL_CAN.get());
                     for (int variant = 0; variant < VehicleEntity.VARIANTS.length; variant++) {
                         ItemStack stack = new ItemStack(item(VehicleKind.ORNITHOPTER));
                         if (variant > 0) {
@@ -81,6 +88,7 @@ public final class DuneVehicles {
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         TABS.register(modBus);
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(new Fuels()));
         // Fired before the player is saved: when the pilot leaves, the soldiers stay in the world.
         // A player who only rides along leaves the crew aboard.
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {

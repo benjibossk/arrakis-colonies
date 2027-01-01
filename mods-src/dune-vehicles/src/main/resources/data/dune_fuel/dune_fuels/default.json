@@ -1,0 +1,53 @@
+{
+ "fuels": [
+  {
+   "item": "minecraft:coal",
+   "units": 300,
+   "classes": [
+    "light",
+    "craft"
+   ]
+  },
+  {
+   "item": "minecraft:charcoal",
+   "units": 300,
+   "classes": [
+    "light",
+    "craft"
+   ]
+  },
+  {
+   "item": "minecraft:blaze_powder",
+   "units": 1200,
+   "classes": [
+    "light",
+    "craft"
+   ]
+  },
+  {
+   "item": "dunemm:spice",
+   "units": 2400,
+   "classes": [
+    "light",
+    "craft"
+   ]
+  },
+  {
+   "item": "dunemm:spice_fuel",
+   "units": 6000,
+   "classes": [
+    "light",
+    "craft",
+    "ship"
+   ]
+  },
+  {
+   "item": "dune_vehicles:seed_oil_can",
+   "units": 4800,
+   "classes": [
+    "light"
+   ],
+   "empty": "dune_vehicles:fuel_can"
+  }
+ ]
+}

@@ -9,7 +9,7 @@
  "hud.dune_vehicles.fuel": "연료 %s%%",
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "선체 %s%%",
- "hud.dune_vehicles.no_fuel": "연료 없음: 석탄, 블레이즈 가루 또는 스파이스를 들고 우클릭",
+ "hud.dune_vehicles.no_fuel": "연료 없음: 스파이스 연료, 스파이스 또는 씨앗 기름통을 들고 우클릭",
  "hud.dune_vehicles.flight_help": "%s: 상승, %s: 하강 (패드: A / L3)",
  "message.dune_vehicles.fuel": "연료: %s%%",
  "tooltip.dune_vehicles.fuel": "연료: %s%%",
@@ -24,5 +24,10 @@
  "item.dune_vehicles.suspensor_sled": "서스펜서 썰매",
  "entity.dune_vehicles.suspensor_sled": "서스펜서 썰매",
  "item.dune_vehicles.suspensor_scarab": "서스펜서 스카라베",
- "entity.dune_vehicles.suspensor_scarab": "서스펜서 스카라베"
+ "entity.dune_vehicles.suspensor_scarab": "서스펜서 스카라베",
+ "item.dune_vehicles.fuel_can": "빈 연료통",
+ "item.dune_vehicles.seed_oil_can": "씨앗 기름통",
+ "tooltip.dune_vehicles.fuel_can": "Create 주둥이 아래에서 씨앗 기름을 채웁니다.",
+ "tooltip.dune_vehicles.seed_oil_can": "모래 바이크, 버기, 지상차의 연료입니다.",
+ "message.dune_vehicles.refined_only": "이 엔진은 씨앗 기름으로 작동하지 않습니다"
 }
