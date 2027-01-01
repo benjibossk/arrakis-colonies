@@ -188,9 +188,9 @@ function townHut(level, col, law, c, e, bp) {
   const Laying = Java.loadClass('com.ldtteam.structurize.operations.PlaceStructureOperation')
   Java.loadClass('com.ldtteam.structurize.management.Manager').addToQueue(new Laying(new Placer(new Handler(level, pos, bp, Rot.NONE, true)), null))
 }
+// the colony alone; its huts follow one by one (townBegin): ten of them on one tick stopped the server for a second
 function townColony(s, h, c) {
   const law = VIL_TOWNS[h], dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), st = vilLoad(s), all = townLoad(s)
-  const plans = law.huts.map(e => townPlan(level, law, e))   // all of them, before anything is founded
   const mark = [c.x + law.steward[0], c.y + 1, c.z + law.steward[1]]
   st.list = st.list.filter(o => o.k != law.k || !!o.chief)   // an earlier town that was lost
   const v = vilAdd(st, law.k, dim, mark[0], mark[1], mark[2])
@@ -200,7 +200,7 @@ function townColony(s, h, c) {
   const col = Java.loadClass('com.minecolonies.api.colony.savedata.IServerColonySaveData').getOrComputeSaveData(level).createColony(level, vilSietch(v), centre)
   if (col == null) return 'failed'
   // written at once: a stop of the server must not leave a colony nobody knows
-  all[h] = { id: Number(col.getID()), x: c.x, y: c.y, z: c.z, hold: 1 }
+  all[h] = { id: Number(col.getID()), x: c.x, y: c.y, z: c.z, hold: 1, half: 1 }   // half: its huts are not all there
   townSave(s, all)
   col.setStructurePack(law.pack)
   col.setName(vilSietch(v))
@@ -209,10 +209,14 @@ function townColony(s, h, c) {
   townGuard(perm)
   Java.loadClass('com.minecolonies.core.util.ChunkDataHelper').claimColonyChunks(level, true, col, col.getCenter())
   col.getRaiderManager().setCanHaveRaiderEvents(false)   // one guard: a raid would empty the town
-  law.huts.forEach((e, i) => townHut(level, col, law, c, e, plans[i]))
-  duneHabiller(col, h)   // dune_colonies.js: the clothes and the names of the House
   vilSave(s, st)
   return ''
+}
+function townWhole(s, h) {
+  const all = townLoad(s)
+  duneHabiller(townCol(s, h, all[h]), h)   // dune_colonies.js: the clothes and the names of the House
+  delete all[h].half
+  townSave(s, all)
 }
 
 // ---------- the founding ----------
@@ -308,17 +312,20 @@ function townBegin(s, h, c, say, done) {
   townBusy = true
   townForce(s, h, c, 'add')
   say('')
-  const jobs = townGround(law, c)
-  const next = () => {   // one command every other tick: a layer of the ground is 26 000 blocks
-    if (jobs.length) {
-      s.runCommandSilent(`execute in ${dim} run ${jobs.shift()}`)
-      return s.scheduleInTicks(2, next)
-    }
-    let why = 'failed'
-    try { why = townColony(s, h, c) } catch (err) {
+  // one thing every other tick: a layer of the ground is 26 000 blocks. All the plans are read before anything is founded
+  const level = s.getLevel(dim), plans = [], jobs = townGround(law, c).map(o => () => { s.runCommandSilent(`execute in ${dim} run ${o}`) })
+  law.huts.forEach(e => jobs.push(() => { plans.push(townPlan(level, law, e)) }))
+  jobs.push(() => townColony(s, h, c))
+  law.huts.forEach((e, i) => jobs.push(() => { townHut(level, townCol(s, h, townLoad(s)[h]), law, c, e, plans[i]) }))
+  jobs.push(() => townWhole(s, h))
+  const next = () => {
+    let why = ''
+    try { why = jobs.shift()() || '' } catch (err) {
       console.error('[dune] the town was not founded: ' + err)
       townUndo(s, h)
+      why = 'failed'
     }
+    if (!why && jobs.length) return s.scheduleInTicks(2, next)
     townBusy = false
     if (why) { townForce(s, h, c, 'remove'); return say(why == 'full' ? 'full' : 'town.' + why) }
     playNote(s, 'town|founded|' + h)   // dune_playlog.js
@@ -473,6 +480,9 @@ function townUndo(s, h) {
   s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run minecolonies colony delete ${all[h].id} false true`)
   delete all[h]
   townSave(s, all)
+  const st = vilLoad(s)
+  st.list = st.list.filter(o => o.k != VIL_TOWNS[h].k || !!o.chief)
+  vilSave(s, st)
 }
 function townRelease(s, h) {
   const all = townLoad(s)
@@ -538,7 +548,7 @@ ServerEvents.tick(e => {
   if (s.getTickCount() % TOWN.every != 131 || !s.persistentData.getString(TOWN_KEY) || !vilOn(s)) return
   const all = townLoad(s)
   Object.keys(all).forEach(h => {
-    if (!VIL_TOWNS[h]) return
+    if (!VIL_TOWNS[h] || all[h].half) return
     const t = all[h], here = p => Math.hypot(p.x - t.x - 32, p.z - t.z - 13) < TOWN.near
     const men = joueurs(s).filter(p => String(p.level.dimension) == VIL_HOUSES[h].dim), near = men.filter(here)
     men.forEach(p => townHeard(s, h, t, p, here(p)))
@@ -546,8 +556,16 @@ ServerEvents.tick(e => {
     try { townLook(s, h, all, near) } catch (err) { console.error('[dune] the town was not looked after: ' + err) }
   })
 })
-// a founding cut short by a stop of the server leaves its chunks forced
-ServerEvents.loaded(e => { const s = e.server; Object.keys(townLoad(s)).forEach(h => { if (VIL_TOWNS[h]) townRelease(s, h) }) })
+// a founding cut short by a stop of the server leaves its chunks forced, or half a town: that one is given up, and the search goes on
+ServerEvents.loaded(e => {
+  const s = e.server
+  Object.keys(townLoad(s)).forEach(h => {
+    if (!VIL_TOWNS[h]) return
+    const half = townLoad(s)[h].half
+    townRelease(s, h)
+    if (half) townUndo(s, h)
+  })
+})
 // the same for a search cut short: it goes on elsewhere
 ServerEvents.loaded(e => {
   const s = e.server, all = tskLoad(s)

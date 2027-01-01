@@ -121,7 +121,7 @@ function boot(change) {
   const none = { NONE: 'none' }, mc = {
     'com.minecolonies.api.colony.IColonyManager': { getInstance: () => ({ getColonyByWorld: id => w.cols[id] || null, getColonies: () => ({ forEach: f => (w.centres || []).forEach(q => f({ getCenter: () => ({ getX: () => q[0], getZ: () => q[1] }) })) }), isFarEnoughFromColonies: (l, at) => { w.far.push((at.x >> 4) + ',' + (at.z >> 4)); return !w.close }, getColonyByPosFromWorld: () => Object.values(w.cols)[0] || null }) },
     'com.minecolonies.api.colony.savedata.IServerColonySaveData': { getOrComputeSaveData: () => ({ createColony: (l, name, at) => { const id = 5 + Object.keys(w.cols).length; w.founded = (w.founded || 0) + 1; return (w.cols[id] = colony(id, name, at)) } }) },
-    'com.ldtteam.structurize.storage.StructurePacks': { 'getBlueprint(java.lang.String,java.lang.String,boolean,net.minecraft.core.HolderLookup$Provider)': (pack, f) => (w.noPlan ? null : { getBlockState: () => f, getPrimaryBlockOffset: () => 0 }) },
+    'com.ldtteam.structurize.storage.StructurePacks': { 'getBlueprint(java.lang.String,java.lang.String,boolean,net.minecraft.core.HolderLookup$Provider)': (pack, f) => (w.plans = (w.plans || 0) + 1, w.noPlan ? null : { getBlockState: () => f, getPrimaryBlockOffset: () => 0 }) },
     'com.ldtteam.structurize.api.RotationMirror': none, 'com.minecolonies.api.colony.permissions.Action': { BREAK_HUTS: 'BREAK_HUTS' }, 'com.minecolonies.core.util.ChunkDataHelper': { claimColonyChunks() {} },
     // as the real one: the shortcut looks for the plan before it has opened it, so it queues nothing and says nothing
     'com.minecolonies.api.util.CreativeBuildingStructureHandler': Object.assign(function (l, at, plan) { this.plan = plan }, { loadAndPlaceStructureWithRotation() {} }), 'java.util.concurrent.CompletableFuture': { completedFuture: o => o },
@@ -794,6 +794,24 @@ test('a founding that breaks leaves nothing behind', b => {
   const t = town(b); t.found(); const all = t.townLoad(t.s); all.atreides.hold = 1; t.s.persistentData.putString('vil_towns', JSON.stringify(all)); t.w.ran.length = 0
   t.on.loaded.forEach(f => f({ server: t.s })); assert(/forceload remove/.test(t.w.ran[0])); assert(!t.townLoad(t.s).atreides.hold)
 })
+test('a town is founded one hut at a time, and half a town does not outlive a stop', b => {
+  for (const stop of [0, 4]) {
+    const t = wild(b), huts = () => { const c = Object.values(t.w.cols)[0]; return c ? c.huts.length : 0 }
+    let n = 0, turns = 0
+    t.s.tickCount = 257; t.on.tick.forEach(f => f({ server: t.s }))
+    while (t.w.later.length && !(stop && huts() == stop)) {
+      assert(++turns < 1e5, 'it never ends')
+      const plans = t.w.plans || 0; t.w.later.splice(0).forEach(f => f())
+      assert(huts() - n <= 1, 'the huts are founded together'); n = huts(); assert((t.w.plans || 0) - plans <= 1, 'the plans are read together')
+    }
+    if (!stop) { assert.strictEqual(n, 10); assert(!t.townLoad(t.s).atreides.half, 'never whole'); assert(t.v()); continue }
+    t.w.later.length = 0   // the server stops here
+    const at = t.townLoad(t.s).atreides; Object.assign(t.p, { x: at.x + 32, z: at.z + 13 })
+    t.s.tickCount = 331; t.w.time += 24000; t.on.tick.forEach(f => f({ server: t.s })); assert.strictEqual(Object.values(t.w.cols)[0].ppl.length, 0, 'people in half a town')
+    t.on.loaded.forEach(f => f({ server: t.s }))
+    assert.deepEqual(Object.keys(t.w.cols), [], 'half a town is kept'); assert.deepEqual(Object.keys(t.townLoad(t.s)), []); assert(!t.v(), 'a village without a town'); assert.strictEqual(forced(t), 0); assert(!seek(t).end, 'the search is over')
+  }
+})
 test('the ground of the town: inside its bounds, small enough for one command', b => {
   const t = town(b), law = t.VIL_TOWNS.atreides, cmds = t.townGround(law, { x: 0, y: 64, z: 0 })
   cmds.filter(c => c.startsWith('fill')).forEach(c => { const n = c.split(' ').slice(1, 7).map(Number); assert((n[3] - n[0] + 1) * (n[4] - n[1] + 1) * (n[5] - n[2] + 1) <= 32768, c) })
@@ -1066,6 +1084,10 @@ const defects = [
   [T, '(!t.full || fresh)', 'true', 'the dead come back at once'],
   [T, 'if (had < g[1]) H', 'H', 'the stores overflow'],
   [T, "      townUndo(s, h)\n", '', 'half a colony left behind'],
+  [T, "if (half) townUndo(s, h)", '', 'half a town kept after a stop'],
+  [T, "hold: 1, half: 1 }", 'hold: 1 }', 'half a town nobody knows'],
+  [T, "  delete all[h].half\n", '', 'a town never whole'],
+  [T, "|| all[h].half) return", ') return', 'people in half a town'],
   [T, "townForce(s, h, c, 'remove'); return say(", 'return say(', 'chunks forced after a failure'],
   [T, "    townForce(s, h, c, 'remove')\n    delete one.at", '    delete one.at', 'chunks of a refused ground forced for ever'],
   [T, "tskSave(s, h, { end: 1 })   // once in a world", '// once in a world', 'a deleted town comes back'],
@@ -1112,7 +1134,7 @@ const defects = [
   [T, "if (tskTold[h + id] || p.persistentData.getBoolean('dune_town_' + h)", 'if (tskTold[h + id]', 'the town is spoken of to who knows it'],
   [T, 'up: 48', 'up: 24', 'the tops of the trees stay in the air'],
   [T, "playNote(s, 'town|founded|' + h)", '', 'the log does not know the town'],
-  [T, 'if (VIL_TOWNS[h]) townRelease(s, h)', '', 'chunks forced after a stop'],
+  [T, '    townRelease(s, h)\n    if (half)', '    if (half)', 'chunks forced after a stop'],
   [T, '&& !seen.contains(p)', '', 'the player is counted again at each look'],
   [T, '|| 0) + 1) >= 2)', '|| 0) + 1) >= 1e9)', 'a town without its steward'],
   [R, " && vilKind(v).indexOf('town_') != 0", '', 'the town falls out of the register'],
