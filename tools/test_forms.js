@@ -16,7 +16,7 @@ function play(defect) {
     opsHandsOff: (p, key) => p.told.push(key), yawTo() {}, eraLoad: () => ({ era: 4 }),
     DUEL_TYPE: 'minecolonies:camppirate', attribut: (id, v) => `{id:"${id}",base:${v}d}`,
     warHouse: h => ({ component: true, color() { return this } }), eraDeed() {},
-    addRep: (p, n, why, f) => { assert.strictEqual(f, 'corrino'); (rep[p.username] = rep[p.username] || []).push([n, why]) }
+    dvGive: require('./fake_give.js'), addRep: (p, n, why, f) => { assert.strictEqual(f, 'corrino'); (rep[p.username] = rep[p.username] || []).push([n, why]) }
   }
   const api = boot(w, FILES, NAMES, MORE), g = api.g, s = api.s
   if (defect) vm.runInContext(defect, api.ctx)

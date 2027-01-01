@@ -60,7 +60,7 @@ Like the villages of the base game, but each one is a real MineColonies colony o
 
 - `tools/gen_colony_villages.py` turns our own MineColonies styles into the houses of these villages. The world lays them down with their hut blocks.
 - `dune_villages_colonies.js` founds the colony the first time a player comes near, one hut at a time. Far from players nothing is loaded.
-- `dune_villages_roads.js` links some close villages (44 chunks at most) by a road made for the world. It is laid near players only, on natural ground, and stops rather than cut a building, water or a cliff. No road between the caves of the free traders. On Caladan, Wallach IX and Kaitain, where villages are rarer, two squares of the grid that touch only by a corner are joined too.
+- `dune_villages_roads.js` links some close villages (44 chunks at most) by a road made for the world. It is laid near players only, on natural ground, and stops rather than cut a building, water or a cliff. No road between the caves of the free traders. On Caladan, Wallach IX and Kaitain, where villages are rarer, two squares of the grid that touch only by a corner are joined too. A strongpoint (`dune_siege.js`) is never rented where a road runs or will run, and no road is laid over one while it stands.
 
 ## 3. MineColonies everywhere? First a mix, then yes for new villages
 

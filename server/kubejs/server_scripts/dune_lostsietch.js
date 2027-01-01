@@ -248,7 +248,7 @@ function lsiEnd(s, st, run) {
     routesPay(q, pay.solari)
     q.tell(TR('lsi.pay', String(pay.solari)).color('gold'))
     if (pay.water) {
-      s.runCommandSilent(`give ${q.username} dune:literjon ${pay.water}`)
+      dvGive(s, q, 'dune:literjon', pay.water)
       q.tell(TR('lsi.pay.water', String(pay.water)).color('aqua'))
     }
   })

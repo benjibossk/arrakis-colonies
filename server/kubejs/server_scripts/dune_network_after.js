@@ -72,7 +72,7 @@ function netEnvoyTalk(s, p, who) {
     p.tell(TR('net.envoy.glad.' + who).color('yellow'))
     if (a.gift) return
     a.gift = true
-    NET_GIFT[who].forEach(g => s.runCommandSilent(`give ${p.username} ${g[0]} ${g[1]}`))
+    NET_GIFT[who].forEach(g => dvGive(s, p, g[0], g[1]))
     netSave(s, st)
     netEnvoysOut(s, who)
     return
@@ -202,7 +202,7 @@ function netSupply(s, p, id) {
   if (dvCount(p, need[0]) < need[1]) return netNo(p, 'short')
   s.runCommandSilent(`clear ${p.username} ${need[0]} ${need[1]}`)
   st.supplied[id] = true
-  s.runCommandSilent(`give ${p.username} dune:solari 16`)
+  dvGive(s, p, 'dune:solari', 16)
   addRep(p, 2, 'net', 'fremen')
   p.tell(TR('net.since.' + id).color('gold'))
   if (netAllSupplied(st.supplied)) s.tell(TR('net.need.all').color('aqua'))

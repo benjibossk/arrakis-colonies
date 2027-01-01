@@ -524,7 +524,7 @@ function frontFightSecond(s, st) {
 
 // ---------- the end ----------
 function frontGive(s, p, n) {
-  s.runCommandSilent(`give ${p.username} dune:solari ${n}`)
+  dvGive(s, p, 'dune:solari', n)
   p.tell(TR('front.paid', n).color('yellow'))
 }
 function frontSettle(s, st, result) {

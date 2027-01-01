@@ -24,7 +24,7 @@ function play() {
     opsCmd: (s, dim, cmd) => s.runCommandSilent(`execute in ${dim} run ${cmd}`),
     opsLoaded: (s, at) => w.loaded(at.x, at.z),
     eraLoad: () => ({ era: w.era }), eraDeed: (s, what) => { (w.deeds = w.deeds || []).push(what) },
-    addRep: (q, n, why, f) => { (w.rep = w.rep || []).push([q.username, n, why, f]) },
+    dvGive: require('./fake_give.js'), addRep: (q, n, why, f) => { (w.rep = w.rep || []).push([q.username, n, why, f]) },
     warGet: () => ({ day: w.day }), resultat: (s, cmd) => { w.asked.push(cmd); return w.stored },
     DUEL_TYPE: 'minecolonies:camppirate',
     FRONT_NEEDS: { bread: { item: 'minecraft:bread' }, sheet: { item: 'create:iron_sheet' } },

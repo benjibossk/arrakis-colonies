@@ -26,7 +26,7 @@ function start(seed) {
     dvTellraw: (s, p, parts) => t.rows.push({ p, parts }),
     dvButton: (key, color, command) => ({ key, command }),
     DV_MONEY: { solari: SOLARI, spice: SPICE },
-    dvCount: (p, id) => p.items[id] || 0,
+    dvGive: require('./fake_give.js'), dvCount: (p, id) => p.items[id] || 0,
     dvTake: (p, id, n) => { p.items[id] -= n },
     routesPay: (p, n) => { p.items[SOLARI] = (p.items[SOLARI] || 0) + n },
     getFaction: p => p.house, getRep: p => p.rep, addRep: (p, n) => { t.reps.push(n) },

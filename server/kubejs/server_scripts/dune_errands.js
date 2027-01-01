@@ -172,7 +172,7 @@ function errFinish(s, p, st, run, en) {
   errPut(p, st)
   errClear(s, run)
   if (en) errSay(p, en, TR('dmd.thanks.' + run.kind).color('green'))
-  if (out.solari > 0) s.runCommandSilent(`give ${p.username} dune:solari ${out.solari}`)
+  if (out.solari > 0) dvGive(s, p, 'dune:solari', out.solari)
   p.tell(TR(out.solari > 0 ? 'dmd.done' : 'dmd.capped', String(out.solari)).color('yellow'))
   if (out.rep > 0) addRep(p, out.rep, 'errand', ERR_HOUSE[run.kind])
   if (out.gift) {

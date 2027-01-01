@@ -275,7 +275,7 @@ function seaFight(s, st, run, here) {
 // ---------- the end of a dive ----------
 function seaPaid(s, st, q, pay) {
   if (pay.solari) { routesPay(q, pay.solari); q.tell(TR('sea.pay', String(pay.solari)).color('gold')) }
-  if (pay.relic) { s.runCommandSilent(`give ${q.username} minecraft:${pay.relic}_pottery_sherd 1`); q.tell(TR('sea.pay.relic').color('aqua')) }
+  if (pay.relic) { dvGive(s, q, `minecraft:${pay.relic}_pottery_sherd`, 1); q.tell(TR('sea.pay.relic').color('aqua')) }
   if (pay.rep.cargo) addRep(q, pay.rep.cargo, 'sea', 'atreides')
   if (pay.rep.proof) addRep(q, pay.rep.proof, 'sea', getFaction(q) || 'atreides')
   if (!pay.solari && !pay.relic) q.tell(TR('sea.pay.none').color('gray'))

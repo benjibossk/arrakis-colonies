@@ -201,7 +201,7 @@ function rlGifts(s, p) {
   rlSave(s, st)
   due.forEach(step => {
     p.tell(TR('rl.step', String(step.orders)).color('gold'))
-    Object.keys(step.gift).forEach(id => { s.runCommandSilent(`give ${p.username} ${id} ${step.gift[id]}`) })
+    Object.keys(step.gift).forEach(id => { dvGive(s, p, id, step.gift[id]) })
     addRep(p, step.rep, 'rock_line', 'smugglers')
   })
 }

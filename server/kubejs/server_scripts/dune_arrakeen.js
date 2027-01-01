@@ -142,11 +142,11 @@ function cityPay(server, p, c, o) {
   const done = d.getInt(c.k + '_done') + 1
   d.putInt(c.k + '_done', done)
   cityClose(p, c, SMUG_DAY)
-  server.runCommandSilent(`give ${p.username} ${DV_MONEY.solari} ${o.pay}`)
+  dvGive(server, p, DV_MONEY.solari, o.pay)
   addRep(p, CITY_REP, c.why, c.side)
   sietchSays(p, c.officer, TR(c.k + '.paid', o.pay))
   if (done === CITY_TOUR) {
-    server.runCommandSilent(`give ${p.username} ${c.reward}`)
+    dvGive(server, p, c.reward, 1)
     server.runCommandSilent(`ftbquests change_progress ${p.username} complete ${c.task}`)
     sietchSays(p, c.officer, TR(c.k + '.reward'))
   } else if (done < CITY_TOUR) p.tell(TR(c.k + '.count', done, CITY_TOUR).color('gray'))

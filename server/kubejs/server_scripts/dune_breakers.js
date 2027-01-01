@@ -25,7 +25,7 @@ const brkSlowBlade = (server, foe) => brkOn(server) && foe && foe.isPlayer() && 
 const brkWardenWeight = foe => foe && foe.level && brkSlowBlade(foe.level.server, foe) ? 2 : 1
 // with the Warden's reward (dune_boss.js)
 function brkReward(server, p) {
-  if (brkOn(server)) server.runCommandSilent(`give ${p.username} minecraft:enchanted_book[minecraft:stored_enchantments={levels:{"dune:slow_blade":1}}] 1`)
+  if (brkOn(server)) dvGive(server, p, 'minecraft:enchanted_book[minecraft:stored_enchantments={levels:{"dune:slow_blade":1}}]', 1)
 }
 
 EntityEvents.beforeHurt(e => {

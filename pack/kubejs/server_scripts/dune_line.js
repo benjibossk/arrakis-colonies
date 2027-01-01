@@ -169,7 +169,7 @@ function lneSettle(s, p, l, out, use) {
     // the war is over: the spice comes back
     l.sent = l.sent - 1
     lneSave(p, l)
-    s.runCommandSilent(`give ${p.username} ${DV_MONEY.spice} ${LNE.cargo}`)
+    dvGive(s, p, DV_MONEY.spice, LNE.cargo)
     p.tell(TR('lne.nowar_back').color('gray'))
     return
   }
