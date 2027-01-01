@@ -7,7 +7,7 @@ const FND = { trust: 4, bread: 16, fish: 8, clues: 3, hold: 120, wave: 40, price
 // one box for each way the place may be turned, 16 blocks of margin in
 const FND_TOWNS = [[-98, -59, 157, 196], [-196, -98, 59, 157], [-157, -196, 98, 59], [-59, -157, 196, 98]]
 const FoundColonies = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
-const FND_HALL = 'minecolonies:blockhuttownhall', FND_WORLD = 'dune:caladan'
+const FND_HALL = 'minecolonies:blockhuttownhall', FND_WORLD = 'dune:caladan', FND_TOOL = 'structurize:sceptergold'
 const fndFresh = () => ({ t: 0, m: 0, b: 0, c: 0, k: [], h: 0, out: 0, q: 0, a: 0, r: 0 })
 const fndHeld = st => st.h >= FND.hold && st.q >= FND.calm
 const fndTasks = st => st.b >= FND.bread && st.c >= FND.fish && st.k.length >= FND.clues && fndHeld(st)
@@ -97,6 +97,13 @@ function fndErrand(s, p, kind) {
   st.t++
   fndSave(s, key, st)
   fndTell(fndTeam(s, key), TR('found.trust', String(st.t), String(FND.trust)).color('yellow'))
+}
+// trust still to earn: every fisher has something to ask (dune_errands.js)
+function fndWants(s, p) {
+  const key = fndKey(p)
+  if (!fndTeam(s, key).some(fndDue)) return false
+  const st = fndState(s, key)
+  return !st.m && st.t < FND.trust
 }
 // a word from somebody of Caladan is a clue; true: something was said
 function fndClue(s, p, en) {
@@ -204,6 +211,7 @@ function fndBuy(s, p) {
   fndTeam(s, key).forEach(q => st.won.push(String(q.uuid)))
   fndSave(s, key, st)
   dvGive(s, p, FND_HALL, 1)
+  fndTool(s, p)
   fndTell(fndTeam(s, key), TR('found.title', p.username).color('green'))
   fndTeam(s, key).forEach(q => fndFree(s, q))
 }
@@ -215,8 +223,17 @@ function fndFree(s, p) {
 }
 function fndHand(s, p) {
   const kept = p.persistentData.getInt('dune_found_hall')
-  if (kept > 0) dvGive(s, p, FND_HALL, kept)
+  if (kept > 0) {
+    dvGive(s, p, FND_HALL, kept)
+    fndTool(s, p)
+  }
   p.persistentData.putInt('dune_found_hall', 0)
+}
+// the hall is set down with the build tool only: one comes with it, once, and none to whoever carries one already
+function fndTool(s, p) {
+  if (p.persistentData.getBoolean('dune_found_tool')) return
+  p.persistentData.putBoolean('dune_found_tool', true)
+  if (dvCount(p, FND_TOOL) <= 0) dvGive(s, p, FND_TOOL, 1)
 }
 // Founded without the title, on a hall somebody else had set down (MineColonies asks nothing of us): a colony just
 // born is given up, the block stays (MineColonies takes it away with the colony: set back). A colony already living is left alone, and its owner is a holder.
@@ -279,10 +296,10 @@ function fndKeep(s, p) {
 
 // ---------- the gate and the cache ----------
 const fndNear = (list, at, r) => list.filter(p => String(p.level.dimension) == FND_WORLD && p.isAlive() && Math.hypot(p.x - at.x, p.z - at.z) <= r)
-function fndSoldiers(s, p, from, n, tag) {
+function fndSoldiers(s, p, from, n, tag, min, max) {
   let sent = 0
   for (let i = 0; i < n; i++) {
-    let spot = errSpot(p.level, from, 8, 20)
+    let spot = errSpot(p.level, from, min || 8, max || 20)
     if (!spot) continue
     opsCmd(s, FND_WORLD, garde('harkonnen', `${spot.x + 0.5} ${spot.y} ${spot.z + 0.5}`, `,"dune_fnd","${tag}"`, i % 3 == 2))
     sent++
@@ -338,10 +355,37 @@ function fndGate(s, key, st, team) {
   }
   return true
 }
+// The cache is seen from afar: a Harkonnen stash, banner on a post and a signal fire whose smoke goes up high. The
+// leaves and bushes around are cleared first, so that neither it nor its guards hide behind a hedge.
+const FND_GREEN = ['#minecraft:leaves', 'minecraft:azalea', 'minecraft:flowering_azalea', 'minecraft:sweet_berry_bush']
+const FND_FLAG = 'white_banner[rotation=8]{patterns:[{pattern:"dune:maison_harkonnen_toile",color:"white"}]}'
+const fndRun = (s, c) => s.runCommandSilent(`execute in ${FND_WORLD} run ${c}`)
+function fndMark(s, level, st) {
+  const x = st.cache.x, z = st.cache.z
+  const ground = () => Number(level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z))
+  const rough = ground()
+  FND_GREEN.forEach(b => fndRun(s, `fill ${x - 11} ${rough - 3} ${z - 11} ${x + 11} ${rough + 8} ${z + 11} air replace ${b}`))
+  const y = ground()
+  st.cache.y = y
+  st.marked = 1
+  fndRun(s, `fill ${x - 1} ${y - 1} ${z - 1} ${x + 1} ${y - 1} ${z + 1} polished_blackstone`)
+  fndRun(s, `fill ${x - 1} ${y} ${z - 1} ${x + 1} ${y + 3} ${z + 1} air`)
+  fndRun(s, `setblock ${x} ${y} ${z} barrel[facing=up]`)
+  fndRun(s, `fill ${x - 1} ${y} ${z - 1} ${x - 1} ${y + 1} ${z - 1} polished_blackstone_wall`)
+  fndRun(s, `setblock ${x - 1} ${y + 2} ${z - 1} ${FND_FLAG}`)
+  fndRun(s, `setblock ${x + 1} ${y - 1} ${z + 1} hay_block`)
+  fndCamp(s, st, true)
+}
+function fndCamp(s, st, lit) {
+  if (!st.marked) return
+  fndRun(s, `setblock ${st.cache.x + 1} ${st.cache.y} ${st.cache.z + 1} campfire[lit=${lit},signal_fire=true]`)
+}
 // no guard could be set at the cache, ten seconds running: another cache, then one north of the port counter, then
 // the cache is simply theirs. Always said, never a dead end
 function fndRedraw(s, st, team) {
   st.miss = 0
+  fndCamp(s, st, false)
+  st.marked = 0
   st.tries = (st.tries || 0) + 1
   const port = st.tries >= 3 ? dvStored(s, 'caladan') : null
   if (st.tries <= 2) st.cache = fndDry(s, st.keep)
@@ -358,8 +402,8 @@ function fndCache(s, key, st, team) {
   if (!near.length) return false
   const p = near[0], tag = 'fnd_c_' + key.substring(0, 8)
   if (!st.out) {
-    let y = Number(p.level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, st.cache.x, st.cache.z))
-    if (!fndSoldiers(s, p, { x: st.cache.x, y: y, z: st.cache.z }, fndGuards(near.length), tag)) {
+    if (!st.marked) fndMark(s, p.level, st)
+    if (!fndSoldiers(s, p, { x: st.cache.x, y: st.cache.y, z: st.cache.z }, fndGuards(near.length), tag, 4, 11)) {
       st.miss = (st.miss || 0) + 1
       if (st.miss >= 10) fndRedraw(s, st, team)
       return true
@@ -377,6 +421,7 @@ function fndCache(s, key, st, team) {
   fndLinger(s, st, foes, p, team)
   if (st.z >= FND.calm) {
     st.a = 1
+    fndCamp(s, st, false)
     fndTell(team, TR('found.taken').color('green'))
   }
   return true

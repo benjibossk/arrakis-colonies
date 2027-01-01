@@ -2,7 +2,7 @@
 // against a small stand-in for the game, alone and with four friends, and what it must never do.
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
 const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_found.js'), 'utf8')
-const HALL = 'minecolonies:blockhuttownhall'
+const HALL = 'minecolonies:blockhuttownhall', TOOL = 'structurize:sceptergold'
 
 function colony(owner, citizens, buildings) {
   const id = ++colony.last
@@ -42,7 +42,7 @@ function world(names, owned) {
     joueurs: () => w.players.slice(), playerNamed: (s, n) => w.players.find(p => p.username === n),
     dvGive: (s, p, what, n) => { p.inv[what] = (p.inv[what] || 0) + n }, dvCount: (p, id) => p.inv[id] || 0,
     dvButton: (key, color, cmd) => ({ key, cmd }), dvTellraw: () => {},
-    errKind: en => en.kind, errSay: () => {}, errSpot: (lv, from) => w.noSpot && w.noSpot(from) ? null : { x: from.x + 10, y: 64, z: from.z },
+    errKind: en => en.kind, errSay: () => {}, errSpot: (lv, from, min, max) => (w.spots = (w.spots || []).concat([[min, max]])) && w.noSpot && w.noSpot(from) ? null : { x: from.x + 10, y: 64, z: from.z },
     opsFind: (s, name) => { w.finds.push(name); return name === 'caladan_keep' ? { x: 500, z: 500 } : null },
     opsAround: (s, d, x, z, near) => ({ x: x + near, z: z }),
     opsCmd: (s, dim, cmd) => {
@@ -113,17 +113,25 @@ function chain(names) {
   w.players.forEach(p => { p.x = at.x; p.z = at.z })
   w.sec(2)
   assert.strictEqual(w.soldiers.length, 4 + 2 * (n - 1), 'guards: ' + w.soldiers.length)
+  // the cache is seen: leaves cleared, a barrel, the Harkonnen banner and a signal fire; the guards stand back
+  const ran = part => w.ran.filter(c => c.indexOf(part) >= 0).length
+  assert(ran('replace #minecraft:leaves') && ran('barrel') && ran('dune:maison_harkonnen_toile') && ran('campfire[lit=true'), 'marker')
+  assert(w.spots.some(a => a[0] === 4 && a[1] === 11), 'guards set around the marker')
   w.sec(10)
   assert.strictEqual(ctx.fndStage(w.state()), 'cache')
   w.soldiers.length = 0
   w.sec(ctx.FND.calm + 1)
   assert.strictEqual(ctx.fndStage(w.state()), 'buy')
+  assert(ran('campfire[lit=false'), 'the fire is put out')
   // the title
   a.inv['dune:solari'] = ctx.FND.price - 1; ctx.fndBuy(server, a)
   assert.strictEqual(w.state().r, 0, 'not without the price')
   a.inv['dune:solari'] = ctx.FND.price + 5; ctx.fndBuy(server, a)
   assert.strictEqual(a.inv['dune:solari'], 5)
   assert.strictEqual(a.inv[HALL], 2, 'the hall of the title and the one kept back')
+  assert.strictEqual(a.inv[TOOL], 1, 'the build tool with the title')
+  ctx.fndBuy(server, a); ctx.fndTool(server, a)
+  assert.strictEqual(a.inv[TOOL], 1, 'given once')
   assert(w.players.every(p => p.persistentData.getBoolean('dune_found_done')), 'the right for the whole team')
   stopped = false
   w.placed({ player: a, cancel: () => { stopped = true } })
@@ -132,6 +140,18 @@ function chain(names) {
 }
 chain(['a'])
 chain(['a', 'b', 'c', 'd', 'e'])
+
+// no second build tool for who has one already
+const owns = world(['a'])
+owns.players[0].inv[TOOL] = 1
+owns.ctx.fndTool(owns.server, owns.players[0])
+assert.strictEqual(owns.players[0].inv[TOOL], 1)
+// a fisher has something to ask as long as the card asks for trust, then the usual draw
+const keen = world(['a'])
+keen.ctx.fndOath(keen.players[0], 'atreides')
+assert(keen.ctx.fndWants(keen.server, keen.players[0]))
+keen.put('team-0001', { t: keen.ctx.FND.trust })
+assert(!keen.ctx.fndWants(keen.server, keen.players[0]))
 
 // the other Houses, a player of a running world and one who owns a colony keep the old way
 const w = world(['old', 'har', 'own'], ['own-uuid-0000'])

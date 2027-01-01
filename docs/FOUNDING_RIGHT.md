@@ -23,21 +23,31 @@ Waiting for its turn would have kept it shut for about 39 minutes in a new world
 | 3b. Follow the clues | speak with 3 different people of Caladan | errand speech (`errSay`) |
 | 3c. Hold the gate | 120 s within 56 blocks of the middle of the castle, a Harkonnen wave every 40 s | `garde`, `errSpot`, `opsSoldiers` |
 | 4. The cache | take the Harkonnen cache 190 to 240 blocks from the middle of the castle, out of the town | `opsCmd` |
-| 5. The title | 60 solari to the officer, who hands over the town hall | `dvGive` |
+| 5. The title | 60 solari to the officer, who hands over the town hall and the build tool | `dvGive` |
 
 3a, 3b and 3c run at the same time, so a group can split; alone, one does them one after the other. Each friend
 adds one enemy to every wave and two guards to the cache. The capital is found by the name of its structure
 (`caladan_keep`, else `caladan_hamlet`), never by coordinates, so it can become a town or move.
 
 Until the title, a town hall block held by a player who is asked for it is kept back (and handed over with the
-title); setting one down is refused too.
+title); setting one down is refused too. The build tool (`structurize:sceptergold`) is given once with it, and not to
+who has one already.
+
+The cache is marked when the team first comes: a barrel on black stone, a post with the Harkonnen banner and a
+signal fire (put out once taken). Leaves and bushes are cleared around it, and its guards stand 4 to 11 blocks away.
+
+## The 60 solari
+A sure income exists before the title: the daily duties of the Atreides officer (`dune_homeworld.js`), 10 solari
+each, 3 a day. The 4 requests of trust pay 34 solari at least, so 3 duties on the same day make 64. Duties alone:
+6 duties, 2 game days. The Arrakis passage costs 30.
 
 The first steps of the power ladder (`dune_ladder_engine.js`) are not repeated here: this chain only adds a gate
 before the colony.
 
 ## The port
 Four fishers stay on the quay, south of the counter (`fndFolk`, called by `dvStaff`): they give requests and
-clues at the port. They do not move, cannot be hurt, are set again only if missing, and also sell bread and string.
+clues at the port. While the card asks for trust, each of them has a request (even after the day's paid ones); then
+the usual draw applies. They do not move, cannot be hurt, are set again only if missing, and also sell bread and string.
 The Atreides starting kit holds a stone pickaxe, a stone axe, a fishing rod and 6 logs.
 
 ## Never stuck
