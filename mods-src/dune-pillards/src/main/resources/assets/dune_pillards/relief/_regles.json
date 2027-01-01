@@ -320,7 +320,11 @@
    "courier": "bg_courrier",
    "child": "bg_enfant",
    "citizen": "bg_civil",
-   "settler": "bg_civil"
+   "settler": "bg_civil",
+   "recruitguard": "bg_recruit",
+   "trooperguard": "bg_trooper",
+   "eliteguard": "bg_elite",
+   "championguard": "bg_champion"
   },
   "pnj": {
    "defaut": "pn_choamfactor",

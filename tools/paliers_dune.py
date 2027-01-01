@@ -25,7 +25,7 @@ H.P['hkr'] = dict(H.P['hk'], a='hp_toile', b='hp_toile', c='hp_bande')
 H.P['hkt'] = H.P['hke'] = H.P['hkc'] = dict(H.P['hk'], a='h_noir', b='h_noir', c='h_sous')
 
 RANGS = ('recruit', 'trooper', 'elite', 'champion')
-MAISONS = dict(atreides=('at', 'atreides'), harkonnen=('hk', 'harkonnen'), corrino=('co', 'corrino'), fremen=('fr', 'fremen'), smugglers=('ct', 'contrebande'))   # set -> prefix, MineColonies folder
+MAISONS = dict(atreides=('at', 'atreides'), harkonnen=('hk', 'harkonnen'), corrino=('co', 'corrino'), fremen=('fr', 'fremen'), smugglers=('ct', 'contrebande'), bene_gesserit=('bg', 'benegesserit'))   # set -> prefix, MineColonies folder
 PALIERS = {f'{m}_{g}': (f'{h}_{g}', d, h+g[0]) for m, (h, d) in MAISONS.items() for g in RANGS}   # set -> relief, House, palette of the skin
 FERMES = ('atreides_elite', 'atreides_champion', 'harkonnen_trooper', 'harkonnen_elite', 'harkonnen_champion') + tuple(X.FERMES)   # closed helmets
 TETES = dict(at_recruit='at_ca', at_trooper='at_ca', hk_recruit='hk_ca', **X.TETES)   # open faces: heads of the House's people

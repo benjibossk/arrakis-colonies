@@ -362,3 +362,111 @@ def ct_champion(r):
     lr('right_arm', -5.7, -4, -3.7, 6.8, 2.5, 7.4, p, (0, 0, -7)); b('right_arm', -6.3, -1.9, -3.6, 5, 4.2, 7.2, z, (0, 0, -10), bord=z2); b('right_arm', -6.6, -1, -1.3, .8, 2.2, 2.6, z2, (0, 0, -10)); b('left_arm', 1.4, -1.7, -3.3, 4.2, 2, 6.6, c, (0, 0, 10), bord=c2); b('left_arm', 1.3, .2, -3.1, 3.6, 2, 6.2, c, (0, 0, 12), bord=c2)
     lr('right_arm', -3.6, 1.8, -2.65, 5, 3, 5.3, n); lr('right_arm', -4.2, 4.6, -3.1, 5.7, 4, 6.2, c, bord=z2); lr('right_arm', -4.7, 5.5, -1.6, 1, 2.2, 3.2, z, bord=z2); lr('right_arm', -3.6, 8.6, -2.7, 5, 1.8, 5.4, n)
     lr('right_leg', -2.6, .7, -2.7, 4.9, 3.6, 5.4, n); lr('right_leg', -2.3, 4.1, -3.8, 4.4, 2.4, 1.7, z, bord=z2); _lacets(r, c, n, 6.5); lr('right_leg', -2.95, 6.1, -3.05, 5.35, 1.1, 6, p)
+
+
+# ------------------------------------------------------------------ Bene Gesserit: long robes, the headdress tells the rank
+MAT.update(bq_bleu='75808f', bq_bleu2='4f5866', bq_creme='cdc4ae', bq_creme2='9c937d', bq_noir='211d27', bq_noir2='15121a', bq_gris='3a3642', bq_ocre='9a6a30', bq_ocre2='6b481f', bq_or='a98b4a', bq_or2='6f5a2e',
+           bq_violet='4d3566', bq_violet2='33234a', bq_argent='a3a3ae', bq_argent2='6b6b77', bq_voile='5a5563')
+H.P['bgr'] = dict(H.P['bg'], a='bq_bleu', b='bq_bleu2', c='bq_creme2', s='bq_bleu2')
+H.P['bgt'] = dict(H.P['bg'], a='bq_ocre', b='bq_noir', c='bq_or2', s='bq_noir2')
+H.P['bge'] = H.P['bgc'] = dict(H.P['bg'], a='bq_noir', b='bq_noir', c='bq_gris', s='bq_noir2')
+TETES.update(bg_recruit='bg_r0a', bg_trooper='bg_r0a', bg_champion='bg_r1a')
+FERMES += ['bene_gesserit_elite']; T_.BANDES['bg'] = ('bq_violet', 'bq_or')
+T.CASQUES['bg_elite'] = dict(haut=(-3.9, 3.9, -8.9, -7.4, -6.3), bas=(-3.3, 3.3, -3.6, -.5, -6), cote=(5.6, -5, -.8, -2.4, 2.4), dessus=None, cape=(-10.2, 4.4), lampes=(), griffe='bq_argent2', plaque=('bq_or2', 'bq_gris', 'bq_violet'), poudre='8f7f66')
+
+
+def _jupe(r, c, c2, w=0, bas=10.6):
+    """long skirt in two halves that follow the legs, a panel in front and behind closes the slit"""
+    r.lr('right_leg', -2.85-w, -.2, -3-w, 4.8+w, bas, 6+2*w, c, bord=c2)
+    r.b('body', -2.6, 10.6, -3.65-w, 5.2, bas+.6, .9, c, anim='pan', force=.5, piv=(0, 10.6, -3.2-w), bord=c2); r.b('body', -3.4, 10.6, 2.75+w, 6.8, bas+.6, .9, c, anim='pan', force=.5, piv=(0, 10.6, 3.2+w), bord=c2)
+
+
+def bg_recruit(r):
+    """acolyte of Wallach IX: cream quilted wrap jacket over a long blue grey dress, cap sleeves, plain band and short veil"""
+    u, u2, k, k2 = 'bq_bleu', 'bq_bleu2', 'bq_creme', 'bq_creme2'; b, lr = r.b, r.lr
+    b('head', -4.4, -7.9, -4.45, 8.8, 1.1, 8.9, u2); b('head', -4.35, -8.5, -4.3, 8.7, .9, 5.2, u); b('head', -.8, -8.1, -4.8, 1.6, 1.5, .6, 'bq_argent'); b('head', -4.7, -8.7, .2, 9.4, 2.4, 4.7, u, bord=u2); b('head', -4.7, -6.5, 3.6, 9.4, 7.6, 1.4, u, bord=u2); lr('head', -4.9, -6.8, .9, .9, 6.9, 3.4, u, bord=u2)
+    # jacket: crossed front, padded in three rows, high soft collar
+    b('body', -4.5, .2, -2.7, 9, 9, 5.4, k); lr('body', -4.7, .8, -3.4, 4.6, 2, 1.2, k, (0, 0, 14), bord=k2)
+    for y in (3.3, 5.2, 7.1): b('body', -4.65, y, -3.2, 9.3, 1.8, 6.3, k, bord=k2)
+    b('body', -.2, .6, -3.95, 1.3, 9, .7, k2, (0, 0, 14), (.4, 5, -3.6)); b('body', -4.4, -1.6, -3.2, 8.8, 2.3, 6.6, u, bord=u2); b('body', -1.1, -.3, -3.7, 2.2, 1.5, .8, 'bq_argent')
+    b('body', -4.9, 8.9, -3.5, 9.8, 2, 7, u2); b('body', .9, 9.1, -4.1, 1.6, 5.4, .8, u2, (0, 0, -6), (1.7, 9.1, -3.7)); b('body', .6, 8.95, -4.3, 2.2, 1.8, 1, u2, bord=u)
+    _jupe(r, u, u2)
+    # cap sleeve, tight grey sleeve, cream cuff
+    lr('right_arm', -3.9, -2.9, -2.9, 5.2, 3, 5.8, k, (0, 0, -6), bord=k2); lr('right_arm', -3.45, 0, -2.5, 4.8, 6.8, 5, u); lr('right_arm', -3.65, 6.6, -2.7, 5.1, 1.8, 5.4, k, bord=k2)
+    lr('right_leg', -2.5, 9.3, -3.3, 4.35, 2.65, 5.8, u2)
+
+
+def bg_trooper(r):
+    """sworn sister: hard edged black hood lined with gold, short cape on the shoulders, wide belt striped with gold, ochre sleeves"""
+    n, n2, g, o, o2, e, e2 = 'bq_noir', 'bq_noir2', 'bq_gris', 'bq_or', 'bq_or2', 'bq_ocre', 'bq_ocre2'; b, lr = r.b, r.lr
+    b('head', -5.3, -9.8, -5.9, 10.6, 2.4, 10.9, n, bord=n2); b('head', -4.3, -10.7, -4.2, 8.6, 1.1, 9, n); lr('head', -5.6, -7.8, -5.7, 1.3, 9.2, 10.4, n, bord=n2); b('head', -4.9, -7.6, 4, 9.8, 9, 1.3, n); b('head', -4.3, -7.5, -5, 8.6, .9, 1.2, n2)
+    b('head', -5.45, -9.1, -6.15, 10.9, .7, .6, o); lr('head', -5.45, -8.4, -6, .7, 9.4, .6, o); b('head', -.35, -10.95, -5.9, .7, .9, 10.6, o); lr('head', -5.85, -5.4, -4.6, .7, .7, 9, o2)
+    b('body', -4.6, -1.8, -3.5, 9.2, 2.7, 7, g, bord=n2); b('body', -.6, -1.5, -3.9, 1.2, 2.2, .8, o)
+    # bodice, capelet cut straight at the elbow line
+    b('body', -4.6, .8, -3.2, 9.2, 5.6, 6.2, n); b('body', -.35, .9, -3.6, .7, 5.3, .8, o); lr('body', -3.7, 1.9, -3.5, 2.2, .5, .6, o2, (0, 0, 20)); lr('body', -3.7, 3.4, -3.5, 2.2, .5, .6, o2, (0, 0, 20))
+    b('body', -5.6, -.3, 2.7, 11.2, 7.2, 1, n, (5, 0, 0), (0, -.3, 3), bord=o2); lr('body', -5.4, .1, -4.1, 2.9, 3.6, 1.3, n, (0, 0, 5), bord=o2)
+    lr('right_arm', -4.4, -3.1, -3.3, 5.6, 4.6, 6.6, n, (0, 0, -6), bord=o2)
+    # obi: five rows of black and gold, knot on the back
+    for j, y in enumerate((6.2, 7.2, 8.2, 9.2, 10.2)): b('body', -4.95, y, -3.9+.1*(j % 2), 9.9, 1, 7.6-.2*(j % 2), (n2, o)[j % 2])
+    b('body', -1.9, 6.6, -4.4, 3.8, 3.9, 1, n, bord=o); b('body', -2.6, 6.4, 3.3, 5.2, 4.2, 1.7, n, bord=o2)
+    _jupe(r, n, n2); lr('body', -3.4, 11, -4, 1.1, 8.6, .7, o2, anim='pan', force=.5, piv=(-2.8, 11, -3.5))
+    lr('right_arm', -3.6, 1.2, -2.7, 5, 5.6, 5.4, e, bord=e2); lr('right_arm', -3.9, 6.2, -3.1, 5.4, 2.6, 6.2, e, bord=e2); lr('right_arm', -3.4, 8.7, -2.5, 4.8, 1.5, 5, n2)
+    lr('right_leg', -2.5, 9.3, -3.4, 4.35, 2.65, 6, n2)
+
+
+def bg_elite(r):
+    """guardian of the Mother House: faceless visor under a hood of plates, fan behind the head, lacquered armour with gold lines, violet gloves"""
+    n, n2, g, o, o2, v, v2 = 'bq_noir', 'bq_noir2', 'bq_gris', 'bq_or', 'bq_or2', 'bq_violet', 'bq_violet2'; b, lr = r.b, r.lr
+    b('head', -5, -9.9, -5.1, 10, 3.4, 10.2, g, bord=n2); b('head', -4, -10.9, -3.9, 8, 1.2, 8.2, g); b('head', -2.6, -11.8, -2.7, 5.2, 1.1, 6, n); lr('head', -5.5, -7.4, -4.9, 1.3, 7.6, 9.6, g, bord=n2); b('head', -4.9, -7, 3.9, 9.8, 7.3, 1.5, g, bord=n2)
+    b('head', -4.5, -9.3, -6, 9, 2.1, 1.6, g, bord=o); b('head', -4.3, -7.3, -5.3, 8.6, 7.6, 1.3, n2); b('head', -3.7, -6.8, -5.75, 7.4, 2.5, .8, 'verre'); lr('head', -3.9, -4.2, -5.8, 3.5, 4.4, 1.1, n, (0, 0, 5), bord=g)
+    b('head', -.5, -9.9, -6.5, 1, 10, 1.1, o); lr('head', -3.1, -7.1, -6, .55, 6.9, .6, o2)
+    # fan: five blades that stand behind the head
+    for x, h, q in ((-6.9, 6.2, -26), (-4.5, 7.6, -13), (-1.5, 8.2, 0), (1.5, 7.6, 13), (3.9, 6.2, 26)): b('body', x, -h+1.2, 3.9+.1*(abs(q) == 13), 3, h, .9, n, (-9, 0, q), (x+1.5, 1.2, 4.3), bord=o)
+    b('body', -5.5, -1.7, -4, 11, 3, 8.6, g, bord=o2)
+    # cuirass of overlapping lacquer plates with the sign of the order
+    lr('body', -5, .9, -4.2, 4.8, 3.7, 2.4, g, (0, 5, 0), bord=n2); b('body', -1.5, 1.3, -4.9, 3, 3.1, 1.2, n2, bord=o); b('body', -.5, 1.9, -5.15, 1, 1.9, .6, o)
+    for j, y in enumerate((4.5, 5.9, 7.3)): b('body', -4.6+.25*j, y, -4+.1*j, 9.2-.5*j, 1.5, 7.9-.2*j, g, bord=o2 if j == 1 else n2)
+    b('body', -4.7, .8, 2.3, 9.4, 4, 1.8, g, bord=n2); b('body', -.6, 1, 3.7, 1.2, 7.4, .9, o2)
+    b('body', -5.1, 8.9, -4.1, 10.2, 2, 8.2, v, bord=o2); b('body', -1.6, 8.9, -4.8, 3.2, 2.2, 1.2, o, bord=o2)
+    # skirt of violet cloth under long tassets
+    _jupe(r, v2, n2, 0, 8.6)
+    for x, h in ((-5, 6.4), (-2.9, 7.6)): lr('body', x, 10.7, -4.4, 2, h, .9, g, anim='pan', force=.35, piv=(x+1, 10.7, -4), bord=o2)
+    lr('body', -6, 10.5, -3.4, 1.3, 6.4, 6.8, g, (0, 0, 9), (-5.2, 10.5, 0), bord=o2); b('body', -4.6, 10.7, 3.7, 9.2, 6.6, .9, g, anim='pan', force=.35, piv=(0, 10.7, 4), bord=o2)
+    # shoulders: flat winged plates, turned up at the end
+    lr('right_arm', -7.2, -4.3, -4, 8.4, 2.2, 8, g, (0, 0, -3), bord=o); lr('right_arm', -7.9, -6.2, -3.4, 1.3, 4.2, 6.8, g, (0, 0, -12), bord=o); lr('right_arm', -5.7, -5.2, -2.9, 5.4, 1.1, 5.8, n, (0, 0, -3)); lr('right_arm', -6.3, -2.2, -3.6, 5, 2.3, 7.2, g, (0, 0, -8), bord=n2); lr('right_arm', -5.7, 0, -3.3, 4, 2.2, 6.6, g, (0, 0, -10), bord=n2)
+    lr('right_arm', -3.6, 1.8, -2.65, 5, 2.6, 5.3, v2); lr('right_arm', -4.2, 4.2, -3.1, 5.7, 3.9, 6.2, g, bord=o2); lr('right_arm', -4.8, 4.8, -1.5, 1, 2.8, 3, o2); lr('right_arm', -3.7, 8, -2.8, 5.1, 2.3, 5.6, v, bord=v2)
+    lr('right_leg', -2.4, 7.2, -4, 4.25, 3, 1.5, g, bord=o2); lr('right_leg', -2.8, 8, -3.3, 4.65, 2.4, 6.4, n); lr('right_leg', -2.9, 10.1, -4.3, 4.78, 1.85, 7.3, n2)
+
+
+def bg_champion(r):
+    """Reverend Mother of the Emperor's court: tall headdress that flares at the top, net veil to the breast, fan collar, figured robe with a train, silver cuffs"""
+    n, n2, g, a, a2, k = 'bq_noir', 'bq_noir2', 'bq_gris', 'bq_argent', 'bq_argent2', 'bq_voile'; b, lr = r.b, r.lr
+    # headdress: five storeys, each wider and further back
+    b('head', -4.8, -8.9, -4.9, 9.6, 2, 9.9, n, bord=a2)
+    for j, (w, y, z) in enumerate(((4.5, -10.1, -3.9), (4.8, -11.3, -3.4), (5.3, -12.5, -2.9), (5.9, -13.6, -2.5))): b('head', -w, y, z, 2*w, 1.3, 8.3+.3*j, n if j % 2 else g, bord=n2)
+    b('head', -6.2, -14.2, -2.8, 12.4, .8, 9.9, a2); b('head', -5.3, -14.4, -1.9, 10.6, .7, 8.1, n2); b('head', -.45, -13.6, -4.6, .9, 5, 1.6, a, (-9, 0, 0), (0, -8.8, -4.4)); b('head', -1.1, -8.7, -5.4, 2.2, 1.7, .8, a, bord=a2)
+    b('head', -4.9, -7, 3.5, 9.8, 8, 1.6, n, bord=n2); lr('head', -5.2, -7.1, -1.6, 1, 8.2, 6.4, n, bord=n2)
+    # net: thin cords with gaps in front of the face, weights of silver at the hem
+    for x, y in ((-4.5, -7.1), (-2.4, -2.9), (-.2, -2.9), (2, -2.9), (4.1, -7.1)): b('head', x, y, -5.4, .4, .3-y, .4, k)
+    for y in (-2.9, -1.2): b('head', -4.5, y, -5.35, 9, .4, .4, k)
+    for x in (-4.6, -2.7, -.5, 2, 3.9): b('head', x, .1, -5.55, .8, .9, .8, a)
+    # fan collar edged with silver, necklace in four rows
+    b('body', -6.6, -5.2, 3.9, 13.2, 6.6, .9, n, (-16, 0, 0), (0, 1.2, 4.3), bord=a); lr('body', -6.5, -3.6, -1.8, .9, 5, 6, n, (0, 0, -20), (-5.6, 1, 0), bord=a); b('body', -5, -1, -3.9, 10, 2.1, 7.8, g, bord=a2)
+    for j, w in enumerate((4, 3.3, 2.5, 1.6)): b('body', -w, 1.1+1.2*j, -3.9, 2*w, .7, .9, a if j % 2 == 0 else a2)
+    b('body', -.9, 5.6, -4.1, 1.8, 2, 1, a, bord=a2)
+    # robe: figured cloth, raised lozenges
+    b('body', -4.6, .7, -3.3, 9.2, 8.5, 6.5, n); lr('body', -4.8, 1.2, -3, .8, 7.8, 6, g)
+    for y in (2.2, 4.4, 6.6): lr('body', -4, y, -3.6, 1.2, 1.2, .7, g, (0, 0, 45))
+    b('body', -4.9, 8.9, -3.8, 9.8, 1.7, 7.6, g, bord=a2); b('body', -1.4, 8.95, -4.4, 2.8, 1.7, 1, a, bord=a2)
+    _jupe(r, n, a2, .25)
+    for x, h in ((-4.9, 9.2), ): lr('body', x, 10.6, -4, 2.3, h, .9, g, anim='pan', force=.45, piv=(x+1.1, 10.6, -3.6), bord=a2)
+    for y in (12.6, 15.2, 17.8): b('body', -.7, y, -4.3, 1.4, 1.4, .7, a2, anim='pan', force=.5, piv=(0, 10.6, -3.4))
+    lr('body', -5.9, 10.4, -3.2, 1.1, 8.6, 6.4, n, (0, 0, 5), (-5.3, 10.4, 0), bord=a2)
+    # train: black, violet inside
+    q = dict(anim='cape', force=.8, piv=(0, -.2, 4.5)); t = (5, 0, 0)
+    b('body', -6.8, -.2, 4.2, 13.6, 22.2, .9, n, t, bord=a2, **q); b('body', -6.3, 0, 3.6, 12.6, 21.6, .7, 'bq_violet', t, **q)
+    for x in (-4.3, -.6, 3.1): b('body', x, 1, 4.85, 1.2, 20.4, .6, g, t, **q)
+    for y in (6, 11, 16): lr('body', -2.9, y, 4.9, 1.4, 1.4, .55, a2, t, **q)
+    # sleeves: narrow shoulder, bell below the elbow, silver cuff and claws
+    lr('right_arm', -4.3, -3.3, -3.1, 5.5, 2.5, 6.2, n, (0, 0, -8), bord=a2); lr('right_arm', -3.7, -1.1, -2.75, 5.1, 4.6, 5.5, n); lr('right_arm', -4.3, 3.3, -3.3, 5.7, 3.3, 6.6, g, bord=n2); lr('right_arm', -4.8, 6, -3.8, 6.1, 1.6, 7.6, g, bord=a2); lr('right_arm', -3.75, 7.2, -2.8, 5.2, 2, 5.6, a, bord=a2); lr('right_arm', -3.4, 9.2, -2.5, 4.8, 1.1, 5, n2)
+    lr('right_leg', -2.5, 9.3, -3.4, 4.35, 2.65, 6, n2)
