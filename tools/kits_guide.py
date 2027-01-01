@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The pages of the vehicle kits and of the two fuels, last of the riches entry, in the eleven languages:
+"""The pages of the vehicle kits, of the two fuels and of the ornithopter's blades, last of the riches entry, in the eleven languages:
 python tools/kits_guide.py
 The numbers come from KitRules.java and dune_fuel; tools/test_kits.js compares them."""
 import json, os
@@ -31,6 +31,19 @@ PAGES = {
         'ja_jp': ("二つの燃料", "$(l)種油$()は序盤の燃料。Createで種を搾り、注液口で空の缶に詰める。サンドバイク、バギー、地上車、シャトルに使える。$(br2)$(l)スパイス燃料$()は全ての機関に使え、長くもつ。オーニソプターは種油を受け付けず、他の船はスパイス燃料だけを使う。$(br2)燃料を持って乗り物か船の舵を右クリック。"),
         'ko_kr': ("두 가지 연료", "$(l)씨앗 기름$()은 초반의 연료입니다. Create로 씨앗을 짜고, 주입구로 빈 통을 채우세요. 모래 바이크, 버기, 지상차, 셔틀에 씁니다.$(br2)$(l)스파이스 연료$()는 모든 엔진에 쓰이고 더 오래갑니다. 오니솝터는 씨앗 기름을 받지 않고, 다른 함선은 이것만 받습니다.$(br2)연료를 들고 차량이나 함선의 조타기를 우클릭하세요."),
         'zh_cn': ("两种燃料", "$(l)籽油$()是最初几小时的燃料。用机械动力压榨种子，再用注液器装满空罐。可用于沙地摩托、越野车、地面车和穿梭机。$(br2)$(l)香料燃料$()适用于所有引擎，也更耐用。扑翼机不接受籽油，其他飞船只接受香料燃料。$(br2)手持燃料右键点击载具或飞船的舵。"),
+    },
+    'wings': {
+        'en_us': ("Flying an ornithopter", "On the ground its blades lie along the tail. Ask for height: they open, beat, and it lifts.$(br2)$(l)Glide$(): in fast flight, let go of every key. It sinks slowly and burns almost nothing. With a dry tank it glides down by itself.$(br2)$(l)Dive$(): high up, hold forward and down. The blades fold and it drops nose first. Let go to pull out. Near the ground it pulls out by itself.$(br2)Back brakes. Down alone lands."),
+        'fr_fr': ("Piloter un ornithoptère", "Au sol, les pales longent la queue. Montez : elles s'ouvrent, battent, et il décolle.$(br2)$(l)Planer$() : en vol rapide, relâchez toutes les touches. Il descend lentement, presque sans carburant. Réservoir vide, il plane tout seul.$(br2)$(l)Piquer$() : en altitude, maintenez avancer et descendre. Les pales se replient. Relâchez pour redresser ; près du sol, il le fait seul.$(br2)Reculer freine. Descendre seul atterrit."),
+        'de_de': ("Ornithopter fliegen", "Am Boden liegen die Flügel am Heck an. Steige: Sie öffnen sich, schlagen, und er hebt ab.$(br2)$(l)Gleiten$(): Lass im schnellen Flug alle Tasten los. Er sinkt langsam und braucht kaum Treibstoff. Mit leerem Tank gleitet er von selbst.$(br2)$(l)Sturzflug$(): Halte in der Höhe Vorwärts und Sinken. Die Flügel klappen ein. Lass los zum Abfangen; nahe am Boden fängt er sich selbst.$(br2)Rückwärts bremst. Nur Sinken landet."),
+        'es_es': ("Pilotar un ornitóptero", "En tierra, las palas descansan junto a la cola. Sube: se abren, baten y despega.$(br2)$(l)Planear$(): en vuelo rápido, suelta todas las teclas. Baja despacio y casi no gasta. Con el depósito vacío planea solo.$(br2)$(l)Picado$(): en altura, mantén avanzar y bajar. Las palas se pliegan. Suelta para enderezar; cerca del suelo se endereza solo.$(br2)Retroceder frena. Bajar sin avanzar aterriza."),
+        'it_it': ("Pilotare un ornitottero", "A terra le pale riposano lungo la coda. Sali: si aprono, battono e decolla.$(br2)$(l)Planare$(): in volo veloce, lascia tutti i tasti. Scende piano e quasi non consuma. A serbatoio vuoto plana da solo.$(br2)$(l)Picchiata$(): in quota, tieni premuto avanti e scendi. Le pale si ripiegano. Lascia per richiamare; vicino al suolo si raddrizza da solo.$(br2)Indietro frena. Solo scendi atterra."),
+        'pt_br': ("Pilotar um ornitóptero", "No chão, as pás ficam junto à cauda. Suba: elas se abrem, batem e ele decola.$(br2)$(l)Planar$(): em voo rápido, solte todas as teclas. Ele desce devagar e quase não gasta. Com o tanque vazio, plana sozinho.$(br2)$(l)Mergulho$(): no alto, segure avançar e descer. As pás se dobram. Solte para nivelar; perto do chão ele se nivela sozinho.$(br2)Recuar freia. Só descer pousa."),
+        'pl_pl': ("Pilotowanie ornitoptera", "Na ziemi łopaty leżą wzdłuż ogona. Wznieś się: otwierają się, biją i maszyna startuje.$(br2)$(l)Szybowanie$(): w szybkim locie puść wszystkie klawisze. Opada powoli i prawie nie pali. Z pustym bakiem szybuje sam.$(br2)$(l)Nurkowanie$(): wysoko przytrzymaj naprzód i w dół. Łopaty się składają. Puść, by wyrównać; przy ziemi wyrówna sam.$(br2)Wstecz hamuje. Samo w dół ląduje."),
+        'ru_ru': ("Полёт на орнитоптере", "На земле крылья сложены вдоль хвоста. Поднимайтесь: они раскроются, забьют, и машина взлетит.$(br2)$(l)Планирование$(): на скорости отпустите все клавиши. Он медленно снижается и почти не тратит топлива. С пустым баком планирует сам.$(br2)$(l)Пике$(): на высоте держите вперёд и вниз. Крылья сложатся. Отпустите, чтобы выйти; у земли он выйдет сам.$(br2)Назад тормозит. Только вниз сажает."),
+        'ja_jp': ("オーニソプターの操縦", "地上では羽は尾に沿ってたたまれている。上昇すると羽が開いて羽ばたき、離陸する。$(br2)$(l)滑空$()：高速飛行中にすべてのキーを離す。ゆっくり降下し、燃料はほぼ減らない。燃料切れでも自動で滑空する。$(br2)$(l)急降下$()：高所で前進と降下を押し続けると羽がたたまれる。離すと引き起こす。地面の近くでは自動で引き起こす。$(br2)後退でブレーキ。降下だけなら着陸。"),
+        'ko_kr': ("오니솝터 조종", "땅에서는 날개가 꼬리를 따라 접혀 있습니다. 상승하면 날개가 펴져 퍼덕이고 이륙합니다.$(br2)$(l)활공$(): 빠르게 날 때 모든 키를 놓으세요. 천천히 내려가고 연료는 거의 들지 않습니다. 연료가 떨어져도 스스로 활공합니다.$(br2)$(l)급강하$(): 높은 곳에서 전진과 하강을 누르고 있으면 날개가 접힙니다. 놓으면 수평으로 돌아오고, 땅 가까이에서는 스스로 회복합니다.$(br2)후진은 제동, 하강만 누르면 착륙."),
+        'zh_cn': ("驾驶扑翼机", "停在地面时，翼片沿机尾收拢。上升时翼片展开、扑动，随即起飞。$(br2)$(l)滑翔$()：高速飞行时松开所有按键。它会缓慢下降，几乎不耗燃料。燃料耗尽时会自动滑翔。$(br2)$(l)俯冲$()：在高处按住前进和下降，翼片收拢，机头朝下。松开即可拉起；接近地面时会自动拉起。$(br2)后退为刹车。只按下降则着陆。"),
     },
 }
 

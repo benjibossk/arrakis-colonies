@@ -10,9 +10,9 @@ The ships are unfolded, flown, landed and folded with the `dune-ships` mod. The 
 
 | Ship | Size x, y, z | Blocks | Mass (kpg) | Block entities | Crew |
 |---|---|---|---|---|---|
-| `block_thopter_scout` | 31 x 8 x 23 | 544 | 403 | 1 | 2 |
-| `block_thopter_assault` | 27 x 9 x 28 | 787 | 635 | 3 | 4 |
-| `block_thopter_transport` | 41 x 10 x 32 | 1280 | 958 | 4 | 8 |
+| `block_thopter_scout` | 13 x 10 x 31, 53 across the blades | 719 | 594 | 1 | 2 |
+| `block_thopter_assault` | 17 x 11 x 42, 67 across the blades | 1198 | 1012 | 3 | 4 |
+| `block_thopter_transport` | 19 x 12 x 47, 77 across the blades | 1720 | 1470 | 4 | 8 |
 | `block_carryall` | 41 x 13 x 35 | 4134 | 3470 | 14 | 6 |
 | `block_harvester` | 27 x 20 x 54 | 7328 | 6593 | 22 | 5 |
 | `block_crawler` | 17 x 11 x 22 | 878 | 775 | 4 | 4 |
@@ -45,32 +45,41 @@ Aeronautics lifts 1.5 kpg per cubic metre of hot air (its default setting), and 
 
 The folded lift cells on the carryall's roof are decoration with burner mounts under them. They do not hold this volume: the carryall needs real balloons, propellers or other lift added in the game.
 
+## Blades of the ornithopters
+
+The blades are not blocks. The hull carries iron stubs, and the client of `dune-ships` draws eight blades on them from the `wings` part of the ship definition. They have no collision. `tools/rig_preview.py` draws them outside the game with the real Java, `tools/test_rig.py` checks that every root is on a block and that no blade goes through the hull.
+
+| State | When | Blades |
+|---|---|---|
+| Folded | on the ground | along the tail |
+| Unfolding | asked to climb from the ground, before the lift-off | open like a fan |
+| Beating | flying | out of step, wider and faster with the effort |
+| Gliding | no key held in fast flight, or a dry tank | still, spread |
+| Diving | forward and down held, high enough | swept back, nose down |
+
+`block_thopter_assault_atreides` and `block_thopter_assault_harkonnen` are the assault hull in the colours of a House. An ornithopter unfolded before the blades moved keeps its blocks and its old way of flying.
+
 ## block_thopter_scout
 
-Crew: pilot (15, 2, 4), spotter (15, 2, 8). Controls: steering wheel (15, 2, 3), spotter console (16, 2, 8). Mount: tail (15, 5, 15), on the bar between the beams.
+Crew: pilot (6, 3, 5), spotter (5, 3, 9). Controls: steering wheel (6, 3, 4), spotter console (5, 3, 8).
 
-- One cabin, 3 blocks of headroom, entered by a ribbed ramp under the tail. Pilot in the faceted glazed nose, spotter behind.
-- Six wings (three pairs), a thin arm then a wide blade, held on two round hubs per flank. Jointed legs on flat pads.
-- Two pierced tail beams with a sloping dark panel between them.
-- Size: wings make it 31 wide, the beams make it 23 long.
+- One cabin, 3 blocks of headroom. Pilot in the faceted glazed nose, spotter behind.
+- One long tail with a bulge at its end, jointed legs on flat pads.
+- Blades 22 long.
 
 ## block_thopter_assault
 
-Crew: pilot (13, 2, 5), gunner (11, 2, 7), passengers (11, 2, 11) and (15, 2, 11). Controls: steering wheel (13, 2, 4), weapon trigger (11, 2, 8). Mount: tail (13, 5, 21), on the bar between the beams.
+Crew: pilot (8, 4, 7), gunner (6, 4, 10), passengers (6, 4, 15) and (10, 4, 15). Controls: steering wheel (8, 4, 6), weapon trigger (6, 4, 9). Mounts: front and rear of each side pod (2 and 14, 4, 11 and 18).
 
-- One cabin, 4 blocks of headroom, entered by a ribbed ramp at the rear. Barrels by the seats.
-- Eight blades folded back, rocket pods under the shoulders, twin guns under the chin. The weapons are decoration.
-- Two straight pierced tail beams with a sloping dark panel between them.
-- Size: 28 long. The folded blades and the beams stick out behind the hull.
+- One cabin, 3 blocks of headroom. Twin guns under the chin; the structure's weapons are decoration.
+- Blades 28 long.
 
 ## block_thopter_transport
 
-Crew: pilot (19, 3, 5), copilot (21, 3, 5), six passengers at x = 18 and 22, z = 8, 10 and 12 (y = 3). Controls: steering wheel (19, 3, 4), throttle levers (21, 3, 4). Mounts: front and rear of each side pod (15 and 25, 3, 8 and 15).
+Crew: pilot (8, 4, 6), copilot (10, 4, 6), six passengers at x = 6 and 12, z = 10, 13 and 16 (y = 4). Controls: steering wheel (8, 4, 5), throttle levers (10, 4, 5). Mounts: front and rear of each side pod (2 and 16, 5, 9 and 19).
 
-- One cabin, 3 blocks of headroom, cockpit open to the aisle, entered by a ribbed ramp 5 blocks long.
-- Eight wings (four pairs) on two round hubs per flank.
-- Two long pierced tail beams opening outwards from the rear corners of the roof, a sloping dark panel between them above the ramp.
-- Size: 32 long because of the beams.
+- One cabin, 4 blocks of headroom, cockpit open to the aisle.
+- Blades 32 long.
 
 ## block_carryall
 

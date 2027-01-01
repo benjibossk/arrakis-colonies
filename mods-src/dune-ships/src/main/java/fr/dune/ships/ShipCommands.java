@@ -151,7 +151,7 @@ final class ShipCommands {
         Direction front = helm.getBlockState().getValue(HelmBlock.FACING);
         Vector3d nose = craft.logicalPose().transformNormal(
                 new Vector3d(front.getStepX(), 0, front.getStepZ()), new Vector3d());
-        say(context, "%s %s: %s", shortId(helm), helm.ship(), helm.landed() ? "landed" : "in the air");
+        say(context, "%s %s: %s, %s", shortId(helm), helm.ship(), helm.landed() ? "landed" : "in the air", helm.wingState());
         say(context, "position %.2f %.2f %.2f, bottom %.2f, heading %.0f deg", pos.x(), pos.y(), pos.z(),
                 craft.boundingBox().minY(), Math.toDegrees(Math.atan2(-nose.x, nose.z)));
         say(context, "speed %.2f m/s (%.2f %.2f %.2f), turning %.1f deg/s, tilt %.1f deg", velocity.length(),

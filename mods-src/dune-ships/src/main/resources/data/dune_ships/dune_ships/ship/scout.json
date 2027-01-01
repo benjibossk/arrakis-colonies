@@ -1,7 +1,7 @@
 {
   "structure": "dune:block_thopter_scout",
-  "helm": [19, 3, 4],
-  "pilot_seat": [19, 3, 5],
+  "helm": [6, 3, 4],
+  "pilot_seat": [6, 3, 5],
   "speed": 18.0,
   "acceleration": 5.0,
   "climb": 7.0,
@@ -9,5 +9,18 @@
   "turn": 50.0,
   "tank": 24000,
   "burn": 0.7,
-  "previous": [{"structure": "dune:block_thopter_scout_v1", "helm": [15, 2, 3]}]
+  "previous": [{"structure": "dune:block_thopter_scout_v1", "helm": [15, 2, 3]}],
+  "wings": {
+    "axis": 6.5,
+    "length": 22,
+    "chord": 1.7,
+    "vane": "minecraft:mud_bricks",
+    "spar": "create:polished_cut_scoria",
+    "blades": [
+      {"at": [11.1, 8.5, 8.5], "spread": [-18, 5], "folded": [82, 3], "dive": [62, 1]},
+      {"at": [11.1, 6.5, 8.5], "spread": [-8, -1], "folded": [80, -3], "dive": [66, -3]},
+      {"at": [11.1, 8.5, 11.5], "spread": [8, 5], "folded": [86, 2], "dive": [70, 1]},
+      {"at": [11.1, 6.5, 11.5], "spread": [18, -1], "folded": [84, -4], "dive": [74, -3]}
+    ]
+  }
 }

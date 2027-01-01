@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,6 +68,8 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     /** A ground machine stops before a step higher than this. */
     private static final int MAX_STEP = 6;
     private static final double COLUMN_STEP = 8;
+    /** A ship with blades looks at the ground it will be over in so many seconds. */
+    private static final double[] AHEAD = {0.7, 1.4, 2.2};
     /** With a cargo a ship is this much slower. */
     private static final double LADEN = 0.8;
     /** How far above the ground a load is kept. */
@@ -78,6 +81,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private static final int RELEASE_TICKS = 60;
     /** A cargo that does not come back with its carrier for this long is lost. */
     private static final int MISSING_TICKS = 600;
+    private static final String TOLD = "dune_ships_wings_told";
 
     @Nullable
     private ResourceLocation ship;
@@ -85,6 +89,8 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private double fuel;
     private boolean landed;
     private int unmanned = HOVER_TICKS;
+    /** Built with the hull whose blades the clients draw; an older one keeps its blades of blocks and its old flight. */
+    private boolean winged;
 
     // not saved
     @Nullable
@@ -117,6 +123,8 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private int restGround = Integer.MIN_VALUE;
     private double targetYaw;
     private final Vector3d target = new Vector3d();
+    private final WingFlight wings = new WingFlight();
+    private final Vector3d upright = new Vector3d(0, 1, 0);
 
     public HelmBlockEntity(BlockPos pos, BlockState state) {
         super(DuneShips.HELM_ENTITY.get(), pos, state);
@@ -126,6 +134,8 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         ship = shipId;
         seatOffset = seat;
         fuel = fuelUnits;
+        ShipDefinition def = definition();
+        winged = def != null && def.wings().isPresent();
         setChanged();
     }
 
@@ -387,8 +397,14 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         double moved = Double.isNaN(lastY) ? 0 : y - lastY;
         lastY = y;
 
-        if (landed && manned && up > 0 && fuel > 0) {
+        boolean leave = landed && manned && up > 0 && fuel > 0;
+        if (landed && winged) {
+            // the blades open first
+            leave = wings.ground(manned && fuel > 0, leave);
+        }
+        if (leave) {
             landed = false;
+            tell();
             noise(Noise.TAKEOFF, world, craft);
             stillTicks = 0;
             touchTicks = 0;
@@ -397,6 +413,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (landed && Math.abs(moved) > 0.15) {
             // the ground went away, or something pushed the ship: settle again
             landed = false;
+            wings.fall();
             unmanned = HOVER_TICKS;
         }
         if (landed && clock % GROUND_CHECK == 0) {
@@ -405,6 +422,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
                 restGround = ground;
             } else if (ground < restGround - 1) {
                 landed = false;
+                wings.fall();
                 unmanned = HOVER_TICKS;
             }
         }
@@ -418,16 +436,47 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         }
         if (landed) {
             blocked = false;
+            rig(craft, def);
             report(world, craft, def);
             return;
         }
         unmanned = manned ? 0 : Math.min(unmanned + 1, HOVER_TICKS);
-        fuel = Math.max(0, fuel - def.burn());
+        fuel = Math.max(0, fuel - def.burn() * (winged ? wings.burn() : 1));
         if (clock % 20 == 0) {
             setChanged();
         }
         plan(world, craft, def, manned, y, moved);
+        rig(craft, def);
         report(world, craft, def);
+    }
+
+    /** What the clients must know to draw the moving parts. */
+    private void rig(ServerSubLevel craft, ShipDefinition def) {
+        if (!winged || ship == null) {
+            return;
+        }
+        WingFlight.Phase phase = landed && wings.phase() != WingFlight.Phase.UNFOLDING ? WingFlight.Phase.FOLDED : wings.phase();
+        RigSync.says(craft, ship, worldPosition, getBlockState().getValue(HelmBlock.FACING), phase.ordinal(),
+                wings.effort(), false);
+    }
+
+    /** For the command that describes a ship. */
+    String wingState() {
+        return !winged ? "no moving blades" : landed ? "blades folded" : "blades " + wings.phase().name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** The first time someone takes off with blades, they are told what these can do. */
+    private void tell() {
+        if (!winged || pilot == null) {
+            return;
+        }
+        CompoundTag kept = pilot.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        if (!kept.getBoolean(TOLD)) {
+            kept.putBoolean(TOLD, true);
+            pilot.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+            pilot.displayClientMessage(Component.translatable("message.dune_ships.wings", Component.keybind("key.forward"),
+                    Component.keybind("key.dune_ships.descend"), Component.keybind("key.back")), false);
+        }
     }
 
     private void noise(String kind, ServerLevel world, ServerSubLevel craft) {
@@ -460,8 +509,12 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         }
         int ground = ground(world, box, 0, 0);
         blocked = false;
-        if (speed != 0) {
-            double side = Math.signum(speed) * LOOK_AHEAD;
+        double running = craft.latestLinearVelocity.x * heading.x + craft.latestLinearVelocity.z * heading.z;
+        boolean coasting = winged && speed == 0 && running > 2;
+        if (speed != 0 || coasting) {
+            // a ship with blades may be faster than its engines, and needs the room to stop
+            double reach = winged ? Math.max(LOOK_AHEAD, running * running / (2 * def.acceleration()) + 8) : LOOK_AHEAD;
+            double side = coasting ? reach : Math.signum(speed) * reach;
             double dx = heading.x * side;
             double dz = heading.z * side;
             if (!open(world, box, dx, dz)
@@ -508,6 +561,22 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (leaving || hover || manned && up != 0) {
             holdY = Double.NaN;
         }
+        if (winged) {
+            double ahead = clearance;
+            if (running > 2) {
+                for (double seconds : AHEAD) {
+                    ahead = Math.min(ahead, box.minY() - ground(world, box, heading.x * running * seconds,
+                            heading.z * running * seconds));
+                }
+            }
+            wings.fly(new WingFlight.Input(def.speed(), speed, manned ? forward : 0, manned ? up : 0, running, clearance,
+                    ahead, manned, powered, blocked));
+            speed = wings.speed();
+            if (!Double.isNaN(wings.climb())) {
+                climb = wings.climb();
+                holdY = Double.NaN;
+            }
+        }
         if (climb < 0 && !overVoid) {
             climb = Math.max(climb, -Math.max(TOUCHDOWN, clearance * 0.7));
         }
@@ -541,6 +610,8 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
             stillTicks = 0;
         }
         target.set(heading.x * speed, climb, heading.z * speed);
+        double pitch = winged ? Math.toRadians(wings.pitch()) : 0;
+        upright.set(heading.x * Math.sin(pitch), Math.cos(pitch), heading.z * Math.sin(pitch));
         targetYaw = manned && powered ? Math.toRadians(turn * def.turn()) : 0;
     }
 
@@ -602,6 +673,10 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         } else if (def.hook() && Lifts.ready(craft)) {
             flags |= ShipNetwork.Status.HOOK;
         }
+        if (winged && !landed && fuel > 0) {
+            flags |= wings.phase() == WingFlight.Phase.GLIDING ? ShipNetwork.Status.GLIDING
+                    : wings.phase() == WingFlight.Phase.DIVING ? ShipNetwork.Status.DIVING : 0;
+        }
         PacketDistributor.sendToPlayer(pilot, new ShipNetwork.Status(worldPosition, percent(def),
                 (int) Math.round(speed * 10), height, (byte) flags));
     }
@@ -642,7 +717,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
 
         // upright, turning at the wanted rate
         Vector3d top = top(craft);
-        Vector3d angular = new Vector3d(top).cross(0, 1, 0);
+        Vector3d angular = new Vector3d(top).cross(upright);
         if (top.y < 0 && angular.lengthSquared() < 0.01) {
             angular.set(1, 0, 0);
         }
@@ -714,6 +789,9 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         tag.putDouble("Fuel", fuel);
         tag.putBoolean("Landed", landed);
         tag.putInt("Unmanned", unmanned);
+        if (winged) {
+            tag.putBoolean("Winged", true);
+        }
         if (cargo != null) {
             tag.put("Cargo", cargo.save());
         }
@@ -728,6 +806,10 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         fuel = tag.getDouble("Fuel");
         landed = tag.getBoolean("Landed");
         unmanned = tag.contains("Unmanned") ? tag.getInt("Unmanned") : HOVER_TICKS;
+        winged = tag.getBoolean("Winged");
+        if (!landed) {
+            wings.fall();
+        }
         cargo = tag.contains("Cargo") ? Cargo.load(tag.getCompound("Cargo")) : null;
     }
 }

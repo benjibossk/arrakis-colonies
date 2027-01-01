@@ -220,9 +220,8 @@ def thopter(name, title, limit, f, w, h, zn, zc, zb, zt, hubs, L, reach, rise=1,
     for z in range(z1 + 2, z2 - 1): v.sym(hx, T, z, frame[0])
     # four thin blades on each side; `wings` is what the mod draws, in the same order
     v.wings = [(hx + 1, T + 1, z1, 'front up'), (hx + 1, T - 1, z1, 'front low'), (hx + 1, T + 1, z2, 'rear up'), (hx + 1, T - 1, z2, 'rear low')]; v.blade = L
-    for i, (x, y, z, _) in enumerate(v.wings):
-        v.sym(x, y, z, IRON); up = i % 2 == 0
-        v.pair(f'wing_{i + 1}', blade(x + 1, y + .5 * up, z, L, (-.30, -.10, .10, .30)[i], .05 if up else 0, roof_m, dark, wide=2, arm=4), [(x, y, z)])
+    for x, y, z, _ in v.wings: v.sym(x, y, z, IRON)      # the stubs; the blades themselves are drawn by the mod, from the numbers printed below
+    v.vane, v.spar = roof_m[0], dark[0]
     # thick legs under the nose, jaws of sensors under the chin, pipes under the belly
     leg(v, w + 1, f, zc - 1, reach, 3, body_m, dark, 6)
     for z in range(zn + 2, zn + 5):
@@ -237,7 +236,7 @@ def thopter(name, title, limit, f, w, h, zn, zc, zb, zt, hubs, L, reach, rise=1,
 
 
 def scout():
-    v = thopter('block_thopter_scout', 'Scout ornithopter, crew of 2', 1000, 2, 1, 3, -10, -4, 3, 21, (-2, 1), 15, 3)
+    v = thopter('block_thopter_scout', 'Scout ornithopter, crew of 2', 1000, 2, 1, 3, -10, -4, 3, 21, (-2, 1), 22, 3)
     v.station('pilot', 0, 3, -5, 'black'); v.control('steering wheel', 0, 3, -6)
     v.station('spotter', -1, 3, -1, 'orange'); v.control('spotter console', -1, 3, -2)
     v.set(1, 3, -2, M + 'barrel[facing=up]'); v.light(1, 5, 1, 'west'); v.light(-1, 5, 1, 'east')
@@ -246,7 +245,7 @@ def scout():
 
 def assault(house=None):
     """The plain one and the two House liveries share every block position."""
-    v = thopter('block_thopter_assault' + ('_' + house if house else ''), 'Assault ornithopter' + (f' of House {house.title()}' if house else '') + ', crew of 4', 1700, 3, 2, 3, -13, -6, 4, 27, (-3, 1), 19, 4, house=house)
+    v = thopter('block_thopter_assault' + ('_' + house if house else ''), 'Assault ornithopter' + (f' of House {house.title()}' if house else '') + ', crew of 4', 1700, 3, 2, 3, -13, -6, 4, 27, (-3, 1), 28, 4, house=house)
     v.station('pilot', 0, 4, -8, 'black'); v.control('steering wheel', 0, 4, -9)
     v.station('gunner', -2, 4, -5, 'red'); v.control('weapon trigger', -2, 4, -6)
     v.station('passenger 1', -2, 4, 0, 'gray'); v.station('passenger 2', 2, 4, 0, 'gray')
@@ -260,7 +259,7 @@ def assault(house=None):
 
 
 def transport():
-    v = thopter('block_thopter_transport', 'Transport ornithopter, crew of 8', 2600, 3, 3, 4, -14, -6, 7, 33, (-3, 2), 23, 4)
+    v = thopter('block_thopter_transport', 'Transport ornithopter, crew of 8', 2600, 3, 3, 4, -14, -6, 7, 33, (-3, 2), 32, 4)
     v.station('pilot', -1, 4, -8, 'black'); v.station('copilot', 1, 4, -8, 'black')
     v.control('steering wheel', -1, 4, -9); v.control('throttle levers', 1, 4, -9)
     for i, z in enumerate((-4, -1, 2)):
@@ -646,6 +645,8 @@ def main():
         print(f"{name}: {'x'.join(map(str, f['size']))} (x, y, z), {f['blocks']} blocks, {f['kinds']} kinds, mass {f['mass']:.0f} kpg, {f['entities']} block entities, {f['lamps']} lamps, headroom {f['headroom']}")
         print('  parts ' + ', '.join(f'{n} {q}' for n, q in f['parts'].items()))
         for title, l in (('seats', v.stations), ('controls', v.controls), ('mounts', v.mounts)): print(f'  {title} (nbt) ' + ', '.join(f'{w} {nbt(p)}' for w, *p in l))
+        if hasattr(v, 'wings'):      # what goes in the definition of the ship, in the axes of the structure
+            print(f"  wings axis {.5 - o[0]}, length {v.blade}, vane {v.vane}, spar {v.spar}, roots " + ', '.join(f'{w} [{x + 1.1 - o[0]:.1f}, {y + .5 - o[1]}, {z + .5 - o[2]}]' for x, y, z, w in v.wings))
         for e in err: print('  ERROR', e)
         bad += bool(err)
         if err and not a.sheets: continue

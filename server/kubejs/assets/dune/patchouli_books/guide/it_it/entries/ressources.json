@@ -73,6 +73,11 @@
    "type": "patchouli:text",
    "anchor": "fuels",
    "text": "$(l)Due carburanti$()$(br2)$(l)L'olio di semi$() è il carburante delle prime ore. Pressa i semi con Create, poi un beccuccio riempie la tanica vuota. Va in moto, buggy, auto di superficie e navetta.$(br2)$(l)Il carburante di spezia$() va in ogni motore e dura di più. Gli ornitotteri rifiutano l'olio, le altre navi accettano solo questo.$(br2)Clic destro sul veicolo o sul timone della nave."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "wings",
+   "text": "$(l)Pilotare un ornitottero$()$(br2)A terra le pale riposano lungo la coda. Sali: si aprono, battono e decolla.$(br2)$(l)Planare$(): in volo veloce, lascia tutti i tasti. Scende piano e quasi non consuma. A serbatoio vuoto plana da solo.$(br2)$(l)Picchiata$(): in quota, tieni premuto avanti e scendi. Le pale si ripiegano. Lascia per richiamare; vicino al suolo si raddrizza da solo.$(br2)Indietro frena. Solo scendi atterra."
   }
  ]
 }

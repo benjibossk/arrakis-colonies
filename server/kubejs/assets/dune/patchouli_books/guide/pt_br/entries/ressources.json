@@ -73,6 +73,11 @@
    "type": "patchouli:text",
    "anchor": "fuels",
    "text": "$(l)Dois combustíveis$()$(br2)$(l)O óleo de sementes$() é o combustível das primeiras horas. Prense sementes com o Create e um bico enche o galão vazio. Serve para moto, buggy, carro terrestre e ônibus espacial.$(br2)$(l)O combustível de especiaria$() serve em todo motor e dura mais. Ornitópteros recusam o óleo, e as outras naves só aceitam este.$(br2)Clique direito no veículo ou no leme da nave."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "wings",
+   "text": "$(l)Pilotar um ornitóptero$()$(br2)No chão, as pás ficam junto à cauda. Suba: elas se abrem, batem e ele decola.$(br2)$(l)Planar$(): em voo rápido, solte todas as teclas. Ele desce devagar e quase não gasta. Com o tanque vazio, plana sozinho.$(br2)$(l)Mergulho$(): no alto, segure avançar e descer. As pás se dobram. Solte para nivelar; perto do chão ele se nivela sozinho.$(br2)Recuar freia. Só descer pousa."
   }
  ]
 }
