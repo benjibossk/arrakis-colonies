@@ -355,7 +355,7 @@ function world(aim, more) {
   const text = (k, ...a) => ({ k, a, color() { return this }, append(o) { this.a.push(o); return this } })
   const box = { Math, Object, JSON, Array, Number, String, Date, console, isNaN,
     Java: { loadClass: n => n.includes('Thumper') ? { runningBetween: () => !!w.thump } : n.includes('IColonyManager') ? { getInstance: () => ({ getColonies: () => [] }) } : function (x, y, z) { this.at = [x, y, z] } }, HarvThumper: { runningBetween: () => !!w.thump },
-    joueurs: s => s.players, Text: { of: text, translate: text }, TR: text, TO: () => ({}), TJ: k => k, soundAt: noop, direction: () => 'east', dvButton: () => ({}), dvTellraw: noop, CampHeightmap: {},
+    joueurs: s => s.players, Text: { of: text, translate: text }, TR: text, TO: () => ({}), TJ: k => k, soundAt: noop, direction: () => 'east', dvGive: (s, p, id, n) => { w.items[id] = (w.items[id] || 0) + n }, dvButton: () => ({}), dvTellraw: noop, CampHeightmap: {},
     dvCount: (p, id) => w.items[id] || 0, dvTake: (p, id, n) => { w.items[id] -= n }, Item: { of: (id, n) => ({ id, n }) },
     getFaction: () => 'atreides', difficultyName: () => 'standard', warGet: s => JSON.parse(s.war), warPut: (s, st) => { s.war = JSON.stringify(st) }, WAR_TONES: {},
     fieldLoaded: () => w.loaded, deepNatural: id => id == 'minecraft:sand', deepRock: () => false, deepNear: (s, g, d) => typeof w.near == 'function' ? w.near(g, d) : w.near, stormPlayers: () => [w.p], DEEP_TICKET: {}, $DeepChunk: function () {}, DEEP_KINDS: {},
