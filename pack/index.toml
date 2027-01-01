@@ -1622,7 +1622,7 @@ hash = "b47630ad1469352039b378ed2fa3ce1039d974f421f5bf00644f91f1dd952c9a"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/ressources.json"
-hash = "7d837760338f19be08f6729007336a9fb0091b7cb8b2a828171ecf266855b6fa"
+hash = "3b257fcedc88a4f05ee9608a7610e66689f0966ba7b4b5e38c5b5057245f2851"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/sables.json"
@@ -1798,7 +1798,7 @@ hash = "166e31af63ac91b070f5f6f67ac53acdaac817fbeafba1e3cd75beeee7b22ff0"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/ressources.json"
-hash = "56767d6a3955ef141c253e05d7d30e5c4ba1a0fc34eba06a9e7ea2590bdd5355"
+hash = "2b6801184d2501573d7d6438f0d358bce3ec7251f544033b282c6c93142f19c7"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/sables.json"
@@ -1886,7 +1886,7 @@ hash = "5a7c0a3130d2c9b47c525824c77bce7162f6f8e430888f353f8e9a7591d1aa5a"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/ressources.json"
-hash = "b394f166fc840cb835ccb0cda8762a33f006a4ee2c477f6b6a6268a80bfd5dfc"
+hash = "a056d2e236bb8a0e0217aeaf32e926fba97c7951830ed528e1cf143d835966e9"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/sables.json"
@@ -1974,7 +1974,7 @@ hash = "e056cbff0950a270679791a916e0a0f82ee3a0f4a86a9c1b31bc06d5c67fb295"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/ressources.json"
-hash = "10da11f9e1d2f8854b5b884472b5baff0db9a5753495c04dd9de4311d1ecea83"
+hash = "e24e1735256112e8da03c596173c3b507cbdeb6f77d51b001ad0833922528dad"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/sables.json"
@@ -2326,7 +2326,7 @@ hash = "c7308450fc97b46e5a963ff0059647229f56b8e6052350080035e8cd17199fbc"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/ressources.json"
-hash = "d7b2bd7204318c794d353bb3c39caedf06564206f1be62f6eda76a99ab09df43"
+hash = "788e69490eb71df3b5ae9f362fe3a5c0d5aa59178e61305864979187bd1eb73f"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/sables.json"
@@ -27954,7 +27954,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-ships.pw.toml"
-hash = "6b3ae986c91c3f29ad7eeac8c7a26d52a7dcd3c276a50b4f0239928c56738214"
+hash = "dc3c5f52153007dac93c3870a08fa705ab8ab153548c354955d94aafc99259b2"
 metafile = true
 
 [[files]]
@@ -27964,7 +27964,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-vehicles.pw.toml"
-hash = "39e63de22222025c81ac40483af8d48233dda0060bf2248ea64ed22cb1d43a18"
+hash = "6d31b4f86b7b72da46da04469ee3dd9bd8beb7cd0a5ddbfa5c13212026987f73"
 metafile = true
 
 [[files]]
