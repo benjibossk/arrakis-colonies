@@ -26,6 +26,7 @@
  "hud.dune_ships.height": "고도 %s m",
  "hud.dune_ships.no_fuel": "연료 없음: 스파이스 연료를 조종대에 사용하세요",
  "message.dune_ships.refined_only": "함선은 정제한 스파이스 연료로만 움직입니다",
+ "message.dune_ships.shuttle_fuel": "셔틀은 씨앗 기름이나 스파이스 연료로 움직입니다",
  "hud.dune_ships.take_off": "%s: 상승, %s: 하강",
  "hud.dune_ships.blocked": "이쪽으로는 더 갈 수 없습니다",
  "ship.dune_ships.shuttle": "셔틀",

@@ -26,6 +26,7 @@
  "hud.dune_ships.height": "Height %s m",
  "hud.dune_ships.no_fuel": "Out of fuel: put spice fuel on the helm",
  "message.dune_ships.refined_only": "A ship only runs on refined spice fuel",
+ "message.dune_ships.shuttle_fuel": "The shuttle runs on seed oil or spice fuel",
  "hud.dune_ships.take_off": "%s: up, %s: down",
  "hud.dune_ships.blocked": "The way ahead is closed",
  "ship.dune_ships.shuttle": "Shuttle",

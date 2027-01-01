@@ -18,6 +18,13 @@ for (const l of langs) {
   }
   for (const m of ['fitted', 'already', 'no_slot', 'loaned', 'off', 'tank_full']) assert.ok(v['message.dune_vehicles.kit_' + m], l + ' ' + m)
 }
+// the guide gives the kits and the fuels, with the numbers of the rules
+for (const l of langs) {
+  const pages = json(path.join(root, 'server/kubejs/assets/dune/patchouli_books/guide', l, 'entries/ressources.json')).pages
+  const kits = pages.find(p => p.anchor === 'kits'), fuels = pages.find(p => p.anchor === 'fuels')
+  assert.ok(kits && fuels, l + ' guide')
+  for (const n of ['$(l)9$()', '$(l)55$()']) assert.ok(kits.text.includes(n), l + ' guide ' + n)
+}
 for (const id of ids) {
   assert.ok(fs.existsSync(path.join(assets, 'textures/item/kit_' + id + '.png')), id + ' icon')
   assert.ok(fs.existsSync(path.join(assets, 'models/item/kit_' + id + '.json')), id + ' item model')

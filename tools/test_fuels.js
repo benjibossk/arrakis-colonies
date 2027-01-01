@@ -18,8 +18,13 @@ assert.strictEqual(fuels['dunemm:spice'].units, 2400)
 assert.ok(fuels['minecraft:coal'].units <= 300 && fuels['minecraft:charcoal'].units <= 300, 'coal is a last resort')
 assert.deepStrictEqual(Object.keys(fuels).filter(i => fuels[i].classes.includes('ship')), ['#dune_fuel:refined_spice'],
   'ships only take the refined fuel')
+assert.deepStrictEqual(Object.keys(fuels).filter(i => fuels[i].classes.includes('shuttle')),
+  ['#dune_fuel:refined_spice', '#dune_fuel:vegetable_fuel'], 'the shuttle flies before Arrakis, on seed oil')
 const can = fuels['#dune_fuel:vegetable_fuel']
-assert.deepStrictEqual(can.classes, ['light'], 'seed oil is for the ground engines only')
+assert.deepStrictEqual(can.classes, ['light', 'shuttle'], 'seed oil is for the ground engines and the shuttle')
+const shipDir = ships + 'resources/data/dune_ships/dune_ships/ship/'
+assert.deepStrictEqual(fs.readdirSync(path.join(root, shipDir)).filter(f => JSON.parse(read(shipDir + f)).fuel), ['shuttle.json'],
+  'only the shuttle burns something else than the refined fuel')
 assert.ok(read(vehicles + 'java/fr/dune/vehicles/DuneVehicles.java').includes('craftRemainder(FUEL_CAN.get())'))
 // more fuels come in through the tags, without code
 const tag = (mod, n) => JSON.parse(read(mod + 'resources/data/dune_fuel/tags/' + n + '.json')).values
@@ -35,7 +40,7 @@ assert.ok(!/fuelValue|4800|1600/.test(entity), 'no hard-coded worth in the vehic
 assert.ok(entity.includes('source.accepts(kind.fuelClass())'))
 const helm = read(ships + 'java/fr/dune/ships/HelmBlockEntity.java')
 assert.ok(!/worth\(|4800|1600/.test(helm), 'no hard-coded worth in the ships')
-assert.ok(helm.includes('source.accepts("ship")'))
+assert.ok(helm.includes('source.accepts(def.fuel())'))
 const reader = p => read(p).replace(/^package .*$/m, '')
 assert.strictEqual(reader(vehicles + 'java/fr/dune/vehicles/Fuels.java'), reader(ships + 'java/fr/dune/ships/Fuels.java'))
 assert.ok(!fs.existsSync(path.join(root, vehicles, 'resources/data/dune_vehicles/tags/item/fuel.json')))

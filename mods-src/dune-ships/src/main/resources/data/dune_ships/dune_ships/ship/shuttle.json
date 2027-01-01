@@ -8,5 +8,6 @@
   "descend": 6.0,
   "turn": 35.0,
   "tank": 48000,
-  "burn": 0.8
+  "burn": 0.8,
+  "fuel": "shuttle"
 }

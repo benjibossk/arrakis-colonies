@@ -38,14 +38,16 @@
    "classes": [
     "light",
     "craft",
-    "ship"
+    "ship",
+    "shuttle"
    ]
   },
   {
    "tag": "dune_fuel:vegetable_fuel",
    "units": 4800,
    "classes": [
-    "light"
+    "light",
+    "shuttle"
    ]
   }
  ]

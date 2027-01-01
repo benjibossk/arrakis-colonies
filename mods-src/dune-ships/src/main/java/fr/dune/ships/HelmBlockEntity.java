@@ -318,13 +318,15 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (def == null || source == null) {
             return;
         }
-        if (!source.accepts("ship")) {
-            player.displayClientMessage(Component.translatable("message.dune_ships.refined_only"), true);
+        if (!source.accepts(def.fuel())) {
+            player.displayClientMessage(Component.translatable(def.fuel().equals("shuttle")
+                    ? "message.dune_ships.shuttle_fuel" : "message.dune_ships.refined_only"), true);
             return;
         }
-        int count = Math.min(stack.getCount(), (int) ((def.tank() - fuel) / source.units()));
+        // the last one may overfill: a tank can always be topped up, unless it is as good as full
+        int count = Math.min(stack.getCount(), (int) Math.ceil((def.tank() - fuel - 200) / source.units()));
         if (count > 0) {
-            fuel += (double) count * source.units();
+            fuel = Math.min(def.tank(), fuel + (double) count * source.units());
             stack.consume(count, player);
             source.giveBack(player, count);
             setChanged();

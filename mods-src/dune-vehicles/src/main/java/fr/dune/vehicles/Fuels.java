@@ -19,6 +19,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.slf4j.LoggerFactory;
 
 /**
  * What each fuel is worth and which engines take it, read on the server from data/<pack>/dune_fuels/*.json.
@@ -80,15 +81,28 @@ public final class Fuels extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         List<Line> next = new ArrayList<>();
-        new TreeMap<>(files).values().forEach(file -> file.getAsJsonObject().getAsJsonArray("fuels").forEach(entry -> {
+        new TreeMap<>(files).forEach((id, file) -> {
+            try {
+                next.addAll(read(file));
+            } catch (RuntimeException e) {
+                // one badly written datapack must not stop the whole reload
+                LoggerFactory.getLogger("Dune Fuels").error("Fuel file {} is skipped", id, e);
+            }
+        });
+        table = List.copyOf(next);
+    }
+
+    private static List<Line> read(JsonElement file) {
+        List<Line> lines = new ArrayList<>();
+        file.getAsJsonObject().getAsJsonArray("fuels").forEach(entry -> {
             JsonObject json = entry.getAsJsonObject();
             Set<String> classes = new HashSet<>();
             json.getAsJsonArray("classes").forEach(name -> classes.add(name.getAsString()));
-            next.add(new Line(json.has("item") ? ResourceLocation.parse(json.get("item").getAsString()) : null,
+            lines.add(new Line(json.has("item") ? ResourceLocation.parse(json.get("item").getAsString()) : null,
                     json.has("tag") ? TagKey.create(Registries.ITEM,
                             ResourceLocation.parse(json.get("tag").getAsString())) : null,
                     json.get("units").getAsInt(), classes));
-        }));
-        table = List.copyOf(next);
+        });
+        return lines;
     }
 }

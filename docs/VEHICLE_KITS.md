@@ -37,7 +37,7 @@ garage takes over, the level check belongs to the garage; decide then whether th
 ## Fuels
 
 `data/dune_fuel/dune_fuels/default.json` gives the worth of each fuel; a line names an `item` or a `tag`.
-To add a fuel without code, put an item in `#dune_fuel:vegetable_fuel` (ground engines, 4 800) or
+To add a fuel without code, put an item in `#dune_fuel:vegetable_fuel` (ground engines and the shuttle, 4 800) or
 `#dune_fuel:refined_spice` (every engine and ship, 6 000), or a fluid in the fluid tag
 `#dune_fuel:vegetable_fuel` so that a spout fills the seed oil can with it. A fuel worth another figure needs its own
 line in a datapack. A container is given back when the item has a crafting remainder (a bucket, the can).

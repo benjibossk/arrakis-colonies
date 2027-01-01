@@ -63,6 +63,16 @@
    "type": "patchouli:text",
    "anchor": "giedi",
    "text": "$(l)Giedi Prime refeito$()$(br2)Em Giedi Prime, em terreno plano e livre, seu conselheiro deixa estudar um de $(l)5$() distritos. Leia o atril e a fogueira e nomeie três postes.$(br2)Vença os guardas, pare a máquina, quebre o cobre, tire o petróleo, plante e despeje água. Faíscas mostram o que falta.$(br2)Abrigue um ou dois grupos. Cada distrito paga $(l)150$() solari uma vez, e a floresta cresce."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "kits",
+   "text": "$(l)Kits de veículo$()$(br2)Clique direito com um kit em uma moto ou um buggy: ele aparece na máquina. Agachado, a chave do Create tira o último.$(br2)Alforjes: mais $(l)9$() espaços. Tanque: um terço a mais de combustível. Blindagem, só buggy: $(l)55$() de vida. Motor, só moto: mais velocidade.$(br2)Blindagem e motor gastam mais, e o verme os ouve melhor."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "fuels",
+   "text": "$(l)Dois combustíveis$()$(br2)$(l)O óleo de sementes$() é o combustível das primeiras horas. Prense sementes com o Create e um bico enche o galão vazio. Serve para moto, buggy, carro terrestre e ônibus espacial.$(br2)$(l)O combustível de especiaria$() serve em todo motor e dura mais. Ornitópteros recusam o óleo, e as outras naves só aceitam este.$(br2)Clique direito no veículo ou no leme da nave."
   }
  ]
 }

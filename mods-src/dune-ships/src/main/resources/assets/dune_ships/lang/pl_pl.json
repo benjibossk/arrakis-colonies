@@ -26,6 +26,7 @@
  "hud.dune_ships.height": "Wysokość %s m",
  "hud.dune_ships.no_fuel": "Brak paliwa: użyj paliwa przyprawowego na pulpicie",
  "message.dune_ships.refined_only": "Statek leci tylko na rafinowanym paliwie przyprawowym",
+ "message.dune_ships.shuttle_fuel": "Prom lata na oleju z nasion lub paliwie przyprawowym",
  "hud.dune_ships.take_off": "%s: w górę, %s: w dół",
  "hud.dune_ships.blocked": "Tędy dalej się nie da",
  "ship.dune_ships.shuttle": "Prom",
