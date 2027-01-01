@@ -1553,7 +1553,8 @@ if (threads.isMainThread) {
       .on('exit', code => (got ? done(got) : fail(new Error('a thread of defects ended without an answer: ' + code))))
   }))
   Promise.all(parts).then(all => {
-    assert.deepEqual([].concat(...all.map(a => a.missed)), [], 'defects nobody sees')
+    const missed = [].concat(...all.map(a => a.missed))
+    assert(!missed.length, 'defects nobody sees: ' + missed.join('; '))
     assert.strictEqual(all.reduce((n, a) => n + a.seen, 0), defects.length, 'defects nobody tried')
     console.log(`villages: ${tests.length} tests, texts in 11 languages, ${defects.length} injected defects seen`)
   }).catch(err => { console.error(err); process.exit(1) })
