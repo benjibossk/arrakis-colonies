@@ -164,15 +164,17 @@ function vrdCarry(s, run) {
   const v = run.v
   joueurs(s).forEach(p => {
     const id = String(p.uuid)
-    if (!run.men[id]) return
-    if (!p.isAlive()) { if (run.fell[id] === undefined) run.fell[id] = 0; return }
-    if (run.fell[id] === undefined || run.fell[id] >= VRD.up || ++run.fell[id] < VRD.up) return   // the spaceport of the world comes first (dune_landing.js)
+    if (!p.isAlive() || run.fell[id] === undefined || run.fell[id] >= VRD.up || ++run.fell[id] < VRD.up) return   // the spaceport of the world comes first (dune_landing.js)
     if (p.isSpectator() || opsFar(p, v) <= VRD.field) return   // a bed in the village
     opsCmd(s, v.dim, `tp ${p.username} ${v.x + 0.5} ${v.y} ${v.z + 0.5}`)
     p.potionEffects.add('minecraft:resistance', VRD.guard, 2, false, true)
     p.tell(TR('vil.raid.carried', vilSietch(v)).color('aqua'))
   })
 }
+PlayerEvents.respawned(e => {
+  const run = vrdMem.run, id = String(e.player.uuid)
+  if (run && run.fight && run.men[id] && run.fell[id] === undefined) run.fell[id] = 0
+})
 function vrdStep(s, run) {
   if (run.fight) vrdCarry(s, run)
   const v = run.v, men = vrdMen(s, v)
