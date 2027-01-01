@@ -1,4 +1,4 @@
-"""Builds the public site (docs/index.html, showcase.html, minecraft-dune-modpack.html, sitemap.xml) from
+"""Builds the public site (docs/index.html, showcase.html, minecraft-dune-modpack.html, parcours.html, sitemap.xml) from
 tools/site_showcase.json and tools/site_videos.json.
 
   python tools/build_site.py                                       rebuild the pages
@@ -30,7 +30,7 @@ DC="https://discord.gg/n4HpGjGFJe"
 SITE="https://benjibossk.github.io/arrakis-colonies/"
 YT="https://www.youtube.com/@arrakiscolonies"
 IG="https://www.instagram.com/arrakiscolonies/"
-CF=""   # the CurseForge page of the pack, once it is approved: the links and the structured data follow
+CF="https://www.curseforge.com/minecraft/modpacks/arrakis-colonies"   # the CurseForge page of the pack: the links and the structured data follow
 V=json.load(open(HERE+"/site_videos.json",encoding="utf8"))   # our YouTube videos
 def longd(d):
     x=datetime.date.fromisoformat(d); return f"{x:%B} {x.day}, {x.year}"
@@ -207,7 +207,7 @@ index=head("Arrakis Colonies: a Dune modpack for Minecraft 1.21.1","Found a colo
 <div class="panel atreides"><h3>In the pack</h3><ul><li>Six Houses, seven worlds, eight colony styles</li><li>Worms, ships and machines from our own mods</li><li>Tribute, House war, trade and duels</li><li>22 quest chapters and the late game</li><li>The war story: House leaders, fronts, six kinds of front, shared missions, a great battle, raids, digs, contracts, commissions and six ages</li><li>A carryall that lifts a harvester, four great schools, spice prices that follow the war</li></ul></div>
 <div class="panel corrino"><h3>In the pack, lightly tested</h3><ul><li>Checked by hand by one person, and with four simulated players</li><li>No session with two real players yet</li><li>Gamepad support never tried with a real gamepad</li><li>Enfeil and walking on moving ships: one player only</li><li>Carryall delivery to a far port: not tested</li><li>War story: played by one test client</li></ul></div>
 <div class="panel fremen"><h3>Not played yet</h3><ul><li>The colony war with a real colony</li><li>A raid from start to end on a fort</li><li>A harvest front</li></ul></div>
-<div class="panel harkonnen"><h3>Not done</h3><ul><li>An approved CurseForge release: today the pack can only be built from source</li><li>Balanced quest costs and pace</li><li>Translations other than French read by native speakers</li><li>Art by real artists</li></ul></div>
+<div class="panel harkonnen"><h3>Not done</h3><ul><li>A CurseForge release as recent as the project: the published one is older than what is shown here</li><li>Balanced quest costs and pace</li><li>Translations other than French read by native speakers</li><li>Art by real artists</li></ul></div>
 </div></div></section>
 
 <section class="band" id="join"><div class="wrap">
@@ -252,5 +252,6 @@ seek=head("Minecraft Dune modpack: sandworms, spice and six Houses - Arrakis Col
 last=max(p["date"] for p in M)
 smap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{n}</loc><lastmod>{d}</lastmod></url>\n" for n,d in(
     ("",max(last,max(v["date"] for v in V)[:10])),("minecraft-dune-modpack.html",max(v["date"] for v in V)[:10]),("showcase.html",last)))+"</urlset>\n"
-for n,t in(("index.html",index),("showcase.html",show),("minecraft-dune-modpack.html",seek),("sitemap.xml",smap)):
+import site_path
+for n,t in(("parcours.html",site_path.page(head,nav,FOOT,pic)),("index.html",index),("showcase.html",show),("minecraft-dune-modpack.html",seek),("sitemap.xml",smap)):
     open(D+n,"w",encoding="utf8",newline="\n").write(t); print(n,len(t))

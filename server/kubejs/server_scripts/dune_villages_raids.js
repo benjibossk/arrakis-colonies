@@ -70,18 +70,21 @@ VRD_TYPES.forEach(type => {
   // one who comes back with its chunk belongs to a raid which is over
   EntityEvents.spawned('dune_creatures:' + type, e => { if (!vrdMem.summoning && e.entity.getTags().contains('vrd') == true) e.cancel() })
   EntityEvents.death('dune_creatures:' + type, e => {
-    const run = vrdMem.run, tags = e.entity.getTags()
-    if (run && tags.contains(run.tag) == true && tags.contains('vrd_foe') == true) run.dead++
+    const run = vrdMem.run || vesMem.run, tags = e.entity.getTags()   // dune_villages_escort.js
+    if (!run || tags.contains(run.tag) != true) return
+    if (tags.contains('vrd_foe') == true) run.dead++
+    else if (run.mates) run.mates--
   })
 })
-function vrdSummon(s, run, type, role, at, order, post) {
+// leader: the beast of a caravan which a guard follows
+function vrdSummon(s, run, type, role, at, order, post, leader) {
   let x = at.x + Math.floor(Math.random() * 7) - 3, z = at.z + Math.floor(Math.random() * 7) - 3, y = vrdFirm(s, at, x, z)
   if (y === null || Math.abs(y - at.y) > 2) { x = at.x; y = at.y; z = at.z }
   const to = post || { x: x, y: y, z: z }
   vrdMem.summoning = true
   try {
     opsCmd(s, run.dim, `summon dune_creatures:${type} ${x + 0.5} ${y} ${z + 0.5} {Tags:["vrd","vrd_${role}","${run.tag}"],DuneSide:"${role == 'foe' ? 'theirs' : 'ours'}",DuneGroup:"${run.tag}${role}",` +
-      `DuneOrder:"${order}",DunePost:[I;${to.x},${to.y},${to.z}],PersistenceRequired:1b,HandDropChances:[0.0f,0.0f],DeathLootTable:"minecraft:empty"}`)
+      `DuneOrder:"${order}",DunePost:[I;${to.x},${to.y},${to.z}]${leader ? ',DuneLeader:' + leader : ''},PersistenceRequired:1b,HandDropChances:[0.0f,0.0f],DeathLootTable:"minecraft:empty"}`)
   } finally { vrdMem.summoning = false }
 }
 const vrdFoes = (s, run) => opsSoldiers(s, run.dim, run.tag).filter(en => en.getTags().contains('vrd_foe') == true)
@@ -97,7 +100,7 @@ function vrdEdit(s, k, f) {
   return v
 }
 function vrdBusy(s) {
-  return !!vrdMem.run || !!landsBusy(s) || cmpRaidLive(s) || cmpSiegeLive()   // dune_lands.js, dune_campaign.js
+  return !!vrdMem.run || !!vesMem.run || !!landsBusy(s) || cmpRaidLive(s) || cmpSiegeLive()   // dune_lands.js, dune_campaign.js
 }
 function vrdStart(s, v, men) {
   const day = vilDay(s)
@@ -172,7 +175,7 @@ function vrdCarry(s, run) {
   })
 }
 PlayerEvents.respawned(e => {
-  const run = vrdMem.run, id = String(e.player.uuid)
+  const run = vrdMem.run || vesMem.run, id = String(e.player.uuid)
   if (run && run.fight && run.men[id] && run.fell[id] === undefined) run.fell[id] = 0
 })
 function vrdStep(s, run) {
@@ -223,7 +226,7 @@ function vrdLook(s) {
 // for a test: at once, for the village where the operator stands
 function vrdNow(s, p) {
   const v = vilNear(vilLoad(s), String(p.level.dimension), p.x, p.z, VRD.field)
-  if (!v || vrdMem.run || !vrdStart(s, v, vrdMen(s, v))) p.tell(TR('vil.raid.none').color('gray'))
+  if (!v || vrdMem.run || vesMem.run || !vrdStart(s, v, vrdMen(s, v))) p.tell(TR('vil.raid.none').color('gray'))
 }
 ServerEvents.tick(e => {
   const s = e.server, n = s.getTickCount()

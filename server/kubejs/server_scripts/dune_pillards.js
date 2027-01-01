@@ -39,6 +39,7 @@ ServerEvents.tick(event => {
   if (pillardsTick++ % 20 != 0) return
   event.server.getAllLevels().forEach(niveau => niveau.getAllEntities().forEach(ent => {
     const type = String(ent.type)
+    if (type == 'minecolonies:mercenary') { cdrMercenary(ent); return } // dune_colony_dress.js
     let lame = LAMES[type]
     if (!lame && type.indexOf('minecolonies:camparcher') != 0 && type != 'minecolonies:archerbarbarian') return
     const maison = pillardMaison(ent)

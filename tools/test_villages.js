@@ -173,8 +173,9 @@ function boot(change) {
   shared.concat([/^const sietchGuest = .*$/m.exec(read('dune_sietch.js'))[0]])
     .concat([cut('dune_storyplaces.js', 'stpAt')])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => runIn(t, ctx, ''))
+  ctx.vroList = () => []   // no roads here: tools/test_village_escort.js has them
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js', 'dune_villages_raids.js', 'dune_villages_rumours.js', 'dune_villages_friends.js'].forEach(f => runIn(src(f), ctx, f))
+  ;['dune_villages_engine.js', 'dune_villages_escort.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js', 'dune_villages_raids.js', 'dune_villages_rumours.js', 'dune_villages_friends.js'].forEach(f => runIn(src(f), ctx, f))
   // the places of the world: w.sites, by set, [square x, square z, x, z]
   ctx.vruSpan = () => 1024; ctx.vruSite = (l, set, rx, rz) => { w.asked = (w.asked || 0) + 1; if (w.sites == 'broken') throw new Error('no world'); const o = ((w.sites || {})[set] || []).find(o => o[0] == rx && o[1] == rz); return o ? [o[2], o[3]] : null }
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilSeat, vilRing, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilOwn, vilNeed, vilRumour, vilTier, vilTeam,
@@ -1276,7 +1277,7 @@ test('the operator calls a raid', b => {
 })
 
 function checkTexts() {
-  const code = read('dune_villages.js') + read('dune_villages_raids.js') + read('dune_villages_rumours.js') + read('dune_villages_friends.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
+  const code = read('dune_villages.js') + read('dune_villages_escort.js') + read('dune_villages_raids.js') + read('dune_villages_rumours.js') + read('dune_villages_friends.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
   const keys = Object.keys(EN).filter(k => k.startsWith('dune.vil.')).concat('dune.why.village')
   const seen = new Set(['dune.why.village']), add = k => seen.add('dune.vil.' + k), t = boot()
   for (const m of code.matchAll(/["'](?:dune\.)?(vil\.[a-z0-9_.]+)["']/g)) if (!m[1].endsWith('.')) seen.add('dune.' + m[1])

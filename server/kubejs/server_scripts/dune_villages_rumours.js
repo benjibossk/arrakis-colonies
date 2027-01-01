@@ -114,6 +114,7 @@ function vruLook(s) {
       const o = vruFind(v, id, p.x, p.z)
       if (!o) return
       kept = true
+      playNote(s, 'village|place_found|' + vilHouse(v))   // dune_playlog.js
       p.tell(TR('vil.found', TR('vil.place.' + o[2]), vilSietch(v), vilOwn(v, id)).color('green'))
     })
     const v = vilNear(st, dim, p.x, p.z, VRU.home)

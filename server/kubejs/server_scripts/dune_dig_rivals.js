@@ -121,7 +121,7 @@ function dgrPlace(s, f, i) {
 }
 function dgrBody(s, f, i, mode) {
   const at = dgrPlace(s, f, i), x = at.x, y = at.y, z = at.z
-  s.runCommandSilent(`execute in ${f.dim} run summon minecolonies:camppirate ${x} ${y} ${z} {CustomName:'{"translate":"dune.dgw.rival.name","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,Tags:["dgr_rival","${DGR_SESSION}"],NoAI:${mode == 'fight' ? 0 : 1}b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:iron_sword",count:1},{}],HandDropChances:[0f,0f],Health:20f,attributes:[{id:"minecraft:generic.max_health",base:20d},{id:"minecolonies:mc_mob_damage",base:3d}]}`)
+  s.runCommandSilent(`execute in ${f.dim} run summon minecolonies:camppirate ${x} ${y} ${z} {CustomName:'{"translate":"dune.dgw.rival.name","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,Tags:["dgr_rival","${DGR_SESSION}"],NoAI:${mode == 'fight' ? 0 : 1}b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"dune:lame_contrebande",count:1},{}],HandDropChances:[0f,0f],Health:20f,attributes:[{id:"minecraft:generic.max_health",base:20d},{id:"minecolonies:mc_mob_damage",base:3d}]}`)
 }
 function dgrMen(s, dim) {
   const lvl = s.getLevel(dim), out = []

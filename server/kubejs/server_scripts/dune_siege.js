@@ -248,7 +248,10 @@ function sgeRent(s, p) {
   if (off == 'place' || off == 'road') return sgeNoGround(s, p, off, x, z)
   if (off) return sgeNo(p, off, SGE_KEEP_OFF)
   const g = sgeSurvey(s, x, z)
-  if (g.no) return sgeNoGround(s, p, g.no, x, z)
+  if (g.no) {
+    console.info(`SIEGE plot refused at ${x} ${z}: ${g.no} ${g.of || ''}`)
+    return sgeNoGround(s, p, g.no, x, z)
+  }
   const sides = sgeSidesOf(g.low)
   if (!sides.length) return sgeNoGround(s, p, 'steep', x, z)
   dvTake(p, 'dune:solari', SGE_LEASE)

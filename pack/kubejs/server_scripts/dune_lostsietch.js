@@ -204,7 +204,7 @@ function lsiSummon(s, run, at) {
   lsiMem.coming = mark
   lsiMem.came = null
   opsCmd(s, run.dim, `summon ${LSI_FOE_BODY} ${at.x + 0.5} ${at.y} ${at.z + 0.5} {CustomName:'{"translate":"dune.lsi.foe","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,` +
-    `Tags:${tags},PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:iron_sword",count:1},{}],HandDropChances:[0f,0f],Health:24f,` +
+    `Tags:${tags},PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"dune:lame_contrebande",count:1},{}],HandDropChances:[0f,0f],Health:24f,` +
     `attributes:[${attribut('minecraft:generic.max_health', 24)},${attribut('minecolonies:mc_mob_damage', 4)}]}`)
   lsiMem.coming = ''
   // taken at the door: just after a restart the level does not list him yet
