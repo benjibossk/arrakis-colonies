@@ -3,7 +3,14 @@
 const assert = require('assert'), fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib')
 const DIR = path.join(__dirname, '../server/kubejs/server_scripts')
 const LANGS = path.join(__dirname, '../server/kubejs/assets/dune/lang')
-const read = f => fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r/g, '')
+// each script is read once and compiled once by text: a new false server only runs it again
+const texts = {}, compiled = new Map()
+const read = f => texts[f] || (texts[f] = fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r/g, ''))
+const runIn = (text, ctx, name) => {
+  const k = name + '\n' + text
+  if (!compiled.has(k)) compiled.set(k, new vm.Script(text, name ? { filename: name } : {}))
+  return compiled.get(k).runInContext(ctx)
+}
 const EN = JSON.parse(fs.readFileSync(path.join(LANGS, 'en_us.json'), 'utf8'))
 const OPS = 'dune:arrakis'
 // one top level function of a shared script, as it is written there
@@ -151,9 +158,9 @@ function boot(change) {
     cut('dune_createlife.js', 'clParcel'), cut('dune_createlife.js', 'clParcelTake'), read('dune_createlife_engine.js')]
   shared.concat([/^const sietchGuest = .*$/m.exec(read('dune_sietch.js'))[0]])
     .concat([cut('dune_storyplaces.js', 'stpAt')])
-    .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => vm.runInContext(t, ctx))
+    .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => runIn(t, ctx, ''))
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js'].forEach(f => vm.runInContext(src(f), ctx, { filename: f }))
+  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js'].forEach(f => runIn(src(f), ctx, f))
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
     vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, townSite, townGrows, townChief, townGround, townLoad, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
   // the commands, by their words
@@ -1088,11 +1095,14 @@ const defects = [
   [H, "VIL_HOUSES[h].words || h) + '.' + key", "h) + '.' + key", 'the warden has no words'],
   [G, "if (vilLaw(h.v).shares) return smgClaim(s, p, h)", '', 'a duel for a cave']
 ]
-let missed = []
+const missed = [], order = tests.slice()
 defects.forEach(([file, from, to, name]) => {
   const change = { [file]: [from, to] }
   boot(change)   // the line must still exist, and the script still load
-  if (!tests.some(([, f]) => { try { f(change); return false } catch (err) { return true } })) missed.push(name)
+  // the test which saw the last defect is asked first: defects of one part stand together
+  const i = order.findIndex(([, f]) => { try { f(change); return false } catch (err) { return true } })
+  if (i < 0) missed.push(name)
+  else order.unshift(order.splice(i, 1)[0])
 })
 assert.deepEqual(missed, [], 'defects nobody sees')
 console.log(`villages: ${tests.length} tests, texts in 11 languages, ${defects.length} injected defects seen`)
