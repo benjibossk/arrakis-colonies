@@ -92,7 +92,7 @@ function vesAsk(s, p) {
   if (!vilGuest(p, h.v)) return vilNo(p, vilWord(h.v, 'side'))
   if (vrdBusy(s)) return vilNo(p, 'escort.busy')
   const v = h.v, o = vesOffer(s, p, v), day = vilDay(s)
-  if (!o) return vilNo(p, vilOwn(v, String(p.uuid)) < VIL.tiers[1] && v.chief != String(p.uuid) ? 'escort.trust' : 'escort.none')
+  if (!o) return vilOwn(v, String(p.uuid)) < VIL.tiers[1] && v.chief != String(p.uuid) ? vilNo(p, 'escort.trust') : vilNo(p, 'escort.none')
   if (!vrdEdit(s, v.k, q => { q.es = day })) return
   const path = vesPath(s, o), c = vesAt(path, o.at)
   const run = { k: v.k, v: v, dim: v.dim, tag: 'ves' + Date.now().toString(36) + (++vesMem.num), road: o.road, back: o.back, at: o.at, long: o.long, done: 0, end: o.end, name: vesName(h.st, v.dim, o.end),
