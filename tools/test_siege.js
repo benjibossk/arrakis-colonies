@@ -54,7 +54,7 @@ const KEYS = (() => {
   assert.deepStrictEqual(Array.from([0, 1, 4, 6].map(k => E.sgeMen(15, Object.fromEntries(Array.from(E.SGE_DOCTRINES).slice(0, k).map(d => ['held_' + d, 1]))))), [14, 17, 24, 24])
   assert.strictEqual(E.sgeMen(4, undefined), 6)
   // the enemy counts the guards, up to the ceiling; few guards never make an assault lighter
-  assert.deepStrictEqual([0, 4, 8, 10, 12].map(g => E.sgeMen(10, undefined, g)), [11, 11, 13, 16, 19])
+  assert.deepStrictEqual([0, 4, 8, 10, 12].map(g => E.sgeMen(10, undefined, g)), [11, 11, 14, 18, 22])
   assert.strictEqual(E.sgeMen(10, undefined, 40), E.SGE_FOES)
   for (const w of [1, 1.5, 2, 4, 9]) for (const d of [0.75, 1, 1.25]) assert(E.sgeCount(w, d) <= 24)
   const at = (x, y, z) => ({ x, y, z })

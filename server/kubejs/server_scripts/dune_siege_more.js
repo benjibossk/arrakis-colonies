@@ -17,7 +17,7 @@ const sgeHost = n => Math.min(SGE_FOES, Math.round(n * SGE_HOST))
 // The first assaults come with fewer men, each place held brings more: mine as in sgeNextDoctrine
 const SGE_GREEN = 0.6, SGE_HARDER = 0.1
 // They count the guards before they come: below this many men for one guard, the guards alone hold bare ground
-const SGE_MATCH = 1.6
+const SGE_MATCH = 1.8
 const sgeHeld = mine => SGE_DOCTRINES.filter(d => !!(mine || {})['held_' + d]).length
 const sgeMen = (n, mine, guards) => Math.max(6, Math.round(sgeHost(n) * Math.min(1, SGE_GREEN + SGE_HARDER * sgeHeld(mine))), Math.min(SGE_FOES, Math.round((guards || 0) * SGE_MATCH)))
 const sgeName = doctrine => doctrine.indexOf('+') < 0 ? doctrine : 'mixed'
