@@ -41,7 +41,7 @@ function tlrColony(s, colony, raids) {
   tlrMem.siege[id] = siege
   const act = tlrRaid(t, raids.willRaidTonight(), raids.getNightsSinceLastRaid())
   if (act == 'hold') raids.setRaidNextNight(null)
-  if (act != 'send') return
+  if (act != 'send' || !raidGuards(colony)) return // dune_raids.js: the raid of the tale waits for a first guard
   t.raid = false
   tlrSave(s, st)
   playNote(s, 'teller|' + t.tale + '|raid_' + (raids.canRaid() ? 'sent' : 'refused'))

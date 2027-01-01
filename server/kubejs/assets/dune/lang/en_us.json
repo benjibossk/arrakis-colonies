@@ -820,6 +820,8 @@
   "dune.hskill.bene_gesserit.truth": "Truthsense",
   "dune.hskill.bene_gesserit.mother": "Reverend Mother",
   "dune.raid.attacker": "Raid on %s. Attacker: %s.",
+  "dune.raid.alert": "Scouts of %1$s are watching %2$s: they attack at the next nightfall. Your guards: %3$s.",
+  "dune.raid.spared": "%s has no guard: raiders leave it alone. They will come once you hire your first guard.",
   "dune.raid.recalled_small": "%s: the Sardaukar are called off. No other foe comes: the colony is still too small to draw a raid.",
   "dune.raid.recalled": "%s: the Sardaukar are called off. No other foe could reach the colony this time.",
   "dune.duel.shield_off": "No shield in this duel: turn yours off.",

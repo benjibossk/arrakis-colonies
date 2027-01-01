@@ -820,6 +820,8 @@
   "dune.hskill.bene_gesserit.truth": "Zmysł prawdy",
   "dune.hskill.bene_gesserit.mother": "Matka Wielebna",
   "dune.raid.attacker": "Najazd na %s. Napastnik: %s.",
+  "dune.raid.alert": "Zwiadowcy (%1$s) obserwują %2$s: zaatakują o najbliższym zmierzchu. Twoi strażnicy: %3$s.",
+  "dune.raid.spared": "%s nie ma strażników: najeźdźcy zostawiają kolonię w spokoju. Przyjdą, gdy zatrudnisz pierwszego strażnika.",
   "dune.raid.recalled_small": "%s: Sardaukarzy zostali odwołani. Żaden inny wróg nie nadchodzi: kolonia jest jeszcze zbyt mała, by przyciągnąć najazd.",
   "dune.raid.recalled": "%s: Sardaukarzy zostali odwołani. Tym razem żaden inny wróg nie zdołał dotrzeć do kolonii.",
   "dune.duel.shield_off": "W tym pojedynku nie ma tarcz: wyłącz swoją.",

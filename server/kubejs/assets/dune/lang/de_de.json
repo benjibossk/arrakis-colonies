@@ -820,6 +820,8 @@
   "dune.hskill.bene_gesserit.truth": "Wahrsinn",
   "dune.hskill.bene_gesserit.mother": "Ehrwürdige Mutter",
   "dune.raid.attacker": "Überfall auf %s. Angreifer: %s.",
+  "dune.raid.alert": "Späher (%1$s) beobachten %2$s: Sie greifen beim nächsten Einbruch der Nacht an. Eure Wachen: %3$s.",
+  "dune.raid.spared": "%s hat keine Wache: Die Plünderer lassen die Kolonie in Ruhe. Sie kommen, sobald Ihr die erste Wache anstellt.",
   "dune.raid.recalled_small": "%s: Die Sardaukar werden zurückgerufen. Kein anderer Feind kommt: Die Kolonie ist noch zu klein für einen Überfall.",
   "dune.raid.recalled": "%s: Die Sardaukar werden zurückgerufen. Diesmal konnte kein anderer Feind die Kolonie erreichen.",
   "dune.duel.shield_off": "Kein Schild in diesem Duell: Schalte deinen aus.",

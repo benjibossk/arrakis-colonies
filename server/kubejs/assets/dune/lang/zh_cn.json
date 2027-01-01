@@ -820,6 +820,8 @@
   "dune.hskill.bene_gesserit.truth": "真言感知",
   "dune.hskill.bene_gesserit.mother": "圣母",
   "dune.raid.attacker": "%s 遭到袭击。袭击者:%s",
+  "dune.raid.alert": "%1$s 的斥候正在监视 %2$s:他们将在下一次入夜时进攻。你的守卫:%3$s",
+  "dune.raid.spared": "%s 没有守卫,劫掠者不会来犯。雇用第一名守卫后,他们就会出现。",
   "dune.raid.recalled_small": "%s：萨多卡已被召回。不会有其他敌人前来：殖民地规模还太小，不足以引来袭击。",
   "dune.raid.recalled": "%s：萨多卡已被召回。这次没有其他敌人能够抵达殖民地。",
   "dune.duel.shield_off": "这场决斗不许用护盾：关掉你的护盾。",

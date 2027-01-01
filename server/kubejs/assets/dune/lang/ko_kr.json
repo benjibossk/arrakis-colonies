@@ -820,6 +820,8 @@
   "dune.hskill.bene_gesserit.truth": "진실 감각",
   "dune.hskill.bene_gesserit.mother": "대모",
   "dune.raid.attacker": "%s 습격. 공격자: %s",
+  "dune.raid.alert": "%1$s 정찰병이 %2$s을(를) 지켜보고 있습니다. 다음 해 질 녘에 공격합니다. 경비병: %3$s",
+  "dune.raid.spared": "%s: 경비병이 없어 습격자들이 건드리지 않습니다. 첫 경비병을 고용하면 습격이 시작됩니다.",
   "dune.raid.recalled_small": "%s: 사다우카가 소환되었습니다. 다른 적은 오지 않습니다. 콜로니가 아직 습격을 받기에는 너무 작습니다.",
   "dune.raid.recalled": "%s: 사다우카가 소환되었습니다. 이번에는 다른 적도 콜로니에 도달하지 못했습니다.",
   "dune.duel.shield_off": "이 결투에서는 방어막을 쓸 수 없습니다. 방어막을 끄십시오.",
