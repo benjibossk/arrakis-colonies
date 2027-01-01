@@ -127,6 +127,28 @@ const VIL_TOWNS = {
     lamps: [[-6, -4], [12, -4], [52, -4], [70, -4], [12, 27], [52, 27], [12, -27], [52, -27]],
     ring: [30, -14],
     plants: [['rock_boulder_3', 9, -20, 0], ['rock_boulder_1', 40, -19, 0]]   // the bowl is closed on both sides
+  },
+  // the port of the free traders: a ship on its pad with its nose to the sky lane, the hall behind it, and what it brought, in
+  // stacked boxes, on the way to the warehouse. Amber lights only, and a needle of rock to lean on
+  smugglers: {
+    k: 'town_smugglers_arrakis_2:0,0', pack: 'Smugglers - Canyon Town', owner: 'a7e1de50-0000-4000-8000-0000504d1e06', name: 'Smugglers',
+    steward: [32, 20],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 17, 23, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse1', -8, -8, 19, 21], ['deliveryman', 'craftsmanship/storage/deliveryman1', -8, 23, 9, 8],
+      ['tavern', 'fundamentals/tavern1', -8, -26, 11, 13], ['guardtower', 'military/guardtower1', 6, 23, 5, 5], ['guardtower', 'military/guardtower1', 63, -26, 5, 5],
+      ['builder', 'fundamentals/builder1', 47, -26, 11, 12], ['residence', 'fundamentals/residence4', 47, -9, 9, 9], ['residence', 'fundamentals/residence4', 60, -9, 9, 9],
+      ['residence', 'fundamentals/residence4', 47, 6, 9, 9], ['mechanic', 'craftsmanship/metallurgy/mechanic1', 60, 6, 9, 12], ['cook', 'fundamentals/cook1', 50, 23, 13, 15]
+    ],
+    streets: [[18, -27, 19, 22], [45, -27, 46, 22], [-8, 21, 72, 22], [-8, -10, 19, -9], [45, -11, 72, -10], [45, 4, 72, 5], [-8, -27, 17, -27], [47, -27, 72, -27]],
+    ground: ['minecraft:sandstone', 'minecraft:sand', 'minecraft:packed_mud'],
+    pad: [20, -27, 44, 18, 'minecraft:polished_tuff'],
+    ship: ['block_frigate_smugglers', 20, -27],
+    lamp: ['minecraft:iron_bars', 'minecraft:ochre_froglight'],
+    lamps: [[17, -20], [17, 0], [17, 14], [62, -12], [-8, 20], [10, 20], [48, 20], [58, 20], [5, 24], [16, 24], [48, 24]],
+    // boxes: body, foot, band
+    wall: ['minecraft:waxed_exposed_cut_copper', 'minecraft:polished_deepslate', 'minecraft:orange_terracotta'],
+    slabs: [[9, -25, 11, -20, 7], [13, -25, 15, -20, 4], [9, -17, 14, -15, 4], [-7, 17, -2, 19, 4], [1, 17, 6, 19, 4]],
+    plants: [['rock_spires_2', -8, 35, 0], ['rock_boulder_2', 54, 42, 0]]
   }
 }
 // what a hut must hold: brought again once a day, when somebody comes. [thing, how many it should have]
@@ -317,6 +339,7 @@ function townGround(law, c) {
   fill(c.y - 4, c.y - 1, law.ground[0])
   fill(c.y, c.y, law.ground[1])
   law.streets.forEach(r => out.push(`fill ${c.x + r[0]} ${c.y} ${c.z + r[1]} ${c.x + r[2]} ${c.y} ${c.z + r[3]} ${law.ground[2]}`))
+  if (law.pad) out.push(`fill ${c.x + law.pad[0]} ${c.y} ${c.z + law.pad[1]} ${c.x + law.pad[2]} ${c.y} ${c.z + law.pad[3]} ${law.pad[4]}`)
   if (law.pond) out.push(`fill ${c.x + law.pond[0]} ${c.y - 2} ${c.z + law.pond[1]} ${c.x + law.pond[2]} ${c.y} ${c.z + law.pond[3]} minecraft:water`)
   law.lamps.forEach(l => {
     out.push(`setblock ${c.x + l[0]} ${c.y + 1} ${c.z + l[1]} ${law.lamp[0]}`)
@@ -344,6 +367,7 @@ function townGround(law, c) {
   })
   if (law.cloister) townCloister(c.x + law.cloister[0], c.y, c.z + law.cloister[1]).forEach(o => out.push(o))
   if (law.ring) townRing(c.x + law.ring[0], c.y, c.z + law.ring[1]).forEach(o => out.push(o))
+  if (law.ship) out.push(`place template dune:${law.ship[0]} ${c.x + law.ship[1]} ${c.y + 1} ${c.z + law.ship[2]}`)   // it stands on its feet
   if (law.plants) law.plants.forEach(q => out.push(`place template dune:scenery/${q[0]} ${c.x + q[1]} ${c.y + q[3]} ${c.z + q[2]}`))
   return out
 }
@@ -360,11 +384,12 @@ function townLand(level, c) {
   return townSite(tops, wet)
 }
 function townFound(s, p) {
-  const dim = String(p.level.dimension), h = Object.keys(VIL_TOWNS).find(o => VIL_HOUSES[o].dim == dim)
+  const dim = String(p.level.dimension), all = townLoad(s), here = Object.keys(VIL_TOWNS).filter(o => VIL_HOUSES[o].dim == dim)
+  const h = here.find(o => !all[o] || !townCol(s, o, all[o])) || here[0]   // a world may have two: the one that is missing
   if (!vilOn(s)) return vilNo(p, 'off')
   if (townBusy) return vilNo(p, 'town.work')
   if (!h) return vilNo(p, 'town.world')
-  const all = townLoad(s), law = VIL_TOWNS[h], level = p.level
+  const law = VIL_TOWNS[h], level = p.level
   if (all[h] && townCol(s, h, all[h])) return vilNo(p, 'town.had')
   // the operator stands in the middle
   const c = { x: Math.floor(p.x) - 32, y: 0, z: Math.floor(p.z) - 13 }, site = townLand(level, c)
