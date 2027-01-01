@@ -287,7 +287,7 @@
 	quest.43AB77D6BD67D68D.title: "Próba"
 	quest.44634E8B9E0B3578.quest_desc: ["Szkoła Zgromadzenia zaczyna się od książek, ciszy i kilku ziół.", "W jednej kolonii twojej drużyny: Ratusz (poziom 2); Mieszkańcy: 8; Uniwersytet (poziom 1)."]
 	quest.44634E8B9E0B3578.title: "Dom nauki"
-	quest.463F8001169ACF83.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
+	quest.463F8001169ACF83.quest_desc: ["Kup przelot na Arrakis przy ladzie Gildii: 30 solari. Brakuje ci? Oficer płaci za bruk lub pnie, trzy razy dziennie."]
 	quest.463F8001169ACF83.title: "Statek na Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Zbudujcie razem łapacz wiatru: skrapla wilgoć z powietrza. To serce obozu drużyny."]
 	quest.46A2113649BA3F89.title: "Łapacz wiatru"
@@ -321,7 +321,7 @@
 	quest.4E3938C254E0F246.title: "Imię wśród ludzi"
 	quest.4E3CAF1B17296CDA.quest_desc: ["Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Twój doradca (klawisz Z) odczyta ci plan."]
 	quest.4E3CAF1B17296CDA.title: "Front"
-	quest.4E713A32DE4618B1.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
+	quest.4E713A32DE4618B1.quest_desc: ["Kup przelot na Arrakis przy ladzie Gildii: 30 solari. Brakuje ci? Oficer płaci za bruk lub pnie, trzy razy dziennie."]
 	quest.4E713A32DE4618B1.title: "Statek na Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Weź kontrakt od szefa przemytników w porcie kosmicznym na Arrakis i oddaj zapieczętowaną skrzynię łącznikowi na innej planecie. Poza Kaladanem wojsko może cię przeszukać."]
 	quest.4E7A19C5D2083B6F.title: "Bez zbędnych pytań"
@@ -357,7 +357,7 @@
 	quest.524E1C29CD830618.title: "Projektor solido"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis: Fremeni, Atreidzi, Harkonnenowie, Corrino, Przemytnicy i Bene Gesserit. Swoją wybraliście na ekranie sztandarów przy pierwszym przybyciu. To była wasza przysięga i otworzyła waszą historię.", "Atreidzi, Harkonnenowie, Corrino i Bene Gesserit najpierw widzą swój świat; Fremeni i Przemytnicy zaczynają na Arrakis. Te strony przypominają, co daje każdy Ród.", "Nie ma tu nic do zaznaczania. Przysięga jest ostateczna: zaznaczenie innego Rodu zostaje odrzucone."]
 	quest.52EC49A887FDB1B3.title: "Sześć dróg"
-	quest.534BE495F6FD660B.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
+	quest.534BE495F6FD660B.quest_desc: ["Kup przelot na Arrakis przy ladzie Gildii: 30 solari. Brakuje ci? Oficer płaci za bruk lub pnie, trzy razy dziennie."]
 	quest.534BE495F6FD660B.title: "Statek na Arrakis"
 	quest.53526C52FC5FDC11.quest_desc: ["Żadna tarcza nie zatrzyma skały spadającej na jaskinię. Baron przypomniał sobie o starych działach, gdy wszyscy o nich zapomnieli.", "W jednej kolonii twojej drużyny: Ratusz (poziom 4); Mieszkańcy: 24; Kuźnia (poziom 2)."]
 	quest.53526C52FC5FDC11.title: "Kuźnia wojny"
@@ -365,7 +365,7 @@
 	quest.54F1CDF697D42CEB.title: "Postrach Imperatora"
 	quest.551480956109B486.quest_desc: ["Dołącz do innych światów Imperium."]
 	quest.551480956109B486.title: "Daleka droga"
-	quest.55E77C75731F3640.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
+	quest.55E77C75731F3640.quest_desc: ["Kup przelot na Arrakis przy ladzie Gildii: 30 solari. Brakuje ci? Oficer płaci za bruk lub pnie, trzy razy dziennie."]
 	quest.55E77C75731F3640.title: "Statek na Arrakis"
 	quest.564132CF4EE59A7E.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy, badacze, studenci i nauczyciele: 5; Siostry wysłane na dwór: 1."]
 	quest.564132CF4EE59A7E.title: "Siostra na dworze"

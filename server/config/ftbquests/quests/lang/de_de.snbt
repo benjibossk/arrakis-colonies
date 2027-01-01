@@ -287,7 +287,7 @@
 	quest.43AB77D6BD67D68D.title: "Die Prüfung"
 	quest.44634E8B9E0B3578.quest_desc: ["Eine Schule der Schwesternschaft beginnt mit Büchern, Stille und ein paar Kräutern.", "In einer Kolonie eures Teams: Rathaus (Stufe 2); Bürger: 8; Universität (Stufe 1)."]
 	quest.44634E8B9E0B3578.title: "Das Haus der Studien"
-	quest.463F8001169ACF83.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
+	quest.463F8001169ACF83.quest_desc: ["Kauf deine Passage nach Arrakis am Schalter der Gilde: 30 Solari. Knapp bei Kasse? Dein Offizier bezahlt Bruchstein oder Stämme, dreimal am Tag."]
 	quest.463F8001169ACF83.title: "Das Schiff nach Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
 	quest.46A2113649BA3F89.title: "Die Windfalle"
@@ -321,7 +321,7 @@
 	quest.4E3938C254E0F246.title: "Ein Name unter den Männern"
 	quest.4E3CAF1B17296CDA.quest_desc: ["Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Euer Berater (Taste Z) liest euch den Plan vor."]
 	quest.4E3CAF1B17296CDA.title: "Die Front"
-	quest.4E713A32DE4618B1.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
+	quest.4E713A32DE4618B1.quest_desc: ["Kauf deine Passage nach Arrakis am Schalter der Gilde: 30 Solari. Knapp bei Kasse? Dein Offizier bezahlt Bruchstein oder Stämme, dreimal am Tag."]
 	quest.4E713A32DE4618B1.title: "Das Schiff nach Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."]
 	quest.4E7A19C5D2083B6F.title: "Keine Fragen"
@@ -357,7 +357,7 @@
 	quest.524E1C29CD830618.title: "Solido-Projektor"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sechs Mächte kämpfen um Arrakis: Fremen, Atreides, Harkonnen, Corrino, Schmuggler und Bene Gesserit. Eure habt Ihr bei der ersten Ankunft auf dem Bannerbildschirm gewählt. Das war Euer Eid, und er hat Eure Geschichte geöffnet.", "Atreides, Harkonnen, Corrino und Bene Gesserit sehen zuerst ihre Heimatwelt; Fremen und Schmuggler beginnen auf Arrakis. Diese Seiten zeigen, was jedes Haus mitbringt.", "Hier gibt es nichts abzuhaken. Ein Eid ist endgültig: Ein anderes Haus anzuhaken wird abgelehnt."]
 	quest.52EC49A887FDB1B3.title: "Sechs Wege"
-	quest.534BE495F6FD660B.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
+	quest.534BE495F6FD660B.quest_desc: ["Kauf deine Passage nach Arrakis am Schalter der Gilde: 30 Solari. Knapp bei Kasse? Dein Offizier bezahlt Bruchstein oder Stämme, dreimal am Tag."]
 	quest.534BE495F6FD660B.title: "Das Schiff nach Arrakis"
 	quest.53526C52FC5FDC11.quest_desc: ["Kein Schild hält den Fels auf, der auf eine Höhle stürzt. Der Baron erinnerte sich an die alten Kanonen, als alle sie vergessen hatten.", "In einer Kolonie eures Teams: Rathaus (Stufe 4); Bürger: 24; Schmiede (Stufe 2)."]
 	quest.53526C52FC5FDC11.title: "Die Kriegsschmiede"
@@ -365,7 +365,7 @@
 	quest.54F1CDF697D42CEB.title: "Der Schrecken des Imperators"
 	quest.551480956109B486.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
 	quest.551480956109B486.title: "Der lange Transport"
-	quest.55E77C75731F3640.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
+	quest.55E77C75731F3640.quest_desc: ["Kauf deine Passage nach Arrakis am Schalter der Gilde: 30 Solari. Knapp bei Kasse? Dein Offizier bezahlt Bruchstein oder Stämme, dreimal am Tag."]
 	quest.55E77C75731F3640.title: "Das Schiff nach Arrakis"
 	quest.564132CF4EE59A7E.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen, Forscher, Studenten und Lehrer: 5; An einen Hof entsandte Schwestern: 1."]
 	quest.564132CF4EE59A7E.title: "Eine Schwester am Hof"

@@ -287,7 +287,7 @@
 	quest.43AB77D6BD67D68D.title: "La prueba"
 	quest.44634E8B9E0B3578.quest_desc: ["Una escuela de la Hermandad se abre con libros, silencio y unas hierbas.", "En una colonia de tu equipo: Ayuntamiento (nivel 2); Ciudadanos: 8; Universidad (nivel 1)."]
 	quest.44634E8B9E0B3578.title: "La casa de estudio"
-	quest.463F8001169ACF83.quest_desc: ["Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."]
+	quest.463F8001169ACF83.quest_desc: ["Compra tu pasaje a Arrakis en el mostrador de la Cofradía: 30 solaris. ¿Sin fondos? Tu oficial paga rocas o troncos, tres veces al día."]
 	quest.463F8001169ACF83.title: "La nave a Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Construid juntos un atrapavientos: condensa la humedad del aire. Es el corazón del campamento del equipo."]
 	quest.46A2113649BA3F89.title: "El atrapavientos"
@@ -321,7 +321,7 @@
 	quest.4E3938C254E0F246.title: "Un nombre entre los hombres"
 	quest.4E3CAF1B17296CDA.quest_desc: ["Cuando una Casa prepara un ataque, un depósito espera en el desierto. Llénalo, aposta soldados con órdenes de leva, ataca y gana una batalla. Tu consejero (tecla Z) te lee el plan."]
 	quest.4E3CAF1B17296CDA.title: "El frente"
-	quest.4E713A32DE4618B1.quest_desc: ["Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."]
+	quest.4E713A32DE4618B1.quest_desc: ["Compra tu pasaje a Arrakis en el mostrador de la Cofradía: 30 solaris. ¿Sin fondos? Tu oficial paga rocas o troncos, tres veces al día."]
 	quest.4E713A32DE4618B1.title: "La nave a Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Acepta un contrato del jefe de los contrabandistas en el puerto espacial de Arrakis y entrega la caja sellada al contacto en otro planeta. Fuera de Caladan, las tropas pueden registrarte."]
 	quest.4E7A19C5D2083B6F.title: "Sin preguntas"
@@ -357,7 +357,7 @@
 	quest.524E1C29CD830618.title: "Proyector sólido"
 	quest.52EC49A887FDB1B3.quest_desc: ["Seis poderes luchan por Arrakis: Fremen, Atreides, Harkonnen, Corrino, Contrabandistas y Bene Gesserit. Elegisteis el vuestro en la pantalla de estandartes al llegar por primera vez. Ese fue vuestro juramento, y abrió vuestra historia.", "Atreides, Harkonnen, Corrino y Bene Gesserit ven primero su mundo natal; Fremen y Contrabandistas empiezan en Arrakis. Estas páginas recuerdan lo que aporta cada Casa.", "Aquí no hay nada que marcar. Un juramento es definitivo: marcar otra Casa se rechaza."]
 	quest.52EC49A887FDB1B3.title: "Seis caminos"
-	quest.534BE495F6FD660B.quest_desc: ["Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."]
+	quest.534BE495F6FD660B.quest_desc: ["Compra tu pasaje a Arrakis en el mostrador de la Cofradía: 30 solaris. ¿Sin fondos? Tu oficial paga rocas o troncos, tres veces al día."]
 	quest.534BE495F6FD660B.title: "La nave a Arrakis"
 	quest.53526C52FC5FDC11.quest_desc: ["Ningún escudo detiene la roca que cae sobre una cueva. El Barón se acordó de los viejos cañones cuando todos los habían olvidado.", "En una colonia de tu equipo: Ayuntamiento (nivel 4); Ciudadanos: 24; Herrería (nivel 2)."]
 	quest.53526C52FC5FDC11.title: "La forja de guerra"
@@ -365,7 +365,7 @@
 	quest.54F1CDF697D42CEB.title: "El terror del Emperador"
 	quest.551480956109B486.quest_desc: ["Únete a los demás mundos del Imperio."]
 	quest.551480956109B486.title: "El largo viaje"
-	quest.55E77C75731F3640.quest_desc: ["Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."]
+	quest.55E77C75731F3640.quest_desc: ["Compra tu pasaje a Arrakis en el mostrador de la Cofradía: 30 solaris. ¿Sin fondos? Tu oficial paga rocas o troncos, tres veces al día."]
 	quest.55E77C75731F3640.title: "La nave a Arrakis"
 	quest.564132CF4EE59A7E.quest_desc: ["En una colonia, y entre todo el equipo: Guardias, investigadores, estudiantes y profesores: 5; Hermanas enviadas a una corte: 1."]
 	quest.564132CF4EE59A7E.title: "Una Hermana en la corte"

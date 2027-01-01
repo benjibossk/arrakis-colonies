@@ -287,7 +287,7 @@
 	quest.43AB77D6BD67D68D.title: "L'épreuve"
 	quest.44634E8B9E0B3578.quest_desc: ["Une école de l'Ordre s'ouvre avec des livres, du silence et quelques herbes.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 2); Citoyens : 8; Université (niveau 1)."]
 	quest.44634E8B9E0B3578.title: "La maison d'étude"
-	quest.463F8001169ACF83.quest_desc: ["Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."]
+	quest.463F8001169ACF83.quest_desc: ["Achetez votre passage pour Arrakis au comptoir de la Guilde : 30 solaris. À court ? Votre officier paie les pierres ou les bûches, trois fois par jour."]
 	quest.463F8001169ACF83.title: "Le vaisseau pour Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
 	quest.46A2113649BA3F89.title: "Le piège à vent"
@@ -321,7 +321,7 @@
 	quest.4E3938C254E0F246.title: "Un nom parmi les hommes"
 	quest.4E3CAF1B17296CDA.quest_desc: ["Quand une Maison prépare une attaque, un dépôt attend dans le désert. Remplissez-le, placez des soldats avec des ordres de levée, puis attaquez et gagnez une bataille. Votre conseiller (touche Z) vous lit le plan."]
 	quest.4E3CAF1B17296CDA.title: "Le front"
-	quest.4E713A32DE4618B1.quest_desc: ["Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."]
+	quest.4E713A32DE4618B1.quest_desc: ["Achetez votre passage pour Arrakis au comptoir de la Guilde : 30 solaris. À court ? Votre officier paie les pierres ou les bûches, trois fois par jour."]
 	quest.4E713A32DE4618B1.title: "Le vaisseau pour Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Prenez un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remettez la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent vous fouiller."]
 	quest.4E7A19C5D2083B6F.title: "Sans poser de questions"
@@ -357,7 +357,7 @@
 	quest.524E1C29CD830618.title: "Projecteur solido"
 	quest.52EC49A887FDB1B3.quest_desc: ["Six puissances se disputent Arrakis : Fremen, Atréides, Harkonnen, Corrino, Contrebandiers et Bene Gesserit. Vous avez choisi la vôtre sur l'écran des bannières à votre première arrivée. C'était votre serment, et il a ouvert votre histoire.", "Atréides, Harkonnen, Corrino et Bene Gesserit découvrent d'abord leur monde ; Fremen et Contrebandiers commencent sur Arrakis. Ces pages rappellent ce qu'apporte chaque Maison.", "Il n'y a rien à cocher ici. Un serment est définitif : cocher une autre Maison est refusé."]
 	quest.52EC49A887FDB1B3.title: "Six voies"
-	quest.534BE495F6FD660B.quest_desc: ["Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."]
+	quest.534BE495F6FD660B.quest_desc: ["Achetez votre passage pour Arrakis au comptoir de la Guilde : 30 solaris. À court ? Votre officier paie les pierres ou les bûches, trois fois par jour."]
 	quest.534BE495F6FD660B.title: "Le vaisseau pour Arrakis"
 	quest.53526C52FC5FDC11.quest_desc: ["Aucun bouclier n'arrête la roche qui tombe sur une grotte. Le Baron s'est souvenu des vieux canons quand tous les avaient oubliés.", "Dans une colonie de votre équipe : Hôtel de Ville (niveau 4); Citoyens : 24; Hutte du Forgeron (niveau 2)."]
 	quest.53526C52FC5FDC11.title: "La forge de guerre"
@@ -365,7 +365,7 @@
 	quest.54F1CDF697D42CEB.title: "La terreur de l'Empereur"
 	quest.551480956109B486.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
 	quest.551480956109B486.title: "Le long voyage"
-	quest.55E77C75731F3640.quest_desc: ["Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."]
+	quest.55E77C75731F3640.quest_desc: ["Achetez votre passage pour Arrakis au comptoir de la Guilde : 30 solaris. À court ? Votre officier paie les pierres ou les bûches, trois fois par jour."]
 	quest.55E77C75731F3640.title: "Le vaisseau pour Arrakis"
 	quest.564132CF4EE59A7E.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes, chercheurs, étudiants et enseignants : 5; Sœurs envoyées dans une cour : 1."]
 	quest.564132CF4EE59A7E.title: "Une Sœur à la cour"

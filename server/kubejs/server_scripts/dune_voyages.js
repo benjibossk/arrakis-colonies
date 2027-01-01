@@ -417,7 +417,6 @@ function dvMenu(server, p) {
   if (!here) return
   // said by the agent, so that the window bears a name (dune_ui)
   p.tell(Text.translate('entity.dune.npc_guild_agent').color('gold').append(Text.of(': ').color('gold')).append(TR('voyage.menu.title').color('gold')))
-  if (homePlanet(p) !== '' && here !== 'arrakis') homeButton(server, p)
   const open = dvTravelOpen(p)
   if (!open) p.tell(TR('voyage.locked', DV_VOUCH).color('gray'))
   Object.keys(DV_PLANETS).filter(k => k !== here && (open || k === 'arrakis')).forEach(k => {
@@ -433,7 +432,7 @@ function dvMenu(server, p) {
     ' ', dvButton('chr.open', 'gold', '/dune_charter')])   // dune_charter.js, dune_trade.js, dune_orders.js, dune_plans.js, dune_champions.js
   if (open && typeof clMenuRow == 'function') clMenuRow(server, p)   // dune_createlife.js
   if (open && typeof cldMenuRow == 'function') cldMenuRow(server, p)   // dune_freight.js
-  if (here !== 'arrakis' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
+  if (here !== 'arrakis' && homePlanet(p) === '' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
     dvTellraw(server, p, [dvButton('voyage.menu.emergency', 'aqua', '/dune_voyage rescue')])
   }
   if (dvHomeworld(p) && dvHomeworld(p) !== here) {
@@ -558,6 +557,7 @@ function dvStartRescue(server, p) {
   const id = dvId(p)
   const here = dvKeyOfDim(p.level.dimension)
   if (!here || here === 'arrakis') { p.tell(TR('voyage.rescue.not_needed').color('red')); return }
+  if (homePlanet(p) !== '') { p.tell(TR('home.no_free').color('red')); homeMoney(server, p); return } // paid work is on the spot
   if (dvCanPay(p, 'arrakis', 'solari') || dvCanPay(p, 'arrakis', 'spice')) { p.tell(TR('voyage.rescue.can_pay').color('red')); return }
   if (dvBusy(id)) { p.tell(TR('voyage.busy').color('red')); return }
   if (dvInCombat(server, p)) { p.tell(TR('voyage.combat').color('red')); return }

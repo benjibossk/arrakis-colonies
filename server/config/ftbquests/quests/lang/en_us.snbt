@@ -287,7 +287,7 @@
 	quest.43AB77D6BD67D68D.title: "The Test"
 	quest.44634E8B9E0B3578.quest_desc: ["A school of the Sisterhood opens with books, silence and a few herbs.", "In one colony of your team: Town Hall (level 2); Citizens: 8; University (level 1)."]
 	quest.44634E8B9E0B3578.title: "The House of Studies"
-	quest.463F8001169ACF83.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
+	quest.463F8001169ACF83.quest_desc: ["Buy your passage to Arrakis at the Guild counter: 30 solari. Short of money? Your officer pays for cobblestone or logs, three times a day."]
 	quest.463F8001169ACF83.title: "The Ship to Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Build a windtrap together: it condenses moisture from the air. It is the heart of the team's camp."]
 	quest.46A2113649BA3F89.title: "The Windtrap"
@@ -321,7 +321,7 @@
 	quest.4E3938C254E0F246.title: "A Name Among the Men"
 	quest.4E3CAF1B17296CDA.quest_desc: ["When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Your counsellor (Z key) reads you the plan."]
 	quest.4E3CAF1B17296CDA.title: "The Front"
-	quest.4E713A32DE4618B1.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
+	quest.4E713A32DE4618B1.quest_desc: ["Buy your passage to Arrakis at the Guild counter: 30 solari. Short of money? Your officer pays for cobblestone or logs, three times a day."]
 	quest.4E713A32DE4618B1.title: "The Ship to Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Take a contract from the smuggler boss at the Arrakis spaceport, then hand the sealed crate to the contact on another planet. Off Caladan, the troops may search you."]
 	quest.4E7A19C5D2083B6F.title: "No Questions Asked"
@@ -357,7 +357,7 @@
 	quest.524E1C29CD830618.title: "Solido Projector"
 	quest.52EC49A887FDB1B3.quest_desc: ["Six powers fight for Arrakis: Fremen, Atreides, Harkonnen, Corrino, Smugglers and Bene Gesserit. You chose yours on the banner screen when you first arrived. That was your oath, and it opened your story.", "Atreides, Harkonnen, Corrino and Bene Gesserit first see their home world; Fremen and Smugglers start on Arrakis. These pages recall what each House brings.", "There is nothing to tick here. An oath is final: ticking another House is refused."]
 	quest.52EC49A887FDB1B3.title: "Six Paths"
-	quest.534BE495F6FD660B.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
+	quest.534BE495F6FD660B.quest_desc: ["Buy your passage to Arrakis at the Guild counter: 30 solari. Short of money? Your officer pays for cobblestone or logs, three times a day."]
 	quest.534BE495F6FD660B.title: "The Ship to Arrakis"
 	quest.53526C52FC5FDC11.quest_desc: ["No shield stops the rock that falls on a cave. The Baron remembered the old cannons when everybody had forgotten them.", "In one colony of your team: Town Hall (level 4); Citizens: 24; Blacksmith's Hut (level 2)."]
 	quest.53526C52FC5FDC11.title: "The Forge of War"
@@ -365,7 +365,7 @@
 	quest.54F1CDF697D42CEB.title: "The Emperor's Terror"
 	quest.551480956109B486.quest_desc: ["Join the other worlds of the Imperium."]
 	quest.551480956109B486.title: "The Long Haul"
-	quest.55E77C75731F3640.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
+	quest.55E77C75731F3640.quest_desc: ["Buy your passage to Arrakis at the Guild counter: 30 solari. Short of money? Your officer pays for cobblestone or logs, three times a day."]
 	quest.55E77C75731F3640.title: "The Ship to Arrakis"
 	quest.564132CF4EE59A7E.quest_desc: ["In one colony, and by the whole team: Guards, researchers, students and teachers: 5; Sisters sent to a court: 1."]
 	quest.564132CF4EE59A7E.title: "A Sister at Court"
