@@ -51,7 +51,7 @@ Length x width x height of the model in blocks, without kits, next to a player o
 | Sandbike | 3.67 x 2.26 x 1.70 | 1.7 x 1.2 |
 | Buggy | 4.31 x 3.56 x 2.6 (3.25 with the antenna) | 2.75 x 2.5 |
 | Groundcar | 3.95 x 2.29 x 2.12 | 3.0 x 2.15 |
-| Royal Cart | 4.72 x 2.98 x 3.50 | 3.0 x 3.5 |
+| Royal Cart | 4.73 x 2.98 x 3.50 | 3.0 x 3.5 |
 | Suspensor sled | 5.38 x 2.53 x 2.25 | 2.4 x 1.9 |
 | Suspensor scarab | 4.86 x 2.62 x 2.48 | 2.75 x 2.5 |
 
