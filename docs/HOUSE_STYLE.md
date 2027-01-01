@@ -76,6 +76,7 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
   - Atreides: 1 = exhibited House uniform and soldiers' caps (Part One); 2 = padded combat suit of Christensen's Duncan Idaho concept; 4 = Christensen's Atreides soldier concept and the stills of the armour on the wall; 5 = helmet, collar and hawk banner of the army on Caladan (still, Part One), cape and tabard derived from the House banner.
   - Harkonnen: 1 = Christensen's hooded variant and the exhibited black suit (attribution not confirmed); 2 = troops in the orange desert (still, Part Two); 4 = Feyd / Rabban type armour (set photo, Part Two), helmet crest from concept art; 5 = armoured Baron concept (Marantz), hard wing cases derived from the "insect carapace" idea of the costume designers.
 - The convict, the spinner and the gardener of Salusa Secundus (`tools/salusa_dune.py`) are characters, not costumes. The books do not describe such clothes: they are our invention.
+- A MineColonies colony wears the outfit of its owner's House by itself (`dune_colony_dress.js`), smuggler clothes before the oath. The armour a guard asks for still protects, the outfit hides it. `/dune_tenue` has the last word. Never put a vanilla weapon in the hand of a summoned soldier: `tools/test_colony_dress.js` refuses it.
 - A new wearable set needs an entry in `REFS` and in the `PIECE` pattern of `TenueJoueur.java`.
 
 ## Hearts, bars and minimap

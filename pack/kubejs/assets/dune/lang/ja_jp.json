@@ -820,6 +820,8 @@
   "dune.hskill.bene_gesserit.truth": "真実の感覚",
   "dune.hskill.bene_gesserit.mother": "教母",
   "dune.raid.attacker": "%s が襲撃を受けています。襲撃者: %s",
+  "dune.raid.alert": "%1$s の斥候が %2$s を見張っています。次の日暮れに襲撃が来ます。衛兵: %3$s",
+  "dune.raid.spared": "%s には衛兵がいないため、襲撃者は手を出しません。最初の衛兵を雇うと襲撃が始まります。",
   "dune.raid.recalled_small": "%s：サルダウカーは呼び戻された。代わりの敵は来ない。コロニーはまだ襲撃を受けるには小さすぎる。",
   "dune.raid.recalled": "%s：サルダウカーは呼び戻された。今回は他の敵もコロニーに到達できなかった。",
   "dune.duel.shield_off": "この決闘ではシールドは禁じられている。自分のシールドを切れ。",

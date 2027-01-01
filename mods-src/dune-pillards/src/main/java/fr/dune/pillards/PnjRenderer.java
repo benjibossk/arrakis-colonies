@@ -8,6 +8,7 @@ import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -19,9 +20,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 /** Dessine en soldat ou civil d'une Maison les creatures vanilla nommees par nos scripts (Fremen, marchands, Sardaukar). */
 class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
@@ -148,6 +151,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
             ev.getPoseStack().popPose();
             return;
         }
+        armeDeGarde(ev);
         // taille : +/-5 % deterministe par individu (hitbox inchangee), pas pour les enfants
         float f = echelle(e);
         if (ev.getRenderer() != moi && f != 1f) {
@@ -171,6 +175,40 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         }
     }
 
+    private static final Pattern HABITANT = Pattern.compile("citizen/([^/]+)/");
+    private static final Map<String, String> LAMES = Map.of("harkonnen", "lame_harkonnen", "atreides", "lame_atreides",
+        "fremen", "lame_crys", "corrino", "lame_sardaukar", "contrebande", "lame_contrebande", "benegesserit", "lame_gom_jabbar");
+    private static List<ItemStack> mains;
+    private static ItemStack mainDroite, mainGauche;
+
+    /** Guards of a colony dressed by a House: they ask for plain swords, bows and shields by level, the player sees the
+     * blade or the rifle of the House. Only for the time of the drawing: the real items come back in apres(). */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void armeDeGarde(RenderLivingEvent.Pre<?, ?> ev) {
+        if (!(ev.getEntity() instanceof Mob m) || !BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString().equals("minecolonies:citizen")) return;
+        if (!(m.getHandSlots() instanceof List l) || l.size() < 2) return;
+        ItemStack droite = (ItemStack) l.get(0), gauche = (ItemStack) l.get(1);
+        String arme = jeu(droite), autre = jeu(gauche);
+        boolean lame = arme.endsWith("_sword"), arc = arme.equals("bow") || arme.equals("crossbow"), bouclier = autre.equals("shield");
+        if (!lame && !arc && !bouclier) return;
+        var tex = ((LivingEntityRenderer) ev.getRenderer()).getTextureLocation(m);
+        var r = HABITANT.matcher(tex == null ? "" : tex.getPath());
+        String maison = r.find() ? r.group(1) : "";
+        if (!LAMES.containsKey(maison)) return;
+        mains = l; mainDroite = droite; mainGauche = gauche;
+        if (lame || arc) {
+            String nom = lame ? LAMES.get(maison) : maison.equals("harkonnen") ? "fusil_harkonnen" : maison.equals("corrino") ? "fusil_sardaukar" : "fusil_lasgun";
+            l.set(0, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("dune", nom))));
+        }
+        if (bouclier) l.set(1, ItemStack.EMPTY);   // nobody carries a wooden shield on Arrakis
+    }
+
+    /** Name of an item of the vanilla game, or "". */
+    private static String jeu(ItemStack s) {
+        var id = BuiltInRegistries.ITEM.getKey(s.getItem());
+        return s.isEmpty() || !id.getNamespace().equals("minecraft") ? "" : id.getPath();
+    }
+
     private static boolean mis;
 
     private static float echelle(LivingEntity e) {
@@ -182,6 +220,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
 
     static void apres(RenderLivingEvent.Post<?, ?> ev) {
         if (mis) { ev.getPoseStack().popPose(); mis = false; }
+        if (mains != null) { mains.set(0, mainDroite); mains.set(1, mainGauche); mains = null; }
         if (tireur(ev.getEntity()) && ev.getRenderer().getModel() instanceof HumanoidModel<?> m && poseAvant != null) {
             m.rightArmPose = poseAvant;
             poseAvant = null;
