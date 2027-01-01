@@ -26370,7 +26370,7 @@ hash = "85efc98c61117daa0af979398bb9f452d2a4506607a678e8b6608e445f865308"
 
 [[files]]
 file = "kubejs/server_scripts/dune_found.js"
-hash = "37ff6999f7c71c27b679b1a152306810a3383afe6047057987143a8b2a607288"
+hash = "56b596298009a48fe471676bc46b9c9f6aa89a86444fa50b78de3dc537460cc4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_freight.js"
