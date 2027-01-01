@@ -618,7 +618,7 @@ const TOWN_GUESTS = {
   smugglers: ['contrebande/courier', 'mason', [['dune:wks_whale_fur', 2, 14, 4], ['dune:wks_fogwood', 1, 40, 1], ['dune:wkd_baliset', 1, 24, 1], ['minecraft:ender_pearl', 1, 16, 4]]]
 }
 // one of them in the street near the steward. What was bought stays bought until tomorrow: the same person stays there all day
-function townGuest(s, h, t, level, day, near) {
+function townGuest(s, h, t, level, day, near, v) {
   const law = VIL_TOWNS[h], from = law.from[day % law.from.length], g = TOWN_GUESTS[from], tag = 'vil_guest_' + day
   const x = t.x + law.guest[0], y = t.y + 1, z = t.z + law.guest[1]
   const old = []
@@ -642,6 +642,7 @@ function townGuest(s, h, t, level, day, near) {
     if (p.persistentData.getInt('dune_guest_' + h) == day) return
     p.persistentData.putInt('dune_guest_' + h, day)
     p.tell(TR('vil.guest.here', TR('vil.guest.' + from).color('gold')).color('yellow'))
+    if (vfrFriend(s, p, v)) p.tell(TR('vil.guest.friend').color('green'))   // dune_villages_friends.js
   })
 }
 function townLook(s, h, all, near) {
@@ -665,7 +666,7 @@ function townLook(s, h, all, near) {
   if (level.getEntities().find(en => en.tags.contains(VIL_HOUSES[h].npc) == true && Math.hypot(en.x - v.x, en.z - v.z) < 16)) {   // the people of these chunks are there
     delete vilMissed[law.k]
     if (vilRaided(v, vrdTime(s))) level.getEntities().forEach(en => { if (en.tags.contains('vil_guest') == true && Math.hypot(en.x - v.x, en.z - v.z) < 48) en.discard() })   // no trade after a raid lost
-    else townGuest(s, h, t, level, day, near)
+    else townGuest(s, h, t, level, day, near, v)
   }
   else if ((vilMissed[law.k] = (vilMissed[law.k] || 0) + 1) >= 2) {
     delete vilMissed[law.k]

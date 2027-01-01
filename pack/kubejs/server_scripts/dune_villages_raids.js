@@ -7,6 +7,7 @@ const VRD = {
   every: 200, near: 40, looks: 3,    // ticks between two looks; blocks from the chief; looks in a row before they come
   warn: 20, last: 240, gone: 30,     // seconds: the alarm, the fight, and how long nobody may be there
   most: 8, mates: 2, field: 96,      // soldiers at most, guards of the village, and how far one still defends it
+  up: 2, guard: 200,                 // seconds on their feet before the people carry back who fell, and ticks of protection then
   hold: 20,                          // blocks from the chief: an enemy who stands there at the end has taken the stores
   raise: 8, words: 10, shut: 24000,  // points for who defended, days they are spoken of, ticks without trade after a loss
   rings: [32, 40, 26], close: [12, 16, 8]
@@ -104,7 +105,7 @@ function vrdStart(s, v, men) {
   if (!vrdEdit(s, v.k, o => { o.rd = day })) return false
   const cave = vrdCave(s, v), spot = vrdGround(s, v, VRD.rings, cave, 16)
   if (!spot) return false
-  const run = { k: v.k, v: v, dim: v.dim, tag: 'vrdr' + Date.now().toString(36) + (++vrdMem.num), cave: cave, spot: spot, t: 0, fight: false, n: 0, dead: 0, gone: 0, away: 0, men: {}, tagged: [],
+  const run = { k: v.k, v: v, dim: v.dim, tag: 'vrdr' + Date.now().toString(36) + (++vrdMem.num), cave: cave, spot: spot, t: 0, fight: false, n: 0, dead: 0, gone: 0, away: 0, men: {}, fell: {}, tagged: [],
     foe: vrdFoe(v, day, vilEra(s), men.map(p => getFaction(p))) }
   vrdMem.run = run
   men.forEach(p => {
@@ -158,7 +159,22 @@ function vrdEnd(s, run, how) {
     musicMoment(p, 'victory')
   })
 }
+// who falls in the fight is carried back beside the leader, once: alone and far away, one death would lose the village
+function vrdCarry(s, run) {
+  const v = run.v
+  joueurs(s).forEach(p => {
+    const id = String(p.uuid)
+    if (!run.men[id]) return
+    if (!p.isAlive()) { if (run.fell[id] === undefined) run.fell[id] = 0; return }
+    if (run.fell[id] === undefined || run.fell[id] >= VRD.up || ++run.fell[id] < VRD.up) return   // the spaceport of the world comes first (dune_landing.js)
+    if (p.isSpectator() || opsFar(p, v) <= VRD.field) return   // a bed in the village
+    opsCmd(s, v.dim, `tp ${p.username} ${v.x + 0.5} ${v.y} ${v.z + 0.5}`)
+    p.potionEffects.add('minecraft:resistance', VRD.guard, 2, false, true)
+    p.tell(TR('vil.raid.carried', vilSietch(v)).color('aqua'))
+  })
+}
 function vrdStep(s, run) {
+  if (run.fight) vrdCarry(s, run)
   const v = run.v, men = vrdMen(s, v)
   run.t++
   if (!joueurs(s).length || !vilOn(s)) return vrdEnd(s, run, 'off')
