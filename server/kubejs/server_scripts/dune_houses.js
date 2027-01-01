@@ -82,7 +82,7 @@ PlayerEvents.respawned(e => {
 ServerEvents.tick(e => {
   if (e.server.tickCount % 12000 != 6000) return
   e.server.players.forEach(p => {
-    const w = houseTraits(p).water + (houseSkill(p, 'water') ? 1 : 0)
+    const w = houseTraits(p).water + (houseSkill(p, 'water') ? 1 : 0) + (typeof commonSkill == 'function' && commonSkill(p, 'water') ? 1 : 0)
     if (w && !p.isCreative() && !p.isSpectator() && String(p.level.dimension) === 'dune:arrakis') hydrate(p, w)
   })
 })
@@ -98,5 +98,6 @@ function housePrice(p, f, item, spice) {
   if (item != 'dune:solari' && houseSkill(p, 'price')) k *= 0.9
   if (item != 'dune:solari' && (choamEmbargoed(p.server, mine) || leadPriced(p.server, mine))) k *= CHOAM.dearer   // Landsraad embargo (dune_choam.js) or a leader's (dune_leaders.js), never both
   if (item != 'dune:solari' && typeof eraLegacy == 'function' && eraLegacy(p.server, 'caravan')) k *= 0.9 // dune_eras.js
+  if (item != 'dune:solari' && typeof commonPrice == 'function') return Math.max(1, commonPrice(p, spice * k)) // dune_common_skills.js
   return Math.max(1, Math.round(spice * k))
 }

@@ -127,12 +127,14 @@ function smugContact(server, p) {
     return
   }
   const run = SMUG_RUNS[dest]
+  const pay = typeof commonPay == 'function' ? commonPay(p, 'deal', run.pay, 0.2) : run.pay // dune_common_skills.js
   // written before the payment: a second click finds no contract
   smugClose(p, SMUG_DAY)
   p.persistentData.putInt('smug_done', p.persistentData.getInt('smug_done') + 1)
   dvTake(p, SMUG_CRATE, 1)
-  dvGive(server, p, DV_MONEY.solari, run.pay + SMUG_DEPOSIT)
-  sietchSays(p, 'smuggler_contact', TR('smug.contact_paid', run.pay, SMUG_DEPOSIT))
+  dvGive(server, p, DV_MONEY.solari, pay + SMUG_DEPOSIT)
+  sietchSays(p, 'smuggler_contact', TR('smug.contact_paid', pay, SMUG_DEPOSIT))
+  if (typeof commonXp == 'function') commonXp(p, 'deal')
   addRep(p, run.gain, 'contraband', 'smugglers')
   if (typeof pathNote == 'function') pathNote(server, p.uuid, 'runs', 1) // dune_paths.js
   server.runCommandSilent(`ftbquests change_progress ${p.username} complete ${SMUG_QUEST_TASK}`)

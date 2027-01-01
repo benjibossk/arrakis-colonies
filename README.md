@@ -44,7 +44,7 @@ The pictures below are screenshots from the game, taken on test worlds, except w
 
 ### Six Houses, one start each
 
-The oath you swear decides your home world and your difficulty. Your House changes your gear, your buildings, your story and your skill tree (key `K`). Arrakis is where every House ends up, for the spice. On top of its tree, a player may enrol in one of four great schools (Bene Gesserit, Swordmaster, Mentat, Planetologist): each has a teacher, a fee and an ability.
+The oath you swear decides your home world and your difficulty. Your House changes your gear, your buildings, your story and your House skill tree (key `K`). Arrakis is where every House ends up, for the spice. Beside it, one common tree of five branches (make, explore, fight, trade, build) is open to everybody: no jobs, and not enough points to fill it. A player may also enrol in one of four great schools (Bene Gesserit, Swordmaster, Mentat, Planetologist): each has a teacher, a fee and an ability.
 
 ![Table of the six Houses with their start world and difficulty: Atreides on Caladan (easy), Harkonnen on Giedi Prime (normal), Corrino on Kaitain (normal), Smugglers on Arrakis (hard), Bene Gesserit on Wallach IX (hard), Fremen on Arrakis (very hard)](docs/img/worlds.png)
 

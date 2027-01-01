@@ -1,0 +1,157 @@
+{
+  "craft_prospection": {
+    "x": -90,
+    "y": -180,
+    "definition": "craft_prospection",
+    "root": true
+  },
+  "craft_sharp": {
+    "x": -30,
+    "y": -205,
+    "definition": "craft_sharp"
+  },
+  "craft_anvil": {
+    "x": -30,
+    "y": -155,
+    "definition": "craft_anvil"
+  },
+  "craft_extraction": {
+    "x": 30,
+    "y": -205,
+    "definition": "craft_extraction"
+  },
+  "craft_care": {
+    "x": 30,
+    "y": -155,
+    "definition": "craft_care"
+  },
+  "craft_maker": {
+    "x": 90,
+    "y": -180,
+    "definition": "craft_maker"
+  },
+  "explore_walker": {
+    "x": -90,
+    "y": -90,
+    "definition": "explore_walker",
+    "root": true
+  },
+  "explore_silent": {
+    "x": -30,
+    "y": -115,
+    "definition": "explore_silent"
+  },
+  "explore_dunes": {
+    "x": -30,
+    "y": -65,
+    "definition": "explore_dunes"
+  },
+  "explore_sun": {
+    "x": 30,
+    "y": -115,
+    "definition": "explore_sun"
+  },
+  "explore_leap": {
+    "x": 30,
+    "y": -65,
+    "definition": "explore_leap"
+  },
+  "explore_kynes": {
+    "x": 90,
+    "y": -90,
+    "definition": "explore_kynes"
+  },
+  "fight_oath": {
+    "x": -90,
+    "y": 0,
+    "definition": "fight_oath",
+    "root": true
+  },
+  "fight_guard": {
+    "x": -30,
+    "y": -25,
+    "definition": "fight_guard"
+  },
+  "fight_endurance": {
+    "x": -30,
+    "y": 25,
+    "definition": "fight_endurance"
+  },
+  "fight_reflexes": {
+    "x": 30,
+    "y": -25,
+    "definition": "fight_reflexes"
+  },
+  "fight_voice": {
+    "x": 30,
+    "y": 25,
+    "definition": "fight_voice"
+  },
+  "fight_sardaukar": {
+    "x": 90,
+    "y": 0,
+    "definition": "fight_sardaukar"
+  },
+  "trade_haggle": {
+    "x": -90,
+    "y": 90,
+    "definition": "trade_haggle",
+    "root": true
+  },
+  "trade_errand": {
+    "x": -30,
+    "y": 65,
+    "definition": "trade_errand"
+  },
+  "trade_word": {
+    "x": -30,
+    "y": 115,
+    "definition": "trade_word"
+  },
+  "trade_freight": {
+    "x": 30,
+    "y": 65,
+    "definition": "trade_freight"
+  },
+  "trade_regular": {
+    "x": 30,
+    "y": 115,
+    "definition": "trade_regular"
+  },
+  "trade_choam": {
+    "x": 90,
+    "y": 90,
+    "definition": "trade_choam"
+  },
+  "build_arm": {
+    "x": -90,
+    "y": 180,
+    "definition": "build_arm",
+    "root": true
+  },
+  "build_landing": {
+    "x": -30,
+    "y": 155,
+    "definition": "build_landing"
+  },
+  "build_foreman": {
+    "x": -30,
+    "y": 205,
+    "definition": "build_foreman"
+  },
+  "build_contractor": {
+    "x": 30,
+    "y": 155,
+    "definition": "build_contractor"
+  },
+  "build_scaffold": {
+    "x": 30,
+    "y": 205,
+    "definition": "build_scaffold"
+  },
+  "build_architect": {
+    "x": 90,
+    "y": 180,
+    "definition": "build_architect"
+  }
+}

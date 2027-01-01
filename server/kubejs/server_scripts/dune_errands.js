@@ -171,6 +171,11 @@ function errFinish(s, p, st, run, en) {
   const req = errFind(run.id), out = errDone(st, run, errDayOf(s.overworld().time))
   errPut(p, st)
   errClear(s, run)
+  if (typeof commonPay == 'function') { // dune_common_skills.js
+    if (out.solari > 0) commonXp(p, 'errand')
+    out.solari = commonPay(p, 'errand', out.solari, 0.25)
+    if (out.rep > 0 && commonSkill(p, 'word')) out.rep++
+  }
   if (en) errSay(p, en, TR('dmd.thanks.' + run.kind).color('green'))
   if (out.solari > 0) dvGive(s, p, 'dune:solari', out.solari)
   p.tell(TR(out.solari > 0 ? 'dmd.done' : 'dmd.capped', String(out.solari)).color('yellow'))

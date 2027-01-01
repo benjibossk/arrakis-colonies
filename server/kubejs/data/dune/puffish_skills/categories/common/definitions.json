@@ -1,0 +1,1332 @@
+{
+  "craft_prospection": {
+    "title": {
+      "translate": "dune.skill.common.craft_prospection.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.craft",
+          "color": "gold"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.craft_prospection.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_break_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "craft_sharp": {
+    "title": {
+      "translate": "dune.skill.common.craft_sharp.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.craft",
+          "color": "gold"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.craft_sharp.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.mining_efficiency",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "craft_anvil": {
+    "title": {
+      "translate": "dune.skill.common.craft_anvil.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.craft",
+          "color": "gold"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.craft_anvil.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:anvil"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_anvil"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "craft_extraction": {
+    "title": {
+      "translate": "dune.skill.common.craft_extraction.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.craft",
+          "color": "gold"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.craft_extraction.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_break_speed",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "craft_care": {
+    "title": {
+      "translate": "dune.skill.common.craft_care.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.craft",
+          "color": "gold"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.craft_care.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_care"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "craft_maker": {
+    "title": {
+      "translate": "dune.skill.common.craft_maker.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.craft",
+          "color": "gold"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.craft_maker.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:smithing_table"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_break_speed",
+          "value": 0.2,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_care2"
+        }
+      }
+    ],
+    "cost": 3
+  },
+  "explore_walker": {
+    "title": {
+      "translate": "dune.skill.common.explore_walker.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.explore",
+          "color": "aqua"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.explore_walker.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "explore_silent": {
+    "title": {
+      "translate": "dune.skill.common.explore_silent.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.explore",
+          "color": "aqua"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.explore_silent.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:white_wool"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.sneaking_speed",
+          "value": 0.3,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_still"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "explore_dunes": {
+    "title": {
+      "translate": "dune.skill.common.explore_dunes.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.explore",
+          "color": "aqua"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.explore_dunes.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sandstone_stairs"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.step_height",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "explore_sun": {
+    "title": {
+      "translate": "dune.skill.common.explore_sun.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.explore",
+          "color": "aqua"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.explore_sun.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.burning_time",
+          "value": -0.25,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "legendarysurvivaloverhaul:heat_resistance",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "explore_leap": {
+    "title": {
+      "translate": "dune.skill.common.explore_leap.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.explore",
+          "color": "aqua"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.explore_leap.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.jump_strength",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.fall_damage_multiplier",
+          "value": -0.3,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "explore_kynes": {
+    "title": {
+      "translate": "dune.skill.common.explore_kynes.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.explore",
+          "color": "aqua"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.explore_kynes.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:oak_sapling"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_water"
+        }
+      }
+    ],
+    "cost": 3
+  },
+  "fight_oath": {
+    "title": {
+      "translate": "dune.skill.common.fight_oath.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.fight",
+          "color": "red"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.fight_oath.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "fight_guard": {
+    "title": {
+      "translate": "dune.skill.common.fight_guard.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.fight",
+          "color": "red"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.fight_guard.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "fight_endurance": {
+    "title": {
+      "translate": "dune.skill.common.fight_endurance.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.fight",
+          "color": "red"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.fight_endurance.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cooked_beef"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "fight_reflexes": {
+    "title": {
+      "translate": "dune.skill.common.fight_reflexes.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.fight",
+          "color": "red"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.fight_reflexes.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sidestep"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "fight_voice": {
+    "title": {
+      "translate": "dune.skill.common.fight_voice.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.fight",
+          "color": "red"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.fight_voice.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bell"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_voix"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "fight_sardaukar": {
+    "title": {
+      "translate": "dune.skill.common.fight_sardaukar.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.fight",
+          "color": "red"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.fight_sardaukar.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 3
+  },
+  "trade_haggle": {
+    "title": {
+      "translate": "dune.skill.common.trade_haggle.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.trade",
+          "color": "green"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.trade_haggle.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_price"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "trade_errand": {
+    "title": {
+      "translate": "dune.skill.common.trade_errand.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.trade",
+          "color": "green"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.trade_errand.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:paper"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_errand"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "trade_word": {
+    "title": {
+      "translate": "dune.skill.common.trade_word.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.trade",
+          "color": "green"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.trade_word.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:writable_book"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_word"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "trade_freight": {
+    "title": {
+      "translate": "dune.skill.common.trade_freight.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.trade",
+          "color": "green"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.trade_freight.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:barrel"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_freight"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "trade_regular": {
+    "title": {
+      "translate": "dune.skill.common.trade_regular.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.trade",
+          "color": "green"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.trade_regular.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_price2"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "trade_choam": {
+    "title": {
+      "translate": "dune.skill.common.trade_choam.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.trade",
+          "color": "green"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.trade_choam.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_deal"
+        }
+      }
+    ],
+    "cost": 3
+  },
+  "build_arm": {
+    "title": {
+      "translate": "dune.skill.common.build_arm.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.build",
+          "color": "yellow"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.build_arm.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:stick"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "build_landing": {
+    "title": {
+      "translate": "dune.skill.common.build_landing.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.build",
+          "color": "yellow"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.build_landing.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:phantom_membrane"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "value": 3,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "build_foreman": {
+    "title": {
+      "translate": "dune.skill.common.build_foreman.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.build",
+          "color": "yellow"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.build_foreman.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_nugget"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_wages"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "build_contractor": {
+    "title": {
+      "translate": "dune.skill.common.build_contractor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.build",
+          "color": "yellow"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.build_contractor.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:map"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_commission"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "build_scaffold": {
+    "title": {
+      "translate": "dune.skill.common.build_scaffold.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.build",
+          "color": "yellow"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.build_scaffold.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:scaffolding"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.sneaking_speed",
+          "value": 0.3,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "build_architect": {
+    "title": {
+      "translate": "dune.skill.common.build_architect.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.skill.branch.build",
+          "color": "yellow"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.skill.common.build_architect.description"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:chiseled_sandstone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_cs_wages2"
+        }
+      }
+    ],
+    "cost": 3
+  }
+}

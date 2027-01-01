@@ -6,7 +6,7 @@ const CLIENT = fs.readFileSync(ROOT + 'client_scripts/dune_wages.js', 'utf8')
 const list = a => ({ forEach: f => a.forEach(f) })
 
 function world(source, own) {
-  const store = {}, told = [], w = { now: 1000, purse: 100, manager: true, told, store, jobs: ['builder', 'builder', 'farmer', null] }
+  const store = {}, told = [], w = { skills: [], now: 1000, purse: 100, manager: true, told, store, jobs: ['builder', 'builder', 'farmer', null] }
   // like the mod: kept by name, replaced only by a stronger one, lost at a restart
   const map = {}, known = [{ getId: () => 'speed', getEffect: () => own }, { getId: () => 'other', getEffect: () => 3 }]
   const effects = { getEffectStrength: id => map[id] ? map[id].getEffect() : 0, applyEffect: f => { const o = map[f.getId()]; if (!o || f.getEffect() > o.getEffect()) map[f.getId()] = f }, removeAllEffects: () => { Object.keys(map).forEach(k => delete map[k]) } }
@@ -27,7 +27,7 @@ function world(source, own) {
     persistentData: { getLong: k => store[k] || 0, putLong: (k, v) => { store[k] = v }, remove: k => { delete store[k] } }
   }
   const box = {
-    console: { error(m) { throw Error(m) } }, TR: text, dvCount: () => w.purse, dvTake: (p, i, n) => { w.purse -= n },
+    console: { error(m) { throw Error(m) } }, TR: text, commonSkill: (p, k) => w.skills.includes(k), dvCount: () => w.purse, dvTake: (p, i, n) => { w.purse -= n },
     Java: { loadClass: n => n.endsWith('IColonyManager') ? { getInstance: () => ({ getAllColonies: () => list([colony]) }) } : n.endsWith('ResearchTree') ? { getInstance: () => ({ getEffectsForResearch: () => list(known) }) } : n.endsWith('Constants') ? { BLOCK_PLACE_SPEED: 'speed' } : function (id, a, b, v) { return { getId: () => id, getEffect: () => v } } },
     ItemEvents: { entityInteracted: f => { click = f } }, ServerEvents: { tick: f => { tick = f } }
   }
@@ -58,6 +58,10 @@ function check(source) {
   w.purse = 39; w.click(); w.click(); assert.equal(w.purse, 39); assert.equal(w.told.pop(), 'wages.poor'); assert.equal(w.speed(), 0.1)
   // one more builder between the two words: the new price is said first
   w = world(source, 0); w.click(); w.jobs.push('builder'); w.click(); assert.equal(w.purse, 100, 'paid a price never told'); w.click(); assert.equal(w.purse, 40)
+  // the skills of the common tree (dune_common_skills.js): a quarter less to pay, and two days instead of one
+  w = world(source, 0); w.skills = ['wages']; w.click(); w.click(); assert.equal(w.purse, 70, 'the foreman pays ' + (100 - w.purse)); w.now += 24001; w.tick(); assert.equal(w.speed(), 0)
+  w = world(source, 0); w.skills = ['wages2']; w.click(); w.click(); assert.equal(w.purse, 60); assert.deepEqual(w.told, ['skill.common.wages_offer', 'skill.common.wages_paid'])
+  w.now += 24001; w.tick(); assert(w.speed() > 0.4, 'the second day is missing'); w.now += 24000; w.tick(); assert.equal(w.speed(), 0)
   // a colony that already builds without waiting is never slowed down
   w = world(source, 2); w.click(); w.click(); assert.equal(w.speed(), 2)
 }

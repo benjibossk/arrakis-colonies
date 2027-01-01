@@ -1,0 +1,18 @@
+{
+  "title": {
+    "translate": "dune.skill.common.title"
+  },
+  "description": {
+    "translate": "dune.skill.common.description"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:compass"
+    }
+  },
+  "background": "minecraft:textures/block/sandstone_bottom.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 25
+}

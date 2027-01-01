@@ -1,5 +1,5 @@
 // The four great schools as a choice (#18): one school at a time, a teacher, a fee, one ability.
-// Their skill trees (K) stay open to everybody; this only adds what enrolment gives.
+// Enrolment is no skill tree: everybody shares the common one (dune_common_skills.js). This is what a teacher adds.
 //   Bene Gesserit -> prana-bindu: once a day the body turns a poison aside, by itself or on demand.
 //   Swordmaster   -> a blade passes a Holtzman shield without sneaking (dune_shield.js).
 //   Mentat        -> once a day, tomorrow's battles and spice price (dune_war.js), without sapho.

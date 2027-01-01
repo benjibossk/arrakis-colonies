@@ -187,6 +187,7 @@ function ctDeliverIn(s, p, bribe) {
   }
   // planGift writes the archive of the team and tells the news itself (dune_plans.js)
   if (out.frag) planGift(s, p, Object.keys(PLANS))
+  if (typeof commonPay == 'function') { out.pay = commonPay(p, 'deal', out.pay, 0.2); commonXp(p, 'deal') } // dune_common_skills.js
   if (out.pay) routesPay(p, out.pay)
   Object.keys(out.rep).forEach(h => addRep(p, out.rep[h], 'ct_deal', h))
   p.tell(TR('ct_done').color('gold'))

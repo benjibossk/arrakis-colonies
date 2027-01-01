@@ -58,7 +58,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | dune-guide (local jar) | Patchouli book "Guide d'Arrakis" | yes | Keep. Same packaging fix. |
 | Patchouli | In-game books | yes | Keep. |
 | FTB Quests | Quest chapters | yes | Keep. Quest definitions in `pack/config/ftbquests`. |
-| Pufferfish's Skills (`skills`) | Per-player skill trees; categories `bene_gesserit`, `ginaz` and others in `pack/kubejs/data/dune/puffish_skills` | yes | Keep. Add trees for the other Houses (VISION decided: skills per player). |
+| Pufferfish's Skills (`skills`) | Per-player skill trees; categories `common` and one per House in `pack/kubejs/data/dune/puffish_skills` | yes | Keep (VISION decided: skills per player). |
 | Easy NPC (core, config UI, bundle) | Custom NPCs, dialogs, skins | yes | Keep. Config folder `easy_npc/preset` ships vanilla presets (allay, bogged, creeper, evoker, fairy...): hide presets that do not fit (evoker, fairy, allay) only if players can open the preset menu (**unverified**). |
 | TownTalk | Citizen chat | adapt | Keep if text is customised; otherwise generic medieval wording (**unverified**). |
 | Domum Ornamentum | Architects' cutter blocks for MineColonies | yes | Keep. Hide wood/flower-pot/medieval-only variants not used by the Dune styles (low priority). |
@@ -165,7 +165,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | Space and orbit | Ad Astra (rockets, `atmosphereLeave = 600`) | Create Aeronauten and Dimensional Sable (VISION research, 2026-12-21) not installed; compatibility with Ad Astra and custom dimensions **unverified**. |
 | Ship carrying contents between dimensions | none | Dimensional Sable (`/sable dim_teleport`), unverified on dedicated server. |
 | Oxygen | Ad Astra oxygen (`disableOxygen = false`; planet field `oxygen`) | Planet `dune:arrakis` has `"oxygen": true`. Create Aeronauten has its own gas model, would duplicate Ad Astra. |
-| Per-player skills | Pufferfish's Skills with Dune categories (`bene_gesserit`, `ginaz`...) | Trees for each House still to author. |
+| Per-player skills | Pufferfish's Skills: one common tree and one tree per House, both generated | Built. |
 | Multi-dimensions | Datapack dimensions `arrakis`, `caladan`, `giedi_prime`, `kaitain` plus Ad Astra planet entries | Worldgen of the last three uses vanilla biomes; no portal or travel block yet; Guild portal block to build (KubeJS). |
 | House buildings and citizens | MineColonies, Stylecolonies (non-Dune styles), `dune-pillards` textures for Harkonnen and Corrino | Structurize style packs for each House, citizen skins for Atreides, Fremen, Smugglers, BG. |
 | Water and spice economy | Windtrap (`dune:windtrap`), literjon, `dunemm:spice`, spice recipes in `dune_recipes.js`, Create | Distillation and Coriolis storms exist in scripts; water exploit check needed. |

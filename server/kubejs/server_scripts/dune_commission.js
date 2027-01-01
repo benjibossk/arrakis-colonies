@@ -244,9 +244,10 @@ function cmsHistory(st, t, won) {
 function cmsPaid(s, m, sum, key, id) {
   let here = cmsHere(s, m), share = Math.floor(sum / Math.max(1, here.length))
   here.forEach(q => {
-    routesPay(q, share)   // dune_plans.js
+    let own = typeof commonPay == 'function' ? commonPay(q, 'commission', share, 0.15) : share   // dune_common_skills.js
+    routesPay(q, own)   // dune_plans.js
     q.tell(cmsVoice(TR(key, TR('cms.n.' + id))))
-    q.tell(TR('cms.paid', String(share)).color('green'))
+    q.tell(TR('cms.paid', String(own)).color('green'))
     soundAt(q.level, q.x, q.y, q.z, 'minecraft:ui.toast.challenge_complete', 'player', 1, 1)
   })
 }
@@ -266,6 +267,7 @@ function cmsAccepted(s, st, team, proof) {
   team.t = null
   cmsSave(s, st)
   cmsPaid(s, fresh, now, 'cms.won', t.id)
+  if (typeof commonXp == 'function') cmsHere(s, fresh).forEach(q => commonXp(q, 'commission'))
   cmsPaid(s, others, 0, 'cms.won', t.id)
 }
 // The second look, a day later: the work still stands, the other half is paid

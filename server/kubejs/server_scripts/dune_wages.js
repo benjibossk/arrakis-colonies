@@ -42,21 +42,22 @@ function wagesLower(c) {
 }
 
 function wagesSpeak(s, p, c, name) {
-  const key = wagesKey(c), now = wagesNow(s), id = String(p.uuid), say = (k, a, b) => p.tell(TR('wages.say', name, TR('wages.' + k, a, b)).color('yellow'))
+  const key = wagesKey(c), now = wagesNow(s), id = String(p.uuid), say = (k, a, b) => p.tell(TR('wages.say', name, TR((k.indexOf('.') < 0 ? 'wages.' : '') + k, a, b)).color('yellow'))
   const left = s.persistentData.getLong(key) - now
   if (left > 0) { say('already', Math.ceil(left / 1200)); return }
-  const price = WAGES.each * wagesBuilders(c), asked = wagesAsked[id]
+  const skill = k => typeof commonSkill == 'function' && commonSkill(p, k) // the foreman and the architect, dune_common_skills.js
+  const price = Math.ceil(WAGES.each * wagesBuilders(c) * (skill('wages') ? 0.75 : 1)), asked = wagesAsked[id]
   if (!asked || asked.key != key || asked.price != price || asked.until < now) {
     wagesAsked[id] = { key: key, price: price, until: now + WAGES.answer }
-    say('offer', price)
+    say(skill('wages2') ? 'skill.common.wages_offer' : 'offer', price)
     return
   }
   if (dvCount(p, 'dune:solari') < price) { say('poor', price); return }
   delete wagesAsked[id]
   dvTake(p, 'dune:solari', price)
-  s.persistentData.putLong(key, now + WAGES.ticks)
+  s.persistentData.putLong(key, now + WAGES.ticks * (skill('wages2') ? 2 : 1))
   wagesRaise(c)
-  say('paid')
+  say(skill('wages2') ? 'skill.common.wages_paid' : 'paid')
 }
 
 ItemEvents.entityInteracted(e => {

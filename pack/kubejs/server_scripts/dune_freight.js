@@ -179,7 +179,8 @@ function cldDeliver(s, p) {
   if (out.pay > 0) {
     // the buyer who took the four goods takes the rest another day
     hold.accepted = 1
-    me.earned += out.pay
+    me.earned += out.pay   // what a skill adds stays out of the limit of the day
+    if (typeof commonPay == 'function') { out.pay = commonPay(p, 'freight', out.pay, 0.15); commonXp(p, 'freight') } // dune_common_skills.js
     dvGive(s, p, 'dune:solari', out.pay)
     p.tell(TR('cld.paid', String(out.pay), TR('cld.route.' + hold.route)).color('gold'))
     if (!me.treaty[hold.route]) {

@@ -7,10 +7,6 @@
     "house_fremen",
     "house_smugglers",
     "house_bene_gesserit",
-    "bene_gesserit",
-    "mentat",
-    "ginaz",
-    "planetologue",
-    "troupier"
+    "common"
   ]
 }

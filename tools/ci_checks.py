@@ -250,6 +250,7 @@ def main():
         [sys.executable, 'tools/sync_pack_kubejs.py', '--check'],
         [sys.executable, 'tools/build_quests.py', '--check'],
         [sys.executable, 'tools/build_house_skills.py', '--check'],
+        [sys.executable, 'tools/build_common_skills.py', '--check'],
     ] + node_tests())
     errors += check_json()
     errors += check_pack_index()

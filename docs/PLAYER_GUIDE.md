@@ -46,7 +46,7 @@ Either way his camp is broken. If you wait more than three minutes, he takes up 
 Some of the smuggler boss's offers are not honest. A trap brings a patrol for certain, and a larger one. A false cargo is sand in a sealed crate: the contact pays nothing and the deposit is gone. Below the offers, **Truthsayer** tells you which is which for 30 solari. The Bene Gesserit hear it for themselves, free. What is heard holds until the next game day.
 
 ## Prana-bindu
-Two skills of the Bene Gesserit school (press K, open to everybody) are things you do, not only numbers.
+Two skills of the common tree (press K, open to everybody) are things you do, not only numbers.
 - **Reflexes**: tap sneak twice for a sudden sidestep, the way you were moving (to your right when standing). Nothing hurts you for the half second it lasts; 4 s before the next.
 - **Silent Step**: sneak without moving for 3 seconds. A worm on its way finds nothing to strike. A humming shield breaks the stillness, and a worm already out of the sand hunts by its own senses.
 
@@ -166,10 +166,13 @@ After the second age a new cycle can be voted (72 hours). The war map and the le
 Not yet played: the colony in the war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, twelve of the fourteen commissions (all but the watchtower and the lift), a full Junction battle, a crossing or a dig from start to pay, the quarters with real homes, the flying trials other than the balloon watch, most steps of the newest missions, a merchant voyage without operator commands, and any of it with two real players.
 
 ## Skills
-Press `K`. Your House has its own tree. A point comes from each step of its story and from every three orders obeyed. The five schools (Bene Gesserit, Ginaz, Mentat, Planetologist, Trooper) are open to everybody. Their trees cost nothing to enter.
+Press `K`. Your House has its own tree. A point comes from each step of its story and from every three orders obeyed. 
+Beside it stands one common tree, the same for everybody: Make, Explore, Fight, Trade and Build, six skills each. There is no job to choose and nothing is locked: a skill only makes better something you can already do.
+Play to earn its points: fights and ores, things crafted for the first time, lands discovered, blocks laid, requests, freight, trade deals, commissions, your story and the orders of the war. Most of these have a limit for each day. You can earn 25 points; the whole tree costs 50, so choose.
+It replaces the five old school trees. Their points come back once, at your first connection, up to 25. Your next levels first repay them.
 
 ### The four great schools
-On top of the trees, you may enrol in one great school: 64 solari and 16 spice. Sneak and right-click its teacher with an empty hand. Changing school costs the fee again and loses the former ability. Your counsellor shows where you stand (About you, My school) and has the button that uses the ability.
+On top of the two trees, you may enrol in one great school: 64 solari and 16 spice. Sneak and right-click its teacher with an empty hand. Changing school costs the fee again and loses the former ability. Your counsellor shows where you stand (About you, My school) and has the button that uses the ability.
 
 | School | Teacher | Ability |
 | --- | --- | --- |

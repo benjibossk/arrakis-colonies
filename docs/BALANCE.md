@@ -73,7 +73,8 @@ The base game rewards farms. What a determined group could have used to skip the
 | Breeding sietch or hamlet villagers, trading hall | no births, trades with emeralds removed | `dune_immersion.js` |
 | Iron golem farm | only golems built by a player appear | `dune_immersion.js` |
 | Skill points from one ore, placed and mined again with Silk Touch | ore blocks cannot be placed | `dune_immersion.js` |
-| Skill points from kills | 15 kills per chunk and 5 minutes, level 50 at most | `puffish_skills/categories/*/experience.json` |
+| Skill points from kills | 15 kills per chunk and 5 minutes, level 25 at most | `tools/build_common_skills.py` |
+| Common skill tree | 50 points of skills, 25 to earn for about 12,800 experience; other deeds have a limit per game day | `tools/build_common_skills.py`, `COMMON_XP` in `dune_common_skills.js` |
 | Iron from a cobblestone generator, gold from red sand (Create washing) | 2 % of a nugget instead of 12.5 % | `dune_immersion.js` |
 | CHOAM shares as a money pump | 10 shares at most, resale 70 of 100, one dividend per dawn and only while online, first one the dawn after buying | `dune_choam.js` |
 | One route of trade sold without end | each crate lowers the price by 8 %, down to 35 %; even a won bargain then pays less than the crate cost | `TRADE_RULE`, `dune_trade_engine.js` |

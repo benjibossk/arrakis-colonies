@@ -2,7 +2,7 @@
 
     python -X utf8 tools/build_house_skills.py [--check]
 
-Writes the categories house_<house> next to the five schools, and the keys dune.hskill.* of the 11 languages.
+Writes the categories house_<house> next to the common tree (build_common_skills.py), and the keys dune.hskill.* of the 11 languages.
 A tree is locked until the oath; its points come from the story and the war (server_scripts/dune_house_skills.js).
 Effects: `attr` lines are attributes, `tag` lines are read by our scripts (houseSkill in dune_house_skills.js).
 """

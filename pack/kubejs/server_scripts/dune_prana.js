@@ -1,4 +1,4 @@
-// Prana-bindu as actions (#241), on top of the Bene Gesserit school (K):
+// Prana-bindu as actions (#241), given by two skills of the common tree (K):
 //   Reflexes    -> the sidestep: tap sneak twice. A short burst the way one is moving (to the right when standing),
 //                  and no blade finds the body during it.
 //   Silent Step -> the stillness: sneak without moving for 3 s. A worm on its way finds nothing to strike.

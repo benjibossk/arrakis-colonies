@@ -49,6 +49,7 @@ function storyStep(s, p, key) {
   const h = getFaction(p)
   if (!STORY_TASKS[h] || !STORY_TASKS[h][key]) return
   s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${STORY_TASKS[h][key]}`)
+  if (typeof commonXp == 'function' && !p.persistentData.getBoolean('story_' + h + '_' + key)) commonXp(p, 'story') // dune_common_skills.js
   p.persistentData.putBoolean('story_' + h + '_' + key, true)
   if (typeof sgnStory == 'function') sgnStory(s, p, key) // dune_signet.js
   houseSkills(p)
@@ -65,6 +66,7 @@ function storyStep(s, p, key) {
 function storyOrder(s, p, h) {
   const d = p.persistentData, n = d.getInt('war_orders_' + h) + 1
   d.putInt('war_orders_' + h, n)
+  if (typeof commonXp == 'function') commonXp(p, 'order')
   storyStep(s, p, 'war_first')
   if (n >= STORY_ORDERS) storyStep(s, p, 'war_trusted')
   houseSkills(p)
