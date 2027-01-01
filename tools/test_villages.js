@@ -43,7 +43,7 @@ function boot(change) {
   }
   const on = { touch: [], tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [], loaded: [] }
   const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0, cols: {}, ground: () => 64, sea: () => 0, looks: 0, notes: [], info: [], made: {}, far: [], lived: () => false }
-  const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0), getBoolean: k => !!d[k], putBoolean: (k, v) => { d[k] = v ? 1 : '' } } }
+  const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0), putInt: (k, v) => { d[k] = v }, getBoolean: k => !!d[k], putBoolean: (k, v) => { d[k] = v ? 1 : '' } } }
   const tags = list => { const set = new Set(list); return { contains: t => set.has(t) } }
   const entity = over => {
     const en = Object.assign({ uuid: 'e' + (w.next++), x: 0, y: 64, z: 0, hp: 20, max: 20, level: null, tags: tags([]), persistentData: store(),
@@ -79,6 +79,8 @@ function boot(change) {
       if (gone) delete w.cols[gone[1]]
       let m = /summon (\S+) (\S+) (\S+) (\S+) \{.*Tags:\[([^\]]*)\].*Health:(\d+)f/.exec(cmd)
       if (m) w.entities.push(Object.assign(entity({ type: m[1], x: +m[2], y: +m[3], z: +m[4], hp: +m[6], max: +m[6], tags: tags(m[5].replace(/"/g, '').split(',')) }), { level: world((/^execute in (\S+) /.exec(cmd) || [])[1] || OPS) }))
+      m = /^execute in (\S+) run summon (\S+) (\S+) (\S+) (\S+) \{.*Tags:\[("vil_guest"[^\]]*)\]/.exec(cmd)
+      if (m) w.entities.push(entity({ type: m[2], x: +m[3], y: +m[4], z: +m[5], tags: tags(m[6].replace(/"/g, '').split(',')), level: world(m[1]) }))
       m = /^execute in (\S+) run easy_npc preset import data dune_peuples:(\S+) (\S+) (\S+) (\S+)$/.exec(cmd)
       if (m) {
         const preset = fs.readFileSync(path.join(DIR, '../data/dune_peuples', m[2]), 'utf8'), tag = /"(dune_npc_[a-z_]+)"/.exec(preset)
@@ -162,7 +164,7 @@ function boot(change) {
   // in the order KubeJS reads them
   ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js'].forEach(f => runIn(src(f), ctx, f))
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilSeat, vilRing, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
-    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, townSite, townGrows, townChief, townGround, townLoad, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, TOWN_GUESTS, townSite, townGrows, townChief, townGround, townLoad, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -768,6 +770,28 @@ test('the chief of the town is an officer, never the owner', b => {
   t.run(t.p, 'dune_village'); assert(t.heard(t.p, 'vil.town.officer'))
   t.run(t.p, 'dune_village leave yes'); assert.strictEqual(r()['u-Ann'], 'neutral')
 })
+test('a trader from another world, one day long', b => {
+  const t = town(b), G = t.TOWN_GUESTS, tag = k => t.w.entities.filter(e => e.tags.contains(k)), day = () => Math.floor(t.w.time / 24000) + 1
+  const told = p => p.said.filter(m => m.key == 'dune.vil.guest.here').length, sells = () => t.w.ran.filter(c => /summon minecraft:villager .*vil_guest/.test(c))
+  Object.keys(t.VIL_TOWNS).forEach(h => { const l = t.VIL_TOWNS[h]; assert(l.from.length > 1, h); l.from.forEach(o => { assert(G[o], o); assert.notStrictEqual(t.VIL_HOUSES[o].dim, t.VIL_HOUSES[h].dim, h + ': a trader from here') }) })
+  const skins = path.join(DIR, '../../../pack/kubejs/assets/minecolonies/textures/entity/citizen')
+  Object.keys(G).forEach(o => { const [house, job] = G[o][0].split('/'); 'abdw'.split('').forEach(v => assert(fs.existsSync(path.join(skins, house, job + 'male1_' + v + '.png')), G[o][0])); G[o][2].forEach(q => assert(q[1] <= 64 && q[2] > 0 && q[2] <= 64 && q[3] > 0, q[0])) })
+  t.found(); t.tick(200); assert.strictEqual(tag('vil_guest').length, 0, 'the people of these chunks may still be loading')
+  t.tick(400); assert.strictEqual(tag('vil_guest').length, 3); assert.strictEqual(tag('vil_guest_' + day()).length, 3); assert.strictEqual(told(t.p), 1)
+  const law = t.VIL_TOWNS.atreides, man = () => tag('vil_guest').filter(e => e.type == 'minecraft:villager'), first = man()[0], from = law.from[day() % law.from.length]
+  assert.deepEqual([first.x, first.y, first.z], [law.guest[0] + 0.5, t.v().y, law.guest[1] + 0.5]); const c = sells()[0]
+  assert(c.includes('"insertion":"dune:' + G[from][0] + '"') && c.includes('"translate":"dune.vil.guest.' + from + '"') && c.includes('NoAI:1b') && c.includes('Invulnerable:1b') && c.includes('level:5'))
+  assert.strictEqual((c.match(/buy:\{id:"dune:solari"/g) || []).length, G[from][2].length); G[from][2].forEach(o => assert(c.includes(`{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:${o[3]},`), o[0]))
+  // the same one all day, or the stock would fill up again
+  t.tick(3000); assert.strictEqual(man()[0], first); assert.strictEqual(sells().length, 1, 'the stock fills up again'); assert.strictEqual(told(t.p), 1)
+  const q = t.player('Bob', { level: t.world(SEA), x: 30, z: 10, blockPosition: () => 0 }); t.tick(200); assert.strictEqual(told(q), 1); assert.strictEqual(told(t.p), 1)
+  // one too many leaves; a villager of somebody else stays
+  const other = t.put('minecraft:villager', ['caladan'], 25, -3, SEA), twice = t.put('minecraft:villager', ['vil_guest', 'vil_guest_' + day()], 24, -3, SEA)
+  t.tick(200); assert.strictEqual(man().length, 1); assert(twice.gone || first.gone)
+  // tomorrow: another one, from elsewhere
+  t.w.time += 24000; t.tick(200); assert.strictEqual(tag('vil_guest').length, 3); assert.strictEqual(tag('vil_guest_' + day()).length, 3); assert(!other.gone, 'a villager of somebody else is taken away')
+  assert.strictEqual(sells().length, 2); assert(!sells()[1].includes('dune.vil.guest.' + from + '"'), 'the same trader twice'); assert.strictEqual(told(t.p), 2)
+})
 test('the town lives when somebody is there, and only then', b => {
   const t = town(b), col = t.found(), tools = () => col.huts.find(h => h.getSchematicName() == 'lumberjack').box
   t.p.x = 900; t.w.ran.length = 0; t.tick(1000); assert.strictEqual(col.ppl.length, 0); assert.strictEqual(col.subs.length, 0); assert.strictEqual(t.w.ran.length, 0, 'it works for nobody')
@@ -861,6 +885,9 @@ test('the plots of every town: no hut on another, on a street, on a lamp or out 
       all.slice(i + 1).forEach(q => assert(!hit(p, q), h + ': ' + p + ' on ' + q)); law.streets.forEach(q => assert(!hit(p, q), h + ': ' + p + ' on the street ' + q))
     })
     assert(!boxes.concat(lamps).some(p => hit(p, [law.steward[0], law.steward[1], law.steward[0], law.steward[1]])), h + ': the steward in a wall')
+    const g = [law.guest[0], law.guest[1], law.guest[0] + 1, law.guest[1]]   // the trader and their barrels
+    assert(!all.some(p => hit(p, g)), h + ': the trader in a wall'); assert(law.streets.some(q => q[0] <= g[0] && q[2] >= g[2] && q[1] <= g[1] && q[3] >= g[3]), h + ': the trader is not in a street')
+    const far = Math.hypot(law.guest[0] - law.steward[0], law.guest[1] - law.steward[1]); assert(far > 4 && far < 12, h + ': the trader is not near the steward')
     assert.strictEqual(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mods-src', 'dune-pillards', 'src', 'main', 'resources', 'blueprints', 'dune_pillards', packs[h], 'pack.json'), 'utf8')).name, law.pack)
     assert(law.k.startsWith(t.VIL_HOUSES[h].town + ':')); assert(!owners[law.owner], 'two Houses, one owner'); owners[law.owner] = 1
     law.huts.forEach(e => assert(+e[1].slice(-1) >= 3, h + ': an empty hall: ' + e[1]))   // the furniture comes with the levels
@@ -1035,7 +1062,7 @@ function checkTexts() {
   ;['steward', 'duke', 'orders', 'gurney'].forEach(k => add('atreides.' + k))
   Object.keys(t.VIL_HOUSES).forEach(h => (t.VIL_HOUSES[h].own || []).forEach(k => add((t.VIL_HOUSES[h].words || h) + '.' + k)))
   vm.runInNewContext(/^const VIL_COMMON = .*$/m.exec(read('dune_villages_houses.js'))[0].replace('const VIL_COMMON =', '')).forEach(k => add('v.' + k))
-  ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k)); Object.keys(t.VIL_TOWNS).forEach(k => add('town.heard.' + k))
+  ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k)); Object.keys(t.VIL_TOWNS).forEach(k => add('town.heard.' + k)); Object.keys(t.TOWN_GUESTS).forEach(k => add('guest.' + k))
   t.peoples.forEach(h => add('folk.' + h))
   ;['corrino.bailiff', 'smugglers.captain', 'bene_gesserit.proctor'].forEach(add)   // the presets of their chiefs
   ;['vil_on', 'vil_towns', 'vil_town_seek', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k)); seen.delete('dune.vil.town.heard.')
@@ -1058,6 +1085,13 @@ checkTexts()
 // ---------- defects: each one must be seen ----------
 const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js', K = 'dune_villages_harkonnen.js', T = 'dune_villages_town.js', O = 'dune_villages_others.js'
 const defects = [
+  [T, "if (en.tags.contains(tag) != true) old.push(en)", "if (en.tags.contains(tag) != true) return", 'the trader of yesterday stays'],
+  [T, "{ if (here) old.push(en); here = true }", "here = true", 'two traders on one spot'],
+  [T, "if (!here) {\n    let tags", "if (true) {\n    let tags", 'the stock of the trader fills up again'],
+  [T, "en.tags.contains('vil_guest') != true || ", "", 'a villager of somebody else is taken away'],
+  [T, "p.persistentData.putInt('dune_guest_' + h, day)", "", 'the trader is announced without end'],
+  [T, "guest: [24, -3], from: ['bene_gesserit', 'fremen', 'smugglers']", "guest: [24, 2], from: ['bene_gesserit', 'fremen', 'smugglers']", 'the trader in a wall'],
+  [T, "guest: [38, -3], from: ['atreides', 'bene_gesserit']", "guest: [38, -3], from: ['smugglers', 'bene_gesserit']", 'a trader of the same world'],
   [G, "vilNo(p, vilWord(v, 'no.' + why), left)", "vilNo(p, 'no.' + why, left)", 'a wrong name is called a challenge'],
   [G, "getString('vil_on')) != '0'", "getString('vil_on')) == '1'", 'closed by default'],
   [R, 'if (vilGave(v, id, day)) return false', '', 'gifts without end'],
