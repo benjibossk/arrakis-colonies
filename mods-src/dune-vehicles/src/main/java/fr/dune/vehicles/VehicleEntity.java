@@ -58,6 +58,7 @@ import net.minecraft.world.phys.Vec3;
 public class VehicleEntity extends Entity {
     public static final int MAX_FUEL = KitRules.TANK;
     public static final String[] VARIANTS = {"neutral", "harkonnen", "atreides", "smugglers"};
+    private static final String[] PLAIN = {"neutral"};
 
     private static final EntityDataAccessor<Integer> FUEL =
             SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
@@ -206,12 +207,21 @@ public class VehicleEntity extends Entity {
     }
 
     public int variant() {
-        return Mth.clamp(entityData.get(VARIANT), 0, VARIANTS.length - 1);
+        return Mth.clamp(entityData.get(VARIANT), 0, variants(kind).length - 1);
     }
 
-    public static int variantOf(ItemStack stack) {
+    /** The looks of a kind, by number. The first is the one of a vehicle that carries none. */
+    public static String[] variants(VehicleKind kind) {
+        return switch (kind) {
+            case ORNITHOPTER -> VARIANTS;
+            case BUGGY -> Houses.BUGGIES;
+            default -> PLAIN;
+        };
+    }
+
+    public static int variantOf(VehicleKind kind, ItemStack stack) {
         CustomModelData data = stack.get(DataComponents.CUSTOM_MODEL_DATA);
-        return data == null ? 0 : Mth.clamp(data.value(), 0, VARIANTS.length - 1);
+        return data == null ? 0 : Mth.clamp(data.value(), 0, variants(kind).length - 1);
     }
 
     public void setInput(boolean forward, boolean back, boolean left, boolean right, boolean up, boolean down) {
@@ -271,9 +281,7 @@ public class VehicleEntity extends Entity {
         if (tag.contains("Health")) {
             entityData.set(HEALTH, Mth.clamp(tag.getFloat("Health"), 1.0F, maxHealth()));
         }
-        if (kind.flies()) {
-            entityData.set(VARIANT, variantOf(stack));
-        }
+        entityData.set(VARIANT, variantOf(kind, stack));
     }
 
     private void loadKits(CompoundTag tag) {

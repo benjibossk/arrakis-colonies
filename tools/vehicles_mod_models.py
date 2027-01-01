@@ -227,7 +227,8 @@ def buggy():
         pair(gear, (16, 17.2), (11.9, 13.3), (d - 2.6, d + 2.6), 'iron')
         pair(gear, (16, 17.3), (10, 15.2), (d - 0.7, d + 0.7), 'iron')
         s = 1 if f > 0 else -1
-        mirror(m, (12.5, 12.5, d + s * 2), (15.5, 7.6, f), 5, 4.4, 'coat', (0.3, 1, 0))
+        # the front arm keeps clear of a track at full lock
+        mirror(m, (7.6 if f > 0 else 12.5, 12.6, d + s * 2), (14.6 if f > 0 else 15.5, 8 if f > 0 else 7.6, f), 3.2 if f > 0 else 5, 4.4, 'coat', (0.3, 1, 0))
         mirror(m, (9, 14, f - s * 5), (15.5, 9, f), 2.4, 2.4, 'metal')
         pair(gear, (13.4, 19.4), (5, 9.4), (f - 2.4, f + 2.4), 'iron')
     body = m.bone('body')
@@ -330,16 +331,34 @@ def buggy():
             cube(tank, a - 0.3, b + 0.3, 17.1, 24.9, f, f + 1.2, 'iron')
         a, b = sorted((side * 19.2, side * 21.2))
         cube(tank, a, b, 24.6, 26, -11, -9, 'metal')
+    # plates of bare steel, square and thick, edged with brass
     armor = m.bone('kit_armor')
-    low = len(m.bones)
-    mirror(m, (19.2, 23, 4.4), (18.9, 21.6, 35), 7.4, 1.6, 'plate', (0, 1, 0), ('kit_armor', 'kit_armor'))
-    mirror(m, (19.3, 25, -17), (18.4, 26.4, -35), 7.4, 1.6, 'plate', (0, 1, 0), ('kit_armor', 'kit_armor'))
-    mirror(m, (20.3, 27.2, -20.6), (19.8, 28, -31.6), 11, 1, 'emblem', (0, 1, 0), ('kit_armor', 'kit_armor'))
-    panel(m, (-15, 21.6, 41.4), (15, 21.6, 41.4), 8, 1.8, 'plate', (0, 1, 0.18), 'kit_armor')
-    for f in (9, 19, 29):
-        pair(armor, (19.4, 20.8), (20.4, 24.4), (f - 0.8, f + 0.8), 'metal')
-    for f in (-21, -31):
-        pair(armor, (18.8, 20.6), (23.6, 27.6), (f - 0.8, f + 0.8), 'metal')
+    for f0, f1, u1 in ((2, 12.6, 27), (13.4, 24, 26), (24.8, 35, 25)):  # flanks of the nose, coming down in steps
+        pair(armor, (17.6, 20.8), (17.8, u1), (f0, f1), 'kit')
+        pair(armor, (17.4, 21.3), (u1, u1 + 1.2), (f0, f1), 'kit2')
+        for f in (f0 + 1.4, f1 - 3):
+            pair(armor, (20.6, 21.6), (19.4, 21), (f, f + 1.6), 'metal')
+    pair(armor, (17.4, 19.9), (20.8, 34.2), (-34.6, -17.4), 'kit')      # the tail, the hawk carried over its plate
+    pair(armor, (17.2, 20.6), (18.4, 20.8), (-31, -17.4), 'kit2')
+    pair(armor, (19.8, 20.8), (22, 33), (-31.5, -20.5), 'emblem')
+    cube(armor, -5, 5, 17.4, 25.6, 39.8, 42, 'kit')                     # the nose: three plates and two on the bonnet
+    pair(armor, (5.8, 16), (18, 24.6), (39.6, 41.4), 'kit')
+    cube(armor, -16.4, 16.4, 19.8, 21.2, 39.4, 42.4, 'kit2')
+    pair(armor, (1.2, 13.4), (24.6, 28), (33.2, 36.6), 'kit')
+    pair(armor, (1.2, 13.4), (22.8, 26.4), (36.4, 39.8), 'kit')
+    # guards on the tracks; the front ones turn with their track
+    for side, lr in ((1, 'right'), (-1, 'left')):
+        turning = m.bone('kit_armor_' + lr, (side * 23, 7, 23), parent='steer_' + lr)
+        for b, flip, apex, tip in ((turning, 1, 22, 42), (armor, -1, -22, 37)):
+            def guard(r, u, f, mat, flip=flip, b=b):
+                r, f = sorted(side * x for x in r), sorted(flip * x for x in f)
+                cube(b, r[0], r[1], u[0], u[1], f[0], f[1], mat)
+            a = abs(apex)
+            guard((27.4, 28.9), (2.6, 6.6), (a - 12, tip - 3.4), 'kit')
+            guard((27.4, 28.9), (6.6, 10), (a - 8, a + 10), 'kit')
+            guard((27.4, 28.9), (10, 13), (a - 5, a + 6), 'kit2')
+            guard((19.6, 28.7), (14, 16), (a - 1, a + 7.4), 'kit')
+            guard((19.6, 28.7), (11, 13.2), (a + 7.4, a + 14), 'kit')
     for r in (2.6, 10.4):                                               # bars before the glass
         mirror(m, (r, 40, 12), (r, 29.2, 32.6), 1.3, 1.3, 'metal', (1, 0, 0), ('kit_armor', 'kit_armor'))
     for u in (34.8, 30.8):

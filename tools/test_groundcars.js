@@ -38,6 +38,8 @@ function turn(b, p, back) {
   })
   return v.map((x, i) => x + b.pivot[i])
 }
+// The buggy of every House: same box, same seats
+const BUGGIES = fs.readdirSync(path.join(mod, 'resources/assets/dune_vehicles/vehicle_models')).filter(f => /^buggy/.test(f)).map(f => f.slice(0, -5))
 const length = list => Math.max(...list.map(c => c.max[2])) - Math.min(...list.map(c => c.min[2]))
 const width = list => Math.max(...list.map(c => c.max[0])) - Math.min(...list.map(c => c.min[0]))
 // Does the straight line from a to b cross this cube?
@@ -99,10 +101,13 @@ test('lengths: close to the box, and through a street of 4 blocks', () => {
 })
 test('the driver: no head through the roof, the road and the horizon through the windscreen', () => cabin(car, body))
 test('the buggy: the same for its closed cabin; behind, two heads under the gun ring', () => {
-  const buggy = kind('BUGGY'), hull = cubes('buggy').filter(c => !/^kit_/.test(c.bone.name) && !/^kit_/.test(c.bone.parent || ''))
+  const buggy = kind('BUGGY')
   assert.strictEqual(buggy.seats.length, 4)
-  cabin({ seats: buggy.seats.slice(0, 2) }, hull, 192)
-  buggy.seats.slice(2).forEach(s => assert.ok(!hull.some(c => overlap(headOf(s), c) && pointsOf(headOf(s), grid).some(p => holds(c, p)))))
+  BUGGIES.forEach(name => {
+    const hull = cubes(name).filter(c => !/^kit_/.test(c.bone.name) && !/^kit_/.test(c.bone.parent || ''))
+    cabin({ seats: buggy.seats.slice(0, 2) }, hull, 192)
+    buggy.seats.slice(2).forEach(s => assert.ok(!hull.some(c => overlap(headOf(s), c) && pointsOf(headOf(s), grid).some(p => holds(c, p))), name))
+  })
 })
 test('the check of the cabin catches a low roof, a tall seat and a closed front', () => {
   const down = c => c && Object.assign({}, c, { min: [c.min[0], c.min[1] - 4, c.min[2]], max: [c.max[0], c.max[1] - 4, c.max[2]], own: down(c.own) },
@@ -114,11 +119,12 @@ test('the check of the cabin catches a low roof, a tall seat and a closed front'
   assert.throws(() => cabin(car, body.map(c => GLASS.includes(c.mat) ? Object.assign({}, c, { mat: 'hull' }) : c)), /does not see/)
 })
 test('the front wheels steer: they hang under a steer bone that the renderer turns', () => {
-  ;['sandbike', 'buggy'].forEach(name => {
+  ;['sandbike', ...BUGGIES].forEach(name => {
     const bones = json(path.join(mod, 'resources/assets/dune_vehicles/vehicle_models', name + '.json')).bones
     ;['right', 'left'].forEach(side => {
       assert.ok(bones.some(b => b.name == 'steer_' + side), name + ': no steer_' + side)
-      assert.ok(bones.some(b => b.name == 'wheel_front_' + side && b.parent == 'steer_' + side), name + ': front wheel off its steer bone')
+      const front = bones.filter(b => b.name.startsWith('wheel_front_') && b.name.endsWith(side)) // two or three to a track
+      assert.ok(front.length && front.every(b => b.parent == 'steer_' + side), name + ': front wheel off its steer bone')
     })
   })
   assert.ok(/startsWith\("steer"\)\) \{\s+part\.yRot = steer/.test(read(path.join(mod, 'java/fr/dune/vehicles/client/VehicleRenderer.java'))))

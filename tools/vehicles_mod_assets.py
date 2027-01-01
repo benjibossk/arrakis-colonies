@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vehicles_mod_models as vm
-from vehicles_mod_buggies import EMBLEMS
+from vehicles_mod_buggies import BUGGIES, EMBLEMS, HOUSES, PALETTES
 from vehicles_mod_data import write_data
 from vehicles_mod_icons import write_icons
 
@@ -26,7 +26,7 @@ VARIANTS = {
 }
 BASE = {
     'sandbike': {'hull': (160, 126, 80), 'accent': (96, 64, 44)},
-    'buggy': {'pattern': 'comb', 'ground': (38, 60, 50), 'sign': (202, 198, 172), 'sign2': (150, 146, 104), 'coat': (76, 101, 88), 'gold': (150, 146, 104), 'trim': (98, 84, 66), 'iron': (44, 46, 46), 'plate': (50, 54, 52),
+    'buggy': {'pattern': 'comb', 'ground': (38, 60, 50), 'sign': (202, 198, 172), 'sign2': (150, 146, 104), 'coat': (76, 101, 88), 'gold': (150, 146, 104), 'trim': (98, 84, 66), 'iron': (44, 46, 46), 'plate': (50, 54, 52), 'kit': (146, 150, 138), 'kit2': (158, 128, 72),
               'pale': (150, 152, 140), 'tire': (34, 34, 35), 'lug': (46, 46, 47), 'metal': (100, 104, 104), 'eye': (206, 74, 40),
               'glass': (196, 208, 206), 'seat': (70, 56, 44), 'cloth': (136, 122, 92)},
     'groundcar': {'hull': (150, 128, 98), 'accent': (92, 70, 50)},
@@ -36,7 +36,7 @@ BASE = {
     'suspensor_scarab': {'shell': (47, 40, 36), 'oiled': (122, 88, 52), 'sandstone': (178, 146, 98), 'wood': (60, 42, 30), 'joint': (22, 18, 16), 'vent': (14, 11, 10),
                          'leather': (166, 118, 78), 'smoke': (36, 30, 28), 'glow': (255, 196, 112)},
 }
-PLATES = ('coat', 'plate', 'pale', 'trim', 'iron', 'band', 'kit', 'kit2', 'patch', 'hazard')
+PLATES = ('coat', 'plate', 'pale', 'trim', 'iron', 'band', 'kit', 'kit2', 'steel', 'patch', 'hazard')
 FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
          'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
          'glass': (150, 200, 214), 'smoke': (70, 54, 46), 'glow': (120, 214, 228)}
@@ -420,6 +420,20 @@ def bare(model):
     return out
 
 
+def write_buggies():
+    """The buggy of every House but the first, which is the plain 'buggy': its own model, texture and icon."""
+    for house in HOUSES[1:]:
+        model, name = BUGGIES[house](), 'buggy_' + house
+        size = pack_uv(model)
+        pal = dict(VARIANTS['neutral'], **PALETTES[house])
+        pal['bitmap'] = EMBLEMS[house]
+        tex = paint(model, size, pal, 7)
+        save_json(os.path.join(ASSETS, 'vehicle_models', name + '.json'), {'texture': size, 'bones': model.bones})
+        tex.save(os.path.join(ASSETS, 'textures', 'entity', name + '.png'))
+        icon_for(bare(model), 'buggy', pal, size, tex).save(os.path.join(ASSETS, 'textures', 'item', name + '.png'))
+        print(name, 'texture', size, 'cubes', sum(len(b['cubes']) for b in model.bones))
+
+
 def main():
     preview = sys.argv[1] if len(sys.argv) > 1 else None
     for d in ('textures/entity', 'textures/item'):
@@ -471,7 +485,8 @@ def main():
                                     (600 * k, 0))
                     plain.save(os.path.join(preview, name + '_bare.png'))
         print(name, 'texture', size, 'cubes', sum(len(b['cubes']) for b in model.bones))
-    write_data(RES, save_json, list(VARIANTS))
+    write_buggies()
+    write_data(RES, save_json, list(VARIANTS), HOUSES)
     write_icons(ASSETS)
 
 

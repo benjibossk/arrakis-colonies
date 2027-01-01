@@ -29,7 +29,7 @@ TIRE = {'tire': (34, 34, 35), 'lug': (47, 47, 48), 'metal': (100, 104, 104), 'ey
 # coat: the paint; band: the colour of the House; kit, kit2: the plates and the straps of its kits.
 PALETTES = {
     'harkonnen': dict(TIRE, coat=(40, 42, 48), pattern='ribs', band=(112, 30, 32), trim=(62, 64, 72), iron=(24, 25, 29), plate=(33, 35, 41),
-                      pale=(120, 122, 128), seat=(58, 46, 40), cloth=(70, 30, 30), kit=(30, 32, 38), kit2=(132, 34, 34), tire=(36, 36, 40),
+                      pale=(120, 122, 128), seat=(58, 46, 40), cloth=(70, 30, 30), kit=(30, 32, 38), kit2=(132, 34, 34), steel=(118, 121, 127), tire=(36, 36, 40),
                       metal=(122, 124, 130), glass=(150, 140, 134), ground=(112, 24, 26), sign=(20, 18, 20), sign2=(220, 80, 50)),
     'corrino': dict(TIRE, coat=(206, 200, 184), pattern='plain', band=(84, 48, 106), trim=(188, 148, 58), iron=(44, 36, 52), plate=(190, 184, 168),
                     pale=(228, 224, 212), seat=(76, 42, 94), cloth=(94, 52, 118), kit=(224, 219, 206), kit2=(196, 154, 58),
@@ -101,8 +101,13 @@ class Frame:
         low = arch or 17
         two((wide - 1.6, wide), (17, 28.6), (-2, 11.6 if arch else 19), 'coat')
         if arch:
+            belly = self.body['cubes'][0]                                   # narrower between the wheels, which turn
+            assert belly['min'] == [-15, 15.2, -34], belly
+            belly['size'][2] = 45
+            box((-11.4, 11.4), (15.2, 17), (11, 28.6), 'iron')
+            box((-15, 15), (15.2, 17), (28.6, 36), 'iron')
             two((wide - 1.6, wide), (arch, 28.6), (11.6, 19), 'coat')
-            two((12, 13.4), (16.8, arch + 0.6), (10.8, 27.6), 'iron')
+            two((11, 12.4), (16.8, arch + 0.6), (10.8, 27.6), 'iron')
             two((13.2, wide), (arch, arch + 1), (11.4, 27), 'iron')
         for f0, f1, u0, u1 in ((-2, 14, 28.4, side[0]), (-2, 14, side[1], 38), (-2, 4, *side), (12.4, 14, *side)):
             two((w - 1.6, w), (u0, u1), (f0, f1), 'coat')
@@ -240,10 +245,10 @@ def harkonnen():
     b.emblem(20.6, -31.6, 17.8)
     k = b.armor                                                         # thick lames and spikes
     for i in range(3):
-        two((17.4 + i * 0.7, 19.4 + i * 0.7), (27.6 - i * 3, 31 - i * 3), (-1, 26), 'kit', k)
+        two((17.4 + i * 0.7, 19.4 + i * 0.7), (27.6 - i * 3, 31 - i * 3), (-1, 26), 'steel', k)
     for f in (3, 11, 19):
         two((20, 23), (22.4, 24.4), (f - 1, f + 1), 'metal', k)
-    box((-17, 17), (15, 20), (39.6, 42), 'kit', k)
+    box((-17, 17), (15, 20), (39.6, 42), 'steel', k)
     for r in (-12, -4, 4, 12):
         box((r - 1.2, r + 1.2), (16.2, 18.8), (41.8, 45), 'metal', k)
     b.grille('kit2', (7.4,), (31.4,))
