@@ -1,7 +1,7 @@
 // Roads between villages (server/kubejs/server_scripts/dune_villages_roads.js), without the game: node tools/test_village_roads.js
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
 const ROOT = path.join(__dirname, '..'), FILE = path.join(ROOT, 'server/kubejs/server_scripts/dune_villages_roads.js'), SRC = fs.readFileSync(FILE, 'utf8')
-const load = src => { const c = { Java: { loadClass: () => ({ BLOCK: {} }) }, ServerEvents: { tick: () => { } }, Math, JSON, console }; vm.createContext(c); vm.runInContext(src + '\n;globalThis.t = { VRO, VRO_WORLDS, vroDice, vroOff, vroSearch, vroStep, vroBend, vroColumns, vroAside, vroPack, vroOpen, vroCovered, vroProfile }', c); return c.t }
+const load = src => { const c = { Java: { loadClass: () => ({ BLOCK: {} }) }, ServerEvents: { tick: () => { } }, Math, JSON, console }; vm.createContext(c); vm.runInContext(src + '\n;globalThis.t = { VRO, VRO_WORLDS, vroDice, vroOff, vroNear, vroHeld, vroSearch, vroStep, vroBend, vroColumns, vroAside, vroPack, vroOpen, vroCovered, vroProfile }', c); c.t.world = c; return c.t }
 const run = (t, a, b, h, most) => { const j = t.vroSearch(a, b); let n = 0; while (!t.vroStep(j, h)) if (++n > (most || 3000)) throw new Error('endless search'); return j.path && j.path.map(p => [p[0], p[1]]) }
 const flat = () => 90
 const TESTS = {
@@ -21,6 +21,21 @@ const TESTS = {
     const p = run(t, [0, 0], [480, 0], cliff)
     assert(!p || p.slice(1).every((c, i) => Math.abs(cliff(c[0], c[1]) - cliff(p[i][0], p[i][1])) <= t.VRO.rise * 1.5))
     assert.strictEqual(run(t, [0, 0], [480, 0], x => x > 200 ? 130 : 90), null)
+  },
+  'where a road runs or will run is known before it is laid'(t) {
+    const p = [[0, 0], [16, 0], [32, 16], [48, 16]], near = (d, x, z, r) => Array.from(t.vroNear([[p, d]], x, z, r), q => Array.from(q))
+    const all = near('1100', 20, 8, 500)
+    assert.deepStrictEqual(all[0], [0, 0, 8])
+    assert.deepStrictEqual(all[all.length - 1], [48, 16, 20], 'the end is missing, or a corner that may move has no more room')
+    for (let x = 0; x <= 48; x++) assert(all.some(q => Math.abs(q[0] - x) <= 2), 'a hole at ' + x)
+    assert(near('1111', 0, 0, 10).every(q => q[0] <= 10) && near('1111', 0, 0, 10).length == 3)
+    assert.strictEqual(near('1111', 900, 0, 100).length, 0)
+  },
+  'a road waits while a siege holds the ground, on Arrakis only'(t, c) {
+    c.VCO_PEOPLES = { fremen: { dim: 'dune:arrakis' }, atreides: { dim: 'dune:caladan' } }
+    c.sgeHolds = (s, x, z, d) => x >= 100 - d && x < 156 + d && z >= 100 - d && z < 156 + d
+    assert(t.vroHeld({}, 'fremen', [90, 120]) && !t.vroHeld({}, 'fremen', [60, 120]) && !t.vroHeld({}, 'atreides', [120, 120]))
+    assert.strictEqual(SRC.split('!vroHeld(s, h, c)').length, 3, 'a corner may be chosen, or a bend laid, on the plot')
   },
   'the same villages always have the same road'(t) { assert.deepStrictEqual(run(t, [0, 0], [500, 200], flat), run(t, [0, 0], [500, 200], flat)) },
   'the bends follow one another without a gap'(t) {
@@ -71,6 +86,10 @@ const TESTS = {
   }
 }
 const FAULTS = [
+  ['a road over a siege', 'sgeHolds(s, c[0], c[1], 24)', 'false'],
+  ['a corner that may move has no room', "== '0' ? 20 : 8", "== '0' ? 8 : 8"],
+  ['only the corners are known', "q[1] - c[1]) / 4))", "q[1] - c[1]) / 99))"],
+  ['roads from everywhere', "if (Math.hypot(px - x, pz - z) <= r) out", "out"],
   ['water crossed', 'if (up === null && !end) continue', ''],
   ['cliffs climbed', 'if (climb > VRO.rise) continue', ''],
   ['no bound to the search', '> j.long * VRO.wide + 2) continue', '> 1e9) continue'],
@@ -85,7 +104,7 @@ const FAULTS = [
   ['a road like the ground', "'minecraft:smooth_sandstone']", "'minecraft:sandstone']"],
   ['a set of its own missing', "set: 'dune:fremen_village'", "set: 'dune:arrakeen'"]
 ]
-const all = t => Object.keys(TESTS).forEach(n => { try { TESTS[n](t) } catch (e) { e.message = n + ': ' + e.message; throw e } })
+const all = t => Object.keys(TESTS).forEach(n => { try { TESTS[n](t, t.world) } catch (e) { e.message = n + ': ' + e.message; throw e } })
 all(load(SRC))
 FAULTS.forEach(([name, a, b]) => {
   assert(SRC.includes(a), 'fault not found: ' + name)

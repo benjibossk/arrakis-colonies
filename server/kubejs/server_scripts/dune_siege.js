@@ -90,6 +90,13 @@ function sgeForce(s, st, on) {
   st.forced = on
   sgeMem.dirty = true
 }
+// Does a road between villages cross a plot with this corner, now or later? It is laid bend by bend, when somebody comes near:
+// a plot bare a moment ago would be refused, or cut in two. Answers for every plot within `far` of this one
+function sgeRoads(s, x, z, far) {
+  if (typeof vroNearby != 'function') return () => false
+  const near = vroNearby(s, FRONT_DIM, x + SGE_HEART, z + SGE_HEART, far * 1.5 + SGE_WIDE + 20)
+  return (px, pz) => near.some(q => q[0] >= px - q[2] && q[1] >= pz - q[2] && q[0] < px + SGE_WIDE + q[2] && q[1] < pz + SGE_WIDE + q[2])
+}
 // Why no plot may be here: '' when it may. What cannot be read counts as a refusal. x, z: the corner of the square
 function sgeKeepOff(s, x, z) {
   const level = frontLevel(s), last = SGE_WIDE - 1, points = []
@@ -118,6 +125,7 @@ function sgeKeepOff(s, x, z) {
   if (frtHolds(s, FRONT_DIM, x + SGE_HEART, z + SGE_HEART)) return 'war'
   if (frtLoad(s).runs.concat(frtLoad(s).trash).some(run => run.dim == FRONT_DIM && off(run) < 100)) return 'war'
   if (landsHomes(level)({ x: x + SGE_HEART, z: z + SGE_HEART })) return 'place'
+  if (sgeRoads(s, x, z, 0)(x, z)) return 'road'
   return ''
 }
 // The bare ground as it is, column by column. { no } when it does not suit
@@ -165,7 +173,7 @@ function sgeSidesOf(low) {
 // survey for the few that look level. Returns the middle { x, z, far }, or null
 const SGE_LOOK = 128, SGE_LOOK_STEP = 8, SGE_LOOK_TRIES = 6, SGE_LOOK_MS = 300   // no longer than this: the server waits meanwhile
 function sgeFlat(s, x, z, why) {
-  const highs = {}, lived = landsHomes(frontLevel(s))
+  const highs = {}, lived = landsHomes(frontLevel(s)), road = sgeRoads(s, x, z, SGE_LOOK)
   const high = (a, b) => {
     let k = a + ',' + b
     if (highs[k] === undefined) highs[k] = opsLoaded(s, { dim: FRONT_DIM, x: a, z: b }) ? opsHigh(s, { dim: FRONT_DIM }, a, b) : null
@@ -189,7 +197,7 @@ function sgeFlat(s, x, z, why) {
   spots.sort((a, b) => a.far - b.far)
   for (let i = 0; i < spots.length && tries < SGE_LOOK_TRIES && Date.now() - from < SGE_LOOK_MS; i++) {
     let q = spots[i]
-    if (!level(q) || !sgeReady(s, q) || lived({ x: q.x + SGE_HEART, z: q.z + SGE_HEART })) continue
+    if (road(q.x, q.z) || !level(q) || !sgeReady(s, q) || lived({ x: q.x + SGE_HEART, z: q.z + SGE_HEART })) continue
     tries++
     let g = sgeSurvey(s, q.x, q.z), no = g.no || (sgeSidesOf(g.low).length ? sgeKeepOff(s, q.x, q.z) : 'sides')
     if (!no) return { x: q.x + SGE_HEART, z: q.z + SGE_HEART, far: Math.round(q.far) }
@@ -235,7 +243,7 @@ function sgeRent(s, p) {
   const x = (there ? shown.x : Math.floor(p.x)) - SGE_HEART, z = (there ? shown.z : Math.floor(p.z)) - SGE_HEART
   if (!sgeReady(s, { x: x, z: z })) return sgeNo(p, 'far')
   const off = sgeKeepOff(s, x, z)
-  if (off == 'place') return sgeNoGround(s, p, off, x, z)
+  if (off == 'place' || off == 'road') return sgeNoGround(s, p, off, x, z)
   if (off) return sgeNo(p, off, SGE_KEEP_OFF)
   const g = sgeSurvey(s, x, z)
   if (g.no) return sgeNoGround(s, p, g.no, x, z)
