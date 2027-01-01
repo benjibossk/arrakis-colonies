@@ -41,7 +41,7 @@
 			icon: { count: 1, id: "dune:command_baton" }
 			id: "4E3CAF1B17296CDA"
 			rewards: [
-				{ count: 32, id: "2DDADC31152FE366", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "2DDADC31152FE366", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dune:command_baton" }, id: "3EC00CB53DADFCA9", type: "custom" }
@@ -81,7 +81,7 @@
 			id: "42FCBD586FCA80AC"
 			rewards: [
 				{ count: 2, id: "60984A12E65FA988", item: { count: 1, id: "dune:literjon" }, type: "item" }
-				{ count: 16, id: "4CA5C7910BDA9E43", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "4CA5C7910BDA9E43", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dune:solari" }, id: "6FBB05D4B720D00B", type: "custom" }

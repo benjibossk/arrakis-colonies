@@ -15097,5 +15097,8 @@
   "dune.lad.title.henchman": "Подручный",
   "dune.lad.title.captain": "Капитан контрабандистов",
   "dune.lad.post.warmaster": "Мастер войны",
-  "dune.lad.post.assassin": "Мастер убийц"
+  "dune.lad.post.assassin": "Мастер убийц",
+  "dune.pot.reward": "Общая казна: %s соляриев",
+  "dune.pot.share": "Ваша доля: %s соляриев (в команде %s).",
+  "dune.pot.away": "Пока вас не было, команда отложила для вас %s соляриев."
 }

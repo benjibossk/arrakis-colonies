@@ -15097,5 +15097,8 @@
   "dune.lad.title.henchman": "Zaufany człowiek",
   "dune.lad.title.captain": "Kapitan przemytników",
   "dune.lad.post.warmaster": "Mistrz wojny",
-  "dune.lad.post.assassin": "Mistrz skrytobójców"
+  "dune.lad.post.assassin": "Mistrz skrytobójców",
+  "dune.pot.reward": "Wspólna pula: %s solari",
+  "dune.pot.share": "Twoja część puli: %s solari (drużyna: %s).",
+  "dune.pot.away": "Pod twoją nieobecność drużyna odłożyła dla ciebie %s solari."
 }

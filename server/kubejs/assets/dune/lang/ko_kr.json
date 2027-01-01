@@ -15097,5 +15097,8 @@
   "dune.lad.title.henchman": "심복",
   "dune.lad.title.captain": "밀수단 두목",
   "dune.lad.post.warmaster": "전쟁 사령관",
-  "dune.lad.post.assassin": "암살단장"
+  "dune.lad.post.assassin": "암살단장",
+  "dune.pot.reward": "퀘스트 공동 기금: %s 솔라리",
+  "dune.pot.share": "기금의 당신 몫: %s 솔라리 (팀 %s명).",
+  "dune.pot.away": "자리를 비운 동안 팀이 당신 몫 %s 솔라리를 남겨 두었습니다."
 }

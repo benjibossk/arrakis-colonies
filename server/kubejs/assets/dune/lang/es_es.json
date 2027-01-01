@@ -15097,5 +15097,8 @@
   "dune.lad.title.henchman": "Lugarteniente",
   "dune.lad.title.captain": "Capitán contrabandista",
   "dune.lad.post.warmaster": "Maestro de guerra",
-  "dune.lad.post.assassin": "Maestro de asesinos"
+  "dune.lad.post.assassin": "Maestro de asesinos",
+  "dune.pot.reward": "Bote de la misión: %s solaris",
+  "dune.pot.share": "Tu parte del bote: %s solaris (equipo de %s).",
+  "dune.pot.away": "Mientras no estabas, el equipo te guardó %s solaris."
 }

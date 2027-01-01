@@ -15,7 +15,7 @@
 			icon: { count: 1, id: "dunemm:spice_block" }
 			id: "341A8F633D394AB8"
 			rewards: [
-				{ count: 64, id: "2FE3CE2DA73B965A", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "2FE3CE2DA73B965A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "771709A789ABBEC5", type: "checkmark" }
@@ -27,7 +27,7 @@
 			dependencies: ["341A8F633D394AB8", "2837C0A74761E1D4", "06AE3A6C105D9507"]
 			id: "13B9F517DDED0EBA"
 			rewards: [
-				{ count: 128, id: "0196D350F2CEAB67", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 128", icon: { count: 1, id: "dune:solari" }, id: "0196D350F2CEAB67", permission_level: 2, silent: true, type: "command" }
 				{ id: "4C93605FB1853FE8", item: { count: 1, id: "dunemm:paul_dream_music_disc" }, type: "item" }
 			]
 			tasks: [
@@ -42,7 +42,7 @@
 			icon: { count: 1, id: "dune:etendard_fremen" }
 			id: "06AE3A6C105D9507"
 			rewards: [
-				{ count: 32, id: "28AADA02054479AF", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "28AADA02054479AF", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "5BE9DAA794CC8D48", type: "checkmark" }
@@ -55,7 +55,7 @@
 			icon: { count: 1, id: "dune:lame_kindjal" }
 			id: "2A6E41F09B7C35D8"
 			rewards: [
-				{ count: 64, id: "61D8A3C70F5E294B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "61D8A3C70F5E294B", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_style {p} muaddib", icon: { count: 1, id: "minecraft:chiseled_sandstone" }, id: "03767B5A61BC0509", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [

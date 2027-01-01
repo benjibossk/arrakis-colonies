@@ -15097,5 +15097,8 @@
   "dune.lad.title.henchman": "腹心",
   "dune.lad.title.captain": "密輸船の頭目",
   "dune.lad.post.warmaster": "戦務長",
-  "dune.lad.post.assassin": "暗殺者の長"
+  "dune.lad.post.assassin": "暗殺者の長",
+  "dune.pot.reward": "クエストの分配金:%s ソラリ",
+  "dune.pot.share": "あなたの取り分:%s ソラリ(チーム %s 人)。",
+  "dune.pot.away": "留守の間に、チームがあなたの分 %s ソラリを取り置きました。"
 }

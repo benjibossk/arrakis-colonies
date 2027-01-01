@@ -15097,5 +15097,8 @@
   "dune.lad.title.henchman": "Handlanger",
   "dune.lad.title.captain": "Schmugglerhauptmann",
   "dune.lad.post.warmaster": "Kriegsmeister",
-  "dune.lad.post.assassin": "Meuchlermeister"
+  "dune.lad.post.assassin": "Meuchlermeister",
+  "dune.pot.reward": "Gemeinschaftskasse: %s Solari",
+  "dune.pot.share": "Dein Anteil an der Kasse: %s Solari (Team von %s).",
+  "dune.pot.away": "Während du weg warst, hat das Team %s Solari für dich zurückgelegt."
 }

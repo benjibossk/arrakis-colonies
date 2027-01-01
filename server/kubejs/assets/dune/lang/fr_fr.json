@@ -15097,5 +15097,8 @@
   "dune.lad.title.henchman": "Homme de main",
   "dune.lad.title.captain": "Capitaine contrebandier",
   "dune.lad.post.warmaster": "Maître de guerre",
-  "dune.lad.post.assassin": "Maître assassin"
+  "dune.lad.post.assassin": "Maître assassin",
+  "dune.pot.reward": "Cagnotte : %s solaris à partager",
+  "dune.pot.share": "Votre part de la cagnotte : %s solaris (équipe de %s).",
+  "dune.pot.away": "Pendant votre absence, l'équipe vous a gardé %s solaris."
 }

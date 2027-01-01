@@ -65,7 +65,7 @@
 			id: "51A2472A4034B7E4"
 			rewards: [
 				{ count: 16, id: "6084E624ADEC3200", item: { count: 1, id: "dunemm:spice" }, team_reward: true, type: "item" }
-				{ count: 32, id: "4ABBA236B71DCCFD", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "4ABBA236B71DCCFD", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "3EF29201B1FA9310", item: { count: 1, id: "dune_vehicles:ornithopter" }, type: "item" }

@@ -15097,5 +15097,8 @@
   "dune.lad.title.henchman": "Henchman",
   "dune.lad.title.captain": "Smuggler Captain",
   "dune.lad.post.warmaster": "Warmaster",
-  "dune.lad.post.assassin": "Master of Assassins"
+  "dune.lad.post.assassin": "Master of Assassins",
+  "dune.pot.reward": "Quest pot: %s Solari, shared",
+  "dune.pot.share": "Your share of the quest pot: %s Solari (a team of %s).",
+  "dune.pot.away": "While you were away, the team set %s Solari aside for you."
 }
