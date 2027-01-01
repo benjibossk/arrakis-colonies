@@ -21,6 +21,7 @@ const VIL_HOUSES = {
   // the overseer of a works on Giedi Prime: a quota, a false ledger, then the knife. Asleep once the House has fallen
   harkonnen: {
     npc: 'dune_npc_giedi_overseer', hand: 'overseer', preset: 'giedi_overseer', dim: 'dune:giedi_prime', folk: 'worker', guard: 'harkonnen/knight',
+    town: 'town_harkonnen_giedi_2',   // dune_villages_town.js
     places: ['giedi_factory', 'seat_harkonnen_giedi_prime_1', 'seat_harkonnen_giedi_prime_2', 'seat_harkonnen_giedi_prime_3', 'colony_harkonnen_1', 'colony_harkonnen_2', 'colony_harkonnen_3'],
     spots: { giedi_factory: [31, 1, 35] },   // where the structure has no marker: a clear floor of the template, inside the gate
     officer: 'dune_npc_harkonnen_officer', foes: ['atreides', 'fremen'], eras: [1, 1], sleeps: true, rep: 'harkonnen', rumours: 4, champ: 'overseer_champ',
@@ -38,6 +39,7 @@ const VIL_HOUSES = {
   // Asleep once the Emperor has lost Kaitain: the villages of Salusa Secundus are still his
   corrino: {
     npc: 'dune_npc_corrino_bailiff', hand: 'bailiff', preset: 'corrino_bailiff', dim: 'dune:kaitain',
+    town: 'town_corrino_kaitain_2',   // dune_villages_town.js
     places: ['colony_corrino_1', 'colony_corrino_2', 'colony_corrino_3'],
     foes: ['atreides', 'fremen', 'smugglers'], eras: [1, 1], sleeps: true, rep: 'corrino', champ: 'patent_trial', prey: 'brigands', rumours: 3,
     look: { naib: 'dune:corrino/aristocrat', keeper: 'dune:corrino/noble' },
@@ -74,6 +76,7 @@ const VIL_HOUSES = {
   bene_gesserit: {
     npc: 'dune_npc_wallach_proctor', hand: 'proctor', preset: 'wallach_proctor', dim: 'dune:wallach_ix',
     places: ['colony_bene_gesserit_1', 'colony_bene_gesserit_2', 'colony_bene_gesserit_3'],
+    town: 'town_bene_gesserit_wallach_2',   // dune_villages_town.js
     foes: [], eras: [0, 0], never: true, rep: 'bene_gesserit', gift: ['minecraft:experience_bottle', 4], prey: 'brigands', rumours: 3,
     look: { naib: 'dune:benegesserit/noble', keeper: 'dune:benegesserit/noble' },
     needs: [['minecraft:paper', 16], ['minecraft:book', 4], ['minecraft:candle', 8], ['minecraft:white_wool', 12], ['minecraft:glass_bottle', 8], ['create:shaft', 12]],
