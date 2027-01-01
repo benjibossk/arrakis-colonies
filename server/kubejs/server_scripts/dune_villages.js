@@ -123,7 +123,7 @@ function vilCard(s, p) {
   if (vilSize(v)) p.tell(TR('vil.size.' + vilSize(v)).color('gray'))
   if (v.chief && v.lives) p.tell(vilSay(v, 'sworn_to', v.name).color('yellow'))
   p.tell(TR('vil.stand', vilOwn(v, id), total, TR('vil.tier.' + tier)).color('white'))
-  if (tier > 0) p.tell(vilSay(v, 'rumour.' + vilRumour(v, day)).color('gray'))
+  if (tier > 0) p.tell(vruWord(s, p, h.st, v, day).color('gray'))   // dune_villages_rumours.js
   if (v.rw && day >= v.rw.d && day - v.rw.d <= VRD.words) p.tell(TR('vil.raid.word', v.rw.by).color('green'))   // dune_villages_raids.js
   const need = vilNeed(v, day), shut = vilRaided(v, vrdTime(s))
   if (shut) p.tell(TR('vil.raid.shut').color('yellow'))

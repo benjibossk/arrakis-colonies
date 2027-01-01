@@ -59,7 +59,7 @@ function boot(change) {
     const l = { dimension: dim, getChunk() {}, getChunkSource: () => ({ getGeneratorState: () => ({ possibleStructureSets: () => ['dune:works', 'minecraft:mineshafts'].map(k => ({ getRegisteredName: () => k })), hasStructureChunkInRange: (o, x, z, far) => { assert(far >= 4); return o.getRegisteredName() != 'dune:works' || !!(w.works && w.works(x, z)) } }), addRegionTicket: (kind, at) => { const k = at.x + ',' + at.z; if (!(k in w.made)) w.made[k] = 2 }, getChunkNow: (x, z) => { const k = x + ',' + z; return !(k in w.made) || w.never || --w.made[k] > 0 ? null : { getAllReferences: () => ({ isEmpty: () => true, forEach() {} }) } }, randomState: () => 'seed',
       // the noise: a sea everywhere, unless a test says otherwise
       getGenerator: () => ({ getSeaLevel: () => 63, getBaseHeight: (x, z, kind) => { w.looks++; const top = w.noise ? w.noise(x, z) : 64; return kind == 'floor' && !w.noise ? top - 9 : top } }) }), registryAccess: () => null, hutAt: {}, setBlockAndUpdate(pos, b) { this.hutAt[[pos.x, pos.y, pos.z]] = { pos, setRotationMirror() {}, setPackName(n) { this.pack = n }, setBlueprintPath(f) { this.file = f } } }, getBlockEntity(pos) { return this.hutAt[[pos.x, pos.y, pos.z]] },
-      getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < (w.cliff || 64) } }),
+      getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getEntitiesWithin: a => here().filter(e => e.x >= a[0] && e.y >= a[1] && e.z >= a[2] && e.x <= a[3] && e.y <= a[4] && e.z <= a[5]), getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < (w.cliff || 64) } }),
       structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (at, tag) => {
         const b = w.built.find(o => 'dune:' + o.tag == tag && Math.abs(o.x - at.x) <= o.r && Math.abs(o.z - at.z) <= o.r)
         if (!b) return null
@@ -151,7 +151,7 @@ function boot(change) {
     // a Create parcel: { address, box: [[id, n]] }
     ClPackage: { isPackage: i => !!i.box, getAddress: i => i.address, getContents: i => ({ getSlots: () => 9, getStackInSlot: n => (i.box[n] ? { id: i.box[n][0], isEmpty: () => false, getCount: () => i.box[n][1] } : { isEmpty: () => true }) }) },
     ItemEvents: { entityInteracted: f => on.touch.push(f) },
-    ArkPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, ArkRL: { parse: k => k }, ArkTagKey: { create: (reg, k) => k }, ArkRegistries: {},
+    ArkPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, ArkRL: { parse: k => k }, ArkTagKey: { create: (reg, k) => k }, ArkRegistries: {}, directionKey: (dx, dz) => 'dir.' + ((Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8), AABB: { of: (...a) => a },
     CAMP_PECHEUR: /^const CAMP_PECHEUR = ([\s\S]*?\n)(?=\S)/m.exec(read('dune_camps.js')) ? vm.runInNewContext(/^const CAMP_PECHEUR = ([\s\S]*?\n)(?=\S)/m.exec(read('dune_camps.js'))[1]) : assert.fail('CAMP_PECHEUR'),
     PlayerEvents: { loggedOut: f => on.out.push(f), loggedIn: f => on.login.push(f) },
     BOUCLIER: { isOn: p => !!p.shield }, boutOf: () => null, shieldIsShot: () => false, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
@@ -173,9 +173,11 @@ function boot(change) {
     .concat([cut('dune_storyplaces.js', 'stpAt')])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => runIn(t, ctx, ''))
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js', 'dune_villages_raids.js'].forEach(f => runIn(src(f), ctx, f))
-  const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilSeat, vilRing, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
-    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, TOWN_GUESTS, townSite, townGrows, townChief, townGround, townLoad, VRD, VRD_SIDES, VRD_TROOPS, vrdMem, vrdFoe, vrdCount, vrdDue, vilRaided, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
+  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js', 'dune_villages_raids.js', 'dune_villages_rumours.js'].forEach(f => runIn(src(f), ctx, f))
+  // the places of the world: w.sites, by set, [square x, square z, x, z]
+  ctx.vruSpan = () => 1024; ctx.vruSite = (l, set, rx, rz) => { w.asked = (w.asked || 0) + 1; if (w.sites == 'broken') throw new Error('no world'); const o = ((w.sites || {})[set] || []).find(o => o[0] == rx && o[1] == rz); return o ? [o[2], o[3]] : null }
+  const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilSeat, vilRing, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilOwn, vilNeed, vilRumour, vilTier, vilTeam,
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, TOWN_GUESTS, townSite, townGrows, townChief, townGround, townLoad, VRD, VRD_SIDES, VRD_TROOPS, vrdMem, vrdFoe, vrdCount, vrdDue, vilRaided, VRU, VRU_WORLDS, vruMem, vruPick, vruHear, vruFind, vruFar, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -1057,6 +1059,77 @@ test('a village of the Sisterhood', b => {
     assert.strictEqual(p.got['minecraft:experience_bottle'], 4); assert(t.heard(p, 'vil.bene_gesserit.gift')); p.bag[need[0]] = need[1]; t.run(p, 'dune_village give'); assert.strictEqual(p.got['minecraft:experience_bottle'], 4, 'lessons without end')
   })
 })
+// ---------- rumours, memory ----------
+function told(b, sites, over) {
+  const t = raid(b, 'atreides', over); t.VIL.raid = 0; t.w.sites = sites
+  return Object.assign(t, { look: n => { t.p.said.length = 0; t.tick(100 * (n || 1)) }, folk: () => t.put('minecolonies:citizen', [], 4, -7, 'dune:caladan') })
+}
+const RUMOUR_SITES = { caladan_village: [[-1, -1, -8, -8], [0, 0, 300, 400]], caladan_keep: [[-1, 0, -800, 900]], caladan_hamlet: [[0, 0, 40, 30]] }
+test('a rumour names a real place, and who goes there is thanked', b => {
+  const t = told(b, RUMOUR_SITES), { p } = t
+  t.look(3)
+  assert.deepEqual(JSON.parse(JSON.stringify(t.vruMem.places[t.v().k])), [[300, 400, 'village']], 'itself, too near or too far')
+  t.run(p, 'dune_village'); assert(t.heard(p, 'vil.heard')); assert(!p.said.some(m => /rumour/.test(m.key)))
+  const line = p.said.find(m => m.key == 'dune.vil.heard')
+  assert.deepEqual([line.args[0].key, line.args[1].key, line.args[2]], ['dune.vil.place.village', 'dune.dir.1', 500])
+  const was = t.vilOwn(t.v(), p.uuid)
+  t.look(2); assert(!t.heard(p, 'vil.found'), 'found from the village')
+  p.x = 350; p.z = 420; p.level = t.world(OPS); t.look(); assert(!t.heard(p, 'vil.found'), 'in another world')
+  p.level = t.world('dune:caladan'); t.look(); assert(t.heard(p, 'vil.found'))
+  assert.strictEqual(t.vilOwn(t.v(), p.uuid), was + 4)
+  t.look(2); assert(!t.heard(p, 'vil.found'), 'thanked twice')
+  p.x = 0; p.z = -7; t.run(p, 'dune_village'); assert(p.said.some(m => /rumour/.test(m.key)), 'a place found is still a rumour')
+})
+test('a place nobody spoke of is not thanked', b => {
+  const t = told(b, RUMOUR_SITES), { p } = t
+  p.x = 300; p.z = 400; t.look(2); assert(!t.heard(p, 'vil.found'))
+})
+test('rumours: one place a day, three in mind, all found', b => {
+  const t = boot(b), v = t.vilAdd(t.vilRead(''), 'colony_atreides_1:0,0', 'dune:caladan', 0, 64, 0), all = [[200, 0, 'keep'], [0, 300, 'village'], [400, 0, 'hamlet'], [0, 500, 'keep']]
+  assert.strictEqual(t.vruPick(v, [], 1), null)
+  assert.strictEqual(new Set([1, 2, 3, 4].map(d => t.vruPick(v, all, d)[2] + t.vruPick(v, all, d)[0])).size, 4)
+  all.forEach(o => assert.strictEqual(t.vruHear(v, 'a', o), true)); assert.strictEqual(t.vruHear(v, 'a', all[3]), false)
+  assert.strictEqual(v.folk.a.h.length, 3, 'a memory without end')
+  assert.strictEqual(t.vruFind(v, 'a', 200, 0), null, 'the oldest is forgotten'); assert.strictEqual(t.vruFind(v, 'b', 0, 300), null)
+  assert(t.vruFind(v, 'a', 0, 300)); assert(t.vruFind(v, 'a', 400, 20)); assert(t.vruFind(v, 'a', 0, 500)); assert.strictEqual(v.folk.a.h, undefined)
+  assert.strictEqual(t.vruPick(v, all, 1)[0], 200); assert.strictEqual(t.vruPick(v, all.slice(1), 1), null)
+  assert.strictEqual(t.vruFar(v, [10, 0]), 50); assert.strictEqual(t.vruFar(v, [0, 333]), 350)
+  for (let i = 0; i < 40; i++) { t.vruHear(v, 'a', [i * 1000 + 5000, 0, 'keep']); t.vruFind(v, 'a', i * 1000 + 5000, 0) }
+  assert.strictEqual(v.seen.length, 24)
+})
+test('the search is asked once, a square a tick, and a world which fails is left alone', b => {
+  const t = told(b, RUMOUR_SITES); t.player('Bob', { level: t.p.level, x: t.p.x, z: t.p.z, house: 'atreides' }); t.edit(st => { Object.keys(st.list[0].folk).forEach(k => { st.list[0].folk['u-Bob'] = JSON.parse(JSON.stringify(st.list[0].folk[k])) }) }); t.look(4); const n = t.w.asked
+  assert.strictEqual(n, 4 * t.VRU_WORLDS['dune:caladan'].length, 'squares'); t.look(5); assert.strictEqual(t.w.asked, n, 'asked again')
+  const o = told(b, 'broken'), said = o.quiet(); o.look(5); assert.strictEqual(said.length, 1); assert.strictEqual(o.w.asked, 1)
+  o.run(o.p, 'dune_village'); assert(o.p.said.some(m => /rumour/.test(m.key)))
+  const far = told(b, RUMOUR_SITES, { x: 400 }); far.look(4); assert(!far.w.asked, 'nobody is near')
+})
+test('the worlds of the rumours', b => {
+  const t = boot(b), sets = fs.readdirSync(path.join(DIR, '../data/dune/worldgen/structure_set'))
+  Object.keys(RAID_AT).forEach(h => assert(t.VRU_WORLDS[RAID_AT[h]], h))
+  Object.keys(t.VRU_WORLDS).forEach(d => t.VRU_WORLDS[d].forEach(o => assert(sets.includes(o[0] + '.json'), o[0])))
+})
+test('a passer-by says the need, once a day', b => {
+  const t = told(b, {}), { p } = t
+  t.look(3); assert(!t.heard(p, 'vil.passer.need'), 'nobody is there')
+  const who = t.folk(); who.name = { string: 'Olive' }
+  t.look(); assert(t.heard(p, 'vil.passer.need')); assert(String(p.said[0]).startsWith('Olive: '))
+  t.look(3); assert(!t.heard(p, 'vil.passer.need'), 'again and again')
+  t.w.time += 24000; t.look(2); assert(t.heard(p, 'vil.passer.need'))
+  t.w.time += 24000; t.edit(st => { st.list[0].folk[p.uuid].g = 3 }); t.look(3); assert.strictEqual(p.said.length, 0, 'the need is met')
+  const f = told(b, {}, { house: 'harkonnen' }); f.folk().name = { string: 'Olive' }; f.look(3); assert.strictEqual(f.p.said.length, 0, 'to an enemy')
+  const r = told(b, {}); r.folk().name = { string: 'Olive' }; r.look(1); assert.strictEqual(r.p.said.length, 0, 'to somebody who only passes')
+})
+test('the people remember who led before', b => {
+  const t = told(b, {}), { p } = t, all = () => { const l = []; for (let i = 0; i < 4; i++) { t.w.time += 24000; t.look(2); p.said.forEach(m => m.more.forEach(o => { if (/past/.test(o.key)) l.push(o.key + ':' + o.args.slice(0, o.key == 'dune.vil.past.left' ? 1 : 2)) })) } return [...new Set(l)] }
+  t.folk().name = { string: 'Olive' }
+  assert.deepEqual(all(), [], 'nobody came before')
+  const old = t.vilNaib(t.v())
+  t.edit(st => t.vilWin(st.list[0], 'u-Ann', 'Ann', true, 1)); assert.deepEqual(all(), ['dune.vil.past.sworn:' + old + ',Ann'])
+  t.edit(st => t.vilWin(st.list[0], 'u-Bob', 'Bob', true, 2, 'u-Ann')); assert.deepEqual(all(), ['dune.vil.past.chief:Ann,Bob'])
+  t.edit(st => t.vilLeave(st.list[0])); assert.deepEqual(all(), ['dune.vil.past.left:Bob'])
+  t.edit(st => t.vilWin(st.list[0], 'u-Ann', 'Ann', false, 3)); assert.deepEqual(all(), ['dune.vil.past.dead:' + old + ',Ann'])
+})
 // ---------- texts ----------
 // ---------- raids ----------
 const RAID_AT = { fremen: OPS, atreides: 'dune:caladan', harkonnen: 'dune:giedi_prime', corrino: 'dune:kaitain', salusa: 'dune:salusa_secundus', smugglers: OPS, bene_gesserit: 'dune:wallach_ix' }
@@ -1144,7 +1217,7 @@ test('the operator calls a raid', b => {
 })
 
 function checkTexts() {
-  const code = read('dune_villages.js') + read('dune_villages_raids.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
+  const code = read('dune_villages.js') + read('dune_villages_raids.js') + read('dune_villages_rumours.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
   const keys = Object.keys(EN).filter(k => k.startsWith('dune.vil.')).concat('dune.why.village')
   const seen = new Set(['dune.why.village']), add = k => seen.add('dune.vil.' + k), t = boot()
   for (const m of code.matchAll(/["'](?:dune\.)?(vil\.[a-z0-9_.]+)["']/g)) if (!m[1].endsWith('.')) seen.add('dune.' + m[1])
@@ -1163,6 +1236,7 @@ function checkTexts() {
   vm.runInNewContext(/^const VIL_COMMON = .*$/m.exec(read('dune_villages_houses.js'))[0].replace('const VIL_COMMON =', '')).forEach(k => add('v.' + k))
   ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k)); Object.keys(t.VIL_TOWNS).forEach(k => add('town.heard.' + k)); Object.keys(t.TOWN_GUESTS).forEach(k => add('guest.' + k))
   t.peoples.forEach(h => add('folk.' + h)); Object.keys(t.VRD_TROOPS).forEach(k => add('raid.foe.' + k))
+  ;['chief', 'sworn', 'dead', 'left'].forEach(k => add('past.' + k)); Object.values(t.VRU_WORLDS).forEach(l => l.forEach(o => add('place.' + o[1])))
   ;['corrino.bailiff', 'smugglers.captain', 'bene_gesserit.proctor'].forEach(add)   // the presets of their chiefs
   ;['vil_on', 'vil_towns', 'vil_town_seek', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k)); seen.delete('dune.vil.town.heard.')
   assert.deepEqual([keys.filter(k => !seen.has(k)), [...seen].filter(k => !keys.includes(k))], [[], []], 'texts nobody says, words without text')
@@ -1382,7 +1456,28 @@ const defects = [
   [O, "  p.give(Item.of(gift[0], gift[1]))\n", '', 'the Sisters teach nothing'],
   [H, 'eras: [0, 0], never', 'eras: [1, 4], never', 'the Sisterhood can be taken'],
   [H, "VIL_HOUSES[h].words || h) + '.' + key", "h) + '.' + key", 'the warden has no words'],
-  [G, "if (vilLaw(h.v).shares) return smgClaim(s, p, h)", '', 'a duel for a cave']
+  [G, "if (vilLaw(h.v).shares) return smgClaim(s, p, h)", '', 'a duel for a cave'],
+  ['dune_villages_rumours.js', "left.length ? left[", "places.length ? places[", "a place found is spoken of again"],
+  ['dune_villages_rumours.js', "+ day) % left.length", ") % left.length", "the same rumour every day"],
+  ['dune_villages_rumours.js', ".slice(-VRU.heard)", "", "rumours kept without end"],
+  ['dune_villages_rumours.js', ".slice(-VRU.seen)", "", "places kept without end"],
+  ['dune_villages_rumours.js', "if (had.some(q => vruKey(q) == vruKey(o))) return false", "", "a rumour heard twice is written twice"],
+  ['dune_villages_rumours.js', "<= VRU.there", "<= 9999", "found without going there"],
+  ['dune_villages_rumours.js', "m.h = m.h.filter(q => q !== o)", "", "thanked again and again"],
+  ['dune_villages_rumours.js', "vilRaise(m, VRU.give)", "", "no thanks"],
+  ['dune_villages_rumours.js', "if (v.dim != dim) return", "", "found in another world"],
+  ['dune_villages_rumours.js', "d >= VRU.close && ", "", "the village speaks of itself"],
+  ['dune_villages_rumours.js', " && d <= VRU.far", "", "a place at the end of the world"],
+  ['dune_villages_rumours.js', "if (vruMem.places[v.k] || ", "if (", "the search starts again"],
+  ['dune_villages_rumours.js', " || vruMem.work.some(w => w.k == v.k)", "", "the search is asked at every look"],
+  ['dune_villages_rumours.js', "if (w) vruMem.places[w.k] = []", "", "a broken world is asked for ever"],
+  ['dune_villages_rumours.js', "if (!v || !vilGuest(p, v)) return", "if (!v) return", "an enemy is spoken to"],
+  ['dune_villages_rumours.js', "if (vruMem.told[k] == day) return", "", "a passer-by never stops"],
+  ['dune_villages_rumours.js', "if (!vruMem.near[k] || ", "if (", "no time to arrive"],
+  ['dune_villages_rumours.js', "!shut && !vilGave(v, id, day)", "!shut", "a need already met"],
+  ['dune_villages_rumours.js', "if (v.past) says", "if (false) says", "no memory"],
+  [R, "v.past = [v.chief ? v.name : vilNaib(v), ", "v.past = [vilNaib(v), ", "the wrong name is remembered"],
+  [R, "if (v.chief) v.past = [v.name, 'left']", "", "nobody remembers a chief who left"],
 ]
 const missed = [], order = tests.slice()
 defects.forEach(([file, from, to, name]) => {
