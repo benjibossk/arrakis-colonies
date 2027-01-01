@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -101,15 +103,24 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
         return levelSeed == seed ? site : NOWHERE;
     }
 
+    /** A town site answers with the middle of its place, whichever way it turned: that is where /locate and the scripts send people. */
+    @Override
+    public BlockPos getLocatePos(ChunkPos chunk) {
+        return around.flatMap(town -> ground).flatMap(ClearOfPlacement.Ground::footprint).map(place -> place.middle(seed, chunk.x, chunk.z))
+                .orElseGet(() -> super.getLocatePos(chunk));
+    }
+
     synchronized void settle(ServerLevel level, StructureSet set) {
         ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
         long levelSeed = state.getLevelSeed();
         if (site != NOWHERE && seed == levelSeed) {
             return;
         }
+        long began = System.nanoTime();
         // the places this one stays clear of must stand first (never let two avoid each other)
         settleAsked(level, ClearOfPlacement.asked(clearOf, apart), new HashSet<>());
         if (around.isPresent() && settleAround(level, state, set, around.get())) {
+            LOG.info("[dune] site found in {} ms", (System.nanoTime() - began) / 1_000_000);
             ClearOfPlacement.forget(state);
             return;
         }
@@ -178,9 +189,10 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
     static Found search(DensityFunction density, long levelSeed, Around town, Predicate<ChunkPos> firm, Predicate<ChunkPos> allowed) {
         Site best = null;
         Site rough = null;
+        Map<Long, Integer> read = new ConcurrentHashMap<>();
         for (int wider = 0; wider <= 400 && (best == null || best.digging() > FAIR); wider += 200) {
             Around ring = wider == 0 ? town : new Around(town.to() + wider - 200, town.to() + wider, town.area());
-            for (Site it : measured(density, levelSeed, ring)) {
+            for (Site it : measured(density, levelSeed, ring, read)) {
                 if (best != null && it.digging() >= best.digging()) {
                     break;
                 }
@@ -198,16 +210,18 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
         return best != null ? new Found(best, true) : rough != null ? new Found(rough, false) : null;
     }
 
-    /** The chunks at the right distance, the least digging first. Columns are read once, every 16 blocks: turned towns share them. */
-    static List<Site> measured(DensityFunction density, long levelSeed, Around town) {
+    /**
+     * The chunks at the right distance, the least digging first. A column of ground is read once, every 16 blocks (turned towns share
+     * them), row by row on all the processor cores: the level is still loading and has nothing else to do.
+     */
+    private static List<Site> measured(DensityFunction density, long levelSeed, Around town, Map<Long, Integer> read) {
         int x1 = town.area().get(0);
         int z1 = town.area().get(1);
         int x2 = town.area().get(2);
         int z2 = town.area().get(3);
         int reach = (town.to() + Math.max(Math.max(-x1, x2), Math.max(-z1, z2))) / 16 + 1;
-        Map<Long, Integer> read = new HashMap<>();
-        List<Site> sites = new ArrayList<>();
-        int last = 64;
+        Map<ChunkPos, long[]> grounds = new HashMap<>();
+        Map<Integer, Set<Integer>> rows = new HashMap<>();
         for (int x = -reach; x <= reach; x++) {
             for (int z = -reach; z <= reach; z++) {
                 Rotation turn = ClearOfPlacement.Footprint.rotation(levelSeed, x, z);
@@ -216,34 +230,42 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
                 if (away < town.from() || away > town.to()) {
                     continue;
                 }
-                int[] heights = new int[((x2 - x1) / 16 + 1) * ((z2 - z1) / 16 + 1)];
+                long[] columns = new long[((x2 - x1) / 16 + 1) * ((z2 - z1) / 16 + 1)];
                 int n = 0;
-                int wet = 0;
                 for (int dx = Math.ceilDiv(x1, 16) * 16; dx <= x2; dx += 16) {
                     for (int dz = Math.ceilDiv(z1, 16) * 16; dz <= z2; dz += 16) {
                         BlockPos at = ClearOfPlacement.Footprint.turned(turn, dx, dz).offset(x * 16, 0, z * 16);
-                        Integer y = read.get(at.asLong());
-                        if (y == null) {
-                            y = ClearOfPlacement.Footprint.surface(density, at.getX(), at.getZ(), last);
-                            read.put(at.asLong(), y);
+                        columns[n++] = at.asLong();
+                        if (!read.containsKey(at.asLong())) {
+                            rows.computeIfAbsent(at.getZ(), k -> new TreeSet<>()).add(at.getX());
                         }
-                        last = y;
-                        heights[n++] = y;
-                        wet += y < SEA ? 1 : 0;
                     }
                 }
-                heights = Arrays.copyOf(heights, n);
-                Arrays.sort(heights);
-                int street = Math.max(heights[n / 2], SEA + 1);
-                double digging = 0;
-                for (int y : heights) {
-                    digging += Math.abs(y - street);
-                }
-                // a town half in the sea would be a pier: each hundredth of water counts for 0.4 block of digging everywhere
-                sites.add(new Site(new ChunkPos(x, z), digging / n + 40.0 * wet / n));
+                grounds.put(new ChunkPos(x, z), Arrays.copyOf(columns, n));
             }
         }
-        sites.sort(Comparator.comparingDouble(Site::digging));
+        rows.entrySet().parallelStream().forEach(row -> {
+            int last = 64;
+            for (int x : row.getValue()) {
+                last = ClearOfPlacement.Footprint.surface(density, x, row.getKey(), last);
+                read.put(BlockPos.asLong(x, 0, row.getKey()), last);
+            }
+        });
+        List<Site> sites = new ArrayList<>();
+        grounds.forEach((chunk, columns) -> {
+            int[] heights = Arrays.stream(columns).mapToInt(read::get).sorted().toArray();
+            int street = Math.max(heights[heights.length / 2], SEA + 1);
+            double digging = 0;
+            int wet = 0;
+            for (int y : heights) {
+                digging += Math.abs(y - street);
+                wet += y < SEA ? 1 : 0;
+            }
+            // a town half in the sea would be a pier: each hundredth of water counts for 0.4 block of digging everywhere
+            sites.add(new Site(chunk, (digging + 40.0 * wet) / heights.length));
+        });
+        // equal grounds: always the same one, whatever the order they were read in
+        sites.sort(Comparator.comparingDouble(Site::digging).thenComparingLong(it -> it.chunk().toLong()));
         return sites;
     }
 
