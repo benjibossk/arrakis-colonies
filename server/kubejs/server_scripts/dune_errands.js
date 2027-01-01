@@ -180,6 +180,7 @@ function errFinish(s, p, st, run, en) {
   if (out.solari > 0) dvGive(s, p, 'dune:solari', out.solari)
   p.tell(TR(out.solari > 0 ? 'dmd.done' : 'dmd.capped', String(out.solari)).color('yellow'))
   if (out.rep > 0) addRep(p, out.rep, 'errand', ERR_HOUSE[run.kind])
+  if (typeof fndErrand == 'function') fndErrand(s, p, run.kind) // dune_found.js
   if (out.gift) {
     p.give(Item.of(ERR_GIFT[run.kind][0], ERR_GIFT[run.kind][1]))
     p.tell(TR('dmd.gift').color('gray'))
@@ -238,6 +239,7 @@ ItemEvents.entityInteracted(e => {
     for (var k = 0; k < runs.length; k++) if (errTouch(s, p, owner, st, runs[k], en)) { e.cancel(); return }
   }
   if (!errKind(en)) return
+  if (typeof fndClue == 'function' && fndClue(s, p, en)) { e.cancel(); return }   // dune_found.js
   const st = errGet(p), req = errOfferOf(s, p, st, en, errFolk(p.level, en, 48))
   if (req) { errAsk(s, p, en, req); e.cancel(); return }
   if (typeof ttlGreet == 'function') ttlGreet(p, en, false)
