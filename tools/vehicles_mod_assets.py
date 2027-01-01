@@ -29,8 +29,7 @@ BASE = {
     'buggy': {'pattern': 'comb', 'ground': (38, 60, 50), 'sign': (202, 198, 172), 'sign2': (150, 146, 104), 'coat': (76, 101, 88), 'gold': (150, 146, 104), 'trim': (98, 84, 66), 'iron': (44, 46, 46), 'plate': (50, 54, 52),
               'pale': (150, 152, 140), 'tire': (34, 34, 35), 'lug': (46, 46, 47), 'metal': (100, 104, 104), 'eye': (206, 74, 40),
               'glass': (196, 208, 206), 'seat': (70, 56, 44), 'cloth': (136, 122, 92)},
-    'groundcar': {'scales': (50, 43, 38), 'oiled': (134, 98, 58), 'gloss': (44, 38, 35), 'ribs': (92, 74, 56), 'joint': (24, 20, 18),
-                  'leather': (112, 84, 62), 'smoke': (30, 27, 27), 'glow': (255, 196, 112)},
+    'groundcar': {'hull': (150, 128, 98), 'accent': (92, 70, 50)},
     'royal_cart': {'hull': (120, 96, 68), 'accent': (190, 152, 78)},
     'suspensor_sled': {'bronze': (72, 55, 44), 'accent': (108, 86, 62), 'seat': (90, 58, 36), 'deck': (68, 60, 54),
                        'blue': (34, 50, 92), 'gold': (188, 154, 78), 'screen': (18, 22, 30), 'glow': (250, 214, 140)},
@@ -142,15 +141,6 @@ def paint_face(rng, mat, face, w, h, pal):
         img[..., :3][chip] = img[..., :3][chip] * 0.55 + np.array((150, 146, 132)) * 0.45
     elif mat == 'lug':
         img[..., :3][edge] *= 1.25
-    elif mat in ('scales', 'gloss', 'ribs'):                    # the dark oiled shell of the groundcar
-        img[..., :3] = color * shade + (img[..., :3] - color * shade) * 0.4
-        if mat == 'scales':
-            img[..., :3][(xx + yy) % 4 == 0] *= 1.3
-            img[..., :3][(xx - yy) % 4 == 0] *= 1.3
-            img[..., :3][yy % 3 == 2] *= 0.85
-        elif mat == 'ribs':
-            line = np.abs(xx - (w - 1) / 2).astype(int) % 3 == 0        # counted from the middle: plates of two widths agree
-            img[..., :3][line] *= 0.8
     elif mat == 'metal':
         img[..., :3][edge] *= 0.75
         img[..., :3][(yy == 1) & ~edge] *= 1.3
@@ -365,7 +355,7 @@ def render(qs, tex, yaw, pitch, size=600, scale=None, bg=(214, 188, 140, 255), p
 def icon(model, name, tex):
     rots = vm.pose(name, name == 'ornithopter', 1.2)
     yaw, pitch = ICON_VIEW.get(name, (140 if name == 'ornithopter' else 125, 28))
-    big = render(quads(model, rots), tex, yaw, pitch, size=256, bg=(0, 0, 0, 0), panes_last=name in ('buggy', 'groundcar'))
+    big = render(quads(model, rots), tex, yaw, pitch, size=256, bg=(0, 0, 0, 0), panes_last=name == 'buggy')
     small = np.array(big.resize((30, 30), Image.LANCZOS))
     out = np.zeros((32, 32, 4), np.uint8)
     out[1:31, 1:31] = small
@@ -379,7 +369,7 @@ def icon(model, name, tex):
 
 
 # A dark body with dark glass reads as a loaf at 32 pixels: its icon alone gets clearer panes and light.
-ICON_TINT = {'groundcar': {'smoke': (132, 160, 168, 255)}, 'suspensor_scarab': {'smoke': (132, 160, 168, 255), 'glow': (255, 206, 122, 255), 'lamp': (255, 232, 170, 255)}}
+ICON_TINT = {'suspensor_scarab': {'smoke': (132, 160, 168, 255), 'glow': (255, 206, 122, 255), 'lamp': (255, 232, 170, 255)}}
 
 
 def icon_texture(model, name, tex):
@@ -397,7 +387,7 @@ def icon_texture(model, name, tex):
 
 
 # Icons seen from another angle than the usual one: (yaw, pitch).
-ICON_VIEW = {'buggy': (48, 24), 'groundcar': (48, 22), 'suspensor_scarab': (32, 18)}
+ICON_VIEW = {'buggy': (48, 24), 'suspensor_scarab': (32, 18)}
 
 
 def icon_for(model, name, pal, size, tex):

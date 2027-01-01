@@ -92,7 +92,7 @@ test('the groundcar: four seats, quick on rock, slow in sand, heard by the worm'
 })
 // The hitbox is square: a long hull runs past it at both ends, like the suspensor sled (2.25) and the scarab (1.77) do.
 test('lengths: close to the box, and through a street of 4 blocks', () => {
-  ;[[car, body, 1.72], [royal, litter, 1.6]].forEach(([k, m, over]) => {
+  ;[[car, body, 1.3], [royal, litter, 1.6]].forEach(([k, m, over]) => {
     assert.ok(length(m) <= k.width * 16 * over, length(m) + ' px for a box of ' + k.width)
     assert.ok(k.width < 4 && width(m) < 4 * 16)
   })
@@ -107,14 +107,14 @@ test('the buggy: the same for its closed cabin; behind, two heads under the gun 
 test('the check of the cabin catches a low roof, a tall seat and a closed front', () => {
   const down = c => c && Object.assign({}, c, { min: [c.min[0], c.min[1] - 4, c.min[2]], max: [c.max[0], c.max[1] - 4, c.max[2]], own: down(c.own) },
     c.own ? { bone: Object.assign({}, c.bone, { pivot: [c.bone.pivot[0], c.bone.pivot[1] - 4, c.bone.pivot[2]] }) } : {})
-  const low = body.map(c => c.min[1] >= 26 ? down(c) : c)
+  const low = body.map(c => c.min[1] >= 31 ? down(c) : c)
   assert.throws(() => cabin(car, low), /head goes through/)
   assert.throws(() => cabin({ seats: car.seats.map(s => [s[0], s[1] + 0.3, s[2]]) }, body), /head/)
-  assert.throws(() => cabin(car, body.concat({ min: [-12, 16, 13], max: [12, 27, 14], mat: 'hull' })), /does not see/)
+  assert.throws(() => cabin(car, body.concat({ min: [-12, 20, 16], max: [12, 31, 17], mat: 'hull' })), /does not see/)
   assert.throws(() => cabin(car, body.map(c => GLASS.includes(c.mat) ? Object.assign({}, c, { mat: 'hull' }) : c)), /does not see/)
 })
 test('the front wheels steer: they hang under a steer bone that the renderer turns', () => {
-  ;['sandbike', 'buggy', 'groundcar'].forEach(name => {
+  ;['sandbike', 'buggy'].forEach(name => {
     const bones = json(path.join(mod, 'resources/assets/dune_vehicles/vehicle_models', name + '.json')).bones
     ;['right', 'left'].forEach(side => {
       assert.ok(bones.some(b => b.name == 'steer_' + side), name + ': no steer_' + side)

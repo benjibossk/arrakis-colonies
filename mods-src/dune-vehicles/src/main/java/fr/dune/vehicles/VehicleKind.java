@@ -12,9 +12,9 @@ public enum VehicleKind {
     ORNITHOPTER("ornithopter", 2.2F, 1.4F, 30F, 1.00F, 0.12F, 3.5F, 0F, 0,
             new Vec3(0, 0.68, 0.38), new Vec3(0, 0.68, -0.44)),
     /** Closed four-seater: quick on rock and road, slow in the sand. */
-    GROUNDCAR("groundcar", 3.0F, 2.0F, 45F, 0.25F, 0.55F, 4.0F, 7F, 4,
-            new Vec3(-0.28, 0.41, 0.1875), new Vec3(0.28, 0.41, 0.1875),
-            new Vec3(-0.28, 0.41, -0.75), new Vec3(0.28, 0.41, -0.75)),
+    GROUNDCAR("groundcar", 2.5F, 2.15F, 45F, 0.25F, 0.55F, 4.0F, 5F, 4,
+            new Vec3(-0.34, 0.56, 0.25), new Vec3(0.34, 0.56, 0.25),
+            new Vec3(-0.34, 0.56, -0.62), new Vec3(0.34, 0.56, -0.62)),
     /** Open troop sled held just over the ground: a pilot and six soldiers, all standing on a deck 1.25 up. */
     SUSPENSOR_SLED("suspensor_sled", 2.4F, 1.9F, 50F, SledRules.SPEED, SledRules.SPEED, 3.0F, 0F, 2,
             new Vec3(0, 1.25, 1.375),

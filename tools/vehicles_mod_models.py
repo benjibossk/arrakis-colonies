@@ -25,11 +25,11 @@ def cube(b, r0, r1, u0, u1, f0, f1, mat):
     b['cubes'].append({'min': [r0, u0, f0], 'size': [r1 - r0, u1 - u0, f1 - f0], 'mat': mat})
 
 
-def wheel(m, name, parent, r, u, f, width, radius, hub='metal'):
+def wheel(m, name, parent, r, u, f, width, radius, hub='metal', cut=None):
     """Rounded voxel wheel spinning around its own axle."""
     w = m.bone(name, (r, u, f), parent=parent)
     h = width / 2
-    cut = min(4, round(radius * 0.58))      # the corners of an octagon
+    cut = cut or min(4, round(radius * 0.58))      # the corners of an octagon
     # three slices give a stepped, round-looking tyre
     cube(w, r - h, r + h, u - radius, u + radius, f - radius + cut, f + radius - cut, 'tire')
     cube(w, r - h + 0.2, r + h - 0.2, u - radius + cut / 2, u + radius - cut / 2, f - radius + cut / 2, f + radius - cut / 2, 'tire')
@@ -428,126 +428,45 @@ def pair(b, r, u, f, mat):
     cube(b, -r[1], -r[0], u[0], u[1], f[0], f[1], mat)
 
 
-CAR_STEPS = ((0, 9), (3.5, 4), (8, 0))      # blunt round ends: how much narrower, how far back from the tip
-
-
-def ground_hull(lift=0, wheels=True):
-    """The suspensor cars of Prophecy in square steps: scaled skirt, bronze lip, one band of smoked glass, ribbed shell.
-    Every face is square to the axes. Cushions at u 6.5: see VehicleKind.GROUNDCAR."""
+def groundcar():
+    """Closed six wheel car, four seats, as published in 1.4.0. Seat cushions end at u 9: see VehicleKind.GROUNDCAR."""
     m = Model()
     body = m.bone('body')
 
     def box(r, u, f, mat):
-        cube(body, r[0], r[1], u[0] + lift, u[1] + lift, f[0], f[1], mat)
+        cube(body, r[0], r[1], u[0], u[1], f[0], f[1], mat)
 
-    def both(r, u, f, mat):
-        pair(body, r, (u[0] + lift, u[1] + lift), f, mat)
-
-    def end(u, width, tip, inner, mat):
-        """One solid end, from `inner` to `tip`, in three steps."""
-        way, last = (1 if tip > 0 else -1), inner
-        for narrow, back in CAR_STEPS:
-            f = tip - way * back
-            if way * (f - last) >= 1:
-                box((narrow - width, width - narrow), u, sorted((last, f)), mat)
-                last = f
-
-    def glasshouse(u, width, tip, inner, mat, post):
-        """The same three steps at the front, but hollow: upright panes with a post on every corner."""
-        last = inner
-        for i, (narrow, back) in enumerate(CAR_STEPS):
-            w, f = width - narrow, tip - back
-            both((w - 1, w), u, (last, f - 1.2), mat)
-            both((w - 1.2, w + 0.2), u, (f - 1.2, f + 0.2), post)
-            if i < 2:
-                both((width - CAR_STEPS[i + 1][0] - 1, w - 1.2), u, (f - 1, f), mat)
-            else:
-                both((0.6, w - 1.2), u, (f - 1, f), mat)
-                box((-0.6, 0.6), u, (f - 1.2, f + 0.2), post)
-            last = f - 1 if i == 2 else f + 0.2
-
-    # skirt: dark scales, two steps, square arches for the wheels
-    arches = ((-30.5, -15.5), (12.5, 27.5)) if wheels else ()
-    spans = ((-15.5, 12.5),) if wheels else ((-30.5, 27.5),)
-    for f in spans:
-        both((14, 17), (7, 12.5), f, 'scales')
-        both((13, 16), (3, 7), f, 'scales')
-    for u, w, tip in (((3, 7), 16, 37), ((7, 12.5), 17, 38)):
-        end(u, w, tip, 27.5, 'scales')
-        end(u, w, -tip - 1, -30.5, 'scales')
-    for f in arches:
-        box((-8.4, 8.4), (3.4, 12.4), f if f[0] > 0 else (f[0], -21.6), 'joint')
-    if wheels:                                                          # the cabin side of the arches
-        both((8.4, 12.9), (3.1, 12.5), (-15.4, -14.5), 'joint')
-        both((8.4, 12.9), (3.1, 12.5), (11.5, 12.4), 'joint')
-        both((8.3, 9.6), (4.8, 12.5), (-21.6, -15.5), 'joint')
-    # bronze lip, all the way round
-    both((15, 17.8), (12.5, 14), (-31, 27), 'oiled')
-    end((12.5, 14), 17.8, 38.8, 30, 'oiled')
-    end((12.5, 14), 17.8, -39.8, -31, 'oiled')
-    box((-5, 5), (10, 11.4), (37.6, 38.6), 'glow')
-    box((-5, 5), (10, 11.4), (-39.6, -38.6), 'glow')
-    box((-15, 15), (12.5, 13.8), (14, 27), 'joint')
-    box((-17.8, 17.8), (12.5, 14), (27, 30), 'oiled')
-    box((-15, 15), (12.5, 13.8), (-31, -21.6), 'joint')
-    # tail, window band, then the shell above it
-    end((14, 21), 17, -39, -21.6, 'gloss')
-    end((21, 27), 14.4, -35, -21.6, 'ribs')
-    both((15.8, 17), (14, 15.2), (-21.6, 14), 'gloss')
-    both((15.8, 16.8), (15.2, 20), (-18, 14), 'smoke')
-    both((15.8, 17), (15.2, 20), (-21.6, -18), 'gloss')
-    both((15.6, 17.2), (15.2, 20), (-4.6, -3.2), 'oiled')
-    both((13, 17.2), (20, 21), (-21.6, 23), 'oiled')
-    both((13.6, 17.2), (20, 21), (23, 28.2), 'oiled')
-    both((13, 14.4), (21, 27), (-21.6, 12), 'ribs')
-    glasshouse((14, 20), 16.9, 37, 14, 'smoke', 'oiled')
-    both((9.5, 13.6), (20, 21), (23, 33.3), 'oiled')                  # the one step between the two rows of glass
-    box((-9.5, 9.5), (20, 21), (28, 37.3), 'oiled')
-    glasshouse((21, 27), 14.2, 33, 12, 'smoke', 'oiled')
-    both((16.6, 17.5), (3, 12.5), (-9, -7.8), 'oiled')                  # door
-    both((16.6, 17.5), (3, 12.5), (7.8, 9), 'oiled')
-    both((16.6, 17.8), (10.4, 11.4), (3.6, 6.8), 'oiled')
-    # roof in two steps, with the spine and the seams of the petals
-    box((-14.5, 14.5), (27, 28.4), (-24, 12), 'ribs')
-    end((27, 28.4), 14.5, 33.4, 12, 'ribs')
-    end((27, 28.4), 14.5, -35, -24, 'ribs')
-    box((-11, 11), (28.4, 29.6), (-28, 24), 'ribs')
-    box((-7, 7), (28.4, 29.6), (24, 28), 'ribs')
-    box((-7, 7), (28.4, 29.6), (-31.6, -28), 'ribs')
-    box((-1, 1), (28.4, 30.6), (-33, 30), 'oiled')
-    for f in (-20, -6, 8):
-        both((1, 11.6), (28.4, 30.2), (f - 0.7, f + 0.7), 'oiled')
-    # cabin
-    box((-12.9, 12.9), (3.1, 4.8), (-14.5, 11.5), 'joint')
-    box((-8.4, 8.4), (3.4, 4.8), (-21.6, -14.5), 'joint')
-    for f in (3, -12):
-        pair(body, (1, 8.2), (4.8 + lift, 6.5 + lift), (f - 3, f + 4.4), 'leather')
-        pair(body, (1, 8.2), (6.5 + lift, 17.5 + lift), (f - 4.6, f - 2.6), 'leather')
-    box((-7.4, -1.6), (14.4, 15.4), (12.4, 13.4), 'joint')
-    box((-5, -4), (11, 14.6), (13, 16.4), 'oiled')
-    if wheels:
-        for f, r, name in ((-23, 13.6, 'rear'), (20, 13, 'front')):
-            for side, lr in ((1, 'right'), (-1, 'left')):
-                up = None
-                if name == 'front':
-                    up = 'steer_' + lr
-                    m.bone(up, (side * r, 6, f))
-                wheel(m, 'wheel_%s_%s' % (name, lr), up, side * r, 6, f, 5, 6, 'oiled')
-    else:
-        for f, r, w in ((-22, 9, 8), (0, 10, 8), (21, 9, 7)):           # suspensor plates, lit from inside
-            box((-r, r), (1.4, 3), (f - w, f + w), 'joint')
-            box((1.5 - r, r - 1.5), (0.4, 1.4), (f - w + 1.5, f + w - 1.5), 'glow')
+    box((-11, 11), (5, 7), (-22, 17), 'dark')                       # floor pan
+    pair(body, (12, 14), (10, 19), (-21, 14), 'hull')               # flanks, above the wheels
+    pair(body, (14, 15), (10, 12), (-21, 14), 'accent')
+    pair(body, (12, 15), (19, 21), (-21, 14), 'accent')             # belt line
+    box((-12, 12), (9, 21), (14, 17), 'hull')                       # front wall
+    box((-11, 11), (8, 20), (17, 21), 'hull')                       # stepped prow
+    box((-8, 8), (9, 18), (21, 24), 'hull')
+    box((-5, 5), (9, 15), (24, 27), 'hull')
+    box((-6, 6), (18, 19), (21, 22), 'accent')
+    pair(body, (8, 11), (13, 16), (21, 22), 'lamp')
+    box((-12, 12), (7, 20), (-22, -19), 'hull')                     # tail and small trunk
+    box((-9, 9), (20, 22), (-22, -19), 'accent')
+    pair(body, (7, 10), (12, 15), (-23, -22), 'lamp')
+    box((-7, 7), (9, 17), (-23, -22), 'engine')
+    for f in (3, -11):                                              # two rows of two seats
+        pair(body, (2, 9), (7, 9), (f - 1, f + 5), 'seat')
+        pair(body, (2, 9), (9, 20), (f - 3, f - 1), 'seat')
+    box((-8, -3), (18, 19), (10, 11), 'dark')                       # steering wheel
+    box((-6, -5), (13, 18), (11, 12), 'metal')
+    box((-10, 10), (21, 31), (15, 16), 'glass')                     # windscreen
+    pair(body, (12, 13), (21, 31), (-18, 12), 'glass')              # side windows
+    box((-10, 10), (22, 30), (-21, -20), 'glass')                   # rear window
+    pair(body, (10, 13), (19, 31), (14, 17), 'accent')              # pillars
+    pair(body, (12, 14), (21, 31), (-4, -2), 'accent')
+    pair(body, (10, 13), (19, 31), (-22, -18), 'accent')
+    box((-13, 13), (31, 33), (-22, 17), 'hull')                     # roof
+    box((-9, 9), (33, 34), (-18, 12), 'accent')
+    for f, name in ((-15, 'rear'), (1, 'mid'), (15, 'front')):
+        wheel(m, 'wheel_%s_left' % name, None, -13, 5, f, 4, 5, cut=4)
+        wheel(m, 'wheel_%s_right' % name, None, 13, 5, f, 4, 5, cut=4)
     return m
-
-
-def groundcar():
-    """Arrakis: no suspensor in the open desert, so four wheels, almost hidden under the skirt."""
-    return ground_hull()
-
-
-def groundcar_suspensor():
-    """Every other world: the same hull held 3 pixels up, no wheel. Drawn only, not in the game yet (see DRAFTS)."""
-    return ground_hull(3.4, False)
 
 
 CART_SCALE = 1.4
@@ -747,7 +666,5 @@ def settle(build):
 
 
 MODELS = {'sandbike': settle(sandbike), 'buggy': settle(buggy), 'ornithopter': ornithopter,
-          'groundcar': settle(groundcar), 'royal_cart': settle(royal_cart),
+          'groundcar': groundcar, 'royal_cart': settle(royal_cart),
           'suspensor_sled': suspensor_sled, 'suspensor_scarab': settle(suspensor_scarab)}
-# Drawn and reviewed, but neither exported nor in the game yet.
-DRAFTS = {'groundcar_suspensor': settle(groundcar_suspensor)}
