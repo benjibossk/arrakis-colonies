@@ -664,7 +664,8 @@ function townLook(s, h, all, near) {
   else townRank(s, st)
   if (level.getEntities().find(en => en.tags.contains(VIL_HOUSES[h].npc) == true && Math.hypot(en.x - v.x, en.z - v.z) < 16)) {   // the people of these chunks are there
     delete vilMissed[law.k]
-    townGuest(s, h, t, level, day, near)
+    if (vilRaided(v, vrdTime(s))) level.getEntities().forEach(en => { if (en.tags.contains('vil_guest') == true && Math.hypot(en.x - v.x, en.z - v.z) < 48) en.discard() })   // no trade after a raid lost
+    else townGuest(s, h, t, level, day, near)
   }
   else if ((vilMissed[law.k] = (vilMissed[law.k] || 0) + 1) >= 2) {
     delete vilMissed[law.k]

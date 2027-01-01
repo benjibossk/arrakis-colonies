@@ -41,7 +41,7 @@ function boot(change) {
     }
     return t
   }
-  const on = { touch: [], tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [], loaded: [] }
+  const on = { touch: [], tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [], loaded: [], spawned: {} }
   const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0, cols: {}, ground: () => 64, sea: () => 0, looks: 0, notes: [], info: [], made: {}, far: [], lived: () => false }
   const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0), putInt: (k, v) => { d[k] = v }, getBoolean: k => !!d[k], putBoolean: (k, v) => { d[k] = v ? 1 : '' } } }
   const tags = list => { const set = new Set(list); return { contains: t => set.has(t) } }
@@ -49,8 +49,8 @@ function boot(change) {
     const en = Object.assign({ uuid: 'e' + (w.next++), x: 0, y: 64, z: 0, hp: 20, max: 20, level: null, tags: tags([]), persistentData: store(),
       isAlive() { return this.hp > 0 && !this.gone }, isPlayer: () => false, setHealth(n) { this.hp = n }, getTags() { return this.tags }, getHealth() { return this.hp }, getMaxHealth() { return this.max },
       distanceToSqr(o) { return (this.x - o.x) ** 2 + (this.y - o.y) ** 2 + (this.z - o.z) ** 2 }, onGround: () => true,
-      teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z }, setTarget() {}, discard() { this.gone = true; w.entities = w.entities.filter(e => e !== this) } }, over)
-    en.potionEffects = { add() {} }
+      isCreative: () => false, isSpectator: () => false, marks: new Set(), addTag(k) { this.marks.add(k) }, removeTag(k) { this.marks.delete(k) }, teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z }, setTarget() {}, discard() { this.gone = true; w.entities = w.entities.filter(e => e !== this) } }, over)
+    en.potionEffects = { add(k) { en.lit = k } }
     return en
   }
   // a world and who stands in it. built: { tag, x, z, r }, the structures the scripts look for by their tag
@@ -59,7 +59,7 @@ function boot(change) {
     const l = { dimension: dim, getChunk() {}, getChunkSource: () => ({ getGeneratorState: () => ({ possibleStructureSets: () => ['dune:works', 'minecraft:mineshafts'].map(k => ({ getRegisteredName: () => k })), hasStructureChunkInRange: (o, x, z, far) => { assert(far >= 4); return o.getRegisteredName() != 'dune:works' || !!(w.works && w.works(x, z)) } }), addRegionTicket: (kind, at) => { const k = at.x + ',' + at.z; if (!(k in w.made)) w.made[k] = 2 }, getChunkNow: (x, z) => { const k = x + ',' + z; return !(k in w.made) || w.never || --w.made[k] > 0 ? null : { getAllReferences: () => ({ isEmpty: () => true, forEach() {} }) } }, randomState: () => 'seed',
       // the noise: a sea everywhere, unless a test says otherwise
       getGenerator: () => ({ getSeaLevel: () => 63, getBaseHeight: (x, z, kind) => { w.looks++; const top = w.noise ? w.noise(x, z) : 64; return kind == 'floor' && !w.noise ? top - 9 : top } }) }), registryAccess: () => null, hutAt: {}, setBlockAndUpdate(pos, b) { this.hutAt[[pos.x, pos.y, pos.z]] = { pos, setRotationMirror() {}, setPackName(n) { this.pack = n }, setBlueprintPath(f) { this.file = f } } }, getBlockEntity(pos) { return this.hutAt[[pos.x, pos.y, pos.z]] },
-      getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 64 } }),
+      getHeight: (kind, x, z) => w.ground(x, z) - (kind == 'ocean_floor' ? w.sea(x, z) : 0), getEntities: here, getAllEntities: here, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < (w.cliff || 64) } }),
       structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (at, tag) => {
         const b = w.built.find(o => 'dune:' + o.tag == tag && Math.abs(o.x - at.x) <= o.r && Math.abs(o.z - at.z) <= o.r)
         if (!b) return null
@@ -72,7 +72,7 @@ function boot(change) {
   const level = land(OPS), lands = { [OPS]: level }
   const world = dim => { if (!lands[dim]) { lands[dim] = land(dim); lands[dim].server = s } return lands[dim] }
   const s = { persistentData: store(), players: w.players, tickCount: 0, getTickCount() { return this.tickCount }, overworld: () => ({ time: w.time }), getLevel: dim => world(dim), getAllLevels: () => Object.values(lands),
-    tell: m => w.ran.push('all ' + m), scheduleInTicks: (n, f) => w.later.push(f),
+    tell: m => w.ran.push('all ' + m), scheduleInTicks: (n, f) => w.later.push(f), getWorldData: () => ({ getDifficulty: () => ({ getId: () => w.hard || 0 }) }),
     runCommandSilent: cmd => {
       w.ran.push(cmd)
       const gone = /run minecolonies colony delete (\d+) /.exec(cmd)
@@ -81,6 +81,13 @@ function boot(change) {
       if (m) w.entities.push(Object.assign(entity({ type: m[1], x: +m[2], y: +m[3], z: +m[4], hp: +m[6], max: +m[6], tags: tags(m[5].replace(/"/g, '').split(',')) }), { level: world((/^execute in (\S+) /.exec(cmd) || [])[1] || OPS) }))
       m = /^execute in (\S+) run summon (\S+) (\S+) (\S+) (\S+) \{.*Tags:\[("vil_guest"[^\]]*)\]/.exec(cmd)
       if (m) w.entities.push(entity({ type: m[2], x: +m[3], y: +m[4], z: +m[5], tags: tags(m[6].replace(/"/g, '').split(',')), level: world(m[1]) }))
+      m = /^execute in (\S+) run summon (dune_creatures:\S+) (\S+) (\S+) (\S+) \{Tags:\[("vrd"[^\]]*)\],DuneSide:"(\w+)".*DuneOrder:"(\w+)",DunePost:\[I;(\S+?)\]/.exec(cmd)
+      if (m) {
+        const en = entity({ type: m[2], x: +m[3], y: +m[4], z: +m[5], tags: tags(m[6].replace(/"/g, '').split(',')), side: m[7], order: m[8], post: m[9], level: world(m[1]) })
+        let shut = false
+        ;(on.spawned[m[2]] || assert.fail('nobody looks at ' + m[2])).forEach(f => f({ entity: en, cancel() { shut = true } }))
+        if (!shut) w.entities.push(en)
+      }
       m = /^execute in (\S+) run easy_npc preset import data dune_peuples:(\S+) (\S+) (\S+) (\S+)$/.exec(cmd)
       if (m) {
         const preset = fs.readFileSync(path.join(DIR, '../data/dune_peuples', m[2]), 'utf8'), tag = /"(dune_npc_[a-z_]+)"/.exec(preset)
@@ -134,12 +141,13 @@ function boot(change) {
   }
   const ctx = vm.createContext({
     Java: { loadClass: n => mc[n] || assert.fail('no class ' + n) }, BlockPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, duneHabiller: (c, h) => { c.dressed = h },
-    DEEP_TICKET: 'deep', $DeepChunk: function (x, z) { this.x = x; this.z = z }, $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z, own) => { w.scenery = own; return !w.lived(x, z) }, playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key, name) => { w.where = at; w.named = name; return new Comp('dune.' + key, ['1', '2']) },
+    DEEP_TICKET: 'deep', $DeepChunk: function (x, z) { this.x = x; this.z = z }, $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z, own) => { w.scenery = own; return !w.lived(x, z) }, playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key, name) => { w.where = at; w.named = name; return new Comp('dune.' + (key || 'op.where'), ['1', '2']) },
     console: { log() {}, info: m => w.info.push(m), warn: m => { throw Error(m) }, error: m => { throw Error(m) } },
     Text: { translate: (k, a) => new Comp(k, a), of: t => new Comp(null, null, String(t)) },
     Item: { of: (id, n) => ({ id, count: n || 1, getDescriptionId: () => 'item.' + id.replace(':', '.') }) },
     ServerEvents: { tick: f => on.tick.push(f), commandRegistry: f => on.commands.push(f), loaded: f => on.loaded.push(f) },
-    EntityEvents: { death: (f, g) => (g ? on.fall.push(g) : on.death.push(f)), beforeHurt: f => on.hurt.push(f) },
+    EntityEvents: { spawned: (type, f) => { (on.spawned[type] = on.spawned[type] || []).push(f) },
+      death: (f, g) => (!g ? on.death.push(f) : f.startsWith('dune_creatures:') ? on.death.push(e => { if (e.entity.type == f) g(e) }) : on.fall.push(g)), beforeHurt: f => on.hurt.push(f) },
     // a Create parcel: { address, box: [[id, n]] }
     ClPackage: { isPackage: i => !!i.box, getAddress: i => i.address, getContents: i => ({ getSlots: () => 9, getStackInSlot: n => (i.box[n] ? { id: i.box[n][0], isEmpty: () => false, getCount: () => i.box[n][1] } : { isEmpty: () => true }) }) },
     ItemEvents: { entityInteracted: f => on.touch.push(f) },
@@ -149,6 +157,9 @@ function boot(change) {
     BOUCLIER: { isOn: p => !!p.shield }, boutOf: () => null, shieldIsShot: () => false, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
     musicTell() {}, musicMoment() {}, npcVoice() {}, templeTold() {}, agonyOffer() {}, sroomTalk() {}, actStray: () => false, champStray: () => false,
     joueurs: () => w.players.slice(), getFaction: p => p.house, getRep: p => p.rep, addRep: (p, n, why, f) => { p.rep += n; p.why = why; p.repTo = f },
+    landsBusy: () => !!w.war, cmpRaidLive: () => !!w.war, cmpSiegeLive: () => !!w.siege, opsCmd: (sv, dim, cmd) => sv.runCommandSilent(`execute in ${dim} run ${cmd}`),
+    opsLoaded: () => !w.unloaded, opsHigh: (sv, at, x, z) => w.ground(x, z), opsBlockId: () => w.top || 'minecraft:sand', opsRoom: (sv, dim, n) => Math.min(n, w.room || 99),
+    opsSoldiers: (sv, dim, tag) => w.entities.filter(e => e.level === world(dim) && e.tags.contains(tag) && e.isAlive()),
     TRIAL_REP: 15, SIETCH_ROOMS: { workshop: 9999 }, isStillsuit: (p, slot) => p.suit == slot,
     planTeam: p => p.team.map(q => q.uuid), eraLoad: () => ({ era: w.era }),
     mprPlaceAt: (l, x, y, z) => w.places.find(q => Math.hypot(q.x - x, q.z - z) < q.r) || null,
@@ -162,9 +173,9 @@ function boot(change) {
     .concat([cut('dune_storyplaces.js', 'stpAt')])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => runIn(t, ctx, ''))
   // in the order KubeJS reads them
-  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js'].forEach(f => runIn(src(f), ctx, f))
+  ;['dune_villages_engine.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js', 'dune_villages_raids.js'].forEach(f => runIn(src(f), ctx, f))
   const x = vm.runInContext(`({ VIL, VIL_LOOK, vilRead, vilAdd, vilGet, vilNear, vilSietch, vilSeat, vilRing, vilNaib, vilGive, vilKill, vilRefuse, vilWin, vilShare, vilLeave, vilMan, vilNeed, vilRumour, vilTier, vilTeam,
-    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, TOWN_GUESTS, townSite, townGrows, townChief, townGround, townLoad, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
+    vilRules, vilWait, vilTell, vilTold, vilLoad, vilFace, vilNpc, vilFights, naibTalk, duels, duelStart, VIL_HOUSES, vilHouse, vilSize, vilCase, vilOpen, vilThief, vilHear, vilLedger, vilSave, TOWN, TSK, tskSpot, VIL_TOWNS, TOWN_STOCK, TOWN_GUESTS, townSite, townGrows, townChief, townGround, townLoad, VRD, VRD_SIDES, VRD_TROOPS, vrdMem, vrdFoe, vrdCount, vrdDue, vilRaided, peoples: Object.keys(VCO_PEOPLES) })`, ctx)
   // the commands, by their words
   const tree = {}
   const node = name => ({ name, kids: [], executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this }, requires(f) { this.need = f; return this } })
@@ -217,7 +228,7 @@ function boot(change) {
   const quiet = () => { const said = []; ctx.console.warn = ctx.console.error = m => said.push(m); return said }
   const edit = f => { const st = x.vilLoad(s); f(st); x.vilSave(s, st) }
   return Object.assign(x, { w, s, on, quiet, edit, touch, put, world, run, player, naib, tick, slay, fell, foe, entity, heard, drain,
-    open: () => s.persistentData.putString('vil_on', '1'), list: () => x.vilLoad(s).list,
+    tagset: tags, open: () => s.persistentData.putString('vil_on', '1'), list: () => x.vilLoad(s).list,
     button: (p, key) => p.shown.some(o => o.translate == 'dune.' + key),
     join: p => { w.players.push(p); p.said.length = 0; on.login.forEach(f => f({ server: s, player: p })); drain() },
     quit: p => { on.out.forEach(f => f({ server: s, player: p })); w.players.splice(w.players.indexOf(p), 1); drain() },
@@ -791,6 +802,9 @@ test('a trader from another world, one day long', b => {
   // tomorrow: another one, from elsewhere
   t.w.time += 24000; t.tick(200); assert.strictEqual(tag('vil_guest').length, 3); assert.strictEqual(tag('vil_guest_' + day()).length, 3); assert(!other.gone, 'a villager of somebody else is taken away')
   assert.strictEqual(sells().length, 2); assert(!sells()[1].includes('dune.vil.guest.' + from + '"'), 'the same trader twice'); assert.strictEqual(told(t.p), 2)
+  // a raid lost: no trade for a day
+  const was = other.gone; t.edit(st => { st.list[0].rl = t.w.time }); t.tick(200); assert.strictEqual(tag('vil_guest').length, 0, 'trade after a raid lost'); assert.strictEqual(other.gone, was)
+  t.tick(2000); assert.strictEqual(sells().length, 2); t.w.time += 24000; t.tick(200); assert.strictEqual(tag('vil_guest').length, 3, 'never trade again')
 })
 test('the town lives when somebody is there, and only then', b => {
   const t = town(b), col = t.found(), tools = () => col.huts.find(h => h.getSchematicName() == 'lumberjack').box
@@ -1044,8 +1058,93 @@ test('a village of the Sisterhood', b => {
   })
 })
 // ---------- texts ----------
+// ---------- raids ----------
+const RAID_AT = { fremen: OPS, atreides: 'dune:caladan', harkonnen: 'dune:giedi_prime', corrino: 'dune:kaitain', salusa: 'dune:salusa_secundus', smugglers: OPS, bene_gesserit: 'dune:wallach_ix' }
+function raid(b, house, over) {
+  const t = boot(b), dim = RAID_AT[house]; t.open(); t.w.hard = 2; t.VIL.raid = 1
+  const p = t.player('Ann', Object.assign({ level: t.world(dim), house, z: -7, suit: 'head' }, over)), st = t.vilRead('')
+  const v = t.vilAdd(st, house == 'fremen' ? 'fremen_village:0,0' : 'colony_' + house + '_2:0,0', dim, 0, 64, 0)
+  t.vilMan(v, p.uuid).p = 20; t.s.persistentData.putString('dune_villages', JSON.stringify(st))
+  t.put('easy_npc:humanoid', [t.VIL_HOUSES[house].npc], 1, -9, dim)
+  const of = role => t.w.entities.filter(e => e.tags.contains('vrd_' + role) && e.isAlive())
+  return Object.assign(t, { p, v: () => t.list()[0], foes: () => of('foe'), mates: () => of('mate'), sec: n => t.tick(20 * n), kill: n => of('foe').slice(0, n || 99).forEach(e => t.slay(e, p)),
+    come: () => { t.tick(700); assert(t.vrdMem.run, 'no raid'); t.sec(25); assert(t.foes().length, 'nobody attacks') } })
+}
+test('a raid comes, in every people', b => {
+  Object.keys(RAID_AT).forEach(h => {
+    const t = raid(b, h), { p } = t
+    t.tick(360); assert(!t.vrdMem.run, 'no time to arrive')
+    t.tick(340); assert(t.vrdMem.run, h); assert(t.heard(p, 'vil.raid.warn')); assert(t.heard(p, 'vil.raid.hold')); assert(t.heard(p, 'op.where')); assert(!t.foes().length, 'no alarm')
+    assert.strictEqual(t.v().rd, 1); assert(t.w.ran.some(c => c.includes('block.bell.use')))
+    t.sec(25)
+    assert.strictEqual(t.foes().length, 3 + t.vilSize(t.v()), h); assert.strictEqual(t.mates().length, h == 'bene_gesserit' ? 0 : 2, h)
+    t.foes().forEach(e => { assert.strictEqual(e.side, 'theirs'); assert.strictEqual(e.order, 'attack'); assert.strictEqual(e.post, '0,64,0'); assert(Math.hypot(e.x, e.z) > 20, 'on the players') })
+    t.mates().forEach(e => { assert.strictEqual(e.side, 'ours'); assert.strictEqual(e.order, 'hold') })
+    assert(p.marks.has('dune_front_fighter'), 'nobody aims at the players'); assert(p.status)
+    const run = t.vrdMem.run; assert(run.foe != h, 'their own House')
+  })
+})
+test('a raid won', b => {
+  const t = raid(b, 'atreides'), { p } = t; t.come(); const before = t.v().folk[p.uuid].p
+  t.kill(1); t.sec(2); assert(t.vrdMem.run, 'over too early'); t.kill(); t.sec(2)
+  assert(!t.vrdMem.run); assert(t.heard(p, 'vil.raid.won')); assert(t.v().folk[p.uuid].p >= before + 8); assert.strictEqual(p.got['dune:solari'], 10)
+  assert(!p.marks.has('dune_front_fighter')); assert(!t.mates().length, 'the guards stay'); assert(t.w.notes.includes('raid|won|atreides'))
+  t.run(p, 'dune_village'); assert(t.heard(p, 'vil.raid.word')); assert(!t.heard(p, 'vil.raid.shut')); assert(t.button(p, 'vil.give_button'))
+  t.tick(2000); assert(!t.vrdMem.run, 'two raids in a day')
+  t.w.time += 11 * 24000; t.run(p, 'dune_village'); assert(!t.heard(p, 'vil.raid.word'), 'they speak of it for ever')
+  t.tick(900); assert(t.vrdMem.run, 'never again')
+})
+test('a raid lost closes the trade for a day', b => {
+  const t = raid(b, 'atreides'), { p } = t; t.come(); t.foes().forEach(e => { e.x = 3; e.z = 3 })
+  t.sec(116); assert(t.foes().every(e => e.lit == 'minecraft:glowing'), 'the last ones hide'); t.sec(130)
+  assert(!t.vrdMem.run); assert(t.heard(p, 'vil.raid.lost')); assert(!t.foes().length, 'they stay'); assert(!p.got['dune:solari']); assert(t.w.notes.includes('raid|lost|atreides'))
+  const need = t.vilNeed(t.v(), 1); p.bag[need[0]] = 99; t.edit(st => { st.list[0].chief = p.uuid; st.list[0].name = 'Ann' })
+  t.run(p, 'dune_village'); assert(t.heard(p, 'vil.raid.shut')); assert(!t.button(p, 'vil.give_button')); assert(!t.button(p, 'vil.share_button'))
+  t.run(p, 'dune_village give'); assert(t.heard(p, 'vil.raid.shut')); assert.strictEqual(p.bag[need[0]], 99)
+  t.run(p, 'dune_village share'); assert(t.heard(p, 'vil.raid.shut'))
+  t.w.time += 24000; t.run(p, 'dune_village'); assert(!t.heard(p, 'vil.raid.shut')); assert(t.button(p, 'vil.give_button')); assert(t.button(p, 'vil.share_button'))
+  // the clock runs out and they never came near: held
+  const u = raid(b, 'atreides'); u.come(); u.sec(250); assert(!u.vrdMem.run); assert(u.heard(u.p, 'vil.raid.won'))
+})
+test('who leaves, falls or stops', b => {
+  let t = raid(b, 'atreides'); t.come(); t.p.x = 500; t.sec(20); assert(t.vrdMem.run); t.sec(15); assert(!t.vrdMem.run); assert(t.v().rl !== undefined, 'left, not lost')
+  t = raid(b, 'atreides'); t.come(); t.p.hp = 0; t.sec(10); t.p.hp = 20; t.sec(25); assert(t.vrdMem.run, 'one death ends it')
+  t = raid(b, 'atreides'); t.come(); t.quit(t.p); t.sec(2); assert(!t.vrdMem.run); assert(t.v().rl === undefined, 'a server without players loses'); assert(!t.foes().length)
+  t = raid(b, 'atreides'); t.tick(700); t.p.x = 500; t.sec(40); assert(!t.vrdMem.run); assert(t.v().rl === undefined, 'lost before it began')
+  t = raid(b, 'atreides'); t.come(); t.w.entities = t.w.entities.filter(e => !e.tags.contains('vrd_foe')); t.w.unloaded = true; t.sec(10); assert(t.vrdMem.run, 'far is not dead'); t.w.unloaded = false; t.sec(7); assert(!t.vrdMem.run, 'a raid without enemies')
+  // a soldier of a raid which is over comes back with its chunk
+  t = raid(b, 'atreides'); let shut = false; t.on.spawned['dune_creatures:brigand'].forEach(f => f({ entity: t.entity({ tags: t.tagset(['vrd']) , getTags() { return this.tags } }), cancel() { shut = true } })); assert(shut, 'a lost soldier')
+})
+test('no raid', b => {
+  const never = (why, f, over) => { const t = raid(b, 'atreides', over); f(t); t.tick(1300); assert(!t.vrdMem.run, why) }
+  never('peaceful', t => { t.w.hard = 0 }); never('closed', t => t.run(t.p, 'dune_villages off', true)); never('rule 0', t => { t.VIL.raid = 0 }); never('war', t => { t.w.war = true }); never('siege', t => { t.w.siege = true })
+  never('creative', () => {}, { isCreative: () => true }); never('spectator', () => {}, { isSpectator: () => true }); never('far', () => {}, { z: -60 }); never('a stranger', t => t.edit(st => { st.list[0].folk = {} }))
+  never('a fighter', () => {}, { tags: { contains: k => k == 'dune_front_fighter' } }); never('an enemy', () => {}, { house: 'harkonnen' }); never('water', t => { t.w.top = 'minecraft:water' }); never('slopes', t => { t.w.ground = (x, z) => 64 + Math.abs(x) })
+  never('a roof', t => { t.w.cliff = 62 }); never('a duel', t => { t.vilFights.x = t.v().k; Object.defineProperty(t.duels, 'x', { value: { key: 'naib', ents: [] } }) })
+  const t = raid(b, 'harkonnen'); t.w.era = 2; t.tick(1300); assert(!t.vrdMem.run, 'asleep')
+  const u = raid(b, 'atreides'); u.w.top = 'minecraft:water'; u.tick(700); assert.strictEqual(u.v().rd, 1, 'the ground is searched all day')
+  const m = raid(b, 'atreides'); m.VIL.raid = 3; let n = 0; for (let d = 0; d < 9; d++) n += m.vrdDue({ k: 'x:0,0' }, d); assert.strictEqual(n, 3)
+})
+test('how many, and who', b => {
+  const t = boot(b), v = { k: 'colony_atreides_1:0,0' }
+  assert.deepEqual([1, 2, 9].map(n => t.vrdCount(v, n, false)), [3 + t.vilSize(v), 5 + t.vilSize(v), 8]); assert.strictEqual(t.vrdCount(v, 1, true), 2 + t.vilSize(v))
+  assert.deepEqual([499, 500, 24499, 24500].map(n => t.vilRaided({ rl: 500 }, n)), [false, true, true, false]); assert(!t.vilRaided({}, 9))
+  const who = (era, houses) => [1, 2, 3, 4].map(d => t.vrdFoe(v, d, era, houses)).filter((f, i, l) => l.indexOf(f) == i).sort().join()
+  assert.strictEqual(who(1, []), 'brigands,harkonnen'); assert.strictEqual(who(1, ['harkonnen']), 'brigands'); assert.strictEqual(who(2, []), 'brigands', 'a fallen House')
+  Object.keys(t.VIL_HOUSES).forEach(h => { assert(t.VRD_SIDES[h], h); t.VRD_SIDES[h][0].forEach(f => assert(t.VRD_TROOPS[f] && f != h, f)) })
+})
+test('a raid on a cave waits outside', b => {
+  const t = raid(b, 'fremen'); t.w.ground = () => 90; t.w.cliff = 90; t.tick(700); assert(t.heard(t.p, 'vil.raid.out')); t.sec(25)
+  assert(t.foes().length); assert(t.foes().every(e => e.order == 'hold' && e.y == 90 && e.post != '0,64,0')); assert(!t.mates().length)
+  t.sec(250); assert(t.v().rl !== undefined, 'who hides wins')
+})
+test('the operator calls a raid', b => {
+  const t = raid(b, 'atreides'); t.VIL.raid = 0; assert.strictEqual(t.run(t.p, 'dune_villages raid', false), false)
+  t.run(t.p, 'dune_villages raid', true); assert(t.vrdMem.run); t.run(t.p, 'dune_villages raid', true); assert(t.heard(t.p, 'vil.raid.none'))
+})
+
 function checkTexts() {
-  const code = read('dune_villages.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
+  const code = read('dune_villages.js') + read('dune_villages_raids.js') + read('dune_villages_town.js') + read('dune_villages_people.js') + read('dune_villages_harkonnen.js') + read('dune_villages_colonies.js') + read('dune_villages_others.js') + read('dune_duel.js').split('\n').filter(l => l.includes('dune.vil.')).join('\n')
   const keys = Object.keys(EN).filter(k => k.startsWith('dune.vil.')).concat('dune.why.village')
   const seen = new Set(['dune.why.village']), add = k => seen.add('dune.vil.' + k), t = boot()
   for (const m of code.matchAll(/["'](?:dune\.)?(vil\.[a-z0-9_.]+)["']/g)) if (!m[1].endsWith('.')) seen.add('dune.' + m[1])
@@ -1063,7 +1162,7 @@ function checkTexts() {
   Object.keys(t.VIL_HOUSES).forEach(h => (t.VIL_HOUSES[h].own || []).forEach(k => add((t.VIL_HOUSES[h].words || h) + '.' + k)))
   vm.runInNewContext(/^const VIL_COMMON = .*$/m.exec(read('dune_villages_houses.js'))[0].replace('const VIL_COMMON =', '')).forEach(k => add('v.' + k))
   ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k)); Object.keys(t.VIL_TOWNS).forEach(k => add('town.heard.' + k)); Object.keys(t.TOWN_GUESTS).forEach(k => add('guest.' + k))
-  t.peoples.forEach(h => add('folk.' + h))
+  t.peoples.forEach(h => add('folk.' + h)); Object.keys(t.VRD_TROOPS).forEach(k => add('raid.foe.' + k))
   ;['corrino.bailiff', 'smugglers.captain', 'bene_gesserit.proctor'].forEach(add)   // the presets of their chiefs
   ;['vil_on', 'vil_towns', 'vil_town_seek', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k)); seen.delete('dune.vil.town.heard.')
   assert.deepEqual([keys.filter(k => !seen.has(k)), [...seen].filter(k => !keys.includes(k))], [[], []], 'texts nobody says, words without text')
@@ -1083,8 +1182,44 @@ tests.forEach(([name, f]) => { try { f() } catch (err) { err.message = name + ':
 checkTexts()
 
 // ---------- defects: each one must be seen ----------
-const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js', K = 'dune_villages_harkonnen.js', T = 'dune_villages_town.js', O = 'dune_villages_others.js'
+const G = 'dune_villages.js', R = 'dune_villages_engine.js', M = 'dune_villages_mercy.js', H = 'dune_villages_houses.js', P = 'dune_villages_people.js', K = 'dune_villages_harkonnen.js', T = 'dune_villages_town.js', O = 'dune_villages_others.js', V = 'dune_villages_raids.js'
 const defects = [
+  [T, "if (vilRaided(v, vrdTime(s)))", "if (false)", 'a trader after a raid lost'],
+  [G, "if (vilRaided(h.v, vrdTime(s))) return vilNo(p, 'raid.shut')\n", "\n", 'gifts after a raid lost'],
+  [G, "shut = vilRaided(v, vrdTime(s))", "shut = false", 'the card hides the closed trade'],
+  [V, "v.rd !== day && ", "", "two raids in a day"],
+  [V, "v.rl !== undefined && time >= v.rl && ", "v.rl !== undefined && ", "a clock set back keeps the trade closed"],
+  [V, "time - v.rl < VRD.shut", "true", "the trade closed for ever"],
+  [V, "houses.indexOf(foe) >= 0 || ", "", "players fight their own House"],
+  [V, "(law && law.sleeps && era > law.eras[1])", "false", "a fallen House attacks"],
+  [V, "- (cave ? 1 : 0)", "", "a cave has as many enemies"],
+  [V, "Math.min(VRD.most, 3 + vilSize(v) + 2 * (players - 1))", "(3 + vilSize(v) + 2 * (players - 1))", "soldiers without a limit"],
+  [V, "if (/water|lava|leaves|(^|[:_])ice$/.test(opsBlockId(s, at.dim, x, y - 1, z))) return null", "", "enemies in the water"],
+  [V, "h !== null && Math.abs(h - y) <= 2", "true", "enemies on a slope"],
+  [V, "if (!vrdMem.summoning && ", "if (false && ", "a lost soldier comes back"],
+  [V, "run.dead++", "run.dead += 0", "the dead are not counted"],
+  [V, "if (!vrdEdit(s, v.k, o => { o.rd = day })) return false", "", "the day is not written"],
+  [V, "  opsSoldiers(s, run.dim, run.tag).forEach(en => en.discard())\n  vrdFree", "  vrdFree", "soldiers stay after the raid"],
+  [V, ".forEach(p => p.removeTag('dune_front_fighter'))", "", "a player stays a target"],
+  [V, "delete o.rw })", "}) && null", "nobody is told of the loss"],
+  [V, "Math.floor(prize[1] / 4)", "prize[1]", "the whole prize"],
+  [V, "VRD.raise); names", "0); names", "no standing for a raid won"],
+  [V, "if (!joueurs(s).length || !vilOn(s)) return vrdEnd(s, run, 'off')", "", "a server without players loses"],
+  [V, "run.cave ? 'hold' : 'attack'", "'attack'", "enemies walk over the roof of a cave"],
+  [V, "foes.some(en => run.cave || ", "foes.some(en => ", "who hides in a cave wins"],
+  [V, "<= VRD.hold)", "<= 999)", "an enemy far away takes the stores"],
+  [V, "if (run.away >= VRD.gone) return vrdEnd(s, run, 'lost')", "", "who leaves wins"],
+  [V, "opsLoaded(s, run.spot) ? run.gone + 1 : 0", "run.gone + 1", "far is taken for dead"],
+  [V, "'minecraft:glowing'", "'minecraft:luck'", "the last enemies stay hidden"],
+  [V, "getId()) > 0", "getId()) >= 0", "raids in peaceful"],
+  [V, " && !vrdBusy(s)", "", "a raid during a war"],
+  [V, "p.isCreative() || ", "", "a raid for a builder"],
+  [V, " || p.getTags().contains('dune_front_fighter') == true) return", ") return", "a raid for a fighter"],
+  [V, " || vilFighting(v.k)) return", ") return", "a raid during a duel"],
+  [V, "!vilAwake(v, era) || ", "", "a raid on a sleeping village"],
+  [V, "if (vilOwn(v, id) >= VIL.tiers[1] || v.chief == id) ", "", "a raid for a stranger"],
+  [V, "vrdMem.looks[v.k] || 0) + 1", "vrdMem.looks[v.k] || 0) + 9", "no time to arrive"],
+  [V, "|| vrdMem.run || ", "|| ", "two raids at once"],
   [T, "if (en.tags.contains(tag) != true) old.push(en)", "if (en.tags.contains(tag) != true) return", 'the trader of yesterday stays'],
   [T, "{ if (here) old.push(en); here = true }", "here = true", 'two traders on one spot'],
   [T, "if (!here) {\n    let tags", "if (true) {\n    let tags", 'the stock of the trader fills up again'],

@@ -116,7 +116,7 @@ The need changes each day and is the same for everybody. Many needs are Create g
 - **Needs.** Said by the chief, then repeated by a passer-by, so that the need is met before the menu.
 - **Rumours.** One line a day: a wreck seen, a convoy coming, a neighbour's quarrel. Later each one leads to a real place or event.
 - **Visits.** A trader, a Sister or a tax officer stays a day. One visitor at a time in each village. *Built for the seven towns:* each day a trader from another world stands in the street of the steward and sells a few goods for solaris (`TOWN_GUESTS`). Small stock, new tomorrow, always dearer than what the freight pays.
-- **Attacks.** Only when a player is there, never more than one a day, and the village never dies. Losing costs a day of trade.
+- **Attacks.** Only when a player is there, never more than one a day, and the village never dies. Losing costs a day of trade. *Built for every people* (`dune_villages_raids.js`): one village in three each day, when a player who is known there has stood near the chief for half a minute. Twenty seconds of alarm, then four minutes at most against a rival House or brigands; two guards of the village fight with the players. Held: standing, a few goods, and the people speak of it for ten days. Lost: no gifts, no share and no trader for a day. Around a cave the enemies wait outside. Never in peaceful, during a war or a duel, and nothing is broken.
 - **Memory.** After a takeover the people say so: they greet the chief, and speak of the one before.
 
 Limit: at most 12 living NPCs of ours around one player, no scan every tick.

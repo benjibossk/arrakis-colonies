@@ -124,8 +124,10 @@ function vilCard(s, p) {
   if (v.chief && v.lives) p.tell(vilSay(v, 'sworn_to', v.name).color('yellow'))
   p.tell(TR('vil.stand', vilOwn(v, id), total, TR('vil.tier.' + tier)).color('white'))
   if (tier > 0) p.tell(vilSay(v, 'rumour.' + vilRumour(v, day)).color('gray'))
-  const need = vilNeed(v, day)
-  if (vilGave(v, id, day)) p.tell(TR('vil.gave').color('gray'))
+  if (v.rw && day >= v.rw.d && day - v.rw.d <= VRD.words) p.tell(TR('vil.raid.word', v.rw.by).color('green'))   // dune_villages_raids.js
+  const need = vilNeed(v, day), shut = vilRaided(v, vrdTime(s))
+  if (shut) p.tell(TR('vil.raid.shut').color('yellow'))
+  else if (vilGave(v, id, day)) p.tell(TR('vil.gave').color('gray'))
   else {
     p.tell(vilSay(v, 'need', need[1], vilThing(need[0])).color('aqua'))
     p.tell(TR('vil.parcel', need[1] * VIL.bulk, vilSietch(v), VIL.crate, VIL.give).color('gray'))
@@ -137,7 +139,7 @@ function vilCard(s, p) {
     p.tell(vilSay(v, 'duty').color('gray'))
     if (v.chief == id && (townHouse(v) || vcoIs(s, v))) p.tell(TR('vil.town.officer').color('aqua'))
     if (!vilAwake(v, era)) p.tell(TR('vil.no.era').color('gray'))
-    else if (v.s != day) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
+    else if (v.s != day && !shut) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
     if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, 'leave_button'), 'dark_gray', '/dune_village leave')])
     return
   }
@@ -155,6 +157,7 @@ function vilDeliver(s, p) {
   const h = vilHere(p)
   if (!h) return
   if (!vilGuest(p, h.v)) return vilNo(p, vilWord(h.v, 'side'))
+  if (vilRaided(h.v, vrdTime(s))) return vilNo(p, 'raid.shut')
   const id = String(p.uuid), day = vilDay(s), need = vilNeed(h.v, day)
   if (vilGave(h.v, id, day)) return vilNo(p, 'gave')
   if (clParcel(p.mainHandItem)) return vilParcel(s, p, h, need)
@@ -278,6 +281,7 @@ function vilOath(s, p) {
 function vilTakeShare(s, p) {
   const h = vilHere(p)
   if (!h) return
+  if (vilRaided(h.v, vrdTime(s))) return vilNo(p, 'raid.shut')
   const why = vilShare(h.v, planTeam(p), vilDay(s))
   if (why) return vilNo(p, vilWord(h.v, why))
   if (!vilAwake(h.v, vilEra(s))) return vilNo(p, 'no.era')
@@ -374,6 +378,7 @@ ServerEvents.commandRegistry(e => {
   e.register(C.literal('dune_villages').requires(src => src.hasPermission(2))
     .then(C.literal('on').executes(gate('1'))).then(C.literal('off').executes(gate('0'))).then(rule)
     .then(C.literal('town').executes(later(townFound)))   // dune_villages_town.js
+    .then(C.literal('raid').executes(later(vrdNow)))   // dune_villages_raids.js
     .then(C.literal('state').executes(later((s, p) => {
       const list = vilLoad(s).list
       p.tell(TR('vil.state', list.length, list.filter(v => v.chief).length).color('gold'))
