@@ -6,19 +6,20 @@ const HALL = 'minecolonies:blockhuttownhall'
 
 function colony(owner, citizens, buildings) {
   const id = ++colony.last
-  return { getID: () => id, getDimension: () => 'dune:caladan', getPermissions: () => ({ getOwner: () => owner }), getCitizenManager: () => ({ getCurrentCitizenCount: () => citizens }), getServerBuildingManager: () => ({ getBuildings: () => ({ size: () => buildings }) }) }
+  return { getID: () => id, getCenter: () => 'centre', getWorld: () => colony.world, getDimension: () => 'dune:caladan', getPermissions: () => ({ getOwner: () => owner }), getCitizenManager: () => ({ getCurrentCitizenCount: () => citizens }), getServerBuildingManager: () => ({ getBuildings: () => ({ size: () => buildings }) }) }
 }
 colony.last = 0
 function world(names, owned) {
-  const w = { players: [], soldiers: [], keys: [], said: [], finds: [], teams: {}, colonies: [], deleted: [], ran: [], cmds: [], noSpot: null, port: { x: 100, y: 63, z: 100 } }
+  const w = { players: [], soldiers: [], keys: [], said: [], finds: [], teams: {}, colonies: [], deleted: [], ran: [], cmds: [], hall: 'hall', noSpot: null, port: { x: 100, y: 63, z: 100 } }
   ;(owned || []).forEach(u => w.colonies.push(colony(u, 3, 2)))
   const data = () => { const m = {}; return { getBoolean: k => !!m[k], putBoolean: (k, v) => { m[k] = v }, getInt: k => m[k] || 0, putInt: (k, v) => { m[k] = v }, getString: k => m[k] || '', putString: (k, v) => { m[k] = v } } }
-  const level = { dimension: 'dune:caladan', getHeight: () => 64, getEntities: () => w.soldiers, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:caladan_coast' }) }
+  const level = { dimension: 'dune:caladan', getBlockState: () => { const b = w.hall; return { isAir: () => !b, block: b } }, setBlockAndUpdate: (at, st) => { w.hall = st.block }, getHeight: () => 64, getEntities: () => w.soldiers, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:caladan_coast' }) }
   names.forEach(n => {
     const p = { uuid: n + '-uuid-0000', username: n, x: 0, y: 64, z: 0, level: level, inv: {}, persistentData: data(), isAlive: () => true }
     p.tell = t => w.said.push(n + ' ' + t.key)
     w.players.push(p)
   })
+  colony.world = level
   const server = w.server = {
     persistentData: Object.assign(data(), { contains: k => w.keys.indexOf(k) >= 0 }), getLevel: () => level,
     runCommandSilent: c => {
@@ -34,7 +35,7 @@ function world(names, owned) {
   const teamOf = uuid => { const id = w.teams[uuid]; return { isPresent: () => !!id, get: () => ({ getId: () => id, getMembers: () => Object.keys(w.teams).filter(u => w.teams[u] === id) }) } }
   const ctx = {
     FactionTeams: { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ getTeamForPlayerID: teamOf }) }) },
-    Java: { loadClass: () => ({ getInstance: () => ({ getAllColonies: () => w.colonies.slice(), deleteColonyByDimension: (id) => { w.deleted.push(id); w.colonies = w.colonies.filter(c => c.getID() !== id) } }) }) },
+    Java: { loadClass: () => ({ getInstance: () => ({ getAllColonies: () => w.colonies.slice(), deleteColonyByDimension: (id) => { w.deleted.push(id); w.hall = null; w.colonies = w.colonies.filter(c => c.getID() !== id) } }) }) },
     dvStored: () => w.port, dvStaffAwake: () => true, dvStaffGone: (sv, key, port, dim, names) => names.filter(n => !w.ran.some(c => c.indexOf('summon') >= 0 && c.indexOf('"dune_npc_' + n + '"') >= 0)),
     CAMP_PECHEUR: 'summon minecraft:villager ~ ~ ~ {Tags:["caladan"],Offers:{Recipes:[{maxUses:16}]}}',
     TR: key => ({ key, color: () => ({ key }) }),
@@ -247,9 +248,23 @@ assert(!due(guest.players[0]), 'the holder is never stopped')
 guest.colonies.push(colony('guest-uuid-0000', 0, 1))
 guest.sec(1)
 assert.strictEqual(guest.deleted.length, 1, 'refused')
+assert.strictEqual(guest.hall, 'hall', 'the town hall set down stays')
 assert(guest.heard('guest', 'found.not_yet') === 1)
 guest.colonies.push(colony('guest-uuid-0000', 4, 2), colony('holder-uuid-0000', 0, 1))
 guest.sec(2)
 assert.strictEqual(guest.deleted.length, 1, 'a living colony and a holder\'s are left alone')
 assert(!due(guest.players[1]))
+// an operator founds for a player who is still asked: not given up
+const op = world(['a'])
+const boss = op.players[0]
+op.ctx.fndOath(boss, 'atreides')
+const mine = colony(boss.uuid, 0, 1)
+Object.assign(op.ctx, { duneMaison: () => 'none', DUNE_DRAPEAUX: {}, duneStyleMaison: () => true, console: { error: e => { throw new Error(e) } } })
+const cols = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_colonies.js'), 'utf8')
+vm.runInContext(cols.slice(cols.indexOf('function duneFonderColonie'), cols.indexOf('function duneReparerHutte')), op.ctx)
+op.ctx.Java = { loadClass: () => ({ getInstance: () => ({ createColony: () => { op.colonies.push(mine); return Object.assign(mine, { getServerBuildingManager: () => ({ addNewBuilding: () => {}, getBuildings: () => ({ size: () => 1 }) }) }) } }), hasPack: () => true, getStructurePack: () => null }) }
+const src1 = { server: op.server, level: { getBlockEntity: () => ({ setStructurePack: () => {} }) }, playerOrException: boss, sendSuccess: () => {}, sendFailure: () => { throw new Error('refused') } }
+assert.strictEqual(op.ctx.duneFonderColonie({ source: src1 }, { x: 0, y: 64, z: 0 }, 'p', 'n'), 1)
+op.sec(3)
+assert.strictEqual(op.deleted.length, 0, 'the operator\'s colony stands')
 console.log('found: ok')

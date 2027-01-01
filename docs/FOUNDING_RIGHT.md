@@ -52,8 +52,8 @@ The Atreides starting kit holds a stone pickaxe, a stone axe, a fishing rod and 
 - The title is kept for good by those who were of the team when it was bought. A later comer may found while of the
   team, and keeps the right only by founding.
 - A colony founded without the title, on a town hall somebody else set down, is given up while just born (no
-  citizen, one building); the block stays. A living colony is left alone and its owner counts as a holder. The
-  operator command `duneFonderColonie` is refused the same way for a player who is still asked.
+  citizen, one building); the block stays. A living colony is left alone and its owner counts as a holder. A colony
+  founded by the operator command `/dune_colonie` frees its player first, so it is never given up.
 - Leaving for Arrakis without the title gives a warning, never a refusal.
 
 ## Not settled

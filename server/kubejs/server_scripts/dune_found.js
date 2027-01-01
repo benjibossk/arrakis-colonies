@@ -215,7 +215,7 @@ function fndHand(s, p) {
   p.persistentData.putInt('dune_found_hall', 0)
 }
 // Founded without the title, on a hall somebody else had set down (MineColonies asks nothing of us): a colony just
-// born is given up, the block stays. A colony already living is left alone, and its owner is a holder.
+// born is given up, the block stays (MineColonies takes it away with the colony: set back). A colony already living is left alone, and its owner is a holder.
 function fndRefuse(s, p) {
   let born = [], living = false
   FoundColonies.getInstance().getAllColonies().forEach(c => {
@@ -225,7 +225,9 @@ function fndRefuse(s, p) {
   })
   if (living) { fndFree(s, p); return }
   born.forEach(c => {
+    let level = c.getWorld(), at = c.getCenter(), hall = level.getBlockState(at)
     FoundColonies.getInstance().deleteColonyByDimension(c.getID(), false, c.getDimension())
+    if (level.getBlockState(at).isAir()) level.setBlockAndUpdate(at, hall)
     p.tell(TR('found.not_yet').color('red'))
   })
 }
