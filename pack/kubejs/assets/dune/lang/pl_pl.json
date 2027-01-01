@@ -13932,6 +13932,8 @@
   "dune.vil.town.heard.atreides": "Mówi się o nowym mieście rodu Atreidów: %3$s, odległość %1$s bloków, %2$s.",
   "dune.vil.town.heard.bene_gesserit": "Dwie szare iglice we mgle: %3$s, nowe miasto-szkoła Bene Gesserit, odległość %1$s bloków, %2$s.",
   "dune.vil.town.heard.corrino": "Biały kamień ponad drzewami: %3$s, nowe miasto-ogród rodu Corrino, odległość %1$s bloków, %2$s.",
+  "dune.vil.town.heard.salusa": "Czarne mury w pyle: %3$s, nowe miasto garnizonowe rodu Corrino, odległość %1$s bloków, %2$s.",
+  "dune.vil.town.heard.fremen": "Skalny grzbiet, który oddycha: %3$s, nowy wielki sicz Fremenów, odległość %1$s bloków, %2$s.",
   "dune.vil.town.heard.harkonnen": "Dym na horyzoncie: %3$s, nowe miasto robotnicze rodu Harkonnenów, odległość %1$s bloków, %2$s.",
   "dune.vil.town.steep": "Teren jest tu zbyt nierówny: różnica %s bloków, najwyżej %s.",
   "dune.vil.town.wet": "Na tym terenie jest woda. Wybierz suchy grunt.",

@@ -85,6 +85,48 @@ const VIL_TOWNS = {
     cloister: [32, -13],
     lamps: [[-4, -4], [10, -4], [18, -4], [46, -4], [54, -4], [68, -4], [-4, 27], [8, 27], [24, 27], [40, 27], [56, 27], [68, 27], [-4, -27], [14, -27], [50, -27], [68, -27]],
     plants: [['flared_needle_2', -8, -22, -2], ['flared_needle_2', 56, -22, -2], ['wind_tree_1', -4, 48, 1], ['wind_tree_1', 14, 48, 1], ['wind_tree_1', 43, 48, 1], ['wind_tree_1', 61, 48, 1]]
+  },
+  // a garrison of the prison world, as strict as Kaitain and without its garden: the two schools of arms on each side of
+  // a review court between two high walls (x = 32). Nobody keeps an inn there, and no water lies open
+  salusa: {
+    k: 'town_corrino_salusa_2:0,0', pack: 'House Corrino - Kaitain', owner: 'a7e1de50-0000-4000-8000-00005a105ae0', name: 'House Corrino', dress: 'corrino',
+    steward: [30, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['blacksmith', 'craftsmanship/metallurgy/blacksmith1', -4, 0, 13, 12],
+      ['miner', 'fundamentals/miner1', 51, 0, 17, 14], ['guardtower', 'military/guardtower1', 2, 19, 5, 6], ['guardtower', 'military/guardtower1', 54, 19, 5, 6],
+      ['cook', 'fundamentals/cook1', -8, 31, 13, 15], ['residence', 'fundamentals/residence4', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['residence', 'fundamentals/residence4', 41, 31, 9, 10], ['builder', 'fundamentals/builder1', 56, 31, 11, 12],
+      ['combatacademy', 'military/combatacademy1', -7, -24, 17, 17], ['archery', 'military/archery1', 51, -24, 18, 17]
+    ],
+    // the sixth is the court; the last two lead to the towers
+    streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -25], [14, -24, 15, -4], [49, -24, 50, -4], [19, -24, 45, -4],
+      [14, 0, 15, 27], [49, 0, 50, 27], [2, 17, 13, 18], [51, 17, 62, 18]],
+    ground: ['minecraft:tuff', 'minecraft:coarse_dirt', 'minecraft:polished_deepslate'],
+    lamp: ['minecraft:polished_deepslate_wall', 'minecraft:lantern'],
+    lamps: [[-6, -4], [6, -4], [58, -4], [70, -4], [-4, 27], [12, 27], [52, 27], [68, 27], [-4, -27], [12, -27], [26, -27], [38, -27], [52, -27], [68, -27]],
+    slabs: [[17, -23, 18, -5, 11], [46, -23, 47, -5, 11]],
+    wall: ['minecraft:polished_deepslate', 'minecraft:deepslate_tiles', 'minecraft:polished_tuff'],   // the slabs: body, foot, band
+    standards: [[20, -20, 12], [20, -14, 12], [20, -8, 12], [44, -20, 4], [44, -14, 4], [44, -8, 4]]   // x, z, side of the cloth (4: west, 12: east)
+  },
+  // a ridge of hollow rocks around a bowl of sand: nothing is built, everything is dug. In the middle the ring where
+  // a naib is challenged. No water lies open, no colour flies, few lights: from far it is one more rock of the desert
+  fremen: {
+    k: 'town_fremen_arrakis_2:0,0', pack: 'Fremen - Sietch', owner: 'a7e1de50-0000-4000-8000-0000f4e3e705', name: 'Fremen',
+    steward: [30, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['miner', 'fundamentals/miner1', -7, 0, 17, 14], ['blacksmith', 'craftsmanship/metallurgy/blacksmith1', 52, 0, 13, 12],
+      ['guardtower', 'military/guardtower1', 0, 19, 5, 5], ['guardtower', 'military/guardtower1', 56, 19, 5, 5],
+      ['builder', 'fundamentals/builder1', -7, 31, 11, 12], ['residence', 'fundamentals/residence3', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['residence', 'fundamentals/residence3', 41, 31, 9, 10], ['cook', 'fundamentals/cook1', 56, 31, 13, 15],
+      ['school', 'education/school1', -8, -24, 11, 14], ['combatacademy', 'military/combatacademy1', 52, -24, 17, 17]
+    ],
+    streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -25], [7, -24, 8, -4], [50, -24, 51, -4], [29, -24, 31, -23], [29, -5, 31, -4],
+      [14, 0, 15, 27], [49, 0, 50, 27], [0, 17, 13, 18], [51, 17, 64, 18]],
+    ground: ['minecraft:sandstone', 'minecraft:sand', 'minecraft:packed_mud'],
+    lamp: ['dunemm:mesquite_fence', 'minecraft:lantern'],
+    lamps: [[-6, -4], [12, -4], [52, -4], [70, -4], [12, 27], [52, 27], [12, -27], [52, -27]],
+    ring: [30, -14],
+    plants: [['rock_boulder_3', 9, -20, 0], ['rock_boulder_1', 40, -19, 0]]   // the bowl is closed on both sides
   }
 }
 // what a hut must hold: brought again once a day, when somebody comes. [thing, how many it should have]
@@ -97,6 +139,8 @@ const TOWN_STOCK = {
   library: [['minecraft:paper', 32], ['minecraft:book', 8]],
   school: [['minecraft:paper', 32]],
   florist: [['minecolonies:compost', 32], ['minecraft:shears', 1]],
+  combatacademy: [['minecraft:stone_sword', 1], ['minecraft:shield', 1]],
+  archery: [['minecraft:bow', 1]],
   smeltery: [['minecraft:raw_iron', 16], ['minecraft:coal', 16]],
   builder: [['minecraft:stone_axe', 1], ['minecraft:stone_pickaxe', 1], ['minecraft:stone_shovel', 1], ['minecraft:stone_hoe', 1]]
 }
@@ -214,7 +258,7 @@ function townColony(s, h, c) {
 }
 function townWhole(s, h) {
   const all = townLoad(s)
-  duneHabiller(townCol(s, h, all[h]), h)   // dune_colonies.js: the clothes and the names of the House
+  duneHabiller(townCol(s, h, all[h]), VIL_TOWNS[h].dress || h)   // dune_colonies.js: the clothes and the names of the House
   delete all[h].half
   townSave(s, all)
 }
@@ -222,11 +266,9 @@ function townWhole(s, h) {
 // ---------- the founding ----------
 const townForce = (s, h, t, word) => s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run forceload ${word} ${t.x + TOWN.x[0]} ${t.z + TOWN.z[0]} ${t.x + TOWN.x[1]} ${t.z + TOWN.z[1]}`)
 // the commands which make the ground: earth under the holes, the plots, the air above, streets, lamps, stacks, slabs and plants
-// a round walk under a roof, open on a garden with still water: what lies between two distances of its middle, row by row
-const CLOISTER = { r: 9, posts: [[6, 2], [2, 6], [5, 5], [9, 2], [2, 9], [7, 6], [6, 7]] }
-function townCloister(x, y, z) {
-  const out = [], r = CLOISTER.r
-  const band = (from, to, h, what) => {
+// what lies between two distances of a middle, row by row
+function townBands(x, y, z, r) {
+  const out = [], band = (from, to, h, what) => {
     for (let dz = -r; dz <= r; dz++) {
       let a = null
       for (let dx = -r; dx <= r + 1; dx++) {
@@ -236,6 +278,12 @@ function townCloister(x, y, z) {
       }
     }
   }
+  return { out: out, band: band }
+}
+// a round walk under a roof, open on a garden with still water
+const CLOISTER = { r: 9, posts: [[6, 2], [2, 6], [5, 5], [9, 2], [2, 9], [7, 6], [6, 7]] }
+function townCloister(x, y, z) {
+  const b = townBands(x, y, z, CLOISTER.r), out = b.out, band = b.band
   band(-1, 4.5, -1, 'minecraft:stone')
   band(-1, 3.5, 0, 'minecraft:water')
   band(3.5, 4.5, 0, 'minecraft:polished_andesite')
@@ -246,6 +294,19 @@ function townCloister(x, y, z) {
   }))
   ;[[7, 0], [-7, 0], [0, 7], [0, -7]].forEach(p => out.push(`setblock ${x + p[0]} ${y + 4} ${z + p[1]} minecraft:lantern[hanging=true]`))
   return out
+}
+// the ring of a challenge: a hard floor, and around it a step and a bench of stone for those who watch, open on two sides.
+// The mark is the one of the seats (vilRing, dune_villages.js): the duel begins on it
+function townRing(x, y, z) {
+  const b = townBands(x, y, z, 8)
+  b.band(-1, 5.5, 0, 'minecraft:packed_mud')
+  b.band(5.5, 6.5, 0, 'minecraft:chiseled_sandstone')
+  b.band(6.5, 8.5, 0, 'minecraft:cut_sandstone')
+  b.band(6.5, 7.5, 1, 'minecraft:cut_sandstone_slab')
+  b.band(7.5, 8.5, 1, 'minecraft:cut_sandstone')
+  b.out.push(`fill ${x - 1} ${y + 1} ${z - 8} ${x + 1} ${y + 1} ${z + 8} minecraft:air`)
+  b.out.push(`summon minecraft:marker ${x + 0.5} ${y + 1} ${z + 0.5} {Tags:["seat_duel"]}`)
+  return b.out
 }
 function townGround(law, c) {
   const out = [], x0 = c.x + TOWN.x[0], x1 = c.x + TOWN.x[1], z0 = c.z + TOWN.z[0], z1 = c.z + TOWN.z[1]
@@ -271,11 +332,18 @@ function townGround(law, c) {
   })
   if (law.slabs) law.slabs.forEach(k => {
     const box = (ya, yb, what) => out.push(`fill ${c.x + k[0]} ${c.y + ya} ${c.z + k[1]} ${c.x + k[2]} ${c.y + yb} ${c.z + k[3]} ${what}`)
-    box(1, k[4], 'minecraft:white_concrete')
-    box(1, 1, 'minecraft:smooth_quartz')
-    box(k[4] - 2, k[4] - 2, 'minecraft:gold_block')
+    const wall = law.wall || ['minecraft:white_concrete', 'minecraft:smooth_quartz', 'minecraft:gold_block']
+    box(1, k[4], wall[0])
+    box(1, 1, wall[1])
+    box(k[4] - 2, k[4] - 2, wall[2])
+  })
+  // the colours of the House, on a post
+  if (law.standards) law.standards.forEach(k => {
+    out.push(`setblock ${c.x + k[0]} ${c.y + 1} ${c.z + k[1]} ${law.lamp[0]}`)
+    out.push(`setblock ${c.x + k[0]} ${c.y + 2} ${c.z + k[1]} minecraft:white_banner[rotation=${k[2]}]{patterns:[{pattern:"dune:maison_${law.dress}_toile",color:"white"}]}`)
   })
   if (law.cloister) townCloister(c.x + law.cloister[0], c.y, c.z + law.cloister[1]).forEach(o => out.push(o))
+  if (law.ring) townRing(c.x + law.ring[0], c.y, c.z + law.ring[1]).forEach(o => out.push(o))
   if (law.plants) law.plants.forEach(q => out.push(`place template dune:scenery/${q[0]} ${c.x + q[1]} ${c.y + q[3]} ${c.z + q[2]}`))
   return out
 }

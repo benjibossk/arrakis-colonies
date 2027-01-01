@@ -13932,6 +13932,8 @@
   "dune.vil.town.heard.atreides": "アトレイデス家の新しい町「%3$s」の噂が流れている:%1$sブロック先、%2$s。",
   "dune.vil.town.heard.bene_gesserit": "霧の中に二本の灰色の尖塔が見える：ベネ・ゲセリットの新しい学び舎の町「%3$s」、%1$sブロック先、%2$s。",
   "dune.vil.town.heard.corrino": "木々の上に白い石が見える：コリノ家の新しい庭園の町「%3$s」、%1$sブロック先、%2$s。",
+  "dune.vil.town.heard.salusa": "砂塵の中に黒い壁が見える：コリノ家の新しい駐屯の町「%3$s」、%1$sブロック先、%2$s。",
+  "dune.vil.town.heard.fremen": "息づく岩の尾根が見える：フレメンの新しい大シーチ「%3$s」、%1$sブロック先、%2$s。",
   "dune.vil.town.heard.harkonnen": "地平線に煙が見える:ハルコンネン家の新しい工業の町「%3$s」、%1$sブロック先、%2$s。",
   "dune.vil.town.steep": "ここは起伏が大きすぎます。高低差%sブロック、上限は%sです。",
   "dune.vil.town.wet": "この場所には水があります。乾いた土地を選んでください。",
