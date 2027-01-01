@@ -1,7 +1,7 @@
 {
   "structure": "dune:block_thopter_transport",
-  "helm": [8, 4, 5],
-  "pilot_seat": [8, 4, 6],
+  "helm": [8, 4, 6],
+  "pilot_seat": [8, 4, 7],
   "speed": 12.0,
   "acceleration": 3.0,
   "climb": 5.0,
@@ -9,7 +9,7 @@
   "turn": 30.0,
   "tank": 48000,
   "burn": 1.0,
-  "previous": [{"structure": "dune:block_thopter_transport_v1", "helm": [19, 3, 4]}],
+  "previous": [{"structure": "dune:block_thopter_transport_v2", "helm": [8, 4, 5]}, {"structure": "dune:block_thopter_transport_v1", "helm": [19, 3, 4]}],
   "wings": {
     "axis": 9.5,
     "length": 32,
@@ -17,10 +17,10 @@
     "vane": "create:polished_cut_dripstone",
     "spar": "create:polished_cut_scoria",
     "blades": [
-      {"at": [16.1, 10.5, 11.5], "spread": [-18, 5], "folded": [82, 3], "dive": [62, 1]},
-      {"at": [16.1, 8.5, 11.5], "spread": [-8, -1], "folded": [80, -3], "dive": [66, -3]},
-      {"at": [16.1, 10.5, 16.5], "spread": [8, 5], "folded": [86, 2], "dive": [70, 1]},
-      {"at": [16.1, 8.5, 16.5], "spread": [18, -1], "folded": [84, -4], "dive": [74, -3]}
+      {"at": [16.1, 10.5, 12.5], "spread": [-18, 5], "folded": [82, 3], "dive": [62, 1]},
+      {"at": [16.1, 8.5, 12.5], "spread": [-8, -1], "folded": [80, -3], "dive": [66, -3]},
+      {"at": [16.1, 10.5, 17.5], "spread": [8, 5], "folded": [86, 2], "dive": [70, 1]},
+      {"at": [16.1, 8.5, 17.5], "spread": [18, -1], "folded": [84, -4], "dive": [74, -3]}
     ]
   }
 }
