@@ -1,0 +1,34 @@
+{
+ "name": "I primi minuti",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:depart",
+ "sortnum": 0,
+ "priority": true,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Prima di atterrare",
+   "text": "Ti svegli nella stiva di una nave di linea della Gilda. Lì nulla può ferirti e la sete aspetta: prenditi il tuo tempo.$(br2)Una schermata presenta le sei potenze. Scegli, giura e la tua nave parte.$(br2)La schermata resta aperta finché non hai giurato."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Il tuo mondo",
+   "text": "Atreides, Harkonnen, Corrino e Bene Gesserit iniziano sul loro pianeta. La tua missione ti aspetta dietro il banco della Gilda.$(br2)La nave per Arrakis è gratuita e parte quando vuoi: un pulsante te la offre e il tasto $(l)Z$() lo riapre.$(br2)Fremen e contrabbandieri vanno dritti al loro sito su Arrakis."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Su Arrakis",
+   "text": "Resta sulla roccia: $(l:dune:ver)il verme$(/l) sente i passi sulla sabbia. Rinasci al tuo sito finché non dormi in un letto.$(br2)Il caldo ti risparmia per $(l)10$() minuti. Poi servono ombra, $(l:dune:eau)acqua$(/l) e una tuta distillante."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "La tua borsa",
+   "text": "Questa guida, il libro delle missioni, una borraccia, $(l)4$() acque pure, pane, una torcia, ferro, rame, filo, assi, fibre di plastica.$(br2)La tua Casa aggiunge $(l:dune:maisons)il suo equipaggiamento$(/l). Borsa piena? Il resto aspetta che ci sia posto."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Cosa fare subito",
+   "text": "$(li)Un piccone di ferro.$(li)Una trappola del vento, per l'acqua.$(li)La maschera della tuta: contro il caldo, sostituisce l'elmo.$(li)Un baule e un letto.$(li)Il libro delle missioni, che indica il seguito.$(br2)Ti sei perso? Accovacciati e fai clic destro con questa guida: il tuo consigliere risponde."
+  }
+ ]
+}

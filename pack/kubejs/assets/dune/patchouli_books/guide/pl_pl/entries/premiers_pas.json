@@ -1,0 +1,34 @@
+{
+ "name": "Pierwsze minuty",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:depart",
+ "sortnum": 0,
+ "priority": true,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Przed lądowaniem",
+   "text": "Budzisz się w ładowni galeonu Gildii. Nic cię tam nie zrani, a pragnienie poczeka: nie spiesz się.$(br2)Ekran przedstawia sześć potęg. Wybierz, złóż przysięgę, a twój statek odleci.$(br2)Ekran pozostaje otwarty, dopóki nie złożysz przysięgi."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Twój świat",
+   "text": "Atrydzi, Harkonnenowie, Corrino i Bene Gesserit zaczynają na swojej planecie. Zadanie czeka za ladą Gildii.$(br2)Statek na Arrakis jest darmowy i odlatuje, kiedy chcesz: proponuje go przycisk, a klawisz $(l)Z$() go przywraca.$(br2)Fremeni i przemytnicy lądują od razu w swoim miejscu na Arrakis."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Na Arrakis",
+   "text": "Trzymaj się skały: $(l:dune:ver)czerw$(/l) słyszy kroki na piasku. Odradzasz się w miejscu lądowania, dopóki nie prześpisz się w łóżku.$(br2)Upał oszczędza cię przez $(l)10$() minut. Potem potrzebujesz cienia, $(l:dune:eau)wody$(/l) i filtrfraka."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Twoja torba",
+   "text": "Ten przewodnik, księga zadań, manierka, $(l)4$() czyste wody, chleb, pochodnia, żelazo, miedź, nić, deski, włókna plastikowe.$(br2)Twój Ród dokłada $(l:dune:maisons)swój ekwipunek$(/l). Pełna torba? Reszta poczeka na miejsce."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Od czego zacząć",
+   "text": "$(li)Żelazny kilof.$(li)Łapacz wiatru, żeby mieć wodę.$(li)Maska filtrfraka: na upał zastępuje hełm.$(li)Skrzynia i łóżko.$(li)Księga zadań, która podaje następny krok.$(br2)Nie wiesz, co dalej? Kucnij i kliknij prawym z tym przewodnikiem: doradca odpowie."
+  }
+ ]
+}

@@ -6,22 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "À ta première arrivée, un écran montre les six puissances, leur planète, leur difficulté et leur but : c'est là que tu choisis ton camp. Le choix est définitif : un second serment est refusé.$(br2)Chacun jure pour soi, mais ton équipe partage sa progression : mettez-vous d'accord avant.$(br2)Les messages s'affichent à droite de l'écran ; la touche $(l)Z$() ouvre le journal, qui les garde tous."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Fremen",
-   "text": "Le peuple du désert. Ils gardent l'eau des morts, chevauchent Shai-Hulud et attendent le Lisan al-Gaib.$(br2)Départ : $(l)+15$() de réputation fremen, un literjon. Histoire : sietch Tabr, Stilgar, le krys, le rêve de Liet-Kynes."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Atréides",
-   "text": "La Maison du duc Leto, venue de Caladan recevoir le fief d'Arrakis, qui est un piège.$(br2)Départ : $(l)+5$(), une épée de plastacier. Histoire : Arrakeen, Gurney, Hawat, Duncan Idaho, la trahison de Yueh."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Harkonnen",
-   "text": "La Maison du baron Vladimir, maîtres de l'épice par la peur. Les Fremen te haïssent ($(l)-50$()) : pas de caravane.$(br2)Départ : un pistolet maula. Histoire : Carthag, Rabban, Thufir Hawat, l'arène de Feyd-Rautha, le tribut à Giedi Prime."
+   "text": "Le serment se prête à bord du long-courrier, avant de débarquer : voir $(l:dune:maisons)Choisir sa Maison$(/l). Il engage : un second serment est refusé.$(br2)Chacun jure pour soi, mais votre équipe partage sa progression : mettez-vous d'accord avant.$(br2)Les messages s'affichent à droite de l'écran ; la touche $(l)Z$() ouvre le journal, qui les garde tous."
   },
   {
    "type": "patchouli:text",

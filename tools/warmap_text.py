@@ -18,7 +18,7 @@ land.carthag|Carthag|Carthag|Carthag|Carthag|Carthag|Carthag|Carthag|Карфа�
 land.imperial_basin|Imperial Basin|Bassin impérial|Imperiales Becken|Cuenca Imperial|Bacino Imperiale|Bacia Imperial|Basen Imperialny|Имперская впадина|帝国盆地|제국 분지|帝国盆地
 land.funeral_plain|Funeral Plain|Plaine funèbre|Totenebene|Llanura Funeral|Piana Funebre|Planície Funerária|Równina Pogrzebowa|Погребальная равнина|葬送平原|장례 평원|葬礼平原
 land.habbanya|Habbanya Erg|Erg d'Habbanya|Habbanya-Erg|Erg de Habbanya|Erg di Habbanya|Erg Habbanya|Erg Habbanja|Эрг Хаббанья|ハバニヤ砂丘|하바니아 사구|哈班亚沙海
-land.sietch_tabr|Sietch Tabr|Sietch Tabr|Sietch Tabr|Sietch Tabr|Sietch Tabr|Sietch Tabr|Sicz Tabr|Сиетч Табр|シーチ・タブル|시에치 타브르|塔布西奇
+land.sietch_tabr|Sietch Tabr|Sietch Tabr|Sietch Tabr|Sietch Tabr|Sietch Tabr|Sietch Tabr|Sicz Tabr|Сиетч Табр|シーチ・タブル|시에치 타브르|塔布穴地
 land.southern_ergs|Southern Ergs|Ergs du sud|Südliche Ergs|Ergs del sur|Erg del sud|Ergs do sul|Południowe ergi|Южные эрги|南の大砂丘|남부 대사구|南方沙海
 land.polar_cap|Polar Cap|Calotte polaire|Polkappe|Casquete polar|Calotta polare|Calota polar|Czapa polarna|Полярная шапка|極冠|극관|极地冰冠
 since|Held since day %1$s|Depuis le jour %1$s|Gehalten seit Tag %1$s|En su poder desde el día %1$s|Tenuta dal giorno %1$s|Mantida desde o dia %1$s|W tych rękach od dnia %1$s|Удерживается со дня %1$s|%1$s日目から支配|%1$s일째부터 점령|自第%1$s天起占据

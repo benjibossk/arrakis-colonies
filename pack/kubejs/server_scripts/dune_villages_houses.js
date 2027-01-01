@@ -3,7 +3,7 @@
 // The sietches keep their numbers in VIL (dune_villages_engine.js); a House listed here replaces what it names.
 // People and places which are not in the books are ours: docs/LIVING_VILLAGES.md marks them [INV].
 const VIL_HOUSES = {
-  fremen: { npc: 'dune_npc_fremen_naib', hand: 'naib', eras: [1, 3], rep: 'fremen' },
+  fremen: { npc: 'dune_npc_fremen_naib', hand: 'naib', preset: 'fremen_naib', dim: 'dune:arrakis', places: [], town: 'town_fremen_arrakis_2', eras: [1, 3], rep: 'fremen' },
   // the steward of a fishing hamlet: an affair to settle, then the word of the Duke. No fight
   atreides: {
     npc: 'dune_npc_caladan_steward', hand: 'steward', preset: 'caladan_steward', dim: 'dune:caladan', anchor: 'caladan', folk: 'fisher', guard: 'atreides/knight',
@@ -21,6 +21,7 @@ const VIL_HOUSES = {
   // the overseer of a works on Giedi Prime: a quota, a false ledger, then the knife. Asleep once the House has fallen
   harkonnen: {
     npc: 'dune_npc_giedi_overseer', hand: 'overseer', preset: 'giedi_overseer', dim: 'dune:giedi_prime', folk: 'worker', guard: 'harkonnen/knight',
+    town: 'town_harkonnen_giedi_2',   // dune_villages_town.js
     places: ['giedi_factory', 'seat_harkonnen_giedi_prime_1', 'seat_harkonnen_giedi_prime_2', 'seat_harkonnen_giedi_prime_3', 'colony_harkonnen_1', 'colony_harkonnen_2', 'colony_harkonnen_3'],
     spots: { giedi_factory: [31, 1, 35] },   // where the structure has no marker: a clear floor of the template, inside the gate
     officer: 'dune_npc_harkonnen_officer', foes: ['atreides', 'fremen'], eras: [1, 1], sleeps: true, rep: 'harkonnen', rumours: 4, champ: 'overseer_champ',
@@ -38,6 +39,7 @@ const VIL_HOUSES = {
   // Asleep once the Emperor has lost Kaitain: the villages of Salusa Secundus are still his
   corrino: {
     npc: 'dune_npc_corrino_bailiff', hand: 'bailiff', preset: 'corrino_bailiff', dim: 'dune:kaitain',
+    town: 'town_corrino_kaitain_2',   // dune_villages_town.js
     places: ['colony_corrino_1', 'colony_corrino_2', 'colony_corrino_3'],
     foes: ['atreides', 'fremen', 'smugglers'], eras: [1, 1], sleeps: true, rep: 'corrino', champ: 'patent_trial', prey: 'brigands', rumours: 3,
     look: { naib: 'dune:corrino/aristocrat', keeper: 'dune:corrino/noble' },
@@ -50,6 +52,7 @@ const VIL_HOUSES = {
   salusa: {
     npc: 'dune_npc_salusa_warden', hand: 'warden', preset: 'salusa_warden', dim: 'dune:salusa_secundus',
     places: ['colony_salusa_1', 'colony_salusa_2', 'colony_salusa_3'],
+    town: 'town_corrino_salusa_2',   // dune_villages_town.js
     foes: ['atreides', 'fremen', 'smugglers'], eras: [1, 3], words: 'corrino', rep: 'corrino', champ: 'patent_trial', prey: 'brigands', rumours: 3,
     look: { naib: 'dune:corrino/knight', keeper: 'dune:corrino/noble' },
     needs: [['minecraft:iron_ingot', 12], ['create:andesite_alloy', 12], ['minecraft:leather', 8], ['minecraft:arrow', 32], ['create:iron_sheet', 10], ['minecraft:bread', 16]],
@@ -62,6 +65,7 @@ const VIL_HOUSES = {
   smugglers: {
     npc: 'dune_npc_smuggler_captain', hand: 'captain', preset: 'smuggler_captain', dim: 'dune:arrakis',
     places: ['colony_smugglers_1', 'colony_smugglers_2', 'colony_smugglers_3'],
+    town: 'town_smugglers_arrakis_2',   // dune_villages_town.js
     foes: ['harkonnen', 'corrino'], eras: [1, 3], rep: 'smugglers', shares: [200, 350], rumours: 3,
     look: { naib: 'dune:contrebande/knight', keeper: 'dune:contrebande/knight' },
     needs: [['create:fluid_pipe', 8], ['create:cogwheel', 10], ['minecraft:barrel', 4], ['minecraft:leather', 8], ['create:iron_sheet', 10], ['minecraft:string', 16]],
@@ -74,6 +78,7 @@ const VIL_HOUSES = {
   bene_gesserit: {
     npc: 'dune_npc_wallach_proctor', hand: 'proctor', preset: 'wallach_proctor', dim: 'dune:wallach_ix',
     places: ['colony_bene_gesserit_1', 'colony_bene_gesserit_2', 'colony_bene_gesserit_3'],
+    town: 'town_bene_gesserit_wallach_2',   // dune_villages_town.js
     foes: [], eras: [0, 0], never: true, rep: 'bene_gesserit', gift: ['minecraft:experience_bottle', 4], prey: 'brigands', rumours: 3,
     look: { naib: 'dune:benegesserit/noble', keeper: 'dune:benegesserit/noble' },
     needs: [['minecraft:paper', 16], ['minecraft:book', 4], ['minecraft:candle', 8], ['minecraft:white_wool', 12], ['minecraft:glass_bottle', 8], ['create:shaft', 12]],

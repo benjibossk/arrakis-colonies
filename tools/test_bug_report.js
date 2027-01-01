@@ -28,11 +28,17 @@ for (const run of [command.run, command.kids[0].run]) {
   assert.strictEqual(said[1].url, 'https://github.com/benjibossk/arrakis-colonies/issues/new?template=bug.yml')
   assert(said[2].url.startsWith('https://discord.gg/'))
 }
+// with a play log being written, /bug also says where it is
+const context = vm.createContext({ TR: line, playLogOn: () => true, ServerEvents: { commandRegistry: f => f(event) } })
+vm.runInContext(source, context)
+const withLog = []
+command.run({ source: { sendSystemMessage: t => withLog.push(t) } })
+assert.deepStrictEqual(withLog.map(t => t.key), ['bug.public', 'bug.link', 'bug.log', 'bug.discord'])
 assert(fs.existsSync(path.join(root, '.github', 'ISSUE_TEMPLATE', 'bug.yml')), 'the form the link opens')
 
 const dir = ['server', 'kubejs', 'assets', 'dune', 'lang']
 for (const f of fs.readdirSync(path.join(root, ...dir))) {
   const text = JSON.parse(read(...dir, f))
-  for (const k of ['public', 'link', 'discord', 'hover']) assert(text['dune.bug.' + k], f + ' dune.bug.' + k)
+  for (const k of ['public', 'link', 'discord', 'hover', 'log']) assert(text['dune.bug.' + k], f + ' dune.bug.' + k)
 }
 console.log('ok')

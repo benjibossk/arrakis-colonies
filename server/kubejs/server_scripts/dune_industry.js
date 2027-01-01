@@ -57,7 +57,7 @@ const indName = id => Text.translate((IND_BLOCKS.indexOf(id) >= 0 ? 'block.' : '
 const IND_BLOCKS = ['dune:ind_stravidium_rock', 'dune:ind_creosote', 'dune:ind_vine']
 
 function indPay(s, p, n) {
-  if (n > 0) s.runCommandSilent(`give ${p.username} dune:solari ${n}`)
+  if (n > 0) dvGive(s, p, 'dune:solari', n)
   p.tell(TR('ind.pay', String(n)).color('gold'))
 }
 
@@ -166,7 +166,7 @@ function indHarvest(s, p, key) {
   if (src.shears && String(p.mainHandItem.id) != 'minecraft:shears') { opsHandsOff(p, 'ind.no.shears'); return false }
   indSecure(s, st, run)
   run.marks = run.marks.filter(m => indKey(m[0], m[1], m[2], m[3]) != key)
-  s.runCommandSilent(`give ${p.username} ${src.raw} ${IND.give}`)
+  dvGive(s, p, src.raw, IND.give)
   if (!run.marks.length) { indStop(s, st, run); p.tell(TR('ind.done').color('green')) }
   indSave(s, st)
   return true
@@ -194,7 +194,7 @@ function indWorkshop(s, p, key) {
   if (n < 1) return p.tell(TR('ind.need.' + key).color('red'))
   dvTake(p, w.from, n)
   if (w.tool) dvTake(p, w.tool, n)
-  s.runCommandSilent(`give ${p.username} ${to} ${n}`)
+  dvGive(s, p, to, n)
   p.tell(TR('ind.worked.' + key, String(n)).color('green'))
 }
 function indSell(s, p, who) {
@@ -231,7 +231,7 @@ function indOrder(s, p, kind) {
   if (!(st.paid[indUid(p)] || {})['site_' + kind]) return indNo(p, 'unknown')
   if (dvCount(p, 'dune:solari') < src.cost) return p.tell(TR('ind.short', String(src.cost), Text.translate('item.dune.solari')).color('red'))
   dvTake(p, 'dune:solari', src.cost)
-  s.runCommandSilent(`give ${p.username} ${src.raw} ${IND.lot}`)
+  dvGive(s, p, src.raw, IND.lot)
   p.tell(TR('ind.ordered', String(IND.lot), indName(src.raw)).color('green'))
 }
 

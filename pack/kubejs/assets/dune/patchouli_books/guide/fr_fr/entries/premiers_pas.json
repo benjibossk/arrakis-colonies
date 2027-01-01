@@ -1,0 +1,34 @@
+{
+ "name": "Premières minutes",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:depart",
+ "sortnum": 0,
+ "priority": true,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Avant de débarquer",
+   "text": "Vous vous éveillez dans la cale d'un long-courrier de la Guilde. Rien ne peut vous y blesser et la soif attend : prenez votre temps.$(br2)Un écran présente les six puissances. Choisissez, jurez, et votre vaisseau part.$(br2)L'écran reste ouvert tant que vous n'avez pas juré."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Votre monde",
+   "text": "Atréides, Harkonnen, Corrino et Bene Gesserit commencent sur leur planète. Votre mission vous attend derrière le comptoir de la Guilde.$(br2)Le vaisseau pour Arrakis est gratuit et part quand vous voulez : un bouton vous l'offre, et la touche $(l)Z$() le rouvre.$(br2)Fremen et contrebandiers vont droit à leur site d'Arrakis."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Sur Arrakis",
+   "text": "Restez sur la roche : $(l:dune:ver)le ver$(/l) entend les pas sur le sable. Votre site est votre point de réapparition, jusqu'à ce que vous dormiez dans un lit.$(br2)La chaleur vous épargne $(l)10$() minutes. Ensuite il faut de l'ombre, $(l:dune:eau)de l'eau$(/l) et un distille."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Votre sac",
+   "text": "Ce guide, le livre de quêtes, une gourde, $(l)4$() eaux pures, du pain, une torche, du fer, du cuivre, du fil, des planches, des fibres de plastique.$(br2)Votre Maison ajoute $(l:dune:maisons)son équipement$(/l). Sac plein ? Le reste attend qu'une place se libère."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Les premiers gestes",
+   "text": "$(li)Une pioche en fer.$(li)Un piège à vent, pour l'eau.$(li)La capuche de distille : contre la chaleur, elle remplace le casque.$(li)Un coffre et un lit.$(li)Le livre de quêtes, qui donne la suite.$(br2)Perdu ? Accroupi, clic droit avec ce guide : votre conseiller répond."
+  }
+ ]
+}

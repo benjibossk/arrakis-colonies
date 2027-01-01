@@ -31,9 +31,10 @@ function vilPlaceAt(level, x, y, z, house) {
   const own = law.spots ? law.spots[kind] : null
   let spot = null
   if (own) {
-    let turn = String(found.getPieces().get(0).getRotation()).toLowerCase()
-    let to = stpAt({ box: [Number(b.minX()), 0, Number(b.minZ()), Number(b.maxX()), 0, Number(b.maxZ())], rot: turn.indexOf('counter') >= 0 ? 3 : turn.indexOf('180') >= 0 ? 2 : turn.indexOf('90') >= 0 ? 1 : 0 }, own[0], own[2])   // dune_storyplaces.js
-    spot = { x: to[0], y: Number(b.minY()) + own[1], z: to[1] }
+    // the box of the piece: the one of the whole structure is 12 blocks larger on each side when the ground is shaped around it
+    let piece = found.getPieces().get(0), f = piece.getBoundingBox(), turn = String(piece.getRotation()).toLowerCase()
+    let to = stpAt({ box: [Number(f.minX()), 0, Number(f.minZ()), Number(f.maxX()), 0, Number(f.maxZ())], rot: turn.indexOf('counter') >= 0 ? 3 : turn.indexOf('180') >= 0 ? 2 : turn.indexOf('90') >= 0 ? 1 : 0 }, own[0], own[2])   // dune_storyplaces.js
+    spot = { x: to[0], y: Number(f.minY()) + own[1], z: to[1] }
   }
   return { spot: spot, k: kind + ':' + Number(c.x) + ',' + Number(c.z), r: Math.ceil(wide / 2) + 16,
     x: Math.floor((Number(b.minX()) + Number(b.maxX())) / 2), z: Math.floor((Number(b.minZ()) + Number(b.maxZ())) / 2) }

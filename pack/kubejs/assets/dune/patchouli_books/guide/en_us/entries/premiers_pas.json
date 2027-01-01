@@ -1,0 +1,34 @@
+{
+ "name": "First ten minutes",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:depart",
+ "sortnum": 0,
+ "priority": true,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Before you land",
+   "text": "You wake in the hold of a Guild Heighliner. Nothing can hurt you there and thirst waits: take your time.$(br2)A screen presents the six powers. Choose, swear, and your ship leaves.$(br2)The screen stays open until you have sworn."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Your world",
+   "text": "Atreides, Harkonnen, Corrino and Bene Gesserit start on their own planet. Your mission waits behind the Guild counter.$(br2)The ship to Arrakis is free and leaves when you want: a button offers it, and the $(l)Z$() key brings it back.$(br2)Fremen and Smugglers go straight to their site on Arrakis."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "On Arrakis",
+   "text": "Stay on rock: $(l:dune:ver)the worm$(/l) hears steps on sand. Your site is your respawn point until you sleep in a bed.$(br2)The heat spares you for $(l)10$() minutes. After that you need shade, $(l:dune:eau)water$(/l) and a stillsuit."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Your bag",
+   "text": "This guide, the quest book, a canteen, $(l)4$() purified waters, bread, a torch, iron, copper, string, planks, plastic fibers.$(br2)Your House adds $(l:dune:maisons)its equipment$(/l). Bag full? The rest waits until there is room."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "First things to do",
+   "text": "$(li)An iron pickaxe.$(li)A windtrap, for water.$(li)The stillsuit helmet: against the heat, it replaces the House's own.$(li)A chest and a bed.$(li)The quest book, which gives the next step.$(br2)Lost? Sneak and right-click with this guide: your counsellor answers."
+  }
+ ]
+}

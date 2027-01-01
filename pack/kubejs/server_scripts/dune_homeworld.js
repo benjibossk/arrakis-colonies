@@ -1,4 +1,4 @@
-// Home world prologue: an oath sworn near the wreck starts the game on the planet of the House
+// Home world prologue: an oath sworn in the hold of the Heighliner (or near the wreck, in older worlds) starts the game on the planet of the House
 // (docs/GAMEPLAY_DESIGN.md, 5.2). An officer gives the mission, then a free ship leaves for the site on Arrakis.
 // Nobody can be stuck: the button comes back at login and every five minutes, the Guild terminal has it too,
 // and arriving on Arrakis by any other way ends the prologue the same way.
@@ -27,7 +27,7 @@ function homeStart(server, p, key) {
   OathScreens.leaving(p, getFaction(p))
   p.tell(TR('home.depart', dvName(key)).color('gold'))
   landReady(server, getFaction(p)) // the site on Arrakis is built during the prologue
-  if (homeWork[key]) { homeWork[key].push(dvId(p)); return }
+  if (homeWork[key]) { if (homeWork[key].indexOf(dvId(p)) < 0) homeWork[key].push(dvId(p)); return }
   homeWork[key] = [dvId(p)]
   homePort(server, key)
 }
@@ -64,6 +64,7 @@ function homeArrive(server, p, key) {
   try { sent = dvSend(server, p, key) } catch (err) { console.error(`[dune] ${key} home world: ${err}`) }
   if (!sent) { landGo(server, p); return } // no spaceport: straight to Arrakis
   p.persistentData.putBoolean('dune_prologue_there', true)
+  p.persistentData.remove('dune_hold_oath')
   OathScreens.done(p)
   const port = dvStored(server, key)
   server.runCommandSilent(`execute in ${DV_PLANETS[key].dim} run spawnpoint ${p.username} ${port.x} ${port.y + 1} ${port.z}`)

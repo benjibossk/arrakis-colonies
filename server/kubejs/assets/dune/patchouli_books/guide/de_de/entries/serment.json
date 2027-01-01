@@ -6,22 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Bei deiner ersten Ankunft zeigt ein Bildschirm die sechs Mächte, ihre Heimatwelt, ihre Schwierigkeit und ihr Ziel: Dort wählst du deine Seite. Die Wahl ist endgültig: Ein zweiter Eid wird abgelehnt.$(br2)Jeder schwört für sich, aber dein Team teilt den Fortschritt: Sprecht euch vorher ab.$(br2)Nachrichten erscheinen rechts im Bild; die Taste $(l)Z$() öffnet das Tagebuch, das alle aufbewahrt."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Fremen",
-   "text": "Das Volk der Wüste. Sie bewahren das Wasser der Toten, reiten Shai-Hulud und erwarten den Lisan al-Gaib.$(br2)Start: $(l)+15$() Fremen-Ruf, ein Literjon. Geschichte: Sietch Tabr, Stilgar, das Crysmesser, Liet-Kynes' Traum."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Atreides",
-   "text": "Das Haus von Herzog Leto, von Caladan gekommen, um das Lehen Arrakis zu empfangen, das eine Falle ist.$(br2)Start: $(l)+5$(), ein Plasstahl-Schwert. Geschichte: Arrakeen, Gurney, Hawat, Duncan Idaho, Yuehs Verrat."
-  },
-  {
-   "type": "patchouli:text",
-   "title": "Harkonnen",
-   "text": "Das Haus von Baron Vladimir, Herren über das Spice durch Furcht. Die Fremen hassen dich ($(l)-50$()): keine Karawanen.$(br2)Start: eine Maula-Pistole. Geschichte: Carthag, Rabban, Thufir Hawat, Feyd-Rauthas Arena, der Tribut nach Giedi Prime."
+   "text": "Der Eid wird an Bord des Heighliners geschworen, vor der Landung: siehe $(l:dune:maisons)Ein Haus wählen$(/l). Er bindet: Ein zweiter Eid wird abgelehnt.$(br2)Jeder schwört für sich, aber dein Team teilt den Fortschritt: Sprecht euch vorher ab.$(br2)Nachrichten erscheinen rechts im Bild; die Taste $(l)Z$() öffnet das Tagebuch, das alle aufbewahrt."
   },
   {
    "type": "patchouli:text",

@@ -12,6 +12,7 @@ const VIL = {
   safe: 7, again: 7,                // days: protected after a taking; between two attempts to take a village from its chief
   led: 3,                           // villages led by one team, of any kind
   rumours: 6,
+  raid: 3,                          // a raid about one day in so many, for each village (dune_villages_raids.js). 0: never
   share: { spice: 12, water: 1 },   // once a day for the team of the chief, when the need of the day is met
   prize: { water: 8, rep: 10 },     // once for each village, whoever takes it
   // one need a day, the same for everybody
@@ -39,7 +40,7 @@ function vilHash(text) {
 const vilKind = v => v.k.split(':')[0]
 const vilGet = (st, k) => st.list.find(v => v.k == k) || null
 // The numbers an operator may change (/dune_villages rule), with their limits. raw: what the save keeps
-const VIL_RULES = { own: [0, 100], team: [0, 100], oath: [0, 100], lose: [0, 100], rest: [0, 30], safe: [0, 60], again: [0, 60], led: [1, 20] }
+const VIL_RULES = { own: [0, 100], team: [0, 100], oath: [0, 100], lose: [0, 100], rest: [0, 30], safe: [0, 60], again: [0, 60], led: [1, 20], raid: [0, 30] }
 function vilRules(raw) {
   let st = null
   try { st = JSON.parse(String(raw || '')) } catch (err) { st = null }
@@ -165,6 +166,7 @@ const vilLose = (v, id) => -vilRaise(vilMan(v, id), -VIL.lose)
 // over: the chief this challenge was made against. Anybody else who came to lead meanwhile keeps the village
 function vilWin(v, id, name, lives, day, over) {
   if (v.chief && v.chief != over) return false
+  v.past = [v.chief ? v.name : vilNaib(v), v.chief ? 'chief' : lives ? 'sworn' : 'dead']   // what the people say of the one before
   v.lives = v.chief ? !!v.lives : !!lives   // a new chief changes nothing for the one who stands there
   v.chief = id
   v.name = name
@@ -186,6 +188,7 @@ function vilShare(v, team, day) {
 // the chief gives the sietch back. One who swore leads again; after a death somebody else does
 function vilLeave(v) {
   if (!v.lives) v.turn++
+  if (v.chief) v.past = [v.name, 'left']
   delete v.chief
   delete v.name
   delete v.lives

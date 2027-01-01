@@ -221,7 +221,7 @@ function netRepaired(s, st, id, p) {
   s.players.forEach(q => {
     if (!netInArrakis(q) || netFar(q, rec.yard[0], rec.yard[2]) > 32) return
     let k = id + '/' + q.uuid
-    if (!st.paid[k]) { st.paid[k] = true; s.runCommandSilent(`give ${q.username} dune:solari ${NET_PAY}`) }
+    if (!st.paid[k]) { st.paid[k] = true; dvGive(s, q, 'dune:solari', NET_PAY) }
   })
   s.tell(TR('net.repaired', String(p.username), String(id), String(netCountDone(st.done)), String(NET_IDS.length)).color('gold'))
   if (netLayers(st.done).length > 0 && netCountDone(st.done) <= NET_LAYERS.length) s.tell(TR('net.layer.' + NET_LAYERS[netCountDone(st.done) - 1]).color('aqua'))

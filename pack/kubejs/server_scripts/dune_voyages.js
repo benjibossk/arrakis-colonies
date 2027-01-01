@@ -283,6 +283,12 @@ function dvSend(server, p, key) {
 }
 
 // ---------- money ----------
+// n of an item, whose text may carry components. Never the command `give`: it also throws a false item on the ground for the
+// sound, which MineColonies refuses on the land of a village and puts back in the bag, one item too many
+function dvGive(s, p, what, n) {
+  for (let left = Number(n); left > 0; left -= 64) p.give(Item.of(what, Math.min(64, left)))
+}
+
 function dvCount(p, id) {
   const inv = p.getInventory()
   var i, n = 0, st

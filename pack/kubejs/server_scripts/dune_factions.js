@@ -351,7 +351,7 @@ function serment(p, f) {
   p.persistentData.putString('faction', f)
   p.tags.add('faction_' + f)
   noteOath(p)
-  p.give(F.don)
+  houseGive(p, F.don, 1) // dune_houses.js
   houseKit(p)
   houseBody(p.server, p)
   // Added, not replaced: what was earned before the oath is kept
@@ -365,6 +365,7 @@ function serment(p, f) {
   const server = p.server, name = p.username
   server.scheduleInTicks(1, () => server.runCommandSilent(`ftbquests change_progress ${name} complete ${QUEST_IDS[f]}`))
   landOath(p)
+  playNote(p.server, 'oath|' + f + (String(p.persistentData.getString('dune_kit_owed')) === '' ? '' : '|bag_full')) // dune_playlog.js
   return 1
 }
 

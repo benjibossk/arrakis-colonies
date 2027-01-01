@@ -10,7 +10,7 @@ const SGE_AT_HAND = 64, SGE_AROUND = 96   // blocks from the middle: a player wh
 const SGE_KEPT = 48 * 3600 * 1000         // a plot its holder has not come back to for two real days is given back
 const SGE_OPS = 2
 // live: the assault under way, never written down: after a restart there is none, and none begins by itself
-const sgeMem = { read: false, st: null, bad: false, blocks: {}, ground: null, dirty: false, live: null, clock: 0, summoning: false, confirm: {}, looked: {}, wait: 0, told: '', slow: 0 }
+const sgeMem = { read: false, st: null, bad: false, blocks: {}, ground: null, dirty: false, live: null, clock: 0, summoning: false, confirm: {}, shown: {}, looked: {}, wait: 0, told: '', slow: 0 }
 
 // ---------- saved data ----------
 // dune_siege: the state; dune_siege_blocks: { "x,y,z": [kind, 2 for a double slab, gone] } on the square, gone: the state it had when
@@ -31,9 +31,26 @@ function sgeLoad(s) {
   }
   return sgeMem.st
 }
+// dune_siege_log: only for the play log, no rule reads it. The siege has no field the log knows, and its state is gone once
+// the ground is given back. Written when it changes; the trials of an operator are left out
+function sgeLog(s, end, lost) {
+  try {
+    let st = sgeMem.st, old = s.persistentData.getString('dune_siege_log'), log = old ? JSON.parse(old) : {}
+    // 'run' and 'fight' are the two states the log watches for a siege that does not move any more
+    log.run = st && !st.robot ? { id: st.doctrine || 'none', state: st.phase == 'raise' ? 'run' : st.phase == 'assault' ? 'fight' : st.phase, step: st.bait ? 'spice ' + st.bait.n : 'no spice' } : null
+    if (end && log.run) {
+      let kind = lost ? 'lost' : 'done'
+      if (!log[kind]) log[kind] = {}
+      log[kind][end] = Date.now()
+    }
+    let now = JSON.stringify(log)
+    if (now != old && (old || log.run)) s.persistentData.putString('dune_siege_log', now)
+  } catch (err) { console.warn('[dune] siege not told to the play log: ' + err) }
+}
 function sgePut(s) {
   if (sgeMem.bad) return
   sgeMem.dirty = false
+  sgeLog(s)
   if (!sgeMem.st) {
     Array.from(['dune_siege', 'dune_siege_blocks', 'dune_siege_ground']).forEach(k => s.persistentData.putString(k, ''))
     return
@@ -73,6 +90,13 @@ function sgeForce(s, st, on) {
   st.forced = on
   sgeMem.dirty = true
 }
+// Does a road between villages cross a plot with this corner, now or later? It is laid bend by bend, when somebody comes near:
+// a plot bare a moment ago would be refused, or cut in two. Answers for every plot within `far` of this one
+function sgeRoads(s, x, z, far) {
+  if (typeof vroNearby != 'function') return () => false
+  const near = vroNearby(s, FRONT_DIM, x + SGE_HEART, z + SGE_HEART, far * 1.5 + SGE_WIDE + 20)
+  return (px, pz) => near.some(q => q[0] >= px - q[2] && q[1] >= pz - q[2] && q[0] < px + SGE_WIDE + q[2] && q[1] < pz + SGE_WIDE + q[2])
+}
 // Why no plot may be here: '' when it may. What cannot be read counts as a refusal. x, z: the corner of the square
 function sgeKeepOff(s, x, z) {
   const level = frontLevel(s), last = SGE_WIDE - 1, points = []
@@ -101,6 +125,7 @@ function sgeKeepOff(s, x, z) {
   if (frtHolds(s, FRONT_DIM, x + SGE_HEART, z + SGE_HEART)) return 'war'
   if (frtLoad(s).runs.concat(frtLoad(s).trash).some(run => run.dim == FRONT_DIM && off(run) < 100)) return 'war'
   if (landsHomes(level)({ x: x + SGE_HEART, z: z + SGE_HEART })) return 'place'
+  if (sgeRoads(s, x, z, 0)(x, z)) return 'road'
   return ''
 }
 // The bare ground as it is, column by column. { no } when it does not suit
@@ -148,7 +173,7 @@ function sgeSidesOf(low) {
 // survey for the few that look level. Returns the middle { x, z, far }, or null
 const SGE_LOOK = 128, SGE_LOOK_STEP = 8, SGE_LOOK_TRIES = 6, SGE_LOOK_MS = 300   // no longer than this: the server waits meanwhile
 function sgeFlat(s, x, z, why) {
-  const highs = {}, lived = landsHomes(frontLevel(s))
+  const highs = {}, lived = landsHomes(frontLevel(s)), road = sgeRoads(s, x, z, SGE_LOOK)
   const high = (a, b) => {
     let k = a + ',' + b
     if (highs[k] === undefined) highs[k] = opsLoaded(s, { dim: FRONT_DIM, x: a, z: b }) ? opsHigh(s, { dim: FRONT_DIM }, a, b) : null
@@ -172,7 +197,7 @@ function sgeFlat(s, x, z, why) {
   spots.sort((a, b) => a.far - b.far)
   for (let i = 0; i < spots.length && tries < SGE_LOOK_TRIES && Date.now() - from < SGE_LOOK_MS; i++) {
     let q = spots[i]
-    if (!level(q) || !sgeReady(s, q) || lived({ x: q.x + SGE_HEART, z: q.z + SGE_HEART })) continue
+    if (road(q.x, q.z) || !level(q) || !sgeReady(s, q) || lived({ x: q.x + SGE_HEART, z: q.z + SGE_HEART })) continue
     tries++
     let g = sgeSurvey(s, q.x, q.z), no = g.no || (sgeSidesOf(g.low).length ? sgeKeepOff(s, q.x, q.z) : 'sides')
     if (!no) return { x: q.x + SGE_HEART, z: q.z + SGE_HEART, far: Math.round(q.far) }
@@ -180,6 +205,8 @@ function sgeFlat(s, x, z, why) {
   }
   return null
 }
+// The plot named is good to the block: whoever walks there and stops a few blocks away means that one
+const SGE_SHOWN = 8
 // a refusal for the ground says where to go instead
 function sgeNoGround(s, p, key, x, z) {
   sgeNo(p, key, key == 'steep' ? SGE_SLOPE : '')
@@ -188,6 +215,7 @@ function sgeNoGround(s, p, key, x, z) {
   if (sgeMem.looked[id] !== undefined && sgeMem.clock - sgeMem.looked[id] < 5) return false
   sgeMem.looked[id] = sgeMem.clock
   const q = sgeFlat(s, x, z)
+  if (q) sgeMem.shown[id] = q
   p.tell((q ? TR('sge.flat', q.x, q.z, q.far) : TR('sge.flat.none')).color('yellow'))
   return false
 }
@@ -211,10 +239,11 @@ function sgeRent(s, p) {
   const left = sgeNextDoctrine(past), next = left || (typeof prvOpen == 'function' && prvOpen(s) ? 'mass' : null)
   if (!next) return sgeNo(p, 'done')
   if (dvCount(p, 'dune:solari') < SGE_LEASE) return sgeNo(p, 'solari', SGE_LEASE)
-  const x = Math.floor(p.x) - SGE_HEART, z = Math.floor(p.z) - SGE_HEART
+  const shown = sgeMem.shown[id], there = shown && Math.hypot(shown.x + 0.5 - p.x, shown.z + 0.5 - p.z) <= SGE_SHOWN
+  const x = (there ? shown.x : Math.floor(p.x)) - SGE_HEART, z = (there ? shown.z : Math.floor(p.z)) - SGE_HEART
   if (!sgeReady(s, { x: x, z: z })) return sgeNo(p, 'far')
   const off = sgeKeepOff(s, x, z)
-  if (off == 'place') return sgeNoGround(s, p, off, x, z)
+  if (off == 'place' || off == 'road') return sgeNoGround(s, p, off, x, z)
   if (off) return sgeNo(p, off, SGE_KEEP_OFF)
   const g = sgeSurvey(s, x, z)
   if (g.no) return sgeNoGround(s, p, g.no, x, z)
@@ -493,6 +522,7 @@ function sgeOff(s, st, why) {
   if (typeof sghCalledOff == 'function') sghCalledOff(st)
   st.word = !st.robot
   sgePut(s)
+  sgeLog(s, 'assault|called_off|' + why)
   console.info(`SIEGE off ${st.num} ${why}`)
   sgeWord(s, st)
 }
@@ -515,6 +545,7 @@ function sgeOver(s, st, end) {
   // the stake of spice has its own bill (dune_siege_stake.js): no siege is won or lost by it
   const bait = st.bait ? prvOver(s, st, end, live) : null
   if (bait) report.burnt = -1
+  sgeLog(s, bait ? (bait.kept ? 'spice|kept' : 'spice|gone') : end, bait ? !bait.kept : taken)
   if (!st.robot && !bait) {
     let past = sgePast(s), mine = past[st.owner] || (past[st.owner] = {})
     mine.last = st.doctrine
@@ -654,6 +685,7 @@ function sgeLeave(s, p) {
   st.end = 'left'
   st.phase = 'clear'
   sgePut(s)
+  sgeLog(s, 'left')
   p.tell(TR('sge.leaving').color('yellow'))
   return true
 }
@@ -859,7 +891,7 @@ function sgeStop(s, tell) {
     if (sgeMem.live) sgeHome(s)
     sgeDisarm(s)
     if (st.phase == 'raise' && !sgeMem.ground) sgeNothing(s, st, 'stopped')
-    else { st.phase = 'clear'; st.end = st.robot ? 'off' : 'left'; sgePut(s) }
+    else { st.phase = 'clear'; st.end = st.robot ? 'off' : 'left'; sgePut(s); sgeLog(s, 'left') }
   })
 }
 

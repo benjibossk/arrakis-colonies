@@ -1,7 +1,7 @@
 // Outposts: rules only, no game call (tested by tools/test_outpost.js). docs/LIVING_STORY.md, section 3.8.
 // A flag on open ground with a garrison that eats. Fed, it gives its House spice every war day. It can be raided, one
 // war day after a warning. Losing it costs the post, its men and its store: never a base, a colony nor a claim.
-// data: { seq, posts: [post], raid: null or raid, rubble: [[x, y, z]] }
+// data: { seq, posts: [post], raid: null or raid, rubble: [[x, y, z]], done, lost: the last raid held or lost by each House }
 
 const OUTPOST_MAX = 3                 // posts of one House
 const OUTPOST_SHEETS = 32             // iron sheets of a new post; free on the ground of an operation just won
@@ -33,6 +33,11 @@ function outpostRemove(data, id) {
   data.rubble = data.rubble.concat(o.blocks)
   data.posts = data.posts.filter(q => q.id != id)
   if (data.raid && data.raid.id == id) data.raid = null
+}
+// How the raid on a post ended, how: 'done' (held) or 'lost'. The play log reads it: without it a raid closes without a word
+function outpostEnded(data, o, raid, how) {
+  if (!data[how]) data[how] = {}
+  data[how][o.house + '|raid'] = o.id + ':' + raid.day
 }
 const outpostRoom = o => {
   const room = { powder: 0, sheet: 0 }
@@ -88,6 +93,7 @@ function outpostTurn(data, day, see, foeOf, rnd) {
   else if (raid && day > raid.day && see.busy != raid.id) {
     let held = target.men.length >= outpostEnough(raid.foes)
     data.raid = null
+    outpostEnded(data, target, raid, held ? 'done' : 'lost')
     if (held) {
       target.men = target.men.slice(0, Math.max(1, Math.ceil(target.men.length / 2)))
       out.push({ what: 'held_alone', post: target, foe: raid.foe })

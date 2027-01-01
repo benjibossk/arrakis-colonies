@@ -1,0 +1,42 @@
+{
+ "name": "Wybór Rodu",
+ "icon": "dune:harkonnen_helmet",
+ "category": "dune:depart",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Sześć potęg, sześć początków. Ekwipunek startowy dostajesz tylko raz.$(br2)Pierwsza gra? Atrydzi są najłatwiejsi, Fremeni najtrudniejsi.$(br2)Wśród przyjaciół każdy może wybrać inny Ród albo ten sam."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Ród Atreidów",
+   "text": "Trudność: 1 z 5, łatwa$(br2)Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów.$(br2)$(l)Na start$(): Miecz z plastali, Hełm Atreidów, Łapacz wiatru, chleb x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Ród Harkonnenów",
+   "text": "Trudność: 2 z 5, normalna$(br2)Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą.$(br2)$(l)Na start$(): Pistolet maula, Hełm Harkonnenów, żelazo x16, węgiel x8, Płyta plastalowa x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Ród Corrinów",
+   "text": "Trudność: 2 z 5, normalna$(br2)Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atreidzi, Fremeni i Przemytnicy to wrogowie.$(br2)$(l)Na start$(): Ostrze Sardaukarów, Hełm sardaukara, Solari x60"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Przemytnicy",
+   "text": "Trudność: 3 z 5, trudna$(br2)Handlarze wodą i przewoźnicy przyprawy z biegunów i niecek, w tradycji Esmara Tueka. Bez sztandaru, tylko zysk i kodeks. Harkonnenowie i Imperator chcą waszych głów.$(br2)$(l)Na start$(): Kordelas przemytników, Hełm przemytnika, Solari x30, luneta, Przyprawa x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Bene Gesserit",
+   "text": "Trudność: 3 z 5, trudna$(br2)Zgromadzenie od pokoleń pracuje nad linią krwi i zasiało legendy wśród ludu pustyni. Bez wrogów i otwartej wojny: cierpliwość, głos i trucizna.$(br2)$(l)Na start$(): Kindżał, Hełm Bene Gesserit, Literjon x2, Przyprawa x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fremeni",
+   "text": "Trudność: 4 z 5, bardzo trudna$(br2)Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis.$(br2)$(l)Na start$(): Literjon, pełny filtrfrak, Stukacz"
+  }
+ ]
+}

@@ -20,7 +20,9 @@ const LAND_SPREAD = 440    // two sites are never farther apart: friends must be
 const LAND_RELIEF = 16     // steeper than this: the next spot is tried
 const LAND_AUTO = 64       // an oath sworn this close to the wreck moves the player at once
 const LAND_OFFER = 12000   // ticks during which "land with <name>" can be used after the oath
-const LAND_CALM = 32       // no worm and no natural patrol this close to a site
+const LAND_CALM = 32       // no worm this close to a site
+const LAND_PATROL = 64     // no natural patrol appears this close: as around the wreck
+const LAND_KEEP = 48       // and one that walks in from farther away goes no further than this
 const LandHeightmap = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const LandTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const LandBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
@@ -105,9 +107,12 @@ function landChunks(f, x, z) {
   return list
 }
 // A chunk is free without natural structure, container, colony, claim or long presence of players
-function landFree(lvl, cx, cz) {
+// scenery (optional): blocks with a memory that the world itself puts down, no sign of a dweller
+function landFree(lvl, cx, cz, scenery) {
   const c = lvl.getChunk(cx, cz), pos = new LandBlockPos(cx * 16 + 8, 64, cz * 16 + 8)
-  if (c.hasAnyStructureReferences() || c.getBlockEntitiesPos().size() > 0 || c.getInhabitedTime() > 72000) return false
+  let lived = 0
+  c.getBlockEntitiesPos().forEach(at => { if (!scenery || scenery.indexOf(String(lvl.getBlock(at.getX(), at.getY(), at.getZ()).id)) < 0) lived++ })
+  if (c.hasAnyStructureReferences() || lived > 0 || c.getInhabitedTime() > 72000) return false
   if (ImmColonies.getInstance().getColonyByPosFromWorld(lvl, pos) != null) return false
   const claims = ImmClaims.api()
   return !claims.isManagerLoaded() || claims.getManager().getChunk(new ImmChunkPos(lvl, pos)) == null
@@ -206,8 +211,10 @@ function landDone(server, f, ok) {
 function landMove(p, key, message) {
   const server = p.server, n = p.username
   const home = homePlanet(p) !== '' // the prologue ends here, whatever the way (dune_homeworld.js)
+  const aboard = hlWaiting(p)       // straight from the hold where the House was chosen (dune_heighliner.js)
   OathScreens.done(p)
   p.persistentData.remove('dune_site_wait')
+  p.persistentData.remove('dune_hold_oath')
   p.persistentData.remove('dune_prologue')
   p.persistentData.remove('dune_prologue_there')
   p.persistentData.putString('dune_site', key)
@@ -217,7 +224,9 @@ function landMove(p, key, message) {
   if (home) {
     homeTask(p, 'ship')
     oathGrace(p) // the grace of the oath was spent on the home world
-  } else graceful(server, p)
+  } else if (aboard) oathGrace(p) // or in the hold, while the site was built
+  else graceful(server, p)
+  if (p.persistentData.getBoolean('dune_landfall')) landfall(server, p, 80) // dune_welcome.js
   p.tell(TR(message).color('gold'))
 }
 // Builds the site of a House before anybody needs it
@@ -237,7 +246,7 @@ function landGo(server, p) {
   p.persistentData.putBoolean('dune_site_wait', true) // resumed at login after a logout or a restart
   OathScreens.leaving(p, f)
   p.tell(TR('landing.wait').color('gray'))
-  if (landWork[f]) { landWork[f].push(dvId(p)); return }
+  if (landWork[f]) { if (landWork[f].indexOf(dvId(p)) < 0) landWork[f].push(dvId(p)); return }
   landWork[f] = [dvId(p)]
   landPrepare(server, f, 0, {})
 }
@@ -261,8 +270,11 @@ function landOath(p) {
     if (!q) return
     landOffer[id] = server.getTickCount() + LAND_OFFER
     const o = duneOrigin(server)
+    if (hlWaiting(q)) { // the usual case: the ship leaves from the hold, and the player with it
+      if (DV_HOMEWORLD[getFaction(q)]) { homeStart(server, q, DV_HOMEWORLD[getFaction(q)]); return }
+      landGo(server, q)
     // A player who already lives elsewhere is asked first
-    if (String(q.level.dimension) === LAND_DIM && Math.hypot(q.x - o.x, q.z - o.z) < LAND_AUTO) {
+    } else if (String(q.level.dimension) === LAND_DIM && Math.hypot(q.x - o.x, q.z - o.z) < LAND_AUTO) {
       if (DV_HOMEWORLD[getFaction(q)]) { homeStart(server, q, DV_HOMEWORLD[getFaction(q)]); return }
       if (getFaction(q) === 'atreides') q.persistentData.putString('dune_site', 'atreides')
       else landGo(server, q)
@@ -312,6 +324,11 @@ ServerEvents.commandRegistry(e => {
 })
 
 PlayerEvents.loggedIn(e => {
+  // gone in the very moment of the oath: sworn, still in the hold, and no ship under way
+  if (hlWaiting(e.player) && getFaction(e.player) !== '' && homePlanet(e.player) === '' && !e.player.persistentData.getBoolean('dune_site_wait')) {
+    landOath(e.player)
+    return
+  }
   if (!e.player.persistentData.getBoolean('dune_site_wait')) return
   const server = e.server, id = dvId(e.player)
   server.scheduleInTicks(40, () => { const p = dvPlayer(server, id); if (p) landGo(server, p) })

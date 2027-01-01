@@ -1,0 +1,34 @@
+{
+ "name": "Primeros minutos",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:depart",
+ "sortnum": 0,
+ "priority": true,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Antes de aterrizar",
+   "text": "Despiertas en la bodega de un crucero de la Cofradía. Nada puede herirte allí y la sed espera: tómate tu tiempo.$(br2)Una pantalla presenta las seis potencias. Elige, jura y tu nave parte.$(br2)La pantalla sigue abierta hasta que hayas jurado."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Tu mundo",
+   "text": "Atreides, Harkonnen, Corrino y Bene Gesserit empiezan en su planeta. Tu misión espera tras el mostrador de la Cofradía.$(br2)La nave a Arrakis es gratis y sale cuando quieras: un botón te la ofrece y la tecla $(l)Z$() lo reabre.$(br2)Fremen y contrabandistas van directos a su lugar en Arrakis."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "En Arrakis",
+   "text": "Quédate en la roca: $(l:dune:ver)el gusano$(/l) oye los pasos en la arena. Reapareces en tu lugar de aterrizaje hasta que duermas en una cama.$(br2)El calor te perdona $(l)10$() minutos. Después necesitas sombra, $(l:dune:eau)agua$(/l) y un destiltraje."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Tu bolsa",
+   "text": "Esta guía, el libro de misiones, una cantimplora, $(l)4$() aguas puras, pan, una antorcha, hierro, cobre, hilo, tablones, fibras de plástico.$(br2)Tu Casa añade $(l:dune:maisons)su equipo$(/l). ¿Bolsa llena? El resto espera a que haya sitio."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Lo primero",
+   "text": "$(li)Un pico de hierro.$(li)Un atrapavientos, para el agua.$(li)La máscara del destiltraje: contra el calor, sustituye al casco.$(li)Un cofre y una cama.$(li)El libro de misiones, que da el siguiente paso.$(br2)¿Perdido? Agáchate y haz clic derecho con esta guía: tu consejero responde."
+  }
+ ]
+}

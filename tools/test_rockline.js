@@ -105,7 +105,7 @@ function play(defect) {
     TrnCreate: { RAILWAYS: { trains: { keySet: () => { looks++; return Array.from(trains.keys()) }, get: k => trains.get(k) } } },
     SROOM_DIM: DIM, ORIGIN_SAND: ['dune:erg', 'dune:deep_desert', 'dune:salt_flats'], CampHeightmap: {}, CRS_CLEAR: 110, crsTowns: () => towns,
     longLoad: (d, k) => d.getString(k), longSave: (d, k, t) => d.putString(k, t), ctItem: id => ({ translate: id }), attribut: (a, b) => `{id:"${a}",base:${b}}`,
-    addRep: (p, n, why, f) => { assert(f == 'smugglers' && why == 'rock_line'); p.rep = (p.rep || 0) + n },
+    dvGive: require('./fake_give.js'), addRep: (p, n, why, f) => { assert(f == 'smugglers' && why == 'rock_line'); p.rep = (p.rep || 0) + n },
     opsLoaded: (s, at) => w.loaded(at.x, at.z), opsCmd: (s, dim, c) => s.runCommandSilent(`execute in ${dim} run ${c}`)
   })
   const FILES = ['dune_rockline_engine.js', 'dune_rockline.js'], CALLS = ['rlCard', 'rlPlace', 'rlGifts', 'rlSwitch', 'rlReset', 'rlReady', 'rlLoadAll', 'rlMem']

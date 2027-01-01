@@ -48,13 +48,13 @@ t('dune.res.factor.how',
   "矿藏扫描仪会带你找到它们；在它指向下方的地方挖掘。指南中介绍各地物产的一页有说明。")
 t('dune.res.factor.worlds',
   'And some things come from one world only: diamonds from Giedi Prime, gold in quantity from Kaitain, crystals from Wallach IX, shigawire from Salusa Secundus, rice and wine from Caladan.|'
-  'Et certaines choses ne viennent que d\'un monde : les diamants de Giedi Prime, l\'or en quantité de Kaitain, les cristaux de Wallach IX, le shigavrille de Salusa Secundus, le riz et le vin de Caladan.|'
+  'Et certaines choses ne viennent que d\'un monde : les diamants de Giedi Prime, l\'or en quantité de Kaitain, les cristaux de Wallach IX, la shigavrille de Salusa Secundus, le riz et le vin de Caladan.|'
   'Und manches kommt nur von einer Welt: Diamanten von Giedi Prime, Gold in Mengen von Kaitain, Kristalle von Wallach IX, Shigadraht von Salusa Secundus, Reis und Wein von Caladan.|'
   'Y algunas cosas vienen de un solo mundo: diamantes de Giedi Prime, oro en cantidad de Kaitain, cristales de Wallach IX, hilo shiga de Salusa Secundus, arroz y vino de Caladan.|'
   'E certe cose vengono da un solo mondo: i diamanti da Giedi Prime, l\'oro in quantità da Kaitain, i cristalli da Wallach IX, il filo shiga da Salusa Secundus, riso e vino da Caladan.|'
   'E há coisas que só vêm de um mundo: diamantes de Giedi Prime, ouro em quantidade de Kaitain, cristais de Wallach IX, fio shiga de Salusa Secundus, arroz e vinho de Caladan.|'
-  'A niektóre rzeczy pochodzą tylko z jednego świata: diamenty z Giedi Prime, złoto w dużej ilości z Kaitainu, kryształy z Wallach IX, shigastruna z Salusy Secundus, ryż i wino z Kaladanu.|'
-  'А кое-что есть лишь в одном мире: алмазы на Гиеди Прайм, много золота на Кайтэйне, кристаллы на Уаллахе IX, шигаструна на Салусе Секундус, рис и вино на Каладане.|'
+  'A niektóre rzeczy pochodzą tylko z jednego świata: diamenty z Giedi Prime, złoto w dużej ilości z Kaitainu, kryształy z Wallach IX, shigadrut z Salusy Secundus, ryż i wino z Kaladanu.|'
+  'А кое-что есть лишь в одном мире: алмазы на Гиеди Прайм, много золота на Кайтэйне, кристаллы на Уаллахе IX, шигафибр на Салусе Секундус, рис и вино на Каладане.|'
   'そして一つの世界でしか手に入らないものもある。ダイヤモンドはジエディ・プライム、大量の金はカイテイン、結晶はウォラック9、シガワイヤーはサルーサ・セクンドゥス、米とワインはカラダンだ。|'
   '어떤 것은 한 세계에서만 난다. 다이아몬드는 지에디 프라임, 많은 금은 카이테인, 수정은 월락 9, 시가와이어는 살루사 세쿤두스, 쌀과 포도주는 칼라단이다.|'
   '还有些东西只产自一个世界：钻石产自羯地主星，大量黄金产自凯坦，晶体产自瓦拉赫九号星，志贺藤线产自萨鲁撒·塞康达斯，稻米和美酒产自卡拉丹。')
@@ -80,7 +80,7 @@ t('page2',
   'Ogni mondo ha un bene tutto suo:$(br2)Caladan: $(l)riso, vino, frutta, pesce$()$(br)Giedi Prime: $(l)diamanti$()$(br)Salusa Secundus: $(l)filo shiga$()$(br)Kaitain: $(l)oro$()$(br)Wallach IX: $(l)ametista$()$(br2)Solo le terre mai visitate hanno queste ricchezze.|'
   'Cada mundo guarda algo seu:$(br2)Caladan: $(l)arroz, vinho, frutas, peixe$()$(br)Giedi Prime: $(l)diamantes$()$(br)Salusa Secundus: $(l)fio shiga$()$(br)Kaitain: $(l)ouro$()$(br)Wallach IX: $(l)ametista$()$(br2)Só as terras nunca visitadas têm essas riquezas.|'
   'Każdy świat ma coś własnego:$(br2)Kaladan: $(l)ryż, wino, owoce, ryby$()$(br)Giedi Prime: $(l)diamenty$()$(br)Salusa Secundus: $(l)shigadrut$()$(br)Kaitain: $(l)złoto$()$(br)Wallach IX: $(l)ametyst$()$(br2)Tylko nigdy nieodwiedzone ziemie kryją te dobra.|'
-  'У каждого мира есть своё добро:$(br2)Каладан: $(l)рис, вино, фрукты, рыба$()$(br)Гиеди Прайм: $(l)алмазы$()$(br)Салуса Секундус: $(l)шигаструна$()$(br)Кайтэйн: $(l)золото$()$(br)Уоллах IX: $(l)аметист$()$(br2)Эти богатства есть только там, где никто ещё не бывал.|'
+  'У каждого мира есть своё добро:$(br2)Каладан: $(l)рис, вино, фрукты, рыба$()$(br)Гиеди Прайм: $(l)алмазы$()$(br)Салуса Секундус: $(l)шигафибр$()$(br)Кайтэйн: $(l)золото$()$(br)Уоллах IX: $(l)аметист$()$(br2)Эти богатства есть только там, где никто ещё не бывал.|'
   '星ごとに固有の産物がある。$(br2)カラダン：$(l)米、ワイン、果物、魚$()$(br)ジエディ・プライム：$(l)ダイヤモンド$()$(br)サルーサ・セクンドゥス：$(l)シガワイヤー$()$(br)カイテイン：$(l)金$()$(br)ワラックIX：$(l)アメジスト$()$(br2)まだ誰も訪れていない土地にだけある。|'
   '세계마다 고유한 산물이 있다.$(br2)칼라단: $(l)쌀, 포도주, 과일, 생선$()$(br)지에디 프라임: $(l)다이아몬드$()$(br)살루사 세쿤두스: $(l)시가와이어$()$(br)카이테인: $(l)금$()$(br)월락 IX: $(l)자수정$()$(br2)아직 아무도 가 보지 않은 땅에만 있다.|'
   '每个世界各有特产：$(br2)卡拉丹：$(l)稻米、葡萄酒、水果、鱼$()$(br)杰第主星：$(l)钻石$()$(br)萨鲁撒·塞康达斯：$(l)志贺藤丝$()$(br)凯坦：$(l)黄金$()$(br)瓦拉赫九号：$(l)紫水晶$()$(br2)只有从未踏足的土地才有这些。')

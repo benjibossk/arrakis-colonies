@@ -55,7 +55,7 @@ console.log('water: +1 point every 10 min (Harkonnen -1 -> 0)')
 faction = 'atreides'
 let called = false
 ctx.wormPending = {}
-ctx.onSand = () => true; ctx.awaitingOath = () => false; ctx.wormSpares = p => p.spared === true; ctx.wormHear = () => {}; ctx.callWorm = () => { called = true }
+ctx.onSand = () => true; ctx.awaitingOath = () => false; ctx.wormSpares = p => p.spared === true; ctx.wormHear = () => {}; ctx.callWorm = () => { called = true }; ctx.immInBase = p => p.home === true
 let run = 0
 const seconds = () => {
   called = false; player.uuid = 'run' + run++; player.x = 0
@@ -67,6 +67,11 @@ assert(plain < one && one < two, 'noise skills must delay the worm')
 player.spared = true
 assert.strictEqual(seconds(), Infinity, 'steps call the worm while it spares the player')
 player.spared = false
+// at home no worm comes: nothing is announced either
+const told = player.tell, heard = []
+player.tell = m => heard.push(m); player.home = true
+assert.strictEqual(seconds(), Infinity, 'steps call the worm into a base'); assert.strictEqual(heard.length, 0, 'a false alarm at home')
+player.home = false; seconds(); assert(heard.length > 0, 'no warning in the open desert'); player.tell = told
 console.log('noise: worm after ' + plain + ' s, one skill ' + one + ' s, two ' + two + ' s')
 
 // Camps: 40 % of the spontaneous camps settle nowhere

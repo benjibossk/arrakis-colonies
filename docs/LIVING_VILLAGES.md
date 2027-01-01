@@ -60,7 +60,7 @@ Like the villages of the base game, but each one is a real MineColonies colony o
 
 - `tools/gen_colony_villages.py` turns our own MineColonies styles into the houses of these villages. The world lays them down with their hut blocks.
 - `dune_villages_colonies.js` founds the colony the first time a player comes near, one hut at a time. Far from players nothing is loaded.
-- `dune_villages_roads.js` links some close villages (44 chunks at most) by a road made for the world. It is laid near players only, on natural ground, and stops rather than cut a building, water or a cliff. No road between the caves of the free traders. On Caladan, Wallach IX and Kaitain, where villages are rarer, two squares of the grid that touch only by a corner are joined too.
+- `dune_villages_roads.js` links some close villages (44 chunks at most) by a road made for the world. It is laid near players only, on natural ground, and stops rather than cut a building, water or a cliff. No road between the caves of the free traders. On Caladan, Wallach IX and Kaitain, where villages are rarer, two squares of the grid that touch only by a corner are joined too. A strongpoint (`dune_siege.js`) is never rented where a road runs or will run, and no road is laid over one while it stands.
 
 ## 3. MineColonies everywhere? First a mix, then yes for new villages
 
@@ -105,19 +105,21 @@ Today a player earns at most 16 a day. No reset, no slow loss.
 |---|---|---|
 | Stranger | 0 | the need of the day |
 | Guest | 15 | rumours |
-| Friend | 40 | later: better prices, a bed, a guide |
+| Friend | 40 | the trader of the day asks about a third less; a bed: who dies comes back in the village; a guide to the last rumour heard |
 | Kin | 70 | the right to claim the village, in its own way |
+
+*Built for the friend* (`dune_villages_friends.js`): two buttons on the card of the chief. The bed holds until the player sleeps elsewhere. The guide gives the way above the hotbar until the place is reached or the next day is over, and the same button sends them away. The price is the discount of the game itself (hero of the village, one second, when the stall opens). Nothing of this for a day after a raid lost. Even with the discount, eight goods cost at least what a crate of them pays.
 
 The need changes each day and is the same for everybody. Many needs are Create goods, so a workshop at home feeds a village: pipes, shafts, iron sheets, andesite alloy. Later, a taken town may receive them by train or by a depot, with nobody present.
 
 ## 5. A village that is alive
 
 - **Routines.** Night inside, work by day, market at dawn. Real colonies already do it. NPC villages only need two spots each, day and night, moved when a player is near.
-- **Needs.** Said by the chief, then repeated by a passer-by, so that the need is met before the menu.
-- **Rumours.** One line a day: a wreck seen, a convoy coming, a neighbour's quarrel. Later each one leads to a real place or event.
-- **Visits.** A trader, a Sister or a tax officer stays a day. One visitor at a time in each village.
-- **Attacks.** Only when a player is there, never more than one a day, and the village never dies. Losing costs a day of trade.
-- **Memory.** After a takeover the people say so: they greet the chief, and speak of the one before.
+- **Needs.** Said by the chief, then repeated by a passer-by, so that the need is met before the menu. *Built* (`dune_villages_rumours.js`): a passer-by of a colony village speaks once a day to a player who is known there and stays a few seconds.
+- **Rumours.** One line a day: a wreck seen, a convoy coming, a neighbour's quarrel. *Built:* the line names a real structure of the world 160 to 900 blocks away, with its direction and distance, found from the seed without making any ground. Going there earns 4 of standing in the village which spoke of it, once for each place. The great places of the story are never told. A village with nothing around it keeps the old sayings. Events are not built.
+- **Visits.** A trader, a Sister or a tax officer stays a day. One visitor at a time in each village. *Built for the seven towns:* each day a trader from another world stands in the street of the steward and sells a few goods for solaris (`TOWN_GUESTS`). Small stock, new tomorrow, always dearer than what the freight pays.
+- **Attacks.** Only when a player is there, never more than one a day, and the village never dies. Losing costs a day of trade. *Built for every people* (`dune_villages_raids.js`): one village in three each day, when a player who is known there has stood near the chief for half a minute. Twenty seconds of alarm, then four minutes at most against a rival House or brigands; two guards of the village fight with the players. Held: standing, a few goods, and the people speak of it for ten days. Lost: no gifts, no share and no trader for a day. Who falls is carried back beside the leader once in an attack, with ten seconds of protection; a second death is not forgiven. Around a cave the enemies wait outside. Never in peaceful, during a war or a duel, and nothing is broken.
+- **Memory.** After a takeover the people say so: they greet the chief, and speak of the one before. *Built:* the last change is kept (beaten, sworn, dead or gone) and a passer-by speaks of it, in turn with the need.
 
 Limit: at most 12 living NPCs of ours around one player, no scan every tick.
 
@@ -227,12 +229,12 @@ No duty done, no share that day. That is the whole punishment. The share is smal
 | `dune_villages_colonies.js` | villages of the world which become colonies |
 | `dune_villages_roads.js` | the roads between them |
 | `dune_villages_others.js` | the patent, the shares, the lesson of the Sisters |
-| `dune_villages_town.js` | one real MineColonies town, Orsa on Caladan, owned by House Atreides |
+| `dune_villages_town.js` | the real MineColonies towns: one of House Atreides on Caladan, one of House Harkonnen on Giedi Prime, one of House Corrino on Kaitain, one of the Bene Gesserit on Wallach IX, one garrison of House Corrino on Salusa Secundus, one great sietch of the Fremen and one port of the smugglers on Arrakis |
 | `dune_rally_engine.js`, `dune_rally.js` | the great rally: the role of each village (section 10) |
 
 **Seats.** Halls of three sizes (village, town, capital) stand on Caladan and Giedi Prime. Our script puts the chief, the guards and the folk there when a player comes near, and brings back a chief who is missing. They appear only in chunks made after this version. The fishing hamlets of Caladan and the factories of Giedi Prime are villages too.
 
-**The town of Orsa.** An operator stands on open, flat ground of Caladan and types `/dune_villages town`. The script refuses water, slopes and land near another colony. It founds a colony owned by House Atreides (a name, not a player), with 10 huts, a pond for the fisher and 14 citizens who come by themselves. The chief of the town is an officer: they build, open huts and give work, but cannot take down a hut. Officers normally may type `/minecolonies colony setowner`, which skips every setting; in this town that right is removed, so nobody can take the colony with a command. When the gate closes or the chief leaves, the rank goes back to neutral. There are no raids in the town.
+**The towns.** Each is born alone, once in a world: a fishing town on Caladan, a works on Giedi Prime, a garden town on Kaitain (one axis: two slabs at the gate, water between cypresses, the hall), a school town on Wallach IX (a round cloister with still water between two stone needles, the hall, the library, the school), a garrison on Salusa Secundus (a review court between two high walls, a school of arms on each side, no water and no inn), a great sietch on Arrakis (a bowl of sand between hollow rocks, and in the middle the ring where the naib is challenged), a port of the smugglers on Arrakis too (a ship on its pad, the hall behind it, stacked boxes, a warehouse with its courier). The two towns of Arrakis are looked for one after the other, and stand at least 256 blocks apart. When somebody is on the planet, the script looks at three places every ten seconds, 350 to 900 blocks away. It reads the shape of the land without making any chunk. On a dry, level place it makes the chunks one by one. It goes elsewhere if the ground was lived in, built on or claimed, or if a player is within 200 blocks. After 600 places it gives up. Once in a session, players on that planet who have never seen its town are told its name and where it is. A town deleted by an operator does not come back alone. An operator can also stand on open, flat ground and type `/dune_villages town`, with the same refusals for water, slopes and land near another colony. The script founds a colony owned by House Atreides (a name, not a player), with 14 citizens who come by themselves. The town of the Atreides has 10 huts and a pond for the fisher. The works of the Harkonnens have 13 huts (among them a warehouse, a courier, a mine, a smeltery and two guard towers), black ground, three smoking stacks and no water at all. The chief of the town is an officer: they build, open huts and give work, but cannot take down a hut. Officers normally may type `/minecolonies colony setowner`, which skips every setting; in this town that right is removed, so nobody can take the colony with a command. When the gate closes or the chief leaves, the rank goes back to neutral. There are no raids in the town.
 
 **Names [INV].** Every steward, overseer, heir, village of Caladan and works of Giedi Prime in `dune_villages_houses.js` is ours.
 
@@ -242,12 +244,14 @@ Next, in this order:
 
 1. See the Fremen, Atreides and Harkonnen ways in game, then open them.
 2. See Corrino, the free traders and the Sisterhood in game.
-3. Measure the town of Orsa with 4 players, before making others.
+3. See the towns of Giedi Prime, Kaitain and Wallach IX in game, then make one for the other Houses, each on its planet.
 4. The hand behind the chair for the Bene Gesserit: it needs villages held by others.
 
 **Proved on a throwaway dedicated server, with one test player and no game window:** a colony owned by a House is made without a player owner, our buildings are registered as its huts, citizens come, take jobs and work (fish caught, wood cut), and a restart keeps it all. A town works only while a player is close: loaded chunks alone are not enough. Average server tick: 2.6 ms with nothing, 5.7 with one player and an inactive town, 5.9 to 6.5 with one player and 14 citizens.
 
-**Not proved:** the cost with several players in the town, and how it all looks in a client.
+**Measured with four test players in the Atreides town (14 citizens):** 1.5 ms a tick with nobody, 4.3 with one player, 4.6 with four, and no stop longer than 250 ms.
+
+**Not proved:** several real clients in a town at once.
 
 ## 10. The great rally
 

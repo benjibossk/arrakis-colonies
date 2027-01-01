@@ -190,6 +190,8 @@ Then rewrite the two false texts: c00.2 "The sand hides little iron. The wreck, 
 
 ### 5.1 The choice comes first
 
+**Built, 2026-12-31: the choice is made before any world.** A new player wakes in a bay of the Heighliner hold (`hlOath`, `dune_heighliner.js`), protected, Arrakis behind the glass and the six envoys around. The House screen opens by itself and stays until the oath (Esc only opens the game menu); an envoy also opens it, as a safety net. After the oath the ship leaves for the home world, or waits in the hold while the site on Arrakis is built. Disconnection, restart and death all come back to the hold. Players who already know Arrakis keep the wreck and what follows; so does everybody if the hold cannot be placed.
+
 `c00s` moves in front of `c00`: `o_info` loses its dependency, `c00/wake` and `c01/literjon` depend on the oath. A player without a House stands in a **waiting state**: invulnerable, no thirst, no worm, no movement limit, within 24 blocks of the crash, for as long as reading takes. After 10 minutes without a choice, a message proposes Atreides; nothing is chosen for the player.
 
 Why before and not after 20 minutes: the choice now decides the place, the kit and the difficulty. Asking later would mean moving a base.
@@ -244,14 +246,14 @@ Common to all (existing): guide, quest book, canteen, 4 water bottles, 8 bread, 
 
 | House | Extra kit | Oath item (existing, kept) |
 | --- | --- | --- |
-| Atreides | 1 `dune:windtrap`, 8 bread | `dunemm:plasteel_sword` |
-| Corrino | 60 `dune:solari` | `dune:lame_sardaukar` |
-| Harkonnen | 16 iron_ingot, 8 coal, 4 `dune:plasteel_sheet` | `dunemm:maula_pistol` |
-| Smugglers | 30 `dune:solari`, 1 spyglass, 8 `dunemm:spice` | `dune:lame_contrebande` |
-| Bene Gesserit | 2 `dune:literjon`, 4 `dunemm:spice` | `dune:lame_kindjal` |
+| Atreides | `dune:atreides_helmet`, 1 `dune:windtrap`, 8 bread | `dunemm:plasteel_sword` |
+| Corrino | `dune:corrino_helmet`, 60 `dune:solari` | `dune:lame_sardaukar` |
+| Harkonnen | `dune:harkonnen_helmet`, 16 iron_ingot, 8 coal, 4 `dune:plasteel_sheet` | `dunemm:maula_pistol` |
+| Smugglers | `dune:smugglers_helmet`, 30 `dune:solari`, 1 spyglass, 8 `dunemm:spice` | `dune:lame_contrebande` |
+| Bene Gesserit | `dune:bene_gesserit_helmet`, 2 `dune:literjon`, 4 `dunemm:spice` | `dune:lame_kindjal` |
 | Fremen | full stillsuit (4 pieces), 1 `dune_worms:thumper`; **without** the 6 iron and 8 copper | literjon |
 
-The kit is given once, guarded by a flag (`dune_house_kit`), like `dune_arrived`.
+The helmet is put on at once: one piece of the dress, never the whole set, which is still to be earned. The kit is given once, guarded by a flag (`dune_house_kit`), like `dune_arrived`. What does not fit in a full bag is kept (`dune_kit_owed`) and given when there is room.
 
 ### 5.5 Friends of different or enemy Houses
 

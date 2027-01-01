@@ -60,7 +60,7 @@ function hopFacts(server, p, dest) {
   return {
     combat: dvInCombat(server, p),
     duel: !!duelOf(p),
-    busy: !!dvBusy(dvId(p)) || String(p.persistentData.getString('dune_hold')) != '' || p.persistentData.getBoolean('dune_agony'),
+    busy: !!dvBusy(dvId(p)) || String(p.persistentData.getString('dune_hold')) != '' || hlWaiting(p) || p.persistentData.getBoolean('dune_agony'),
     op: hopNear(server, p, p, dim) || !!dest && hopNear(server, p, dest, HOP_DIM),
     siege: !!sgeMem.live && (!!sgeMem.live.here[id] || sgeMem.live.tagged.indexOf(id) >= 0),
     battle: !!battleMem.run && battleMem.run.ids.indexOf(id) >= 0,

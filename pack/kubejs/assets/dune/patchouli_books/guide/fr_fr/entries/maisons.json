@@ -1,0 +1,42 @@
+{
+ "name": "Choisir sa Maison",
+ "icon": "dune:harkonnen_helmet",
+ "category": "dune:depart",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Six puissances, six débuts. L'équipement de départ n'est donné qu'une fois.$(br2)Première partie ? Les Atréides sont les plus faciles, les Fremen les plus durs.$(br2)Entre amis, chacun peut choisir une Maison différente ou la même."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Maison Atréides",
+   "text": "Difficulté : 1 sur 5, facile$(br2)Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen.$(br2)$(l)Au départ$(): Épée en plastacier, Casque atréides, Piège à vent, pain x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Maison Harkonnen",
+   "text": "Difficulté : 2 sur 5, normale$(br2)Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus.$(br2)$(l)Au départ$(): Pistolet maula, Casque harkonnen, fer x16, charbon x8, Tôle de plastacier x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Maison Corrino",
+   "text": "Difficulté : 2 sur 5, normale$(br2)L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis.$(br2)$(l)Au départ$(): Lame sardaukar, Casque sardaukar, Solari x60"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Contrebandiers",
+   "text": "Difficulté : 3 sur 5, difficile$(br2)Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes.$(br2)$(l)Au départ$(): Coutelas de contrebandier, Casque de contrebandier, Solari x30, longue-vue, Épice x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Bene Gesserit",
+   "text": "Difficulté : 3 sur 5, difficile$(br2)La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison.$(br2)$(l)Au départ$(): Kindjal, Casque Bene Gesserit, Literjon x2, Épice x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fremen",
+   "text": "Difficulté : 4 sur 5, très difficile$(br2)Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis.$(br2)$(l)Au départ$(): Literjon, distille complet, Marteleur"
+  }
+ ]
+}

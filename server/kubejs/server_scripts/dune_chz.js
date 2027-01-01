@@ -36,6 +36,14 @@ function chzAt(p, who) {
   if (!smugNear(p, who)) { p.tell(TR('chz.far', Text.translate('entity.dune.npc_' + who)).color('gray')); return false }
   return true
 }
+// The three strings, then the hand-over: ten answers, so each one has its digit
+function chzPegButtons(server, p) {
+  for (let i = 1; i <= 3; i++) {
+    dvTellraw(server, p, ['  ', dvButton('chz.button.hear', 'aqua', `/dune_chz tune ${i} hear`, String(i)), ' ',
+      dvButton('chz.button.up', 'yellow', `/dune_chz tune ${i} up`, String(i)), ' ', dvButton('chz.button.down', 'yellow', `/dune_chz tune ${i} down`, String(i))])
+  }
+  dvTellraw(server, p, ['  ', dvButton('chz.button.deliver', 'green', '/dune_chz deliver')])
+}
 function chzLuthier(server, p) {
   const d = p.persistentData, done = d.getInt('chz_done'), active = d.getInt('chz_order') == 1
   const order = chzOrderOf(done)
@@ -48,14 +56,9 @@ function chzLuthier(server, p) {
     }
   } else {
     chzSay(p, 'chz_luthier', TR('chz.lut.busy'))
-    dvTellraw(server, p, ['  ', dvButton('chz.button.order', 'gray', '/dune_chz order')])
-    if (dvCount(p, 'dune:chz_untuned') > 0) {
-      for (let i = 1; i <= 3; i++) {
-        dvTellraw(server, p, ['  ', dvButton('chz.button.hear', 'aqua', `/dune_chz tune ${i} hear`, String(i)), ' ',
-          dvButton('chz.button.up', 'yellow', `/dune_chz tune ${i} up`, String(i)), ' ', dvButton('chz.button.down', 'yellow', `/dune_chz tune ${i} down`, String(i))])
-      }
-      dvTellraw(server, p, ['  ', dvButton('chz.button.deliver', 'green', '/dune_chz deliver')])
-    }
+    // the order is offered again only to somebody who lost the work: it asks for the wood again
+    if (!CHZ_PIECES.some(id => dvCount(p, id) > 0)) dvTellraw(server, p, ['  ', dvButton('chz.button.order', 'gray', '/dune_chz order')])
+    if (dvCount(p, 'dune:chz_untuned') > 0) chzPegButtons(server, p)
   }
   const known = chzKnows(done)
   if (known.length) {
@@ -94,8 +97,10 @@ function chzTune(server, p, i, what) {
   // the luthier's own string, for those who tune by ear; the words say it for the others
   if (what == 'hear') server.scheduleInTicks(14, () => soundAt(p.level, p.x, p.y + 1, p.z, 'minecraft:block.note_block.harp', 'record', 1, wkdPitch(note)))
   const hint = chzHint(pos, note)
-  p.tell(TR('chz.tune.' + hint, String(i + 1)).color(hint == 'right' ? 'green' : 'yellow'))
+  // said by the luthier with the same answers under it: the window comes back after each turn of a peg
+  chzSay(p, 'chz_luthier', TR('chz.tune.' + hint, String(i + 1)).color(hint == 'right' ? 'green' : 'yellow'))
   if (chzTuned(strings, notes)) p.tell(TR('chz.tune.done').color('green'))
+  chzPegButtons(server, p)
 }
 function chzDeliver(server, p) {
   if (!chzAt(p, 'chz_luthier')) return

@@ -1,7 +1,7 @@
 {
  "name": "랜드스라드 게시판",
  "icon": "dunemm:spice",
- "category": "dune:survie",
+ "category": "dune:coop",
  "sortnum": 7,
  "pages": [
   {

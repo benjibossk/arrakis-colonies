@@ -64,7 +64,7 @@ function cldHarvest(s, p, good) {
   if (season == 'fields' && good != 'fish') n = Math.floor(n * 1.5)
   if (season == 'fishers' && good == 'fish') n = n * 2
   const id = cldRaw(good, found.blend)
-  s.runCommandSilent(`give ${p.username} ${id} ${n}`)
+  dvGive(s, p, id, n)
   p.tell(TR('cld.harvest', String(n), Text.translate('item.' + id.replace(':', '.'))).color('green'))
   cldSave(s, st)
 }
@@ -111,7 +111,7 @@ function cldUnload(s, p) {
   if (!me.hold) return cldNo(p, 'empty')
   if (!cldNear(p, CLD_DIM, 0, 0, CLD.port)) return cldNo(p, 'port')
   Object.keys(me.hold.load).forEach(k => {
-    if (me.hold.q[k] >= CLD.spoiled) s.runCommandSilent(`give ${p.username} dune:cld_crate_${k} ${me.hold.load[k]}`)
+    if (me.hold.q[k] >= CLD.spoiled) dvGive(s, p, `dune:cld_crate_${k}`, me.hold.load[k])
   })
   delete me.hold
   p.tell(TR('cld.unloaded').color('yellow'))
@@ -180,7 +180,7 @@ function cldDeliver(s, p) {
     // the buyer who took the four goods takes the rest another day
     hold.accepted = 1
     me.earned += out.pay
-    s.runCommandSilent(`give ${p.username} dune:solari ${out.pay}`)
+    dvGive(s, p, 'dune:solari', out.pay)
     p.tell(TR('cld.paid', String(out.pay), TR('cld.route.' + hold.route)).color('gold'))
     if (!me.treaty[hold.route]) {
       me.treaty[hold.route] = 1

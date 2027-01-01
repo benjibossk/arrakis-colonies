@@ -19,7 +19,7 @@ const E = engine(), flat = new Array(56 * 56).fill(GROUND)
 const KEYS = (() => {
   const code = read('dune_siege.js') + read('dune_siege_field.js'), list = new Set((code.match(/'sge\.[a-z_.]+'/g) || []).map(k => k.slice(1, -1)).filter(k => !/\.$/.test(k)))
   for (const m of code.matchAll(/sgeNo\(p, '(\w+)'/g)) list.add('sge.no.' + m[1])
-  for (const m of code.matchAll(/return '(\w+)'/g)) if (['home', 'war', 'place', 'shut', 'badpost', 'room', 'far', 'phase'].includes(m[1])) list.add('sge.no.' + m[1])
+  for (const m of code.matchAll(/return '(\w+)'/g)) if (['home', 'war', 'place', 'road', 'shut', 'badpost', 'room', 'far', 'phase'].includes(m[1])) list.add('sge.no.' + m[1])
   for (const m of code.matchAll(/\{ no: '(\w+)'/g)) list.add('sge.no.' + m[1])
   for (const m of code.matchAll(/sgeRefuse|no\('(\w+)'\)/g)) if (m[1]) list.add('sge.no.' + m[1])
   ;['phase', 'outside', 'heart', 'under', 'high', 'many', 'plant', 'kind'].forEach(k => list.add('sge.block.' + k))
@@ -106,6 +106,7 @@ const extra = w => ({
   ImmColonies: { getInstance: () => ({ getColonies: () => [] }) },
   Text: { of: k => { const t = { component: true, key: 'plain', args: [k], color: () => t, append: () => t }; return t } },
   landNear: (s, x, z, r) => (w.lands || []).some(q => Math.hypot(q[0] - x, q[1] - z) <= r), landsOps: () => [], landsBusy: () => !!w.busy, landsHomes: () => () => !!w.home,
+  vroNearby: (s, dim, x, z, r) => dim == 'dune:arrakis' ? (w.roads || []).filter(q => Math.hypot(q[0] - x, q[1] - z) <= r) : [],
   convoyRoll: () => {}, convoyCarts: () => [], convoyShown: () => null, outpostShown: () => null, WAR_KEYS: [], warGet: () => ({ day: 1 }), outpostPoints: () => (w.outposts || []).map(q => ({ x: q[0], z: q[1] })), battlePoints: () => [], soundAt: (l, x, y, z) => assert([x, y, z].every(isFinite))
 })
 // The false soldier of the other tests walks straight through anything. Ours looks for a way as the real one does: along what he
@@ -238,6 +239,20 @@ const CASES = {
     no('sge.no.home', w => { w.lands = [[X + 270, Z]] })
     no('sge.no.war', w => { w.data.dune_front_site = JSON.stringify({ x: X + 100, z: Z }) })
     no('sge.no.place', w => { w.home = true })
+    no('sge.no.road', w => { w.roads = [[CX - 7, CZ + 20, 8]] })
+    no('sge.no.road', w => { w.roads = [[CX + 75, CZ + 75, 20]] })
+    // a road is to be laid there: the plot is not taken, and another one is named beside it
+    {
+      const game = start(), w = game.w, p = game.p
+      w.view = 1000
+      w.roads = Array.from({ length: 200 }, (o, i) => [X + 20, Z - 400 + i * 4, 8])
+      assert(!game.g.sgeRent(game.s, p) && told(p, 'sge.no.road') && told(p, 'sge.flat'), 'no way shown: ' + p.told)
+      const q = game.g.sgeFlat(game.s, CX, CZ)
+      assert(q && (q.x + 27 + 8 < X + 20 || q.x - 28 - 8 > X + 20) && q.far <= 40, 'a plot on the road: ' + JSON.stringify(q))
+      p.x = q.x + 0.5
+      p.z = q.z + 0.5
+      assert(game.g.sgeRent(game.s, p), 'the plot named is refused: ' + p.told)
+    }
     no('sge.no.steep', w => { w.hill = x => (x - CX) / 3 })
     no('sge.no.built', w => { w.soil = x => x == X ? 'minecraft:oak_planks' : 'minecraft:sand' })
     no('sge.no.built', w => { w.blocks[[X, GROUND, Z].join(',')] = { id: 'minecraft:tall_grass', soft: true } })
@@ -254,9 +269,15 @@ const CASES = {
       assert(q && q.x > X && q.far <= 48, JSON.stringify(q))
       p.told.length = 0
       assert(!game.g.sgeRent(game.s, p) && !told(p, 'sge.flat'), 'searched at every press')
-      p.x = q.x + 0.5
+      // on foot nobody stops on the very block: a tall plant would spoil the plot four blocks further, not the one named
+      w.blocks[[q.x + 30, GROUND, q.z].join(',')] = { id: 'minecraft:tall_grass', soft: true }
+      p.x = q.x + 12.5
       p.z = q.z + 0.5
+      assert(!game.g.sgeRent(game.s, p), 'the plot named is given from too far')
+      p.x = q.x + 4.5
       assert(game.g.sgeRent(game.s, p), 'the plot named is refused: ' + p.told)
+      const got = game.g.sgeLoad(game.s)
+      assert(got.x == q.x - E.SGE_HEART && got.z == q.z - E.SGE_HEART, 'another plot than the one named')
     }
     // ore at the surface and cactuses are no obstacle: these go while the plot is held, through a restart, and come back
     {
@@ -953,6 +974,8 @@ if (!only) {
     clean(game)
   }
   FAULTS[7] = ['nine blocks put back at once', G, 'gone.slice(0, SGE_PACE).forEach', 'gone.forEach', 'pace']
+  FAULTS.push(['the plot named is good on its very block only', G, '<= SGE_SHOWN', '< 0', 'refusals'], ['the plot named is given from anywhere', G, '<= SGE_SHOWN', '< 1e6', 'refusals'])
+  FAULTS.push(['a plot where a road is to be laid', G, "if (sgeRoads(s, x, z, 0)(x, z)) return 'road'", '', 'refusals'], ['the search stops at the road', G, 'road(q.x, q.z) || ', '', 'refusals'])
   CASES.rules(); CASES.stranger(); CASES.pace()
   let missed = []
   FAULTS.forEach(([what, file, from, to, where]) => {

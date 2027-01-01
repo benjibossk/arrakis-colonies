@@ -258,6 +258,7 @@ function outpostFight(s, ix, g, o, raid, near) {
 function outpostOver(s, g, o, raid, near, what) {
   const d = outpostGet(s)
   d.raid = null
+  outpostEnded(d, o, raid, what == 'lost' ? 'lost' : 'done')
   outpostMem.busy = 0
   g.theirs.forEach(en => en.discard())
   g.theirs = []
@@ -342,7 +343,7 @@ function outpostTest(s, p, what) {
   if (!o) { p.tell(TR('outpost.go_there').color('red')); return }
   if (what == 'raid') outpostNews(s, outpostAnnounce(d, o, h => outpostFoeOf(st)(h) || 'smugglers', st.day, outpostSee(s)))
   if (what == 'day') outpostTurn(d, st.day, Object.assign(outpostSee(s), { busy: d.raid ? d.raid.id : 0 }), h => '', () => 1).forEach(ev => outpostNews(s, ev))
-  if (what == 'lose') { outpostRemove(d, o.id); outpostNews(s, { what: 'fell', post: o, foe: outpostFoeOf(st)(o.house) || 'smugglers' }) }
+  if (what == 'lose') { if (d.raid && d.raid.id == o.id) outpostEnded(d, o, d.raid, 'lost'); outpostRemove(d, o.id); outpostNews(s, { what: 'fell', post: o, foe: outpostFoeOf(st)(o.house) || 'smugglers' }) }
   outpostPut(s)
 }
 ServerEvents.commandRegistry(e => {

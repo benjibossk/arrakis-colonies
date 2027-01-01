@@ -1,0 +1,42 @@
+{
+ "name": "Elegir una Casa",
+ "icon": "dune:harkonnen_helmet",
+ "category": "dune:depart",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Seis potencias, seis comienzos. El equipo inicial solo se da una vez.$(br2)¿Primera partida? Los Atreides son los más fáciles, los Fremen los más difíciles.$(br2)Entre amigos, cada uno puede elegir una Casa distinta o la misma."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Casa Atreides",
+   "text": "Dificultad: 1 de 5, fácil$(br2)El duque Leto recibió Arrakis del Emperador: un regalo envenenado. Con Thufir Hawat, Gurney Halleck y Duncan Idaho, mantén Arrakeen y gánate la confianza de los fremen.$(br2)$(l)Al empezar$(): Espada de plastiacero, Casco Atreides, Atrapavientos, pan x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Casa Harkonnen",
+   "text": "Dificultad: 2 de 5, normal$(br2)El barón Vladimir Harkonnen quiere reconquistar Arrakis y su especia a cualquier precio. Los fremen te odiarán (-50): sus caravanas dejarán de venir.$(br2)$(l)Al empezar$(): Pistola maula, Casco Harkonnen, hierro x16, carbón x8, Lámina de plasacero x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Casa Corrino",
+   "text": "Dificultad: 2 de 5, normal$(br2)El emperador Padishah gobierna por el miedo a sus Sardaukar. Servid al trono del León Dorado y que la especia fluya. Los Harkonnen son aliados; Atreides, Fremen y Contrabandistas, enemigos.$(br2)$(l)Al empezar$(): Hoja Sardaukar, Casco Sardaukar, Solari x60"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Contrabandistas",
+   "text": "Dificultad: 3 de 5, difícil$(br2)Vendedores de agua y corredores de especia de los polos y las hondonadas, herederos de Esmar Tuek. Sin estandarte, solo ganancia y un código. Los Harkonnen y el Emperador quieren vuestras cabezas.$(br2)$(l)Al empezar$(): Alfanje de contrabandista, Casco de contrabandista, Solari x30, catalejo, Especia x8"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Bene Gesserit",
+   "text": "Dificultad: 3 de 5, difícil$(br2)La Hermandad lleva generaciones cultivando un linaje y ha sembrado leyendas entre el pueblo del desierto. Sin enemigos ni guerra abierta: paciencia, voz y veneno.$(br2)$(l)Al empezar$(): Kindjal, Casco Bene Gesserit, Literjón x2, Especia x4"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fremen",
+   "text": "Dificultad: 4 de 5, muy difícil$(br2)El pueblo libre del desierto. Stilgar, naib del sietch Tabr, guarda el secreto del agua y de Shai-Hulud. Los fremen esperan al Lisan al-Gaib, aquel que cambiará Arrakis.$(br2)$(l)Al empezar$(): Literjón, destiltraje completo, Thumper"
+  }
+ ]
+}

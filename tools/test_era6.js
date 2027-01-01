@@ -438,9 +438,11 @@ test('Junction: the end pays once, the goods that are left come back, the best r
   assert.strictEqual(X.jnState(JSON.stringify(r.x)).saved, 80)
   X.jnBegin(r.x, 1, 1, 'standard', {}, 5).b.result = 'won'
   assert.ok(X.jnClose(r.x, 0.2) < pay && r.x.last == 'cut' && r.x.saved == 80)
+  assert.ok(r.x.done.battle == 1 && r.x.done['battle|army_cut'] == 2 && !r.x.lost, 'the play log reads the end')
   X.jnBegin(r.x, 1, 1, 'standard', {}, 5).b.result = 'lost'
   assert.strictEqual(X.jnClose(r.x, 0), 0)
   assert.strictEqual(r.x.last, 'lost')
+  assert.strictEqual(r.x.lost.battle, 3)
   assert.strictEqual(X.jnTakes({ a: 5 }, { a: 8 }, 'a', 10), 3)
   assert.strictEqual(X.jnTakes({ a: 9 }, { a: 8 }, 'a', 10), 0)
   const flat = Array.from({ length: 50 }, () => ({ y: 64 }))

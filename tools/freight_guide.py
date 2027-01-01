@@ -16,7 +16,7 @@ TEXT = {
         "$(l)On the road$()$(br2)Goods lose freshness, and stale ones pay less:$(br2)Rice: keep out of water and rain.$(br)Wine: do not run, keep out of the desert sun.$(br)Fruit: do not linger.$(br)Fish: carry ice, one block a minute.$(br2)If you die, the hold is lost.",
         "$(l)The ports$()$(br2)Arrakeen: pirates.$(br)Carthag: a quarter goes to the tax.$(br)Giedi Prime: likes shade wine; a rival halves one price a day.$(br)Salusa Secundus: one antidote for each kind.$(br)Wallach IX: likes east wine; bring a book and quill.$(br)Kaitain: pays best, but wants all four goods.",
         "$(l)Other uses$()$(br2)A crate can also go to your colony, for health and faith; to the Fremen, as a gift with a literjon of water; or to the banquet table of Kaitain, for a free CHOAM vote.$(br2)The first sale in a port signs a treaty: it pays more from then on."]],
-    'fr_fr': ['Les denrées de Caladan', [
+    'fr_fr': ['Denrées de Caladan', [
         "Caladan nourrit les autres mondes. Bâtissez-y une exploitation avec vos blocs, placez-vous au milieu et demandez à votre $(l)conseiller$() ou à l'$(l)agent de la Guilde$() de la lire.$(br2)Chacune donne une récolte par jour. Préparez les biens, mettez-en $(l)huit et un tonneau$() en caisse, chargez-la au port de Caladan, puis livrez-la sur un autre monde.",
         "$(l)Rizières$()$(br2)Trois marches, chacune un bloc plus haut. Sur chacune : au moins $(l)8 parcelles$() de terre labourée et de l'eau. Aucune parcelle ne doit être sèche.$(br2)Passez le paddy à la meule pour avoir du riz.",
         "$(l)Vignoble$()$(br2)$(l)24 buissons de baies sucrées$() à ciel ouvert, sur $(l)4 hauteurs$() au moins.$(br2)La pente fait le vin : tournée au sud, vin du sud ; à l'est, vin de l'est ; autrement, vin d'ombre.$(br2)Pressez deux raisins dans un bassin, puis mélangez le moût à une fiole.",
@@ -78,7 +78,7 @@ TEXT = {
         "$(l)Рыбный промысел$()$(br2)$(l)6 бочек$() у воды и $(l)8 блоков плотного льда$() под крышей.$(br2)Разрежьте улов пилой, затем смешайте филе со льдом.",
         "$(l)В пути$()$(br2)Товар теряет свежесть и стоит дешевле:$(br2)Рис: беречь от воды и дождя.$(br)Вино: не бегать, избегать солнца пустыни.$(br)Фрукты: не медлить.$(br)Рыба: блок льда в минуту.$(br2)Если вы погибнете, груз пропадёт.",
         "$(l)Порты$()$(br2)Арракин: пираты.$(br)Карфаг: четверть уходит на налог.$(br)Гьеди Прайм: любит теневое вино; соперник каждый день сбивает одну цену.$(br)Салуса Секундус: по противоядию на вид товара.$(br)Уаллах IX: любит восточное вино; возьмите книгу с пером.$(br)Кайтэйн: платит лучше всех, но хочет все четыре товара.",
-        "$(l)Другое применение$()$(br2)Ящик можно отдать своей колонии ради здоровья и веры; фрименам — в дар вместе с литерджоном воды; или к пиршественному столу Кайтэйна — за бесплатный голос в ОСПЧТ.$(br2)Первая продажа в порту скрепляет договор: дальше там платят больше."]],
+        "$(l)Другое применение$()$(br2)Ящик можно отдать своей колонии ради здоровья и веры; фрименам — в дар вместе с литеръоном воды; или к пиршественному столу Кайтэйна — за бесплатный голос в ОСПЧТ.$(br2)Первая продажа в порту скрепляет договор: дальше там платят больше."]],
     'ja_jp': ['カラダンの産物', [
         "カラダンは他の星々を養う。自分のブロックで農場を作り、中央に立って$(l)相談役$()か$(l)ギルドの代理人$()に見てもらおう。$(br2)収穫はそれぞれ1日1回。加工した産物$(l)8個と樽1個$()を木箱にし、カラダンの港で積み、別の星で届ける。",
         "$(l)棚田$()$(br2)1ブロックずつ高くなる3段。各段に耕地$(l)8マス$()以上と水。乾いた耕地があってはならない。$(br2)籾を石臼で挽くと米になる。",

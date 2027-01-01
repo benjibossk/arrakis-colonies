@@ -102,8 +102,8 @@ function wplWake(s, p) {
   // what was left in the room: once for each player
   if (!p.persistentData.wplChamber && near('wpl_chamber', 4)) {
     p.persistentData.wplChamber = 1
-    s.runCommandSilent(`give ${p.username} dunemm:spice 8`)
-    s.runCommandSilent(`give ${p.username} dune:literjon 1`)
+    dvGive(s, p, 'dunemm:spice', 8)
+    dvGive(s, p, 'dune:literjon', 1)
     p.tell(TR('wpl.chamber').color('light_purple'))
   }
 }

@@ -6,15 +6,15 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Marcher sur le sable profond attire le ver. Reste sur la roche quand tu peux."
+   "text": "Marcher sur le sable profond attire le ver. Restez sur la roche quand vous le pouvez."
   },
   {
    "type": "patchouli:text",
-   "text": "Un $(l)thumper$() posé sur le sable appelle le ver loin de toi.$(br2)Avec un $(l)crochet de faiseur$() en main, à moins de 26 blocs du ver, fais clic droit pour le lancer."
+   "text": "Un $(l)thumper$() posé sur le sable appelle le ver loin de vous.$(br2)Avec un $(l)crochet de faiseur$() en main, à moins de 26 blocs du ver, faites un clic droit pour le lancer."
   },
   {
    "type": "patchouli:text",
-   "text": "Tu montes debout, une rêne dans chaque main : le ver va où tu regardes, sur le sable seulement.$(br2)$(l)Accroupis-toi$() pour ouvrir ta fremkite : la voile te projette au loin, te pose et se replie seule.$(br2)Un ver coincé entre des rochers te fait descendre."
+   "text": "Vous montez debout, une rêne dans chaque main : le ver va où vous regardez, sur le sable seulement.$(br2)$(l)Accroupissez-vous$() pour ouvrir votre fremkite : la voile vous projette au loin, vous pose et se replie seule.$(br2)Un ver coincé entre des rochers vous fait descendre."
   }
  ]
 }

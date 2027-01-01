@@ -1,0 +1,34 @@
+{
+ "name": "Erste zehn Minuten",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:depart",
+ "sortnum": 0,
+ "priority": true,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Vor der Landung",
+   "text": "Du erwachst im Frachtraum eines Heighliners der Gilde. Nichts kann dich dort verletzen, der Durst wartet: Lass dir Zeit.$(br2)Ein Bildschirm stellt die sechs Mächte vor. Wähle, schwöre, und dein Schiff legt ab.$(br2)Der Bildschirm bleibt offen, bis du geschworen hast."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Deine Welt",
+   "text": "Atreides, Harkonnen, Corrino und Bene Gesserit beginnen auf ihrem Planeten. Dein Auftrag wartet hinter dem Schalter der Gilde.$(br2)Das Schiff nach Arrakis ist kostenlos und fliegt, wann du willst: Ein Knopf bietet es an, die Taste $(l)Z$() holt ihn zurück.$(br2)Fremen und Schmuggler landen direkt an ihrem Ort auf Arrakis."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Auf Arrakis",
+   "text": "Bleib auf Fels: $(l:dune:ver)Der Wurm$(/l) hört Schritte im Sand. Du erscheinst an deinem Landeplatz wieder, bis du in einem Bett schläfst.$(br2)Die Hitze verschont dich $(l)10$() Minuten. Danach brauchst du Schatten, $(l:dune:eau)Wasser$(/l) und einen Destillanzug."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Deine Tasche",
+   "text": "Dieser Führer, das Questbuch, eine Feldflasche, $(l)4$() reine Wasser, Brot, eine Fackel, Eisen, Kupfer, Faden, Bretter, Plastikfasern.$(br2)Dein Haus gibt $(l:dune:maisons)seine Ausrüstung$(/l) dazu. Tasche voll? Der Rest wartet, bis Platz ist."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Zuerst zu tun",
+   "text": "$(li)Eine Eisenspitzhacke.$(li)Eine Windfalle für Wasser.$(li)Die Maske des Destillanzugs: Gegen die Hitze ersetzt sie den Helm.$(li)Eine Truhe und ein Bett.$(li)Das Questbuch zeigt, wie es weitergeht.$(br2)Ratlos? Schleichen und Rechtsklick mit diesem Buch: Dein Berater hilft."
+  }
+ ]
+}

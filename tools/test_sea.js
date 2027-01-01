@@ -203,7 +203,7 @@ function game(defect, opt) {
     opsLoaded: (s, a) => w.loaded(a.x, a.z), opsHigh: (s, a, x, z) => { for (let y = 70; y > 0; y--) if (get(x, y - 1, z) != 'minecraft:air') return y; return 0 },
     opsFull: (s, d, x, y, z) => !!(w.full && w.full == key(x, y, z)), opsHandsOff: (p, k) => p.tell({ key: k }),
     FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
-    routesPay: (p, n) => { p.paid = (p.paid || 0) + n }, addRep: (p, n, why, f) => { assert(why == 'sea' && f, 'addRep'); p.rep = (p.rep || 0) + n }
+    dvGive: require('./fake_give.js'), routesPay: (p, n) => { p.paid = (p.paid || 0) + n }, addRep: (p, n, why, f) => { assert(why == 'sea' && f, 'addRep'); p.rep = (p.rep || 0) + n }
   }
   const load = again => {
     t.api = broken(defect, () => (again ? fake.restart : fake.boot)(w, FILES, GAME, MORE))

@@ -52,8 +52,8 @@ function smbShare(server, p) {
   if (no) { smbNo(p, no); return }
   const due = smbCollect(st, done)
   smbSave(p, st)   // written before the payment: a second click finds nothing owed
-  if (due.pay > 0) server.runCommandSilent(`give ${p.username} ${DV_MONEY.solari} ${due.pay}`)
-  due.gifts.forEach(g => server.runCommandSilent(`give ${p.username} ${g[1]} ${g[2]}`))
+  if (due.pay > 0) dvGive(server, p, DV_MONEY.solari, due.pay)
+  due.gifts.forEach(g => dvGive(server, p, g[1], g[2]))
   sietchSays(p, 'smuggler_boss', TR(due.gifts.length ? 'smb.share_gift' : 'smb.share_paid', due.pay))
 }
 

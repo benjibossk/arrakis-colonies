@@ -287,7 +287,7 @@ function opsSoldiers(s, dim, tag) {
 }
 // How many of the soldiers wanted may come: the limit of the planet (120) is shared with the front, the battles, the convoys
 // and the outposts. Four at least, like the front (frontFoeLimit): a full battle elsewhere may not block a mission.
-const OPS_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco', 'djn', 'crs', 'hnt', 'frt', 'sge', 'slsfoe', 'gdi', 'bnr_foe']
+const OPS_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco', 'djn', 'crs', 'hnt', 'frt', 'sge', 'slsfoe', 'gdi', 'bnr_foe', 'vrd']
 function opsRoom(s, dim, want) {
   let live = 0, set = s.persistentData.getInt('dune_front_soldiers')
   s.getLevel(dim).getEntities().forEach(en => {
@@ -549,14 +549,16 @@ function opsHint(run, step, players) {
 }
 
 // ---------- the card and the bar ----------
-function opsWhere(p, at, key) {
+// name: a third word for the sentences which have a place for it
+function opsWhere(p, at, key, name) {
   if (String(p.level.dimension) != at.dim) {
     if (at.dim == OPS_GIEDI || at.dim == OPS_ARRAKIS) return TR(at.dim == OPS_GIEDI ? 'op.where.giedi' : 'op.where.arrakis').color('yellow')
     return TR('op.where.planet', TR('op.planet.' + opsPlanet(at.dim))).color('yellow')
   }
   let dirs = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
   let k = Math.round(Math.atan2(at.x - p.x, p.z - at.z) / (Math.PI / 4))
-  return TR(key || 'op.where', String(Math.round(opsFar(p, at))), TR('op.dir.' + dirs[(k + 8) % 8])).color('yellow')
+  let far = String(Math.round(opsFar(p, at))), way = TR('op.dir.' + dirs[(k + 8) % 8])
+  return (name ? TR(key, far, way, name) : TR(key || 'op.where', far, way)).color('yellow')
 }
 function opsDetail(p, run) {
   let step = opsNow(run)

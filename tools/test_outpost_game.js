@@ -116,6 +116,7 @@ for (const n of [1, 2, 4, 8]) {
   })
   assert.strictEqual(killed, all)
   assert(most > 1 && !g.outpostGet(api.s).raid)
+  assert(g.outpostGet(api.s).done['atreides|raid'] && !g.outpostGet(api.s).lost, 'held, for the play log')
   assert.strictEqual(o.spice, spice + 4)
   w.players.forEach(q => assert(q.items['dune:solari'] >= 20 && q.rep == 2, q.items['dune:solari'] + ' solari'))
   seconds(w, api, 3)
@@ -131,6 +132,7 @@ for (const n of [1, 2, 4, 8]) {
   p.x -= 30
   seconds(w, api, 300, () => { tagged(w, 'dune_field_ours').forEach(en => kill(w, api, en)); return g.outpostGet(api.s).posts.length > 0 })
   assert(said(p, 'fell') && !p.rep)
+  assert(g.outpostGet(api.s).lost['atreides|raid'] && !g.outpostGet(api.s).done, 'lost, for the play log')
   seconds(w, api, 12)
   assert.strictEqual(men(w), 0)
   assert.deepStrictEqual(Object.keys(w.blocks), ['1010,64,1000'])

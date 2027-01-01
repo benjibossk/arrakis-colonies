@@ -23,6 +23,7 @@ function world(defect) {
   const text = () => ({ color: () => text(), append: () => text() })
   const facts = { combat: false, prisoner: null }
   const c = vm.createContext({
+    hlWaiting: p => p.persistentData.getBoolean('dune_hold_oath'),
     console,
     ServerEvents: { tick: f => { handlers.tick = f }, commandRegistry: f => { handlers.commands = f } },
     EntityEvents: { beforeHurt: f => { handlers.hurt = f }, death: f => { handlers.death = f } },

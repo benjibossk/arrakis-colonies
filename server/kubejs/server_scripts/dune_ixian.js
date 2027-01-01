@@ -516,8 +516,8 @@ function ixnTest(s, p, k) {
   if (k == 'inspect') { o.heat = IXN_ANNOUNCE; o.due = ixnDayNow(s); ixnSave(s, st); p.tell(TR('ixn.tomorrow').color('red')); return true }
   if (!o.machines[k]) { o.parts[k] = 1; o.mount = k }
   ixnSave(s, st)
-  s.runCommandSilent(`give ${p.username} ${IXN_CASING} 1`)
-  IXN_INPUTS.forEach(i => s.runCommandSilent(`give ${p.username} ${IXN_FEED[i]} 4`))
+  dvGive(s, p, IXN_CASING, 1)
+  IXN_INPUTS.forEach(i => dvGive(s, p, IXN_FEED[i], 4))
   p.tell(TR('ixn.mount', ixnName(k)).color('yellow'))
   return true
 }
