@@ -18922,7 +18922,7 @@ hash = "b58ce5d48a38cb40e09123712b37d2a7e2211e6e0d2d618c600680e47d42d06b"
 
 [[files]]
 file = "kubejs/config/arrakis_version.txt"
-hash = "80447316529fc62014fbaa047fb67c51ac30e32830cda370405349d8d66d196c"
+hash = "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9"
 
 [[files]]
 file = "kubejs/config/common.json"
