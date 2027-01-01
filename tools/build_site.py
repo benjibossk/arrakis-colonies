@@ -1,4 +1,4 @@
-"""Builds the public site (docs/index.html, showcase.html, minecraft-dune-modpack.html, sitemap.xml) from
+"""Builds the public site (docs/index.html, showcase.html, minecraft-dune-modpack.html, parcours.html, sitemap.xml) from
 tools/site_showcase.json and tools/site_videos.json.
 
   python tools/build_site.py                                       rebuild the pages
@@ -252,5 +252,6 @@ seek=head("Minecraft Dune modpack: sandworms, spice and six Houses - Arrakis Col
 last=max(p["date"] for p in M)
 smap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{n}</loc><lastmod>{d}</lastmod></url>\n" for n,d in(
     ("",max(last,max(v["date"] for v in V)[:10])),("minecraft-dune-modpack.html",max(v["date"] for v in V)[:10]),("showcase.html",last)))+"</urlset>\n"
-for n,t in(("index.html",index),("showcase.html",show),("minecraft-dune-modpack.html",seek),("sitemap.xml",smap)):
+import site_path
+for n,t in(("parcours.html",site_path.page(head,nav,FOOT,pic)),("index.html",index),("showcase.html",show),("minecraft-dune-modpack.html",seek),("sitemap.xml",smap)):
     open(D+n,"w",encoding="utf8",newline="\n").write(t); print(n,len(t))
