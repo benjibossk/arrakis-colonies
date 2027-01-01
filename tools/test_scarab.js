@@ -123,9 +123,9 @@ test('no pane hides the passengers: drawn apart, without its depth', () => {
     })
   })
 })
-test('version 1.3.1 in both places', () => {
-  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.3.1'"))
-  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.3.1"'))
+test('version 1.4.0 in both places', () => {
+  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.4.0'"))
+  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.4.0"'))
 })
 
 test('the page of the guide says the numbers of the game', () => {
