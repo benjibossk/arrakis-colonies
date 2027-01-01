@@ -214,7 +214,11 @@
    "settler": "co_civil",
    "guardsardaukar": "shieldmaiden",
    "kaitainguard": "co_kaitain",
-   "salusaguard": "co_salusa"
+   "salusaguard": "co_salusa",
+   "recruitguard": "co_recruit",
+   "trooperguard": "co_trooper",
+   "eliteguard": "co_elite",
+   "championguard": "co_champion"
   },
   "contrebande": {
    "defaut": "ct_civil",
