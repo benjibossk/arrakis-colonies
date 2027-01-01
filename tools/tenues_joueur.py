@@ -45,7 +45,7 @@ TAILLE, BOTTE = 8.9, 5.9                                  # a body part starting
 
 def piece(nom, q):
     """armour slot of one relief part, None = belongs to the NPC's own head"""
-    if q['m'] in PEAUX or (nom.startswith('bg_') and q['m'] == 'lueur_b'): return None            # nose, ears, painted eyes
+    if q['m'] in PEAUX or (nom == 'bg_noble' and q['m'] == 'lueur_b'): return None            # nose, ears, painted eyes
     if nom.startswith('er_'):
         import habitants_dune as H, errants_dune as E
         if q['o'] != 'body' and q['m'] in (H.P[E.METIERS[nom[3:]][1]]['p'], 'er_ras', 'er_iris'): return None      # painted skin, cropped hair, orange eyes
@@ -59,9 +59,9 @@ def piece(nom, q):
     if q['o'] == 'head': return 'helmet'
     if q['o'].endswith('arm'): return 'chestplate'
     if q['o'] == 'body':
-        if q['y'] < TAILLE or nom.startswith('bg_'): return 'chestplate'                         # a robe keeps its cord
+        if q['y'] < TAILLE or nom == 'bg_noble': return 'chestplate'                         # a robe keeps its cord
         return 'chestplate' if (nom == 'co_garde' or nom.endswith('_champion')) and q['a'] == 'cape' else 'leggings'   # cape hung from the shoulders, whole
-    return 'leggings' if q['y'] < BOTTE or nom.startswith('bg_') else 'boots'                    # hem of the robe
+    return 'leggings' if q['y'] < BOTTE or nom == 'bg_noble' else 'boots'                    # hem of the robe
 
 
 def mince(q, e):

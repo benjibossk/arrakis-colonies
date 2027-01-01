@@ -144,3 +144,110 @@ def co_champion(r):
     # legs: greaves with a moulded knee
     lr('right_leg', -2.8, .7, -3.1, 5, 3.6, 1.5, n); lr('right_leg', -2.3, 4, -3.9, 4.5, 2.5, 2, a, bord=d); lr('right_leg', -3, 6.4, -3.2, 5.6, 4.1, 6.4, i, bord=a); lr('right_leg', -.9, 6.6, -3.9, 1.8, 3.8, 1, i, bord=o); lr('right_leg', -2.9, 10.1, -4.3, 5.6, 1.95, 7.3, n)
     lr('right_leg', -3, 11, -4.4, 5.8, .5, 1.6, a)
+
+
+# ------------------------------------------------------------------ Fremen: everything stands on the stillsuit of tenue_distille.py
+import tenue_distille as D
+MAT.update(fp_lin='b9ab8c', fp_lin2='8f8267', fp_cuir='57402c', fp_cuir2='3a2b1f', fp_nuit='3b3833', fp_nuit2='2a2825', fp_os='ab9a70', fp_os2='75663f', fp_iris='2f5fa6', fp_lame='d8cfb4', fp_ocre='8f5a33')
+for g_ in 'rtec': H.P['fr'+g_] = dict(H.P['fr'], a='d_base', b='d_base', c='d_pad', s='d_noir')
+TETES.update(fr_recruit='fr_ca', fr_trooper='fr_ca', fr_champion='fr_ca')
+FERMES += ['fremen_elite']; T_.BANDES['fr'] = ('fp_ocre', 'fp_os2')
+T.CASQUES['fr_elite'] = dict(haut=(-3.9, 3.9, -8.8, -7.2, -6), bas=(-2.9, 2.9, -2.6, -.4, -6.9), cote=(5.4, -5, -.8, -2.4, 2.4), dessus=None, cape=(-9.6, 4), lampes=(), griffe='fp_cuir2', plaque=('fp_cuir', 'fp_os2', 'd_pad'), poudre='b0925f')
+
+
+def _tube(r):
+    """nose plug and its tube down to the neck"""
+    r.b('head', -.7, -3.1, -4.9, 1.4, .8, .9, 'd_noir'); r.b('head', .5, -2.9, -4.75, 4, .55, .6, 'd_tube', (0, 0, 10), (.5, -2.9, -4.5)); r.b('head', 4.1, -2.3, -4.6, .7, 2.7, .8, 'd_tube')
+
+
+def fr_recruit(r):
+    """young Fremen of the sietch: stillsuit, brown cloth tied low on the skull, short pale tunic without sleeves, leather apron"""
+    l, l2, c, c2 = 'fp_lin', 'fp_lin2', 'fp_cuir', 'fp_cuir2'; b, lr = r.b, r.lr
+    D.torse(r); D.bras(r); D.bassin(r); D.jambes(r); D.bottes(r)
+    # cloth: two turns, a knot on the side, a tail on the back
+    b('head', -4.6, -8.9, -4.6, 9.2, 2, 9.3, 'f_brun'); b('head', -4, -9.5, -3.9, 8, .9, 7.8, 'f_brun'); b('head', -4.9, -7.7, -5, 9.8, 1.2, 9.9, 'f_toile', (0, 0, 3)); b('head', -4.7, -6.8, .4, 9.4, 7.3, 4.5, 'f_brun')
+    b('head', 4.3, -8.4, .4, 1.5, 2, 2.2, 'f_toile'); b('head', -2.6, -5.4, 4.5, 3.2, 7, .8, 'f_toile', (5, 0, 6), (0, -5, 4.5)); _tube(r)
+    b('body', -4.9, -1.3, -3.9, 9.8, 2.2, 7.8, 'f_toile', (0, 0, 4)); b('body', -4.6, .5, -4.3, 5.4, 1.9, 1.6, 'f_toile', (0, 0, 12))
+    # tunic open on the suit, edges darker
+    lr('body', -4.8, .6, -3.9, 3.3, 8.6, 1.5, l, bord=l2); b('body', -4.8, .6, 2.6, 9.6, 8.6, 1.4, l, bord=l2); lr('body', -4.95, 2.6, -3, .9, 6.6, 6, l); lr('right_arm', -3.7, -2.7, -2.9, 2.6, 1.6, 5.8, l, (0, 0, -8), bord=l2)
+    # belt of rope, leather apron in front and behind, pouch
+    b('body', -5, 8.9, -4.2, 10, 1, 8.4, c2); b('body', -5.1, 9.7, -4.1, 10.2, .8, 8.2, 'f_toile', (0, 0, -5)); b('body', 2.4, 9.6, -4.9, 2.2, 2.3, 1.4, c, bord=c2)
+    b('body', -3.1, 10.3, -4.2, 6.2, 7, .9, c, anim='pan', force=.5, piv=(0, 10.3, -3.8), bord=c2); b('body', -4.4, 10.3, 3, 8.8, 5.4, .9, l, anim='pan', force=.4, piv=(0, 10.3, 3.4), bord=l2)
+    lr('body', -5, 10.2, -2.9, .9, 4, 5.8, l, (0, 0, 5), (-4.6, 10.2, 0), bord=l2)
+
+
+def fr_trooper(r):
+    """scout of the deep desert: leather cap with a peak and ear flaps, veil on the mouth, thick scarf, fremkit, thigh straps"""
+    c, c2, v, n = 'fp_cuir', 'fp_cuir2', 'f_gris', 'd_noir'; b, lr = r.b, r.lr
+    D.torse(r); D.bras(r); D.bassin(r); D.jambes(r); D.bottes(r)
+    b('head', -4.7, -9.4, -4.6, 9.4, 3, 9.4, c, bord=c2); b('head', -3.8, -10, -3.7, 7.6, .9, 7.6, c); b('head', -4.3, -7.6, -7.5, 8.6, .8, 3.6, c2, (8, 0, 0), (0, -7.6, -4.6))
+    lr('head', -5.2, -7, -2.6, 1, 5.8, 4.2, c, bord=c2); b('head', -4.7, -6.6, 3.8, 9.4, 7.4, 1.2, c, bord=c2); b('head', -4.6, -6.6, .6, 9.2, 5.8, 3.6, c2)
+    b('head', -4.6, -8.3, -5, 9.2, .8, .8, 'fp_os2'); b('head', -4.5, -3.7, -5.2, 9, 4.4, 1.4, v, bord='f_noir'); b('head', -2.2, -3.3, -5.8, 4.4, 2.6, 1, v); _tube(r)
+    # scarf: two coils and one end on the chest
+    b('body', -5.3, -1.7, -4.5, 10.6, 2.6, 9, v, (0, 0, -4)); b('body', -4.9, .4, -4.9, 9.8, 1.7, 8.6, 'f_sable', (0, 0, 5)); b('body', -4.1, 1.7, -4.9, 2.8, 6, 1.1, v, (0, 0, 6), bord='f_noir')
+    # leather harness, water rings, belt with pouches and a knife
+    b('body', 1.5, 1.2, -4, 1.6, 8.6, 1.1, c, (0, 0, 16), (2.3, 1.2, -3.5)); lr('body', -4.9, 2, -2.8, .8, 7, 5.6, c2)
+    b('body', -5, 8.9, -3.7, 10, 1.5, 7.4, c2); lr('body', -4.9, 9.2, -4.6, 2.3, 2.5, 1.5, c, bord=c2); b('body', -1.4, 8.7, -4.5, 2.8, 2, 1.1, 'fp_os2', bord=c2); b('body', 4.5, 9.6, -2.6, 1.3, 6, 1.9, 'fp_os', (-10, 0, -4), (5, 9.6, -1.6), bord=c2)
+    b('body', -4.5, 10.2, 2.4, 9, 4.6, .9, v, anim='pan', force=.4, piv=(0, 10.2, 2.8), bord='f_noir'); lr('body', -5.2, 10.2, -2.8, .9, 4.4, 5.6, v, (0, 0, 6), (-4.8, 10.2, 0), bord='f_noir')
+    # fremkit: bag, rolled stilltent, paracompass, folded thumper
+    b('body', -3.9, 1.6, 2.5, 7.8, 6.8, 2.8, c, bord=c2); b('body', -4.7, -.5, 2.7, 9.4, 2.4, 2.5, 'f_sable', bord='f_brun'); lr('body', -3.2, -.6, 2.6, .8, 2.6, 2.7, c2); b('body', -2.4, 3.8, 5, 4.8, 3.2, 1, 'd_pad', bord=c2); b('body', 4, 0, 3.2, 1.1, 8.6, 1.1, 'acier')
+    # one padded leather shoulder on each side, bracers, knee and shin wraps
+    lr('right_arm', -4.7, -3.3, -3.1, 5.8, 2.6, 6.2, c, (0, 0, -7), bord=c2); lr('right_arm', -4.5, -1, -2.9, 2.4, 1.8, 5.8, c, (0, 0, -9), bord=c2); lr('right_arm', -4.3, 4.9, -2.9, 2.6, 3.4, 5.8, c, bord=c2)
+    lr('right_leg', -2.9, 2, -3, 4.75, .9, 6, c2); lr('right_leg', -2.2, 4.2, -3.9, 4, 2.3, 1.6, c, bord=c2)
+    for y in (7.2, 8.5): lr('right_leg', -2.85, y, -3.2, 4.7, .8, 6.1, 'f_sable')
+
+
+def fr_elite(r):
+    """Fedaykin: mask of curved segments, breast and shoulders of bone coloured ribbed plates, chain of discs on the belly"""
+    o, o2, c, c2, n = 'fp_os', 'fp_os2', 'fp_cuir', 'fp_cuir2', 'd_noir'; b, lr = r.b, r.lr
+    D.torse(r); D.bras(r); D.bassin(r); D.jambes(r); D.bottes(r)
+    # hood of leather, then the mask: a pointed brow and four segments that step forward down to the filter
+    b('head', -4.9, -9.5, -4.4, 9.8, 9.8, 9.4, c, bord=c2); b('head', -4, -10.3, -3.4, 8, 1, 7.6, c); b('head', -1, -11, -4.6, 2, 1.8, 9.2, o2, bord=c2)
+    b('head', -4.7, -9.3, -5.7, 9.4, 2.4, 2, o, bord=o2); b('head', -1.5, -10.6, -6, 3, 3.6, 1.9, o, bord=o2); b('head', -4.4, -7, -5, 8.8, 1.9, .9, 'sombre'); lr('head', -3.6, -6.4, -5.3, 2.3, .8, .5, 'fp_iris')
+    for y, w, z, h in ((-5.2, 4.7, -5.7, 1.5), (-3.8, 4.2, -6.1, 1.4), (-2.5, 3.5, -6.5, 1.4), (-1.2, 2.7, -6.8, 1.5)): b('head', -w, y, z, 2*w, h, 2.4, o, bord=o2)
+    b('head', -.5, -6.9, -6.3, 1, 6, 1.6, o2); lr('head', -5.6, -5.8, -2.8, 1.1, 5, 5, o, bord=o2); lr('head', -4.6, -1.6, -5.2, 1.6, 1.8, 3, 'd_tube')
+    b('body', -5.2, -1.9, -4, 10.4, 2.9, 8, c, bord=c2)
+    # breast: three pairs of ribs that close like a cage, back the same
+    for j, (w, y) in enumerate(((4.9, .9), (4.7, 2.7), (4.3, 4.5))): lr('body', -w, y, -4.3+.1*j, w-.5, 1.6, 2, o, (0, 0, 7), bord=o2)
+    b('body', -.9, .6, -4.9, 1.8, 6.4, 1.8, c, bord=c2)
+    for y in (1, 2.8, 4.6): b('body', -4.6, y, 2.4, 9.2, 1.5, 1.5, o, bord=o2)
+    b('body', -1.1, .5, 3.4, 2.2, 8, 1.3, c2); lr('body', -5, 1.2, -2.6, .9, 7.6, 5.2, c)
+    # chain of discs, belt, thigh plates in scales, hide at the back
+    b('body', -5, 9, -3.8, 10, 1.6, 7.6, c2)
+    for x, y in ((-4.2, 7.2), (-2.6, 8), (-.9, 8.4), (.8, 8), (2.4, 7.2)): b('body', x, y, -4.5, 1.8, 1.8, 1.4, o2, bord=c2)
+    for j in range(3): lr('body', -5.9-.1*j, 10.3+1.7*j, -3.2, 1.5, 1.9, 6.4, o, (0, 0, 9), (-5, 10.3, 0), bord=o2)
+    b('body', -2.3, 10.5, -4, 4.6, 5.6, .9, c, anim='pan', force=.4, piv=(0, 10.5, -3.6), bord=c2); b('body', -4.3, 10.5, 2.6, 8.6, 5.4, .9, c, anim='pan', force=.4, piv=(0, 10.5, 3), bord=c2)
+    # shoulders: fan of four ribs, very wide
+    for j, (x, y, w) in enumerate(((-6.9, -4.6, 7.9), (-7.3, -3, 6), (-7.2, -1.4, 5.2), (-6.7, .2, 4.2))): lr('right_arm', x, y, -3.9+.2*j, w, 1.5, 7.8-.4*j, o, (0, 0, -6-3*j), bord=o2)
+    lr('right_arm', -5.3, -5.2, -2.6, 5.2, 1, 5.2, c, (0, 0, -5))
+    lr('right_arm', -4.2, 4.6, -3.1, 5.6, 4, 6.2, c, bord=c2)
+    for y in (4.9, 6.2, 7.5): lr('right_arm', -4.8, y, -2.4, 1.4, .9, 4.8, o, bord=o2)
+    lr('right_leg', -2.5, 1, -3.6, 4.3, 1.3, 1.6, o, bord=o2); lr('right_leg', -2.5, 2.6, -3.6, 4.3, 1.3, 1.6, o, bord=o2); lr('right_leg', -2.4, 4.1, -4.2, 4.2, 2.3, 2.1, o, bord=o2)
+    lr('right_leg', -2.9, 6.6, -3.1, 4.75, 3.7, 6.2, c, bord=c2)
+    for y in (6.9, 8.1, 9.3): lr('right_leg', -2.1, y, -3.9, 3.7, .9, 1.4, o, bord=o2)
+
+
+def fr_champion(r):
+    """naib: deep hood held by a knotted cord, veil, wide mantle, long night coloured jubba, crysknife on the breast"""
+    n, n2, l, c, c2, o = 'fp_nuit', 'fp_nuit2', 'f_toile', 'fp_cuir', 'fp_cuir2', 'fp_os'; b, lr = r.b, r.lr
+    D.torse(r); D.bras(r); D.bassin(r); D.jambes(r); D.bottes(r)
+    # hood: a deep frame around the face, a point thrown back, cord with its knot, sand veil
+    b('head', -5.4, -10.2, -5.9, 10.8, 2.7, 10.8, n, bord=n2); b('head', -4.3, -11.2, -4.4, 8.6, 1.2, 9.4, n); b('head', -2.9, -11.3, 3, 5.8, 3.4, 4, n, (-24, 0, 0), (0, -9.6, 4), bord=n2)
+    lr('head', -5.7, -8, -5.8, 1.5, 9, 10.4, n, (0, 0, 2), bord=n2); b('head', -5, -8, 3.7, 10, 9, 1.4, n); b('head', -4.3, -7.7, -5.1, 8.6, 1.1, 1, n2)
+    b('head', -5.65, -9.3, -6.1, 11.3, 1, 11.2, l); lr('head', -3.2, -9.7, -6.4, 2, 1.7, 1, l, (0, 0, 20)); b('head', -.9, -9.6, -6.6, 1.8, 1.6, 1.2, 'fp_ocre')
+    b('head', -4.4, -3.8, -5.4, 8.8, 4.6, 1.5, l, bord='f_sable'); b('head', -2.3, -3.5, -6, 4.6, 2.6, 1.1, l); _tube(r)
+    # mantle on the shoulders, knotted keffiyeh
+    b('body', -5.45, -2, -4.6, 10.9, 2.6, 9.4, l, (0, 0, 3), bord='f_sable'); b('body', -5, .2, -5, 10, 1.9, 9, 'f_sable', (0, 0, -4)); b('body', -1.9, .3, -5.8, 3.4, 2.5, 1.6, l, (0, 0, 10), bord='f_sable')
+    lr('body', -5.2, .8, -4, 2.6, 8.4, 1.7, n, bord=n2); lr('body', -5.3, 1.2, -3, 1.1, 8, 6, n)
+    # crysknife in its sheath across the breast: bone handle, pale blade edge
+    b('body', -3.9, 3.9, -4.8, 6.6, 1.9, 1.3, c, (0, 0, 32), (-.5, 4.8, -4.2), bord=c2); b('body', -6.6, 4.2, -4.7, 2.9, 1.2, 1.1, 'fp_lame', (0, 0, 32), (-.5, 4.8, -4.2), bord='fp_os2')
+    b('body', -5, 9, -4.1, 10, 1.7, 8.2, 'fp_ocre', bord=c2); b('body', -1.5, 8.95, -4.8, 3, 2.1, 1.2, o, bord='fp_os2')
+    for x in (-3.7, -2.5): b('body', x, 10.2, -4.6, .9, 2.6, .9, o, bord='fp_os2')
+    # jubba: front panels open on the suit, sides, cloak to the heels
+    lr('body', -5.2, 10.5, -4, 2.7, 9.3, .9, n, anim='pan', force=.5, piv=(-3.8, 10.5, -3.6), bord='fp_ocre'); lr('body', -5.8, 10.4, -3, 1, 8, 6, n, (0, 0, 6), (-5.2, 10.4, 0), bord=n2)
+    k = dict(anim='cape', force=.8, piv=(0, -.2, 4.4)); q = (4, 0, 0)
+    b('body', -7.2, -.2, 4.1, 14.4, 21.6, .9, n, q, bord='fp_ocre', **k); b('body', -6.7, 0, 3.5, 13.4, 21, .7, n2, q, **k)
+    for x in (-5, -1.9, .9, 3.9): b('body', x, .6, 4.7, 1.1, 20.2, .6, n2, q, **k)
+    # wide sleeves of the cloak over the arm
+    lr('right_arm', -5, -3.4, -3.5, 6.2, 3, 7, n, (0, 0, -7), bord=n2); lr('right_arm', -4.6, -1, -3.3, 5.6, 4.9, 6.6, n, (0, 0, -3), bord='fp_ocre')
+    lr('right_leg', -2.2, 4.2, -3.9, 4, 2.3, 1.6, c, bord=c2); lr('right_leg', -2.9, 6.9, -3.1, 4.75, 3, 6.1, c, bord=c2); lr('right_leg', -3, 7.9, -3.3, 4.85, .8, 6.4, l)

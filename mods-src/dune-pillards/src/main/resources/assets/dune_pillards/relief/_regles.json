@@ -164,7 +164,11 @@
    "courier": "fr_courrier",
    "child": "fr_enfant",
    "citizen": "fr_civil",
-   "settler": "fr_civil"
+   "settler": "fr_civil",
+   "recruitguard": "fr_recruit",
+   "trooperguard": "fr_trooper",
+   "eliteguard": "fr_elite",
+   "championguard": "fr_champion"
   },
   "corrino": {
    "defaut": "co_civil",
