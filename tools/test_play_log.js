@@ -62,7 +62,7 @@ try {
   const python = ['python3', 'python'].find(p => spawnSync(p, ['-c', '']).status === 0)
   const page = execFileSync(python, ['-X', 'utf8', path.join('tools', 'read_play_log.py'), path.dirname(sample)], { cwd: root, encoding: 'utf8' })
   if (process.argv[2] === '--show') console.log(page)
-  for (const s of ['1 session(s)', 'stopped cleanly', 'pack 0.2.0', '240x in 1 session(s)', 'dune_raid.js#88', 'deaths 1', 'closed without a final state 1'])
+  for (const s of ['1 session(s)', 'stopped cleanly', 'pack 0.1.1', '240x in 1 session(s)', 'dune_raid.js#88', 'deaths 1', 'closed without a final state 1'])
     assert(page.includes(s), 'the summary lacks ' + s + '\n' + page)
   assert(page.split('\n').length < 70, 'one page')
   console.log('play log: ok')
