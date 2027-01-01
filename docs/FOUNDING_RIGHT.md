@@ -21,8 +21,8 @@ Waiting for its turn would have kept it shut for about 39 minutes in a new world
 | 2. Offer | accept the mission from the Atreides officer on Caladan | officer NPC of the spaceport, `dvButton` |
 | 3a. Supply the guard | give 16 bread and 8 cooked cod to the officer, in as many goes as wished | `dvCount`, `clear` |
 | 3b. Follow the clues | speak with 3 different people of Caladan | errand speech (`errSay`) |
-| 3c. Hold the gate | 120 s within 48 blocks of the capital, a Harkonnen wave every 40 s | `garde`, `errSpot`, `opsSoldiers` |
-| 4. The cache | take the Harkonnen cache 150 to 200 blocks from the capital | `opsAround`, `opsCmd` |
+| 3c. Hold the gate | 120 s within 56 blocks of the middle of the castle, a Harkonnen wave every 40 s | `garde`, `errSpot`, `opsSoldiers` |
+| 4. The cache | take the Harkonnen cache 190 to 240 blocks from the middle of the castle, out of the town | `opsCmd` |
 | 5. The title | 60 solari to the officer, who hands over the town hall | `dvGive` |
 
 3a, 3b and 3c run at the same time, so a group can split; alone, one does them one after the other. Each friend
@@ -34,6 +34,27 @@ title); setting one down is refused too.
 
 The first steps of the power ladder (`dune_ladder_engine.js`) are not repeated here: this chain only adds a gate
 before the colony.
+
+## The port
+Four fishers stay on the quay, south of the counter (`fndFolk`, called by `dvStaff`): they give requests and
+clues at the port. They do not move, cannot be hurt, are set again only if missing, and also sell bread and string.
+The Atreides starting kit holds a stone pickaxe, a stone axe, a fishing rod and 6 logs.
+
+## Never stuck
+- Gate: when no wave can be sent (up a tower, underground) the player is told to come down; after a minute the
+  wave comes to the ground south of the walls. Once the time is held, soldiers still standing are brought to the
+  player after 20 and 40 seconds and run away after 60.
+- Cache: no ground for its guards for 10 seconds: another place, twice, then one near the port counter, then the
+  cache is simply theirs. Each move is said.
+
+## Teams and titles
+- Forming, joining or leaving a team keeps the work: the two states are merged, the most advanced of each wins.
+- The title is kept for good by those who were of the team when it was bought. A later comer may found while of the
+  team, and keeps the right only by founding.
+- A colony founded without the title, on a town hall somebody else set down, is given up while just born (no
+  citizen, one building); the block stays. A living colony is left alone and its owner counts as a holder. The
+  operator command `duneFonderColonie` is refused the same way for a player who is still asked.
+- Leaving for Arrakis without the title gives a warning, never a refusal.
 
 ## Not settled
 All the numbers above are first guesses; none has been played. The requests needed for trust depend on how many
