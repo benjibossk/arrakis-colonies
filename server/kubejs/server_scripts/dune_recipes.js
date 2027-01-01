@@ -55,7 +55,8 @@ ServerEvents.recipes(e => {
   }
   // block-built ships (mods-src/dune-ships): a kit unfolds into the ship; the shield is its Holtzman lift
   if (Platform.isLoaded('dune_ships')) {
-    let shipParts = { P: 'dune:plasteel_sheet', H: 'dune:holtzman_shield', O: anyThopter, U: 'dune_vehicles:buggy',
+    // KubeJS's own recipes refuse the raw JSON ingredient; it only suits e.custom, so they take the two items as a list
+    let shipParts = { P: 'dune:plasteel_sheet', H: 'dune:holtzman_shield', O: ['dune_vehicles:ornithopter', scoutKit], U: 'dune_vehicles:buggy',
       E: 'create:precision_mechanism', B: 'minecraft:iron_block' }
     let shipKit = (ship, plan, pattern) => {
       let keys = { I: plan }
