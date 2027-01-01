@@ -164,7 +164,11 @@
    "courier": "fr_courrier",
    "child": "fr_enfant",
    "citizen": "fr_civil",
-   "settler": "fr_civil"
+   "settler": "fr_civil",
+   "recruitguard": "fr_recruit",
+   "trooperguard": "fr_trooper",
+   "eliteguard": "fr_elite",
+   "championguard": "fr_champion"
   },
   "corrino": {
    "defaut": "co_civil",
@@ -214,7 +218,11 @@
    "settler": "co_civil",
    "guardsardaukar": "shieldmaiden",
    "kaitainguard": "co_kaitain",
-   "salusaguard": "co_salusa"
+   "salusaguard": "co_salusa",
+   "recruitguard": "co_recruit",
+   "trooperguard": "co_trooper",
+   "eliteguard": "co_elite",
+   "championguard": "co_champion"
   },
   "contrebande": {
    "defaut": "ct_civil",
@@ -261,7 +269,11 @@
    "courier": "ct_courrier",
    "child": "ct_enfant",
    "citizen": "ct_civil",
-   "settler": "ct_civil"
+   "settler": "ct_civil",
+   "recruitguard": "ct_recruit",
+   "trooperguard": "ct_trooper",
+   "eliteguard": "ct_elite",
+   "championguard": "ct_champion"
   },
   "benegesserit": {
    "defaut": "bg_civil",
@@ -308,7 +320,11 @@
    "courier": "bg_courrier",
    "child": "bg_enfant",
    "citizen": "bg_civil",
-   "settler": "bg_civil"
+   "settler": "bg_civil",
+   "recruitguard": "bg_recruit",
+   "trooperguard": "bg_trooper",
+   "eliteguard": "bg_elite",
+   "championguard": "bg_champion"
   },
   "pnj": {
    "defaut": "pn_choamfactor",

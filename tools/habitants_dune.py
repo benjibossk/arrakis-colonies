@@ -312,6 +312,7 @@ BG_CL = dict(noble=True, savant=True)  # classes drawn as Reverend Mother; every
 # ---------------------------------------------------------------- vetement de base (peinture sous le relief)
 def base(h, cl, teinte, femme, S=1):
     p = P[h]; rnd = random.Random(h+cl+teinte); im = Image.new('RGBA', (128, 64*S)); px = im.load()
+    if h[:2] == 'fr': h = 'fr'                                # the armour tiers have their own palette and the same eyes
     k = ({'a': 1.0, 'b': .95, 'd': .88, 'w': 1.06} if h == 'hk' else {'a': 1.05, 'b': .68, 'd': .85, 'w': 1.2})[teinte]
     peau = mul(rgb(MAT[p['p']]), k)
     def r(x, y, w, hh, c, k=1, fin=0):
