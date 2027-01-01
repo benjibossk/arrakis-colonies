@@ -1,6 +1,7 @@
 {
   "values": [
     { "id": "easy_npc:humanoid", "required": false },
-    { "id": "easy_npc:humanoid_slim", "required": false }
+    { "id": "easy_npc:humanoid_slim", "required": false },
+    "minecraft:villager"
   ]
 }

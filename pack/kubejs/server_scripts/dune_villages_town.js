@@ -11,6 +11,7 @@ const VIL_TOWNS = {
   atreides: {
     k: 'town_atreides_caladan_2:0,0', pack: 'House Atreides - Caladan', owner: 'a7e1de50-0000-4000-8000-00000ca1ada0', name: 'House Atreides',
     steward: [17, -1],
+    guest: [24, -3], from: ['bene_gesserit', 'fremen', 'smugglers'],
     // hut, plan, corner of the plan in the town (x, z), its hut block in the plan (x, z). The doors look north, on the streets. Level 3 at least: below, the large rooms are empty
     huts: [
       ['townhall', 'fundamentals/townhall3', 0, 0, 23, 24], ['cook', 'fundamentals/cook3', 35, 0, 13, 15],
@@ -29,6 +30,7 @@ const VIL_TOWNS = {
   harkonnen: {
     k: 'town_harkonnen_giedi_2:0,0', pack: 'House Harkonnen - Giedi Prime', owner: 'a7e1de50-0000-4000-8000-00006ed1ade0', name: 'House Harkonnen',
     steward: [14, -1],
+    guest: [22, -3], from: ['corrino', 'salusa', 'bene_gesserit'],
     huts: [
       ['townhall', 'fundamentals/townhall3', -3, 0, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse3', 30, 0, 19, 21],
       ['cook', 'fundamentals/cook3', 55, 0, 13, 15], ['guardtower', 'military/guardtower3', 59, 19, 5, 5],
@@ -49,6 +51,7 @@ const VIL_TOWNS = {
   corrino: {
     k: 'town_corrino_kaitain_2:0,0', pack: 'House Corrino - Kaitain', owner: 'a7e1de50-0000-4000-8000-0000ca17a1e0', name: 'House Corrino',
     steward: [30, -1],
+    guest: [40, -3], from: ['harkonnen', 'salusa', 'bene_gesserit'],
     huts: [
       ['townhall', 'fundamentals/townhall3', 17, 0, 23, 24], ['cook', 'fundamentals/cook3', -5, 0, 13, 15],
       ['library', 'education/library3', 51, 0, 17, 19], ['tavern', 'fundamentals/tavern3', 25, 31, 11, 13],
@@ -73,6 +76,7 @@ const VIL_TOWNS = {
   bene_gesserit: {
     k: 'town_bene_gesserit_wallach_2:0,0', pack: 'Bene Gesserit - Wallach IX', owner: 'a7e1de50-0000-4000-8000-0000be9e55e0', name: 'Bene Gesserit',
     steward: [30, -1],
+    guest: [38, -3], from: ['atreides', 'harkonnen', 'corrino', 'salusa', 'fremen', 'smugglers'],
     huts: [
       ['townhall', 'fundamentals/townhall3', 17, 0, 23, 24], ['library', 'education/library3', -7, 0, 17, 19], ['cook', 'fundamentals/cook3', 51, 0, 13, 15],
       ['builder', 'fundamentals/builder3', -4, 31, 11, 13], ['residence', 'fundamentals/residence4', 12, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
@@ -91,6 +95,7 @@ const VIL_TOWNS = {
   salusa: {
     k: 'town_corrino_salusa_2:0,0', pack: 'House Corrino - Kaitain', owner: 'a7e1de50-0000-4000-8000-00005a105ae0', name: 'House Corrino', dress: 'corrino',
     steward: [30, -1],
+    guest: [36, -3], from: ['harkonnen', 'corrino', 'bene_gesserit'],
     huts: [
       ['townhall', 'fundamentals/townhall3', 17, 0, 23, 24], ['blacksmith', 'craftsmanship/metallurgy/blacksmith3', -4, 0, 13, 12],
       ['miner', 'fundamentals/miner3', 51, 0, 17, 14], ['guardtower', 'military/guardtower3', 2, 19, 5, 6], ['guardtower', 'military/guardtower3', 54, 19, 5, 6],
@@ -113,6 +118,7 @@ const VIL_TOWNS = {
   fremen: {
     k: 'town_fremen_arrakis_2:0,0', pack: 'Fremen - Sietch', owner: 'a7e1de50-0000-4000-8000-0000f4e3e705', name: 'Fremen',
     steward: [30, -1],
+    guest: [38, -3], from: ['atreides', 'bene_gesserit'],
     huts: [
       ['townhall', 'fundamentals/townhall3', 17, 0, 23, 24], ['miner', 'fundamentals/miner3', -7, 0, 17, 14], ['blacksmith', 'craftsmanship/metallurgy/blacksmith3', 52, 0, 13, 12],
       ['guardtower', 'military/guardtower3', 0, 19, 5, 5], ['guardtower', 'military/guardtower3', 56, 19, 5, 5],
@@ -133,6 +139,7 @@ const VIL_TOWNS = {
   smugglers: {
     k: 'town_smugglers_arrakis_2:0,0', pack: 'Smugglers - Canyon Town', owner: 'a7e1de50-0000-4000-8000-0000504d1e06', name: 'Smugglers',
     steward: [32, 20],
+    guest: [38, 21], from: ['atreides', 'harkonnen', 'corrino', 'bene_gesserit', 'salusa'],
     huts: [
       ['townhall', 'fundamentals/townhall3', 17, 23, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse3', -8, -8, 19, 21], ['deliveryman', 'craftsmanship/storage/deliveryman3', -8, 23, 9, 8],
       ['tavern', 'fundamentals/tavern3', -8, -26, 11, 13], ['guardtower', 'military/guardtower3', 6, 23, 5, 5], ['guardtower', 'military/guardtower3', 63, -26, 5, 5],
@@ -599,6 +606,44 @@ function townStock(col) {
     })
   })
 }
+// the trader of the day: from another world, one day long. Who sells: their look, their trade, what they bring [what, how many, solaris, times].
+// Dearer than what the freight and the contracts pay for the same goods: nobody buys here to sell there
+const TOWN_GUESTS = {
+  atreides: ['atreides/courier', 'farmer', [['dune:cld_wine_sun', 1, 7, 6], ['dune:cld_wine_dusk', 1, 8, 4], ['dune:cld_dried', 2, 12, 8]]],
+  harkonnen: ['harkonnen/courier', 'toolsmith', [['minecraft:coal', 8, 10, 8], ['minecraft:diamond', 1, 40, 2]]],
+  corrino: ['corrino/noble', 'librarian', [['minecraft:gold_ingot', 2, 14, 6], ['minecraft:golden_carrot', 6, 10, 6], ['dune:glowglobe', 1, 26, 3]]],
+  bene_gesserit: ['benegesserit/courier', 'cleric', [['minecraft:amethyst_shard', 8, 12, 4], ['minecraft:honey_bottle', 3, 4, 6], ['minecraft:experience_bottle', 4, 6, 6], ['dune:filmbook', 1, 10, 2]]],
+  salusa: ['salusa/gardener', 'leatherworker', [['dune:shigawire_snare', 4, 16, 4], ['minecraft:leather', 4, 6, 6]]],
+  fremen: ['fremen/courier', 'cartographer', [['dune:literjon', 1, 18, 2], ['dune:spice_coffee', 2, 12, 4], ['dune:rachag', 4, 8, 4], ['legendarysurvivaloverhaul:purified_water_bottle', 2, 7, 6]]],
+  smugglers: ['contrebande/courier', 'mason', [['dune:wks_whale_fur', 2, 14, 4], ['dune:wks_fogwood', 1, 40, 1], ['dune:wkd_baliset', 1, 24, 1], ['minecraft:ender_pearl', 1, 16, 4]]]
+}
+// one of them in the street near the steward. What was bought stays bought until tomorrow: the same person stays there all day
+function townGuest(s, h, t, level, day, near) {
+  const law = VIL_TOWNS[h], from = law.from[day % law.from.length], g = TOWN_GUESTS[from], tag = 'vil_guest_' + day
+  const x = t.x + law.guest[0], y = t.y + 1, z = t.z + law.guest[1]
+  const old = []
+  let here = false
+  level.getEntities().forEach(en => {
+    if (en.tags.contains('vil_guest') != true || Math.hypot(en.x - x, en.z - z) > 16) return
+    if (en.tags.contains(tag) != true) old.push(en)
+    else if (String(en.type) == 'minecraft:villager') { if (here) old.push(en); here = true }
+  })
+  old.forEach(en => en.discard())
+  if (!here) {
+    let tags = `Tags:["vil_guest","${tag}"]`, run = `execute in ${VIL_HOUSES[h].dim} run summon `
+    let offers = g[2].map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:${o[3]},rewardExp:0b}`).join(',')
+    s.runCommandSilent(`${run}minecraft:villager ${x + 0.5} ${y} ${z + 0.5} {CustomName:'{"translate":"dune.vil.guest.${from}","insertion":"dune:${g[0]}"}',${tags},NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,` +
+      `Rotation:[0f,0f],VillagerData:{profession:"minecraft:${g[1]}",type:"minecraft:desert",level:5},Offers:{Recipes:[${offers}]}}`)
+    // the goods: two barrels which are only seen, and leave with the trader
+    ;[[1, 0, 0.9], [1.2, 0.9, 0.55]].forEach(b => s.runCommandSilent(`${run}minecraft:block_display ${x + b[0]} ${y + b[1]} ${z} {${tags},block_state:{Name:"minecraft:barrel",Properties:{facing:"up"}},` +
+      `transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[${b[2]}f,${b[2]}f,${b[2]}f]}}`))
+  }
+  near.forEach(p => {
+    if (p.persistentData.getInt('dune_guest_' + h) == day) return
+    p.persistentData.putInt('dune_guest_' + h, day)
+    p.tell(TR('vil.guest.here', TR('vil.guest.' + from).color('gold')).color('yellow'))
+  })
+}
 function townLook(s, h, all, near) {
   const t = all[h], law = VIL_TOWNS[h], dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), day = vilDay(s), col = townCol(s, h, t)
   if (!col) {   // deleted by an operator: the place is free again
@@ -617,7 +662,10 @@ function townLook(s, h, all, near) {
   if (!v) return
   if (!had) vilSave(s, st)
   else townRank(s, st)
-  if (level.getEntities().find(en => en.tags.contains(VIL_HOUSES[h].npc) == true && Math.hypot(en.x - v.x, en.z - v.z) < 16)) delete vilMissed[law.k]
+  if (level.getEntities().find(en => en.tags.contains(VIL_HOUSES[h].npc) == true && Math.hypot(en.x - v.x, en.z - v.z) < 16)) {   // the people of these chunks are there
+    delete vilMissed[law.k]
+    townGuest(s, h, t, level, day, near)
+  }
   else if ((vilMissed[law.k] = (vilMissed[law.k] || 0) + 1) >= 2) {
     delete vilMissed[law.k]
     s.runCommandSilent(`execute in ${dim} run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${VIL_HOUSES[h].preset}.npc.snbt ${v.x + 0.5} ${v.y} ${v.z + 0.5}`)
