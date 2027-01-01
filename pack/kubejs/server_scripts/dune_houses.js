@@ -10,13 +10,13 @@ const HOUSE_TRAITS = {
   fremen: { hp: 0, heat: 3, water: 1, noise: 0.6, tribute: 80, camp: 1.5 }
 }
 const HOUSE_NEUTRAL = { hp: 0, heat: 0, water: 0, noise: 1, tribute: 64, camp: 1 }
-// one piece of the House's dress each, never the whole set: the hood or the helmet. The Fremen have their stillsuit.
+// the recruit outfit of the House, first step of its armour (dune_recettes_armures.js). The Fremen have their stillsuit.
 const HOUSE_KITS = {
-  atreides: [['dune:atreides_helmet', 1], ['dune:windtrap', 1], ['minecraft:bread', 8]],
-  corrino: [['dune:corrino_helmet', 1], ['dune:solari', 60]],
-  harkonnen: [['dune:harkonnen_helmet', 1], ['minecraft:iron_ingot', 16], ['minecraft:coal', 8], ['dune:plasteel_sheet', 4]],
-  smugglers: [['dune:smugglers_helmet', 1], ['dune:solari', 30], ['minecraft:spyglass', 1], ['dunemm:spice', 8]],
-  bene_gesserit: [['dune:bene_gesserit_helmet', 1], ['dune:literjon', 2], ['dunemm:spice', 4]],
+  atreides: [['dune:atreides_recruit_helmet', 1], ['dune:atreides_recruit_chestplate', 1], ['dune:atreides_recruit_leggings', 1], ['dune:atreides_recruit_boots', 1], ['dune:windtrap', 1], ['minecraft:bread', 8]],
+  corrino: [['dune:corrino_recruit_helmet', 1], ['dune:corrino_recruit_chestplate', 1], ['dune:corrino_recruit_leggings', 1], ['dune:corrino_recruit_boots', 1], ['dune:solari', 60]],
+  harkonnen: [['dune:harkonnen_recruit_helmet', 1], ['dune:harkonnen_recruit_chestplate', 1], ['dune:harkonnen_recruit_leggings', 1], ['dune:harkonnen_recruit_boots', 1], ['minecraft:iron_ingot', 16], ['minecraft:coal', 8], ['dune:plasteel_sheet', 4]],
+  smugglers: [['dune:smugglers_recruit_helmet', 1], ['dune:smugglers_recruit_chestplate', 1], ['dune:smugglers_recruit_leggings', 1], ['dune:smugglers_recruit_boots', 1], ['dune:solari', 30], ['minecraft:spyglass', 1], ['dunemm:spice', 8]],
+  bene_gesserit: [['dune:bene_gesserit_recruit_helmet', 1], ['dune:bene_gesserit_recruit_chestplate', 1], ['dune:bene_gesserit_recruit_leggings', 1], ['dune:bene_gesserit_recruit_boots', 1], ['dune:literjon', 2], ['dunemm:spice', 4]],
   fremen: [['dunemm:stillsuit_helmet', 1], ['dunemm:stillsuit_chestplate', 1], ['dunemm:stillsuit_leggings', 1], ['dunemm:stillsuit_boots', 1], ['dune_worms:thumper', 1]]
 }
 const houseTraits = p => HOUSE_TRAITS[getFaction(p)] || HOUSE_NEUTRAL

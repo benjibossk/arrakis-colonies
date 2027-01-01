@@ -1,4 +1,12 @@
 {
+  "dune.grave.here": "Deine Sachen liegen in einem Grab bei %s %s %s.",
+  "dune.grave.far": "Dein Grab ist auf einer anderen Welt, bei %s %s %s.",
+  "dune.grave.walk": "Dein Grab ist bei %s %s %s, %s Blöcke entfernt. Klicke es an, um alles zurückzunehmen.",
+  "dune.grave.other": "Das ist das Grab von %s. Nur das eigene Team kann es öffnen.",
+  "dune.grave.full": "Deine Tasche ist voll: Der Rest bleibt im Grab.",
+  "dune.grave.back": "Du hast alles zurückgenommen.",
+  "dune.grave.carried": "Du trägst die Sachen von %s. Gib sie zurück.",
+  "dune.grave.friend": "%s hat dein Grab geleert und trägt deine Sachen.",
   "dune.oath.kit": "Dein Haus schickt dir seine Ausrüstung.",
   "dune.oath.kit_owed": "Deine Tasche ist voll: Der Rest der Ausrüstung kommt, sobald Platz ist.",
   "dune.difficulty.now": "Schwierigkeit: %1$s. Tage zwischen zwei Tributen: %2$s.",

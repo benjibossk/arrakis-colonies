@@ -1,4 +1,12 @@
 {
+  "dune.grave.here": "Your things wait in a grave at %s %s %s.",
+  "dune.grave.far": "Your grave is on another world, at %s %s %s.",
+  "dune.grave.walk": "Your grave is at %s %s %s, %s blocks away. Click it to take everything back.",
+  "dune.grave.other": "This is the grave of %s. Only their team can open it.",
+  "dune.grave.full": "Your bag is full: the rest stays in the grave.",
+  "dune.grave.back": "You took everything back.",
+  "dune.grave.carried": "You carry the things of %s. Give them back.",
+  "dune.grave.friend": "%s emptied your grave and carries your things.",
   "dune.oath.kit": "Your House sends you its equipment.",
   "dune.oath.kit_owed": "Your bag is full: the rest of the equipment comes as soon as there is room.",
   "dune.difficulty.now": "Difficulty: %1$s. Days between two tributes: %2$s.",

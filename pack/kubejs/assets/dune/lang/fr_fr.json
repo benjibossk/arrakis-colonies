@@ -1,4 +1,12 @@
 {
+  "dune.grave.here": "Vos affaires vous attendent dans une tombe, en %s %s %s.",
+  "dune.grave.far": "Votre tombe est sur un autre monde, en %s %s %s.",
+  "dune.grave.walk": "Votre tombe est en %s %s %s, à %s blocs. Cliquez dessus pour tout reprendre.",
+  "dune.grave.other": "C'est la tombe de %s. Seule son équipe peut l'ouvrir.",
+  "dune.grave.full": "Votre sac est plein : le reste demeure dans la tombe.",
+  "dune.grave.back": "Vous avez tout repris.",
+  "dune.grave.carried": "Vous portez les affaires de %s. Rendez-les.",
+  "dune.grave.friend": "%s a vidé votre tombe et porte vos affaires.",
   "dune.oath.kit": "Votre Maison vous envoie son équipement.",
   "dune.oath.kit_owed": "Votre sac est plein : le reste de l'équipement arrivera dès qu'une place se libère.",
   "dune.difficulty.now": "Difficulté : %1$s. Jours entre deux tributs : %2$s.",

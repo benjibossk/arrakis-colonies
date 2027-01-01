@@ -578,47 +578,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "17dfac40a855ceac1a5903c7eab764646cec5f8c6816b3a2a72c921c3c61bf68"
+hash = "c6e48b077f527f11871e24e680c9c8857631c4a4acff0b79772b41c89625f747"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "c943367e9d13297340146cb25e34db3022b5e6b49a45a22f02ac3b17cc4d2fa2"
+hash = "a91babedfa7d16bc5f30f9f466f737357d88a88b908f802309f864519e3218c4"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "9250387c049a9ee861bc918814277a7bc047a83846909ff22f8900dc4c81d982"
+hash = "d21fae3860652789e8ea7e61011b465057ef9c9bac3b3076bf0761b9f9b06b0f"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "3a37b61196f434454456b3efe4bf09007b381aa6e5d0afd31a1d0cfffc68049a"
+hash = "c2ff227b578ddcb26a18a600be245582afd37fb21b32db31ac7d3434983937f9"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "b8c001efa28a5f1924ab6c6d388e518cd29113fd2e8e4bb693e3f63de2ece763"
+hash = "233882bb4e1e74f58419a0a768567013424d98eb560a33e9e86dab61c8f68127"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "034bec7892a00f2af3f3b2c3e1fe827671fd47536f85258c3cecc3c11514839d"
+hash = "7d21675f320512503653303a96ebc2f8f0bf14f38dca2ea9805abff4fd63eecd"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "53ba4c939400766b72573b594a8bc8f638e0c12e804f20377a1be82a9dfd0fd4"
+hash = "030450ef6df8e8678b8ec66f374eb258ceee4c161eaa143aa279c66482464a61"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "106bc309a47c50771450ec157b3248bc4427d3317cd5dd4998754c4807f714d4"
+hash = "074a6d6f12a654853b3f06fa2f7b777f2ff0fd245a9525deb1a3b37ad94454ef"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "2bb44985c742a2104069503e404e1f232c289c84d66315950c1741d72e4598ff"
+hash = "7df0e4454d90fe9a876d433ecf518e41b03412cb7cdcf03298d3ad1b05b71587"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "01bb2d43ccc16ab424a45ecacf517cd8be3009aa2e3dbfe57c30d46246052ec6"
+hash = "b39d77bfb9a785531f171b5c18d10a9c7bbc73976e40231846bd1ff201dfd252"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "03bbe427fc692fc5b73b27e8f399c38be86d39f956386db75fe3482f9315e8e8"
+hash = "56231f3f187a88a84f1990dfcc11ebc4e287843222be29a2206be47f16e975da"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/chz_box.json"
@@ -3713,8 +3713,40 @@ file = "kubejs/assets/dune/textures/item/atreides_boots.png"
 hash = "c259109cbe1c69c86057480ea1999b4f529dba6795770530e42f94cac1797a19"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/atreides_champion_boots.png"
+hash = "027e2795623c0e6e83f54a58fb38b1ca83980625c7575c57d54836a30f2c48b8"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_champion_chestplate.png"
+hash = "d8d34d591fca97b5d86f48ad27d3a3aabcf8b69f14d8ce31b174dc07f50f4c29"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_champion_helmet.png"
+hash = "5caad0cc13d4eca836f68eb91308cc06a85ec7b065edf16eecacbb5dc78149bb"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_champion_leggings.png"
+hash = "f9d9d290311f2455a831ac114e4c4a1253a14650bc8b7bf115630a93c7817052"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/atreides_chestplate.png"
 hash = "4c4041d211fc81b3e9aa8d6f75d91c89f676ea594c9391d65a899f9dbb29b361"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_elite_boots.png"
+hash = "b5b939f4b5a2d3a57de3c88d445754162be036266420703a9a6b02b17967b137"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_elite_chestplate.png"
+hash = "87767a7fc2c6c4694ae25e667fe3555021764c23857cf31a13f30681606335b4"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_elite_helmet.png"
+hash = "51503840105adf25358074beae838792e42025c0c9f932c444ce8332bfcad368"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_elite_leggings.png"
+hash = "e5f8a5bb9c45a7c69d85e4c653c24c1c4fcb1bffd787ddbb9da89527613897fe"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/atreides_helmet.png"
@@ -3725,6 +3757,38 @@ file = "kubejs/assets/dune/textures/item/atreides_leggings.png"
 hash = "dcf2a06176b5b76db6151f2db7aecb52119232eb5958fa2c26eabe8d7308c290"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/atreides_recruit_boots.png"
+hash = "b9fa92f21c6146ac34c6ced8a6ad455def66174383641d13c57e3e2e3ba9d1a7"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_recruit_chestplate.png"
+hash = "91fa09e0c0f72416bfb23c42e8d2902a153aeb26184661be3e06b7dcc1900909"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_recruit_helmet.png"
+hash = "4ba9e8a71bc7a0952891dcd7bbac297e983964666e6af2f294bb9efb9efe4646"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_recruit_leggings.png"
+hash = "30506f6f7310eb0dca9c75865ebe0c89a6b194c9aaf214801acc10f95fb04767"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_trooper_boots.png"
+hash = "227b1d558ef8ab9bb53b5b0a485d6c32589adf1c89f32518ebad66afebc44d3a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_trooper_chestplate.png"
+hash = "f0699eac5fc7879e3fbefcb7d8fdfbdbdb74f450834a2d8844d25a217420c86c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_trooper_helmet.png"
+hash = "523c340fc9261e4a71342805d51be5272828b8df56cc5f7e6f809599aaca36db"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/atreides_trooper_leggings.png"
+hash = "05c5c33ee33856ed17100305b1855c711b7b4ff3a5d92f1ca4a97225f4bea97e"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/baradye_pistol.png"
 hash = "f7a60a682e1c7a24091ce8d52cc31d4549b3fbe29386834c79d381c448dce70e"
 
@@ -3733,8 +3797,40 @@ file = "kubejs/assets/dune/textures/item/bene_gesserit_boots.png"
 hash = "f4bae03153cd1b08b45a418480714625655932b2865db36e8ac254878a9ad811"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_champion_boots.png"
+hash = "58f97d48c4bf55f853de25d2d44505c30ef7190ca1053e93082ce75ece2b7bfe"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_champion_chestplate.png"
+hash = "01876f6992294ace6436473b75508b0d3ea027b3a4bcf52926148038f9cb3a25"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_champion_helmet.png"
+hash = "1c52450df0097ab13241314cbcb94c0ac4cdc67746eec262e8d27d50ebeab4f0"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_champion_leggings.png"
+hash = "ab508163e95f00698255ec9f14aee2d83ed8bece9ede5f6eb6968b0e51283cf0"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/bene_gesserit_chestplate.png"
 hash = "7547a6f1714f25df4ba497755fddd89f1bf8845915dd80d1311659c515ac7d67"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_elite_boots.png"
+hash = "e9cda6cbf37000bd98f1f54bed0d599ea3738af21ad1d1c9439abebd3ecb9481"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_elite_chestplate.png"
+hash = "979fec3f3758c307decfefea95c4416c3341292125ab487d0bdbfa8af53f7815"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_elite_helmet.png"
+hash = "82654ec7f36a1e48768b27c935e612c55e54762438da602a802594db2541b9e0"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_elite_leggings.png"
+hash = "ebdf51acd96ab2ab5d70cb5382e777f885f7cbd057b69212a1e5c826ca4e6c0b"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/bene_gesserit_helmet.png"
@@ -3743,6 +3839,38 @@ hash = "0b95d86e199bef75436245514e058779780f7ae870c84b92149dc497e9bf10c5"
 [[files]]
 file = "kubejs/assets/dune/textures/item/bene_gesserit_leggings.png"
 hash = "1404a88ec2f5b70708d0fa5278c6d934ea5322a32bec523ea2ed51595e3efd25"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_recruit_boots.png"
+hash = "71265fd7f8e1215c02a9e10cde7a65251d2fe401c5477132e1bec2d1e48405ef"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_recruit_chestplate.png"
+hash = "d2834dac9cf324c356def44205d5bbd09b648e6640f7f3e9c4c85d27cbb5ceb7"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_recruit_helmet.png"
+hash = "552e459d988df6f4af25d060470f3435e72563e9845d41cc6bcc7fb41ff20775"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_recruit_leggings.png"
+hash = "484697d935b567121e88a886c81f00a7a36308d3e1a95941d8139c901bc85746"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_trooper_boots.png"
+hash = "7e7d46a8b8d5e9e597d496d72ca6a690a2cd5d78706167cb5946d1b8b6931b42"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_trooper_chestplate.png"
+hash = "5c48ca697742b16766736a49bd655b73a6b783d1f3c7a265435dd68c8bfe82f2"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_trooper_helmet.png"
+hash = "a3c3c966e16288987f9f5bed866f90a10079a030be61c516b4855bfd1f48a2ea"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/bene_gesserit_trooper_leggings.png"
+hash = "0402ace56816bf8e5cd143d5efae410dc92d4f2938eb38ad0ecb00928cd6146f"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/chz_billet.png"
@@ -3925,8 +4053,40 @@ file = "kubejs/assets/dune/textures/item/corrino_boots.png"
 hash = "02e8217f9ed727abe7bb35a0b58c4593ead09451d3cdaf19d6e02944dd5d5460"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/corrino_champion_boots.png"
+hash = "9c8dec86c3ff862512474c2460c8b74ba9181aa30c5e88dacdce17e0848fea89"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_champion_chestplate.png"
+hash = "859a6bd2987482315c210aeb2663015d2bc8254bbe6fae8466a1154384930458"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_champion_helmet.png"
+hash = "b21e88a00b8be63b06998e28d12b1239cc8c8993a6cfc10606fab9a5fa989309"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_champion_leggings.png"
+hash = "566a334b146b69a5278313d273936953bf67d61c935b56173f73ff838b3bd608"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/corrino_chestplate.png"
 hash = "54cadd2e48a56cb73bf4eaa04cfbefa4b23a11d8d6d69686852cdc2dc953a0ee"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_elite_boots.png"
+hash = "083f998a09e4e7211f9d3b9426b6a797e14c6bea697ef5933792f2eabf73d393"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_elite_chestplate.png"
+hash = "fbe011049c4af3b599355c1472a54a7cc6c20a7e53f21d79636989e8c7704759"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_elite_helmet.png"
+hash = "215ec7e2096e8cb706e23b74e1a05aeeaee711ff498e7207f1761d57fe637a93"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_elite_leggings.png"
+hash = "6fd0a76e14ff729937b12993dfade959825b043d7d0ec75abb9256a54e901b50"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/corrino_helmet.png"
@@ -3935,6 +4095,38 @@ hash = "0f278f1038475fba2ed217697dfd4acfda8b727ed0db8b716ed48d490cea25ed"
 [[files]]
 file = "kubejs/assets/dune/textures/item/corrino_leggings.png"
 hash = "732903340e17ff9d5746ab2df50c600a4be293ef7d52b29333d3eaf0ea086d8c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_recruit_boots.png"
+hash = "d8c520dcef48412d6e349bd8b86b1a10a961ce675b75a9e127e7687ac9a4bff3"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_recruit_chestplate.png"
+hash = "1fa9eaba17bf19e7ea50266cee2410af8d61ddef68e2dadaed52699106813128"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_recruit_helmet.png"
+hash = "c9a563181b6ffcaf94571c856624655b9ff64b2328f9a07819de025edc2f2c70"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_recruit_leggings.png"
+hash = "9d2cf9f238babef0c0759c27aa473a84d2f8b642b5ffd45eb34109e543e204a1"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_trooper_boots.png"
+hash = "5733691ae7878f742a2599fb9761cdeb428f12b0bf3c6486c2d3145d28d0ac43"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_trooper_chestplate.png"
+hash = "587798ee2163eb4b4590696bd42d54b80ff80741bab034677efbec367bf3d55c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_trooper_helmet.png"
+hash = "b98cbfb462af0e25f4e4536c6b0fc2ece3225c9de5489a9389e51514cf7dcbbb"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/corrino_trooper_leggings.png"
+hash = "548557a0d6c825385fbe53a89c8d5f3fbc2186b1630c0ba875a2b99d92b30587"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/cutteray.png"
@@ -4013,8 +4205,40 @@ file = "kubejs/assets/dune/textures/item/fremen_boots.png"
 hash = "903eda4747de482e4c3e2e7e16e0657c4a63d2eee3fa558a52aafcd8c2ccb5fa"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/fremen_champion_boots.png"
+hash = "36a24157112a3b6882aef5c424a01b7a1efeb54c47031cc7aad089a4c1a1d8d9"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_champion_chestplate.png"
+hash = "d6f2daf3c25985719c06e306cc8d973251e010c83b8e249c21a208e6beeed42f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_champion_helmet.png"
+hash = "b6de4ed3310bf46a848598fa0781838992ab59affe893c7d950011946bf8de35"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_champion_leggings.png"
+hash = "756fcf199b302f183d19606d4ef29a0dec6a96a623abd51460d83cc1b89a018f"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/fremen_chestplate.png"
 hash = "ceaa71557e9e36fe30ea8d9078c335fe8b4301b64ea2a870c8a8bb1474cc36db"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_elite_boots.png"
+hash = "1ff278fe016472379f980e8bb2a869f8149c71755f4c01b5dd3e5bf12cf5223a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_elite_chestplate.png"
+hash = "d94d98fe5ee9691395e8b252dea3ce21112ab0e836ea6ec94f305c7b50ffdbee"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_elite_helmet.png"
+hash = "b24a61fb4a0b432a215096303af08496821268ac33fb2916206650373f7aca04"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_elite_leggings.png"
+hash = "2290a3f620859488aa2ffc17cff0ef03976615e718ef58b1a413c61c9182c9b3"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/fremen_helmet.png"
@@ -4023,6 +4247,38 @@ hash = "ebbfa209172a929f7dedf805a3b012ae61e8554278322632ce5e18df98b2ca11"
 [[files]]
 file = "kubejs/assets/dune/textures/item/fremen_leggings.png"
 hash = "51868f10d802e31d47b4d11970ac36f1c6349d51db1f0f4e69c0e91cf3c82447"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_recruit_boots.png"
+hash = "a9380e6531382b078037c55d2cf18a2a1acd359fe8c716557e52b62360b42216"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_recruit_chestplate.png"
+hash = "558f7b45d7b7ec4ceb55c09d0a4e21939eb796b6e2cf9485083a70d53f8ca530"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_recruit_helmet.png"
+hash = "1c860875ec3e907b47956b65dd4ad33af492030c50f68b2acdc1ad15a131c579"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_recruit_leggings.png"
+hash = "7fae00413cff0449fbfc3ade22298f0df6e667e40181aa1f54541ecd58993498"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_trooper_boots.png"
+hash = "f5aabe564d12814e9654fe3b7429c5e1629184490a0146162ee4bf2a79ec1650"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_trooper_chestplate.png"
+hash = "6e8d80ff64a2d4565991b6dedf72c9afe45f358c76ced32d9a1b9e649e383abd"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_trooper_helmet.png"
+hash = "e5ffebc179c7f985ad07f88aee4217d28708867fd6e3e28eebb298e3f400496d"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_trooper_leggings.png"
+hash = "c604c0ac0a40c43f91b3a6dc26686dd0f019edd8f2e5c577be4f9b8034adb8d1"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/fremen_war_boots.png"
@@ -4049,8 +4305,40 @@ file = "kubejs/assets/dune/textures/item/harkonnen_boots.png"
 hash = "1a3f8f82d87601db5353ee14efdab1d3c7ec8cf21f7b5ea44b72537d04cff909"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_champion_boots.png"
+hash = "5b838e295196e25212beccfcf144af5d7b361913bcaf837ed3d29ea5a0be0751"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_champion_chestplate.png"
+hash = "508b37f9feb33ef2e0dbc518ad55d35b3911b88757a4f66bb96e895e8f818d6f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_champion_helmet.png"
+hash = "11650ee2fac1b46f55804509e9693753e19576c6badc5dfa07b9d54cae6ee964"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_champion_leggings.png"
+hash = "8eadbd49c9365fed0cbdd9d2b2d308442511e7c3c592d5153a043c5942dfcb00"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_chestplate.png"
 hash = "a24d3158aaa0dc5b1bd6624266af04bbbdfbd70210bc99617e8ef701136521fb"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_elite_boots.png"
+hash = "65c2ef5b5bca7282d5bbe236cf87e5e29044de3386b33760853cdbccf9617a33"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_elite_chestplate.png"
+hash = "0b132c6a6482330e69f60841c6e6b747b8b48a34a4135fa89c6c06a05bed429a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_elite_helmet.png"
+hash = "789af6f3d4f61348613c1e08bc4287e4541a61bf0ff5e1c937f19c6f663ba827"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_elite_leggings.png"
+hash = "e634c62ae05bba34309dbf45deafb82cd100faca6362535db18944a9e4b09e48"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_helmet.png"
@@ -4059,6 +4347,38 @@ hash = "86ea73c4b286ad9a8b81b246ed5b8e4f999b4271ab827712f41b2f30c8461e31"
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_leggings.png"
 hash = "bc1bdc6ea45e5c36fbc38653c26ab9d9d59a97cc77b121505048106ce66d7834"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_recruit_boots.png"
+hash = "278b67ee3fef196baba505e20d475e76d2cd1f373afb5d01150e24c7c781e44e"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_recruit_chestplate.png"
+hash = "cb0c96d8d8732c53fbeab493e91e19d093a3f89be2f3117aeeb1c01ffae89e28"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_recruit_helmet.png"
+hash = "e3bd8503e2f95e1a095e0d15786740a029d77e931d9a0b58f665beea72bf2882"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_recruit_leggings.png"
+hash = "1c670d7d62ba54ba13dc3b2c9c03094c70e7cb60ce8368793d09fcbc9d84f61e"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_trooper_boots.png"
+hash = "6f793a0e1a86be96b85e0eedcd383b7ea401beda01939dbb6553ad311473ba91"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_trooper_chestplate.png"
+hash = "fce00d0cfe29f65833cab96c58942a813511c2e3db2ab8bc0e072740be17dd22"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_trooper_helmet.png"
+hash = "fa0f94165f1bb071adad0954b7d0c6a2a089a1a8c915fcb96562c316effcc5e5"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/harkonnen_trooper_leggings.png"
+hash = "d38463d5133d295887d87d868bb9e90520be934c53d1646eb490b0dfb262b6b0"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/holtzman_shield.png"
@@ -4653,8 +4973,40 @@ file = "kubejs/assets/dune/textures/item/smugglers_boots.png"
 hash = "0029c822b5d599883e14885f92ba3c95c77d47cff8338810f3659518df1c99b7"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_champion_boots.png"
+hash = "98562fda4450cba2e290f677883b04e1912d10401b6fa1ef58bcf87a939c9034"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_champion_chestplate.png"
+hash = "3c0724d0808531caf84f00cde75144a455f6575f19c254e50dabf7cfaa0057f9"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_champion_helmet.png"
+hash = "47fec3ac01e03a70ec33fa930d8adce6e4ba05b58c57bc321c3b6eb6d938866c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_champion_leggings.png"
+hash = "de4b0a6fa268658d594a7b012cb350207cc5055431a02a4c95bfae641fcd7e49"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/smugglers_chestplate.png"
 hash = "08ea2a142845aeab834f5b953326b5ed5528f5259ee0a40ce64260f1307be923"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_elite_boots.png"
+hash = "b578caa6d2b65c46fbbfb0e2e5e2de71087ff2d126e2b0b5c1278df77882dea6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_elite_chestplate.png"
+hash = "5ddc05e3e5b54be5268969075a618cd9b3f225e498700074d1fc0989d4cd3b23"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_elite_helmet.png"
+hash = "aaac7131ce0ee23912a2ae1af65fdf728ef0dc06aa7d3667e3b4a3f0e20defed"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_elite_leggings.png"
+hash = "192f7c356d541850803868af96ff15acc0c5817a7ed1b95b996f40bc931b1ec0"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/smugglers_helmet.png"
@@ -4663,6 +5015,38 @@ hash = "d3cb8db669839b10ebda6c2fa5ba4bc5d28a73e600222e424a934f44eab52283"
 [[files]]
 file = "kubejs/assets/dune/textures/item/smugglers_leggings.png"
 hash = "b0784b705bd5c713f3ea018f7469c0a6d1988ea45d03399938957456f4d19f54"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_recruit_boots.png"
+hash = "bfc0e186d216736e3937d880fb3e77a5b9c727bac921a639f0bcbe1beb336a9d"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_recruit_chestplate.png"
+hash = "fdff962415d5d7d480a0acf131eb92079c5cafdf2956e64505cc90de7a10904a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_recruit_helmet.png"
+hash = "941f885828f9b68d6c3510714524dd7df51e6ffe9c3b17209d69b1c91d2a0226"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_recruit_leggings.png"
+hash = "2d352c14bda502c2bb65231c0c6d8b723f85e30cc7f8cce5b2f641a4aa0805b6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_trooper_boots.png"
+hash = "7fa709f7173aeb911679f0ee98ea1f63abb043b7999d18f04f68ed6990f8edb0"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_trooper_chestplate.png"
+hash = "2c46b4c070a5375b748d732f05f0eaf1d6952f2e6cfc35b7f9b0493de1aedf88"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_trooper_helmet.png"
+hash = "a2c04e9f86de341a1c1341a291429ae84918c24f2c89714f992f1517e67c3f8f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/smugglers_trooper_leggings.png"
+hash = "5857f3fa7ebb993148b4a0fb626885fae2be48d17d20b92c0e0c563ca870b397"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/snooper.png"
@@ -4873,6 +5257,22 @@ file = "kubejs/assets/dune/textures/item/wkd_paracompass.png"
 hash = "712dcce86f43c2834a09321bb30f9c3f88e51db888e5b77b6b9d47b0ba3f556a"
 
 [[files]]
+file = "kubejs/assets/dune/textures/models/armor/atreides_champion_layer_1.png"
+hash = "e43464f2050636de3f707cbe465e0329517c935f27d2961dbfc159a79b06ccf3"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/atreides_champion_layer_2.png"
+hash = "060d775a1df51e5a2ba35953df30417799c1ceb1e5fa9f6544721075b5b77aaa"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/atreides_elite_layer_1.png"
+hash = "3b1ec1182fff521597cb1c4a1dfeae738b73bc20b9a2c85f9aa4f0cf7ed18d18"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/atreides_elite_layer_2.png"
+hash = "c2d1eeee150c63f879091dae075043809d487a25f5c0ef581da665ff99df425f"
+
+[[files]]
 file = "kubejs/assets/dune/textures/models/armor/atreides_layer_1.png"
 hash = "8c446d3762d610640851f738340945a222fc800937a2564b5a6f866f94c2ea6a"
 
@@ -4881,12 +5281,60 @@ file = "kubejs/assets/dune/textures/models/armor/atreides_layer_2.png"
 hash = "574cd68d695de7a304a359d3b994923963aeaef8160bac45a3f374ce8fda7024"
 
 [[files]]
+file = "kubejs/assets/dune/textures/models/armor/atreides_recruit_layer_1.png"
+hash = "7ed4407687d171b781a880d7209d4bdddfff3993273648a67d71b57cd73ba264"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/atreides_recruit_layer_2.png"
+hash = "40055a7ba9af90b7657692bf34b2f71ae7e5f080b2543617470f6b259a3c1abb"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/atreides_trooper_layer_1.png"
+hash = "4f4aa21a5d105570b5ae8c9204f7378d6f7533c2a0750b71499c6d4d0da2dd95"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/atreides_trooper_layer_2.png"
+hash = "486139c5137f8a4eb9470adb27192e3a9a78e64dd8af1399b04b7cd33f22b20f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_champion_layer_1.png"
+hash = "520de08486e12110dc14c9c399d70b743f3f6e97cc290978d485d126533b910a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_champion_layer_2.png"
+hash = "af97feec0a4325984a429ce8ef3b74e4fca2dd2ec3ea4db5b5c7ccbfe5b03f0c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_elite_layer_1.png"
+hash = "5f1aba7698178a3fd99dd7bd97b3c7a2c2d987350eaa0a446b8361beb529a93d"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_elite_layer_2.png"
+hash = "dca4c5067731c2c895deade11792e7be9ecf086cc17247d850ecafef29c548f2"
+
+[[files]]
 file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_layer_1.png"
 hash = "6ce6d08ac48b7383291b284c39647f6964d4473125b7643a1134a192420448c4"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_layer_2.png"
 hash = "179fae26329edf865ad1bdd0062f2c0b02d43dc1319563a6b60eb21bb22a0dc1"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_recruit_layer_1.png"
+hash = "29b98c3fa8d58930463d49ab6f6bf4d2055fd67f84cf1d1089dad9d860f40863"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_recruit_layer_2.png"
+hash = "86fb22e87ca65015e24f835a30c4742ea63deb66b3b1a31908bb4ab281ca87d4"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_trooper_layer_1.png"
+hash = "7e97ac8bec13cb31628e728b5f631f9e9eeec3f5e4844852d3cf4beafd6224e2"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/bene_gesserit_trooper_layer_2.png"
+hash = "eea768a379afe78453ba818c9f4debd547e2ef47b753a3271d5f5e6014468f20"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/chz_envoy_layer_1.png"
@@ -4905,12 +5353,44 @@ file = "kubejs/assets/dune/textures/models/armor/chz_luthier_layer_2.png"
 hash = "6d7cb146722145e0f85473181c1cb5e074efb7f679b9e915b82184641552bea0"
 
 [[files]]
+file = "kubejs/assets/dune/textures/models/armor/corrino_champion_layer_1.png"
+hash = "43191353a9ff3d9ae4293c24e42783e1a14dbcf65990063c341fa5f014f09a86"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/corrino_champion_layer_2.png"
+hash = "b4657a66c3c32cbfba653916a7be5a5df6b46f3c8cd9c0cbcaa7aa916309121a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/corrino_elite_layer_1.png"
+hash = "b5a44fd2e758808f8d53b1325315c5fdbe468ed28046b659d454783b55642664"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/corrino_elite_layer_2.png"
+hash = "6fbca646206ed92a6c54c9380e7f38dad13853474301ba8103c119405d333098"
+
+[[files]]
 file = "kubejs/assets/dune/textures/models/armor/corrino_layer_1.png"
 hash = "ebdef2e3c27e94890eb9b01a2b56e5ded42db6e26e55329ae32a6e345f3e77ab"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/corrino_layer_2.png"
 hash = "cea42c501bdde5f629dff9fb8db648cba151f5fab976b34f23b191e12ef087a9"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/corrino_recruit_layer_1.png"
+hash = "396c9ec20b1101b99b71890ecb669142fe47b626958a880a19960d79e21dde22"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/corrino_recruit_layer_2.png"
+hash = "fd4722a9cec0688f901bf4b0c015515d9ea1fb7f16a543b072b08de6e1a0649f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/corrino_trooper_layer_1.png"
+hash = "375067c505fc58c040fa590f6fd07a23704a8f91b98253c34e1c5f6b129036c7"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/corrino_trooper_layer_2.png"
+hash = "2b5ddc40ea2b15ff4ed5edddc0203dfeef9d5028547195f117b972308bb5050f"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/emperor_layer_1.png"
@@ -4945,12 +5425,44 @@ file = "kubejs/assets/dune/textures/models/armor/fishspeaker_layer_2.png"
 hash = "1abb27fa2bd03f04f664fc831cbe7510a62378d68b551ec7e52a42440e9e6429"
 
 [[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_champion_layer_1.png"
+hash = "6a2dcc321e42fe91fb325c2193a6840f19070706353e5c909bda4171ba783d37"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_champion_layer_2.png"
+hash = "80bfead022a12766c7e338b4c87b202c56edcee57189253d780a9065d05cbd27"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_elite_layer_1.png"
+hash = "cf55c6c56f714854e1e4abd1a4dce5f128272c0e0ebd612babc99f6de579cb6b"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_elite_layer_2.png"
+hash = "04e4ccf6663f49af583a33aeb2203700695a4786a5996b5ab63aad5d12354d43"
+
+[[files]]
 file = "kubejs/assets/dune/textures/models/armor/fremen_layer_1.png"
 hash = "a62bdaaf75c04becb4c2b5780654b2f3895bbe679cf2785823787ce52645768b"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/fremen_layer_2.png"
 hash = "0b64768e4eff53e12440cc8d8dc29c65088b309689b1e502893df4af15730341"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_recruit_layer_1.png"
+hash = "81f8f8275d1fe5ed6e8d1ee843c5905c46db2c0b471506d8c1d0fafa4c978317"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_recruit_layer_2.png"
+hash = "f9950cb9ab80ceda4a565730fa93d8d3a9bc115e9039d72f56aa98e470e40d5e"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_trooper_layer_1.png"
+hash = "d2e0d8753604c8af2efa097688e171d7a6f75d38071fe57be946a10d4efd53af"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_trooper_layer_2.png"
+hash = "27acd631d1e4646af5dd9b6f6e32db5041987e2f6fd6b3a87c60b02552157fd1"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/fremen_war_layer_1.png"
@@ -4961,12 +5473,44 @@ file = "kubejs/assets/dune/textures/models/armor/fremen_war_layer_2.png"
 hash = "2565470d36d74d60cba5fdd436f5523c5122429da6b37036f3c7f7a1e22665e5"
 
 [[files]]
+file = "kubejs/assets/dune/textures/models/armor/harkonnen_champion_layer_1.png"
+hash = "e526b5898d2ac83d9cce32f3ae0985d73aa9d6d94291b2ec3a51a10d20866b30"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/harkonnen_champion_layer_2.png"
+hash = "e9327c50c08e97c679856f0124e07e3eec4e81c7f132dd92f062cb89e4abf505"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/harkonnen_elite_layer_1.png"
+hash = "9d8fa61bcb259bfe8ca313065239380a5b063e79e52384108f84f93f8da8d236"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/harkonnen_elite_layer_2.png"
+hash = "eb97dc8fc162229c4b950ebc05b748c399328020de9be6b4cb93990e21a919bc"
+
+[[files]]
 file = "kubejs/assets/dune/textures/models/armor/harkonnen_layer_1.png"
 hash = "522a666cfa4e250940b5286015c1f6966134967b54e54233a9d0b0fc12b113b7"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/harkonnen_layer_2.png"
 hash = "ae2c814ad8eb93fd7aeb1fc9836b30ece6217a4b49494d3914b6a6bd2e91f1ac"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/harkonnen_recruit_layer_1.png"
+hash = "e3ebd71085ccb9eb425e66e4d21f549d797d90a6ba273b049d404f2790d9b7fe"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/harkonnen_recruit_layer_2.png"
+hash = "96e00d42855be2dff957c4c19c6422b7715c48f0cc0ed636b861f05cd8b49da2"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/harkonnen_trooper_layer_1.png"
+hash = "93972efda098715cd32131757cad10ea58e0efb955837c6e182bd307315f573c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/harkonnen_trooper_layer_2.png"
+hash = "2245b47ef7ff8c86c617ee2abc36e9ff1c3b7a0db795992e58d334fcb8f66dd7"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/kaitain_layer_1.png"
@@ -5033,12 +5577,44 @@ file = "kubejs/assets/dune/textures/models/armor/skywatcher_layer_2.png"
 hash = "e3ab839e085fc121f59e443898433d367e7eb7fa162554b01f705be930e6cd71"
 
 [[files]]
+file = "kubejs/assets/dune/textures/models/armor/smugglers_champion_layer_1.png"
+hash = "05fffbf6c7c0bf66a0b4681c8936ecafb6cf0a8212f4928d6308ec2ce17cdec6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/smugglers_champion_layer_2.png"
+hash = "bd9dbf3a25f723841c162bc53143c75db90482d26faa27283043af016cb1732f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/smugglers_elite_layer_1.png"
+hash = "a6c3e1580118675a876e4cdeeb66560c472a1e2ab3cd2b7eb01eceb8144211a7"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/smugglers_elite_layer_2.png"
+hash = "b475bdbc422efbb029adcb0c2be2f84f36f4a90207dbd76472332b7d4dca5726"
+
+[[files]]
 file = "kubejs/assets/dune/textures/models/armor/smugglers_layer_1.png"
 hash = "1585f1f585e2b087fb5997f0f7448bf2a0f78bb36a389100a7ba4059a9cebda6"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/smugglers_layer_2.png"
 hash = "ded1c7a1fb77b7046b31ddf133942712702c3f92d7593c8e4a8e84e04ddd07c6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/smugglers_recruit_layer_1.png"
+hash = "8388b6b8f08e3995567dfddab450a56115bd771b2f8897fb24dbe563694d4793"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/smugglers_recruit_layer_2.png"
+hash = "1387cd9bf538b291765f9ef9ef149d682d1ac6c84d3edea78e33aaa536665006"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/smugglers_trooper_layer_1.png"
+hash = "540da32b159a15ae7580b931437721246351efc88c219822473b949e788ae87d"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/smugglers_trooper_layer_2.png"
+hash = "c3ecd8163b69c970f7d6ef30aaed4294034db0229440ece8532f4c1d89cb27b7"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/suk_doctor_layer_1.png"
@@ -5246,47 +5822,47 @@ hash = "6514f1c25af42b9dfdf6c0a8ff18c932bd3fa19315444b26c65bca089d637a67"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/de_de.json"
-hash = "4307f9139bcfb217d4749983b749e9b0d6c5b0cc3f3fe973dfade4e073fef976"
+hash = "1fc99992556fdb6812958e9ae1ec82c44e501f5f1e06b0d5339d43115c8de562"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/en_us.json"
-hash = "b712eeb1eb63f6b94366e1a4d58016a85c929b1c89777ae4d2bd0d7f55017397"
+hash = "ae5e33e2fe4bbf99725c0ec3e1e7b8d59c871eb1abadb5970e9d608e20b8d02f"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/es_es.json"
-hash = "e5a127ffd8000cc25e037ccfd2eaf1b274af287b1bbcb5e826f44ab597239e97"
+hash = "769194d9626916823bcfc9349c33cb7f2b262817fc886ea7f11ca9665f70dffa"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/fr_fr.json"
-hash = "59b2befd18cbea0a26cb5caecd62483ac3c32d4b74306623ef0f370d340cb1b1"
+hash = "f3cc48a8311cd4731f9f59e77287f0db78a242ffaa70454073b9ec9f321fbd7b"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/it_it.json"
-hash = "74e9ae5617c2ff29933292e16f92d266de0ae36b7dc0b530c1be8091c2b2e81d"
+hash = "0efefedb938c2c3be8f4ec587f941e371ef0ffbb768266070e6c7eb7e1bbc799"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ja_jp.json"
-hash = "b03fed7229b918fffeb98a2e0f8d0d3f87937a71732bae18a3b964cf2472fb59"
+hash = "e925ba0465275ee2016c983cc9f0a34c55772a847eb08ec7fb7e3dd6f11b2686"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ko_kr.json"
-hash = "fe782eec29d86f50e57f9b672327be22e746242f6c27203d1ef771a522eb79e7"
+hash = "7a9b6d0ae2c9d4c3fe21b92a0f06b7ae543ea5dfc910151848d0e610cfca0c2d"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/pl_pl.json"
-hash = "412dae01237d31c4f17c74ca8dc5cb6cead39eb0b633c18d454d1d15e0684d13"
+hash = "2345c361a21a3864616f72be1bce22dc4c1e557825d37086bf55301ce4193755"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/pt_br.json"
-hash = "39f44c73d7e026ef93b012d3604380872bfabea098716e4608b77a164d681f7e"
+hash = "3cb05af8616d550c18196ebe64fd00340ab6a66e5c2a6d670f9f177be77b49d3"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ru_ru.json"
-hash = "a1a61713586aea44d555bcad86362a231dc3267528ad48e008b94eef9b01650f"
+hash = "f6598532cad87802e41b0e40e214f8871e4f7a1f54d58a669a60edffa50fec3a"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/zh_cn.json"
-hash = "0103d025734e3639095d73ecb72f80f101b9fe689b31ce685b44fc9c686c5fe8"
+hash = "b4d73fc42e133488a782bee9f04671643806b23078ade1b8c05b14bede5460c6"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/de_de.json"
@@ -6217,6 +6793,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/carpentermal
 hash = "bcdb6185638fc648504565e835120694b3ab54af0c4e4e550e2463ad7f6648a0"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/championguardfemale1_a.png"
+hash = "6d191a71718faa9acc66342bd297124f2ce6a89803d2c94f74a22ecad1e66ecd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/championguardfemale1_b.png"
+hash = "93b86c56fd41674591b0ea9d4299c56b6f1875a07a5ca1e18843246e5d2e1709"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/championguardfemale1_d.png"
+hash = "b0e46c7f74785110033cd1d3208c4c6a2b3d36ffb81ebe2ace033431158623fc"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/championguardfemale1_w.png"
+hash = "62dc9349cf65d99001eaab28a69dad18f2dd41d102406d47213dcc2386c1f5c8"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/championguardmale1_a.png"
+hash = "bd763a08812948d0cda889662364ba777fe230ddd935de990c1415568023827f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/championguardmale1_b.png"
+hash = "67a24d6c27ce99972582af125fc60ea66f37624f94ab6e23970fa8c7a69bde5b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/championguardmale1_d.png"
+hash = "a637fea7d58f5f1d13b7c10267ba1b8648df86d4ce94bed2993461bb13c6a129"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/championguardmale1_w.png"
+hash = "c7ab10dc3ae34a9b25f24832d7dfb1b9e7c19ddc1d4d1081d49a5725a8576e22"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/chickenfarmerfemale1_a.png"
 hash = "2b9d380e8e11737dc32ab2505f27f33dae5d9b79fe2b54c791b6f7709e11780b"
 
@@ -6695,6 +7303,38 @@ hash = "1cfe132f82fa7338336dd511cf806f13e3343648fbae5a9b418263040ece9424"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/dyermale1_w.png"
 hash = "dedbbe2d88b76e0cb17634b2e444c62b387a0a93ff15be79491d219317794cdc"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/eliteguardfemale1_a.png"
+hash = "d408bdf7655dd3a9ab20f7510dfda5acedf5756b3c04467452a4e8c907c01161"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/eliteguardfemale1_b.png"
+hash = "00b2d29f1ce8323f890b4bb23d50b651fe4b905add6ab1db593ce9c2ed69bf9e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/eliteguardfemale1_d.png"
+hash = "a726f9d924b9ed5fec142b5ab755eb2a90aa128f5e9dc3f3af3debab85c458c2"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/eliteguardfemale1_w.png"
+hash = "4f4540c77cd65ae5a516224b55a83358ec24a474b342cbc595d4009e9b3740c2"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/eliteguardmale1_a.png"
+hash = "6606082baa92781cab10954072fb17684552f2570b3a054a3a12ce0c8f6059ea"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/eliteguardmale1_b.png"
+hash = "4564fbe7009ea48f3230da7810f4dea1eb83b83699cf4634a1a35726cf54a541"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/eliteguardmale1_d.png"
+hash = "1386e0def854bcb8bd85941acfa655a2d4297af77272456165081ece3f740bda"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/eliteguardmale1_w.png"
+hash = "69bf7e1c741be2785c6982937343d78903b8dff344050994f42d55cf7e556165"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/enchanterfemale1_a.png"
@@ -7305,6 +7945,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/rabbitherder
 hash = "7f266a039a6b7454fe6344b70c638552dccecbe49f8112ac9b838f0ab1b2b8be"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/recruitguardfemale1_a.png"
+hash = "b75219250db60253f40baf3a779e5427ca8f634b2fe3ced6728431e7b743996f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/recruitguardfemale1_b.png"
+hash = "3ea280a943acb3a5aa212d91bcb028dd08f2ac76ab0fcef709185fad820fb799"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/recruitguardfemale1_d.png"
+hash = "7f7c0de38ed13a55ac0308765ed032c4b0fc9951222465a3ef4132f48ae92d0e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/recruitguardfemale1_w.png"
+hash = "8c263cf3e49dd0b91725cddf08636a9e7d121bd26ce559c89437f400ae9456e0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/recruitguardmale1_a.png"
+hash = "cbbdf6531c52625ab0e303bc7778699309a849112ac4ec311142ab3a5f2a1c9e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/recruitguardmale1_b.png"
+hash = "2224f821e223f691e944f568609264c4cbe8e496493b211cd7b6f9528123fed3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/recruitguardmale1_d.png"
+hash = "dfe39f33b40ca9bace00d510936904fac2173ce041dd49fd6a424e1bd3355cc5"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/recruitguardmale1_w.png"
+hash = "3149430e8d83d8cdc870021490878814a51af186887899d9745d319b056714d5"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/settlerfemale1_a.png"
 hash = "929f2c87eb9fdfe79707be861d0842416ef1a09de08552d3362f0ef61db2abd3"
 
@@ -7591,6 +8263,38 @@ hash = "d49c8c5a13245be4dcaee86dc470d191ccee76f1658062b5fe69c1679a590b05"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/teachermale1_w.png"
 hash = "b374c80e993bacb17978b32fd2ffc3adc03ac07ccc3144055a635411bb3e99f6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/trooperguardfemale1_a.png"
+hash = "e94ad657e5752b2996320db4c75e255f70ef762459fdbe870ba0edb1c3ed6972"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/trooperguardfemale1_b.png"
+hash = "d26efed2b2b3c13be8fd3f89187a657747552c1ed6688760c2c7693adc5981aa"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/trooperguardfemale1_d.png"
+hash = "cd13fe8c5d57e73e93e17692202c5c394b443f86805da527b7825350d6253006"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/trooperguardfemale1_w.png"
+hash = "33d3eb314d99f9c098627eafa866a526808e5a695b6db363482432added548a5"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/trooperguardmale1_a.png"
+hash = "1d46bf046eb522d2aba61eaa7e16dc3745263651a7c572c4a395a4bc09031291"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/trooperguardmale1_b.png"
+hash = "020ad7daae2cb9ce60c57b58a0f5feecc7d00a2d49eea02c4c951875ec0a4a8e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/trooperguardmale1_d.png"
+hash = "131c4fee132a34f156e63effdb55827bb16f07a4d2a4e8130606ae39c0b8a2de"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/trooperguardmale1_w.png"
+hash = "07935a8b84e6bfac2b8e85d884615dbd9b868d6d4d1f9a9272f3d220ce7a0180"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/atreides/undertakerfemale1_a.png"
@@ -7975,6 +8679,38 @@ hash = "6e043b370c6d00e05c1c9f48a02f31ef3f296799a0f09ff0b314d3cb9760734e"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/carpentermale1_w.png"
 hash = "186226fe0c2d9ec577488d78bafae778bf8b5268f0bbf4fe1d645b081c119927"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/championguardfemale1_a.png"
+hash = "9b8f2474cf75d556f84bb947bea3b5e13a14477ecf5a9132c9a1eeb5f6f4eb63"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/championguardfemale1_b.png"
+hash = "b99f0f8cd5147108a4c3de653f762e5291df57e5753f2c679242eebd345fb43b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/championguardfemale1_d.png"
+hash = "e09f0c33ade090abb51e27b49d7efd1677e6ef020e1bbc2edfca53c2b2fac9d2"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/championguardfemale1_w.png"
+hash = "db04d2ff9d0e68f2e5716f4ca4ff764ee60039ce07b60f725a72e7755effb3cc"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/championguardmale1_a.png"
+hash = "845b1b4e2d9132a8e32585dd34e5d4e6b988f55027d05545d3f56a083b44925a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/championguardmale1_b.png"
+hash = "897da5f07b65dfd3ee3f0fc53d1e4b0b8db71fe12815ebc04928c02b0ed404f1"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/championguardmale1_d.png"
+hash = "2c20e89e9a1929b332ae19c28ab12894ebeeb329b368607349c264649fef7703"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/championguardmale1_w.png"
+hash = "e5ff529f84c3897cc3d6fb4b7de4beea2d41501d06a1ebf264c206f65c5877ac"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/chickenfarmerfemale1_a.png"
@@ -8455,6 +9191,38 @@ hash = "e2afae8d227f7d8106af190f2880ba1b359b6b7142268935850d7794b788ce37"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/dyermale1_w.png"
 hash = "1ca204be18e9249fc1efe9f25e0f572af0ac466bab5f40a3152246a78de7e65a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/eliteguardfemale1_a.png"
+hash = "f7bd7b2273482aa0caa5ebcc6cbefd3243b83e4513984b425f24b6903e16305f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/eliteguardfemale1_b.png"
+hash = "da23443203d08167d6eb6d0035a57a022b804ddfdc6462ce8739c03591019f8b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/eliteguardfemale1_d.png"
+hash = "5b237526ba3b8a145802444ba9f5f77942f90a54404daec6936a607e5b9473a7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/eliteguardfemale1_w.png"
+hash = "56575d5c9abcc2ddef091d8024912c5f525df16f15be42d29ddf8e780499e0d5"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/eliteguardmale1_a.png"
+hash = "bb33c028169dea18c964878997b03a95a6661e0f4b01a07ed78c341bfc9aa8d0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/eliteguardmale1_b.png"
+hash = "2db83e18ed7e8026ba8dc1ea428a377659402a9da8927ca3bf5e201dff19b2f3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/eliteguardmale1_d.png"
+hash = "4ee8d05e35ee44931d021157798aa51edda97620bcedd942bf2b5fd9028cb84f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/eliteguardmale1_w.png"
+hash = "ae98e8495003c6f89b284422971b1830fd3eecdd303df8a87ab2d0f8d7d6ddb0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/enchanterfemale1_a.png"
@@ -9065,6 +9833,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/rabbithe
 hash = "f3e4eb4bc44d67bb1f76abc930413e0d13e89de6e2163931fd88c0d2df885244"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/recruitguardfemale1_a.png"
+hash = "c3e4d726faec24c2e3b2559d0b5465b5476901a03c4c6ba0065b024efb705cac"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/recruitguardfemale1_b.png"
+hash = "d45e29e878446dc1a5d2e246db093a5a0b5520f780e0ba23716469ccdff37a5c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/recruitguardfemale1_d.png"
+hash = "fad00e9086957fac6846d6627b449857179682368366aa575e97768551195f5f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/recruitguardfemale1_w.png"
+hash = "40b58cc9f867f7ef41571957a85f3573e1819e9f334796ad9dc7ee631e7b1850"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/recruitguardmale1_a.png"
+hash = "75ef0a0458afb2ed077e82641604273507d5ccb6caae33fe0fd00a607539e896"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/recruitguardmale1_b.png"
+hash = "a01319ac55e50826c1205e1d6557144d652ac234d09da39a00cf55494d4f29c6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/recruitguardmale1_d.png"
+hash = "b6657e54b7d493db7f724f17b7da55370e08540111f225bfda4ab2cb972e7225"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/recruitguardmale1_w.png"
+hash = "b278d5f8bdb845a292df7632abca9a3ad2b04ee2e4a1f0b84079ffa7dbeba3d9"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/settlerfemale1_a.png"
 hash = "61a3df5f652b8439bc1ca34403f9b446700c61c5f14c374f069c16462ebd520d"
 
@@ -9351,6 +10151,38 @@ hash = "e12f40eca29d2510ee36e6e5c518a74aa647cd55c1e4a276ad5e568eb3031f64"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/teachermale1_w.png"
 hash = "928a713147cec5771e4ba69b67775220bed39ae02c03c78b59f7f7e2f8bdcfc0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/trooperguardfemale1_a.png"
+hash = "3000af8391614dda3836ce334db152a8c29d99ecc2d6b31752194cd30e64fb9d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/trooperguardfemale1_b.png"
+hash = "4b43a3ec5786880fde699cbf5bf914af7865cfbda222bedd5dbf672ff7cf83ba"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/trooperguardfemale1_d.png"
+hash = "89e13ce3640039a8e6cc432b97077d48ad30db5824d30286e9b71363ec6fc4ae"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/trooperguardfemale1_w.png"
+hash = "1a5341177923f4fff47ad27f5d43e15614f41af56df464f4e01ad7bb8e325cda"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/trooperguardmale1_a.png"
+hash = "da419841b05115e2a071a26490177505668e5128280bd6bd20264ae36a331dc4"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/trooperguardmale1_b.png"
+hash = "0f8e4e046963f0b43083e02edff5e3545d3f7b94c54fba7d7e5fe18a1db74bb5"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/trooperguardmale1_d.png"
+hash = "9ff834902293e40f9653f919312600d1ddfc282434f96f1688ebb4be9b2f556f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/trooperguardmale1_w.png"
+hash = "3d87eed94032351fb0d5734befd768c30819c1df2702df1a346ceebe4e780733"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/benegesserit/undertakerfemale1_a.png"
@@ -9735,6 +10567,38 @@ hash = "4b35908e4063803e95641c594b1fdc9aa7b9e8107f19da10b4e88224548e0a3a"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/carpentermale1_w.png"
 hash = "ddb0f235f9f1572103e38ab0f55b8c19f8f538a785a976c3e4fc673d586400f5"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/championguardfemale1_a.png"
+hash = "35f202db0807d43c3b452c9595849c128b96fc61dcadd2f13f07d59a5e2b252c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/championguardfemale1_b.png"
+hash = "6f0707e9865a4d110134872360f664bafe310ffa9ec8158ae6ebd7bfd8622b8c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/championguardfemale1_d.png"
+hash = "c1718eac38cc1857a0a78abe95173789ac780354d9c7500166899671352573b0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/championguardfemale1_w.png"
+hash = "eb53836cacb86babfe0fb881a8e8c855d547a68bd267e386d118cfc68ec3011a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/championguardmale1_a.png"
+hash = "0d94974459f629b36a74a70f0fb7cd99f0bd9420d5634a866e000dadbe67923a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/championguardmale1_b.png"
+hash = "4ee7841cb2e301fff4a78580eef99a48b9c33c92196f44e555cb026994fc1b65"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/championguardmale1_d.png"
+hash = "fdc80bb48463a2f657b994797ab37aac2c7dd9a8df3222003efa8719aed431c6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/championguardmale1_w.png"
+hash = "fe10faf39d9d762a5843166f9f7cb881356432735febf5b7d82ab1159594ca0a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/chickenfarmerfemale1_a.png"
@@ -10215,6 +11079,38 @@ hash = "b62404734c436aee30e2bc7cdf9851835c2d5c4a065590674050a9765b0d0bfe"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/dyermale1_w.png"
 hash = "b901eb0083fd32fef8435c338614842acf352bbd6c3788c84245bebad6765237"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/eliteguardfemale1_a.png"
+hash = "46725fcd63fee81cd56587a8522735d9593f667134907a5a62a420ac0d027b3a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/eliteguardfemale1_b.png"
+hash = "dc2c2492e10e0cc306116df65c3a05dcce535c0c92b86b78d6c65f2a3d5fefdd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/eliteguardfemale1_d.png"
+hash = "2b028ebb8f52d587ab1f0ab630eeb41cd477cee33c7dfba69051314bcef40058"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/eliteguardfemale1_w.png"
+hash = "d2f5dd8e89cc2b7fb45e178454ad575e15a8263b4a6fa5df306553706f4c2194"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/eliteguardmale1_a.png"
+hash = "6951964f38e0d6d1fe23453262e022a340f7f404d028a65176235e41a893f739"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/eliteguardmale1_b.png"
+hash = "f6823b1fc2263e327278e1a807f0b29652681d288b7a5e55866d1803bd89a37a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/eliteguardmale1_d.png"
+hash = "35f61a435f0db2bf4bafbdf1aab3eb808b27f54e98506f518ffe58804145d816"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/eliteguardmale1_w.png"
+hash = "0952090a126c327c58a7bd2090a9ecdf0605d1bd898ab8cf50d155a2295c4477"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/enchanterfemale1_a.png"
@@ -10825,6 +11721,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/rabbither
 hash = "6cf52c8d507748ee1caf48fe23209ab65a4d37050d319a0025d7f7b1d65b17d7"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/recruitguardfemale1_a.png"
+hash = "8e91cac0ef61e4a64b2a22285738b1b671cceac01aa5ac5fbaf9c746c841039b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/recruitguardfemale1_b.png"
+hash = "9d3be16dd851b9592b19c9943b96791e09c3a3bf1be8e9a564840f58be30ed32"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/recruitguardfemale1_d.png"
+hash = "ff5c811001361eaa851515ecc022fe5798d57958512dc2c99887bce2aa030ff8"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/recruitguardfemale1_w.png"
+hash = "6b7c09ebf9f190c5afd43bbf36521a6242934e3079d0240dd91c9adb28b6f505"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/recruitguardmale1_a.png"
+hash = "98ff69066402b3eb17b9c5034b9445c6703df701864247f206d7d6c59e0e7dad"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/recruitguardmale1_b.png"
+hash = "0c8f17df19066f134150d7b88172a24bb12062c1986d9c519a24185b01a91655"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/recruitguardmale1_d.png"
+hash = "83b119b6e509bc90c05cc115348e047bc831099f5a3cc15f24afe822a68aabed"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/recruitguardmale1_w.png"
+hash = "d60ad46282204540893efeeacfddb90957c32507808a7fe1a93c478286e47710"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/settlerfemale1_a.png"
 hash = "28b5f55af72b4c9fc91a4bf4a75bf2f4bf454ba5cb54cba4d03869cf95427ed9"
 
@@ -11111,6 +12039,38 @@ hash = "2e7b8bf51cb58b980d1fadcf5e8edd7883e493f50669d2110de611a3ec4dab69"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/teachermale1_w.png"
 hash = "3719e577bad1db94e2701e2597a2baa858c8e351070b0760733c4b204cbcbf16"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/trooperguardfemale1_a.png"
+hash = "56a661173978aeda0bdefaa06a768ffcccbade1949389f383f9ba07ff8ebe61e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/trooperguardfemale1_b.png"
+hash = "4f9c1ce8836864b16a62fc0806493d76a98571a7f3b8400c2dc6a714e83f0759"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/trooperguardfemale1_d.png"
+hash = "bda22c41e7a2ff454b4b1a7674ebe9a8c2b74ac4971695f863f4f1614c6b102c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/trooperguardfemale1_w.png"
+hash = "2222edb6130a333b0955f169f2c2606716ad06aeb1a56db58be81554ff41fe0d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/trooperguardmale1_a.png"
+hash = "b0243f3d5f75e65b87629d427829ae3bf0b8a78fb96069361b5eb49f223ede56"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/trooperguardmale1_b.png"
+hash = "365384fd68a32c55f51f71976c8c801bda53136229d64d177575f762122bf8ac"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/trooperguardmale1_d.png"
+hash = "65b3882c48bb12c1c56c0dec4ad54edc87173d4662815372a33d5d9625b07315"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/trooperguardmale1_w.png"
+hash = "46bd6e0f22be9e16ff2a3fae8ada91b36d698643c1b22dafaf669699fbe630fa"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/contrebande/undertakerfemale1_a.png"
@@ -11495,6 +12455,38 @@ hash = "1acda765f07537ddf051a3acde74c50a54f3e5e7de4d8e13dbc4e115e30c7fc8"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/carpentermale1_w.png"
 hash = "1726976aaef39e7115021864f723a99bdceb0657377ba4c5c08da5f3a3c88b2a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/championguardfemale1_a.png"
+hash = "9dfdf6f8d14f8ac6ddbe8b630ef1b4f7d252cb8fac8b5d8a6870da06289357a1"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/championguardfemale1_b.png"
+hash = "320b96726ac6acdfc4d4250ddc0d14a53095ef814f7b91381aecfdbacede9dac"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/championguardfemale1_d.png"
+hash = "7a53c299e02d65bbb598d1e91446666101424eb6a3fec26f64af09a4a455aad9"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/championguardfemale1_w.png"
+hash = "398c3624ea0449cad52eaa44b258f4164e5d8cf754f21f40f4dc7f57ba3fb9b8"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/championguardmale1_a.png"
+hash = "f1c2c7f5c5958c8e42fc999374d1c4b1f2eace4b7043363982b33a70dfe613bc"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/championguardmale1_b.png"
+hash = "1ed4191d3d596f59d6e616cf78dfee0075cf10bada7c8478fa9bfc3b63e3a378"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/championguardmale1_d.png"
+hash = "0acc452305a1234307b147f08b19b5133041a68831d9bd28e37a9fd41ee0ecb9"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/championguardmale1_w.png"
+hash = "c4f3f0e184bf435f79b9b7420899aba0e30c736e2d1c2c5691b3f2ccd924b69b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/chickenfarmerfemale1_a.png"
@@ -11975,6 +12967,38 @@ hash = "8eaee85636d5ca5c00fea3b7e8724de0de740081557e36acf4b9974abe14a88a"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/dyermale1_w.png"
 hash = "cc53978a85f7430d7729639a4820d296be4cc92e0eb8d9123ad01fe7602aaca0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/eliteguardfemale1_a.png"
+hash = "2f1985a1e38ff6e4accd1ccb25f9afed85ce51387d2250564a2b012b5fdc56be"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/eliteguardfemale1_b.png"
+hash = "44334c00ae7c75a0dbdc5de032f36609285e207b417ed13a45c4c654167e5798"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/eliteguardfemale1_d.png"
+hash = "88bcb1f1838d68a5ba3eb964ec8881aeac51d294280bff5d1202fe6b27943f8b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/eliteguardfemale1_w.png"
+hash = "f3773c45d917ea4f572b41908e270860717f5e83ffbb7f23f3dd1499c7fab6c7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/eliteguardmale1_a.png"
+hash = "435855fc724caf45d4932b40a15a0f2595d739526447917f8ad5da061bc9b656"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/eliteguardmale1_b.png"
+hash = "39e754ec781549c6946156d8165bc62c57707b4ae1c674e69cba8bda14a69756"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/eliteguardmale1_d.png"
+hash = "a4c5fedc0df32d018f5d041f165e2adc2bd114dd2fef5fce68b00250a85bf452"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/eliteguardmale1_w.png"
+hash = "be65ca5da2fa3f7690ccc89c9867ecc5b22df76e050d17334f47881351fc71ba"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/enchanterfemale1_a.png"
@@ -12605,6 +13629,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/rabbitherderm
 hash = "81b163e371c7e8fb122496a0de693b7112ef0b07e6eab1d50b7e385fa93a44ba"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/recruitguardfemale1_a.png"
+hash = "16b5d8de26085cf987f309b24f373fdc02ad298fba54a1b99930f0479d0b5711"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/recruitguardfemale1_b.png"
+hash = "4ae6214559a24ca3c92a4a1896b23d46365f270c9cb7221c661d5823147e03f7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/recruitguardfemale1_d.png"
+hash = "3928bcc16e1c18ed0ba6f3112e56dca1c0b3e63a8eba81c4a4f83aa54dc84799"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/recruitguardfemale1_w.png"
+hash = "2914cee75304e1a689811621e0009b5136013f4535b202d747652118368275eb"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/recruitguardmale1_a.png"
+hash = "fc0978185ef22b01fd5b359e2593d1c8c3b4cc7af2e9f560c32f8b9e8f77b531"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/recruitguardmale1_b.png"
+hash = "ef9b5ec1e34269023e75d78b465e82bbe9ff78151283eb9d68413837a0644b0c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/recruitguardmale1_d.png"
+hash = "646987cb6ad7f5de4cbbec840ad7133e6a9a08948f73b9b2fe320ac93d7b502c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/recruitguardmale1_w.png"
+hash = "0f782b169e4b68aa3e6d66c757111e6c3724cabfefa70df1ad74d800c4e5a6c1"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/salusaguardmale1_a.png"
 hash = "697ff74fa90cf1a6e4fa782ab478d702acc1ce123555176b709801ff341f7b4b"
 
@@ -12907,6 +13963,38 @@ hash = "d5ade4e1fb71297fdf880aee1b8e6eb4cbf883022aad2f627f795bfee2fc6858"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/teachermale1_w.png"
 hash = "494268f957f1207c79337e90231eb659d47ec6265b10ad692e46dde47e5651e2"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/trooperguardfemale1_a.png"
+hash = "af0f1c626c339dfa6093e1b56af911990234fc052b6709f01baa9a1a30f5bdad"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/trooperguardfemale1_b.png"
+hash = "813c60a5d0ab9ec7587a118e248a42a4dcca50285e19e60bef8f03eec14518d5"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/trooperguardfemale1_d.png"
+hash = "201f08b9c52e709f0b8c7f5d3bd0e9949eb5dac7aa26e2b761e03cb7bde97e21"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/trooperguardfemale1_w.png"
+hash = "1ac7fe073144cdaf83b14275942e795d14752e3c7d94a46ce5e517756d22fa73"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/trooperguardmale1_a.png"
+hash = "41f79a960c38174ae889e930fa6c4898e9a52c81c45f97749e1195901b1aea7e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/trooperguardmale1_b.png"
+hash = "8a62edbaa0965074677487b84ab0132c6258dbc80a37f94d353316b40a8ed654"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/trooperguardmale1_d.png"
+hash = "fb24fe6a409fd43ae97c7a2ddb11d75dc0198175e217391cb51a9e0f442d62a6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/trooperguardmale1_w.png"
+hash = "e9d9ab79a5c66aeba8e88a8e675f8015b1ca7a8ef17dc150d200f330d32dbf18"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/undertakerfemale1_a.png"
@@ -13613,6 +14701,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpentermale1
 hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/championguardfemale1_a.png"
+hash = "32629a0664c6a4507196cdcd94e4b055340e94967a375cf407bf18414265fec6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/championguardfemale1_b.png"
+hash = "aa60b7dc574e9441bb0f0e48699c0ba6e462fd22cbcfbc8b4773364a5924807c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/championguardfemale1_d.png"
+hash = "7630f41443c0f27e2ee245b693c8aa62f491b00c71b308e157d72f0aa7e89e4a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/championguardfemale1_w.png"
+hash = "4b18bdb651ce2576ff135376ad7ece76057125ac7ec132c367cd91c30f4beb9e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/championguardmale1_a.png"
+hash = "1fc08a278d8a15c9eff3400caf942e68f310e7e18192c2ab7433775d7db4a517"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/championguardmale1_b.png"
+hash = "471b7c8efb9b0cf1914db1db4069af44606cfc61b2f30335d2c7985abdf8edd0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/championguardmale1_d.png"
+hash = "6e7420e99238768dfbca5f9325c71c055ff4ed27ee6c7dc9086702c9ac1d387e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/championguardmale1_w.png"
+hash = "e6c9db063efadc9060a3195a83d105b1b3fd14ff6c520146ca4c7c4aa95e60db"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmerfemale1_a.png"
 hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
@@ -14091,6 +15211,38 @@ hash = "fe1c6bf8f607dc23b5352918856b7c4ab452573feab0e38202f018b44fb3646e"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyermale1_w.png"
 hash = "be4079d3dd448db1cfceecc4808cb9197728cbaee1b33b7665e4a93a6e1e4a83"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/eliteguardfemale1_a.png"
+hash = "22406d4a8a80a5e5f375e7fa6f63e8afcabba8a4b12067ad3ca43cde24a6ac6e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/eliteguardfemale1_b.png"
+hash = "b040551aeb179e0a61d82512c202d22f16e68d0f0a028c6cdbbcd090f947ccb0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/eliteguardfemale1_d.png"
+hash = "169de2628e9830d39309763536142f9b4f5e51087ee75a40dd3ed343682c839f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/eliteguardfemale1_w.png"
+hash = "479d226fc309c6fbc8a4afa8493785ed340e09265ec0374559d141b9a66e743a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/eliteguardmale1_a.png"
+hash = "85eb94c3b4c102628747f5e0d2bf0381edbf11bfa484df6079419dc5360d7bf4"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/eliteguardmale1_b.png"
+hash = "598df80015ce4547cd3ac6b033d74135d8bcf51015496ce977193ce0f69e121d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/eliteguardmale1_d.png"
+hash = "b226bc5fba6d4c7d0370c53f8e95359e237fa49ffe8935b1c43543698d115b74"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/eliteguardmale1_w.png"
+hash = "71d02b0ff166ee73825bf651bd53319ed66c60ef5e11e2cc373e9c73fe468362"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchanterfemale1_a.png"
@@ -14701,6 +15853,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherderma
 hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/recruitguardfemale1_a.png"
+hash = "cb346cfc344d1d159f70e98f560109c536af34a6313f446717db1b45a3a7c7b3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/recruitguardfemale1_b.png"
+hash = "89cc0be2e17abdae80fcb4cbb79b5b2ec8d2df4e530c1d59c814b3f09c4679e0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/recruitguardfemale1_d.png"
+hash = "e5c98956bd07d46cb6bff238a947fd14b8934d6bd26bac5727bc6c2d26d825f6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/recruitguardfemale1_w.png"
+hash = "93f3e6239cd62df6058fa08dc041da7b54314679e0fe5180b2a2251f60a16a5a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/recruitguardmale1_a.png"
+hash = "bb8484195289dbc3c5fd8b25496de3a7a68e1b8f2279578de09d0009f109d3ab"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/recruitguardmale1_b.png"
+hash = "5a9878c599099a9621eb2d42ce409c9e096a4b32420ebad01278e36b3b2fee99"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/recruitguardmale1_d.png"
+hash = "80d4ea87982946ccb4291e4edd4658d6a940f8b1ba5fbe48673a309e8f6a4148"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/recruitguardmale1_w.png"
+hash = "323d9daccbf1710127a30969586c4b35553cbfb346b0bfdb87639106ac1d4979"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale1_a.png"
 hash = "384b1ddf1647fcee69b88c2f20d5806e4a7e3023957447d5d326bb594e291297"
 
@@ -14987,6 +16171,38 @@ hash = "85aeedfed03c6a7f57e69a0169dd84a9e727f3e2f278ec4c8c232bdbde6460e2"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teachermale1_w.png"
 hash = "cd9be99d94bf2c392a7b50b414a8c2d7c75f7de3596b18d3583ddf6d64408fc5"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/trooperguardfemale1_a.png"
+hash = "478b987ad33f37f1aec2b54b30b002c6f44ab7a6e3124a7832a7f3b74e030efa"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/trooperguardfemale1_b.png"
+hash = "b11c9589b643b4fdd9514eefd23614b44d6e6dd7341e43c134b263fc902e6d9b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/trooperguardfemale1_d.png"
+hash = "d63405bdf2b852ec450026128af5bd5aa671cbba9557e5261ee2afc7a2f09cea"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/trooperguardfemale1_w.png"
+hash = "e5e0d088eb85f7afda64d617b8578d437da253a90918b508dac08f0dea82c315"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/trooperguardmale1_a.png"
+hash = "8a9783e84309e50a7b42cf8ff4a809b2a05529a4a01950b6ed51a1503958f51e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/trooperguardmale1_b.png"
+hash = "4d51da03d49e758597853cfb8579df87293b111c00c90552758216e8bce5d6ac"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/trooperguardmale1_d.png"
+hash = "00c95ae643c33e4738133e6572b2845cbfc50b6bcbd9104d485354861990046b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/trooperguardmale1_w.png"
+hash = "0c659b42e02feb05cd811091b371aa407777d4071786c65a019e5742160b92a3"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakerfemale1_a.png"
@@ -15435,6 +16651,38 @@ hash = "3d7765cd2dc5c8637486a5366339d08113384e0afcca158ede7ac349521d90dc"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/carpentermale1_w.png"
 hash = "eaeb319b7ea93f7b9ec5942dcafd6485be798e949451c3cbc98026006d1496d6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/championguardfemale1_a.png"
+hash = "c46046fc1d93c34fe982414b4368fef6b1fd36cbcd1b30bcef0aa9d0097f3e11"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/championguardfemale1_b.png"
+hash = "9ea873af8971c6c16ebb95e3f1f8f4bfb472750540bf31fe80ece9bd0a341322"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/championguardfemale1_d.png"
+hash = "42d349a1510c05c2bc0a7426b5110d24bcd5a5dc9dff10f0d1bf27823e9b2e29"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/championguardfemale1_w.png"
+hash = "d9c8f433180111f7a4371280c9612df6f23c55cbf970e21342b1d7cec8d3118a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/championguardmale1_a.png"
+hash = "e75448e56a0f4a072df9a61fe4aa987657e147bf8b6f4378c380c92e53c6629d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/championguardmale1_b.png"
+hash = "64e9d6d17809292b536f286d51b25a8995037220534591adc8fe97fbf425076d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/championguardmale1_d.png"
+hash = "599671a189d40037c8f78f89935860ea9c431fd67a04ecb0d9a47395fb4114ec"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/championguardmale1_w.png"
+hash = "150b70ec1b43cf29e2cc5b3f10e8cdaea7f4327226f22e62b0a2d8bde9d9c140"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/chickenfarmerfemale1_a.png"
@@ -15915,6 +17163,38 @@ hash = "70299b65ff956c5f43008c68ff0a1edca121040231eb5fa955d9531b6d1ebca6"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/dyermale1_w.png"
 hash = "2bbc416c0d8982b9fde55bac35966633462143ff8928f2014b0186fe09cf79c8"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/eliteguardfemale1_a.png"
+hash = "6681f4a54ac4079b848224be7a20b0ffc8bbf375aa00d0a9cff40ccde3d26ffe"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/eliteguardfemale1_b.png"
+hash = "e0cf027787dbb910f54f629c111543273ee7e274df4b061bfdf3797ce7117ee6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/eliteguardfemale1_d.png"
+hash = "106ded9f932d5b455566cac857057a46ac2ffe95a2694a620fb42766889203c1"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/eliteguardfemale1_w.png"
+hash = "83fd1c78aa74586c1129cb69cc8e88858174d28924e05ac4a826127e6b241577"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/eliteguardmale1_a.png"
+hash = "a3e15bbb1159f5fc29241b4abdc6fa470ad04bb182d8874046066b9d1e814b55"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/eliteguardmale1_b.png"
+hash = "ead1afec809ccd065cd2f294f5c24c181be309c0b359527c051ef11c6a0699a3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/eliteguardmale1_d.png"
+hash = "f459fb0d644eb4c872982d1ef24b5a9971d199fb9f644da9bf58c19245bf06b0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/eliteguardmale1_w.png"
+hash = "4aa6e409114ebc42f0f8e1ef1d6af26de8dec3652a47f6afeffa4aff554d4e63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/enchanterfemale1_a.png"
@@ -16525,6 +17805,38 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/rabbitherde
 hash = "f3f1c5226a0a58532748dcdac0c571669faa34637a2eefd7705938cae1678c9b"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/recruitguardfemale1_a.png"
+hash = "24ab24ef92bb8cfb715cbd3ab4382b289248891acde266935aab52a722f90b05"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/recruitguardfemale1_b.png"
+hash = "2d4aafd59a5283cbcc61ae0e2a0a048394ed720f2832c4cc4bfe20c866ac0558"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/recruitguardfemale1_d.png"
+hash = "3c7bd1549424374f5a929351bbdddea43b01fd626c8ba9bc85268c68b61c4ab1"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/recruitguardfemale1_w.png"
+hash = "4da319d6fbe2bbb226d7338f2ea41ef3a1a531cd3a2490a0cc9bae4ac509de37"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/recruitguardmale1_a.png"
+hash = "492b219dc9f42f8fa4be8818a797f03c7a2ed64a90450a6c1003be3f8544eb60"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/recruitguardmale1_b.png"
+hash = "41f1d5905f8e8b838d8fcbfa8ed3608b4fa97c3c42971015984e2fe4c5048990"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/recruitguardmale1_d.png"
+hash = "2f850d52434b82b634c9d6819652f2c6278d9e37df5f8b9203e46365dfe63bcc"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/recruitguardmale1_w.png"
+hash = "4d430db8ab70de3405baf59a0114fb03af8f6953f98486ccf602b41df703b622"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/settlerfemale1_a.png"
 hash = "babbd2914b4bf54570f8bc8bc968f7d8c530bac1fe8d57b4f030b1547ad549e3"
 
@@ -16811,6 +18123,38 @@ hash = "8c5898eac74ffbc52f681e20f9b0937a575311c4f9d4adb9cb00761e2015bc6e"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/teachermale1_w.png"
 hash = "c41b34298151872ce359e3f671198a446166516a60276e02285cd59cb4ee8482"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/trooperguardfemale1_a.png"
+hash = "8bbbf41b586e3504d4500aac5166366b239e24d61f56ada052ae5e2e80cbc77d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/trooperguardfemale1_b.png"
+hash = "a60ddccea6f973e852816b7d50a58c405f1eccceda52bcbbe2d7c391af61e899"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/trooperguardfemale1_d.png"
+hash = "05fcba687064cd45ef1c84b64ae2f15527c89a26232af3c0f9e4feb0dd8be4de"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/trooperguardfemale1_w.png"
+hash = "ae2c96788552515b9a175d17df3a7fba0fa664544839aa36698a1835c13eb776"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/trooperguardmale1_a.png"
+hash = "de759c628eccd583f76308d5a6baec3813f8d749855f9e1223455fbda0301459"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/trooperguardmale1_b.png"
+hash = "775519908f9bb12912fb428bb4c3ec7a24d2ade2caa3f3f856e9e88c7483116f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/trooperguardmale1_d.png"
+hash = "d6064b0e5e453ae2eab27fa0faf6e374f6b0a38ea9b1a720af0fa9ea41766510"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/trooperguardmale1_w.png"
+hash = "ee4bef61a6ab481172d9d7e86b49db0eafe473f45b991012a499953e84ad4749"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/undertakerfemale1_a.png"
@@ -25202,7 +26546,7 @@ hash = "441883cbb87f8d4fe2360dcded2206fbedbeb3e67e12a7c77e0a8baa5d24c93b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_houses.js"
-hash = "52d16b0f789f3db118488ce78f377e4a7747d2a7b8b593eb568879af8a2c447e"
+hash = "bf1abc10e7cbb2460776cb6f8017458182e48da35ea2ea6ec335176267a91268"
 
 [[files]]
 file = "kubejs/server_scripts/dune_houseshield.js"
@@ -25706,7 +27050,7 @@ hash = "042249aa2b5fd1534765e51ed289a8c616d8b3dde452eea2f5599dcf72ce27e3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recettes_armures.js"
-hash = "b78bf8b77ff5d70723626ffc273b54164a62142a82c8006324b942b78f86d0e1"
+hash = "59b2c69de3a77d8cfaa30fc6872589904a3c44c9d4612c9300f3aab8e9aada83"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recipes.js"
@@ -26242,7 +27586,7 @@ hash = "3ae12a1f8f1320a46c9527aaaa1f3a94340c3ea116b35d64b04a6ff284f742bb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_villages_town.js"
-hash = "134ed2f2882e4091e080cce2fc384c3afc6266f3144eef5d8d62864aaea4b43e"
+hash = "12c9c20c7a0f866ecb7d376174d017015ab62461862f4c4eee69c53f0d8fb061"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voice_ready.js"
@@ -26402,7 +27746,7 @@ hash = "e844b06b7426d4fdb6f380eedc0064adfe659bd54306b3c793b30b41e1c1e727"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_armures.js"
-hash = "14c28815320cfb68dc666739022ecb83e31cf8a26bfb43b80fd7e69dae7f05f6"
+hash = "d0cd04a223515121032fd475b63784c41ba97ee39e60a21afd8c541c7a5363db"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_breakers_items.js"
