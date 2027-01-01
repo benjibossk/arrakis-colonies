@@ -1,4 +1,4 @@
-"""The blades of the ornithopters as the mod draws them, on their hull: the positions come from the real Java of dune-ships.
+"""The blades of the ornithopters and the balloons of the carryall as the mod draws them, on their hull: the positions come from the real Java of dune-ships.
 
     python -X utf8 tools/rig_preview.py out.png ship [px [five titles]]        (run from the root; needs javac, DUNE_CLIENT_DIR)"""
 import json, os, subprocess, sys
@@ -13,7 +13,7 @@ def java(name): return os.path.join(os.environ['JAVA_HOME'], 'bin', name) if os.
 
 def build():
     src = MOD + '/src/main/java/fr/dune/ships/'
-    subprocess.run([java('javac'), '-encoding', 'utf8', '-d', MOD + '/build/tests', src + 'WingFlight.java', src + 'WingMotion.java', src + 'RigMesh.java', MOD + '/tests/RigDump.java'], check=True)
+    subprocess.run([java('javac'), '-encoding', 'utf8', '-d', MOD + '/build/tests', src + 'WingFlight.java', src + 'WingMotion.java', src + 'RigMesh.java', src + 'Balloons.java', MOD + '/tests/RigDump.java'], check=True)
 
 
 def definition(ship): return json.load(open(f'{MOD}/src/main/resources/data/dune_ships/dune_ships/ship/{ship}.json', encoding='utf8'))
@@ -26,6 +26,29 @@ def faces(wings, before, phase, seconds, piece):
     t = subprocess.run([java('java'), '-cp', MOD + '/build/tests', 'fr.dune.ships.RigDump', *map(str, a)], check=True, capture_output=True, text=True).stdout
     for l in t.splitlines():
         m, al, *n = l.split(); n = list(map(float, n)); yield int(m), int(al), [n[i:i + 3] for i in (0, 3, 6, 9)], n[12:]
+
+
+def balloons(lift, gas, off=0, far=False):
+    """[(four corners, four normals, four places in the cloth in gores and blocks)], `gas` seconds after the load hangs, `off` seconds after it is set down."""
+    a = ['BALLOONS', gas, off, 'far' if far else 'near', lift['inflate'], lift['deflate'], lift['length'], lift['radius'], lift['lean']]
+    for r in lift['roots']: a += r
+    t = subprocess.run([java('java'), '-cp', MOD + '/build/tests', 'fr.dune.ships.RigDump', *map(str, a)], check=True, capture_output=True, text=True).stdout
+    for l in t.splitlines():
+        n = list(map(float, l.split())); yield [n[i:i + 3] for i in range(0, 12, 3)], [n[i:i + 3] for i in range(12, 24, 3)], [n[i:i + 2] for i in range(24, 32, 2)]
+
+
+def cloth(polys, canvas, cut=5):
+    """The same faces cut in small ones that take the colour of the canvas, for Scene.drawn."""
+    import numpy as np
+    from PIL import Image
+    im = np.asarray(Image.open(canvas).convert('RGB')).astype(float); im = im.reshape(16, 8, 16, 8, 3).mean((1, 3)); out = []
+    for c, n, t in polys:
+        c, n, t = map(np.array, (c, n, t)); mix = lambda a, u, v: (1 - u) * ((1 - v) * a[0] + v * a[3]) + u * ((1 - v) * a[1] + v * a[2])
+        for i in range(cut):
+            for j in range(cut):
+                u, v, s = i / cut, j / cut, 1 / cut; gore, high = mix(t, u + s / 2, v + s / 2)
+                out.append(([mix(c, *q) for q in ((u, v), (u + s, v), (u + s, v + s), (u, v + s))], mix(n, u + s / 2, v + s / 2), im[int(-high / 11 * 16) % 16, int(gore * 16) % 16], 255))
+    return out
 
 
 def main():

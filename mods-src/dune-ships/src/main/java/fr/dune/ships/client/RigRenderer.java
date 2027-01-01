@@ -6,6 +6,7 @@ import dev.ryanhcode.sable.api.sublevel.ClientSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.companion.math.Pose3dc;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
+import fr.dune.ships.Balloons;
 import fr.dune.ships.RigMesh;
 import fr.dune.ships.RigView;
 import fr.dune.ships.ShipDefinition;
@@ -48,8 +49,15 @@ final class RigRenderer {
     private static final double[] LAGS = {0.09, 0.18};
     private static final int[] ALPHAS = {90, 45};
 
+    /** Balloons are tall: coarser from the first distance, gone from the second. */
+    private static final double TALL_FAR = 160;
+    private static final double TALL_GONE = 768;
+    /** Blocks of cloth in the height of the texture. */
+    private static final double CLOTH = 11;
+
     private static final int BEAT_TICKS = 5;
     private static final int DIVE_TICKS = 24;
+    private static final int GAS_TICKS = 8;
     private static final double HEARD = 48;
 
     private static long last;
@@ -90,9 +98,35 @@ final class RigRenderer {
                     blades(buffers, placed, held.wings, wings, distance > FAR);
                 }
             }
+            if (def.get().balloons().isPresent()) {
+                ShipDefinition.Lift lift = def.get().balloons().get();
+                held.lift.move(seconds, rig.lifted(), lift.inflate(), lift.deflate());
+                if (held.lift.filled() > 0 && distance < TALL_GONE) {
+                    balloons(buffers, placed, held.lift, lift, event, distance > TALL_FAR);
+                }
+            }
         }
         buffers.endBatch(SOLID);
         buffers.endBatch(TRAIL);
+    }
+
+    private static void balloons(MultiBufferSource.BufferSource buffers, Placed placed, Balloons gas, ShipDefinition.Lift lift,
+            RenderLevelStageEvent event, boolean far) {
+        Vec3 middle = lift.middle();
+        double reach = lift.length() + lift.radius() * 2 + lift.lean() * 2;
+        if (!event.getFrustum().isVisible(AABB.ofSize(placed.world(middle.add(0, lift.length() / 2, 0)), reach, reach, reach))) {
+            return;
+        }
+        RenderType cloth = RenderType.entitySolid(lift.canvas());
+        VertexConsumer out = buffers.getBuffer(cloth);
+        for (int i = 0; i < lift.roots().size(); i++) {
+            Vec3 root = lift.roots().get(i);
+            Vec3 away = root.subtract(middle).multiply(1, 0, 1).normalize();
+            placed.root(root);
+            Balloons.balloon(placed.canvas(out), gas.filled(), gas.clock(), away.x, away.z, lift.length(), lift.radius(),
+                    lift.lean(), far ? Balloons.FAR_RINGS : Balloons.RINGS, far ? Balloons.FAR_SIDES : Balloons.SIDES, i * 1.7);
+        }
+        buffers.endBatch(cloth);
     }
 
     /** The beat of the blades, and the rush of a dive, heard from around the ship. */
@@ -106,7 +140,20 @@ final class RigRenderer {
         clock++;
         for (RigView.Held held : RigView.held()) {
             ShipNetwork.Rig rig = held.rig();
-            if (rig.wings() < 0 || ships == null || !(ships.getSubLevel(rig.craft()) instanceof ClientSubLevel craft)) {
+            if (ships == null || !(ships.getSubLevel(rig.craft()) instanceof ClientSubLevel craft)) {
+                continue;
+            }
+            double gas = held.lift.filled();
+            if (rig.wings() < 0) {
+                if (clock % GAS_TICKS == 0 && (rig.lifted() ? gas < 1 : gas > 0)) {
+                    // burners that roar, then gas let out
+                    Vector3d roof = craft.renderPose().transformPosition(new Vector3d(rig.helm().getX() + 0.5,
+                            rig.helm().getY() + 7, rig.helm().getZ() + 0.5));
+                    if (client.player.distanceToSqr(roof.x, roof.y, roof.z) < 4 * HEARD * HEARD) {
+                        level.playLocalSound(roof.x, roof.y, roof.z, rig.lifted() ? SoundEvents.BLAZE_SHOOT : SoundEvents.FIRE_EXTINGUISH,
+                                SoundSource.BLOCKS, rig.lifted() ? 4 : 2, 0.5F, false);
+                    }
+                }
                 continue;
             }
             boolean beats = held.phase() == WingFlight.Phase.BEATING || held.phase() == WingFlight.Phase.UNFOLDING;
@@ -208,6 +255,26 @@ final class RigRenderer {
             x = (float) (world.x - eye.x);
             y = (float) (world.y - eye.y);
             z = (float) (world.z - eye.z);
+        }
+
+        Balloons.Canvas canvas(VertexConsumer out) {
+            return (corners, normals, cloth) -> {
+                int light = 0;
+                for (int i = 0; i < 4; i++) {
+                    turn.transform(corner.set((float) corners[i * 3], (float) corners[i * 3 + 1], (float) corners[i * 3 + 2]));
+                    turn.transform(normal.set((float) normals[i * 3], (float) normals[i * 3 + 1], (float) normals[i * 3 + 2]));
+                    float px = x + corner.x, py = y + corner.y, pz = z + corner.z;
+                    if (i == 0) {
+                        light = LevelRenderer.getLightColor(level, place.set(px + eye.x, py + eye.y, pz + eye.z));
+                    }
+                    out.addVertex(stack, px, py, pz)
+                            .setColor(255, 255, 255, 255)
+                            .setUv((float) cloth[i * 2], (float) (-cloth[i * 2 + 1] / CLOTH))
+                            .setOverlay(OverlayTexture.NO_OVERLAY)
+                            .setLight(light)
+                            .setNormal(stack, normal.x, normal.y, normal.z);
+                }
+            };
         }
 
         RigMesh.Sink to(VertexConsumer out, TextureAtlasSprite[] sprites, int alpha) {

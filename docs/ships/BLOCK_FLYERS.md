@@ -13,7 +13,7 @@ The ships are unfolded, flown, landed and folded with the `dune-ships` mod. The 
 | `block_thopter_scout` | 13 x 10 x 31, 53 across the blades | 719 | 594 | 1 | 2 |
 | `block_thopter_assault` | 17 x 11 x 42, 67 across the blades | 1198 | 1012 | 3 | 4 |
 | `block_thopter_transport` | 19 x 12 x 47, 77 across the blades | 1720 | 1470 | 4 | 8 |
-| `block_carryall` | 41 x 13 x 35 | 4134 | 3470 | 14 | 6 |
+| `block_carryall` | 29 x 16 x 32, 86 high with full balloons | 3700 | 3156 | 14 | 6 |
 | `block_harvester` | 27 x 20 x 54 | 7328 | 6593 | 22 | 5 |
 | `block_crawler` | 17 x 11 x 22 | 878 | 775 | 4 | 4 |
 
@@ -83,13 +83,15 @@ Crew: pilot (8, 4, 6), copilot (10, 4, 6), six passengers at x = 6 and 12, z = 1
 
 ## block_carryall
 
-Crew: pilot (19, 7, 5), copilot (21, 7, 5), hook operators (14, 7, 19) and (26, 7, 19), passengers (15, 7, 27) and (25, 7, 27). Controls: steering wheel (19, 7, 4), throttle levers (21, 7, 4), winch levers (15, 7, 19) and (25, 7, 19).
+Crew: pilot (13, 7, 5), copilot (15, 7, 5), hook operators (8, 7, 16) and (20, 7, 16), passengers (9, 7, 24) and (19, 7, 24). Controls: steering wheel (13, 7, 4), throttle levers (15, 7, 4), winch levers (9, 7, 16) and (19, 7, 16).
 
-Mounts: engines at x = 1 and 39, y = 7 and 8, z = 13 and 25; well winch (20, 10, 19); hook winches (11 and 29, 5, 10 and 28); burners (16 and 24, 11, 16 and 22).
+Mounts: engines at x = 1 and 27, y = 8 and 9, z = 9 and 23; well winch (14, 10, 16); burners (9 and 19, 10, 11 and 21). Four hooks under the belly (5 and 23, 5, 7 and 25), over the lugs of the harvester.
 
-- One deck, 3 blocks of headroom: glazed cockpit, hall around the open belly well with rails, crew bay on the left (beds, table, smoker), stores on the right, ramp at the rear.
-- Four hooks hang under the belly.
-- Size: 35 deep instead of 30, because the cockpit sticks out in front.
+- Squat faceted bowl under a wide jagged rim, as in the films. One deck, 3 blocks of headroom, around the open belly well; ramp at the rear.
+- Four cells in the roof hold the folded balloons. These are drawn by the clients (`Balloons.java`, `balloons` in `carryall.json`), not blocks: no collision, no mass. They fill in 4 s when a load is hooked, stay full while it hangs, and empty in 6 s once it is down. Full, they stand 74 blocks over the roof.
+- `cable` in the same file: 6 blocks of cable stay between the hull and the load.
+- `block_carryall_v1` is the former hull (41 x 13 x 35), kept so that ships already built are still known.
+- Preview and checks: `tools/rig_preview.py` (functions `balloons`, `cloth`), `tools/test_rig.py`. Canvas: `tools/gen_rig_canvas.py`.
 
 ## block_harvester
 

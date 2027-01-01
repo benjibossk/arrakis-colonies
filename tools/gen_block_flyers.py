@@ -275,86 +275,92 @@ def transport():
 HOOKS = [(x, z) for x in (-9, 9) for z in (-9, 9)]      # the harvester has its lifting lugs at the same places
 
 
+CELLS = [(x, z) for x in (-5, 5) for z in (-5, 5)]      # middle of the pits in the roof where the lift balloons are folded
+
+
 def carryall():
+    """The squat body of the films: a square bowl with cut corners, widest at a jagged rim, a flat roof full of gear, four pits with
+    the folded canvas of the lift balloons. The balloons themselves are drawn by the mod (`balloons` in the definition of the ship)."""
     v = Ship('block_carryall', 'Carryall, crew of 6', 6000, 24)
-    # wide flat dish with cut corners, thin edge, belly in a tapered cone
     ax, az = (lambda X: np.abs(X - .5)), (lambda Z: np.abs(Z - .5))
-    plan = lambda e: lambda X, Y, Z: np.maximum.reduce([ax(X) - 20.4 + e, az(Z) - 15.4 + e, (ax(X) + az(Z) - 28.5 + e * 1.4) / 1.414])
-    def dish(X, Y, Z):
-        r = np.maximum.reduce([ax(X) / 20.4, az(Z) / 15.4, (ax(X) + az(Z)) / 28.5])
-        top = np.interp(r, [0, .32, .42, .62, .9, 1], [12, 12, 11, 11, 9, 8.5]); bot = np.interp(r, [0, .55, .92, 1], [5, 5, 7, 7.5])
-        return np.maximum.reduce([plan(0)(X, Y, Z), (Y - top) * .8, (bot - Y) * .8])
+    reach = lambda x, z: np.maximum.reduce([x / 13.4, z / 13.4, (x + z) / 22.6])
+    wide = lambda y: np.interp(y, [5, 7, 9, 10.6, 11, 12.6, 13, 14], [.77, .85, .90, .94, 1.08, 1.10, .97, .93])
+    def bowl(X, Y, Z): return np.maximum.reduce([(reach(ax(X), az(Z)) - wide(Y)) * 13.4, 5 - Y, Y - 14])
     def skin(x, y, z):
-        r = max(abs(x) / 20.4, abs(z) / 15.4, (abs(x) + abs(z)) / 28.5)
-        if r > .94: return SCORIA if y >= 8 else SCORCH
-        if y <= 6: return SCORCH
-        if .60 < r < .66: return SCORCH                                            # ring where the slope starts
-        if r > .66 and (x == 0 or abs(x) % 7 == 0 and abs(z) > abs(x) * .75 or abs(z) % 6 == 0 and abs(z) <= abs(x) * .75): return SCORCH   # ribs
-        return SCORIA if r > .66 else CDEEP
-    v.sculpt(dish, (-21, 4, -16, 21, 12, 16), skin, shell=.9, inside=AIR)
-    # cockpit: a faceted glass nose that comes out of the front edge
-    v.sculpt(hull([(-19, 2.2, 6.2, 8.6, 1.5), (-17, 3.8, 5.6, 10.2, 1.5), (-14, 5.0, 5.2, 11.3, 1.6), (-9, 5.4, 5.2, 11.6, 1.7)]), (-6, 5, -19, 6, 12, -9), lambda x, y, z: SCORCH if y <= 6 or z in (-13, -9) else SCORIA, shell=.8, inside=AIR)
-    nose(v, -14, 7, 5)
-    # side engines on the edge
-    v.sculpt(mirror(cyl('z', 19.0, 8.0, 2.1, -6, 7)), (-22, 5, -7, 22, 10, 7), lambda x, y, z: SCORCH if z in (-6, 0, 6) else CDEEP)
-    for s in (-1, 1):
-        for z, w in ((-6, 'front'), (6, 'rear')): v.mount(f'engine or propeller, {w}', 19 * s, 8, z); v.mount(f'engine or propeller, {w}', 19 * s, 7, z)
-    # main deck: hall around the open well, side bays, cockpit
-    inside = lambda x, z: abs(x) <= 12 and abs(z) <= 9 and abs(x) + abs(z) <= 17
-    for x in range(-12, 13):
-        for z in range(-9, 10):
-            if inside(x, z): v.set(x, 6, z, SHEET); v.room(x, 7, z, x, 9, z)
-    v.fill(-3, 6, -14, 3, 6, -10, SHEET); v.room(-3, 7, -13, 3, 9, -10); v.room(-2, 7, -15, 2, 9, -14); v.fill(-2, 6, -15, 2, 6, -15, SHEET)
+        r, far = float(reach(abs(x), abs(z))), max(abs(x), abs(z)); lo = min(abs(x), abs(z))
+        if y in (11, 12) and r > .85: return SCORCH if (x + z) % 5 else BLACK                     # rim
+        if y <= 5: return SCORCH
+        if y >= 13: return DEEP if r > .78 else TILE
+        if lo in (3, 8) or abs(abs(x) - abs(z)) <= 1 and far > 8: return SCORCH                    # ribs of the facets
+        return CDEEP if y <= 7 else TUFF if (x // 4 + z // 4) % 3 == 0 else CDEEP
+    v.sculpt(bowl, (-16, 5, -16, 16, 13, 16), skin, shell=.95, inside=AIR)
+    # cockpit: a low faceted brow in the front edge
+    v.sculpt(hull([(-16, 2.6, 6.6, 9.4, 1.5), (-14, 4.4, 6.0, 10.6, 1.6), (-9, 5.4, 5.6, 11.4, 1.7)]), (-6, 5, -16, 6, 11, -9), lambda x, y, z: SCORCH if y <= 6 or z == -9 or y >= 10 else CDEEP, shell=.8, inside=AIR)
+    nose(v, -12, 7, 5)
+    inside = lambda x, z: abs(x) <= 10 and abs(z) <= 10 and abs(x) + abs(z) <= 16
+    for x in range(-10, 11):
+        for z in range(-10, 11):
+            if inside(x, z): v.set(x, 6, z, SHEET); v.room(x, 7, z, x, 9, z); v.set(x, 10, z, CDEEP[0])
+    v.fill(-2, 6, -13, 2, 6, -9, SHEET); v.room(-2, 7, -13, 2, 8, -10); v.room(-1, 9, -12, 1, 9, -10)
+    # belly well with its rails and the hoist beam
     v.fill(-4, 5, -4, 4, 6, 4, SCORCH[0]); v.room(-3, 4, -3, 3, 6, 3)
     for i in range(-4, 5):
         for x, z in ((i, -4), (i, 4), (-4, i), (4, i)): v.set(x, 7, z, MESH)
-    # hoist beam over the well
     for i in range(-4, 5): v.set(i, 10, 0, IRON)
     v.mount('winch over the well', 0, 10, 0)
-    for x in (-4, 4): v.set(x, 7, 0, IRON); v.set(x, 8, 0, IRON); v.set(x, 9, 0, IRON)
-    # partitions with a wide doorway
-    for x in (-8, 8):
-        for z in range(-9, 10):
-            if inside(x, z) and abs(z) > 1: v.fill(x, 7, z, x, 9, z, CDEEP[0])
-        for z in (-2, 2): v.fill(x, 7, z, x, 9, z, SCORCH[0])
+    for x in (-4, 4): v.fill(x, 7, 0, x, 9, 0, IRON)
     # stations
-    v.station('pilot', -1, 7, -14, 'black'); v.station('copilot', 1, 7, -14, 'black'); v.control('steering wheel', -1, 7, -15); v.control('throttle levers', 1, 7, -15)
+    v.station('pilot', -1, 7, -11, 'black'); v.station('copilot', 1, 7, -11, 'black'); v.control('steering wheel', -1, 7, -12); v.control('throttle levers', 1, 7, -12)
     v.station('hook operator, left', -6, 7, 0, 'orange'); v.station('hook operator, right', 6, 7, 0, 'orange'); v.control('winch levers, left', -5, 7, 0); v.control('winch levers, right', 5, 7, 0)
     v.station('passenger 1', -5, 7, 8, 'brown'); v.station('passenger 2', 5, 7, 8, 'brown')
-    # left bay: crew quarters, right bay: stores
-    for z in (-5, 4): v.set(-12, 7, z, M + 'brown_bed[facing=west,part=head]'); v.set(-11, 7, z, M + 'brown_bed[facing=west,part=foot]')
-    v.set(-12, 7, 0, M + 'crafting_table'); v.set(-12, 7, 1, M + 'barrel[facing=up]'); v.set(-12, 7, -1, M + 'smoker[facing=east,lit=false]')
-    for z in (-4, -3, 3, 4): v.set(12, 7, z, M + 'barrel[facing=west]'); v.set(12, 8, z, M + 'barrel[facing=west]')
-    for x, z, f in ((-12, -2, 'east'), (-12, 2, 'east'), (12, -1, 'west'), (12, 1, 'west'), (-7, -6, 'east'), (7, -6, 'west'), (-7, 6, 'east'), (7, 6, 'west'), (-3, -11, 'east'), (3, -11, 'west'), (-3, 9, 'north'), (3, 9, 'north')): v.light(x, 9, z, f)
+    # along the left wall: crew quarters, along the right wall: stores
+    for z in (-5, 5): v.set(-10, 7, z, M + 'brown_bed[facing=west,part=head]'); v.set(-9, 7, z, M + 'brown_bed[facing=west,part=foot]')
+    v.set(-10, 7, 0, M + 'crafting_table'); v.set(-10, 7, 1, M + 'barrel[facing=up]'); v.set(-10, 7, -1, M + 'smoker[facing=east,lit=false]')
+    for z in (-5, -4, 4, 5): v.set(10, 7, z, M + 'barrel[facing=west]'); v.set(10, 8, z, M + 'barrel[facing=west]')
+    for x, z, f in ((-10, -3, 'east'), (-10, 3, 'east'), (10, -2, 'west'), (10, 2, 'west'), (-8, -8, 'east'), (8, -8, 'west'), (-8, 8, 'east'), (8, 8, 'west'), (-3, -10, 'east'), (3, -10, 'west'), (-3, 9, 'north'), (3, 9, 'north')): v.light(x, 9, z, f)
     # rear ramp through the belly, between cheeks
     for i in range(7):
         z, y = 9 + i, 7 - i
         v.room(-1, y, z, 1, y + 2, z)
         for x in (-2, 2): v.fill(x, max(0, y - 2), z, x, min(9, y + 2) if i < 6 else 0, z, SCORCH[0])
     ramp(v, -1, 1, 6, 9, CDEEP, SCORCH)
-    v.walkway('cockpit', -1, 7, -12, 1, -6); v.walkway('hall, left', -7, 7, -5, -6, -1); v.walkway('hall, right', 6, 7, 1, 7, 5); v.walkway('left bay', -11, 7, -3, -9, 3); v.walkway('right bay', 9, 7, -5, 11, 5); v.walkway('head of the ramp', -2, 7, 5, 2, 8)
+    v.walkway('cockpit', -1, 7, -10, 1, -6); v.walkway('hall, left', -8, 7, -6, -7, 6); v.walkway('hall, right', 7, 7, -6, 8, 6); v.walkway('head of the ramp', -1, 7, 5, 1, 8)
+    # engine pods in the sides of the rim
+    v.sculpt(mirror(cyl('z', 12.9, 9.2, 2.0, -7, 8)), (-16, 7, -7, 16, 12, 7), lambda x, y, z: BLACK if z in (-7, -3, 3, 7) else CTUFF, keep=True)
+    for s in (-1, 1):
+        for z, w in ((-7, 'front'), (7, 'rear')): v.mount(f'engine or propeller, {w}', 13 * s, 8, z); v.mount(f'engine or propeller, {w}', 13 * s, 9, z)
+    # jagged rim: blunt prongs that stick out, short spikes that hang below
+    for x, z, f in [(s * x, t * z, 'north' if t < 0 else 'south') for s in (-1, 1) for t in (-1, 1) for x, z in ((6, 15), (8, 15), (13, 11))]:
+        v.set(x, 12, z, stair(BLACK, 'south' if f == 'north' else 'north')); v.set(x, 11, z, BLACK[0]); v.set(x, 10, z, M + 'polished_blackstone_wall'); v.set(x, 9, z, M + 'polished_blackstone_wall' if abs(x) != 8 else BARS)
     # four hooks under the belly, on winch plates
     for x, z in HOOKS:
+        for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)): v.set(x + a, 5, z + b, SCORCH[0])
         v.mount('hook winch', x, 5, z); v.set(x, 6, z, SHEET)
         claw = {(x, 4, z): IRON, (x, 3, z): C + 'metal_girder[x=false,z=false,top=true,bottom=true]', (x, 2, z): IRON, (x - 1, 2, z): stair(BLACK, 'east'), (x + 1, 2, z): stair(BLACK, 'west'), (x, 1, z): slab(BLACK, 'top')}
         v.part(f"hook_{'front' if z < 0 else 'rear'}_{'left' if x < 0 else 'right'}", claw, [(x, 5, z)])
     # legs: oblique struts, flat feet
-    for x, z in ((14, 6), (14, -6)):
-        d = 1 if z > 0 else -1
+    for x, z in ((10, 5), (10, -5)):
         for y in range(6, 0, -1):
             xx = x + (6 - y) // 2; v.sym(xx, y, z, SCORCH[0]); v.sym(xx + 1, y, z, stair(SCORCH, 'west', 'top') if y % 2 else stair(SCORCH, 'west'))
         for a in range(-1, 3):
             for b in range(-1, 2): v.sym(x + 2 + a, 0, z + b, SCORCH[0] if (a in (0, 1) and b == 0) else slab(SCORCH))
-    # lift cells folded flat on the roof, in dark frames
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            for x in range(1, 8):
-                for z in range(1, 7):
-                    if x + z > 11: continue
-                    X, Z = sx * (x + 1), sz * (z + 0)
-                    v.set(X, 12, Z, 'aeronautics:light_gray_envelope' if x not in (4,) else slab(SCORCH))
-            v.mount('burner under a folded lift cell', 4 * sx, 11, 3 * sz)
-    v.men = [(-6, 0, -18), (0, 7, -8), (10, 7, 0)]
+    # roof: four pits with the folded canvas, dark frames, pipes and vents between them
+    for cx, cz in CELLS:
+        v.fill(cx - 3, 11, cz - 3, cx + 3, 13, cz + 3, SCORCH[0]); v.room(cx - 2, 11, cz - 2, cx + 2, 13, cz + 2)
+        for a in range(-2, 3):
+            for b in range(-2, 3):
+                v.set(cx + a, 11, cz + b, 'aeronautics:brown_envelope')
+                if max(abs(a), abs(b)) <= 1: v.set(cx + a, 12, cz + b, 'aeronautics:light_gray_envelope' if a == 0 else 'aeronautics:brown_envelope')
+        for a in (-3, 3):
+            for b in (-3, 3): v.set(cx + a, 14, cz + b, slab(BLACK))
+        v.mount('burner under a folded lift balloon', cx, 10, cz)
+    for i in range(-9, 10):
+        if abs(i) > 1: v.set(0, 14, i, M + 'polished_blackstone_wall' if i % 4 == 0 else slab(SCORCH)); v.set(i, 14, 0, slab(DEEP) if i % 3 else IRON)
+    v.fill(-1, 14, -1, 1, 14, 1, IRON); v.set(0, 15, 0, BARS)
+    for x, z, w, d, h in ((-12, -5, 1, 2, 2), (-12, 3, 1, 1, 1), (11, -8, 1, 1, 1), (11, 1, 1, 3, 2), (-8, -11, 2, 1, 1), (3, -12, 2, 1, 2), (-4, 11, 1, 1, 2), (6, 11, 3, 1, 1)):    # casings on the edge of the roof
+        v.fill(x, 13, z, x + w, 13 + h, z + d, DEEP[0]); v.fill(x, 13 + h, z, x + w, 13 + h, z + d, slab(BLACK))
+    for x, z in ((-10, 0), (10, 0), (0, -11), (0, 11)): v.set(x, 14, z, trap('north')); v.set(x, 13, z, DEEP[0])
+    v.men = [(-6, 0, -18), (0, 7, -7), (8, 7, 0)]
     v.cuts = [('cut along the middle', 'side', 'x>-1'), ('deck from above, roof off', '20,62', 'y<9'), ('cross-section at the well', 'front', 'z>-1'), ('from the rear, low', '155,-12', '')]
     return v
 

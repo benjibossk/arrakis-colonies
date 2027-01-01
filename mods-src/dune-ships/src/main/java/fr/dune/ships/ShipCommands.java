@@ -52,7 +52,8 @@ final class ShipCommands {
                 .then(Commands.literal("info").then(id().executes(ShipCommands::info)))
                 .then(Commands.literal("pack").then(id().executes(ShipCommands::pack)))
                 .then(Commands.literal("hook").then(id().then(Commands.argument("from", BlockPosArgument.blockPos())
-                        .then(Commands.argument("to", BlockPosArgument.blockPos()).executes(ShipCommands::hook)))))
+                        .then(Commands.argument("to", BlockPosArgument.blockPos()).executes(c -> hook(c, false))
+                                .then(Commands.literal("winch").executes(c -> hook(c, true)))))))
                 .then(Commands.literal("unhook").then(id().executes(ShipCommands::unhook)))
                 .then(Commands.literal("board").then(id().executes(ShipCommands::board)))
                 .then(Commands.literal("fuel").then(id().then(Commands.argument("percent",
@@ -187,7 +188,7 @@ final class ShipCommands {
         return 1;
     }
 
-    private static int hook(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int hook(CommandContext<CommandSourceStack> context, boolean winch) throws CommandSyntaxException {
         HelmBlockEntity helm = find(context);
         ServerSubLevel craft = helm.craft();
         BoundingBox box = BoundingBox.fromCorners(BlockPosArgument.getLoadedBlockPos(context, "from"),
@@ -198,7 +199,11 @@ final class ShipCommands {
             throw error("Nothing to lift in this box");
         }
         long lifted = System.nanoTime();
-        helm.hook(craft, load);
+        if (winch) {
+            helm.winch(craft, load, "");
+        } else {
+            helm.hook(craft, load);
+        }
         say(context, "%s holds %s, mass %.0f under a ship of %.0f, lifted in %.0f ms", shortId(helm),
                 load.getUniqueId().toString().substring(0, 8), load.getMassTracker().getMass(),
                 craft.getMassTracker().getMass(), (lifted - start) / 1.0E6);

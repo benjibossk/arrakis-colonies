@@ -52,12 +52,43 @@ public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos
     /**
      * @param previous earlier hulls of this ship: one already built in a world still folds into its kit
      * @param wings    blades drawn by the clients; the ship then glides and dives ({@link WingFlight})
+     * @param balloons drawn by the clients above a ship that carries a load ({@link fr.dune.ships.Balloons})
      */
-    public record Parts(List<Design> previous, Optional<Wings> wings) {
+    public record Parts(List<Design> previous, Optional<Wings> wings, Optional<Lift> balloons) {
         static final MapCodec<Parts> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Design.CODEC.listOf().optionalFieldOf("previous", List.of()).forGetter(Parts::previous),
-                Wings.CODEC.optionalFieldOf("wings").forGetter(Parts::wings)
+                Wings.CODEC.optionalFieldOf("wings").forGetter(Parts::wings),
+                Lift.CODEC.optionalFieldOf("balloons").forGetter(Parts::balloons)
         ).apply(i, Parts::new));
+    }
+
+    /**
+     * Balloons that fill while a load is winched up and until it is put down. No collision, no blocks.
+     *
+     * @param canvas  texture of one gore
+     * @param roots   where each comes out of the structure
+     * @param length  height of a full one, and its greatest radius, in blocks
+     * @param lean    how far its widest part stands aside from its root, away from the others
+     * @param inflate seconds to fill, and to empty
+     * @param cable   blocks of cable left between the hull and the load when it is up
+     */
+    public record Lift(ResourceLocation canvas, List<Vec3> roots, double length, double radius, double lean,
+                       double inflate, double deflate, double cable) {
+        static final Codec<Lift> CODEC = RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.fieldOf("canvas").forGetter(Lift::canvas),
+                Vec3.CODEC.listOf(1, 8).fieldOf("roots").forGetter(Lift::roots),
+                Codec.doubleRange(4, 120).fieldOf("length").forGetter(Lift::length),
+                Codec.doubleRange(1, 40).fieldOf("radius").forGetter(Lift::radius),
+                Codec.doubleRange(0, 40).optionalFieldOf("lean", 0.0).forGetter(Lift::lean),
+                Codec.doubleRange(0.5, 60).optionalFieldOf("inflate", 4.0).forGetter(Lift::inflate),
+                Codec.doubleRange(0.5, 60).optionalFieldOf("deflate", 6.0).forGetter(Lift::deflate),
+                Codec.doubleRange(0, 16).optionalFieldOf("cable", 0.0).forGetter(Lift::cable)
+        ).apply(i, Lift::new));
+
+        /** Middle of the roots, and of the bunch. */
+        public Vec3 middle() {
+            return roots.stream().reduce(Vec3.ZERO, Vec3::add).scale(1.0 / roots.size());
+        }
     }
 
     /**
@@ -121,6 +152,10 @@ public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos
 
     public Optional<Wings> wings() {
         return parts.wings;
+    }
+
+    public Optional<Lift> balloons() {
+        return parts.balloons;
     }
 
     /** Translated name: {@code ship.<namespace>.<name>}. */

@@ -106,8 +106,10 @@ final class Cargo {
     /**
      * Takes the cargo to the place where it hangs best: middle under middle, its long side along the carrier, by the
      * shorter turn, and as high as the two shapes allow.
+     *
+     * @param cable blocks left between the two; less when the load is already close, for it must leave the ground
      */
-    static Cargo winch(ServerSubLevel carrier, ServerSubLevel load, Direction front, String key) {
+    static Cargo winch(ServerSubLevel carrier, ServerSubLevel load, Direction front, double cable, String key) {
         Quaterniond now = new Quaterniond(carrier.logicalPose().orientation()).conjugate()
                 .mul(load.logicalPose().orientation());
         Vector3d side = now.transform(new Vector3d(1, 0, 0));
@@ -133,7 +135,8 @@ final class Cargo {
                 }
             }
         }
-        at.y = Double.isInfinite(room) ? at.y - 10 : room - GAP;
+        double here = carrier.logicalPose().transformPositionInverse(load.logicalPose().position(), new Vector3d()).y;
+        at.y = Double.isInfinite(room) ? at.y - 10 : Math.min(room - GAP, Math.max(room - GAP - cable, here + CLEAR));
         Cargo cargo = new Cargo(load.getUniqueId(), key, at, own, turn);
         cargo.winching = true;
         return cargo;

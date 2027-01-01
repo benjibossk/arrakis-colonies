@@ -15,6 +15,7 @@ public final class RigView {
     public static final class Held {
         private ShipNetwork.Rig rig;
         public final WingMotion wings = new WingMotion();
+        public final Balloons lift = new Balloons();
 
         public ShipNetwork.Rig rig() {
             return rig;
@@ -29,7 +30,13 @@ public final class RigView {
         if (rig.isGone()) {
             HELD.remove(rig.craft());
         } else {
-            HELD.computeIfAbsent(rig.craft(), id -> new Held()).rig = rig;
+            HELD.computeIfAbsent(rig.craft(), id -> {
+                Held held = new Held();
+                if (rig.lifted()) {
+                    held.lift.fill();
+                }
+                return held;
+            }).rig = rig;
         }
     }
 

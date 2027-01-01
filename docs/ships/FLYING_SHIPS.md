@@ -5,10 +5,10 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 
 | Ship | Size x, y, z | Blocks | Mass (kpg, computed) | Speed | Turn (deg/s) | In game |
 |---|---|---|---|---|---|---|
-| scout | 31 x 8 x 17 | 344 | 239 | 18 | 50 | flown |
-| assault | 27 x 8 x 23 | 678 | 509 | 15 | 40 | flown |
-| transport | 41 x 10 x 30 | 965 | 714 | 12 | 30 | flown |
-| carryall | 41 x 13 x 35 | 4134 | 3470 | 9 | 20 | flown |
+| scout | 13 x 10 x 31 | 719 | 594 | 18 | 50 | flown |
+| assault | 17 x 11 x 42 | 1198 | 1012 | 15 | 40 | flown |
+| transport | 19 x 12 x 47 | 1720 | 1470 | 12 | 30 | flown |
+| carryall | 29 x 16 x 32 | 3700 | 3156 | 9 | 20 | flown, with the harvester |
 | harvester | 27 x 20 x 54 | 6759 | 6320 | 3.5 | 10 | hovered |
 | crawler | 17 x 11 x 22 | 878 | 775 | 6 | 30 | hovered |
 | shuttle | 15 x 12 x 26 | 1138 | 955 | 14 | 35 | flown |

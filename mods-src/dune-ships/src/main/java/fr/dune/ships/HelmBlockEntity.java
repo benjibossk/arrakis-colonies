@@ -192,7 +192,9 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     /** Pulls the load up to its place under the hull; the ship keeps still meanwhile. */
     void winch(ServerSubLevel craft, ServerSubLevel load, String key) {
         unhook();
-        take(Cargo.winch(craft, load, getBlockState().getValue(HelmBlock.FACING), key), load);
+        ShipDefinition def = definition();
+        double cable = def == null ? 0 : def.balloons().map(ShipDefinition.Lift::cable).orElse(0.0);
+        take(Cargo.winch(craft, load, getBlockState().getValue(HelmBlock.FACING), cable, key), load);
     }
 
     private void take(Cargo taken, ServerSubLevel load) {
@@ -468,12 +470,12 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
 
     /** What the clients must know to draw the moving parts. */
     private void rig(ServerSubLevel craft, ShipDefinition def) {
-        if (!winged || ship == null) {
+        if (!winged && def.balloons().isEmpty() || ship == null) {
             return;
         }
         WingFlight.Phase phase = landed && wings.phase() != WingFlight.Phase.UNFOLDING ? WingFlight.Phase.FOLDED : wings.phase();
-        RigSync.says(craft, ship, worldPosition, getBlockState().getValue(HelmBlock.FACING), phase.ordinal(),
-                wings.effort(), false);
+        RigSync.says(craft, ship, worldPosition, getBlockState().getValue(HelmBlock.FACING), winged ? phase.ordinal() : -1,
+                winged ? wings.effort() : 0, cargo != null);
     }
 
     /** For the command that describes a ship. */
