@@ -67,12 +67,12 @@
   {
    "type": "patchouli:text",
    "anchor": "kits",
-   "text": "$(l)Les kits de véhicule$()$(br2)Faites un clic droit sur une moto ou un buggy avec un kit : il se voit sur la machine. Accroupi, la clé de Create retire le dernier posé.$(br2)Sacoches : $(l)9$() cases de plus. Réservoir : un tiers de carburant en plus. Blindage, buggy seul : $(l)55$() points de vie. Moteur, moto seule : plus de vitesse.$(br2)Blindage et moteur consomment plus, et le ver les entend mieux."
+   "text": "$(l)Les kits de véhicule$()$(br2)Clic droit avec un kit sur une moto ou un buggy pour le poser. Accroupi, la clé de Create retire le dernier.$(br2)Sacoches : $(l)9$() cases de plus. Réservoir : un tiers de carburant en plus. Blindage, buggy seul : $(l)55$() points de vie. Moteur, moto seule : plus de vitesse.$(br2)Blindage et moteur consomment plus, et le ver les entend mieux."
   },
   {
    "type": "patchouli:text",
    "anchor": "fuels",
-   "text": "$(l)Deux carburants$()$(br2)$(l)L'huile de graines$() est le carburant des premières heures. Pressez des graines avec Create, puis un bec verseur remplit un bidon vide. Elle nourrit la moto, le buggy, la voiture de sol et la navette.$(br2)$(l)Le carburant à l'épice$() va dans tous les moteurs et dure plus. Les ornithoptères refusent l'huile, les autres vaisseaux n'acceptent que lui.$(br2)Clic droit sur le véhicule, ou sur la barre du vaisseau."
+   "text": "$(l)Deux carburants$()$(br2)$(l)L'huile de graines$() est le carburant des premières heures. Pressez des graines avec Create, puis un bec verseur remplit un bidon vide.$(br2)$(l)Le carburant à l'épice$() va dans tous les moteurs et dure plus. À part la navette, les vaisseaux n'acceptent que lui.$(br2)Clic droit sur le véhicule, ou sur la barre du vaisseau."
   }
  ]
 }

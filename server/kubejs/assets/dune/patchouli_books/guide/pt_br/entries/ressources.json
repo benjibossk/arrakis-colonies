@@ -72,7 +72,7 @@
   {
    "type": "patchouli:text",
    "anchor": "fuels",
-   "text": "$(l)Dois combustíveis$()$(br2)$(l)O óleo de sementes$() é o combustível das primeiras horas. Prense sementes com o Create e um bico enche o galão vazio. Serve para moto, buggy, carro terrestre e ônibus espacial.$(br2)$(l)O combustível de especiaria$() serve em todo motor e dura mais. Ornitópteros recusam o óleo, e as outras naves só aceitam este.$(br2)Clique direito no veículo ou no leme da nave."
+   "text": "$(l)Dois combustíveis$()$(br2)$(l)O óleo de sementes$() é o combustível das primeiras horas. Prense sementes com o Create e um bico enche o galão vazio.$(br2)$(l)O combustível de especiaria$() serve em todo motor e dura mais. Fora o ônibus espacial, as naves só aceitam este.$(br2)Clique direito no veículo ou no leme da nave."
   }
  ]
 }

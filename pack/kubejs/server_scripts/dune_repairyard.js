@@ -5,5 +5,5 @@ const ryMends = (health, max, repairItem) => repairItem === true && health < max
 ItemEvents.entityInteracted(e => {
   let v = e.target
   if (!String(v.type).startsWith('dune_vehicles:') || e.player.isFake() != true) return
-  if (!ryMends(Number(v.health()), Number(v.kind().maxHealth), e.item.hasTag('dune_vehicles:repair') == true)) e.cancel()
+  if (!ryMends(Number(v.health()), Number(v.maxHealth()), e.item.hasTag('dune_vehicles:repair') == true)) e.cancel()
 })

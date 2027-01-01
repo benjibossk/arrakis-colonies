@@ -560,7 +560,7 @@ function battleLend(s, d) {
     let at = battleAt(site, -6, i ? 8 : -8)
     if ((d.stock.fuel || 0) < BATTLE_LOAN || !battleLoaded(s, at)) return
     d.stock.fuel -= BATTLE_LOAN
-    frontRun(s, `summon dune_vehicles:${kind} ${at.x + 0.5} ${battleY(s, at)} ${at.z + 0.5} {Fuel:12000,Health:40f,Invulnerable:1b,Tags:["dune_battle_loan","${BATTLE_SESSION}"]}`)
+    frontRun(s, `summon dune_vehicles:${kind} ${at.x + 0.5} ${battleY(s, at)} ${at.z + 0.5} {Fuel:12000,Invulnerable:1b,Tags:["dune_battle_loan","${BATTLE_SESSION}"]}`)
   })
 }
 // A loaned vehicle leaves when the battle is over, as soon as it is seen: it never becomes an item (dune-vehicles packs

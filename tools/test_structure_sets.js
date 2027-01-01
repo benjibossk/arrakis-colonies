@@ -19,6 +19,15 @@ avoids[PYRAMID] = read(path.join(DATA, 'cataclysm/tags/worldgen/structure_set/cu
 for (const [id, list] of Object.entries(avoids)) {
     for (const other of list) if (!avoids[other]) bad.push(`${id} stays clear of ${other}, which is no set of the pack`);
 }
+// Castle Caladan: one per world, where its town has room, and every place of Caladan leaves that ground free
+{
+    const keep = sets['dune:caladan_keep'].placement, town = JSON.stringify((keep.around || {}).area);
+    if (keep.type !== 'dune_creatures:one_site' || !town) bad.push('dune:caladan_keep must be a single place, with the ground of its town ("around")');
+    for (const [id, set] of Object.entries(sets)) {
+        const z = ((set.placement.apart || {}).from || []).find((o) => o.set === 'dune:caladan_keep');
+        if (/^dune:(caladan|osc_ginaz)/.test(id) && id !== 'dune:caladan_keep' && (!z || JSON.stringify(z.box) !== town)) bad.push(`${id} may stand on the ground of the town of Caladan: run tools/keep_apart.py`);
+    }
+}
 const done = new Set();
 function walk(id, trail) {
     if (trail.includes(id)) { bad.push(`these sets ask each other forever: ${trail.slice(trail.indexOf(id)).concat(id).join(' > ')}`); return; }
