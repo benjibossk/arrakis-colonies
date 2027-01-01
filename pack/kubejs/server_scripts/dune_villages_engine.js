@@ -166,6 +166,7 @@ const vilLose = (v, id) => -vilRaise(vilMan(v, id), -VIL.lose)
 // over: the chief this challenge was made against. Anybody else who came to lead meanwhile keeps the village
 function vilWin(v, id, name, lives, day, over) {
   if (v.chief && v.chief != over) return false
+  v.past = [v.chief ? v.name : vilNaib(v), v.chief ? 'chief' : lives ? 'sworn' : 'dead']   // what the people say of the one before
   v.lives = v.chief ? !!v.lives : !!lives   // a new chief changes nothing for the one who stands there
   v.chief = id
   v.name = name
@@ -187,6 +188,7 @@ function vilShare(v, team, day) {
 // the chief gives the sietch back. One who swore leads again; after a death somebody else does
 function vilLeave(v) {
   if (!v.lives) v.turn++
+  if (v.chief) v.past = [v.name, 'left']
   delete v.chief
   delete v.name
   delete v.lives
