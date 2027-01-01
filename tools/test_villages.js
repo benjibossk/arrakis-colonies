@@ -41,7 +41,7 @@ function boot(change) {
     }
     return t
   }
-  const on = { touch: [], tick: [], fall: [], login: [], death: [], hurt: [], out: [], commands: [], loaded: [], spawned: {} }
+  const on = { touch: [], tick: [], fall: [], login: [], back: [], death: [], hurt: [], out: [], commands: [], loaded: [], spawned: {} }
   const w = { time: 1000, era: 1, entities: [], players: [], later: [], ran: [], places: [], built: [], next: 0, saves: 0, cols: {}, ground: () => 64, sea: () => 0, looks: 0, notes: [], info: [], made: {}, far: [], lived: () => false }
   const store = () => { const d = {}; return { d, getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v); if (k == 'dune_villages') w.saves++ }, getInt: k => Number(d[k] || 0), putInt: (k, v) => { d[k] = v }, getBoolean: k => !!d[k], putBoolean: (k, v) => { d[k] = v ? 1 : '' } } }
   const tags = list => { const set = new Set(list); return { contains: t => set.has(t) } }
@@ -153,7 +153,7 @@ function boot(change) {
     ItemEvents: { entityInteracted: f => on.touch.push(f) },
     ArkPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, ArkRL: { parse: k => k }, ArkTagKey: { create: (reg, k) => k }, ArkRegistries: {}, directionKey: (dx, dz) => 'dir.' + ((Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8), AABB: { of: (...a) => a },
     CAMP_PECHEUR: /^const CAMP_PECHEUR = ([\s\S]*?\n)(?=\S)/m.exec(read('dune_camps.js')) ? vm.runInNewContext(/^const CAMP_PECHEUR = ([\s\S]*?\n)(?=\S)/m.exec(read('dune_camps.js'))[1]) : assert.fail('CAMP_PECHEUR'),
-    PlayerEvents: { loggedOut: f => on.out.push(f), loggedIn: f => on.login.push(f) },
+    PlayerEvents: { loggedOut: f => on.out.push(f), loggedIn: f => on.login.push(f), respawned: f => on.back.push(f) },
     BOUCLIER: { isOn: p => !!p.shield }, boutOf: () => null, shieldIsShot: () => false, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
     musicTell() {}, musicMoment() {}, npcVoice() {}, templeTold() {}, agonyOffer() {}, sroomTalk() {}, actStray: () => false, champStray: () => false,
     joueurs: () => w.players.slice(), getFaction: p => p.house, getRep: p => p.rep, addRep: (p, n, why, f) => { p.rep += n; p.why = why; p.repTo = f },
@@ -1234,9 +1234,10 @@ test('who leaves, falls or stops', b => {
   t = raid(b, 'atreides'); let shut = false; t.on.spawned['dune_creatures:brigand'].forEach(f => f({ entity: t.entity({ tags: t.tagset(['vrd']) , getTags() { return this.tags } }), cancel() { shut = true } })); assert(shut, 'a lost soldier')
 })
 test('who falls in a raid is carried back, once', b => {
-  const fall = (t, home) => { t.p.hp = 0; t.sec(3); t.p.hp = 20; Object.assign(t.p, { x: 600, z: 0, lit: undefined }, home) }
+  const fall = (t, home) => { t.p.hp = 0; t.sec(3); t.p.hp = 20; Object.assign(t.p, { x: 600, z: 0, lit: undefined }, home); back(t, t.p) }
+  const back = (t, p) => t.on.back.forEach(f => f({ player: p, server: t.s }))
   const carried = t => t.w.ran.filter(c => c.includes(' run tp ' + t.p.username + ' ')).length
-  let t = raid(b, 'atreides'); t.come(); fall(t); t.sec(1); assert(!carried(t), 'before the spaceport'); t.sec(2)
+  let t = raid(b, 'atreides'); t.come(); fall(t); t.tick(5); assert(!carried(t), 'before the spaceport'); t.sec(2)
   const v = t.v(); assert(t.w.ran.includes(`execute in ${v.dim} run tp ${t.p.username} ${v.x + 0.5} ${v.y} ${v.z + 0.5}`), 'not carried')
   assert(t.heard(t.p, 'vil.raid.carried')); assert.strictEqual(t.p.lit, 'minecraft:resistance'); assert(t.p.litFor[0] <= 200)
   t.p.x = 1; t.sec(40); assert(t.vrdMem.run, 'carried and still lost')
@@ -1244,7 +1245,7 @@ test('who falls in a raid is carried back, once', b => {
   t = raid(b, 'atreides'); t.come(); fall(t, { x: 20 }); t.sec(5); assert(!carried(t), 'a bed in the village')
   t = raid(b, 'atreides'); t.come(); fall(t, { isSpectator: () => true }); t.sec(5); assert(!carried(t), 'a spectator')
   t = raid(b, 'atreides'); t.come(); t.p.x = 500; t.sec(5); assert(!carried(t), 'who walks away is fetched')
-  t = raid(b, 'atreides'); t.come(); const q = t.player('Far', { x: 900, hp: 0 }); t.sec(2); q.hp = 20; t.sec(5); assert(!t.heard(q, 'vil.raid.carried'), 'a stranger to the fight')
+  t = raid(b, 'atreides'); t.come(); const q = t.player('Far', { x: 900, hp: 0 }); t.sec(2); q.hp = 20; back(t, q); t.sec(5); assert(!t.heard(q, 'vil.raid.carried'), 'a stranger to the fight')
 })
 test('no raid', b => {
   const never = (why, f, over) => { const t = raid(b, 'atreides', over); f(t); t.tick(1300); assert(!t.vrdMem.run, why) }
@@ -1321,8 +1322,8 @@ const defects = [
   [G, "shut = vilRaided(v, vrdTime(s))", "shut = false", 'the card hides the closed trade'],
   [V, "  if (run.fight) vrdCarry(s, run)\n", "", "who falls is left far away"],
   [V, "run.fell[id] >= VRD.up || ", "", "carried back every time"],
-  [V, "++run.fell[id] < VRD.up", "++run.fell[id] < 1", "carried before the spaceport"],
-  [V, "if (!run.men[id]) return\n", "\n", "a stranger is carried"],
+  [V, "++run.fell[id] < VRD.up", "++run.fell[id] < 0", "carried before the spaceport"],
+  [V, "run.men[id] && run.fell[id] === undefined", "run.fell[id] === undefined", "a stranger is carried"],
   [V, "p.isSpectator() || opsFar(p, v) <= VRD.field", "p.isSpectator()", "carried out of a bed in the village"],
   [V, "p.isSpectator() || opsFar(p, v) <= VRD.field", "opsFar(p, v) <= VRD.field", "a spectator is carried"],
   [V, "run.fell[id] === undefined || run.fell[id] >=", "run.fell[id] >=", "who walks away is carried"],
