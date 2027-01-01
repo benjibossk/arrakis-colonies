@@ -1,6 +1,6 @@
 // Living villages: the rules (dune_villages_engine.js) and the game side (dune_villages.js) on a small false server,
 // with the real duels (dune_duel.js) and the real words of the naib (dune_sietch.js). Ends with injected defects.
-const assert = require('assert'), fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib')
+const assert = require('assert'), fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib'), threads = require('worker_threads')
 const DIR = path.join(__dirname, '../server/kubejs/server_scripts')
 const LANGS = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 // each script is read once and compiled once by text: a new false server only runs it again
@@ -1297,7 +1297,7 @@ function checkTexts() {
   })
 }
 
-tests.forEach(([name, f]) => { try { f() } catch (err) { err.message = name + ': ' + err.message; throw err } })
+if (threads.isMainThread) tests.forEach(([name, f]) => { try { f() } catch (err) { err.message = name + ': ' + err.message; throw err } })
 checkTexts()
 
 // ---------- defects: each one must be seen ----------
@@ -1544,14 +1544,29 @@ const defects = [
   [R, "v.past = [v.chief ? v.name : vilNaib(v), ", "v.past = [vilNaib(v), ", "the wrong name is remembered"],
   [R, "if (v.chief) v.past = [v.name, 'left']", "", "nobody remembers a chief who left"],
 ]
-const missed = [], order = tests.slice()
-defects.forEach(([file, from, to, name]) => {
-  const change = { [file]: [from, to] }
-  boot(change)   // the line must still exist, and the script still load
-  // the test which saw the last defect is asked first: defects of one part stand together
-  const i = order.findIndex(([, f]) => { try { f(change); return false } catch (err) { return true } })
-  if (i < 0) missed.push(name)
-  else order.unshift(order.splice(i, 1)[0])
-})
-assert.deepEqual(missed, [], 'defects nobody sees')
-console.log(`villages: ${tests.length} tests, texts in 11 languages, ${defects.length} injected defects seen`)
+// every defect is its own world, so they are shared between four threads, in order: defects of one part stand together
+const SHARE = 4
+if (threads.isMainThread) {
+  const parts = Array.from({ length: SHARE }, (_, n) => new Promise((done, fail) => {
+    let got = null
+    new threads.Worker(__filename, { workerData: n }).on('message', m => { got = m }).on('error', fail)
+      .on('exit', code => (got ? done(got) : fail(new Error('a thread of defects ended without an answer: ' + code))))
+  }))
+  Promise.all(parts).then(all => {
+    assert.deepEqual([].concat(...all.map(a => a.missed)), [], 'defects nobody sees')
+    assert.strictEqual(all.reduce((n, a) => n + a.seen, 0), defects.length, 'defects nobody tried')
+    console.log(`villages: ${tests.length} tests, texts in 11 languages, ${defects.length} injected defects seen`)
+  }).catch(err => { console.error(err); process.exit(1) })
+} else {
+  const cut = n => Math.round(defects.length * n / SHARE), mine = defects.slice(cut(threads.workerData), cut(threads.workerData + 1))
+  const missed = [], order = tests.slice()
+  mine.forEach(([file, from, to, name]) => {
+    const change = { [file]: [from, to] }
+    boot(change)   // the line must still exist, and the script still load
+    // the test which saw the last defect is asked first
+    const i = order.findIndex(([, f]) => { try { f(change); return false } catch (err) { return true } })
+    if (i < 0) missed.push(name)
+    else order.unshift(order.splice(i, 1)[0])
+  })
+  threads.parentPort.postMessage({ missed, seen: mine.length - missed.length })
+}
