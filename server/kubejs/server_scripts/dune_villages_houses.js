@@ -39,6 +39,7 @@ const VIL_HOUSES = {
   // Asleep once the Emperor has lost Kaitain: the villages of Salusa Secundus are still his
   corrino: {
     npc: 'dune_npc_corrino_bailiff', hand: 'bailiff', preset: 'corrino_bailiff', dim: 'dune:kaitain',
+    town: 'town_corrino_kaitain_2',   // dune_villages_town.js
     places: ['colony_corrino_1', 'colony_corrino_2', 'colony_corrino_3'],
     foes: ['atreides', 'fremen', 'smugglers'], eras: [1, 1], sleeps: true, rep: 'corrino', champ: 'patent_trial', prey: 'brigands', rumours: 3,
     look: { naib: 'dune:corrino/aristocrat', keeper: 'dune:corrino/noble' },

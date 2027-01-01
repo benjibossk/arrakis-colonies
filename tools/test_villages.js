@@ -818,13 +818,19 @@ function planSize(pack, plan) {
   const num = k => raw.readInt16BE(raw.indexOf(k, 0, 'latin1') + k.length)
   return [num('size_x'), num('size_z')]
 }
+// the size of a plant, read from its structure file: a list of three numbers
+function plantSize(name) {
+  const raw = zlib.gunzipSync(fs.readFileSync(path.join(__dirname, '..', 'server', 'kubejs', 'data', 'dune', 'structure', 'scenery', name + '.nbt')))
+  const at = raw.indexOf(Buffer.from([9, 0, 4, 115, 105, 122, 101, 3, 0, 0, 0, 3])) + 12; assert(at > 11, name)
+  return [raw.readInt32BE(at), raw.readInt32BE(at + 8)]
+}
 test('the plots of every town: no hut on another, on a street, on a lamp or out of bounds', b => {
-  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime' }, owners = {}
+  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime', corrino: 'corrino_kaitain' }, owners = {}
   assert.deepEqual(Object.keys(t.VIL_TOWNS), Object.keys(packs))
   Object.keys(packs).forEach(h => {
     const law = t.VIL_TOWNS[h], boxes = law.huts.map(e => { const q = planSize(packs[h], e[1]); assert(e[4] < q[0] && e[5] < q[1]); return [e[2], e[3], e[2] + q[0] - 1, e[3] + q[1] - 1, e[0]] })
     const hit = (p, q) => p[0] <= q[2] && q[0] <= p[2] && p[1] <= q[3] && q[1] <= p[3], lamps = law.lamps.map(l => [l[0], l[1], l[0], l[1], 'lamp']), stacks = (law.stacks || []).map(k => [k[0], k[1], k[0] + 2, k[1] + 2, 'stack'])
-    const all = boxes.concat(lamps, stacks, law.pond ? [law.pond] : [])
+    const all = boxes.concat(lamps, stacks, law.pond ? [law.pond] : [], law.slabs || [], (law.plants || []).map(q => { const d = plantSize(q[0]); return [q[1], q[2], q[1] + d[0] - 1, q[2] + d[1] - 1, q[0]] }))
     all.forEach((p, i) => {
       assert(p[0] >= t.TOWN.x[0] && p[2] <= t.TOWN.x[1] && p[1] >= t.TOWN.z[0] && p[3] <= t.TOWN.z[1], h + ': out of bounds: ' + p)
       all.slice(i + 1).forEach(q => assert(!hit(p, q), h + ': ' + p + ' on ' + q)); law.streets.forEach(q => assert(!hit(p, q), h + ': ' + p + ' on the street ' + q))
@@ -848,6 +854,22 @@ test('the works of Giedi Prime: born by itself, its own ground, its own overseer
   p.level = t.world(SEA); t.tick(1400); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.atreides').length, 1, 'the second town is never spoken of')
   p.level = t.world(SOOT); Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); const tools = n => col.huts.find(h => h.getSchematicName() == n).box
   assert.strictEqual(col.ppl.length, 14); assert.strictEqual(tools('miner')['minecraft:stone_pickaxe'], 2); assert.strictEqual(tools('smeltery')['minecraft:raw_iron'], 16); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_giedi_overseer')).length, 1)
+})
+test('the garden town of Kaitain: born by itself, on one axis, with its bailiff', b => {
+  const KAI = 'dune:kaitain', t = boot(b), p = t.player('Ann', { level: t.world(KAI), x: 32, z: 13, house: 'corrino', blockPosition: () => 0 }), law = t.VIL_TOWNS.corrino; t.w.noise = () => 64; t.open(); t.tick(400)
+  const col = Object.values(t.w.cols)[0], v = t.list().find(o => o.k == law.k); assert(col && v, 'no town on Kaitain'); assert.strictEqual(t.w.founded, 1)
+  assert.strictEqual(col.huts.length, 12); assert.strictEqual(col.dressed, 'corrino'); assert.deepEqual(col.perm.ranks, { [law.owner]: 'owner' }); assert.strictEqual(v.dim, KAI); assert.strictEqual(t.vilHouse(v), 'corrino'); assert.strictEqual(t.vilSize(v), 2)
+  assert(t.w.ran.filter(c => / (fill|setblock|forceload|place) /.test(c)).every(c => c.includes('in ' + KAI)), 'the ground of another world'); assert.strictEqual(t.w.ran.filter(c => c.includes('place template')).length, law.plants.length)
+  const cmds = t.townGround(law, { x: 0, y: 64, z: 0 }); assert(!cmds.some(c => /undefined|NaN/.test(c)))
+  // what is left of the axis is also right of it: slabs, water, walks, the trees along them
+  const twin = list => list.forEach(r => assert(list.some(q => q[0] == 64 - r[2] && q[2] == 64 - r[0] && q[1] == r[1] && q[3] == r[3]), 'off the axis: ' + r))
+  twin(law.slabs); twin(law.streets); twin([law.pond]); twin(law.plants.filter(q => q[2] < 0).map(q => [q[1], q[2], q[1] + 2, q[2] + 2])); twin(law.lamps.map(l => [l[0], l[1], l[0], l[1]]))
+  // a tree stands on the ground, a planter is let into it
+  law.plants.forEach(q => { assert.strictEqual(q[3], q[0].startsWith('cypress') ? 1 : 0, q[0]); assert(cmds.includes(`place template dune:scenery/${q[0]} ${q[1]} ${64 + q[3]} ${q[2]}`), q[0]) })
+  assert(cmds.findIndex(c => c.startsWith('place')) > cmds.map(c => /air$/.test(c)).lastIndexOf(true), 'the trees are cut again')
+  t.tick(1000); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.corrino').length, 1)
+  Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); const box = n => col.huts.find(h => h.getSchematicName() == n).box
+  assert.strictEqual(col.ppl.length, 14); assert.strictEqual(box('florist')['minecolonies:compost'], 32); assert.strictEqual(box('library')['minecraft:paper'], 32); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_corrino_bailiff')).length, 1)
 })
 // ---------- the colony villages of the other peoples (dune_villages_others.js) ----------
 // a village which is already a colony: its place in the register and its chief, in its own world
@@ -913,7 +935,7 @@ function checkTexts() {
   ;['steward', 'duke', 'orders', 'gurney'].forEach(k => add('atreides.' + k))
   Object.keys(t.VIL_HOUSES).forEach(h => (t.VIL_HOUSES[h].own || []).forEach(k => add((t.VIL_HOUSES[h].words || h) + '.' + k)))
   vm.runInNewContext(/^const VIL_COMMON = .*$/m.exec(read('dune_villages_houses.js'))[0].replace('const VIL_COMMON =', '')).forEach(k => add('v.' + k))
-  ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k)); ['atreides', 'harkonnen'].forEach(k => add('town.heard.' + k))
+  ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k)); Object.keys(t.VIL_TOWNS).forEach(k => add('town.heard.' + k))
   t.peoples.forEach(h => add('folk.' + h))
   ;['corrino.bailiff', 'smugglers.captain', 'bene_gesserit.proctor'].forEach(add)   // the presets of their chiefs
   ;['vil_on', 'vil_towns', 'vil_town_seek', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k)); seen.delete('dune.vil.town.heard.')
@@ -1043,6 +1065,12 @@ const defects = [
   [T, '${top + 1} ${z + 1} minecraft:campfire', '${top + 2} ${z + 1} minecraft:campfire', 'a fire in the air'],
   [T, "'minecraft:blackstone', 'minecraft:gray_concrete_powder'", "'minecraft:blackstone', 'minecraft:grass_block'", 'a lawn on Giedi Prime'],
   [H, "town: 'town_harkonnen_giedi_2',", '', 'the town of the Harkonnens belongs to nobody'],
+  [H, "town: 'town_corrino_kaitain_2',", '', 'the town of the Emperor belongs to nobody'],
+  [T, '[42, -21, 44, -20, 16]', '[41, -21, 43, -20, 16]', 'a gate off the axis'],
+  [T, "['topiary_1', 4, 19, 0]", "['topiary_1', 4, 15, 0]", 'a bush in the kitchen'],
+  [T, "['cypress_1', 23, -18, 1]", "['cypress_1', 23, -18, 0]", 'a tree sunk in the ground'],
+  [T, 'if (law.plants) law.plants', 'if (false) law.plants', 'a garden without trees'],
+  [T, "  florist: [['minecolonies:compost', 32], ['minecraft:shears', 1]],\n", '', 'nothing for the florist'],
   [T, "if (tskTold[h + id] || p.persistentData.getBoolean('dune_town_' + h)", 'if (tskTold[h + id]', 'the town is spoken of to who knows it'],
   [T, 'up: 48', 'up: 24', 'the tops of the trees stay in the air'],
   [T, "playNote(s, 'town|founded|' + h)", '', 'the log does not know the town'],

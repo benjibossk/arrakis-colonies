@@ -44,6 +44,30 @@ const VIL_TOWNS = {
     lamp: ['minecraft:polished_blackstone_wall', 'minecraft:soul_lantern'],
     lamps: [[-5, -4], [16, -4], [39, -4], [54, -4], [29, 13], [53, 13], [5, 27], [20, 27], [45, 27], [70, 27], [5, -25], [22, -25], [39, -25], [56, -25], [69, -25]],
     stacks: [[58, -8, 14], [63, -8, 19], [68, -8, 12]]   // chimneys, 3 by 3: corner x, z, height
+  },
+  // the Emperor's garden: everything on one axis (x = 32), from the two slabs of the gate, along the water, to the hall
+  corrino: {
+    k: 'town_corrino_kaitain_2:0,0', pack: 'House Corrino - Kaitain', owner: 'a7e1de50-0000-4000-8000-0000ca17a1e0', name: 'House Corrino',
+    steward: [30, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['cook', 'fundamentals/cook1', -5, 0, 13, 15],
+      ['library', 'education/library1', 51, 0, 17, 19], ['tavern', 'fundamentals/tavern1', 25, 31, 11, 13],
+      ['residence', 'fundamentals/residence3', -6, 31, 9, 10], ['residence', 'fundamentals/residence3', 10, 31, 9, 10],
+      ['residence', 'fundamentals/residence3', 42, 31, 9, 10], ['residence', 'fundamentals/residence3', 58, 31, 9, 10],
+      ['guardtower', 'military/guardtower1', -8, -22, 5, 6], ['builder', 'fundamentals/builder1', 4, -22, 11, 12],
+      ['florist', 'agriculture/horticulture/florist1', 45, -22, 14, 13], ['guardtower', 'military/guardtower1', 64, -22, 5, 6]
+    ],
+    streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -23], [26, -22, 27, -4], [37, -22, 38, -4], [14, 0, 16, 27], [48, 0, 50, 27],
+      [28, -20, 36, -20], [28, -7, 36, -7], [28, -19, 28, -8], [36, -19, 36, -8]],   // the last four: the rim of the water
+    ground: ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:smooth_quartz'],
+    lamp: ['minecraft:diorite_wall', 'minecraft:lantern'],
+    pond: [29, -19, 35, -8],
+    lamps: [[-4, -4], [10, -4], [22, -4], [42, -4], [54, -4], [68, -4], [28, -5], [36, -5], [28, -22], [36, -22], [-4, 27], [8, 27], [20, 27], [44, 27], [56, 27], [68, 27], [-4, -27], [14, -27], [50, -27], [68, -27]],
+    slabs: [[20, -21, 22, -20, 16], [42, -21, 44, -20, 16]],   // x, z to x, z, height
+    // plants of the planet (structure/scenery): name, corner x, z, how high above the ground its first layer lies
+    plants: [['cypress_1', 23, -18, 1], ['cypress_1', 23, -13, 1], ['cypress_1', 23, -8, 1], ['cypress_1', 39, -18, 1], ['cypress_1', 39, -13, 1], ['cypress_1', 39, -8, 1],
+      ['topiary_1', -5, 19, 0], ['topiary_1', 4, 19, 0], ['cypress_1', 53, 23, 1], ['cypress_1', 60, 23, 1], ['cypress_1', 67, 23, 1],
+      ['cypress_2', -2, 47, 1], ['cypress_2', 14, 47, 1], ['cypress_2', 46, 47, 1], ['cypress_2', 62, 47, 1]]
   }
 }
 // what a hut must hold: brought again once a day, when somebody comes. [thing, how many it should have]
@@ -53,6 +77,8 @@ const TOWN_STOCK = {
   cook: [['minecraft:bread', 32], ['minecraft:cooked_cod', 32], ['minecraft:coal', 16]],
   guardtower: [['minecraft:stone_sword', 1], ['minecraft:leather_helmet', 1], ['minecraft:leather_chestplate', 1], ['minecraft:leather_leggings', 1], ['minecraft:leather_boots', 1]],
   miner: [['minecraft:stone_pickaxe', 2], ['minecraft:stone_shovel', 1], ['minecraft:ladder', 16], ['minecraft:cobblestone', 32], ['minecraft:torch', 16], ['minecraft:oak_planks', 32], ['minecraft:oak_fence', 16]],
+  library: [['minecraft:paper', 32], ['minecraft:book', 8]],
+  florist: [['minecolonies:compost', 32], ['minecraft:shears', 1]],
   smeltery: [['minecraft:raw_iron', 16], ['minecraft:coal', 16]],
   builder: [['minecraft:stone_axe', 1], ['minecraft:stone_pickaxe', 1], ['minecraft:stone_shovel', 1], ['minecraft:stone_hoe', 1]]
 }
@@ -173,7 +199,7 @@ function townColony(s, h, c) {
 
 // ---------- the founding ----------
 const townForce = (s, h, t, word) => s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run forceload ${word} ${t.x + TOWN.x[0]} ${t.z + TOWN.z[0]} ${t.x + TOWN.x[1]} ${t.z + TOWN.z[1]}`)
-// the commands which make the ground: earth under the holes, the plots, the air above, streets, lamps and stacks
+// the commands which make the ground: earth under the holes, the plots, the air above, streets, lamps, stacks, slabs and plants
 function townGround(law, c) {
   const out = [], x0 = c.x + TOWN.x[0], x1 = c.x + TOWN.x[1], z0 = c.z + TOWN.z[0], z1 = c.z + TOWN.z[1]
   const fill = (ya, yb, what) => out.push(`fill ${x0} ${ya} ${z0} ${x1} ${yb} ${z1} ${what}`)
@@ -196,6 +222,13 @@ function townGround(law, c) {
     out.push(`setblock ${x + 1} ${top} ${z + 1} minecraft:hay_block`)
     out.push(`setblock ${x + 1} ${top + 1} ${z + 1} minecraft:campfire[lit=true,signal_fire=true]`)
   })
+  if (law.slabs) law.slabs.forEach(k => {
+    const box = (ya, yb, what) => out.push(`fill ${c.x + k[0]} ${c.y + ya} ${c.z + k[1]} ${c.x + k[2]} ${c.y + yb} ${c.z + k[3]} ${what}`)
+    box(1, k[4], 'minecraft:white_concrete')
+    box(1, 1, 'minecraft:smooth_quartz')
+    box(k[4] - 2, k[4] - 2, 'minecraft:gold_block')
+  })
+  if (law.plants) law.plants.forEach(q => out.push(`place template dune:scenery/${q[0]} ${c.x + q[1]} ${c.y + q[3]} ${c.z + q[2]}`))
   return out
 }
 // the ground as it is: its chunks are loaded
