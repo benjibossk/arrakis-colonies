@@ -269,7 +269,11 @@
    "courier": "ct_courrier",
    "child": "ct_enfant",
    "citizen": "ct_civil",
-   "settler": "ct_civil"
+   "settler": "ct_civil",
+   "recruitguard": "ct_recruit",
+   "trooperguard": "ct_trooper",
+   "eliteguard": "ct_elite",
+   "championguard": "ct_champion"
   },
   "benegesserit": {
    "defaut": "bg_civil",

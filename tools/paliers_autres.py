@@ -251,3 +251,114 @@ def fr_champion(r):
     # wide sleeves of the cloak over the arm
     lr('right_arm', -5, -3.4, -3.5, 6.2, 3, 7, n, (0, 0, -7), bord=n2); lr('right_arm', -4.6, -1, -3.3, 5.6, 4.9, 6.6, n, (0, 0, -3), bord='fp_ocre')
     lr('right_leg', -2.2, 4.2, -3.9, 4, 2.3, 1.6, c, bord=c2); lr('right_leg', -2.9, 6.9, -3.1, 4.75, 3, 6.1, c, bord=c2); lr('right_leg', -3, 7.9, -3.3, 4.85, .8, 6.4, l)
+
+
+# ------------------------------------------------------------------ smugglers: gear of every origin, nothing symmetrical
+MAT.update(cq_brun='5b3f28', cq_brun2='38271a', cq_toile='857753', cq_toile2='5d5339', cq_chale='7c3a30', cq_chale2='552620', cq_bleu='3d566c', cq_bleu2='283a4a', cq_acier='7b7f86', cq_acier2='53565c',
+           cq_bronze='8a6a3e', cq_bronze2='5c4527', cq_poil='8b7a62', cq_noir='26211d', cq_blanc='b9b2a0', cq_verre='c8401f', cq_ambre='8a5f26')
+H.P['ctr'] = dict(H.P['ct'], a='cq_toile', b='cq_brun', c='cq_brun2', s='cq_noir')
+H.P['ctt'] = dict(H.P['ct'], a='cq_brun', b='cq_toile2', c='cq_brun2', s='cq_noir')
+H.P['cte'] = dict(H.P['ct'], a='cq_bleu2', b='cq_bleu2', c='cq_acier2', s='cq_noir')
+H.P['ctc'] = dict(H.P['ct'], a='cq_brun', b='cq_noir', c='cq_bronze', s='cq_noir')
+TETES.update(ct_recruit='ct_ca')
+FERMES += ['smugglers_trooper', 'smugglers_elite', 'smugglers_champion']; T_.BANDES['ct'] = ('cq_chale', 'cq_bronze')
+_ct = dict(griffe='cq_noir', plaque=('cq_bronze', 'cq_acier2', 'cq_chale'), poudre='a58a62')
+T.CASQUES['ct_trooper'] = dict(haut=(-3.9, 3.9, -8.9, -7.4, -5.9), bas=(-3.6, 3.6, -2.9, -.6, -5.7), cote=(5.4, -5, -.8, -2.4, 2.4), dessus=None, cape=(-10.3, 4.4), lampes=(), **_ct)
+T.CASQUES['ct_elite'] = dict(haut=(-4, 4, -9.4, -8, -5.6), bas=(-3.4, 3.4, -2.8, -.4, -6), cote=(5.4, -5, -.8, -2.4, 2.4), dessus=None, cape=(-10.4, 4), lampes=(), **_ct)
+T.CASQUES['ct_champion'] = dict(haut=(-3.9, 3.9, -8.8, -7.2, -5.8), bas=(-3.2, 3.2, -2.6, -.3, -6), cote=(5.3, -5, -.8, -2.4, 2.4), dessus=None, cape=(-10, 4), lampes=(), **_ct)
+
+
+def _lacets(r, c, c2, y0=6.8):
+    """laced boots of the smugglers"""
+    lr = r.lr
+    lr('right_leg', -2.7, y0, -2.8, 5.1, 3.6, 5.5, c, bord=c2); lr('right_leg', -2.8, 10.2, -3.9, 5.2, 1.75, 6.7, c2)
+    for y in (y0+.5, y0+1.6, y0+2.7): lr('right_leg', -1.5, y, -3.15, 3, .5, .6, 'cq_toile')
+
+
+def ct_recruit(r):
+    """hired hand of the spice lighters: knotted head cloth, faded red shawl on one side, big chest pocket, rolled sleeves, laced boots"""
+    t, t2, c, c2, q, q2, n = 'cq_toile', 'cq_toile2', 'cq_brun', 'cq_brun2', 'cq_chale', 'cq_chale2', 'cq_noir'; b, lr = r.b, r.lr
+    b('head', -4.6, -8.9, -4.6, 9.2, 2.3, 9.3, q); b('head', -3.9, -9.5, -3.9, 7.8, .9, 7.8, q); b('head', -4.75, -7.1, -4.85, 9.5, .8, 9.7, q2, (0, 0, -3)); b('head', -4.65, -6.8, 1.2, 9.3, 7.2, 3.7, q)
+    b('head', -1.2, -6.4, 4.6, 2.4, 1.8, 1.5, q2); b('head', -2.6, -5.1, 4.7, 2, 5.4, .8, q, (6, 0, 12), (-1.4, -5, 5)); b('head', .6, -5.1, 4.8, 1.8, 4.2, .8, q, (6, 0, -14), (1.4, -5, 5))
+    # waistcoat on a shirt, one large pocket
+    b('body', -4.5, .2, -2.7, 9, 8.9, 5.4, t); lr('body', -4.7, .5, -3.2, 3, 9, 6.4, c, bord=c2); b('body', -.5, .8, -3.05, 1, 8, .6, t2); b('body', -4.3, 3.8, -4, 3.4, 3.4, 1.2, t, bord=t2); b('body', -4.45, 3.5, -4.15, 3.7, 1.2, 1.4, t2)
+    # shawl: thrown over the left shoulder, patched, one end in front
+    b('body', -5, -1.5, -3.9, 10, 2.3, 7.8, q, (0, 0, 6), bord=q2); b('body', .5, .3, -4.3, 4.7, 3.4, 1.5, q, (0, 0, 8), bord=q2); b('body', 1.7, 3.2, -4.2, 2.7, 4.4, 1.1, q, (0, 0, -5), bord=q2); b('body', 2.2, 4.3, -4.45, 1.5, 1.5, .5, t, (0, 0, -5)); b('body', -3.9, .2, 2.6, 8.2, 3.8, 1.2, q, (0, 0, -7), bord=q2)
+    b('left_arm', -1.9, -3.1, -2.9, 5.8, 3.6, 5.8, q, (0, 0, 7), bord=q2)
+    lr('right_arm', -3.4, -2.4, -2.5, 4.7, 5.4, 5, t); lr('right_arm', -3.65, 2.6, -2.75, 5.2, 1.5, 5.5, t2); lr('right_arm', -3.5, 7.8, -2.6, 4.9, 2.4, 5.2, c, bord=c2)
+    b('body', -4.9, 9, -3.5, 9.8, 1.5, 7, c2); b('body', -1.1, 8.95, -4.1, 2.2, 1.8, .9, 'cq_bronze'); b('body', -5.5, 9.4, -3.2, 2, 3.6, 2.8, c, bord=c2); b('body', 2.8, 9.7, -4.4, 1.9, 2.2, 1.3, t, bord=t2); b('body', 4.5, 9.6, -1, 1, 4.6, 1.4, 'cq_acier2', (-6, 0, -5), (4.9, 9.6, 0))
+    lr('right_leg', -2.5, .8, -2.6, 4.8, 6.4, 5.2, c); lr('right_leg', -2.9, 2.6, -1.8, 1, 3, 3.4, t2, bord=c2); b('right_leg', -2.1, 3.6, -3, 3.4, 2.4, .8, t2, bord=t)
+    _lacets(r, c2, n)
+
+
+def ct_trooper(r):
+    """desert runner: loose hood over a gas mask with two round glasses and a drum filter, quilted jacket, one plate on the left shoulder"""
+    t, t2, c, c2, n, z = 'cq_toile', 'cq_toile2', 'cq_brun', 'cq_brun2', 'cq_noir', 'cq_bronze'; b, lr = r.b, r.lr
+    b('head', -5, -9.8, -5.1, 10, 2.6, 10.2, t2, bord=c2); b('head', -4, -10.6, -3.8, 8, 1, 8.4, t2); b('head', -2.6, -10.2, 3.6, 5.2, 4.6, 3, t2, (-20, 0, 0), (0, -9, 4)); lr('head', -5.3, -7.6, -5, 1.4, 8, 9.8, t2, (0, 0, 3), bord=c2); b('head', -4.8, -7.4, 3.9, 9.6, 8, 1.4, t2)
+    b('head', -4.3, -7.5, -4.8, 8.6, 7.6, 1.6, n); lr('head', -3.9, -6.9, -5.7, 3.3, 3.1, 1.4, z, bord='cq_bronze2'); lr('head', -3.3, -6.3, -6, 2.1, 1.9, .6, 'cq_ambre'); b('head', -3, -3.7, -5.5, 6, 3.4, 1.4, c, bord=c2); b('head', -1.5, -3.3, -7.1, 3, 2.8, 2, 'cq_acier2', bord=n); b('head', -1, -2.8, -7.4, 2, 1.8, .5, n); lr('head', -4.4, -3, -5, 1.4, 1, 1.3, c2)
+    b('body', -5, -1.5, -3.8, 10, 2.6, 7.6, t2, (0, 0, 3), bord=c2)
+    # quilted jacket: rows of padding, slanted closing
+    for j in range(4): b('body', -4.6, .9+2.05*j, -3.5+.05*(j % 2), 9.2, 1.9, 6.9-.1*(j % 2), c, bord=c2)
+    b('body', .3, .8, -3.95, 1.5, 8.4, .8, t2, (0, 0, 7), (1, .8, -3.5)); b('body', -3.9, 2.2, -4.2, 3, 2.9, 1.2, t, bord=t2); b('body', -3.5, 5.9, -4, 2.6, .9, .8, z)
+    # filter hose to the bottle on the back, bedroll
+    b('body', -4.9, 1, -4, 1, 7.6, 1, n, (0, 0, -6), (-4.4, 1, -3.5)); b('body', -3.8, 1.2, 3, 3.5, 7, 2.7, 'cq_acier2', bord=n); b('body', .3, 1.6, 3, 3.6, 5.6, 2.4, t, bord=t2); b('body', -4.3, 3.3, 3.2, 8.6, 1, 2.9, c2)
+    b('body', -5, 9, -3.9, 10, 1.6, 7.8, c2); b('body', -1.2, 8.8, -4.5, 2.4, 2, .9, z); b('body', -4.8, 9.4, -4.9, 2.8, 2.8, 1.6, t, bord=t2); b('body', 2.1, 9.4, -4.8, 2.3, 2.4, 1.5, c, bord=c2); b('body', 4.4, 9.4, -2.6, 1.7, 5, 2.8, c, (0, 0, -5), (5, 9.4, 0), bord=c2)
+    lr('body', -5.2, 10.4, -3.1, 1, 4, 6.2, c, (0, 0, 6), (-4.8, 10.4, 0), bord=c2); b('body', -4.5, 10.4, 2.7, 9, 4.4, .9, c, anim='pan', force=.4, piv=(0, 10.4, 3.1), bord=c2)
+    # arms: quilted; the left shoulder only carries a dented plate with a worn red mark
+    lr('right_arm', -3.9, -2.8, -2.9, 5.2, 2.5, 5.8, c, (0, 0, -5), bord=c2); lr('right_arm', -3.6, -.3, -2.65, 5, 2.2, 5.3, c, bord=c2); lr('right_arm', -3.6, 2, -2.65, 5, 2.2, 5.3, c, bord=c2)
+    b('left_arm', -1.9, -4, -3.5, 7.2, 2.6, 7, 'cq_acier2', (0, 0, 7), bord=n); b('left_arm', 1.1, -1.6, -3.3, 4.2, 2.6, 6.6, 'cq_acier2', (0, 0, 11), bord=n); b('left_arm', 2, -4.25, -2, 1.1, .6, 4, 'cq_chale', (0, 0, 7))
+    lr('right_arm', -3.9, 4.5, -2.9, 5.4, 3.8, 5.8, t2, bord=c2); lr('right_arm', -3.5, 8.3, -2.6, 4.9, 1.9, 5.2, n)
+    lr('right_leg', -2.6, .7, -2.7, 4.9, 5.4, 5.4, t2); lr('right_leg', -2.9, 1.8, -2.9, 5.2, .9, 5.8, c2); lr('right_leg', -2.2, 4.1, -3.7, 4.2, 2.4, 1.5, c, bord=c2)
+    _lacets(r, c, n)
+
+
+def ct_elite(r):
+    """breaker of blockades: steel and blue helmet with a hide brow and red goggles, breathing drum and hoses, white breast, coat skirts"""
+    u, u2, a, a2, n, z, w = 'cq_bleu', 'cq_bleu2', 'cq_acier', 'cq_acier2', 'cq_noir', 'cq_bronze', 'cq_blanc'; b, lr = r.b, r.lr
+    b('head', -4.9, -9.8, -4.7, 9.8, 4, 9.8, u, bord=u2); b('head', -4, -10.6, -3.8, 8, 1, 8, u); b('head', -1.3, -11.2, -4.9, 2.6, 2, 10, a, bord=a2); b('head', -4.9, -6.4, 3.7, 9.8, 6.6, 1.5, u, bord=u2); lr('head', -5.3, -6.4, -3.4, 1.2, 6.4, 7.4, u, bord=u2)
+    b('head', -5.1, -8.2, -5.9, 10.2, 1.6, 2.2, 'cq_poil')
+    for x in (-4.6, -2.4, .2, 2.7): b('head', x, -7.1, -5.9, 1.6, .9, .9, 'cq_poil')
+    b('head', -4.5, -6.9, -5, 9, 2.9, 1.2, n); lr('head', -4, -6.3, -5.8, 3.5, 2.5, 1.3, a2, bord=n); lr('head', -3.5, -5.8, -6.05, 2.5, 1.5, .6, 'cq_verre')
+    b('head', -4.5, -3.9, -5.3, 9, 4.1, 1.5, a2, bord=n); b('head', -2.2, -3.6, -6.8, 4.4, 3.7, 2, z, bord='cq_bronze2')
+    for y in (-3, -2, -1): b('head', -1.6, y, -7, 3.2, .5, .5, n)
+    lr('head', -4.6, -2.6, -6.2, 2.5, 1.4, 1.5, n); lr('head', -6.1, -4.9, -1.6, 1.1, 3.4, 3.4, a, bord=a2)
+    # collar, hoses that run to the pack, white breast with a red band
+    b('body', -5.6, -2.3, -4, 11.2, 3.4, 8.2, a2, bord=n); lr('body', -5.4, -.6, -4.9, 1.3, 7, 1.3, n, (0, 0, -7), (-4.7, -.6, -4.3))
+    b('body', -4.9, .9, -4.3, 9.8, 4.4, 2.6, w, bord='cq_toile2'); b('body', -4.4, 5.2, -4, 8.8, 2.3, 2.2, w, bord='cq_toile2'); b('body', 1.3, .85, -4.45, 1.7, 4.5, .6, 'cq_chale'); b('body', -3.9, 2.1, -4.7, 2.6, 1.7, .7, a2, bord=n); b('body', -4.1, 7.5, -3.6, 8.2, 1.7, 1.8, a2, bord=n); lr('body', -5, 1.3, -2.8, 1, 7.9, 5.6, u2)
+    b('body', -4.9, .7, 2.2, 9.8, 8, 2, a2, bord=n); lr('body', -4.3, -.4, 3.6, 3.6, 8.4, 3, a, bord=a2); lr('body', -4.5, 2, 3.5, 4, .9, 3.3, z); lr('body', -4.5, 5.6, 3.5, 4, .9, 3.3, z); b('body', -.7, 1.4, 3.8, 1.4, 5.6, 1.6, n)
+    # belt, heavy skirts of a blue coat
+    b('body', -5.2, 9, -4, 10.4, 1.8, 8, 'cq_brun2'); b('body', -2, 8.8, -4.8, 4, 2.4, 1.3, z, bord='cq_bronze2'); b('body', 2.5, 9.4, -5, 2.4, 2.8, 1.5, 'cq_brun', bord='cq_brun2')
+    lr('body', -5.2, 10.6, -3.9, 3.3, 7.8, 1, u, anim='pan', force=.35, piv=(-3.6, 10.6, -3.4), bord=a2); lr('body', -6.2, 10.5, -3.4, 1.3, 7, 6.8, u, (0, 0, 8), (-5.2, 10.5, 0), bord=a2); b('body', -5, 10.6, 2.8, 10, 7.8, 1, u, anim='pan', force=.35, piv=(0, 10.6, 3.2), bord=a2)
+    # shoulders: blue steel domes, riveted, a hide roll beneath
+    lr('right_arm', -7, -4.9, -4.1, 8.2, 3, 8.2, u, (0, 0, -6), bord=a2); lr('right_arm', -5.3, -5.9, -3, 5.4, 1.2, 6, u, (0, 0, -6), bord=u2); lr('right_arm', -7.1, -2, -3.8, 5.6, 2.4, 7.6, a, (0, 0, -10), bord=a2); lr('right_arm', -6.4, .2, -3.4, 4.6, 1.6, 6.8, 'cq_poil', (0, 0, -12)); lr('right_arm', -7.5, -3.9, -1.2, .9, 1.1, 2.4, z, (0, 0, -6))
+    lr('right_arm', -3.6, 1.6, -2.65, 5, 3, 5.3, u2); lr('right_arm', -4.3, 4.5, -3.2, 5.9, 4.2, 6.4, a, bord=a2); lr('right_arm', -4.9, 5.4, -1.8, 1.1, 2.4, 3.6, u, bord=u2); lr('right_arm', -3.7, 8.7, -2.8, 5.1, 1.7, 5.6, n)
+    lr('right_leg', -2.7, .7, -2.9, 5, 3.5, 5.7, u2); lr('right_leg', -2.4, 4.1, -4, 4.6, 2.5, 2.1, a, bord=a2); lr('right_leg', -3, 6.6, -3.3, 5.5, 3.6, 6.4, a2, bord=n); lr('right_leg', -3.15, 7.3, -3.6, 5.8, .8, 6.9, 'cq_brun'); lr('right_leg', -3.15, 8.9, -3.6, 5.8, .8, 6.9, 'cq_brun'); lr('right_leg', -3, 10.2, -4.4, 5.6, 1.75, 7.5, n)
+
+
+def ct_champion(r):
+    """captain of a smuggler crew: old bronze mask, hide mantle, collar behind the head, crossed cartridge belts, long ragged cape"""
+    c, c2, n, z, z2, q, q2, p = 'cq_brun', 'cq_brun2', 'cq_noir', 'cq_bronze', 'cq_bronze2', 'cq_chale', 'cq_chale2', 'cq_poil'; b, lr = r.b, r.lr
+    # leather skullcap with straps, bronze face: brow, two slits, beak with a grille, hose on one side only
+    b('head', -4.8, -9.2, -4.6, 9.6, 9.4, 9.5, c2, bord=n); b('head', -3.9, -10, -3.7, 7.8, 1, 7.8, c2); b('head', -1, -10.5, -4.9, 2, 1.6, 10.2, c); b('head', -5.05, -6.9, -3.6, 10.1, 1.1, 8.9, c)
+    b('head', -4.5, -9, -5.6, 9, 2.7, 1.8, z, bord=z2); b('head', -4.3, -6.5, -4.9, 8.6, 1.9, .9, n); lr('head', -3.5, -5.9, -5.2, 2.3, .6, .5, 'lueur_o'); lr('head', -4.5, -4.8, -5.5, 3.6, 2.4, 1.6, z, (0, 0, 8), bord=z2); b('head', -1.1, -7.2, -6.5, 2.2, 4.6, 2.3, z, bord=z2); b('head', -3.3, -2.8, -5.9, 6.6, 3, 1.9, z, bord=z2)
+    for x in (-2.2, -.9, .4, 1.7): b('head', x, -2.3, -6.15, .6, 2, .5, n)
+    b('head', 2.9, -2.4, -6.6, 2.3, 2.2, 2.3, 'cq_acier2', bord=n); b('head', 4.6, -2, -5.2, 1.3, 1.3, 6.6, n); b('head', -6, -6.2, -1.3, 1.2, 4.4, 3, 'cq_acier2', bord=n)
+    # collar and hide mantle
+    b('body', -6.2, -4.3, 3.6, 12.4, 5.6, 1, c, (-12, 0, 0), (0, 1, 4), bord=z); b('body', -5.3, -3.6, 3.1, 10.6, 4.6, .7, q2, (-12, 0, 0), (0, 1, 4)); lr('body', -6.4, -3, -2.2, 1, 4.4, 6, c, (0, 0, -12), bord=z)
+    b('body', -5.8, -1, -4.7, 11.6, 2.6, 9, p, (0, 0, 3)); b('body', -4.9, 1.2, -4.7, 4.4, 1.7, 1.6, p, (0, 0, 9)); b('body', .8, 1, -4.7, 4.2, 1.5, 1.6, p, (0, 0, -8))
+    # long waistcoat, bronze breast piece, two belts of cartridges
+    lr('body', -4.9, .9, -3.7, 4.2, 8.4, 7.4, c, bord=c2); b('body', -.8, 1.4, -3.5, 1.6, 7.8, .8, q)
+    for s in (1, -1):
+        b('body', -.9, .4, -4.5-.15*(s > 0), 1.8, 10.2, .9, c2, (0, 0, 38*s), (0, 5.3, -4))
+        for y in (1.2, 2.9, 6.6, 8.3): b('body', -.6, y, -5-.15*(s > 0), 1.2, 1.1, .7, z, (0, 0, 38*s), (0, 5.3, -4))
+    b('body', -1.5, 4, -5.3, 3, 2.7, 1.1, z, bord=z2)
+    b('body', -5.1, 9, -4.2, 10.2, 1.9, 8.4, q, bord=q2); b('body', -3.7, 9.2, -4.9, 2, 5.6, .9, q, (0, 0, 5), (-2.7, 9.2, -4.4), bord=q2); b('body', -.2, 8.95, -4.9, 2.8, 2.2, 1.1, z, bord=z2); b('body', 4.5, 9.6, -3.2, 1.8, 5.2, 3, c, (0, 0, -6), (5, 9.6, 0), bord=c2); b('body', 4.8, 8.95, -2.3, 1.3, 2, 1.5, z2)
+    lr('body', -5.1, 10.7, -4, 2.9, 8.2, .9, c, anim='pan', force=.45, piv=(-3.6, 10.7, -3.6), bord=z2); lr('body', -5.9, 10.6, -3.1, 1.1, 7.4, 6.2, c, (0, 0, 6), (-5.2, 10.6, 0), bord=c2)
+    # cape: four strips of unequal length, patched
+    k = dict(anim='cape', force=.8, piv=(0, -.2, 4.6)); g = (4, 0, 0)
+    for j, (x, w, h) in enumerate(((-7.1, 3.8, 18.6), (-3.4, 3.5, 21.6), (0, 3.6, 19.8), (3.5, 3.6, 21))): b('body', x, -.2, 4.3+.12*(j % 2), w, h, .9, q, g, bord=q2, **k)
+    b('body', -6.7, 0, 3.7, 13.4, 17.6, .8, q2, g, **k); b('body', -5.9, 8.2, 5.2, 3, 3.4, .5, 'cq_toile2', g, bord=c2, **k); b('body', 1, 12.4, 5.3, 3.2, 2.8, .5, c, g, bord=c2, **k); b('body', -7.2, -.9, 3.2, 14.4, 2.2, 2.6, p)
+    # shoulders: hide over bronze; the right one is a single big plate
+    lr('right_arm', -5.7, -4, -3.7, 6.8, 2.5, 7.4, p, (0, 0, -7)); b('right_arm', -6.3, -1.9, -3.6, 5, 4.2, 7.2, z, (0, 0, -10), bord=z2); b('right_arm', -6.6, -1, -1.3, .8, 2.2, 2.6, z2, (0, 0, -10)); b('left_arm', 1.4, -1.7, -3.3, 4.2, 2, 6.6, c, (0, 0, 10), bord=c2); b('left_arm', 1.3, .2, -3.1, 3.6, 2, 6.2, c, (0, 0, 12), bord=c2)
+    lr('right_arm', -3.6, 1.8, -2.65, 5, 3, 5.3, n); lr('right_arm', -4.2, 4.6, -3.1, 5.7, 4, 6.2, c, bord=z2); lr('right_arm', -4.7, 5.5, -1.6, 1, 2.2, 3.2, z, bord=z2); lr('right_arm', -3.6, 8.6, -2.7, 5, 1.8, 5.4, n)
+    lr('right_leg', -2.6, .7, -2.7, 4.9, 3.6, 5.4, n); lr('right_leg', -2.3, 4.1, -3.8, 4.4, 2.4, 1.7, z, bord=z2); _lacets(r, c, n, 6.5); lr('right_leg', -2.95, 6.1, -3.05, 5.35, 1.1, 6, p)
