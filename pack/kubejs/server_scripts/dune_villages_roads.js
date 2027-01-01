@@ -134,6 +134,22 @@ function vroAside(path, i, bad) {
 }
 const vroPack = path => path.map(p => p.join(',')).join(';')
 const vroOpen = text => String(text).split(';').map(p => p.split(',').map(Number))
+// Where roads run or will run, within r blocks: [[x, z, room]], a point every 4 blocks. room: how far from there the road may still be
+// laid, more while its corner can move. roads: [[path, what is done of it]]
+function vroNear(roads, x, z, r) {
+  const out = []
+  roads.forEach(o => {
+    const path = o[0], room = n => o[1].charAt(n) == '0' ? 20 : 8
+    path.forEach((c, n) => {
+      const q = path[n + 1] || c, parts = Math.max(1, Math.ceil(Math.hypot(q[0] - c[0], q[1] - c[1]) / 4))
+      for (let k = 0; k < parts; k++) {
+        let px = c[0] + (q[0] - c[0]) * k / parts, pz = c[1] + (q[1] - c[1]) * k / parts
+        if (Math.hypot(px - x, pz - z) <= r) out.push([px, pz, Math.max(room(n), room(Math.min(n + 1, path.length - 1)))])
+      }
+    })
+  })
+  return out
+}
 const vroCovered = (x, z, d, law) => d < 1.1 || vroDice(x, z, 7) < 100 * law.full
 // The heights of a road along its line: never steeper than VRO.slope, as near to the ground as that allows.
 // far: the way walked at each point; ground: the height of the ground there, or null; ends: the heights already laid, or null
@@ -233,6 +249,14 @@ const $VroBlocks = Java.loadClass('net.minecraft.core.registries.BuiltInRegistri
 const vroState = id => vroStates[id] || (vroStates[id] = $VroBlocks.get(ArkRL.parse(id)).defaultBlockState())
 const vroId = st => String($VroBlocks.getKey(st.getBlock()))
 const vroBends = {}   // the open roads, unpacked
+const vroPath = (k, e) => vroBends[k] || (vroBends[k] = vroOpen(e.p))
+// for whoever needs bare ground that stays bare (dune_siege.js)
+function vroNearby(s, dim, x, z, r) {
+  const all = vroLoad(s)
+  return vroNear(Object.keys(all).filter(k => all[k] && all[k].p && VCO_PEOPLES[k.split(':')[0]].dim == dim).map(k => [vroPath(k, all[k]), all[k].d]), x, z, r)
+}
+// the plot of a siege is given back as it was: a road waits until then
+const vroHeld = (s, h, c) => VCO_PEOPLES[h].dim == 'dune:arrakis' && typeof sgeHolds == 'function' && sgeHolds(s, c[0], c[1], 24)
 // one bend near a player, if there is one. true: something was laid
 function vroLay(s, men) {
   const all = vroLoad(s)
@@ -244,15 +268,15 @@ function vroLay(s, men) {
     if (!law) return false
     const here = men.filter(p => String(p.level.dimension) == VCO_PEOPLES[h].dim)
     if (!here.length) return false
-    const path = vroBends[k] || (vroBends[k] = vroOpen(e.p)), level = here[0].level
+    const path = vroPath(k, e), level = here[0].level
     const mark = (n, c) => { e.d = e.d.substring(0, n) + c + e.d.substring(n + 1) }
     // a bend is laid once its corner and the two beside it have their place: they do not move any more
     const set = n => n < 0 || n >= path.length || e.d.charAt(n) != '0'
-    let i = path.findIndex((c, n) => e.d.charAt(n) == '2' && set(n - 1) && set(n + 1) && vcoLand(level, c[0], c[1], 1))
+    let i = path.findIndex((c, n) => e.d.charAt(n) == '2' && set(n - 1) && set(n + 1) && vcoLand(level, c[0], c[1], 1) && !vroHeld(s, h, c))
     if (i >= 0) {
       mark(i, vroDraw(level, law, path, i, n => n >= 0 && n < path.length && '13'.indexOf(e.d.charAt(n)) >= 0) ? '1' : '3')
     } else {
-      i = path.findIndex((c, n) => e.d.charAt(n) == '0' && here.some(p => Math.hypot(p.x - c[0], p.z - c[1]) < VRO.sight) && vcoLand(level, c[0], c[1], 3))
+      i = path.findIndex((c, n) => e.d.charAt(n) == '0' && here.some(p => Math.hypot(p.x - c[0], p.z - c[1]) < VRO.sight) && vcoLand(level, c[0], c[1], 3) && !vroHeld(s, h, c))
       if (i < 0) return false
       vroPlace(level, law, path, i)
       e.p = vroPack(path)
