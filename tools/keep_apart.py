@@ -78,6 +78,7 @@ def plan():
         foot = s['placement'].get('ground', {}).get('footprint')
         each = [covers(n, foot) for n in names]
         box[k] = [int(f(b[i] for b in each)) for i, f in enumerate((min, min, max, max))]
+        if 'around' in s['placement']: box[k] = s['placement']['around']['area']     # the ground of a town, kept free from the start
     asks = {k: {z['set'] for z in s['placement'].get('clear_of', [])} for k, s in sets.items()}
     for k, s in sets.items(): asks[k] |= {s['placement'].get('exclusion_zone', {}).get('other_set')} - {None}
     asks[PYRAMID] = flat(read(PYRAMID + '_avoid', 'tags', 'worldgen', 'structure_set')['values'], 'worldgen', 'structure_set')

@@ -32,7 +32,7 @@ S = [  # name, template, biomes, adaptation
     ('harvester_smugglers', 'harvester_smugglers', ['deep_desert', 'erg'], 'beard_thin'),
     ('thopter_landing', ('thopter_atreides', 'thopter_harkonnen', 'thopter_smugglers'), ['deep_desert', 'erg'], 'beard_thin'),
     ('caladan_hamlet', 'caladan_hamlet', ['caladan_coast'], 'beard_thin'),
-    ('caladan_keep', 'caladan_keep', ['caladan_coast', 'caladan_highlands'], 'beard_thin'),
+    ('caladan_keep', 'caladan_keep', ['caladan_coast', 'caladan_highlands', 'caladan_forest'], 'beard_thin'),
     ('giedi_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['giedi_industrial', 'giedi_wastes', 'giedi_crags'], 'beard_thin'),
     ('giedi_factory', 'giedi_factory', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
     ('giedi_arena', 'giedi_arena', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
@@ -79,6 +79,11 @@ SEATS = {k: (d, salt, {'alia_temple': 8, 'imperial_keep': 8, 'veterans_district'
 SEATS['oath_field'] = (16, 51101, {k: 12 for k in ('arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district')}, (46, 10, -64))
 # The Emperor's camp, one per world as the field: it stays clear of the seats and of the field, none of them looks back.
 SEATS['imperial_hutment'] = (16, 51102, {k: 12 for k in ('arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district', 'oath_field')}, (46, 10, -64))
+# Castle Caladan, one per world. Its town is to grow in front of it, about 500 blocks from the landing field at 0, 0: "around" measures
+# all the ground at that distance and takes the easiest (tools/town_sites.py, 24 seeds: 21 within 600 blocks, the others at 765 to 988). Around: from, to, then the ground of the
+# town as seen from the north-west corner of the castle, which looks south (x1, z1, x2, z2). keep_apart.py keeps every place off it.
+SEATS['caladan_keep'] = (8, 51007, {}, (32, 16, 63))
+AROUND = {'caladan_keep': (400, 600, (-47, -8, 176, 215))}
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, 'oath_field': 8, 'imperial_hutment': 8}
 SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_ruins': 7, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
@@ -97,7 +102,6 @@ SETS = {
     'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),
     'harvester_smugglers': ({'harvester_smugglers': 1}, 38, 17, 51014, SMALL, (20, 10, -64)),
     'thopter_landing': ({'thopter_landing': 1}, 28, 13, 51015, SMALL, (12, 8, -64)),
-    'caladan_keep': ({'caladan_keep': 1}, 24, 11, 51007, {}, (32, 16, 64)),
     'caladan_hamlet': ({'caladan_hamlet': 1}, 16, 7, 51006, {'caladan_keep': 6}, (20, 9, 64)),
     'giedi_sites': ({'giedi_factory': 3, 'giedi_arena': 2}, 24, 11, 51009, {}, (36, 14, -64)),
     'giedi_outpost': ({'giedi_outpost': 1}, 16, 7, 51008, {'giedi_sites': 6}, (10, 7, -64)),
@@ -141,6 +145,7 @@ FOOTPRINT = {
     'imperial_keep': (86, 96, 0, 0, 85, 95),
     'veterans_district': (67, 84, 0, 0, 66, 83),
     'oath_field': (93, 96, 0, 0, 92, 95),
+    'caladan_keep': (71, 70, 0, 0, 70, 69),
     'imperial_hutment': (93, 93, 0, 0, 92, 92),
 }
 # The Cursed Pyramid of Cataclysm stands on the same sands. The five seats are in its own avoid tag; every other place of Arrakis
@@ -184,7 +189,8 @@ for name, tpl, biomes, adapt in S:
             'distance': RING[name][0], 'spread': 1, 'count': 1, 'preferred_biomes': PREFERRED.get(name, f'#dune:has_structure/{name}'), 'salt': RING[name][1]}})
 for name, (distance, salt, clear, ground) in SEATS.items():
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
-        'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], 'ground': level(ground, FOOTPRINT[name])}})
+        'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], 'ground': level(ground, FOOTPRINT[name]),
+        **({'around': dict(zip(('from', 'to', 'area'), AROUND[name]))} if name in AROUND else {})}})
 for name, (who, sp, sep, salt, clear, ground) in SETS.items():
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, {**clear, **PYRAMID} if 'arrakeen' in clear else clear, ground, FOOTPRINT.get(name))})
 assert sorted([k for v in SETS.values() for k in v[0]] + list(RING) + list(SEATS)) == sorted(x[0] for x in S), 'every structure needs one set'
