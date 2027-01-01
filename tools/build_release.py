@@ -345,6 +345,90 @@ public class Install {
 }
 '''
 
+BACKUP_JAVA = r"""import java.io.*;
+import java.nio.channels.*;
+import java.nio.file.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.stream.*;
+import java.util.zip.*;
+
+/** Copies the world into backups/ before the server starts. A failed copy never stops the server. */
+public class Backup {
+    static final int NEWEST = 5, DAYS = 7;   // the newest copies, and the last copy of each of the last days
+
+    public static void main(String[] args) {
+        try {
+            run();
+        } catch (Exception e) {
+            System.out.println("WARNING: the world was NOT backed up: " + e);
+        }
+    }
+
+    static void run() throws IOException {
+        Properties p = new Properties();
+        Path conf = Path.of("server.properties");
+        if (Files.exists(conf)) try (Reader r = Files.newBufferedReader(conf)) { p.load(r); }
+        String name = p.getProperty("level-name", "world").trim();
+        Path world = Path.of(name.isEmpty() ? "world" : name);
+        if (!Files.exists(world.resolve("level.dat"))) { System.out.println("No world yet: nothing to back up."); return; }
+
+        Path lock = world.resolve("session.lock");
+        if (Files.exists(lock)) try (FileChannel c = FileChannel.open(lock, StandardOpenOption.WRITE); FileLock l = c.tryLock()) {
+            if (l == null) throw new IOException("the world is open in another server");
+        }
+
+        List<Path> files;
+        try (Stream<Path> s = Files.walk(world)) {
+            files = s.filter(Files::isRegularFile).filter(f -> !f.getFileName().toString().equals("session.lock")).toList();
+        }
+        long size = 0;
+        for (Path f : files) size += Files.size(f);
+        Path dir = Files.createDirectories(Path.of("backups"));
+        if (Files.getFileStore(dir).getUsableSpace() < size + (1L << 30))
+            throw new IOException("not enough free disk space for " + (size >> 20) + " MB");
+
+        System.out.println("Backing up the world (" + (size >> 20) + " MB)...");
+        String base = world.getFileName().toString();
+        String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"));
+        Path part = dir.resolve(base + "_" + stamp + ".part"), zip = dir.resolve(base + "_" + stamp + ".zip");
+        try {
+            try (ZipOutputStream out = new ZipOutputStream(new BufferedOutputStream(Files.newOutputStream(part), 1 << 20))) {
+                out.setLevel(Deflater.BEST_SPEED);   // region files are compressed already
+                for (Path f : files) {
+                    ZipEntry e = new ZipEntry(base + "/" + world.relativize(f).toString().replace('\\', '/'));
+                    e.setLastModifiedTime(Files.getLastModifiedTime(f));
+                    out.putNextEntry(e);
+                    Files.copy(f, out);
+                    out.closeEntry();
+                }
+            }
+            Files.move(part, zip);
+        } finally {
+            Files.deleteIfExists(part);
+        }
+        System.out.println("Saved " + zip + " (" + (Files.size(zip) >> 20) + " MB)");
+        prune(dir, base);
+    }
+
+    /** Only files named by this program are ever removed, and only after a good copy. */
+    static void prune(Path dir, String base) throws IOException {
+        String shape = java.util.regex.Pattern.quote(base) + "_\\d{4}-\\d\\d-\\d\\d_\\d\\d-\\d\\d-\\d\\d\\.zip";
+        List<Path> all;
+        try (Stream<Path> s = Files.list(dir)) {
+            all = s.filter(f -> f.getFileName().toString().matches(shape)).sorted(Comparator.reverseOrder()).toList();
+        }
+        Set<String> days = new HashSet<>();
+        for (int i = 0; i < all.size(); i++) {
+            String day = all.get(i).getFileName().toString().substring(base.length() + 1, base.length() + 11);
+            boolean lastOfDay = days.add(day) && days.size() <= DAYS;
+            if (i >= NEWEST && !lastOfDay) Files.delete(all.get(i));
+        }
+    }
+}
+"""
+
 SERVER_README = """Arrakis Colonies @VERSION@ - server pack (beta)
 
 Unofficial fan project, not affiliated with the Dune rights holders.
@@ -364,6 +448,10 @@ Requirements: a Java 21 JDK (for example https://adoptium.net/temurin/releases/?
 4. Run start.bat (Windows) or ./start.sh (Linux, macOS). The first start downloads the
    other mods and installs NeoForge @NEOFORGE@.
 5. The whitelist is on: type "whitelist add <name>" in the server console.
+
+Backups: every start copies the world into the backups folder before the server opens
+it. The 5 newest copies and the last copy of each of the last 7 days are kept. To go
+back: stop the server, rename the world folder, unzip a copy next to it, start again.
 
 Voice chat (Simple Voice Chat) also needs UDP port 24454.
 Players install the client pack of the same version.
@@ -393,12 +481,13 @@ def server_pack(version, neoforge, mods, files, own):
     text = {
         "mods.txt": "\n".join(lines) + "\n",
         "Install.java": INSTALL_JAVA.replace("@NEOFORGE@", neoforge),
+        "Backup.java": BACKUP_JAVA,
         "README.txt": SERVER_README.replace("@VERSION@", version).replace("@NEOFORGE@", neoforge)
                                    .replace("@DUNECRAFT@", MANUAL_DOWNLOAD["dune-minecraft-mod"]),
         "eula.txt": "# Set to true once you have read https://aka.ms/MinecraftEULA\neula=false\n",
         "user_jvm_args.txt": "-Xms4G\n-Xmx8G\n",
-        "start.sh": '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\njava Install.java || exit 1\nsh run.sh nogui\n',
-        "start.bat": "@echo off\r\ncd /d \"%~dp0\"\r\njava Install.java || goto :end\r\ncall \"%~dp0run.bat\" nogui\r\n"
+        "start.sh": '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\njava Install.java || exit 1\njava Backup.java\nsh run.sh nogui\n',
+        "start.bat": "@echo off\r\ncd /d \"%~dp0\"\r\njava Install.java || goto :end\r\njava Backup.java\r\ncall \"%~dp0run.bat\" nogui\r\n"
                      ":end\r\npause\r\n",
     }
     for name, content in text.items():

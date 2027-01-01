@@ -26,6 +26,8 @@ Needs a Java 21 JDK, 8 GB of free memory and an internet connection for the firs
 4. Run `start.bat` (Windows) or `sh start.sh` (Linux). The first run downloads the mods and installs NeoForge.
 5. The whitelist is on: type `whitelist add <name>` in the console. Open TCP port 25565 (and UDP 24454 for voice
    chat) to players outside your network.
+6. Every start first copies the world into `backups` (the 5 newest copies and the last one of each of the last 7 days
+   are kept). To go back: stop the server, rename the `world` folder, unzip a copy next to it, start again.
 
 ## Building
 
