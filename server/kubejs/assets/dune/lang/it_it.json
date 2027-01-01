@@ -1,4 +1,12 @@
 {
+  "dune.grave.here": "Le tue cose ti aspettano in una tomba a %s %s %s.",
+  "dune.grave.far": "La tua tomba è su un altro mondo, a %s %s %s.",
+  "dune.grave.walk": "La tua tomba è a %s %s %s, a %s blocchi. Cliccala per riprendere tutto.",
+  "dune.grave.other": "È la tomba di %s. Solo la sua squadra può aprirla.",
+  "dune.grave.full": "La tua borsa è piena: il resto rimane nella tomba.",
+  "dune.grave.back": "Hai ripreso tutto.",
+  "dune.grave.carried": "Porti le cose di %s. Restituiscile.",
+  "dune.grave.friend": "%s ha svuotato la tua tomba e porta le tue cose.",
   "dune.oath.kit": "La tua Casa ti manda il suo equipaggiamento.",
   "dune.oath.kit_owed": "La tua borsa è piena: il resto dell'equipaggiamento arriverà appena c'è posto.",
   "dune.difficulty.now": "Difficoltà: %1$s. Giorni tra due tributi: %2$s.",

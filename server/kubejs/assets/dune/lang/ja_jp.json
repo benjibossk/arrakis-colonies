@@ -1,4 +1,12 @@
 {
+  "dune.grave.here": "持ち物は墓に残っています：%s %s %s",
+  "dune.grave.far": "墓は別の世界にあります：%s %s %s",
+  "dune.grave.walk": "墓の場所：%s %s %s、距離 %s ブロック。クリックするとすべて取り戻せます。",
+  "dune.grave.other": "これは %s の墓です。同じチームだけが開けられます。",
+  "dune.grave.full": "持ち物がいっぱいです。残りは墓の中にあります。",
+  "dune.grave.back": "すべて取り戻しました。",
+  "dune.grave.carried": "%s の持ち物を預かっています。返してください。",
+  "dune.grave.friend": "%s があなたの墓を開け、持ち物を運んでいます。",
   "dune.oath.kit": "あなたの家から装備が届いた。",
   "dune.oath.kit_owed": "持ち物がいっぱいです。残りの装備は空きができ次第届きます。",
   "dune.difficulty.now": "難易度：%1$s。貢納の間隔：%2$s日。",

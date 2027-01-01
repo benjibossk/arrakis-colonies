@@ -1,4 +1,12 @@
 {
+  "dune.grave.here": "Twoje rzeczy czekają w grobie: %s %s %s.",
+  "dune.grave.far": "Twój grób jest na innym świecie: %s %s %s.",
+  "dune.grave.walk": "Twój grób: %s %s %s, odległość w blokach: %s. Kliknij go, aby odzyskać wszystko.",
+  "dune.grave.other": "To grób gracza %s. Może go otworzyć tylko jego drużyna.",
+  "dune.grave.full": "Twoja torba jest pełna: reszta zostaje w grobie.",
+  "dune.grave.back": "Odzyskano wszystko.",
+  "dune.grave.carried": "Niesiesz rzeczy gracza %s. Oddaj je.",
+  "dune.grave.friend": "%s opróżnia twój grób i niesie twoje rzeczy.",
   "dune.oath.kit": "Twój Ród przysyła ci swój ekwipunek.",
   "dune.oath.kit_owed": "Twoja torba jest pełna: reszta ekwipunku dotrze, gdy zwolni się miejsce.",
   "dune.difficulty.now": "Trudność: %1$s. Dni między daninami: %2$s.",

@@ -1,4 +1,12 @@
 {
+  "dune.grave.here": "你的物品在坟墓中等你：%s %s %s。",
+  "dune.grave.far": "你的坟墓在另一个世界：%s %s %s。",
+  "dune.grave.walk": "你的坟墓在 %s %s %s，距离 %s 格。点击即可取回全部物品。",
+  "dune.grave.other": "这是 %s 的坟墓，只有同队的人能打开。",
+  "dune.grave.full": "背包已满，其余物品留在坟墓中。",
+  "dune.grave.back": "你已取回全部物品。",
+  "dune.grave.carried": "你带着 %s 的物品，请归还。",
+  "dune.grave.friend": "%s 清空了你的坟墓，带着你的物品。",
   "dune.oath.kit": "你的家族为你送来了装备。",
   "dune.oath.kit_owed": "你的背包已满：其余装备会在有空位时送来。",
   "dune.difficulty.now": "难度：%1$s。贡赋间隔：%2$s 天。",

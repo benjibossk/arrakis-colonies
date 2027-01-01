@@ -28,6 +28,9 @@ At worm sign the crew of a patrol harvester calls for a carryall: the worm is th
 - **Prize**: kill the captain first and the machine is yours to bring in: 120 solari and all the spice.
 - Press U twice to let go in flight. The harvester breaks up, and a House whose crew was inside remembers it. Anything else you stowed in the machine is handed back at the port.
 
+## Your grave
+When you die, everything you carry and wear goes into a grave where you fell, and the chat gives you its place. Click it to take it all back. A player of your team can empty it for you; nobody else can. It waits as long as you need.
+
 ## The water of the dead
 A fighter you kill leaves a body. Carry it to the death-still of a sietch, beside the water seller, and use the body on the still. The water goes to the tribe: the first six bodies of a day raise your standing with the Fremen, and every third one earns you a literjon. Harkonnen and Corrino are turned away.
 

@@ -1,4 +1,12 @@
 {
+  "dune.grave.here": "소지품이 무덤에 있습니다: %s %s %s",
+  "dune.grave.far": "무덤이 다른 세계에 있습니다: %s %s %s",
+  "dune.grave.walk": "무덤 위치: %s %s %s, 거리 %s블록. 클릭하면 모두 되찾습니다.",
+  "dune.grave.other": "%s의 무덤입니다. 같은 팀만 열 수 있습니다.",
+  "dune.grave.full": "가방이 가득 찼습니다. 나머지는 무덤에 남습니다.",
+  "dune.grave.back": "모두 되찾았습니다.",
+  "dune.grave.carried": "%s의 소지품을 들고 있습니다. 돌려주세요.",
+  "dune.grave.friend": "%s 님이 무덤을 비우고 소지품을 들고 있습니다.",
   "dune.oath.kit": "가문에서 장비를 보냈습니다.",
   "dune.oath.kit_owed": "가방이 가득 찼습니다. 나머지 장비는 자리가 나는 대로 도착합니다.",
   "dune.difficulty.now": "난이도: %1$s. 공물 간격: %2$s일.",

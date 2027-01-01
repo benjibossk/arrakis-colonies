@@ -12,6 +12,9 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
@@ -187,11 +190,37 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
                        float partial, float age, float yaw, float pitch) {
         // a jubba covers the scarf and the drape of the stillsuit (tools/drape_fremen.py)
         boolean nu = e instanceof net.minecraft.world.entity.player.Player j && Manteau.look(j) != 0;
+        if (getParentModel() instanceof PlayerModel<?> m && !e.isInvisible()) doublure(m, pose, buf, light, e);
         for (var slot : SLOTS) {
             var p = portee(e, slot);
             if (p != null) (nu ? mince ? p.minceNu : p.largeNu : mince ? p.mince : p.large).dessiner(getParentModel(), pose, buf, light, e, swing, amount, age,
                 e.getItemBySlot(slot).hasFoil());
         }
+    }
+
+    private static final ResourceLocation BLANC = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
+    private static final int TISSU = 0xFF1E1B19;
+
+    /** A dark lining over the skin, or its colours show between the plates (neck, hips, hands). */
+    private static void doublure(PlayerModel<?> m, PoseStack pose, MultiBufferSource buf, int light, LivingEntity e) {
+        var tete = portee(e, EquipmentSlot.HEAD);
+        if (tete != null && tete.fermee) doubler(m.head, pose, buf, light);
+        if (portee(e, EquipmentSlot.CHEST) != null) {
+            doubler(m.body, pose, buf, light);
+            doubler(m.leftArm, pose, buf, light);
+            doubler(m.rightArm, pose, buf, light);
+        }
+        if (portee(e, EquipmentSlot.LEGS) != null) {
+            doubler(m.leftLeg, pose, buf, light);
+            doubler(m.rightLeg, pose, buf, light);
+        }
+    }
+
+    private static void doubler(ModelPart os, PoseStack pose, MultiBufferSource buf, int light) {
+        float x = os.xScale, y = os.yScale, z = os.zScale;
+        os.xScale = x * 1.02F; os.yScale = y * 1.005F; os.zScale = z * 1.03F;
+        os.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(BLANC)), light, OverlayTexture.NO_OVERLAY, TISSU);
+        os.xScale = x; os.yScale = y; os.zScale = z;
     }
 
     private static java.lang.reflect.Field cape;
