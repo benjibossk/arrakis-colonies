@@ -8358,6 +8358,7 @@
   "dune.sge.no.home": "Trop près d'une colonie, d'une base ou d'un lieu d'arrivée. Éloignez-vous d'au moins %s blocs.",
   "dune.sge.no.war": "Trop près d'un combat ou d'un fort.",
   "dune.sge.no.place": "Trop près d'un lieu habité.",
+  "dune.sge.no.road": "Une route entre deux villages passe ici, ou y passera bientôt.",
   "dune.sge.no.built": "Le sol doit être nu : sol naturel, rien de bâti, pas de haute plante.",
   "dune.sge.no.steep": "Le terrain est trop pentu. Pas plus de %s blocs entre le point le plus bas et le plus haut. Cherchez une plaine de sel.",
   "dune.sge.flat": "Terrain plat : x %1$s z %2$s, à %3$s blocs d’ici.",
