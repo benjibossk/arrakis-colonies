@@ -6,6 +6,8 @@
  "ship.dune_ships.transport": "Ornithoptère de transport",
  "ship.dune_ships.scout": "Ornithoptère éclaireur",
  "ship.dune_ships.assault": "Ornithoptère d’assaut",
+ "ship.dune_ships.assault_atreides": "Ornithoptère d’assaut Atréides",
+ "ship.dune_ships.assault_harkonnen": "Ornithoptère d’assaut Harkonnen",
  "ship.dune_ships.carryall": "Porteur",
  "ship.dune_ships.harvester": "Moissonneuse d’épice",
  "ship.dune_ships.crawler": "Chenille des sables",

@@ -6,6 +6,8 @@
  "ship.dune_ships.transport": "Transport-Ornithopter",
  "ship.dune_ships.scout": "Aufklärungs-Ornithopter",
  "ship.dune_ships.assault": "Kampf-Ornithopter",
+ "ship.dune_ships.assault_atreides": "Kampf-Ornithopter der Atreides",
+ "ship.dune_ships.assault_harkonnen": "Kampf-Ornithopter der Harkonnen",
  "ship.dune_ships.carryall": "Carryall",
  "ship.dune_ships.harvester": "Spice-Erntemaschine",
  "ship.dune_ships.crawler": "Sandkriecher",

@@ -1,0 +1,13 @@
+{
+  "structure": "dune:block_thopter_assault_atreides",
+  "helm": [24, 4, 6],
+  "pilot_seat": [24, 4, 7],
+  "speed": 15.0,
+  "acceleration": 4.0,
+  "climb": 6.0,
+  "descend": 6.0,
+  "turn": 40.0,
+  "tank": 36000,
+  "burn": 1.0,
+  "house": "atreides"
+}

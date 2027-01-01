@@ -1,12 +1,13 @@
 {
   "structure": "dune:block_thopter_transport",
-  "helm": [19, 3, 4],
-  "pilot_seat": [19, 3, 5],
+  "helm": [28, 4, 5],
+  "pilot_seat": [28, 4, 6],
   "speed": 12.0,
   "acceleration": 3.0,
   "climb": 5.0,
   "descend": 5.0,
   "turn": 30.0,
   "tank": 48000,
-  "burn": 1.0
+  "burn": 1.0,
+  "previous": [{"structure": "dune:block_thopter_transport_v1", "helm": [19, 3, 4]}]
 }

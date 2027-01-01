@@ -6,6 +6,8 @@
  "ship.dune_ships.transport": "輸送オーニソプター",
  "ship.dune_ships.scout": "偵察オーニソプター",
  "ship.dune_ships.assault": "強襲オーニソプター",
+ "ship.dune_ships.assault_atreides": "アトレイデス家の強襲オーニソプター",
+ "ship.dune_ships.assault_harkonnen": "ハルコンネン家の強襲オーニソプター",
  "ship.dune_ships.carryall": "キャリーオール",
  "ship.dune_ships.harvester": "スパイス・ハーベスター",
  "ship.dune_ships.crawler": "サンドクローラー",

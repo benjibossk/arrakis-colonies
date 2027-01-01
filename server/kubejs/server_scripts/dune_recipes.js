@@ -90,6 +90,8 @@ ServerEvents.recipes(e => {
     houseKit('frigate_smugglers', 'contrebande', 'dune:schematic_guild', ['HFH', 'OPO', 'QIQ'])
     houseKit('fremen_transport', 'fremen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
     houseKit('harkonnen_transport', 'harkonnen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
+    houseKit('assault_atreides', 'atreides', 'dune:schematic_ornithopter', ['PFP', 'HOE', 'BIB'])
+    houseKit('assault_harkonnen', 'harkonnen', 'dune:schematic_ornithopter', ['PFP', 'HOE', 'BIB'])
     houseKit('irulan_ship', 'corrino', 'dune:schematic_guild', ['PFP', 'OHO', 'QIQ'])
     houseKit('sisterhood_ship', 'bene_gesserit', 'dune:schematic_guild', ['PFP', 'OHO', 'QIQ'])
   }

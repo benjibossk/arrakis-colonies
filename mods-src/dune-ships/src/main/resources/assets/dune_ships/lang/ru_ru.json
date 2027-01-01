@@ -6,6 +6,8 @@
  "ship.dune_ships.transport": "Транспортный орнитоптер",
  "ship.dune_ships.scout": "Разведывательный орнитоптер",
  "ship.dune_ships.assault": "Штурмовой орнитоптер",
+ "ship.dune_ships.assault_atreides": "Штурмовой орнитоптер Атрейдесов",
+ "ship.dune_ships.assault_harkonnen": "Штурмовой орнитоптер Харконненов",
  "ship.dune_ships.carryall": "Транспортник",
  "ship.dune_ships.harvester": "Комбайн для сбора пряности",
  "ship.dune_ships.crawler": "Песчаный вездеход",

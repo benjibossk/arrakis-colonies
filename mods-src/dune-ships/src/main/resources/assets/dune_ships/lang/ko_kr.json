@@ -6,6 +6,8 @@
  "ship.dune_ships.transport": "수송 오니솝터",
  "ship.dune_ships.scout": "정찰 오니솝터",
  "ship.dune_ships.assault": "강습 오니솝터",
+ "ship.dune_ships.assault_atreides": "아트레이데스 강습 오니솝터",
+ "ship.dune_ships.assault_harkonnen": "하코넨 강습 오니솝터",
  "ship.dune_ships.carryall": "캐리올",
  "ship.dune_ships.harvester": "스파이스 수확기",
  "ship.dune_ships.crawler": "샌드 크롤러",

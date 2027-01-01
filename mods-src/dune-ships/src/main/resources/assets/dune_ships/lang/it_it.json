@@ -6,6 +6,8 @@
  "ship.dune_ships.transport": "Ornitottero da trasporto",
  "ship.dune_ships.scout": "Ornitottero da ricognizione",
  "ship.dune_ships.assault": "Ornitottero d’assalto",
+ "ship.dune_ships.assault_atreides": "Ornitottero d’assalto Atreides",
+ "ship.dune_ships.assault_harkonnen": "Ornitottero d’assalto Harkonnen",
  "ship.dune_ships.carryall": "Carryall",
  "ship.dune_ships.harvester": "Raccoglitrice di spezia",
  "ship.dune_ships.crawler": "Cingolato delle sabbie",

@@ -6,6 +6,8 @@
  "ship.dune_ships.transport": "Ornitóptero de transporte",
  "ship.dune_ships.scout": "Ornitóptero explorador",
  "ship.dune_ships.assault": "Ornitóptero de asalto",
+ "ship.dune_ships.assault_atreides": "Ornitóptero de asalto Atreides",
+ "ship.dune_ships.assault_harkonnen": "Ornitóptero de asalto Harkonnen",
  "ship.dune_ships.carryall": "Carryall",
  "ship.dune_ships.harvester": "Cosechadora de especia",
  "ship.dune_ships.crawler": "Oruga de arena",

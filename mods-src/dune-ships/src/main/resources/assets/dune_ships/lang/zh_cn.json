@@ -6,6 +6,8 @@
  "ship.dune_ships.transport": "运输扑翼机",
  "ship.dune_ships.scout": "侦察扑翼机",
  "ship.dune_ships.assault": "突击扑翼机",
+ "ship.dune_ships.assault_atreides": "阿崔迪突击扑翼机",
+ "ship.dune_ships.assault_harkonnen": "哈克南突击扑翼机",
  "ship.dune_ships.carryall": "运载机",
  "ship.dune_ships.harvester": "香料收割机",
  "ship.dune_ships.crawler": "沙地履带车",
