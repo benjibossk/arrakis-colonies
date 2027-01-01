@@ -387,13 +387,87 @@ class City:
         s.put(x0 + 1, 4, z0 + 1, M + 'lantern[hanging=true,waterlogged=false]')
 
     def pad(s, r, k):
-        x0, z0, w, d = r; cx, cz = x0 + w / 2 - .5, z0 + d / 2 - .5
+        """A landing circle with lights flush in the ground, an open hangar along its north side, crates, two masts; a scout ornithopter stands on the first one."""
+        x0, z0, w, d = r; cx, cz = x0 + w / 2 - .5, z0 + 30
         for x, z in cells(r):
-            q = ((x - cx) ** 2 + (z - cz) ** 2) ** .5; e = min(x - x0, x0 + w - 1 - x, z - z0, z0 + d - 1 - z)
-            st = 'polished_deepslate' if e == 0 else 'yellow_concrete' if 19.5 <= q < 20.5 else 'polished_andesite' if q < 19.5 and (abs(x - cx) < 1 or abs(z - cz) < 1) or 9.5 <= q < 10.5 else 'stone' if noise(x // 2, z // 2, k) < .5 else 'andesite'
+            q = ((x - cx) ** 2 + (z - cz) ** 2) ** .5; e = min(x - x0, x0 + w - 1 - x, z - z0, z0 + d - 1 - z); line = abs(x - cx) < 1 or abs(z - cz) < 1
+            st = 'polished_deepslate' if e == 0 else 'ochre_froglight[axis=y]' if 15.5 <= q < 16.5 and (line or abs(abs(x - cx) - abs(z - cz)) < 1) else 'yellow_concrete' if 15.5 <= q < 16.5 \
+                else 'polished_andesite' if q < 15.5 and line or 7.5 <= q < 8.5 or z < z0 + 14 and (x - x0) % 6 == 5 else 'stone' if noise(x // 2, z // 2, k) < .5 else 'andesite'
             s.put(x, 1, z, M + st); s.surface[x, z] = 'paved'
         for i in (0, w - 1):
             for j in (0, d - 1): s.put(x0 + i, 2, z0 + j, M + 'polished_deepslate'); s.put(x0 + i, 3, z0 + j, M + 'lantern[hanging=false,waterlogged=false]')
+        s.hangar(x0 + 5, z0 + 1, 38, k)
+        for i, f in ((3, 'east'), (w - 4, 'west')):                                                       # masts with a wind sleeve, clear of the circle
+            x, z = x0 + i, z0 + d - 4; s.put(x, 2, z, M + 'chiseled_stone_bricks')
+            for y in range(3, 13): s.put(x, y, z, M + 'stripped_spruce_log[axis=y]')
+            s.put(x, 13, z, M + 'lantern[hanging=false,waterlogged=false]'); j = K.DIR[f][0]
+            for n in range(1, 5): s.put(x + j * n, 12, z, M + ('orange' if n % 2 else 'white') + '_wool')
+        for i, (u, v) in enumerate(((3, 17), (6, 16), (w - 7, 17), (w - 4, 21), (3, 22))):
+            for (x, y, z), st in crates(i + k).items():
+                if st: s.put(x0 + u + x, y, z0 + v + z, *(st if isinstance(st, tuple) else (st,)))
+        if k == 0:
+            for (x, y, z), st in craft('block_thopter_scout').items(): s.put(x0 + 8 + x, y + FEET, z0 + 19 + z, st)
+
+    def hangar(s, x0, z0, w, k, d=12):
+        """Three bays open to the south under one long copper vault."""
+        rise = [7, 9, 10, 10, 11, 11, 11, 11, 10, 10, 9, 7]; bay = lambda u: u in (0, w - 1) or u % 12 == 0 and u < w - 4
+        def stone(x, y, z): return M + ('cracked_stone_bricks' if (q := noise(x, y, z)) < .09 else 'andesite' if q < .17 else 'tuff_bricks' if q < .3 else 'stone_bricks')
+        for u in range(w):
+            for v in range(d):
+                x, z = x0 + u, z0 + v; top = rise[v]; low = min(rise[max(v - 1, 0)], rise[min(v + 1, d - 1)], top)
+                for y in range(min(low + 1, top), top + 1): s.put(x, y, z, M + ('waxed_oxidized_cut_copper' if noise(x // 3, z // 2, 7) < .35 else 'waxed_weathered_cut_copper'))
+                if v == 0 or u in (0, w - 1):
+                    for y in range(FEET, min(low + 1, top)): s.put(x, y, z, M + 'glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]' if v == 0 and y == 5 and u % 4 == 2 and not bay(u) else stone(x, y, z))
+                elif v == d - 1 and bay(u):
+                    for y in range(FEET, top): s.put(x, y, z, M + 'stripped_dark_oak_log[axis=y]')
+                elif bay(u): s.put(x, min(low, top - 1), z, M + 'stripped_dark_oak_log[axis=z]')
+        for u in range(6, w - 2, 12):
+            for v in (3, 8): s.put(x0 + u, rise[v] - 1, z0 + v, M + 'chain[axis=y,waterlogged=false]'); s.put(x0 + u, rise[v] - 2, z0 + v, M + 'lantern[hanging=true,waterlogged=false]')
+        bench = ('smithing_table', 'crafting_table', 'barrel[facing=up,open=false]', 'iron_block', 'anvil[facing=east]', 'barrel[facing=south,open=false]')
+        for u in range(2, w - 2):
+            if u % 12 in (0, 1, 11): continue
+            q = noise(u, k, 'bench')
+            if q < .62: s.put(x0 + u, FEET, z0 + 1, M + bench[int(q * 1000) % 6])
+            if q < .3 and int(q * 1000) % 6 in (2, 3, 5): s.put(x0 + u, FEET + 1, z0 + 1, BARREL)
+        for i, u in enumerate((3, 15, 27)):
+            for (x, y, z), st in crates(i + k + 1).items():
+                if st: s.put(x0 + u + x + 5, y, z0 + 4 + z, *(st if isinstance(st, tuple) else (st,)))
+
+    def crown(s, r, floor, roofed):
+        """Takes the narrow gable off a guard tower and gives it a head wider than its shaft: two courses of corbels, a parapet with merlons, then a
+        broad hipped roof over a guard room (the corners of the wall) or a fire under the sky (the other towers). The ladder comes up inside."""
+        for p in [p for p in s.b if p[1] > floor and p[0] in range(r[0], r[0] + r[2]) and p[2] in range(r[1], r[1] + r[3])]: del s.b[p]; s.te.pop(p, None)
+        lx, lz = next((x, z) for x, z in cells(r) if 'ladder' in s.b.get((x, floor, z), '')); body = [(x, z) for x, z in cells(r) if name(s.b.get((x, floor - 3, z), M + 'air')) != M + 'air' and 'banner' not in s.b[x, floor - 3, z]]
+        cx, cz = ((min(q) + max(q)) // 2 for q in zip(*body)); own = {q for q in cells(r)}
+        def lay(i, y, k, st, te=None):
+            p = cx + i, y, cz + k
+            if p in s.b and (p[0], p[2]) not in own: s.faults.append(('the head of a tower runs into something', r, p, s.b[p])); return
+            s.put(*p, st, te)
+        def ring(n): return [(i, k) for i in range(-n, n + 1) for k in range(-n, n + 1) if max(abs(i), abs(k)) == n]
+        def slope(n, i, k, kind, half):
+            f = 'south' if k == -n else 'north' if k == n else 'east' if i == -n else 'west'
+            shape = 'straight' if abs(i) != abs(k) else 'outer_left' if (i < 0) == (k < 0) else 'outer_right'
+            return f'{M}{kind}_stairs[facing={f},half={half},shape={shape},waterlogged=false]'
+        def stone(i, y, k): return M + ('cracked_stone_bricks' if (q := noise(i, y, k, r)) < .09 else 'andesite' if q < .16 else 'tuff_bricks' if q < .26 else 'stone_bricks')
+        for i, k in ring(4): lay(i, floor - 1, k, slope(4, i, k, 'stone_brick', 'top')); lay(i, floor, k, stone(i, floor, k))
+        for i, k in ring(5):
+            lay(i, floor, k, slope(5, i, k, 'stone_brick', 'top')); lay(i, floor + 1, k, M + 'polished_deepslate'); u = abs(i) if abs(k) == 5 else abs(k)
+            if u not in (2, 3): lay(i, floor + 2, k, stone(i, floor + 2, k)); lay(i, floor + 3, k, M + 'deepslate_tile_slab[type=bottom,waterlogged=false]')
+        y = floor + 1
+        if roofed:
+            for i, k in ring(3):
+                gap = min(abs(i), abs(k)) == 0
+                for h in range(5):
+                    if not (gap and h < 3): lay(i, y + h, k, M + 'chiseled_stone_bricks' if h == 3 and gap else M + 'iron_bars[' + ('east=true,north=false,south=false,waterlogged=false,west=true' if abs(k) == 3 else 'east=false,north=true,south=true,waterlogged=false,west=false') + ']' if h == 2 and min(abs(i), abs(k)) == 2 and abs(i) != abs(k) else stone(i, y + h, k))
+            for n in range(5, 0, -1):
+                for i, k in ring(n): lay(i, y + 9 - n, k, slope(n, i, k, 'deepslate_tile', 'bottom'))
+                for i, k in ring(n - 1) if n > 1 else [(0, 0)]: lay(i, y + 9 - n, k, M + 'deepslate_tiles')
+            lay(0, y + 9, 0, M + 'deepslate_tile_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]'); lay(0, y + 10, 0, M + 'lightning_rod[facing=up,powered=false,waterlogged=false]')
+            lay(-1, y, -1, BARREL); lay(0, y + 3, 0, M + 'lantern[hanging=true,waterlogged=false]')
+            for i in range(-2, 3): lay(i, y + 4, 0, M + 'stripped_dark_oak_log[axis=x]')
+        else:
+            lay(0, y, 0, M + 'chiseled_stone_bricks'); lay(0, y + 1, 0, M + 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]')
+            for i, k in ((-4, -4), (4, 4), (-4, 4), (4, -4)): lay(i, y, k, stone(i, y, k)); lay(i, y + 1, k, M + 'lantern[hanging=false,waterlogged=false]')
 
     def parade(s, r):
         x0, z0, w, d = r
@@ -421,6 +495,15 @@ class City:
             if s.b[x, 1, z].endswith('7]'): s.put(x, 2, z, M + (f'wheat[age={4 + int(noise(x, z) * 4)}]' if k % 2 == 0 else f'potatoes[age={4 + int(noise(x, z) * 4)}]'))
 
 
+@functools.lru_cache(None)
+def craft(path):
+    """A ship of ours as blocks, its lowest block at height 0."""
+    with gzip.open(os.path.join(HERE, '..', 'server', 'kubejs', 'data', 'dune', 'structure', path + '.nbt')) as f: n = nbtrw.load(f.read())
+    pal = [G.state(e) for e in n['palette'][1][1]]; b = {tuple(q['pos'][1][1]): pal[q['state'][1]] for q in n['blocks'][1][1]}
+    b = {p: st for p, st in b.items() if not st.split('[')[0].endswith((':air', 'jigsaw', 'structure_void'))}; low = min(y for _, y, _ in b)
+    return {(x, y - low, z): st for (x, y, z), st in b.items()}
+
+
 def keep():
     with gzip.open(os.path.join(HERE, '..', 'server', 'kubejs', 'data', 'dune', 'structure', 'caladan_keep.nbt')) as f: n = nbtrw.load(f.read())
     pal = [G.state(e) for e in n['palette'][1][1]]
@@ -441,6 +524,8 @@ def build():
     for path, *r in GATES: c.stand(path, tuple(r), plan(path), 2 if r[2] == 19 else 3 if r[0] < N / 2 else 1)
     for path, *r in HUTS + HOMES + TOWERS: c.stand(path, tuple(r), plan(path))
     for r in WATCH: b, te, size, door = plan('military/guardtower3'); c.stand('watch', r, (*empty(b, te), size, door))
+    for _, *r in TOWERS: c.crown(tuple(r), 23, True)
+    for r in WATCH: c.crown(r, 17, False)
     c.looks = looks(ROWS)
     for r in ROWS:
         k, paint = c.looks[r]; to = FRONTS.get(r); w, d = (r[3], r[2]) if to else r[2:]; b, te, size, door = house(w, d, k)
@@ -689,7 +774,7 @@ def views(c, out, only=()):
                 and not all(q in thick for q in ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y, z + 1), (x, y, z - 1)))}
     os.makedirs(out, exist_ok=True)
     shots = {'top': (None, ('orbit', 0, 89.9), (2000, 2000)), 'south': (None, ('orbit', 0, 35), (2400, 1400)), 'south_east': (None, ('orbit', 320, 35), (2400, 1400)), 'north_west': (None, ('orbit', 140, 35), (2400, 1400)),
-             'keep': ((40, 2, 84, 84), ('orbit', 325, 30), (1900, 1300)), 'market': ((34, 102, 100, 40), ('orbit', 330, 38), (1900, 1200)), 'gate': ((0, 190, 224, 34), ('orbit', 20, 28), (2400, 1100)), 'foot': ((3, 164, 60, 60), ('orbit', 215, 40), (1900, 1200)), 'rows': ((90, 138, 80, 70), ('orbit', 205, 35), (1900, 1200)), 'street': ((40, 0, 100, 224), ('eye', 88.5, 4, 205, 0, 0, 80), (1600, 1000)), 'castle': ((40, 0, 100, 224), ('eye', 88.5, 4, 136, 0, -12, 75), (1600, 1000))}
+             'keep': ((40, 2, 84, 84), ('orbit', 325, 30), (1900, 1300)), 'market': ((34, 102, 100, 40), ('orbit', 330, 38), (1900, 1200)), 'pads': ((156, 0, 68, 116), ('orbit', 20, 38), (1900, 1300)), 'gate': ((0, 190, 224, 34), ('orbit', 20, 28), (2400, 1100)), 'foot': ((3, 164, 60, 60), ('orbit', 215, 40), (1900, 1200)), 'rows': ((90, 138, 80, 70), ('orbit', 205, 35), (1900, 1200)), 'street': ((40, 0, 100, 224), ('eye', 88.5, 4, 205, 0, 0, 80), (1600, 1000)), 'castle': ((40, 0, 100, 224), ('eye', 88.5, 4, 136, 0, -12, 75), (1600, 1000))}
     for k, (r, spec, size) in shots.items():
         if only and k not in only: continue
         R.draw(shown(r), spec, size=size).save(f'{out}/{k}.png'); print('drawn', k, flush=True)
