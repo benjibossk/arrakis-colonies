@@ -119,7 +119,7 @@ function boot(change) {
         } }) }
   }
   const none = { NONE: 'none' }, mc = {
-    'com.minecolonies.api.colony.IColonyManager': { getInstance: () => ({ getColonyByWorld: id => w.cols[id] || null, getColonies: () => ({ forEach: f => (w.centres || []).forEach(q => f({ getCenter: () => ({ getX: () => q[0], getZ: () => q[1] }) })) }), isFarEnoughFromColonies: (l, at) => { w.far.push((at.x >> 4) + ',' + (at.z >> 4)); return !w.close }, getColonyByPosFromWorld: () => Object.values(w.cols)[0] || null }) },
+    'com.minecolonies.api.colony.IColonyManager': { getInstance: () => ({ getColonyByWorld: id => w.cols[id] || null, getColonies: () => ({ forEach: f => (w.centres || []).concat(Object.values(w.cols).filter(c => c.centre && c.centre.x !== undefined).map(c => [c.centre.x, c.centre.z])).forEach(q => f({ getCenter: () => ({ getX: () => q[0], getZ: () => q[1] }) })) }), isFarEnoughFromColonies: (l, at) => { w.far.push((at.x >> 4) + ',' + (at.z >> 4)); return !w.close }, getColonyByPosFromWorld: () => Object.values(w.cols)[0] || null }) },
     'com.minecolonies.api.colony.savedata.IServerColonySaveData': { getOrComputeSaveData: () => ({ createColony: (l, name, at) => { const id = 5 + Object.keys(w.cols).length; w.founded = (w.founded || 0) + 1; return (w.cols[id] = colony(id, name, at)) } }) },
     'com.ldtteam.structurize.storage.StructurePacks': { 'getBlueprint(java.lang.String,java.lang.String,boolean,net.minecraft.core.HolderLookup$Provider)': (pack, f) => (w.plans = (w.plans || 0) + 1, w.noPlan ? null : { getBlockState: () => f, getPrimaryBlockOffset: () => 0 }) },
     'com.ldtteam.structurize.api.RotationMirror': none, 'com.minecolonies.api.colony.permissions.Action': { BREAK_HUTS: 'BREAK_HUTS' }, 'com.minecolonies.core.util.ChunkDataHelper': { claimColonyChunks() {} },
@@ -850,12 +850,12 @@ function plantSize(name) {
   return [raw.readInt32BE(at), raw.readInt32BE(at + 8)]
 }
 test('the plots of every town: no hut on another, on a street, on a lamp or out of bounds', b => {
-  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime', corrino: 'corrino_kaitain', bene_gesserit: 'bene_gesserit_wallach', salusa: 'corrino_kaitain', fremen: 'fremen_sietch' }, owners = {}
+  const t = town(b), packs = { atreides: 'atreides_caladan', harkonnen: 'harkonnen_giedi_prime', corrino: 'corrino_kaitain', bene_gesserit: 'bene_gesserit_wallach', salusa: 'corrino_kaitain', fremen: 'fremen_sietch', smugglers: 'smugglers_canyon' }, owners = {}
   assert.deepEqual(Object.keys(t.VIL_TOWNS), Object.keys(packs))
   Object.keys(packs).forEach(h => {
     const law = t.VIL_TOWNS[h], boxes = law.huts.map(e => { const q = planSize(packs[h], e[1]); assert(e[4] < q[0] && e[5] < q[1]); return [e[2], e[3], e[2] + q[0] - 1, e[3] + q[1] - 1, e[0]] })
     const hit = (p, q) => p[0] <= q[2] && q[0] <= p[2] && p[1] <= q[3] && q[1] <= p[3], lamps = law.lamps.map(l => [l[0], l[1], l[0], l[1], 'lamp']), stacks = (law.stacks || []).map(k => [k[0], k[1], k[0] + 2, k[1] + 2, 'stack'])
-    const all = boxes.concat(lamps, stacks, law.pond ? [law.pond] : [], law.slabs || [], law.cloister ? [[law.cloister[0] - 9, law.cloister[1] - 9, law.cloister[0] + 9, law.cloister[1] + 9, 'cloister']] : [], law.ring ? [[law.ring[0] - 8, law.ring[1] - 8, law.ring[0] + 8, law.ring[1] + 8, 'ring']] : [], (law.plants || []).map(q => { const d = plantSize(q[0]); return [q[1], q[2], q[1] + d[0] - 1, q[2] + d[1] - 1, q[0]] }))
+    const all = boxes.concat(lamps, stacks, law.pond ? [law.pond] : [], law.pad ? [law.pad] : [], law.slabs || [], law.cloister ? [[law.cloister[0] - 9, law.cloister[1] - 9, law.cloister[0] + 9, law.cloister[1] + 9, 'cloister']] : [], law.ring ? [[law.ring[0] - 8, law.ring[1] - 8, law.ring[0] + 8, law.ring[1] + 8, 'ring']] : [], (law.plants || []).map(q => { const d = plantSize(q[0]); return [q[1], q[2], q[1] + d[0] - 1, q[2] + d[1] - 1, q[0]] }))
     all.forEach((p, i) => {
       assert(p[0] >= t.TOWN.x[0] && p[2] <= t.TOWN.x[1] && p[1] >= t.TOWN.z[0] && p[3] <= t.TOWN.z[1], h + ': out of bounds: ' + p)
       all.slice(i + 1).forEach(q => assert(!hit(p, q), h + ': ' + p + ' on ' + q)); law.streets.forEach(q => assert(!hit(p, q), h + ': ' + p + ' on the street ' + q))
@@ -879,6 +879,24 @@ test('the works of Giedi Prime: born by itself, its own ground, its own overseer
   p.level = t.world(SEA); t.tick(1400); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.atreides').length, 1, 'the second town is never spoken of')
   p.level = t.world(SOOT); Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); const tools = n => col.huts.find(h => h.getSchematicName() == n).box
   assert.strictEqual(col.ppl.length, 14); assert.strictEqual(tools('miner')['minecraft:stone_pickaxe'], 2); assert.strictEqual(tools('smeltery')['minecraft:raw_iron'], 16); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_giedi_overseer')).length, 1)
+})
+test('the port of the smugglers: the second town of Arrakis, far from the first, a ship on its pad', b => {
+  const t = boot(b), p = t.player('Ann', { level: t.world(OPS), x: 32, z: 13, house: 'smugglers', blockPosition: () => 0 }), law = t.VIL_TOWNS.smugglers; t.w.noise = () => 64; t.open(); t.tick(1200)
+  const find = h => t.list().find(o => o.k == t.VIL_TOWNS[h].k), v = find('smugglers'), other = find('fremen'), col = Object.values(t.w.cols).find(c => c.perm.ranks[law.owner]); assert(col && v && other, 'one town only on Arrakis'); assert.strictEqual(t.w.founded, 2)
+  const at = JSON.parse(t.s.persistentData.getString('vil_towns')); assert(Math.hypot(at.smugglers.x - at.fremen.x, at.smugglers.z - at.fremen.z) >= 200, 'two towns in one place: ' + JSON.stringify(at))
+  assert.strictEqual(col.huts.length, 12); assert.strictEqual(col.dressed, 'smugglers'); assert.deepEqual(col.perm.ranks, { [law.owner]: 'owner' }); assert.strictEqual(v.dim, OPS); assert.strictEqual(t.vilHouse(v), 'smugglers'); assert.strictEqual(t.vilSize(v), 2)
+  const cmds = t.townGround(law, { x: 0, y: 64, z: 0 }), nth = re => cmds.findIndex(c => re.test(c)); assert(!cmds.some(c => /undefined|NaN|water|grass|dirt|_toile/.test(c)), 'open water, a lawn or a colour in a port of smugglers')
+  // the ship: inside its pad, on its feet, after the ground was cleared
+  const q = plantSize('../' + law.ship[0]), pad = law.pad; assert(law.ship[1] >= pad[0] && law.ship[2] >= pad[1] && law.ship[1] + q[0] - 1 <= pad[2] && law.ship[2] + q[1] - 1 <= pad[3], 'the ship beside its pad')
+  assert(cmds.includes(`fill ${pad[0]} 64 ${pad[1]} ${pad[2]} 64 ${pad[3]} minecraft:polished_tuff`), 'no pad'); assert(nth(/place template dune:block_frigate_smugglers 20 65 -27/) > cmds.map(c => /air$/.test(c)).lastIndexOf(true), 'no ship, or cut again')
+  assert.strictEqual(cmds.filter(c => c.includes('waxed_exposed_cut_copper')).length, law.slabs.length, 'no boxes')
+  t.tick(1400); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.smugglers').length, 1); assert.strictEqual(p.said.filter(m => m.key == 'dune.vil.town.heard.fremen').length, 1)
+  Object.assign(p, { x: v.x, z: v.z }); t.tick(4000); assert.strictEqual(col.ppl.length, 14); assert.strictEqual(t.w.entities.filter(e => e.tags.contains('dune_npc_smuggler_captain')).length, 1, 'no captain')
+  // an operator founds the one which is missing, then is told that both are there
+  const u = boot(b), o = u.player('Ben', { level: u.world(OPS), x: 0, z: 0, blockPosition: () => 0 }); u.open(); const mine = () => Object.keys(JSON.parse(u.s.persistentData.getString('vil_towns') || '{}'))
+  u.run(o, 'dune_villages town', true); u.tick(400); assert(mine().includes('fremen')); Object.assign(o, { x: 5000, z: 5000 })
+  if (!mine().includes('smugglers')) { u.run(o, 'dune_villages town', true); u.tick(400) }
+  assert(mine().includes('smugglers'), 'the second town of a world cannot be asked for'); u.run(o, 'dune_villages town', true); assert(u.heard(o, 'vil.town.had'))
 })
 test('the garden town of Kaitain: born by itself, on one axis, with its bailiff', b => {
   const KAI = 'dune:kaitain', t = boot(b), p = t.player('Ann', { level: t.world(KAI), x: 32, z: 13, house: 'corrino', blockPosition: () => 0 }), law = t.VIL_TOWNS.corrino; t.w.noise = () => 64; t.open(); t.tick(400)
@@ -937,7 +955,7 @@ test('the school town of Wallach IX: born by itself, a round cloister between tw
 })
 test('the great sietch of the Fremen: born by itself, a bowl between rocks, and the ring of the challenge', b => {
   const t = boot(b), p = t.player('Ann', { level: t.world(OPS), x: 32, z: 13, house: 'fremen', blockPosition: () => 0 }), law = t.VIL_TOWNS.fremen; t.w.noise = () => 64; t.open(); t.tick(400)
-  const col = Object.values(t.w.cols)[0], v = t.list().find(o => o.k == law.k); assert(col && v, 'no town on Arrakis'); assert.strictEqual(t.w.founded, 1)
+  const col = Object.values(t.w.cols)[0], v = t.list().find(o => o.k == law.k); assert(col && v, 'no town on Arrakis')   // the smugglers come second
   assert.strictEqual(col.huts.length, 12); assert.strictEqual(col.dressed, 'fremen'); assert.deepEqual(col.perm.ranks, { [law.owner]: 'owner' }); assert.strictEqual(v.dim, OPS); assert.strictEqual(t.vilHouse(v), 'fremen'); assert(t.vilSeat(v), 'its ring is never read')
   assert(t.w.ran.filter(c => / (fill|setblock|forceload|place|summon|kill) /.test(c)).every(c => c.includes('in ' + OPS)), 'the ground of another world')
   const cmds = t.townGround(law, { x: 0, y: 64, z: 0 }), at = {}; assert(!cmds.some(c => /undefined|NaN|water|grass|dirt|_toile/.test(c)), 'open water, a lawn or a colour in a sietch')
@@ -1160,6 +1178,12 @@ const defects = [
   [T, 'VIL_TOWNS[h].dress || h', 'h', 'the garrison wears the clothes of no House'],
   [T, "[44, -14, 4]", '[44, -14, 12]', 'a colour turned to the wall'],
   [T, "law.wall || ['minecraft", "['minecraft", 'white walls in the prison world'],
+  [H, "town: 'town_smugglers_arrakis_2',", '', 'the port belongs to nobody'],
+  [T, 'if (law.ship) out', 'if (false) out', 'no ship'],
+  [T, 'if (law.pad) out', 'if (false) out', 'no pad'],
+  [T, "['block_frigate_smugglers', 20, -27]", "['block_frigate_smugglers', 20, -26]", 'the ship beside its pad'],
+  [T, '< TSK.colony) free = false', '< 1) free = false', 'two towns in one place'],
+  [T, 'here.find(o => !all[o] || !townCol(s, o, all[o])) || here[0]', 'here[0]', 'the second town of a world is never asked for'],
   [H, "town: 'town_fremen_arrakis_2',", '', 'the town of the Fremen belongs to nobody'],
   [T, 'if (law.ring) townRing', 'if (false) townRing', 'no ring'],
   [T, 'b.band(-1, 5.5, 0,', 'b.band(-1, 4.5, 0,', 'a hole in the ring'],

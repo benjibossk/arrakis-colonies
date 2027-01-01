@@ -65,6 +65,7 @@ const VIL_HOUSES = {
   smugglers: {
     npc: 'dune_npc_smuggler_captain', hand: 'captain', preset: 'smuggler_captain', dim: 'dune:arrakis',
     places: ['colony_smugglers_1', 'colony_smugglers_2', 'colony_smugglers_3'],
+    town: 'town_smugglers_arrakis_2',   // dune_villages_town.js
     foes: ['harkonnen', 'corrino'], eras: [1, 3], rep: 'smugglers', shares: [200, 350], rumours: 3,
     look: { naib: 'dune:contrebande/knight', keeper: 'dune:contrebande/knight' },
     needs: [['create:fluid_pipe', 8], ['create:cogwheel', 10], ['minecraft:barrel', 4], ['minecraft:leather', 8], ['create:iron_sheet', 10], ['minecraft:string', 16]],
