@@ -8323,6 +8323,7 @@
   "dune.sge.whose": "This plot is held by %s. You may build and fight there.",
   "dune.sge.guard": "Hired guard",
   "dune.sge.post": "A guard will stand here during the assault: %1$s of %2$s.",
+  "dune.sge.match": "They count your guards: expect at least %s soldiers. Your walls make the difference.",
   "dune.sge.unpost": "The guard is dismissed: %1$s of %2$s.",
   "dune.sge.begins": "The assault begins: %1$s enemies, %2$s, from this side: %3$s.",
   "dune.sge.bar": "Enemies: %1$s - middle held: %2$s of %3$s - time left: %4$s",

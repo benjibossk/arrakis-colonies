@@ -8323,6 +8323,7 @@
   "dune.sge.whose": "Dieses Feld hält %s. Ihr dürft dort bauen und kämpfen.",
   "dune.sge.guard": "Angeheuerte Wache",
   "dune.sge.post": "Hier steht beim Angriff eine Wache: %1$s von %2$s.",
+  "dune.sge.match": "Sie zählen deine Wachen: Rechne mit mindestens %s Soldaten. Deine Mauern machen den Unterschied.",
   "dune.sge.unpost": "Die Wache ist entlassen: %1$s von %2$s.",
   "dune.sge.begins": "Der Angriff beginnt: %1$s Feinde, %2$s, aus dieser Richtung: %3$s.",
   "dune.sge.bar": "Feinde: %1$s - Mitte gehalten: %2$s von %3$s - Restzeit: %4$s",

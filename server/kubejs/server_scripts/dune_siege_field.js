@@ -170,7 +170,7 @@ function sgeFacts(st, p) {
   const secret = st.secret, along = SGE_SIDES[st.side][0] ? [0, 2] : [3, 1]
   sgeKinds(st.doctrine).forEach(d => {
     let arg = ''
-    if (d == 'mass') arg = sgeMen(sgeCount(frontScale(1).waves, FRONT_DIFFICULTY[difficultyName(p.server)]), sgePast(p.server)[st.owner])
+    if (d == 'mass') arg = sgeExpected(p.server, st)
     else if (d == 'sappers') arg = secret.charges
     else if (d == 'guns') arg = secret.lane ? sgeDir(along[secret.lane < 0 ? 0 : 1]) : TR('sge.middle')
     else if (d == 'knives') arg = sgeDir(secret.knife)

@@ -8323,6 +8323,7 @@
   "dune.sge.whose": "Ce terrain est tenu par %s. Vous pouvez y bâtir et y combattre.",
   "dune.sge.guard": "Garde engagé",
   "dune.sge.post": "Un garde se tiendra ici pendant l'assaut : %1$s sur %2$s.",
+  "dune.sge.match": "Ils comptent vos gardes : attendez-vous à au moins %s soldats. Vos murs feront la différence.",
   "dune.sge.unpost": "Le garde est renvoyé : %1$s sur %2$s.",
   "dune.sge.begins": "L'assaut commence : %1$s ennemis, %2$s, de ce côté : %3$s.",
   "dune.sge.bar": "Ennemis : %1$s - milieu tenu : %2$s sur %3$s - temps restant : %4$s",
