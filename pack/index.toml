@@ -590,7 +590,7 @@ hash = "2fe7a67f0c4699978fa5f0172a30e6f4ef317cfd2922b28069d341af9a810f07"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "f0623dfb69262265c6603854495b1e707aed318267b38c53f445ce464842450f"
+hash = "24b5fcca032cfca58f5ca2c657451139e1e611f2cc40b9a1ecc11b4fdc46180e"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
@@ -26078,7 +26078,7 @@ hash = "fa0e63c39a16edc52eb8449642699b415c9adb01c296f598e912258f981c12f1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"
-hash = "5ea1236246efce701becbdfbadeab38b0235c6e57d5fde5f1d2db021df854440"
+hash = "aa48cf3e1e6ce55185484028f9e3e5a5d859d0a1a8897d515e46b62e11cb5ab9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colony_dress.js"
@@ -26370,7 +26370,7 @@ hash = "85efc98c61117daa0af979398bb9f452d2a4506607a678e8b6608e445f865308"
 
 [[files]]
 file = "kubejs/server_scripts/dune_found.js"
-hash = "6a5fcac4d27eb14677557d7eb46241f739f7c7967e6e938478d5ce67081cdd36"
+hash = "37ff6999f7c71c27b679b1a152306810a3383afe6047057987143a8b2a607288"
 
 [[files]]
 file = "kubejs/server_scripts/dune_freight.js"
