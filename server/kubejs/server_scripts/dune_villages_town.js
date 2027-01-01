@@ -163,7 +163,7 @@ const TOWN_STOCK = {
   fisherman: [['minecraft:fishing_rod', 2]],
   lumberjack: [['minecraft:stone_axe', 2], ['minecraft:stone_hoe', 2], ['minecraft:oak_sapling', 16]],
   cook: [['minecraft:bread', 32], ['minecraft:cooked_cod', 32], ['minecraft:coal', 16]],
-  guardtower: [['minecraft:stone_sword', 1], ['minecraft:leather_helmet', 1], ['minecraft:leather_chestplate', 1], ['minecraft:leather_leggings', 1], ['minecraft:leather_boots', 1]],
+  guardtower: [['minecraft:stone_sword', 1], ['minecraft:chainmail_helmet', 1], ['minecraft:chainmail_chestplate', 1], ['minecraft:chainmail_leggings', 1], ['minecraft:chainmail_boots', 1]],
   miner: [['minecraft:stone_pickaxe', 2], ['minecraft:stone_shovel', 1], ['minecraft:ladder', 16], ['minecraft:cobblestone', 32], ['minecraft:torch', 16], ['minecraft:oak_planks', 32], ['minecraft:oak_fence', 16]],
   library: [['minecraft:paper', 32], ['minecraft:book', 8]],
   school: [['minecraft:paper', 32]],
