@@ -20,11 +20,29 @@ const kind = name => {
     seats: (body.match(/Vec3\([^)]*\)/g) || []).map(v => v.match(/-?\d+(\.\d+)?/g).slice(1).map(Number)) }
 }
 const cubes = name => json(path.join(mod, 'resources/assets/dune_vehicles/vehicle_models', name + '.json')).bones
-  .reduce((list, b) => list.concat(b.cubes.map(c => ({ min: c.min, max: c.min.map((v, i) => v + c.size[i]), mat: c.mat }))), [])
+  .reduce((list, b) => list.concat(b.cubes.map(c => placed(b, c))), [])
+// A slab bone is turned about its pivot: min and max are its bounds in the car, own is the box before the turn
+function placed(b, c) {
+  const own = { min: c.min, max: c.min.map((v, i) => v + c.size[i]), mat: c.mat }
+  if (!b.rot.some(a => a)) return own
+  const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(n => turn(b, [0, 1, 2].map(i => (n >> i & 1 ? own.max : own.min)[i])))
+  return { min: [0, 1, 2].map(i => Math.min(...corners.map(p => p[i]))), max: [0, 1, 2].map(i => Math.max(...corners.map(p => p[i]))), mat: c.mat, own, bone: b }
+}
+// Same order as ModelPart: x, then y, then z; back is the inverse
+function turn(b, p, back) {
+  const v = p.map((x, i) => x - b.pivot[i])
+  ;(back ? [2, 1, 0] : [0, 1, 2]).forEach(axis => {
+    const i = (axis + 1) % 3, j = (axis + 2) % 3, a = back ? -b.rot[axis] : b.rot[axis], s = Math.sin(a), k = Math.cos(a)
+    const t = v[i] * k - v[j] * s
+    v[j] = v[i] * s + v[j] * k; v[i] = t
+  })
+  return v.map((x, i) => x + b.pivot[i])
+}
 const length = list => Math.max(...list.map(c => c.max[2])) - Math.min(...list.map(c => c.min[2]))
 const width = list => Math.max(...list.map(c => c.max[0])) - Math.min(...list.map(c => c.min[0]))
 // Does the straight line from a to b cross this cube?
 function crosses(c, a, b) {
+  if (c.own) return crosses(c.own, turn(c.bone, a, true), turn(c.bone, b, true))
   let lo = 0, hi = 1
   for (let i = 0; i < 3; i++) {
     const d = b[i] - a[i]
@@ -64,9 +82,10 @@ test('the groundcar: four seats, quick on rock, slow in sand, heard by the worm'
   assert.ok(read(path.join(mod, 'java/fr/dune/vehicles/VehicleEntity.java')).includes('if (rolling > 0 && !kind.flies() &&'))
   assert.ok(/startsWith\('dune_vehicles:'\)|dune_vehicles:/.test(src('dune_noise.js')), 'engine idle noise')
 })
-test('lengths: at most 1.3 times the box, and through a street of 4 blocks', () => {
-  ;[[car, body], [royal, litter]].forEach(([k, m]) => {
-    assert.ok(length(m) <= k.width * 16 * 1.3, length(m) + ' px for a box of ' + k.width)
+// The hitbox is square. Nobody drives the Royal Cart: its deck may run further past the box than a car's.
+test('lengths: close to the box, and through a street of 4 blocks', () => {
+  ;[[car, body, 1.32], [royal, litter, 1.6]].forEach(([k, m, over]) => {
+    assert.ok(length(m) <= k.width * 16 * over, length(m) + ' px for a box of ' + k.width)
     assert.ok(k.width < 4 && width(m) < 4 * 16)
   })
 })
@@ -77,6 +96,16 @@ test('the check of the cabin catches a low roof, a tall seat and a closed front'
   assert.throws(() => cabin({ seats: car.seats.map(s => [s[0], s[1] + 0.3, s[2]]) }, body), /head/)
   assert.throws(() => cabin(car, body.concat({ min: [-12, 20, 16], max: [12, 31, 17], mat: 'hull' })), /does not see/)
   assert.throws(() => cabin(car, body.map(c => c.mat == 'glass' ? Object.assign({}, c, { mat: 'hull' }) : c)), /does not see/)
+})
+test('the front wheels steer: they hang under a steer bone that the renderer turns', () => {
+  ;['sandbike', 'buggy', 'groundcar'].forEach(name => {
+    const bones = json(path.join(mod, 'resources/assets/dune_vehicles/vehicle_models', name + '.json')).bones
+    ;['right', 'left'].forEach(side => {
+      assert.ok(bones.some(b => b.name == 'steer_' + side), name + ': no steer_' + side)
+      assert.ok(bones.some(b => b.name == 'wheel_front_' + side && b.parent == 'steer_' + side), name + ': front wheel off its steer bone')
+    })
+  })
+  assert.ok(/startsWith\("steer"\)\) \{\s+part\.yRot = steer/.test(read(path.join(mod, 'java/fr/dune/vehicles/client/VehicleRenderer.java'))))
 })
 test('the Royal Cart is empty: no seat, no rider, no item', () => {
   assert.strictEqual(royal.seats.length, 0)

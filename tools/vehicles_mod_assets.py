@@ -24,7 +24,7 @@ VARIANTS = {
     'smugglers': {'hull': (170, 112, 62), 'accent': (54, 108, 112), 'membrane': (206, 178, 140)},
 }
 BASE = {
-    'sandbike': {'hull': (176, 130, 72), 'accent': (110, 72, 44)},
+    'sandbike': {'hull': (160, 126, 80), 'accent': (96, 64, 44)},
     'buggy': {'hull': (170, 150, 108), 'accent': (130, 82, 48)},
     'groundcar': {'hull': (150, 128, 98), 'accent': (92, 70, 50)},
     'royal_cart': {'hull': (120, 96, 68), 'accent': (190, 152, 78)},
@@ -35,7 +35,7 @@ BASE = {
 }
 FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
          'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
-         'glass': (150, 200, 214), 'glow': (120, 214, 228)}
+         'glass': (150, 200, 214), 'smoke': (70, 54, 46), 'glow': (120, 214, 228)}
 
 
 def size_px(cube):
@@ -73,7 +73,9 @@ def noise(rng, h, w, amp):
 
 
 def paint_face(rng, mat, face, w, h, pal):
-    color = np.array(pal.get(mat, FIXED.get(mat, (255, 0, 255))), float)
+    if mat not in pal and mat not in FIXED:          # painted magenta before, in the texture of the game too
+        raise KeyError('no colour for the material ' + mat)
+    color = np.array(pal.get(mat, FIXED.get(mat)), float)
     img = np.zeros((h, w, 4))
     img[..., :3] = color
     img[..., 3] = 255
@@ -131,7 +133,7 @@ def paint_face(rng, mat, face, w, h, pal):
         img[..., :3] = color * shade + (img[..., :3] - color * shade) * 0.5    # half the grain of the others
         # one calm surface: no rivets or frame, only a thin catch of light where a step begins
         if face not in ('top', 'bottom') and h > 1:
-            img[0, :, :3] *= 1.22 if mat == 'shell' else 1.12
+            img[0, :, :3] *= 1.1
         elif mat == 'shell' and face == 'top':
             img[..., :3][edge] *= 1.08
     elif mat == 'leather':

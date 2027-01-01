@@ -4,17 +4,17 @@ import net.minecraft.world.phys.Vec3;
 
 /** Tuning of the vehicles. Speeds are in blocks per tick, seats in blocks (right, up, forward). */
 public enum VehicleKind {
-    SANDBIKE("sandbike", 1.1F, 1.0F, 20F, 0.75F, 0.45F, 5.0F, 7F, 2,
-            new Vec3(0, 0.68, -0.30)),
-    BUGGY("buggy", 2.0F, 1.3F, 40F, 0.50F, 0.40F, 4.0F, 8F, 3,
-            new Vec3(-0.31, 0.62, 0.02), new Vec3(0.31, 0.62, 0.02),
-            new Vec3(-0.31, 0.62, -0.72), new Vec3(0.31, 0.62, -0.72)),
+    SANDBIKE("sandbike", 1.7F, 1.2F, 20F, 0.75F, 0.45F, 5.0F, 7F, 2,
+            new Vec3(0, 0.8125, -0.25)),
+    BUGGY("buggy", 2.75F, 2.5F, 40F, 0.50F, 0.40F, 4.0F, 10F, 3,
+            new Vec3(-0.34, 1.1875, 0.25), new Vec3(0.34, 1.1875, 0.25),
+            new Vec3(-0.34, 1.1875, -0.8125), new Vec3(0.34, 1.1875, -0.8125)),
     ORNITHOPTER("ornithopter", 2.2F, 1.4F, 30F, 1.00F, 0.12F, 3.5F, 0F, 0,
             new Vec3(0, 0.68, 0.38), new Vec3(0, 0.68, -0.44)),
     /** Closed four-seater: quick on rock and road, slow in the sand. */
-    GROUNDCAR("groundcar", 2.5F, 2.15F, 45F, 0.25F, 0.55F, 4.0F, 5F, 4,
-            new Vec3(-0.34, 0.56, 0.25), new Vec3(0.34, 0.56, 0.25),
-            new Vec3(-0.34, 0.56, -0.62), new Vec3(0.34, 0.56, -0.62)),
+    GROUNDCAR("groundcar", 3.0F, 2.15F, 45F, 0.25F, 0.55F, 4.0F, 7F, 4,
+            new Vec3(-0.28, 0.56, 0.4375), new Vec3(0.28, 0.56, 0.4375),
+            new Vec3(-0.28, 0.56, -0.5625), new Vec3(0.28, 0.56, -0.5625)),
     /** Open troop sled held just over the ground: a pilot and six soldiers, all standing on a deck 1.25 up. */
     SUSPENSOR_SLED("suspensor_sled", 2.4F, 1.9F, 50F, SledRules.SPEED, SledRules.SPEED, 3.0F, 0F, 2,
             new Vec3(0, 1.25, 1.375),
@@ -26,7 +26,7 @@ public enum VehicleKind {
             new Vec3(-0.5, 0.75, 0.375), new Vec3(0.5, 0.75, 0.375),
             new Vec3(-0.5, 0.75, -0.625), new Vec3(0.5, 0.75, -0.625)),
     /** Prop of the story: empty, not an item, never driven. The quest script places and removes it. */
-    ROYAL_CART("royal_cart", 2.6F, 2.5F, 20F, 0F, 0F, 0F, 0F, 0);
+    ROYAL_CART("royal_cart", 3.0F, 3.5F, 20F, 0F, 0F, 0F, 0F, 0);
 
     public final String id;
     public final float width;

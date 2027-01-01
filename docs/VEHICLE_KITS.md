@@ -41,3 +41,18 @@ To add a fuel without code, put an item in `#dune_fuel:vegetable_fuel` (ground e
 `#dune_fuel:refined_spice` (every engine and ship, 6 000), or a fluid in the fluid tag
 `#dune_fuel:vegetable_fuel` so that a spout fills the seed oil can with it. A fuel worth another figure needs its own
 line in a datapack. A container is given back when the item has a crafting remainder (a bucket, the can).
+
+## Sizes
+
+Length x width x height of the model in blocks, without kits, next to a player of 1.8 blocks. The collision box is square.
+
+| Vehicle | Model | Collision box (width x height) |
+|---|---|---|
+| Sandbike | 3.67 x 2.26 x 1.70 | 1.7 x 1.2 |
+| Buggy | 4.31 x 3.56 x 2.6 (3.25 with the antenna) | 2.75 x 2.5 |
+| Groundcar | 3.95 x 2.29 x 2.12 | 3.0 x 2.15 |
+| Royal Cart | 4.72 x 2.98 x 3.50 | 3.0 x 3.5 |
+| Suspensor sled | 5.38 x 2.53 x 2.25 | 2.4 x 1.9 |
+| Suspensor scarab | 4.86 x 2.62 x 2.48 | 2.75 x 2.5 |
+
+A garage door needs 4 blocks of width and 3 of height for the buggy, and 4 of height if its antenna must not go through the lintel.
