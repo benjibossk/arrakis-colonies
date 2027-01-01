@@ -146,7 +146,7 @@ const cslHall = facts => {
 function cslStep(s, p) {
   const f = getFaction(p)
   if (!f) return { key: 'oath', go: ['oath.open', 'aqua', '/ftbquests open_book'] }
-  if (homePlanet(p) !== '') return { key: 'home', go: ['home.leave', 'aqua', '/dune_landing go'] }
+  if (homePlanet(p) !== '') return { key: 'home' }
   if (battleMem.run) return { key: 'battle', go: ['csl.go.battle', 'red', '/dune_battle'] }
   const ops = opsLoad(s)
   if (opsLive(ops)) return { key: 'mission_run', args: [opsName(ops.run)], go: ['csl.go.mission', 'gold', '/dune_mission'] }
