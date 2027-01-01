@@ -6,14 +6,32 @@
   }
  ],
  "placement": {
-  "type": "dune_creatures:clear_of",
-  "spacing": 24,
-  "separation": 11,
+  "type": "dune_creatures:one_site",
+  "distance": 8,
   "salt": 51007,
+  "clear_of": [],
   "ground": {
    "radius": 32,
    "max_rise": 16,
-   "min_y": 64
+   "min_y": 63,
+   "footprint": {
+    "width": 71,
+    "depth": 70,
+    "x1": 0,
+    "z1": 0,
+    "x2": 70,
+    "z2": 69
+   }
+  },
+  "around": {
+   "from": 400,
+   "to": 600,
+   "area": [
+    -47,
+    -8,
+    176,
+    215
+   ]
   }
  }
 }

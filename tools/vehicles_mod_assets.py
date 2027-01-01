@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vehicles_mod_models as vm
 from vehicles_mod_data import write_data
+from vehicles_mod_icons import write_icons
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mods-src', 'dune-vehicles')
 RES = os.path.join(ROOT, 'src', 'main', 'resources')
@@ -366,6 +367,13 @@ def save_json(path, data):
         f.write('\n')
 
 
+def bare(model):
+    """The vehicle as it leaves the workshop: without the bones of its kits."""
+    out = copy.copy(model)
+    out.bones = [b for b in model.bones if not b['name'].startswith('kit_')]
+    return out
+
+
 def main():
     preview = sys.argv[1] if len(sys.argv) > 1 else None
     for d in ('textures/entity', 'textures/item'):
@@ -391,7 +399,7 @@ def main():
                                     lit.paste(tex.crop((u, v, u + w, v + h)), (u, v))
                 lit.save(os.path.join(ASSETS, 'textures', 'entity', name + '_glow.png'))
             if name not in STORY:
-                ic = icon_for(model, name, pal, size, tex)
+                ic = icon_for(bare(model), name, pal, size, tex)
                 ic.save(os.path.join(ASSETS, 'textures', 'item', name + suffix + '.png'))
             if preview:
                 shots = []
@@ -408,8 +416,15 @@ def main():
                     sheet.paste(s, (600 * k, 0))
                 os.makedirs(preview, exist_ok=True)
                 sheet.save(os.path.join(preview, name + suffix + '.png'))
+                if len(bare(model).bones) < len(model.bones):   # the sheet above has every kit on
+                    plain = Image.new('RGBA', sheet.size)
+                    for k, (flying, yaw, pitch) in enumerate(views):
+                        plain.paste(render(quads(bare(model), vm.pose(name, flying, 1.0)), tex, yaw, pitch, size=600),
+                                    (600 * k, 0))
+                    plain.save(os.path.join(preview, name + '_bare.png'))
         print(name, 'texture', size, 'cubes', sum(len(b['cubes']) for b in model.bones))
     write_data(RES, save_json, list(VARIANTS))
+    write_icons(ASSETS)
 
 
 if __name__ == '__main__':

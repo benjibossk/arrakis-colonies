@@ -141,5 +141,9 @@ war.api.warAim(st, 'atreides', 200)
 war.api.warAim(st, 'harkonnen', 200)
 check(st.aim.atreides == 95 && st.aim.harkonnen == 100, 'the war gauge stops at 95')
 
+// a loaned vehicle arrives whole: the mod gives it the health of its kind, the summon never writes one
+const lend = fs.readFileSync(path.join(dir, 'dune_battle.js'), 'utf8').match(/function battleLend[\s\S]*?\n}/)[0]
+check(/summon dune_vehicles:/.test(lend) && !/Health/.test(lend), 'no health forced on a loaned vehicle')
+
 console.log(failed ? failed + ' checks failed' : 'battle: ok')
 process.exit(failed ? 1 : 0)

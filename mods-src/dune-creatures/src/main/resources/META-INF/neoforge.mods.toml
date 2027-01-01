@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
 
 [[mods]]
 modId = "dune_creatures"
-version = "1.0.4"
+version = "1.0.5"
 authors = "Arrakis Colonies team"
 credits = "Arrakis Colonies contributors. Unofficial fan project; Dune names belong to their owners."
 displayURL = "https://github.com/benjibossk/arrakis-colonies"

@@ -67,6 +67,26 @@ def sandbike():
     cube(fork, -10, -8, 15, 18, 6, 8, 'seat')
     cube(fork, 8, 10, 15, 18, 6, 8, 'seat')
     wheel(m, 'wheel_front', 'fork', 0, 7, 13, 4, 7)
+    # Kits: a bone each, shown only once fitted (VehicleRenderer).
+    bag = m.bone('kit_bag')
+    cube(bag, -5, 5, 14, 19, -19, -12, 'seat')       # travel bag strapped on the rear fender
+    for side in (-1, 1):
+        a, b = sorted((side * 2, side * 3))
+        cube(bag, a, b, 14, 19.5, -19.5, -11.5, 'metal')
+    tank = m.bone('kit_tank')
+    for side in (-1, 1):
+        a, b = sorted((side * 4, side * 8))
+        cube(tank, a, b, 8.5, 14, 0, 8, 'metal')        # side cans along the engine
+        cube(tank, a, b, 10, 11, -0.5, 8.5, 'accent')
+        a, b = sorted((side * 5, side * 7))
+        cube(tank, a, b, 14, 15, 5, 7, 'dark')
+    engine = m.bone('kit_engine')
+    cube(engine, -3, 3, 15, 18, 0, 4, 'engine')         # air intake over the tank
+    cube(engine, -2, 2, 18, 19, 0, 5, 'dark')
+    for side in (-1, 1):
+        a, b = sorted((side * 5, side * 8))
+        cube(engine, a, b, 4, 8, -23, -14, 'dark')      # big mufflers
+        cube(engine, a, b, 4, 8, -24, -23, 'accent')
     return m
 
 
@@ -117,6 +137,34 @@ def buggy():
         cube(body, a, b, 7, 9, f - 1, f + 1, 'metal')      # axle
         a, b = sorted((side * 11, side * 12))
         cube(body, a, b, 9, 17, f - 7, f - 6, 'metal')
+    bag = m.bone('kit_bag')                             # luggage tied on the canopy
+    cube(bag, -8, -1, 32, 38, -12, -2, 'seat')
+    cube(bag, 0, 8, 32, 36, -10, 2, 'cloth')
+    cube(bag, -7, 7, 32, 35, 3, 9, 'seat')
+    for f in (-7, 6):
+        cube(bag, -9, 9, 32, 33, f - 0.5, f + 0.5, 'metal')
+    tank = m.bone('kit_tank')
+    for side in (-1, 1):
+        a, b = sorted((side * 11, side * 16))
+        cube(tank, a, b, 14, 19, -6, 6, 'metal')        # a long can on each side pod
+        for f in (-4, 4):
+            cube(tank, a, b, 13.8, 19.3, f - 0.5, f + 0.5, 'accent')
+        a, b = sorted((side * 12.5, side * 14.5))
+        cube(tank, a, b, 19, 20.5, 2, 4, 'dark')
+    armor = m.bone('kit_armor')
+    for side in (-1, 1):
+        a, b = sorted((side * 13, side * 14.5))
+        cube(armor, a, b, 5, 13, -8, 8, 'dark')         # skirts over the pods
+        for f in (-6, 0, 6):
+            cube(armor, a, b, 6, 12, f - 1, f + 1, 'metal')
+        a, b = sorted((side * 10, side * 12))
+        cube(armor, a, b, 15, 21, -8, 8, 'dark')        # door plates
+        a, b = sorted((side * 8, side * 11))
+        cube(armor, a, b, 13, 16, 19, 24, 'dark')       # nose cheeks
+    cube(armor, -12, 12, 5, 11, 25, 27, 'dark')         # ram plate
+    cube(armor, -8, 8, 16, 17, 15, 20, 'hull')          # hood plate
+    for r in (-6, -2, 2, 6):
+        cube(armor, r - 0.5, r + 0.5, 16, 22, 12, 13, 'metal')  # bars before the screen
     return m
 
 

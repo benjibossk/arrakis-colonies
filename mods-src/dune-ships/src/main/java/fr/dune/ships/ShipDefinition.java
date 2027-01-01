@@ -28,13 +28,14 @@ import net.minecraft.util.StringRepresentable;
  * @param hoverHeight  height kept above the ground in {@code hover} mode, in blocks
  * @param tank         fuel units of a full tank
  * @param burn         fuel units burnt per tick when not landed
+ * @param fuel         class of the engine in the fuel table: {@code ship}, or {@code shuttle} that also takes seed oil
  * @param house        House whose sworn players alone can craft the kit ({@link KitRecipe}); anyone may fly it
  * @param hook         can lift the cargo that the scripts offer ({@link Lifts})
  * @param previous     earlier hulls of this ship: one already built in a world still folds into its kit
  */
 public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos pilotSeat, Mode mode, double speed,
                              double acceleration, double climb, double descend, double turn, double hoverHeight,
-                             int tank, double burn, Optional<String> house, boolean hook, List<Design> previous) {
+                             int tank, double burn, String fuel, Optional<String> house, boolean hook, List<Design> previous) {
 
     /** A hull and the place of its helm. */
     public record Design(ResourceLocation structure, BlockPos helm) {
@@ -60,6 +61,7 @@ public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos
             Codec.doubleRange(0.5, 8).optionalFieldOf("hover_height", 1.5).forGetter(ShipDefinition::hoverHeight),
             Codec.intRange(1, 1_000_000).optionalFieldOf("tank", 48000).forGetter(ShipDefinition::tank),
             Codec.doubleRange(0, 100).optionalFieldOf("burn", 1.0).forGetter(ShipDefinition::burn),
+            Codec.STRING.optionalFieldOf("fuel", "ship").forGetter(ShipDefinition::fuel),
             Codec.STRING.optionalFieldOf("house").forGetter(ShipDefinition::house),
             Codec.BOOL.optionalFieldOf("hook", false).forGetter(ShipDefinition::hook),
             Design.CODEC.listOf().optionalFieldOf("previous", List.of()).forGetter(ShipDefinition::previous)

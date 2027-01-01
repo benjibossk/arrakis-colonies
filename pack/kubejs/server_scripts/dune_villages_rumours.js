@@ -13,7 +13,7 @@ const VRU = {
 const VRU_WORLDS = {
   'dune:arrakis': [['crashed_ornithopter', 'thopter'], ['harvester_wreck', 'harvester'], ['carryall_drop', 'carryall'], ['fremen_ruins', 'ruins'], ['sietch_cistern', 'cistern'],
     ['desert_watch', 'watch'], ['qanat_ring', 'qanat'], ['rock_arches', 'arch'], ['fremen_village', 'village'], ['smugglers_village', 'village']],
-  'dune:caladan': [['caladan_village', 'village'], ['caladan_hamlet', 'hamlet'], ['caladan_keep', 'keep']],
+  'dune:caladan': [['caladan_village', 'village'], ['caladan_hamlet', 'hamlet']],
   'dune:giedi_prime': [['giedi_village', 'village'], ['giedi_outpost', 'outpost'], ['giedi_sites', 'works']],
   'dune:kaitain': [['kaitain_village', 'village'], ['kaitain_sites', 'palace']],
   'dune:salusa_secundus': [['salusa_village', 'village'], ['salusa_sites', 'yard']],

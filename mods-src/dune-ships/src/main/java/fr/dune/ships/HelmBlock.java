@@ -80,7 +80,8 @@ public final class HelmBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(DuneShips.FUEL)) {
+        // the fuel table is server data: a client that joined a server passes, and the server decides
+        if (Fuels.of(stack) == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level.getBlockEntity(pos) instanceof HelmBlockEntity helm && player instanceof ServerPlayer pilot) {
