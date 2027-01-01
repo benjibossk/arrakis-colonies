@@ -116,7 +116,7 @@ const VIL_TOWNS = {
     huts: [
       ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['miner', 'fundamentals/miner1', -7, 0, 17, 14], ['blacksmith', 'craftsmanship/metallurgy/blacksmith1', 52, 0, 13, 12],
       ['guardtower', 'military/guardtower1', 0, 19, 5, 5], ['guardtower', 'military/guardtower1', 56, 19, 5, 5],
-      ['builder', 'fundamentals/builder1', -7, 31, 11, 12], ['residence', 'fundamentals/residence3', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['builder', 'fundamentals/builder1', -7, 31, 11, 12], ['residence', 'fundamentals/residence4', 11, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
       ['residence', 'fundamentals/residence3', 41, 31, 9, 10], ['cook', 'fundamentals/cook1', 56, 31, 13, 15],
       ['school', 'education/school1', -8, -24, 11, 14], ['combatacademy', 'military/combatacademy1', 52, -24, 17, 17]
     ],
