@@ -142,6 +142,7 @@ function dvStaff(server, key, port) {
   if (DV_HOUSE[key]) dvPlaceStaff(server, key, port, DV_HOUSE[key], 'house')
   if (DV_SMUGGLERS[key]) dvPlaceStaff(server, key, port, DV_SMUGGLERS[key], 'smugglers')
   if (typeof chzPost == 'function') chzPost(server, key, port)   // dune_chz.js
+  if (typeof fndFolk == 'function') fndFolk(server, key, port)   // dune_found.js
 }
 // Placed long ago and missing now. Entities load after their chunk, so one look proves nothing:
 // somebody is gone after three looks in a row, ten seconds apart, with a player near the booth all along.
@@ -475,6 +476,7 @@ function dvStartBoarding(server, p, key, cur) {
   if (dvBusy(id)) { p.tell(TR('voyage.busy').color('red')); return }
   const why = dvRefusal(server, p, key, cur)
   if (why) { p.tell(why.color('red')); return }
+  if (key === 'arrakis' && typeof fndWarn == 'function') fndWarn(p)   // dune_found.js
   const members = {}
   members[id] = cur
   dvBoarding[id] = { key: key, from: here, sec: 10, members: members }
@@ -495,6 +497,7 @@ function dvJoin(server, p, leader, cur) {
   if (dvAtTerminal(server, p, 16) !== b.from) { p.tell(TR('voyage.need_terminal').color('red')); return }
   const why = dvRefusal(server, p, b.key, cur)
   if (why) { p.tell(why.color('red')); return }
+  if (b.key === 'arrakis' && typeof fndWarn == 'function') fndWarn(p)
   b.members[dvId(p)] = cur
   p.tell(TR('voyage.countdown', dvName(b.key), b.sec).color('gold'))
   leader.tell(TR('voyage.joined', p.username).color('yellow'))

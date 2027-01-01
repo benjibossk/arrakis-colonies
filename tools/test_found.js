@@ -4,8 +4,14 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_found.js'), 'utf8')
 const HALL = 'minecolonies:blockhuttownhall'
 
+function colony(owner, citizens, buildings) {
+  const id = ++colony.last
+  return { getID: () => id, getDimension: () => 'dune:caladan', getPermissions: () => ({ getOwner: () => owner }), getCitizenManager: () => ({ getCurrentCitizenCount: () => citizens }), getServerBuildingManager: () => ({ getBuildings: () => ({ size: () => buildings }) }) }
+}
+colony.last = 0
 function world(names, owned) {
-  const w = { players: [], soldiers: [], keys: [], saved: {}, said: [], events: {}, cmds: {}, finds: [] }
+  const w = { players: [], soldiers: [], keys: [], said: [], finds: [], teams: {}, colonies: [], deleted: [], ran: [], cmds: [], noSpot: null, port: { x: 100, y: 63, z: 100 } }
+  ;(owned || []).forEach(u => w.colonies.push(colony(u, 3, 2)))
   const data = () => { const m = {}; return { getBoolean: k => !!m[k], putBoolean: (k, v) => { m[k] = v }, getInt: k => m[k] || 0, putInt: (k, v) => { m[k] = v }, getString: k => m[k] || '', putString: (k, v) => { m[k] = v } } }
   const level = { dimension: 'dune:caladan', getHeight: () => 64, getEntities: () => w.soldiers, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:caladan_coast' }) }
   names.forEach(n => {
@@ -16,6 +22,7 @@ function world(names, owned) {
   const server = w.server = {
     persistentData: Object.assign(data(), { contains: k => w.keys.indexOf(k) >= 0 }), getLevel: () => level,
     runCommandSilent: c => {
+      if (/^execute in dune:caladan run /.test(c)) { w.ran.push(c); return }
       let m = /^clear (\S+) (\S+) (\d+)$/.exec(c)
       assert(m, 'unexpected command ' + c)
       const p = w.players.find(q => q.username === m[1])
@@ -23,19 +30,26 @@ function world(names, owned) {
       p.inv[m[2]] -= +m[3]
     }
   }
-  const team = w.players.map(p => p.uuid)
-  w.players.forEach(p => { p.server = server })
+  w.players.forEach(p => { p.server = server; w.teams[p.uuid] = 'team-0001' })
+  const teamOf = uuid => { const id = w.teams[uuid]; return { isPresent: () => !!id, get: () => ({ getId: () => id, getMembers: () => Object.keys(w.teams).filter(u => w.teams[u] === id) }) } }
   const ctx = {
-    FactionTeams: { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ getTeamForPlayerID: () => ({ isPresent: () => true, get: () => ({ getId: () => 'team-0001', getMembers: () => team }) }) }) }) },
-    Java: { loadClass: () => ({ getInstance: () => ({ getAllColonies: () => (owned || []).map(u => ({ getPermissions: () => ({ getOwner: () => u }) })) }) }) },
+    FactionTeams: { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ getTeamForPlayerID: teamOf }) }) },
+    Java: { loadClass: () => ({ getInstance: () => ({ getAllColonies: () => w.colonies.slice(), deleteColonyByDimension: (id) => { w.deleted.push(id); w.colonies = w.colonies.filter(c => c.getID() !== id) } }) }) },
+    dvStored: () => w.port, dvStaffAwake: () => true, dvStaffGone: (sv, key, port, dim, names) => names.filter(n => !w.ran.some(c => c.indexOf('summon') >= 0 && c.indexOf('"dune_npc_' + n + '"') >= 0)),
+    CAMP_PECHEUR: 'summon minecraft:villager ~ ~ ~ {Tags:["caladan"],Offers:{Recipes:[{maxUses:16}]}}',
     TR: key => ({ key, color: () => ({ key }) }),
     joueurs: () => w.players.slice(), playerNamed: (s, n) => w.players.find(p => p.username === n),
     dvGive: (s, p, what, n) => { p.inv[what] = (p.inv[what] || 0) + n }, dvCount: (p, id) => p.inv[id] || 0,
     dvButton: (key, color, cmd) => ({ key, cmd }), dvTellraw: () => {},
-    errKind: en => en.kind, errSay: () => {}, errSpot: (lv, from) => ({ x: from.x + 10, y: 64, z: from.z }),
+    errKind: en => en.kind, errSay: () => {}, errSpot: (lv, from) => w.noSpot && w.noSpot(from) ? null : { x: from.x + 10, y: 64, z: from.z },
     opsFind: (s, name) => { w.finds.push(name); return name === 'caladan_keep' ? { x: 500, z: 500 } : null },
     opsAround: (s, d, x, z, near) => ({ x: x + near, z: z }),
-    opsCmd: (s, dim, cmd) => { const m = /"(fnd_[a-z]_[\w-]+)"/.exec(cmd); w.soldiers.push({ tag: m[1] }) },
+    opsCmd: (s, dim, cmd) => {
+      w.cmds.push(cmd)
+      if (/^tp /.test(cmd)) return
+      const m = /"(fnd_[a-z]_[\w-]+)"/.exec(cmd), en = { tag: m[1], uuid: 'foe' + w.cmds.length, discard: () => { w.soldiers.splice(w.soldiers.indexOf(en), 1) } }
+      w.soldiers.push(en)
+    },
     opsSoldiers: (s, d, tag) => w.soldiers.filter(e => e.tag === tag),
     garde: (f, pos, tags) => { assert(f === 'harkonnen'); return 'summon ' + pos + tags },
     CampHeightmap: {}, smugNear: () => true,
@@ -46,7 +60,9 @@ function world(names, owned) {
   vm.runInContext(src + '\nthis.FND = FND; this.fndStage = fndStage; this.fndState = fndState; this.fndHeld = fndHeld', ctx)
   w.ctx = ctx
   w.sec = n => { for (let i = 0; i < n * 20; i++) w.tick({ server }) }
-  w.state = () => ctx.fndState(server, 'team-0001')
+  w.state = key => ctx.fndState(server, key || 'team-0001')
+  w.put = (key, more) => ctx.fndSave(server, key, Object.assign(ctx.fndState(server, key), more))
+  w.heard = (n, key) => w.said.filter(t => t === n + ' ' + key).length
   return w
 }
 
@@ -139,4 +155,101 @@ assert(!shut.players[1].persistentData.getBoolean('dune_found_due'), 'nothing as
 shut.server.persistentData.putBoolean('dune_errands', true)
 shut.sec(2)
 assert.strictEqual(shut.players[0].inv[HALL], 1)
+// B1: four fishers at the port, no second set after a restart or an unloaded zone
+const port = world(['a'])
+port.ctx.fndFolk(port.server, 'caladan', port.port)
+const born = () => port.ran.filter(c => c.indexOf('summon') >= 0).length
+assert.strictEqual(born(), 4)
+port.ctx.fndFolk(port.server, 'caladan', port.port)
+assert.strictEqual(born(), 4, 'all there: none added')
+port.ran.splice(port.ran.findIndex(c => c.indexOf('summon') >= 0 && c.indexOf('port_fisher_2') >= 0), 1) // one gone
+port.ctx.fndFolk(port.server, 'caladan', port.port)
+assert.strictEqual(born(), 4, 'the missing one only')
+assert(port.ran.filter(c => c.indexOf('kill @e') >= 0 && c.indexOf('port_fisher_2') >= 0).length === 2, 'cleared before he is set again')
+
+// B2: no ground for a guard anywhere: other caches, the port, then it is theirs; said every time
+const dry = world(['a'])
+dry.ctx.fndOath(dry.players[0], 'atreides')
+const done3 = { m: 1, t: 4, b: 16, c: 8, k: ['1', '2', '3'], h: 120, q: 3, keep: { x: 500, z: 500 }, cache: { x: 0, z: 0 } }
+dry.put('team-0001', done3)
+dry.noSpot = () => true
+for (let i = 0; i < 40; i++) {
+  const at = dry.state().cache
+  dry.players[0].x = at.x; dry.players[0].z = at.z
+  dry.sec(1)
+  if (dry.state().a) break
+}
+assert.strictEqual(dry.state().a, 1, 'never a dead end')
+assert.strictEqual(dry.heard('a', 'found.cache_moved'), 3)
+assert.strictEqual(dry.heard('a', 'found.cache_free'), 1)
+assert.strictEqual(dry.ctx.fndStage(dry.state()), 'buy')
+// the cache is out of the town around the castle, 190 to 240 blocks from its middle
+for (let i = 0; i < 200; i++) {
+  const c = dry.ctx.fndDry(dry.server, { x: 500, z: 500 }), d = Math.hypot(c.x - 535, c.z - 535)
+  assert(d >= 189 && d <= 241, 'distance ' + d)
+}
+
+// C2: on a tower nobody can be sent: told to come down, then the wave comes to the ground and the count goes on
+const tower = world(['a'])
+tower.ctx.fndOath(tower.players[0], 'atreides')
+tower.put('team-0001', { m: 1, t: 4, keep: { x: 500, z: 500 } })
+tower.players[0].x = 535; tower.players[0].z = 535; tower.players[0].y = 120
+tower.noSpot = from => from.y > 90
+tower.sec(70)
+assert(tower.heard('a', 'found.gate_down') >= 1, 'told what to do')
+assert(tower.state().h > 0 && tower.soldiers.length > 0, 'the count goes on')
+// and a soldier out of reach is brought, then leaves: the gate is held in the end
+for (let i = 0; i < 400 && tower.state().h < tower.ctx.FND.hold; i++) tower.sec(1)
+assert.strictEqual(tower.state().h, tower.ctx.FND.hold, 'the time is counted to the end')
+tower.players[0].y = 64
+tower.sec(200)
+assert(tower.cmds.some(c => /^tp /.test(c)), 'brought to the player')
+assert(tower.heard('a', 'found.gate_left') >= 1)
+assert(tower.ctx.fndHeld(tower.state()), 'held at last')
+
+// C3: forming, joining and leaving a team keeps the work; the most advanced wins
+const join = world(['a', 'b'])
+join.players.forEach(p => join.ctx.fndOath(p, 'atreides'))
+join.teams['a-uuid-0000'] = 'alone-a-0'; join.teams['b-uuid-0000'] = 'alone-b-0'
+join.sec(1)
+join.put('alone-a-0', { m: 1, t: 4, b: 16, c: 2, k: ['x'], h: 30, keep: { x: 500, z: 500 } })
+join.put('alone-b-0', { t: 2, c: 5, k: ['y'] })
+join.teams['a-uuid-0000'] = 'alone-b-0'
+join.sec(1)
+let st = join.state('alone-b-0')
+assert.deepStrictEqual([st.m, st.t, st.b, st.c, st.k.length, st.h], [1, 4, 16, 5, 2, 30], JSON.stringify(st))
+join.teams['a-uuid-0000'] = 'new-team'
+join.sec(1)
+assert.strictEqual(join.state('new-team').b, 16, 'carried away with the player')
+
+// C4: a title is kept by who earned it; a second in a titled team gives nothing
+const guest = world(['holder', 'guest'])
+guest.players.forEach(p => guest.ctx.fndOath(p, 'atreides'))
+guest.teams['guest-uuid-0000'] = 'other-00'
+guest.sec(1)
+guest.put('team-0001', { m: 1, a: 1, t: 4, b: 16, c: 8, k: ['1', '2', '3'], h: 120, q: 3 })
+guest.players[0].inv['dune:solari'] = 60
+guest.ctx.fndBuy(guest.server, guest.players[0])
+const due = p => p.persistentData.getBoolean('dune_found_due') && !p.persistentData.getBoolean('dune_found_done')
+assert(!due(guest.players[0]) && due(guest.players[1]))
+guest.teams['guest-uuid-0000'] = 'team-0001'
+guest.sec(2)
+assert(due(guest.players[1]), 'may while in the team, no more')
+let stop = false
+guest.placed({ player: guest.players[1], cancel: () => { stop = true } })
+assert(!stop, 'a member of a titled team may found')
+guest.teams['guest-uuid-0000'] = 'other-00'
+guest.sec(2)
+guest.placed({ player: guest.players[1], cancel: () => { stop = true } })
+assert(stop && due(guest.players[1]), 'nothing kept on leaving')
+assert(!due(guest.players[0]), 'the holder is never stopped')
+// a colony founded on a hall somebody else set down: given up while just born, left alone once it lives
+guest.colonies.push(colony('guest-uuid-0000', 0, 1))
+guest.sec(1)
+assert.strictEqual(guest.deleted.length, 1, 'refused')
+assert(guest.heard('guest', 'found.not_yet') === 1)
+guest.colonies.push(colony('guest-uuid-0000', 4, 2), colony('holder-uuid-0000', 0, 1))
+guest.sec(2)
+assert.strictEqual(guest.deleted.length, 1, 'a living colony and a holder\'s are left alone')
+assert(!due(guest.players[1]))
 console.log('found: ok')
