@@ -10,7 +10,7 @@ const VES = {
   near: 40, keep: 64, speed: 2.8, // blocks: who leads it on, who still takes part; blocks a second
   wait: 300, alone: 90,           // seconds without anybody: before it leaves, and on the way
   beasts: 3, gap: 5,              // the beasts, and the blocks between them
-  foes: [4, 5], mates: 2, rings: [28, 22, 34], tries: 20,
+  foes: [4, 5], mates: 2, lost: 24, rings: [28, 22, 34], tries: 20,   // lost: blocks from where a guard held by the ground is brought back
   fight: 120, reach: 5, steal: 2, // seconds of a fight; blocks from a beast to take of its load; how much of a hundred in a second at most
   pay: 20, go: 8, there: 6, seen: 30 // solaris for a whole load, points here and there, and the seconds one must have walked with it
 }
@@ -155,6 +155,14 @@ function vesBeasts(s, run) {
   if (mate && run.beasts.length) for (let i = 0; i < run.mates; i++) vrdSummon(s, run, mate, 'mate', vesSpot(s, run), 'escort', null, fieldUuid(run.beasts[0]))   // dune_field.js
   return run.beasts.length > 0
 }
+// a guard held by a rock or a ditch takes his place again behind the last beast: he walked, the caravan did not wait
+function vesGather(s, run) {
+  const c = vesBehind(run.trail, VES.beasts * VES.gap), x = Math.floor(c[0]), z = Math.floor(c[1])
+  if (!opsLoaded(s, { dim: run.dim, x: x, z: z })) return
+  opsSoldiers(s, run.dim, run.tag).forEach(en => {
+    if (en.getTags().contains('vrd_mate') == true && Math.hypot(en.x - run.x, en.z - run.z) > VES.lost) en.setPositionAndRotation(x + 0.5, opsHigh(s, run, x, z), z + 0.5, c[2], 0)
+  })
+}
 const vesSpot = (s, run) => { const x = Math.floor(run.x), z = Math.floor(run.z); return { dim: run.dim, x: x, y: opsHigh(s, run, x, z), z: z } }
 // nobody rides them nor opens their load
 ItemEvents.entityInteracted(e => {
@@ -271,6 +279,7 @@ function vesStep(s, run) {
   if (run.walked) run.trail.push([run.x, run.z])
   if (run.trail.length > 40) run.trail.shift()
   run.from = run.walked ? s.tickCount : null
+  vesGather(s, run)
   if (!on || vesFar(path, run.at, true) <= VES.gate) return vesEnd(s, run, 'won')
   men.forEach(p => p.setStatusMessage(TR('vil.escort.bar', run.name, Math.max(0, Math.round(run.long - run.done)), Math.round(run.load)).color('gold')))
   if (run.band < run.bands.length && run.done >= run.long * run.bands[run.band]) vesAmbush(s, run, men)

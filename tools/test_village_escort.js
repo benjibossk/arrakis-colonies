@@ -153,6 +153,12 @@ const TESTS = {
     const [w, p] = begun(c), put = follow(w, p); w.go(20, put); w.beasts().forEach(b => b.discard()); w.run().mates = 1
     w.go(3, put); assert.strictEqual(w.beasts().length, 3); assert.strictEqual(w.mates().length, 1)
   },
+  'a guard held by the ground comes back behind the last beast, not one who is near'(c) {
+    const [w, p] = begun(c), put = follow(w, p); w.go(5, put); const [far, near] = w.mates(), r = w.run()
+    far.x = r.x - 60; near.x = r.x - 15; near.z = r.z; const was = near.x; w.go(1, put)
+    assert(Math.hypot(far.x - r.x, far.z - r.z) < 20, 'left behind: ' + (r.x - far.x)); assert(far.x < w.beasts()[2].x, 'in front of the beasts'); assert.strictEqual(near.x, was)
+    w.loaded = () => false; far.x = r.x - 60; const held = far.x; w.go(2, put); assert.strictEqual(far.x, held, 'put where nothing is loaded')
+  },
   'the way back is the same road'(c) {
     const w = world(c); w.villages[1].folk.ben = { p: 30 }; const p = w.player('ben', 702, 90); w.t.vesAsk(w.s, p); const r = w.run()
     assert(r && r.back); assert(Math.abs(r.x - 600) < 8 && r.z == 96); w.go(20, follow(w, p)); assert(r.x < 570)
@@ -173,7 +179,7 @@ const fails = c => Object.keys(TESTS).filter(n => { try { TESTS[n](c); return fa
 const bad = fails(null)
 if (bad.length) { console.log(bad.length + ' problem(s)'); process.exit(1) }
 // each of these defects must be seen by a test
-const DEFECTS = [["v.es === vilDay(s) || ", ""], ["(r.laid && !r.whole)", "false"], ["if (!lead.length) return\n", ""], ["run.going ? VES.alone : VES.wait", "1e9"], ["Math.min(VES.steal, close)", "0"], ["if (!run.load) return vesEnd(s, run, 'lost')", ""],
+const DEFECTS = [["  vesGather(s, run)\n", ""], [" && Math.hypot(en.x - run.x, en.z - run.z) > VES.lost", ""], ["VES.beasts * VES.gap), x", "0), x"], ["v.es === vilDay(s) || ", ""], ["(r.laid && !r.whole)", "false"], ["if (!lead.length) return\n", ""], ["run.going ? VES.alone : VES.wait", "1e9"], ["Math.min(VES.steal, close)", "0"], ["if (!run.load) return vesEnd(s, run, 'lost')", ""],
   ["VES.pay * load / 100", "VES.pay"], ["  if (run.t >= VES.fight) return vesCalm(s, run, men)", "  "], ["run.back ? path.reverse() : path", "path"], ["run.fell[id] >= VRD.up || ", ""], ["  e.cancel()\n})", "})"], ["if (!vesMem.summoning && ", "if (false && "],
   ["if (run.fight) return vesFight(s, run, men)", "if (run.fight) vesFight(s, run, men)"], ["back + n * VES.gap", "back"], ["run.walked * (1 - ", "0 * (1 - "], ["  vrdFree(s, run)\n  run.tagged = []", ""], ["if (++run.miss >= VES.tries)", "if (false)"], ["Number(s.getWorldData().getDifficulty().getId()) == 0", "false"]]
 const missed = DEFECTS.filter(d => !fails(d).length)
