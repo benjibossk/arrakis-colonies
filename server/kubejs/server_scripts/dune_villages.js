@@ -64,7 +64,9 @@ function vilLedBy(s, st, team, k) {
 }
 function vilWho(s, p, st, v) {
   const team = planTeam(p)
-  return { id: String(p.uuid), team: team, era: vilEra(s), guest: vilGuest(p, v), day: vilDay(s), busy: vilFighting(v.k), suit: vilHouse(v) == 'fremen' && vilSuit(p), led: vilLedBy(s, st, team, v.k) }
+  return { id: String(p.uuid), team: team, era: vilEra(s), guest: vilGuest(p, v), day: vilDay(s), busy: vilFighting(v.k), suit: vilHouse(v) == 'fremen' && vilSuit(p),
+    // a region master may lead one more (dune_ladder.js)
+    led: vilLedBy(s, st, team, v.k) - ladMore(p) }
 }
 
 // The person who stands there keeps the services of the sietch: the tag never changes, the name and the clothes do.
@@ -188,7 +190,7 @@ const vilSayTo = (p, key, a) => { p.tell(TR(key, a).color('gray')); return false
 function vilSayNo(p, v, why, who) {
   const left = vilLeft(v, who, why)
   if (left) return vilNo(p, vilWord(v, 'no.' + why), left)   // a wrong name is not a lost challenge
-  if (why == 'many') return vilNo(p, 'no.many', VIL.led)
+  if (why == 'many') return vilNo(p, 'no.many', VIL.led + ladMore(p))
   if (why == 'own') return vilNo(p, 'no.own', VIL.own, vilOwn(v, String(p.uuid)))
   if (why == 'team') return vilNo(p, 'no.team', vilTeam(v, planTeam(p)))
   if (why == 'held') return vilNo(p, vilWord(v, 'no.held'), v.name)
