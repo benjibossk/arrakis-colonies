@@ -172,7 +172,7 @@ function boot(world, defect) {
     const box = {
         console, Math, OPS_PLACES: {}, OPS_ARRAKIS: 'a', OPS_GIEDI: 'g', garde: () => 'guard', ServerEvents: { tick: () => {} },
         DV_PLANETS: Object.fromEntries(['arrakis', 'giedi', 'wallach', 'caladan', 'kaitain'].map((d) => [d, { dim: d, x: 0, z: 0 }])),
-        TR: (k, ...a) => ({ key: k, args: a, color() { return this; } }), dvKeyOfDim: (d) => d,
+        TR: (k, ...a) => ({ key: k, args: a, color() { return this; } }), dvGive: require('./fake_give.js'), dvKeyOfDim: (d) => d,
         opsSteps: (run) => run.steps,
         opsFind: (s, name, x, z, dim) => { const f = world.found[name]; return f ? { dim: dim || 'a', x: f[0], z: f[1] } : null; },
         stpStart: () => (world.old ? null : { box: [0, 0, 0, 99, 40, 99], rot: 0 }),

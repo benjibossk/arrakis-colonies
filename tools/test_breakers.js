@@ -55,7 +55,7 @@ function game(opts) {
   const ctx = {
     console: { info: () => {}, warn: () => {}, error: m => { throw new Error(m) } },
     Java: { loadClass: name => /Durete$/.test(name) ? { set: (a, b, c) => { G.hard = [a, b, c] }, level: e => e.enchanted ? 1 : 0 } : function () {} },
-    TR: key => { assert.ok(EN['dune.' + key] !== undefined, 'missing text dune.' + key); return text(key) },
+    dvGive: require('./fake_give.js'), TR: key => { assert.ok(EN['dune.' + key] !== undefined, 'missing text dune.' + key); return text(key) },
     TO: key => ({ translate: key }),
     BOUCLIER: { isOn: t => t.shield && !G.cut.some(c => c[0] == t.uuid), cut: (t, ticks) => G.cut.push([t.uuid, ticks]) },
     wardenBreak: t => G.broke.push(t.uuid), wardenJoin: () => {}, champMem: { run: null },

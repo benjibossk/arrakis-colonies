@@ -29,7 +29,7 @@ const slhOn = p => String(p.level.dimension) == SLH_DIM
 const slhNo = (p, why, n, m) => { p.tell(TR('slh.no.' + why, String(n || ''), String(m || '')).color('red')) }
 const slhSays = (p, job, text) => { p.tell(TR('slh.says', TR('slh.npc.' + job).color('gold'), text.color('white')).color('gray')) }
 const slhButtons = (s, p, list) => { if (list.length) dvTellraw(s, p, list.reduce((out, b, i) => out.concat(i ? ['  '] : []).concat([b]), [])) }
-const slhPay = (s, p, id, n) => { s.runCommandSilent(`give ${p.username} ${id} ${n}`) }
+const slhPay = (s, p, id, n) => { dvGive(s, p, id, n) }
 function slhClose(p, tag) {
   let found = false
   p.level.getEntitiesWithin(p.boundingBox.inflate(SLH_NEAR)).forEach(en => { if (en.tags.contains(tag) == true && en.isAlive()) found = true })

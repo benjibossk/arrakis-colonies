@@ -38,7 +38,7 @@ function game() {
     ItemEvents: { entityInteracted: f => { g.hooks.click = f } },
     TR: (k, ...a) => text('dune.' + k, a), TO: k => text('dune.' + k, []),
     DV_MONEY: { solari: 'dune:solari' },
-    dvCount: () => g.money,
+    dvGive: require('./fake_give.js'), dvCount: () => g.money,
     dvTake: (p, item, n) => { assert.ok(g.money >= n, 'taken without the money'); g.money -= n },
     dvButton: (key, color, command, arg) => ({ key, command, arg }),
     dvTellraw: (s, p, parts) => parts.forEach(b => g.buttons.push(b.command)),

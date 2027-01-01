@@ -185,7 +185,7 @@ EntityEvents.death(e => {
   const s = ent.server, who = wardenWho(ent)
   wardenForget(s, String(ent.uuid), ent)
   s.players.filter(p => who.indexOf(String(p.uuid)) >= 0 && wardenFoe(p)).forEach(p => {
-    WARDEN_REWARD.forEach(o => s.runCommandSilent(`give ${p.username} ${o[0]} ${o[1]}`))
+    WARDEN_REWARD.forEach(o => dvGive(s, p, o[0], o[1]))
     s.runCommandSilent(`xp add ${p.username} 15 levels`)
     if (typeof brkReward == 'function') brkReward(s, p)
     const mine = getFaction(p)

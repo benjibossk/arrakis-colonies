@@ -199,7 +199,7 @@ function boot(w, files, names, extra) {
     dvButton: function (k, color, value) { return Object.assign(TO.apply(null, [k].concat(Array.prototype.slice.call(arguments, 3))), { color, clickEvent: { value } }) },
     dvPick: (sv, p, choices, color) => { const parts = []; choices.forEach(c => parts.push('  ', ctx.dvButton('csl.pick', color || 'aqua', c[1], typeof c[0] == 'string' ? TO(c[0]) : c[0]))); if (parts.length) ctx.dvTellraw(sv, p, parts) },
     dvTellraw: (sv, p, parts) => { ;(w.rows = w.rows || []).push(...parts); command('tellraw ' + p.username + ' ' + JSON.stringify([''].concat(parts))) },
-    dvCount: count, dvTake: (p, id, n) => { p.items[id] = count(p, id) - n; if (p.items[id] < 0) w.bad.push('taken more than held: ' + id) },
+    dvGive: require('./fake_give.js'), dvCount: count, dvTake: (p, id, n) => { p.items[id] = count(p, id) - n; if (p.items[id] < 0) w.bad.push('taken more than held: ' + id) },
     soundAt() {}, direction: () => 'n', campRelief: (lvl, x, z) => {
       let low = 999, high = -999
       for (let a = -8; w.hill && a <= 8; a += 4) for (let b = -8; b <= 8; b += 4) { const y = w.ground(x + a, z + b); low = Math.min(low, y); high = Math.max(high, y) }

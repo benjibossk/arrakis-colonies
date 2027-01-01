@@ -97,7 +97,7 @@ function world(open) {
       opsFind: (q, n, x, z, dim) => { w.searches++; assert.strictEqual(dim, SALUSA); const at = w.place[n]; return at ? { dim, x: at[0], z: at[1] } : null },
       opsBlockId: (q, dim, x, y, z) => w.blocks[[x, y, z]] || 'minecraft:air', opsCmd: (q, dim, c) => cmd(dim, c),
       eraLoad: () => ({ era: w.era }), joueurs: () => w.players.slice(), playerNamed: (q, n) => w.players.find(p => p.username == n) || null,
-      sietchSays: (p, who, t) => { assert.strictEqual(who, 'smuggler_contact'); p.tell(t) }, addRep: (p, n, why, f) => { text('why.' + why, []); w.reps.push([p.username, n, f]) } })
+      dvGive: require('./fake_give.js'), sietchSays: (p, who, t) => { assert.strictEqual(who, 'smuggler_contact'); p.tell(t) }, addRep: (p, n, why, f) => { text('why.' + why, []); w.reps.push([p.username, n, f]) } })
     vm.runInContext(REAL + script('dune_salusafolk_engine.js') + script('dune_salusafolk.js') + ';this.near = slhNear; this.contact = slhContact; this.where = slhPlace; this.load = slhLoad', ctx)
     w.ctx = ctx
   }
