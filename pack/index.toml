@@ -162,7 +162,7 @@ hash = "239afa764ad7677aca61c6664f7d4cd6f22be04ed948d1f19d993ef7b97d85d6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "b2b701ea873a687111f9b7c507703b2db591bce376932b85625f3ad53f480ea4"
+hash = "a1d93efe9002828e77988cc8963afd9a4d3aa1cd2ce1e39a1c996fa0d5c97fe1"
 
 [[files]]
 file = "config/jade/server-plugin-overrides.json"
@@ -618,7 +618,7 @@ hash = "4029445c013345e18b303318085e4341047306561890fa538cc6d30fcba17389"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "6bda23ee28c8ee74567938f178d79bd4813f4e4b5338e25cde7ce74893e69ffc"
+hash = "7ed3b6f843977580ae0a0be88839ae1bc7927d3f24e64d62c66940e1c11cae14"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/chz_box.json"
@@ -2474,7 +2474,7 @@ hash = "820f92d2dd58584742106282b14d82ce8e289e19669e288e345b68e79c454b90"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/fremen.json"
-hash = "de84a9ed0a6ba5a510a308d49d42f7dcc77f421be46dc293e863e0a38ddb2f54"
+hash = "5baaa4c8b8f2f4fd39c0a21c9bc479b3c57713b38512761b597e757f55c16934"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/front.json"
@@ -2486,7 +2486,7 @@ hash = "7cd5969adcca8b5353b5a1f1ae8ea7da441c81a13cc04fc960823ad5d41fc368"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/maisons.json"
-hash = "a38d5b4311f7c5c72786a9c19eba3762c1b6a2f22b1267fd05566c675a9d6a1c"
+hash = "794084fe0dca4caae29a79785c37c11399a61e6bc7d1a5cb11264ffb02c8eeb2"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/manette.json"
