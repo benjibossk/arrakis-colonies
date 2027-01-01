@@ -44,7 +44,7 @@ import java.util.regex.Pattern;
 final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final Pattern PIECE = Pattern.compile(
         "(?:dune:(?!stillsuit)|dunemm:(?=stillsuit))"
-            + "(atreides|harkonnen|corrino|kaitain|salusa|fremen_war|fremen|smugglers|bene_gesserit|stillsuit"
+            + "((?:atreides|harkonnen)_(?:recruit|trooper|elite|champion)|atreides|harkonnen|corrino|kaitain|salusa|fremen_war|fremen|smugglers|bene_gesserit|stillsuit"
             + "|fishspeaker|fishcommander|facedancer|tleilaxu|matre|matretrooper|rakispriest|tegveteran|nursery|signaller|skywatcher|weigher|suk_doctor|chz_luthier|chz_envoy|emperor|swordmaster_hk|swordmaster)_(helmet|chestplate|leggings|boots)");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HEAD};
 

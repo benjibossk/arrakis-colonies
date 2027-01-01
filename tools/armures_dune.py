@@ -981,6 +981,15 @@ def figure(l1, l2, yaw, scale=9, size=(230, 330)):
     return im
 
 
+def flat(sets):
+    """item icons and flat fallback layers taken from the outfits in volume"""
+    for fac in sets:
+        for n, l in enumerate(tenues_joueur.repli(fac), 1):
+            l.save(ASSETS / f'models/armor/{fac}_layer_{n}.png')
+        for piece in PIECES:
+            tenues_joueur.icone(RELIEF, fac, piece).save(ASSETS / f'item/{fac}_{piece}.png')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--preview', help='sheet of worn sets, front and back')
@@ -1002,11 +1011,7 @@ def main():
             im.save(ASSETS / f'item/{fac}_{piece}.png')
             slots.alpha_composite(im.resize((128, 128), Image.NEAREST), (i * 180 + 4, j * 140 + 4))
             slots.alpha_composite(im, (i * 180 + 138, j * 140 + 50))
-    for fac in tenues_joueur.ERRANTS + ('swordmaster', 'swordmaster_hk', 'suk_doctor', 'emperor', 'kaitain', 'salusa') + tenues_joueur.CHZ:                     # troops of the late eras: icons and flat fallback, all from the outfit
-        for n, l in enumerate(tenues_joueur.repli(fac), 1):
-            l.save(ASSETS / f'models/armor/{fac}_layer_{n}.png')
-        for piece in PIECES:
-            tenues_joueur.icone(RELIEF, fac, piece).save(ASSETS / f'item/{fac}_{piece}.png')
+    flat(tenues_joueur.ERRANTS + ('swordmaster', 'swordmaster_hk', 'suk_doctor', 'emperor', 'kaitain', 'salusa') + tenues_joueur.CHZ + tenues_joueur.PALIERS)   # troops of the late eras and House tiers
     for piece in tenues_joueur.ICONES['stillsuit']:       # item of the dunemm mod: only its icon is replaced
         STILLSUIT.mkdir(parents=True, exist_ok=True)
         tenues_joueur.icone(RELIEF, 'stillsuit', piece).save(STILLSUIT / f'stillsuit_{piece}.png')
@@ -1014,7 +1019,7 @@ def main():
         sheet.convert('RGB').save(args.preview)
     if args.icons:
         slots.convert('RGB').save(args.icons)
-    print('armour textures written:', (len(PAL) + len(tenues_joueur.ERRANTS) + 6) * 6)
+    print('armour textures written:', (len(PAL) + len(tenues_joueur.ERRANTS) + 6 + len(tenues_joueur.CHZ) + len(tenues_joueur.PALIERS)) * 6)
 
 
 if __name__ == '__main__':

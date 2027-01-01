@@ -30,13 +30,16 @@ REFS['emperor'] = ('pn_shaddam', 'pnj', 'shaddam')          # the coat cut like 
 REFS.update(kaitain=('co_kaitain', 'corrino', 'kaitainguard'), salusa=('co_salusa', 'corrino', 'salusaguard'))   # sardaukar_tenues.py
 CHZ = ('chz_luthier', 'chz_envoy')                       # the two craft people of dune_chz.js: reward, never crafted
 REFS.update({n: ('pn_'+n.replace('_', ''), 'pnj', n.replace('_', '')) for n in CHZ})
+import paliers_dune                                      # House tiers: recruit, trooper, elite, champion (tier 3 = the guard above)
+PALIERS = tuple(paliers_dune.PALIERS)
+REFS.update({n: (nom, maison, nom[3:]+'guard') for n, (nom, maison, _) in paliers_dune.PALIERS.items()})
 COLS = ('er_facedancer', 'er_matre')                       # bare heads: the hood thrown back or the high collar is the head piece
 SLOTS = ('helmet', 'chestplate', 'leggings', 'boots')
 TROIS = ('helmet', 'chestplate', 'leggings')
-ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, swordmaster=SLOTS, swordmaster_hk=SLOTS, suk_doctor=SLOTS, emperor=SLOTS, kaitain=SLOTS, salusa=SLOTS, **{j: SLOTS for j in ERRANTS + CHZ})   # icons taken from the outfit; armures_dune.py draws the others
+ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, swordmaster=SLOTS, swordmaster_hk=SLOTS, suk_doctor=SLOTS, emperor=SLOTS, kaitain=SLOTS, salusa=SLOTS, **{j: SLOTS for j in ERRANTS + CHZ + PALIERS})   # icons taken from the outfit; armures_dune.py draws the others
 PEAUX = ('peau', 'peau_h', 'peau_c', 'peau_f')            # NPC skin: nose, ears
 GROW = .33                                                # shell: just above the outer layer of a player skin (.25)
-FERMES = ('atreides', 'harkonnen', 'corrino', 'fishcommander', 'kaitain', 'salusa')   # closed helmets: the outer head layer of the skin is hidden
+FERMES = ('atreides', 'harkonnen', 'corrino', 'fishcommander', 'kaitain', 'salusa') + paliers_dune.FERMES   # closed helmets: the outer head layer of the skin is hidden
 TAILLE, BOTTE = 8.9, 5.9                                  # a body part starting lower hangs from the belt; a leg part starting lower is the boot
 
 
@@ -57,7 +60,7 @@ def piece(nom, q):
     if q['o'].endswith('arm'): return 'chestplate'
     if q['o'] == 'body':
         if q['y'] < TAILLE or nom.startswith('bg_'): return 'chestplate'                         # a robe keeps its cord
-        return 'chestplate' if nom == 'co_garde' and q['a'] == 'cape' else 'leggings'             # half cape hung under the backpack
+        return 'chestplate' if nom in ('co_garde', 'at_champion', 'hk_champion') and q['a'] == 'cape' else 'leggings'   # cape hung from the shoulders, whole
     return 'leggings' if q['y'] < BOTTE or nom.startswith('bg_') else 'boots'                    # hem of the robe
 
 
@@ -116,13 +119,14 @@ def decoupe(r, src, peau):
     return dict(source=nom, texture=[L, H2], parts=vet+parts), t, gl
 
 
-def modeles():
-    """faction -> (generator object, NPC skin)"""
+def modeles(seuls=None):
+    """faction -> (generator object, NPC skin); seuls = only these sets"""
     import habitants_dune as H, tenue_guerre_fremen as G, tenue_distille as D, errants_dune as E
     import drape_fremen
     from relief_pillards import R
     out = {}
     for fac, (nom, _, _) in REFS.items():
+        if seuls and fac not in seuls: continue
         h, cl = nom.split('_'); r = R(nom)
         if h == 'fw': getattr(G, cl)(r, G.PAL); peau = G.peau(cl)
         elif h == 'er': dessin, p, *_ = E.METIERS[cl]; dessin(r); peau = H.base(p, 'garde', 'a', False)   # the wide arms of the skin, also for a woman
@@ -132,6 +136,7 @@ def modeles():
             g = next(n for n in N.GENS if N.job(n) == cl); N.GENS[g][0](r); peau = N.peau(g)
         elif cl in ('kaitain', 'salusa'):
             import sardaukar_tenues as S; r, peau = S.modele(cl)
+        elif fac in PALIERS: r, peau = paliers_dune.modele(nom)
         else:
             H.bg_robe(r, H.P[h], cl in H.BG_CL) if h == 'bg' else H.CL[cl](r, H.P[h], h)
             peau = H.base(h, cl, 'a', False)
@@ -139,8 +144,8 @@ def modeles():
     return out
 
 
-def ecrire(reliefs):
-    for fac, (r, peau) in modeles().items():
+def ecrire(reliefs, seuls=None):
+    for fac, (r, peau) in modeles(seuls).items():
         if REFS[fac][1]: j, t, gl = decoupe(r, reliefs[0], peau)
         else:                                             # no NPC wears it: its uncut relief is not shipped
             with tempfile.TemporaryDirectory() as tmp: r.ecrit([tmp]); j, t, gl = decoupe(r, tmp, peau)
@@ -149,7 +154,7 @@ def ecrire(reliefs):
         for d in reliefs:
             json.dump(j, open(f'{d}/relief/tenue_{fac}.json', 'w')); t.save(f'{d}/textures/relief/tenue_{fac}.png')
             if gl: gl.save(f'{d}/textures/relief/tenue_{fac}_lueur.png')
-    print('player outfits', len(REFS))
+    print('player outfits', len(seuls or REFS))
 
 
 # ---------------------------------------------------------------- what the mod does with the file, for checks and previews
@@ -158,7 +163,7 @@ def repli(fac):
     import habitants_dune as H, errants_dune as E
     import pnj_dune                                            # registers the palette of the armsmaster
     import sardaukar_tenues                                    # and of the court and Salusa Sardaukar
-    pal = dict(swordmaster='sm', swordmaster_hk='smh', suk_doctor='sk', emperor='sh', kaitain='sdk', salusa='sds', chz_luthier='cz', chz_envoy='ez').get(fac) or E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
+    pal = dict(swordmaster='sm', swordmaster_hk='smh', suk_doctor='sk', emperor='sh', kaitain='sdk', salusa='sds', chz_luthier='cz', chz_envoy='ez', **{n: p for n, (_, _, p) in paliers_dune.PALIERS.items()}).get(fac) or E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
     for z in ((16, 16, 40, 32), (40, 16, 56, 27)): l1.paste(peau.crop(z), z[:2])
     l1.paste(peau.crop((0, 28, 16, 32)), (0, 28)); l2.paste(peau.crop((0, 16, 16, 28)), (0, 16)); l2.paste(peau.crop((16, 28, 40, 32)), (16, 28))
     tissu = H.rgb(E.MAT[H.P[pal]['a']])+(255,)
@@ -217,8 +222,11 @@ def icone(ar, fac, slot):
     """32x32 inventory icon: the piece itself, seen from the front left, with a dark outline"""
     import apercu_relief as A
     j = json.load(open(f'{ar}/relief/tenue_{fac}.json')); t = np.array(Image.open(f'{ar}/textures/relief/tenue_{fac}.png').convert('RGBA'))
-    pose = dict(A.OS, **{o: (x, 12)+A.OS[o][2:] for o, x in (('right_leg', -2.9), ('left_leg', 2.9))}) if slot == 'leggings' else A.OS   # legs apart
-    a = np.array(A.rendu(np.zeros((64, 64, 4), 'uint8'), [(porte(j, (slot,)), t)], 10 if slot == 'leggings' else 24, 9, pose)).astype(float)
+    bo = 1.4 if slot == 'boots' and fac in PALIERS else 0      # the two boots side by side
+    pose = dict(A.OS, **{o: (x, 12)+A.OS[o][2:] for o, x in (('right_leg', -2.9-bo), ('left_leg', 2.9+bo))}) if slot == 'leggings' or bo else A.OS   # legs apart
+    fond = np.zeros((64, 64, 4), 'uint8')
+    if (fac, slot) == ('harkonnen_recruit', 'helmet'): fond[:16, :32] = (13, 12, 13, 255)      # the cowl shows a dark hollow, not its own cloth
+    a = np.array(A.rendu(fond, [(porte(j, (slot,)), t)], 10 if slot == 'leggings' else 52 if bo else 24, 9, pose)).astype(float)
     plein = (np.abs(a-a[0, 0]).sum(2) > 0).astype(float); ys, xs = np.nonzero(plein)
     a, plein = a[ys.min():ys.max()+1, xs.min():xs.max()+1], plein[ys.min():ys.max()+1, xs.min():xs.max()+1]
     h, w = plein.shape; k = 30/max(h, w); n = max(1, round(w*k)), max(1, round(h*k))
