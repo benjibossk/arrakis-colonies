@@ -8325,6 +8325,7 @@
   "dune.sge.whose": "Este terreno é de %s. Você pode construir e lutar nele.",
   "dune.sge.guard": "Guarda contratado",
   "dune.sge.post": "Um guarda ficará aqui durante o ataque: %1$s de %2$s.",
+  "dune.sge.match": "Eles contam os seus guardas: espere pelo menos %s soldados. Os seus muros farão a diferença.",
   "dune.sge.unpost": "O guarda foi dispensado: %1$s de %2$s.",
   "dune.sge.begins": "O ataque começa: %1$s inimigos, %2$s, por este lado: %3$s.",
   "dune.sge.bar": "Inimigos: %1$s - centro ocupado: %2$s de %3$s - tempo: %4$s",

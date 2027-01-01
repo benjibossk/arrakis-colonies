@@ -8325,6 +8325,7 @@
   "dune.sge.whose": "这块地由%s租下。你可以在那里建造和战斗。",
   "dune.sge.guard": "雇佣的守卫",
   "dune.sge.post": "进攻期间会有守卫站在这里：%1$s / %2$s。",
+  "dune.sge.match": "他们会数你的守卫：至少会来%s名士兵。胜负取决于你的城墙。",
   "dune.sge.unpost": "守卫已遣散：%1$s / %2$s。",
   "dune.sge.begins": "进攻开始：敌人%1$s名，%2$s，来自：%3$s。",
   "dune.sge.bar": "敌人：%1$s - 中央被占：%2$s / %3$s - 剩余：%4$s",
