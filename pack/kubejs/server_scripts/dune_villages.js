@@ -134,6 +134,7 @@ function vilCard(s, p) {
     dvTellraw(s, p, ['  ', dvButton('vil.give_button', 'green', '/dune_village give')])
   }
   vfrCard(s, p, v)   // dune_villages_friends.js
+  vesCard(s, p, v, h.st)   // dune_villages_escort.js
   if (typeof lvbVillage == 'function') lvbVillage(s, p, h)   // dune_banners.js
   if (typeof rlyVillage == 'function') rlyVillage(s, p, h)   // dune_rally.js
   if (mine) {
@@ -340,6 +341,7 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('claim').executes(later(vilClaim)))
     .then(C.literal('bed').executes(later(vfrBed)))   // dune_villages_friends.js
     .then(C.literal('guide').executes(later(vfrAsk)))
+    .then(C.literal('escort').executes(later(vesAsk)))   // dune_villages_escort.js
     .then(C.literal('sell').executes(later(hakSell)))   // dune_villages_harkonnen.js
     .then(C.literal('oath').executes(later(vilOath)))
     .then(C.literal('name').then(C.argument('n', A.INTEGER.create(e)).executes(c => {
