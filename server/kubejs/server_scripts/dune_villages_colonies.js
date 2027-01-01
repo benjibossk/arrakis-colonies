@@ -287,9 +287,9 @@ function vcoLook(s, k, e, near) {
 function vcoChief(s, k, v, law, level, near) {
   if (!near.some(p => Math.hypot(p.x - v.x, p.z - v.z) < VCO.back)) return
   const tag = VIL_HOUSES[law.house].npc
-  let there = false
-  level.getEntitiesWithin(AABB.of(v.x - 24, v.y - 12, v.z - 24, v.x + 24, v.y + 12, v.z + 24)).forEach(en => { if (en.tags.contains(tag) == true) there = true })
-  if (there) { delete vilMissed[k]; return }
+  const there = []
+  level.getEntitiesWithin(AABB.of(v.x - 24, v.y - 12, v.z - 24, v.x + 24, v.y + 12, v.z + 24)).forEach(en => { if (en.tags.contains(tag) == true) there.push(en) })
+  if (there.length) { delete vilMissed[k]; if (!vilFighting(k)) vilTwins(there, v, k); return }
   vilMissed[k] = (vilMissed[k] || 0) + 1
   if (vilMissed[k] < 2 || vilFighting(k)) return
   delete vilMissed[k]
