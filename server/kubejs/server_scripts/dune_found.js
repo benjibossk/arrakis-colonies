@@ -3,8 +3,9 @@
 // asked for it (persistentData dune_found_due): worlds already running and the other Houses keep the old way.
 // State of a team: server.persistentData 'dune_found', one JSON by FTB team. Places come from structures by name.
 const FND = { trust: 4, bread: 16, fish: 8, clues: 3, hold: 120, wave: 40, price: 60, reach: 56, cache: 40, calm: 3 }
-// the castle is 70 x 70 (structure_set box): its middle, and the ground a town may take around it (from its corner)
-const FND_CASTLE = 35, FND_TOWN = { x1: -55, z1: -16, x2: 184, z2: 223 }
+// the ground the town of Caladan may take, from the middle of the castle (what /locate answers) as x1, z1, x2, z2:
+// one box for each way the place may be turned, 16 blocks of margin in
+const FND_TOWNS = [[-98, -59, 157, 196], [-196, -98, 59, 157], [-157, -196, 98, 59], [-59, -157, 196, 98]]
 const FoundColonies = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const FND_HALL = 'minecolonies:blockhuttownhall', FND_WORLD = 'dune:caladan'
 const fndFresh = () => ({ t: 0, m: 0, b: 0, c: 0, k: [], h: 0, out: 0, q: 0, a: 0, r: 0 })
@@ -177,17 +178,20 @@ function fndMoved(s, key, st) {
   fndSave(s, key, st)
   fndTeam(s, key).forEach(p => { p.tell(TR('found.tasks_done').color('green')); fndWhere(p, 'found.cache', st.cache) })
 }
-// dry land 190 to 240 blocks from the middle of the castle, out of any town around it; the biome is asked of the
-// noise, no chunk is loaded. Nothing after 60 draws: the last one
-const fndInTown = (c, keep) => c.x >= keep.x + FND_TOWN.x1 && c.x <= keep.x + FND_TOWN.x2 && c.z >= keep.z + FND_TOWN.z1 && c.z <= keep.z + FND_TOWN.z2
-const fndCentre = st => ({ x: st.keep.x + FND_CASTLE, z: st.keep.z + FND_CASTLE })
+// dry land 190 to 240 blocks from the middle of the castle, never on the ground of the town around it; the biome is
+// asked of the noise, no chunk is loaded. Nothing dry after 60 draws: the first one out of the town
+const fndInTown = (c, keep) => FND_TOWNS.some(t => c.x >= keep.x + t[0] && c.z >= keep.z + t[1] && c.x <= keep.x + t[2] && c.z <= keep.z + t[3])
 function fndDry(s, keep) {
-  const level = s.getLevel(FND_WORLD), from = { x: keep.x + FND_CASTLE, z: keep.z + FND_CASTLE }
-  let at = null
+  const level = s.getLevel(FND_WORLD)
+  let at = null, spare = null
   for (let i = 0; i < 60 && !at; i++) {
-    let c = opsAround(s, FND_WORLD, from.x, from.z, 190, 240, false)
-    if (i == 59 || (!fndInTown(c, keep) && String(level.getUncachedNoiseBiome(c.x >> 2, 20, c.z >> 2).getRegisteredName()).indexOf('ocean') < 0)) at = c
+    let c = opsAround(s, FND_WORLD, keep.x, keep.z, 190, 240, false)
+    if (fndInTown(c, keep)) continue
+    spare = spare || c
+    if (String(level.getUncachedNoiseBiome(c.x >> 2, 20, c.z >> 2).getRegisteredName()).indexOf('ocean') < 0) at = c
   }
+  // 215 blocks south of the middle is out of all four boxes
+  at = at || spare || { x: keep.x, z: keep.z + 215 }
   return { x: Math.floor(at.x), z: Math.floor(at.z) }
 }
 function fndBuy(s, p) {
@@ -303,7 +307,7 @@ function fndLinger(s, st, foes, p, team) {
   }
 }
 function fndGate(s, key, st, team) {
-  const centre = fndCentre(st), near = fndNear(team, centre, FND.reach)
+  const centre = st.keep, near = fndNear(team, centre, FND.reach)
   if (!near.length || fndHeld(st)) return false
   const p = near[0], tag = 'fnd_g_' + key.substring(0, 8)
   if (st.h < FND.hold) {

@@ -184,11 +184,16 @@ assert.strictEqual(dry.state().a, 1, 'never a dead end')
 assert.strictEqual(dry.heard('a', 'found.cache_moved'), 3)
 assert.strictEqual(dry.heard('a', 'found.cache_free'), 1)
 assert.strictEqual(dry.ctx.fndStage(dry.state()), 'buy')
-// the cache is out of the town around the castle, 190 to 240 blocks from its middle
-for (let i = 0; i < 200; i++) {
-  const c = dry.ctx.fndDry(dry.server, { x: 500, z: 500 }), d = Math.hypot(c.x - 535, c.z - 535)
-  assert(d >= 189 && d <= 241, 'distance ' + d)
+// the cache is never in the town around the castle, whichever way it turned: for each turn a draw inside its box is
+// refused and one just past it is kept (keep is the middle of the castle)
+const draw = at => { let n = 0; dry.ctx.opsAround = () => n++ ? { x: 500, z: 716 } : { x: 500 + at[0], z: 500 + at[1] }; return dry.ctx.fndDry(dry.server, { x: 500, z: 500 }) }
+for (const [inside, outside] of [[[150, 190], [150, 197]], [[-190, 150], [-197, 150]], [[-150, -190], [-150, -197]], [[190, -150], [197, -150]]]) {
+  assert.deepStrictEqual({ ...draw(inside) }, { x: 500, z: 716 }, 'in the town: ' + inside)
+  assert.deepStrictEqual({ ...draw(outside) }, { x: 500 + outside[0], z: 500 + outside[1] }, 'out of the town: ' + outside)
 }
+// nothing but the town is ever drawn: still out of it
+dry.ctx.opsAround = () => ({ x: 600, z: 500 })
+assert.deepStrictEqual({ ...dry.ctx.fndDry(dry.server, { x: 500, z: 500 }) }, { x: 500, z: 715 })
 
 // C2: on a tower nobody can be sent: told to come down, then the wave comes to the ground and the count goes on
 const tower = world(['a'])
