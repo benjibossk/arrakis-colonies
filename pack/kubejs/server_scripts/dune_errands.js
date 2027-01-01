@@ -74,7 +74,9 @@ function errOfferOf(s, p, st, en, folk) {
   const kind = errKind(en)
   if (!kind) return null
   const other = folk.filter(o => String(o.uuid) != String(en.uuid))[0]
-  return errOffer(errRoll(st, errDayOf(s.overworld().time)), String(en.uuid), kind, errCtx(s, p, !!other))
+  const ctx = errCtx(s, p, !!other)
+  ctx.must = kind == 'fisher' && typeof fndWants == 'function' && fndWants(s, p)   // dune_found.js
+  return errOffer(errRoll(st, errDayOf(s.overworld().time)), String(en.uuid), kind, ctx)
 }
 const errButton = (key, color, cmd) => ({ translate: 'dune.dmd.btn.' + key, color: color, clickEvent: { action: 'run_command', value: cmd } })
 const errButtons = (s, p, list) => {

@@ -95,12 +95,13 @@ function errFits(req, kind, ctx) {
   if (req.fam == 'message' && !ctx.other) return false
   return req.id != ctx.last && !ctx.held.some(id => id == req.id)
 }
-// what this inhabitant asks of this player today, or null. ctx: day, house, foe(f), friend(f), other (somebody to carry a word to)
+// what this inhabitant asks of this player today, or null. ctx: day, house, foe(f), friend(f), other (somebody to carry a word to),
+// must: this one always has something (a fisher while the town's trust is still to earn, dune_found.js)
 function errOffer(st, who, kind, ctx) {
-  if (st.run.length >= ERR.max || st.paid >= ERR.paid || st.no.indexOf(who) >= 0) return null
+  if (st.run.length >= ERR.max || !ctx.must && st.paid >= ERR.paid || st.no.indexOf(who) >= 0) return null
   if (st.run.some(r => r.giver == who)) return null
   const h = errHash(ctx.day + ':' + who)
-  if (h % 100 >= ERR.chance) return null
+  if (!ctx.must && h % 100 >= ERR.chance) return null
   ctx.last = st.last
   ctx.held = st.run.map(r => r.id)
   const fit = ERR_REQS.filter(r => errFits(r, kind, ctx))

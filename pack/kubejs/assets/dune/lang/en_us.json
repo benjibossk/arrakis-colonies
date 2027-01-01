@@ -15101,7 +15101,7 @@
   "dune.pot.reward": "Quest pot: %s Solari, shared",
   "dune.pot.share": "Your share of the quest pot: %s Solari (a team of %s).",
   "dune.pot.away": "While you were away, the team set %s Solari aside for you.",
-  "dune.found.brief": "To found your own town on Caladan, earn the right: help its people, then speak to the Duke's officer.",
+  "dune.found.brief": "A town on Caladan must be earned: help its people, then see the officer.",
   "dune.found.trust": "Trust of the town: %s/%s requests done.",
   "dune.found.card_trust": "Officer: a town is not given to strangers. Help the people of Caladan, the fishers on the quay first: %s/%s requests.",
   "dune.found.card_offer": "Officer: the town speaks well of you. The guard is hungry, there are whispers, and the gate is watched. Will you help?",

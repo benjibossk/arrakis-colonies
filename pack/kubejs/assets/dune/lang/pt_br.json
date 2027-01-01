@@ -15101,7 +15101,7 @@
   "dune.pot.reward": "Caixa da missão: %s solaris",
   "dune.pot.share": "Sua parte da caixa: %s solaris (equipe de %s).",
   "dune.pot.away": "Enquanto você estava fora, a equipe guardou %s solaris para você.",
-  "dune.found.brief": "Para fundar sua própria cidade em Caladan, conquiste o direito: ajude o povo e fale com o oficial do duque.",
+  "dune.found.brief": "Uma cidade em Caladan se conquista: ajude o povo e depois fale com o oficial.",
   "dune.found.trust": "Confiança da cidade: %s/%s pedidos atendidos.",
   "dune.found.card_trust": "Oficial: não se confia uma cidade a desconhecidos. Ajude o povo de Caladan, primeiro os pescadores no cais: %s/%s pedidos.",
   "dune.found.card_offer": "Oficial: a cidade fala bem de você. A guarda tem fome, há boatos e vigiam o portão. Vai nos ajudar?",
