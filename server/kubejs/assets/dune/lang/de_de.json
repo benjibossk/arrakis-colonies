@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "Männer, die keine Fischer waren, fragten, wie viele nachts die Burg bewachen.",
   "dune.found.clue_2": "Ich sah Kisten, im Dunkeln an Land gebracht, mit einem Greif gezeichnet.",
   "dune.found.clue_3": "Folge den Karrenspuren ins Land. Sie enden, wo niemand fischt.",
-  "dune.found.officer_far": "Komm näher an den Offizier des Herzogs."
+  "dune.found.officer_far": "Komm näher an den Offizier des Herzogs.",
+  "dune.csl.step.found_trust": "Gründungsrecht: Geh zum Offizier des Herzogs am Hafen von Caladan. Die Stadt muss dir vertrauen: %s/%s Bitten der Einwohner erfüllt.",
+  "dune.csl.step.found_offer": "Die Stadt spricht gut von dir: Geh zurück zum Offizier des Herzogs am Hafen von Caladan, für den Auftrag.",
+  "dune.csl.step.found_tasks": "Auftrag: Brot %s/%s und gebratener Kabeljau %s/%s für den Offizier, Hinweise %s/%s von Einwohnern, Burgtor gehalten %s/%s s.",
+  "dune.csl.step.found_cache": "Das Versteck der Harkonnen ist gefunden: Nimm es ein.",
+  "dune.csl.step.found_buy": "Das Versteck ist genommen: Kauf den Titel beim Offizier des Herzogs, %s Solari."
 }

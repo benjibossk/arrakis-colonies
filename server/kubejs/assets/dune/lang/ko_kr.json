@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "어부가 아닌 사내들이 밤에 성을 지키는 경비가 몇이냐고 묻더군.",
   "dune.found.clue_2": "어둠 속에서 내려진 상자를 봤어. 그리핀 표시가 있었지.",
   "dune.found.clue_3": "수레 자국을 따라 내륙으로 가 보게. 아무도 고기를 잡지 않는 곳에서 끊기네.",
-  "dune.found.officer_far": "공작의 장교에게 더 가까이 가세요."
+  "dune.found.officer_far": "공작의 장교에게 더 가까이 가세요.",
+  "dune.csl.step.found_trust": "건설 권리: 칼라단 항구의 공작 장교를 찾아가라. 먼저 마을의 신뢰가 필요하다: 주민 부탁 %s/%s.",
+  "dune.csl.step.found_offer": "마을이 당신을 좋게 말한다: 칼라단 항구의 공작 장교에게 돌아가 임무를 받아라.",
+  "dune.csl.step.found_tasks": "임무: 장교에게 빵 %s/%s, 익힌 대구 %s/%s, 주민에게서 단서 %s/%s, 성문 사수 %s/%s초.",
+  "dune.csl.step.found_cache": "하코넨 은닉처를 찾았다: 가서 점령하라.",
+  "dune.csl.step.found_buy": "은닉처를 점령했다: 공작 장교에게서 칭호를 사라, %s 솔라리."
 }

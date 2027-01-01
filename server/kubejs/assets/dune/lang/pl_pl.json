@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "Ludzie, którzy nie byli rybakami, pytali, ilu strażników czuwa nocą na zamku.",
   "dune.found.clue_2": "Widziałem skrzynie wyładowane po ciemku, ze znakiem gryfa.",
   "dune.found.clue_3": "Idź śladami wozu w głąb lądu. Kończą się tam, gdzie nikt nie łowi.",
-  "dune.found.officer_far": "Podejdź bliżej do oficera księcia."
+  "dune.found.officer_far": "Podejdź bliżej do oficera księcia.",
+  "dune.csl.step.found_trust": "Prawo założenia: idź do oficera księcia w porcie Kaladanu. Miasto musi ci zaufać: %s/%s próśb mieszkańców.",
+  "dune.csl.step.found_offer": "Miasto dobrze o tobie mówi: wróć do oficera księcia w porcie Kaladanu po zadanie.",
+  "dune.csl.step.found_tasks": "Zadanie: chleb %s/%s i pieczony dorsz %s/%s dla oficera, tropy %s/%s od mieszkańców, brama zamku utrzymana %s/%s s.",
+  "dune.csl.step.found_cache": "Skrytka Harkonnenów namierzona: idź ją zdobyć.",
+  "dune.csl.step.found_buy": "Skrytka zdobyta: kup tytuł u oficera księcia, %s solari."
 }

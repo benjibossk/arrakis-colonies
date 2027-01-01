@@ -55,7 +55,7 @@
 	quest.09541184933BFCC5.title: "Le premier bâtisseur"
 	quest.0A33B79BB36F2325.quest_desc: ["Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.0A33B79BB36F2325.title: "Le prix du silence"
-	quest.0A71892E3C4E6F25.quest_desc: ["Parlez à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan."]
+	quest.0A71892E3C4E6F25.quest_desc: ["Parlez à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan. Avant toute colonie, la ville doit vous faire confiance : aidez ses habitants."]
 	quest.0A71892E3C4E6F25.title: "Les ordres de Caladan"
 	quest.0AB0F58E4D2986F6.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 5; Casernes (niveau 1); Escouades levées à la caserne : 2."]
 	quest.0AB0F58E4D2986F6.title: "La discipline de Salusa"
@@ -457,7 +457,7 @@
 	quest.6CDE29D3B9723201.title: "L'eau cachée"
 	quest.6D511415EE25B728.quest_desc: ["Traitez avec les Fremen : des anneaux d'eau en gage de confiance, et ils vous laissent franchir leurs sables. Choisissez cette route, ou l'autre."]
 	quest.6D511415EE25B728.title: "Le pacte du sietch"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Placez l'hôtel de ville avec l'outil de construction, dans le style de votre Maison, puis utilisez le bloc pour fonder la colonie. Les quatre premiers colons arrivent seuls. Le terrain alentour est désormais à vous."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Placez l'hôtel de ville avec l'outil de construction, dans le style de votre Maison, puis utilisez le bloc pour fonder la colonie. Les quatre premiers colons arrivent seuls. Le terrain alentour est désormais à vous. Maison Atréides : il faut d'abord le titre, voyez l'officier du duc sur Caladan."]
 	quest.6F46A2B2E7F60FA1.title: "Fonder la colonie"
 	quest.6F75A7446E12D4BD.quest_desc: ["La planète-prison de l'Empereur, où l'on forge les Sardaukar. Le terminal de la Guilde y indique le lieu le plus proche : un terrain de revue ou une prison. Allez-y armé, personne ne vous accueillera."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"

@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "Men who were not fishers asked how many guard the castle at night.",
   "dune.found.clue_2": "I saw crates landed in the dark, marked with a black ram... no, a griffin.",
   "dune.found.clue_3": "Follow the cart tracks inland. They stop where nobody fishes.",
-  "dune.found.officer_far": "Come closer to the Duke's officer."
+  "dune.found.officer_far": "Come closer to the Duke's officer.",
+  "dune.csl.step.found_trust": "The right to found: see the Duke's officer at the Caladan port. The town must trust you first: %s/%s requests of its people done.",
+  "dune.csl.step.found_offer": "The town speaks well of you: go back to the Duke's officer at the Caladan port for the mission.",
+  "dune.csl.step.found_tasks": "Mission: bread %s/%s and cooked cod %s/%s for the officer, clues %s/%s from the people, castle gate held %s/%s s.",
+  "dune.csl.step.found_cache": "The Harkonnen cache is found: go and take it.",
+  "dune.csl.step.found_buy": "The cache is taken: buy the title from the Duke's officer, %s solari."
 }

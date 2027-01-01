@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "Unos hombres que no eran pescadores preguntaban cuántos vigilan el castillo de noche.",
   "dune.found.clue_2": "Vi cajas desembarcadas a oscuras, marcadas con un grifo.",
   "dune.found.clue_3": "Sigue las rodadas de carro tierra adentro. Acaban donde nadie pesca.",
-  "dune.found.officer_far": "Acércate al oficial del duque."
+  "dune.found.officer_far": "Acércate al oficial del duque.",
+  "dune.csl.step.found_trust": "El derecho a fundar: ve al oficial del duque en el puerto de Caladan. La ciudad debe confiar en ti: %s/%s encargos de sus habitantes.",
+  "dune.csl.step.found_offer": "La ciudad habla bien de ti: vuelve al oficial del duque, en el puerto de Caladan, por la misión.",
+  "dune.csl.step.found_tasks": "Misión: pan %s/%s y bacalao cocinado %s/%s para el oficial, pistas %s/%s de los habitantes, puerta del castillo %s/%s s.",
+  "dune.csl.step.found_cache": "El escondite harkonnen está localizado: ve a tomarlo.",
+  "dune.csl.step.found_buy": "El escondite es tuyo: compra el título al oficial del duque, %s solaris."
 }

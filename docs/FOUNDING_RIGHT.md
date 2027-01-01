@@ -11,7 +11,7 @@ Worlds already running, players already sworn and players of another House chang
 the FTB team: what one member does counts for all, and the title frees every member who is online. A member who is
 offline at that moment is freed as soon as they are back online.
 
-## Stages
+If somebody closes the requests (lot `errands`), trust could not be earned: nobody is then asked for the right, those\nwho were get their town hall back and stay free. A lot that is only still to open changes nothing.\n\nThe player is guided by the officer's card, by the counsellor (the stage the team is at) and by two lines of the\nquest book (`c00h/atreides_meet`, `c025/hall`).\n\n## Stages
 | Stage | What the group does | What it reuses |
 | --- | --- | --- |
 | 1. Trust | finish 4 small requests of people of Caladan | `dune_errands.js` (lot `errands`, open) |

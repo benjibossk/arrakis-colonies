@@ -15129,5 +15129,10 @@
   "dune.found.clue_1": "Uomini che non erano pescatori chiedevano quanti sorvegliano il castello di notte.",
   "dune.found.clue_2": "Ho visto casse sbarcate al buio, segnate con un grifone.",
   "dune.found.clue_3": "Segui le tracce dei carri nell'entroterra. Finiscono dove nessuno pesca.",
-  "dune.found.officer_far": "Avvicinati all'ufficiale del duca."
+  "dune.found.officer_far": "Avvicinati all'ufficiale del duca.",
+  "dune.csl.step.found_trust": "Il diritto di fondare: parla con l'ufficiale del duca al porto di Caladan. La città deve fidarsi di te: %s/%s richieste degli abitanti.",
+  "dune.csl.step.found_offer": "La città parla bene di te: torna dall'ufficiale del duca, al porto di Caladan, per la missione.",
+  "dune.csl.step.found_tasks": "Missione: pane %s/%s e merluzzo cotto %s/%s per l'ufficiale, indizi %s/%s dagli abitanti, porta del castello %s/%s s.",
+  "dune.csl.step.found_cache": "Il nascondiglio harkonnen è stato trovato: vai a prenderlo.",
+  "dune.csl.step.found_buy": "Il nascondiglio è preso: compra il titolo dall'ufficiale del duca, %s solari."
 }

@@ -5,7 +5,7 @@ const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_script
 const HALL = 'minecolonies:blockhuttownhall'
 
 function world(names, owned) {
-  const w = { players: [], soldiers: [], saved: {}, said: [], events: {}, cmds: {}, finds: [] }
+  const w = { players: [], soldiers: [], keys: [], saved: {}, said: [], events: {}, cmds: {}, finds: [] }
   const data = () => { const m = {}; return { getBoolean: k => !!m[k], putBoolean: (k, v) => { m[k] = v }, getInt: k => m[k] || 0, putInt: (k, v) => { m[k] = v }, getString: k => m[k] || '', putString: (k, v) => { m[k] = v } } }
   const level = { dimension: 'dune:caladan', getHeight: () => 64, getEntities: () => w.soldiers, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:caladan_coast' }) }
   names.forEach(n => {
@@ -14,7 +14,7 @@ function world(names, owned) {
     w.players.push(p)
   })
   const server = w.server = {
-    persistentData: data(), getLevel: () => level,
+    persistentData: Object.assign(data(), { contains: k => w.keys.indexOf(k) >= 0 }), getLevel: () => level,
     runCommandSilent: c => {
       let m = /^clear (\S+) (\S+) (\d+)$/.exec(c)
       assert(m, 'unexpected command ' + c)
@@ -24,6 +24,7 @@ function world(names, owned) {
     }
   }
   const team = w.players.map(p => p.uuid)
+  w.players.forEach(p => { p.server = server })
   const ctx = {
     FactionTeams: { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ getTeamForPlayerID: () => ({ isPresent: () => true, get: () => ({ getId: () => 'team-0001', getMembers: () => team }) }) }) }) },
     Java: { loadClass: () => ({ getInstance: () => ({ getAllColonies: () => (owned || []).map(u => ({ getPermissions: () => ({ getOwner: () => u }) })) }) }) },
@@ -123,4 +124,19 @@ w.players.forEach(p => { p.inv[HALL] = 1 })
 w.sec(3)
 assert(w.players.every(p => p.inv[HALL] === 1), 'old way kept')
 assert(!w.said.length, 'nothing said to them: ' + w.said)
+// the requests closed by somebody: nobody is held up, whether they swore before or after
+const shut = world(['late', 'soon'])
+shut.ctx.fndOath(shut.players[0], 'atreides')
+shut.players[0].inv[HALL] = 1
+shut.sec(2)
+assert.strictEqual(shut.players[0].inv[HALL], 0)
+shut.keys.push('dune_errands') // present and false: closed
+shut.sec(2)
+assert.strictEqual(shut.players[0].inv[HALL], 1, 'the hall is handed back')
+shut.ctx.fndOath(shut.players[1], 'atreides')
+assert(!shut.players[1].persistentData.getBoolean('dune_found_due'), 'nothing asked while closed')
+// open again: a player freed stays free
+shut.server.persistentData.putBoolean('dune_errands', true)
+shut.sec(2)
+assert.strictEqual(shut.players[0].inv[HALL], 1)
 console.log('found: ok')

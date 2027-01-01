@@ -190,6 +190,9 @@ Money of the quest book is one pot for the team, not a full reward for each memb
 
 Code: `server/kubejs/server_scripts/dune_pot.js`, test `tools/test_pot.js`.
 
+The size is not frozen when a quest is completed: KubeJS has no completion event without the FTB XMod Compat mod,
+which the pack does not carry, and a second auto-claimed reward on every quest was judged not worth it.
+
 ## Caravans (Chronicle Caravans)
 
 Wares and prices: `config/dune-caravans.json`; rules checked by `tools/test_caravans.js`; see `docs/CARAVANS.md`.

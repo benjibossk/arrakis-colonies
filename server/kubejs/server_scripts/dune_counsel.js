@@ -142,17 +142,28 @@ const cslHall = facts => {
   const h = facts.buildings.filter(b => b.type == 'townhall')[0]
   return h ? { dim: facts.dim, x: h.x, y: h.y, z: h.z } : null
 }
+// House Atreides still has to earn the right to found (dune_found.js): the officer, then the stage the team is at
+function cslFound(s, p) {
+  if (typeof fndDue != 'function' || !fndDue(p)) return null
+  const st = fndState(s, fndKey(p)), stage = fndStage(st), port = dvStored(s, 'caladan')
+  const on = at => at ? { dim: FND_WORLD, x: at.x, y: at.y || 64, z: at.z } : null
+  if (stage == 'trust') return { key: 'found_trust', args: [String(st.t), String(FND.trust)], at: on(port) }
+  if (stage == 'offer') return { key: 'found_offer', at: on(port) }
+  if (stage == 'tasks') return { key: 'found_tasks', args: [st.b, FND.bread, st.c, FND.fish, st.k.length, FND.clues, Math.min(st.h, FND.hold), FND.hold].map(String), at: on(st.keep) }
+  if (stage == 'cache') return { key: 'found_cache', at: on(st.cache) }
+  return stage == 'buy' ? { key: 'found_buy', args: [String(FND.price)], at: on(port) } : null
+}
 // { key, args, at: a place, go: [text, colour, command] }: a single answer, the first that holds
 function cslStep(s, p) {
   const f = getFaction(p)
   if (!f) return { key: 'oath', go: ['oath.open', 'aqua', '/ftbquests open_book'] }
-  if (homePlanet(p) !== '') return { key: 'home' }
+  if (homePlanet(p) !== '') return cslFound(s, p) || { key: 'home' }
   if (battleMem.run) return { key: 'battle', go: ['csl.go.battle', 'red', '/dune_battle'] }
   const ops = opsLoad(s)
   if (opsLive(ops)) return { key: 'mission_run', args: [opsName(ops.run)], go: ['csl.go.mission', 'gold', '/dune_mission'] }
   if (!dvQuestDone(p, DV_ACT_ONE)) return { key: 'suit', go: ['oath.open', 'aqua', '/ftbquests open_book'] }
   const all = councilAll().filter(c => councilRank(c, p)), c = councilMine(p) || all[0]
-  if (!c) return { key: 'townhall_0', go: ['oath.open', 'aqua', '/ftbquests open_book'] }
+  if (!c) return cslFound(s, p) || { key: 'townhall_0', go: ['oath.open', 'aqua', '/ftbquests open_book'] }
   const facts = councilFacts(c), hut = cslColonyStep(facts), hall = cslHall(facts)
   if (hut) return { key: hut, at: hall }
   if (!dvTravelOpen(p)) return { key: 'spice', go: ['oath.open', 'aqua', '/ftbquests open_book'] }

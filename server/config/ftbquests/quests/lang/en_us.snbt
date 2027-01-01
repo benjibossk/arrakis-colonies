@@ -55,7 +55,7 @@
 	quest.09541184933BFCC5.title: "The First Builder"
 	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay.", "The last act opens once the town, the force and the machines of act III are ready."]
 	quest.0A33B79BB36F2325.title: "The Price of Silence"
-	quest.0A71892E3C4E6F25.quest_desc: ["Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport."]
+	quest.0A71892E3C4E6F25.quest_desc: ["Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport. Before a colony, the town must trust you: help its people."]
 	quest.0A71892E3C4E6F25.title: "Orders from Caladan"
 	quest.0AB0F58E4D2986F6.quest_desc: ["In one colony, and by the whole team: Guards: 5; Barracks (level 1); Squads raised at the barracks: 2."]
 	quest.0AB0F58E4D2986F6.title: "The Discipline of Salusa"
@@ -457,7 +457,7 @@
 	quest.6CDE29D3B9723201.title: "Hidden Water"
 	quest.6D511415EE25B728.quest_desc: ["Deal with the Fremen: water rings as a token of trust, and they let you cross their sands. Choose this road, or the other."]
 	quest.6D511415EE25B728.title: "The Sietch Deal"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you. House Atreides: the title comes first, see the Duke's officer on Caladan."]
 	quest.6F46A2B2E7F60FA1.title: "Found the Colony"
 	quest.6F75A7446E12D4BD.quest_desc: ["The Emperor's prison planet, where the Sardaukar are made. The Guild terminal there points to the nearest place: a parade ground or a prison. Go in armed, nobody will welcome you."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
