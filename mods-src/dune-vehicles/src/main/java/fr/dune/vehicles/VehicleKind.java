@@ -75,4 +75,9 @@ public enum VehicleKind {
     public boolean story() {
         return this == ROYAL_CART;
     }
+
+    /** The engine of the fuel table: "light" ground engines also run on seed oil, "craft" that float or fly do not. */
+    public String fuelClass() {
+        return flies() || floats() || this == SUSPENSOR_SCARAB ? "craft" : "light";
+    }
 }

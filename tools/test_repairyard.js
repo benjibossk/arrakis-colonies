@@ -8,7 +8,7 @@ function play(change) {
   vm.runInNewContext(code, { ItemEvents: { entityInteracted: fn => on.push(fn) } })
   const refused = (type, fake, item, health) => {
     let stop = false
-    on[0]({ target: { type, health: () => health, kind: () => ({ maxHealth: 40 }) }, player: { isFake: () => fake }, item: { hasTag: t => t == 'dune_vehicles:repair' && item == 'iron' }, cancel: () => { stop = true } })
+    on[0]({ target: { type, health: () => health, maxHealth: () => 40 }, player: { isFake: () => fake }, item: { hasTag: t => t == 'dune_vehicles:repair' && item == 'iron' }, cancel: () => { stop = true } })
     return stop
   }
   return [
@@ -22,7 +22,7 @@ function play(change) {
 }
 assert(play().every(Boolean), 'the yard: ' + play())
 // what the script leans on in the vehicle
-;[/public float health\(\)/, /public VehicleKind kind\(\)/, /stack\.is\(DuneVehicles\.REPAIR\) && health\(\) < kind\.maxHealth/].forEach(r => assert(r.test(JAVA), String(r)))
+;[/public float health\(\)/, /public VehicleKind kind\(\)/, /stack\.is\(DuneVehicles\.REPAIR\) && health\(\) < maxHealth\(\)/].forEach(r => assert(r.test(JAVA), String(r)))
 const DEFECTS = {
   'a whole vehicle is boarded': c => c.replace(' && health < max', ''),
   'players are refused': c => c.replace(' || e.player.isFake() != true', ''),

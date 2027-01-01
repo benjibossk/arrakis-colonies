@@ -340,8 +340,8 @@ CH = [
     ]),
     ('c11', 'dune_vehicles:sandbike', [
         Q('rubber', [('minecraft:dried_kelp_block', 4)], [('create:precision_mechanism', 1)], ['c03/plasteel'], 0, 0),
-        Q('sandbike', [('dune_vehicles:sandbike', 1)], [('minecraft:coal', 16), ('dunemm:spiced_ration', 8)], ['rubber'], 2, 0),
-        Q('buggy', [('dune_vehicles:buggy', 1)], [('minecraft:coal', 32), ('dune:literjon', 2)], ['sandbike'], 4, -1),
+        Q('sandbike', [('dune_vehicles:sandbike', 1)], [('dune_vehicles:seed_oil_can', 2), ('dunemm:spiced_ration', 8)], ['rubber'], 2, 0),
+        Q('buggy', [('dune_vehicles:buggy', 1)], [('dune_vehicles:seed_oil_can', 4), ('dune:literjon', 2)], ['sandbike'], 4, -1),
         Q('kulon', ['custom:minecraft:lead'], [('dune:literjon', 1)], ['c04/spice'], 0, 2, icon='minecraft:lead'),
         Q('ornithopter', [('dune_vehicles:ornithopter', 1)], [('dunemm:spice', 16), ('dune:solari', 32)], ['sandbike'], 4, 1),
     ]),

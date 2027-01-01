@@ -1,0 +1,30 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  },
+  {
+   "type": "neoforge:item_exists",
+   "item": "dune:plasteel_sheet"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PIP"
+ ],
+ "key": {
+  "P": {
+   "item": "dune:plasteel_sheet"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "dune_vehicles:kit_armor",
+  "count": 1
+ }
+}

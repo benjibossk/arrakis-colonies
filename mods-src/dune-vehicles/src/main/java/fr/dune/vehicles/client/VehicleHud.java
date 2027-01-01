@@ -17,8 +17,8 @@ final class VehicleHud {
                 || !(minecraft.player.getVehicle() instanceof VehicleEntity vehicle)) {
             return;
         }
-        int fuel = (int) Math.ceil(vehicle.fuel() * 100.0 / VehicleEntity.MAX_FUEL);
-        int hull = (int) Math.ceil(vehicle.health() * 100.0 / vehicle.kind().maxHealth);
+        int fuel = (int) Math.ceil(vehicle.fuel() * 100.0 / vehicle.maxFuel());
+        int hull = (int) Math.ceil(vehicle.health() * 100.0 / vehicle.maxHealth());
         graphics.fill(4, 4, 112, 48, 0x80000000);
         graphics.drawString(minecraft.font, Component.translatable("hud.dune_vehicles.fuel", fuel),
                 8, 8, fuel > 15 ? 0xFFE8C070 : 0xFFFF5555);

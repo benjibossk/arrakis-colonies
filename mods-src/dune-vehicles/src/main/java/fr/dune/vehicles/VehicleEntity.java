@@ -1,5 +1,10 @@
 package fr.dune.vehicles;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,7 +43,6 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
@@ -52,7 +56,7 @@ import net.minecraft.world.phys.Vec3;
  * server simulates. Fuel, health, inventory and worm sign are server side only.
  */
 public class VehicleEntity extends Entity {
-    public static final int MAX_FUEL = 24000;
+    public static final int MAX_FUEL = KitRules.TANK;
     public static final String[] VARIANTS = {"neutral", "harkonnen", "atreides", "smugglers"};
 
     private static final EntityDataAccessor<Integer> FUEL =
@@ -62,8 +66,14 @@ public class VehicleEntity extends Entity {
     private static final EntityDataAccessor<Integer> VARIANT =
             SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
 
+    /** Mask of the fitted kits: the driving client needs it for the speed, everyone for the model. */
+    private static final EntityDataAccessor<Integer> KITS =
+            SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+
     private final VehicleKind kind;
-    private final SimpleContainer trunk = new SimpleContainer(18) {
+    /** The fitted kits in the order they went on, server side. */
+    private final List<Kit> fitted = new ArrayList<>();
+    private final SimpleContainer trunk = new SimpleContainer(27) {
         @Override
         public boolean stillValid(Player player) {
             return !VehicleEntity.this.isRemoved() && player.distanceToSqr(VehicleEntity.this) < 64.0;
@@ -118,7 +128,71 @@ public class VehicleEntity extends Entity {
     }
 
     private void setFuel(int fuel) {
-        entityData.set(FUEL, Mth.clamp(fuel, 0, MAX_FUEL));
+        entityData.set(FUEL, Mth.clamp(fuel, 0, maxFuel()));
+    }
+
+    public int maxFuel() {
+        return KitRules.maxFuel(kitMask());
+    }
+
+    public float maxHealth() {
+        return KitRules.maxHealth(kind.maxHealth, kitMask());
+    }
+
+    public int kitMask() {
+        return entityData.get(KITS);
+    }
+
+    /** A copy: the kits only change through {@link VehicleKits}. */
+    List<Kit> kits() {
+        return new ArrayList<>(fitted);
+    }
+
+    void setKits(List<Kit> kits) {
+        float oldMax = maxHealth();
+        fitted.clear();
+        int mask = 0;
+        for (Kit kit : kits) {
+            fitted.add(kit);
+            mask |= kit.bit();
+        }
+        entityData.set(KITS, mask);
+        entityData.set(HEALTH, KitRules.rescale(health(), oldMax, maxHealth()));
+        setFuel(fuel());
+        fitTrunk();
+    }
+
+    /** After a bag came off: stows what can be stowed in the slots left, drops the rest. */
+    private void fitTrunk() {
+        int slots = KitRules.trunkSlots(kind.id, kitMask());
+        if (level().isClientSide || slots >= trunk.getContainerSize()) {
+            return;
+        }
+        for (int from = slots; from < trunk.getContainerSize(); from++) {
+            ItemStack stack = trunk.removeItemNoUpdate(from);
+            for (int to = 0; to < slots && !stack.isEmpty(); to++) {
+                ItemStack there = trunk.getItem(to);
+                if (there.isEmpty()) {
+                    trunk.setItem(to, stack);
+                    stack = ItemStack.EMPTY;
+                } else if (ItemStack.isSameItemSameComponents(there, stack)) {
+                    int moved = Math.min(stack.getCount(), there.getMaxStackSize() - there.getCount());
+                    there.grow(moved);
+                    stack.shrink(moved);
+                }
+            }
+            if (!stack.isEmpty()) {
+                spawnAtLocation(stack, 0.5F);
+            }
+        }
+        // whoever had the trunk open would still see the old rows
+        if (level() instanceof ServerLevel server) {
+            for (ServerPlayer player : server.players()) {
+                if (player.containerMenu instanceof ChestMenu menu && menu.getContainer() == trunk) {
+                    player.closeContainer();
+                }
+            }
+        }
     }
 
     public float health() {
@@ -159,13 +233,16 @@ public class VehicleEntity extends Entity {
         builder.define(FUEL, 0);
         builder.define(HEALTH, 1.0F);
         builder.define(VARIANT, 0);
+        builder.define(KITS, 0);
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
+        // first: they set how much fuel and health fit
+        loadKits(tag);
         setFuel(tag.getInt("Fuel"));
         if (tag.contains("Health")) {
-            entityData.set(HEALTH, Mth.clamp(tag.getFloat("Health"), 1.0F, kind.maxHealth));
+            entityData.set(HEALTH, Mth.clamp(tag.getFloat("Health"), 1.0F, maxHealth()));
         }
         entityData.set(VARIANT, tag.getInt("Variant"));
         trunk.fromTag(tag.getList("Trunk", 10), registryAccess());
@@ -176,19 +253,49 @@ public class VehicleEntity extends Entity {
         tag.putInt("Fuel", fuel());
         tag.putFloat("Health", health());
         tag.putInt("Variant", variant());
+        saveKits(tag);
         ListTag list = trunk.createTag(registryAccess());
         tag.put("Trunk", list);
     }
 
     public void loadFromItem(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        loadKits(tag);
         setFuel(tag.getInt("Fuel"));
         if (tag.contains("Health")) {
-            entityData.set(HEALTH, Mth.clamp(tag.getFloat("Health"), 1.0F, kind.maxHealth));
+            entityData.set(HEALTH, Mth.clamp(tag.getFloat("Health"), 1.0F, maxHealth()));
         }
         if (kind.flies()) {
             entityData.set(VARIANT, variantOf(stack));
         }
+    }
+
+    private void loadKits(CompoundTag tag) {
+        List<Kit> kits = new ArrayList<>();
+        ListTag list = tag.getList("Kits", Tag.TAG_STRING);
+        for (int i = 0; i < list.size(); i++) {
+            Kit kit = Kit.of(list.getString(i));
+            if (kit != null && !kits.contains(kit) && KitRules.fits(kind.id, kit)) {
+                kits.add(kit);
+            }
+        }
+        fitted.clear();
+        int mask = 0;
+        for (Kit kit : kits) {
+            fitted.add(kit);
+            mask |= kit.bit();
+        }
+        entityData.set(KITS, mask);
+        entityData.set(HEALTH, maxHealth());
+    }
+
+    private void saveKits(CompoundTag tag) {
+        if (fitted.isEmpty()) {
+            return;
+        }
+        ListTag list = new ListTag();
+        fitted.forEach(kit -> list.add(StringTag.valueOf(kit.id)));
+        tag.put("Kits", list);
     }
 
     private ItemStack toItem(float itemHealth) {
@@ -197,7 +304,8 @@ public class VehicleEntity extends Entity {
         if (fuel() > 0) {
             tag.putInt("Fuel", fuel());
         }
-        if (itemHealth < kind.maxHealth) {
+        saveKits(tag);
+        if (itemHealth < maxHealth()) {
             tag.putFloat("Health", itemHealth);
         }
         if (!tag.isEmpty()) {
@@ -393,19 +501,38 @@ public class VehicleEntity extends Entity {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (stack.is(DuneVehicles.FUEL) && fuel() < MAX_FUEL - 200) {
+        if (stack.getItem() instanceof KitItem item) {
             if (!level().isClientSide) {
-                setFuel(fuel() + fuelValue(stack));
-                stack.consume(1, player);
-                sound(SoundEvents.BOTTLE_FILL);
-                player.displayClientMessage(Component.translatable("message.dune_vehicles.fuel",
-                        fuel() * 100 / MAX_FUEL), true);
+                fit(player, stack, item.kit);
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
-        if (stack.is(DuneVehicles.REPAIR) && health() < kind.maxHealth) {
+        if (player.isSecondaryUseActive() && stack.is(DuneVehicles.KIT_TOOL) && kitMask() != 0) {
             if (!level().isClientSide) {
-                entityData.set(HEALTH, Math.min(kind.maxHealth, health() + kind.maxHealth * 0.25F));
+                unfit(player);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        // the fuel table is server data: a client that joined a server falls through, and the server decides
+        Fuels.Fuel source = Fuels.of(stack);
+        if (source != null && fuel() < maxFuel() - 200) {
+            if (!level().isClientSide) {
+                if (!source.accepts(kind.fuelClass())) {
+                    player.displayClientMessage(Component.translatable("message.dune_vehicles.refined_only"), true);
+                    return InteractionResult.CONSUME;
+                }
+                setFuel(fuel() + source.units());
+                stack.consume(1, player);
+                source.giveBack(player, 1);
+                sound(SoundEvents.BOTTLE_FILL);
+                player.displayClientMessage(Component.translatable("message.dune_vehicles.fuel",
+                        fuel() * 100 / maxFuel()), true);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (stack.is(DuneVehicles.REPAIR) && health() < maxHealth()) {
+            if (!level().isClientSide) {
+                entityData.set(HEALTH, Math.min(maxHealth(), health() + maxHealth() * 0.25F));
                 stack.consume(1, player);
                 sound(SoundEvents.IRON_GOLEM_REPAIR);
             }
@@ -423,13 +550,14 @@ public class VehicleEntity extends Entity {
             }
         }
         if (player.isSecondaryUseActive()) {
-            if (kind != VehicleKind.BUGGY && kind != VehicleKind.GROUNDCAR && kind != VehicleKind.SUSPENSOR_SCARAB) {
+            // The groundcar has a small boot, the buggy and the scarab a trunk; the bag of a kit adds a row.
+            int rows = KitRules.trunkSlots(kind.id, kitMask()) / 9;
+            if (rows == 0) {
                 return InteractionResult.PASS;
             }
             if (!level().isClientSide) {
-                // The groundcar has a small boot (one row), the buggy and the scarab a trunk (two rows).
-                int rows = kind == VehicleKind.GROUNDCAR ? 1 : 2;
-                MenuType<ChestMenu> menu = rows == 1 ? MenuType.GENERIC_9x1 : MenuType.GENERIC_9x2;
+                MenuType<ChestMenu> menu = rows == 1 ? MenuType.GENERIC_9x1
+                        : rows == 2 ? MenuType.GENERIC_9x2 : MenuType.GENERIC_9x3;
                 player.openMenu(new SimpleMenuProvider(
                         (id, inventory, p) -> new ChestMenu(menu, id, inventory, trunk, rows),
                         getDisplayName()));
@@ -442,6 +570,37 @@ public class VehicleEntity extends Entity {
         return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
+    private void fit(Player player, ItemStack stack, Kit kit) {
+        VehicleKits.Result result = VehicleKits.install(this, kit);
+        String name = "item.dune_vehicles.kit_" + kit.id;
+        if (result == VehicleKits.Result.FITTED) {
+            stack.consume(1, player);
+            sound(SoundEvents.SMITHING_TABLE_USE);
+        }
+        player.displayClientMessage(Component.translatable(
+                "message.dune_vehicles.kit_" + result.name().toLowerCase(Locale.ROOT), Component.translatable(name)), true);
+    }
+
+    /** Takes off the last kit that can come off. */
+    private void unfit(Player player) {
+        List<Kit> kits = kits();
+        for (int i = kits.size() - 1; i >= 0; i--) {
+            ItemStack back = VehicleKits.remove(this, kits.get(i));
+            if (back.isEmpty()) {
+                continue;
+            }
+            Component name = back.getHoverName();
+            if (!player.getInventory().add(back)) {
+                player.drop(back, false);
+            }
+            sound(SoundEvents.SMITHING_TABLE_USE);
+            player.displayClientMessage(Component.translatable("message.dune_vehicles.kit_off", name), true);
+            return;
+        }
+        player.displayClientMessage(Component.translatable(isInvulnerable()
+                ? "message.dune_vehicles.kit_loaned" : "message.dune_vehicles.kit_tank_full"), true);
+    }
+
     private static int variantFor(DyeColor color) {
         return switch (color) {
             case WHITE, LIGHT_GRAY -> 0;
@@ -450,16 +609,6 @@ public class VehicleEntity extends Entity {
             case ORANGE, BROWN -> 3;
             default -> -1;
         };
-    }
-
-    private static int fuelValue(ItemStack stack) {
-        if (stack.is(Items.COAL) || stack.is(Items.CHARCOAL)) {
-            return 1600;
-        }
-        if (stack.getItem().builtInRegistryHolder().key().location().getPath().equals("spice")) {
-            return 4800;
-        }
-        return 1200;
     }
 
     private void sound(SoundEvent event) {
@@ -482,6 +631,7 @@ public class VehicleEntity extends Entity {
             return false;
         }
         markHurt();
+        amount = KitRules.damage(amount, kitMask());
         if (attacker instanceof Player player && source.getDirectEntity() == player) {
             if (player.getAbilities().instabuild) {
                 spill();
@@ -497,7 +647,7 @@ public class VehicleEntity extends Entity {
         float left = health() - amount;
         sound(SoundEvents.IRON_GOLEM_HURT);
         if (left <= 0) {
-            destroy(kind.maxHealth * 0.25F);
+            destroy(maxHealth() * 0.25F);
         } else {
             entityData.set(HEALTH, left);
         }
@@ -678,6 +828,10 @@ public class VehicleEntity extends Entity {
     }
 
     private float topSpeed(boolean airborne) {
+        return KitRules.speed(baseSpeed(airborne), kitMask());
+    }
+
+    private float baseSpeed(boolean airborne) {
         if (kind.flies()) {
             return airborne ? kind.speed : kind.slowSpeed;
         }
@@ -724,13 +878,14 @@ public class VehicleEntity extends Entity {
             return;
         }
         if (rolling > 0 && !kind.flies() && level() instanceof ServerLevel server && standsOn(DuneVehicles.HEARD_SAND)) {
-            WormHook.drive(server, driver, kind.wormSign);
+            WormHook.drive(server, driver, KitRules.wormSign(kind.wormSign, kitMask()));
         }
         if (!(moving || flying)) {
             return;
         }
         if (fuel() > 0) {
-            setFuel(fuel() - (kind == VehicleKind.SUSPENSOR_SCARAB ? ScarabRules.burn(tickCount) : flying ? 2 : 1));
+            setFuel(fuel() - (kind == VehicleKind.SUSPENSOR_SCARAB ? ScarabRules.burn(tickCount)
+                        : KitRules.burn(tickCount, flying ? 2 : 1, kitMask())));
             if (fuel() == 0) {
                 driver.displayClientMessage(Component.translatable("hud.dune_vehicles.no_fuel"), true);
             }

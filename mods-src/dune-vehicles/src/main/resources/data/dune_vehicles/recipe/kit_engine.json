@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  "BEB",
+  " B "
+ ],
+ "key": {
+  "B": {
+   "item": "create:brass_ingot"
+  },
+  "E": {
+   "item": "create:precision_mechanism"
+  }
+ },
+ "result": {
+  "id": "dune_vehicles:kit_engine",
+  "count": 1
+ }
+}

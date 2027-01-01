@@ -63,6 +63,16 @@
    "type": "patchouli:text",
    "anchor": "giedi",
    "text": "$(l)Giedi Prime rifatto$()$(br2)Su Giedi Prime, su terreno piano e libero, il consigliere ti fa studiare uno di $(l)5$() quartieri. Leggi il leggio e il falò, poi nomina tre pali.$(br2)Batti le guardie, ferma la macchina, rompi il rame, togli il petrolio, pianta e versa acqua. Le scintille mostrano ciò che manca.$(br2)Ospita uno o due gruppi. Ogni quartiere paga $(l)150$() solari una volta, poi cresce la foresta."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "kits",
+   "text": "$(l)I kit dei veicoli$()$(br2)Clic destro con un kit su una moto o un buggy: si vede sul mezzo. Da accovacciato, la chiave di Create toglie l'ultimo.$(br2)Borse: $(l)9$() spazi in più. Serbatoio: un terzo di carburante in più. Corazza, solo buggy: $(l)55$() punti vita. Motore, solo moto: più velocità.$(br2)Corazza e motore consumano di più, e il verme li sente meglio."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "fuels",
+   "text": "$(l)Due carburanti$()$(br2)$(l)L'olio di semi$() è il carburante delle prime ore. Pressa i semi con Create, poi un beccuccio riempie la tanica vuota.$(br2)$(l)Il carburante di spezia$() va in ogni motore e dura di più. Tranne la navetta, le navi accettano solo questo.$(br2)Clic destro sul veicolo o sul timone della nave."
   }
  ]
 }
