@@ -51,9 +51,10 @@ Never reorder them (`Houses.java`, and `HOUSES` in `tools/vehicles_mod_buggies.p
 The recipe gives a marked item (`custom_data` `NewBuggy`), by hand or by machine. The mark becomes the House of the
 first player who takes, carries or uses it, and never changes after that; without a House it is the Atreides one. An
 item without the mark, such as an older buggy, one from `/give` or one picked up, is left alone, so a script that hands
-out a buggy must add the mark or the number itself. CHOAM has no source yet outside creative mode.
+out a buggy must add the mark or the number itself. The CHOAM one is sold at the counter
+of a CHOAM factor (`dune_choam.js`): 160 solari, only to the holder of the ten shares.
 
-Test: `node tools/test_buggy_houses.js`.
+Tests: `node tools/test_buggy_houses.js`, `node tools/test_choam_buggy.js`.
 
 ## Sizes
 
