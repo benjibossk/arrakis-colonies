@@ -1,0 +1,153 @@
+// priority: 1
+// The ladder of power: one list of eight steps, from newcomer to Emperor, that reads what the other systems already
+// record (missions, colonies, villages, victories, war goals, the story of the House). Nothing here is earned twice.
+// Rules without a single game call, tested by tools/test_ladder.js. The game: dune_ladder.js. Texts: dune.lad.
+
+// Every number of the ladder is here, and nowhere else.
+const LAD = {
+  colonies: 5,        // colonies that make the head of a House, each with a town hall of level `hall`...
+  hall: 3,            // ...counted over the player and the allies of the same House (ladCount)
+  more: 1,            // villages a region master may lead above the limit of dune_villages_engine.js. A player owns one colony
+                      // at most (MineColonies): alone, it takes 1 + 3 + 1 to reach the five colonies
+  wait: 7,            // game days after which the silence of the head of the House names the heir who asked
+  envoy: 6,           // missions that are worth the victories of an officer: the way of those who do not fight
+  friend: 30,         // standing at which another House is an ally of the throne
+  walls: 3,           // sieges won that are worth the audience, for those the Emperor will not receive
+  pay: { 2: 50, 3: 100, 4: 200, 5: 400, 6: 600, 7: 1000, 8: 2000 },   // solari, once for each step and player
+  need: {
+    1: {},
+    2: { oath: 1, missions: 2, citizens: 8, guards: 2 },
+    3: { village: 1 },
+    4: { citizens: 16, guards: 5, victories: 2 },
+    5: { villages: 3, citizens: 24, guards: 9 },
+    6: { aim: 1, named: 1 },
+    7: { last: 1, colonies: 5 },   // colonies: written again below from LAD.colonies
+    8: { audience: 1, guild: 3, spice: 256, allies: 2, army: 25 }
+  }
+}
+LAD.need[7].colonies = LAD.colonies
+const LAD_OWN = 6     // the last step a player climbs alone: 7 is the title of the House, 8 is the recognised claim to the throne
+// posts of a House, one holder each, given by its head. The first free one goes to the loser of a challenge
+const LAD_POSTS = ['warmaster', 'mentat', 'swordmaster', 'assassin', 'governor', 'heir']
+// borne at the end of the name (dune_titles_engine.js reads them as story flags)
+const LAD_FLAGS = { 3: 'lad_chief', 5: 'lad_region', 6: 'lad_heir', 7: 'lad_head' }
+
+// the title of each step, House by House: dune.lad.title.<id>
+const LAD_TITLES = {
+  atreides: ['recruit', 'guard', 'provost', 'assassins', 'siridar', 'na_duke', 'duke', 'emperor'],
+  harkonnen: ['recruit', 'guard', 'steward', 'assassins', 'siridar', 'na_baron', 'baron', 'emperor'],
+  corrino: ['recruit', 'levenbrech', 'bator', 'bashar', 'burseg', 'caid', 'count', 'emperor'],
+  fremen: ['wali', 'warrior', 'deputy', 'fedaykin', 'naib', 'successor', 'tribes', 'emperor'],
+  smugglers: ['ferryman', 'raider', 'factor', 'henchman', 'captain', 'right_hand', 'network', 'emperor'],
+  bene_gesserit: ['acolyte', 'sister', 'resident', 'truthsayer', 'reverend', 'rectress', 'superior', 'kingmaker']
+}
+function ladTitle(h, n, era) {
+  if (!LAD_TITLES[h]) return 'newcomer'
+  const id = LAD_TITLES[h][Math.max(1, Math.min(8, n)) - 1]
+  return id == 'fedaykin' && era < 2 ? 'champion' : id   // no Fedaykin before Muad'Dib (dune_ranks_engine.js)
+}
+
+// ---------- what a step asks ----------
+const ladNum = n => Number(n) || 0
+// The facts, read by ladFacts (dune_ladder.js) -> the conditions of a step: { id, ok, a: what the text says }
+function ladNeeds(n, f) {
+  const need = LAD.need[n] || {}
+  return Object.keys(need).map(id => {
+    const want = need[id]
+    if (id == 'victories') return { id: id, ok: ladNum(f.victories) >= want || ladNum(f.missions) >= LAD.envoy, a: [ladNum(f.victories), want, ladNum(f.missions), LAD.envoy] }
+    if (id == 'audience') return f.foe ? { id: 'walls', ok: ladNum(f.sieges) >= LAD.walls, a: [ladNum(f.sieges), LAD.walls] } : { id: id, ok: !!f.audience, a: [] }
+    const have = id == 'village' ? ladNum(f.villages) : ladNum(f[id])
+    return { id: id, ok: have >= want, a: id == 'colonies' ? [have, want, LAD.hall] : id == 'allies' ? [have, want, LAD.friend] : [have, want] }
+  })
+}
+const ladMissing = (n, f) => ladNeeds(n, f).filter(x => !x.ok)
+const ladReady = (n, f) => ladMissing(n, f).length == 0
+
+// ---------- the player: { h: House, lv: step climbed, ask: day they asked to be the heir, paid: last step paid } ----------
+function ladRead(raw, h) {
+  let st = null
+  try { st = JSON.parse(String(raw || '') || 'null') } catch (err) { st = null }
+  if (!st || typeof st != 'object') st = {}
+  const same = !!h && st.h == h     // another House: the climb starts over, what was paid stays paid
+  return { h: h || '', lv: same ? Math.max(1, Math.min(LAD_OWN, ladNum(st.lv))) : 1, ask: same ? ladNum(st.ask) : 0, paid: ladNum(st.paid) }
+}
+// A step climbed is kept for good: a colony lost or a new cycle of the war takes nothing back. -> the steps climbed now
+function ladRise(st, f) {
+  const up = []
+  while (st.h && st.lv < LAD_OWN && ladReady(st.lv + 1, f)) { st.lv++; up.push(st.lv) }
+  return up
+}
+function ladOwed(st, n) {
+  if (n <= st.paid) return 0
+  st.paid = n
+  return ladNum(LAD.pay[n])
+}
+
+// ---------- the Houses: { House: { head: {id, name, day}, posts: {post: {id, name}}, fight: {from, to, day}, throne: {id, name, day} } } ----------
+function ladHouse(all, h) {
+  const H = all[h] || (all[h] = {})
+  if (!H.posts) H.posts = {}
+  return H
+}
+// Who left the House holds nothing there any more. sworn(id): their House, '' when nobody knows
+function ladPurge(H, h, sworn) {
+  const gone = x => { const now = x ? sworn(x.id) : ''; return !!now && now != h }
+  let n = 0
+  ;['head', 'throne'].forEach(k => { if (gone(H[k])) { delete H[k]; n++ } })
+  Object.keys(H.posts).forEach(k => { if (gone(H.posts[k])) { delete H.posts[k]; n++ } })
+  if (H.fight && (!H.head || H.head.id != H.fight.to.id || gone(H.fight.from))) { delete H.fight; n++ }
+  return n > 0
+}
+const ladIsHead = (H, id) => !!H.head && H.head.id == id
+const ladPostOf = (H, id) => LAD_POSTS.filter(k => H.posts[k] && H.posts[k].id == id)[0] || ''
+function ladLeavePosts(H, id) { LAD_POSTS.forEach(k => { if (H.posts[k] && H.posts[k].id == id) delete H.posts[k] }) }
+// the step shown: the title of the House and the claim to the throne are held, not climbed
+const ladStep = (st, H, id) => (!ladIsHead(H, id) ? st.lv : H.throne && H.throne.id == id ? 8 : 7)
+
+// Named heir by the head of the House, or by the House itself when it has no head, or when the head stays silent
+function ladNamed(st, H, id, day) {
+  if (H.posts.heir && H.posts.heir.id == id) return true
+  return st.ask > 0 && (!H.head || day + 1 - st.ask >= LAD.wait)
+}
+// the first who meets the conditions takes the title; nobody else can, as long as it is held
+function ladTake(H, who, day) {
+  if (H.head) return false
+  H.head = { id: who.id, name: who.name, day: day }
+  ladLeavePosts(H, who.id)
+  return true
+}
+function ladGive(H, post, who) {
+  if (LAD_POSTS.indexOf(post) < 0 || ladIsHead(H, who.id)) return false
+  ladLeavePosts(H, who.id)      // one post each
+  H.posts[post] = { id: who.id, name: who.name }
+  return true
+}
+
+// ---------- the challenge ----------
+// Why `from` cannot challenge the head of their House, '' when they can
+const ladNoFight = (H, id, st, f) => (!H.head ? 'free' : H.head.id == id ? 'self' : H.fight ? 'busy' : st.lv < LAD_OWN || !ladReady(7, f) ? 'step' : '')
+function ladOpenFight(H, from, day) {
+  H.fight = { from: { id: from.id, name: from.name }, to: { id: H.head.id, name: H.head.name }, day: day }
+  return H.fight
+}
+// The result: the winner has the title, the loser keeps their colonies and takes a post. winner '' : nobody won, nothing changes
+function ladCloseFight(H, winner, day) {
+  const g = H.fight
+  if (!g || (winner && winner != g.from.id && winner != g.to.id)) return null
+  delete H.fight
+  if (!winner) return { won: null, lost: null, post: '' }
+  const won = winner == g.from.id ? g.from : g.to, lost = winner == g.from.id ? g.to : g.from
+  if (!ladIsHead(H, won.id)) {
+    H.head = { id: won.id, name: won.name, day: day }
+    delete H.throne
+    ladLeavePosts(H, won.id)
+  }
+  const post = ladPostOf(H, lost.id) || LAD_POSTS.filter(k => !H.posts[k])[0] || LAD_POSTS[0]
+  ladGive(H, post, lost)
+  return { won: won, lost: lost, post: post }
+}
+
+// ---------- the colonies ----------
+// Players may share one colony or each have their own. Counted once each: the colonies that the player or an ally of the
+// same House owns or helps to run. list: [{ hall: level of the town hall, guards, holds: id => bool }], ids: player and allies
+const ladCount = (list, ids) => list.filter(c => c.hall >= LAD.hall && ids.some(id => c.holds(id)))

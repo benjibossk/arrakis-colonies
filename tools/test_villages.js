@@ -174,6 +174,7 @@ function boot(change) {
     .concat([cut('dune_storyplaces.js', 'stpAt')])
     .concat(['sietchSays', 'naibTalk'].map(n => cut('dune_sietch.js', n))).forEach(t => runIn(t, ctx, ''))
   ctx.vroList = () => []   // no roads here: tools/test_village_escort.js has them
+  ctx.ladMore = p => p.more || 0   // one village more for a region master: tools/test_ladder.js
   // in the order KubeJS reads them
   ;['dune_villages_engine.js', 'dune_villages_escort.js', 'dune_villages_houses.js', 'dune_villages_mercy.js', 'dune_duel.js', 'dune_long.js', 'dune_villages.js', 'dune_villages_town.js', 'dune_villages_harkonnen.js', 'dune_villages_people.js', 'dune_villages_colonies.js', 'dune_villages_others.js', 'dune_villages_raids.js', 'dune_villages_rumours.js', 'dune_villages_friends.js'].forEach(f => runIn(src(f), ctx, f))
   // the places of the world: w.sites, by set, [square x, square z, x, z]
@@ -466,6 +467,7 @@ test('three villages for a team', b => {
     if (i == 2) { assert(t.foe(p)); q.x = 1800; t.naib(1803); t.known(q, 80); t.run(q, 'dune_village claim'); assert(t.heard(q, 'vil.no.many'), 'a running challenge is not counted'); t.slay(t.foe(p), p); t.tick() }
   }
   assert(t.heard(p, 'vil.no.many')); assert(!t.foe(p)); assert.strictEqual(t.list().filter(v => v.chief).length, 3)
+  p.more = 1; t.run(p, 'dune_village claim'); assert(t.foe(p), 'a region master may lead a fourth')
 })
 test('later eras', b => {
   let t = boot(b), p = t.player('Ann'), n = t.naib(3); t.w.era = 2; t.open(); t.known(p, 80)

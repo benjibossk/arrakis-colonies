@@ -30,14 +30,18 @@ function atomicPeople(level, x, y, z, by) {
     ImmColonies.getInstance().getColonyByPosFromWorld(level, level.getBlock(x + dx, y, z + dz).pos) != null))
 }
 
+// Only the head of Atreides, Harkonnen or Corrino (dune_ladder.js) is handed the family atomics, and can use them
+const atomicHead = p => !!ATOMIC.officers[getFaction(p)] && ladHead(p)
 function atomicOffer(s, p, h) {
   if (atomicClaimed(s, h) || !storyWon(p, 'war_trusted')) return
+  if (!atomicHead(p)) { p.tell(TR('atomic.head').color('gray')); return }
   dvTellraw(s, p, [dvButton('atomic.claim', 'gold', '/dune_atomic claim', String(ATOMIC.price))])
 }
 function atomicClaim(s, p) {
   const h = getFaction(p)
   if (!ATOMIC.officers[h] || !storyWon(p, 'war_trusted') || !smugNear(p, ATOMIC.officers[h])) return
   if (atomicClaimed(s, h)) { p.tell(TR('atomic.gone').color('red')); return }
+  if (!atomicHead(p)) { p.tell(TR('atomic.head').color('red')); return }
   if (dvCount(p, 'dune:solari') < ATOMIC.price) { p.tell(TR('atomic.poor', String(ATOMIC.price)).color('red')); return }
   dvTake(p, 'dune:solari', ATOMIC.price)
   s.persistentData.putBoolean('dune_atomic_' + h, true)
@@ -54,6 +58,7 @@ ItemEvents.entityInteracted(e => {
 
 function atomicArm(s, p, b) {
   const level = p.level
+  if (!atomicHead(p)) { p.tell(TR('atomic.head').color('red')); return }
   if (String(level.dimension) != 'dune:arrakis' || !atomicRock(String(b.id)) || !level.canSeeSky(b.pos.above())) {
     p.tell(TR('atomic.rock').color('red'))
     return
