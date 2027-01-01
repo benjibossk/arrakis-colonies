@@ -6,7 +6,7 @@ const TOWN_KEY = 'vil_towns'
 let townBusy = false   // one founding at a time
 const TOWN = { every: 200, near: 80, people: 14, steep: 8, x: [-8, 72], z: [-27, 53], up: 48, step: 8, hold: 1200 }
 // the search: every so many ticks, so many spots a look, from so far to so far; tries: spots in all, then it gives up
-const TSK = { every: 200, spots: 3, from: 350, to: 900, tries: 600, load: 20, wait: 90, colony: 256, alone: 200 }
+const TSK = { every: 200, spots: 3, from: 350, to: 900, tries: 600, load: 20, wait: 90, colony: 256, alone: 200, homes: 5 }   // homes: chunks
 const VIL_TOWNS = {
   atreides: {
     k: 'town_atreides_caladan_2:0,0', pack: 'House Atreides - Caladan', owner: 'a7e1de50-0000-4000-8000-00000ca1ada0', name: 'House Atreides',
@@ -20,8 +20,71 @@ const VIL_TOWNS = {
       ['lumberjack', 'fundamentals/lumberjack1', 43, -19, 9, 12], ['guardtower', 'military/guardtower1', 56, 0, 5, 5]
     ],
     streets: [[-2, -3, 66, -1], [-2, 28, 66, 30], [-2, -23, 66, -20], [39, -19, 42, -4], [31, 0, 34, 27]],   // x, z to x, z
+    ground: ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:dirt_path'],   // under, plots, streets
+    lamp: ['minecraft:spruce_fence', 'minecraft:lantern'],
     pond: [55, 13, 65, 23],   // for the fisher: 5 by 5 and 2 deep at the least (MineColonies)
     lamps: [[16, -4], [57, -4], [53, 0], [5, 27], [25, 27], [45, 27], [60, 27], [5, -24], [28, -24], [49, -24], [62, -24]]
+  },
+  // the works: a hall, a mine and a furnace under three stacks. No pond: Giedi Prime has no water
+  harkonnen: {
+    k: 'town_harkonnen_giedi_2:0,0', pack: 'House Harkonnen - Giedi Prime', owner: 'a7e1de50-0000-4000-8000-00006ed1ade0', name: 'House Harkonnen',
+    steward: [14, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', -3, 0, 23, 24], ['warehouse', 'craftsmanship/storage/warehouse1', 30, 0, 19, 21],
+      ['cook', 'fundamentals/cook1', 55, 0, 13, 15], ['guardtower', 'military/guardtower1', 59, 19, 5, 5],
+      ['residence', 'fundamentals/residence3', 7, 31, 9, 9], ['residence', 'fundamentals/residence3', 22, 31, 9, 9],
+      ['residence', 'fundamentals/residence3', 37, 31, 9, 9], ['tavern', 'fundamentals/tavern1', 53, 31, 11, 13],
+      ['builder', 'fundamentals/builder1', 0, -20, 11, 14], ['miner', 'fundamentals/miner1', 17, -20, 17, 14],
+      ['smeltery', 'craftsmanship/metallurgy/smeltery1', 40, -20, 11, 12], ['deliveryman', 'craftsmanship/storage/deliveryman1', 57, -20, 9, 8],
+      ['guardtower', 'military/guardtower1', -5, 31, 5, 5]
+    ],
+    streets: [[-6, -3, 70, -1], [-6, 28, 70, 30], [-6, -24, 70, -21], [28, 0, 28, 27], [54, 0, 54, 27], [55, 18, 67, 18], [15, -20, 15, -4], [38, -20, 38, -4], [55, -20, 56, -4]],
+    scenery: ['minecraft:campfire'],   // the natural vents of Giedi Prime (worldgen: scenery/giedi_vent): nobody's camp
+    ground: ['minecraft:blackstone', 'minecraft:gray_concrete_powder', 'minecraft:polished_deepslate'],
+    lamp: ['minecraft:polished_blackstone_wall', 'minecraft:soul_lantern'],
+    lamps: [[-5, -4], [16, -4], [39, -4], [54, -4], [29, 13], [53, 13], [5, 27], [20, 27], [45, 27], [70, 27], [5, -25], [22, -25], [39, -25], [56, -25], [69, -25]],
+    stacks: [[58, -8, 14], [63, -8, 19], [68, -8, 12]]   // chimneys, 3 by 3: corner x, z, height
+  },
+  // the Emperor's garden: everything on one axis (x = 32), from the two slabs of the gate, along the water, to the hall
+  corrino: {
+    k: 'town_corrino_kaitain_2:0,0', pack: 'House Corrino - Kaitain', owner: 'a7e1de50-0000-4000-8000-0000ca17a1e0', name: 'House Corrino',
+    steward: [30, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['cook', 'fundamentals/cook1', -5, 0, 13, 15],
+      ['library', 'education/library1', 51, 0, 17, 19], ['tavern', 'fundamentals/tavern1', 25, 31, 11, 13],
+      ['residence', 'fundamentals/residence3', -6, 31, 9, 10], ['residence', 'fundamentals/residence3', 10, 31, 9, 10],
+      ['residence', 'fundamentals/residence3', 42, 31, 9, 10], ['residence', 'fundamentals/residence3', 58, 31, 9, 10],
+      ['guardtower', 'military/guardtower1', -8, -22, 5, 6], ['builder', 'fundamentals/builder1', 4, -22, 11, 12],
+      ['florist', 'agriculture/horticulture/florist1', 45, -22, 14, 13], ['guardtower', 'military/guardtower1', 64, -22, 5, 6]
+    ],
+    streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -23], [26, -22, 27, -4], [37, -22, 38, -4], [14, 0, 16, 27], [48, 0, 50, 27],
+      [28, -20, 36, -20], [28, -7, 36, -7], [28, -19, 28, -8], [36, -19, 36, -8]],   // the last four: the rim of the water
+    ground: ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:smooth_quartz'],
+    lamp: ['minecraft:diorite_wall', 'minecraft:lantern'],
+    pond: [29, -19, 35, -8],
+    lamps: [[-4, -4], [10, -4], [22, -4], [42, -4], [54, -4], [68, -4], [28, -5], [36, -5], [28, -22], [36, -22], [-4, 27], [8, 27], [20, 27], [44, 27], [56, 27], [68, 27], [-4, -27], [14, -27], [50, -27], [68, -27]],
+    slabs: [[20, -21, 22, -20, 16], [42, -21, 44, -20, 16]],   // x, z to x, z, height
+    // plants of the planet (structure/scenery): name, corner x, z, how high above the ground its first layer lies
+    plants: [['cypress_1', 23, -18, 1], ['cypress_1', 23, -13, 1], ['cypress_1', 23, -8, 1], ['cypress_1', 39, -18, 1], ['cypress_1', 39, -13, 1], ['cypress_1', 39, -8, 1],
+      ['topiary_1', -5, 19, 0], ['topiary_1', 4, 19, 0], ['cypress_1', 53, 23, 1], ['cypress_1', 60, 23, 1], ['cypress_1', 67, 23, 1],
+      ['cypress_2', -2, 47, 1], ['cypress_2', 14, 47, 1], ['cypress_2', 46, 47, 1], ['cypress_2', 62, 47, 1]]
+  },
+  // a school of the Sisterhood: a round cloister between two needles. No tavern
+  bene_gesserit: {
+    k: 'town_bene_gesserit_wallach_2:0,0', pack: 'Bene Gesserit - Wallach IX', owner: 'a7e1de50-0000-4000-8000-0000be9e55e0', name: 'Bene Gesserit',
+    steward: [30, -1],
+    huts: [
+      ['townhall', 'fundamentals/townhall1', 17, 0, 23, 24], ['library', 'education/library1', -7, 0, 17, 19], ['cook', 'fundamentals/cook1', 51, 0, 13, 15],
+      ['builder', 'fundamentals/builder1', -4, 31, 11, 13], ['residence', 'fundamentals/residence4', 12, 31, 9, 10], ['residence', 'fundamentals/residence4', 26, 31, 9, 10],
+      ['residence', 'fundamentals/residence4', 40, 31, 9, 10], ['school', 'education/school1', 54, 31, 11, 14],
+      ['guardtower', 'military/guardtower1', 9, -22, 8, 6], ['guardtower', 'military/guardtower1', 43, -22, 8, 6]
+    ],
+    streets: [[-8, -3, 72, -1], [-8, 28, 72, 30], [-8, -26, 72, -23], [14, 0, 16, 27], [48, 0, 50, 27], [22, -22, 22, -4], [42, -22, 42, -4]],
+    ground: ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:stone_bricks'],
+    lamp: ['minecraft:polished_deepslate_wall', 'minecraft:lantern'],
+    cloister: [32, -13],
+    lamps: [[-4, -4], [10, -4], [18, -4], [46, -4], [54, -4], [68, -4], [-4, 27], [8, 27], [24, 27], [40, 27], [56, 27], [68, 27], [-4, -27], [14, -27], [50, -27], [68, -27]],
+    plants: [['flared_needle_2', -8, -22, -2], ['flared_needle_2', 56, -22, -2], ['wind_tree_1', -4, 48, 1], ['wind_tree_1', 14, 48, 1], ['wind_tree_1', 43, 48, 1], ['wind_tree_1', 61, 48, 1]]
   }
 }
 // what a hut must hold: brought again once a day, when somebody comes. [thing, how many it should have]
@@ -30,6 +93,11 @@ const TOWN_STOCK = {
   lumberjack: [['minecraft:stone_axe', 2], ['minecraft:stone_hoe', 2], ['minecraft:oak_sapling', 16]],
   cook: [['minecraft:bread', 32], ['minecraft:cooked_cod', 32], ['minecraft:coal', 16]],
   guardtower: [['minecraft:stone_sword', 1], ['minecraft:leather_helmet', 1], ['minecraft:leather_chestplate', 1], ['minecraft:leather_leggings', 1], ['minecraft:leather_boots', 1]],
+  miner: [['minecraft:stone_pickaxe', 2], ['minecraft:stone_shovel', 1], ['minecraft:ladder', 16], ['minecraft:cobblestone', 32], ['minecraft:torch', 16], ['minecraft:oak_planks', 32], ['minecraft:oak_fence', 16]],
+  library: [['minecraft:paper', 32], ['minecraft:book', 8]],
+  school: [['minecraft:paper', 32]],
+  florist: [['minecolonies:compost', 32], ['minecraft:shears', 1]],
+  smeltery: [['minecraft:raw_iron', 16], ['minecraft:coal', 16]],
   builder: [['minecraft:stone_axe', 1], ['minecraft:stone_pickaxe', 1], ['minecraft:stone_shovel', 1], ['minecraft:stone_hoe', 1]]
 }
 
@@ -120,9 +188,9 @@ function townHut(level, col, law, c, e, bp) {
   const Laying = Java.loadClass('com.ldtteam.structurize.operations.PlaceStructureOperation')
   Java.loadClass('com.ldtteam.structurize.management.Manager').addToQueue(new Laying(new Placer(new Handler(level, pos, bp, Rot.NONE, true)), null))
 }
+// the colony alone; its huts follow one by one (townBegin): ten of them on one tick stopped the server for a second
 function townColony(s, h, c) {
   const law = VIL_TOWNS[h], dim = VIL_HOUSES[h].dim, level = s.getLevel(dim), st = vilLoad(s), all = townLoad(s)
-  const plans = law.huts.map(e => townPlan(level, law, e))   // all of them, before anything is founded
   const mark = [c.x + law.steward[0], c.y + 1, c.z + law.steward[1]]
   st.list = st.list.filter(o => o.k != law.k || !!o.chief)   // an earlier town that was lost
   const v = vilAdd(st, law.k, dim, mark[0], mark[1], mark[2])
@@ -132,7 +200,7 @@ function townColony(s, h, c) {
   const col = Java.loadClass('com.minecolonies.api.colony.savedata.IServerColonySaveData').getOrComputeSaveData(level).createColony(level, vilSietch(v), centre)
   if (col == null) return 'failed'
   // written at once: a stop of the server must not leave a colony nobody knows
-  all[h] = { id: Number(col.getID()), x: c.x, y: c.y, z: c.z, hold: 1 }
+  all[h] = { id: Number(col.getID()), x: c.x, y: c.y, z: c.z, hold: 1, half: 1 }   // half: its huts are not all there
   townSave(s, all)
   col.setStructurePack(law.pack)
   col.setName(vilSietch(v))
@@ -141,29 +209,74 @@ function townColony(s, h, c) {
   townGuard(perm)
   Java.loadClass('com.minecolonies.core.util.ChunkDataHelper').claimColonyChunks(level, true, col, col.getCenter())
   col.getRaiderManager().setCanHaveRaiderEvents(false)   // one guard: a raid would empty the town
-  law.huts.forEach((e, i) => townHut(level, col, law, c, e, plans[i]))
-  duneHabiller(col, h)   // dune_colonies.js: the clothes and the names of the House
   vilSave(s, st)
   return ''
+}
+function townWhole(s, h) {
+  const all = townLoad(s)
+  duneHabiller(townCol(s, h, all[h]), h)   // dune_colonies.js: the clothes and the names of the House
+  delete all[h].half
+  townSave(s, all)
 }
 
 // ---------- the founding ----------
 const townForce = (s, h, t, word) => s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run forceload ${word} ${t.x + TOWN.x[0]} ${t.z + TOWN.z[0]} ${t.x + TOWN.x[1]} ${t.z + TOWN.z[1]}`)
-// the commands which make the ground: earth under the holes, a lawn, the air above, streets and lamps
+// the commands which make the ground: earth under the holes, the plots, the air above, streets, lamps, stacks, slabs and plants
+// a round walk under a roof, open on a garden with still water: what lies between two distances of its middle, row by row
+const CLOISTER = { r: 9, posts: [[6, 2], [2, 6], [5, 5], [9, 2], [2, 9], [7, 6], [6, 7]] }
+function townCloister(x, y, z) {
+  const out = [], r = CLOISTER.r
+  const band = (from, to, h, what) => {
+    for (let dz = -r; dz <= r; dz++) {
+      let a = null
+      for (let dx = -r; dx <= r + 1; dx++) {
+        let d = Math.sqrt(dx * dx + dz * dz), on = dx <= r && d > from && d <= to
+        if (on && a === null) a = dx
+        if (!on && a !== null) { out.push(`fill ${x + a} ${y + h} ${z + dz} ${x + dx - 1} ${y + h} ${z + dz} ${what}`); a = null }
+      }
+    }
+  }
+  band(-1, 4.5, -1, 'minecraft:stone')
+  band(-1, 3.5, 0, 'minecraft:water')
+  band(3.5, 4.5, 0, 'minecraft:polished_andesite')
+  band(5.5, 9.5, 0, 'minecraft:stone_bricks')
+  band(5.5, 9.5, 5, 'minecraft:smooth_stone')
+  CLOISTER.posts.forEach(p => [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(s => {
+    out.push(`fill ${x + p[0] * s[0]} ${y + 1} ${z + p[1] * s[1]} ${x + p[0] * s[0]} ${y + 4} ${z + p[1] * s[1]} minecraft:polished_andesite`)
+  }))
+  ;[[7, 0], [-7, 0], [0, 7], [0, -7]].forEach(p => out.push(`setblock ${x + p[0]} ${y + 4} ${z + p[1]} minecraft:lantern[hanging=true]`))
+  return out
+}
 function townGround(law, c) {
   const out = [], x0 = c.x + TOWN.x[0], x1 = c.x + TOWN.x[1], z0 = c.z + TOWN.z[0], z1 = c.z + TOWN.z[1]
   const fill = (ya, yb, what) => out.push(`fill ${x0} ${ya} ${z0} ${x1} ${yb} ${z1} ${what}`)
   for (let y = TOWN.up; y > 0; y -= 4) fill(c.y + y - 3, c.y + y, 'minecraft:air')
   fill(c.y - 12, c.y - 9, 'minecraft:stone replace #minecraft:replaceable')
   fill(c.y - 8, c.y - 5, 'minecraft:stone replace #minecraft:replaceable')
-  fill(c.y - 4, c.y - 1, 'minecraft:dirt')
-  fill(c.y, c.y, 'minecraft:grass_block')
-  law.streets.forEach(r => out.push(`fill ${c.x + r[0]} ${c.y} ${c.z + r[1]} ${c.x + r[2]} ${c.y} ${c.z + r[3]} minecraft:dirt_path`))
-  out.push(`fill ${c.x + law.pond[0]} ${c.y - 2} ${c.z + law.pond[1]} ${c.x + law.pond[2]} ${c.y} ${c.z + law.pond[3]} minecraft:water`)
+  fill(c.y - 4, c.y - 1, law.ground[0])
+  fill(c.y, c.y, law.ground[1])
+  law.streets.forEach(r => out.push(`fill ${c.x + r[0]} ${c.y} ${c.z + r[1]} ${c.x + r[2]} ${c.y} ${c.z + r[3]} ${law.ground[2]}`))
+  if (law.pond) out.push(`fill ${c.x + law.pond[0]} ${c.y - 2} ${c.z + law.pond[1]} ${c.x + law.pond[2]} ${c.y} ${c.z + law.pond[3]} minecraft:water`)
   law.lamps.forEach(l => {
-    out.push(`setblock ${c.x + l[0]} ${c.y + 1} ${c.z + l[1]} minecraft:spruce_fence`)
-    out.push(`setblock ${c.x + l[0]} ${c.y + 2} ${c.z + l[1]} minecraft:lantern`)
+    out.push(`setblock ${c.x + l[0]} ${c.y + 1} ${c.z + l[1]} ${law.lamp[0]}`)
+    out.push(`setblock ${c.x + l[0]} ${c.y + 2} ${c.z + l[1]} ${law.lamp[1]}`)
   })
+  // hay under the fire: its smoke goes up high enough to be seen from far
+  if (law.stacks) law.stacks.forEach(k => {
+    const x = c.x + k[0], z = c.z + k[1], top = c.y + k[2]
+    out.push(`fill ${x} ${c.y + 1} ${z} ${x + 2} ${top} ${z + 2} minecraft:polished_deepslate`)
+    out.push(`fill ${x} ${top - 2} ${z} ${x + 2} ${top - 2} ${z + 2} minecraft:black_concrete`)
+    out.push(`setblock ${x + 1} ${top} ${z + 1} minecraft:hay_block`)
+    out.push(`setblock ${x + 1} ${top + 1} ${z + 1} minecraft:campfire[lit=true,signal_fire=true]`)
+  })
+  if (law.slabs) law.slabs.forEach(k => {
+    const box = (ya, yb, what) => out.push(`fill ${c.x + k[0]} ${c.y + ya} ${c.z + k[1]} ${c.x + k[2]} ${c.y + yb} ${c.z + k[3]} ${what}`)
+    box(1, k[4], 'minecraft:white_concrete')
+    box(1, 1, 'minecraft:smooth_quartz')
+    box(k[4] - 2, k[4] - 2, 'minecraft:gold_block')
+  })
+  if (law.cloister) townCloister(c.x + law.cloister[0], c.y, c.z + law.cloister[1]).forEach(o => out.push(o))
+  if (law.plants) law.plants.forEach(q => out.push(`place template dune:scenery/${q[0]} ${c.x + q[1]} ${c.y + q[3]} ${c.z + q[2]}`))
   return out
 }
 // the ground as it is: its chunks are loaded
@@ -199,17 +312,20 @@ function townBegin(s, h, c, say, done) {
   townBusy = true
   townForce(s, h, c, 'add')
   say('')
-  const jobs = townGround(law, c)
-  const next = () => {   // one command every other tick: a layer of the ground is 26 000 blocks
-    if (jobs.length) {
-      s.runCommandSilent(`execute in ${dim} run ${jobs.shift()}`)
-      return s.scheduleInTicks(2, next)
-    }
-    let why = 'failed'
-    try { why = townColony(s, h, c) } catch (err) {
+  // one thing every other tick: a layer of the ground is 26 000 blocks. All the plans are read before anything is founded
+  const level = s.getLevel(dim), plans = [], jobs = townGround(law, c).map(o => () => { s.runCommandSilent(`execute in ${dim} run ${o}`) })
+  law.huts.forEach(e => jobs.push(() => { plans.push(townPlan(level, law, e)) }))
+  jobs.push(() => townColony(s, h, c))
+  law.huts.forEach((e, i) => jobs.push(() => { townHut(level, townCol(s, h, townLoad(s)[h]), law, c, e, plans[i]) }))
+  jobs.push(() => townWhole(s, h))
+  const next = () => {
+    let why = ''
+    try { why = jobs.shift()() || '' } catch (err) {
       console.error('[dune] the town was not founded: ' + err)
       townUndo(s, h)
+      why = 'failed'
     }
+    if (!why && jobs.length) return s.scheduleInTicks(2, next)
     townBusy = false
     if (why) { townForce(s, h, c, 'remove'); return say(why == 'full' ? 'full' : 'town.' + why) }
     playNote(s, 'town|founded|' + h)   // dune_playlog.js
@@ -240,6 +356,15 @@ function tskWild(level, c) {
   let free = true
   townMgr().getColonies(level).forEach(o => { let at = o.getCenter(); if (Math.hypot(Number(at.getX()) - c.x - 23, Number(at.getZ()) - c.z - 24) < TSK.colony) free = false })
   return free
+}
+// a place of ours may stand there: known from the seed alone, before any chunk is made. Giedi Prime is full of works
+function tskHomes(level, c) {
+  const state = level.getChunkSource().getGeneratorState()
+  let near = false
+  state.possibleStructureSets().forEach(o => {
+    if (!near && String(o.getRegisteredName()).startsWith('dune:') && state.hasStructureChunkInRange(o, (c.x + 32) >> 4, (c.z + 13) >> 4, TSK.homes) == true) near = true
+  })
+  return near
 }
 // the shape of the land, from the noise only: no chunk is made. A column costs some milliseconds: one a tick. good(site) at the end
 function tskSite(s, level, c, good) {
@@ -283,7 +408,7 @@ function townSeek(s, h) {
       return tskSave(s, h, one)
     }
     const c = tskSpot(++one.n, x, z)
-    if (!tskAlone(s, h, c) || !tskWild(level, c)) return next()
+    if (!tskAlone(s, h, c) || !tskWild(level, c) || tskHomes(level, c)) return next()
     tskSite(s, level, c, site => {
       if (site.why) return next()
       tskBusy = false
@@ -318,7 +443,7 @@ function tskOpen(s, h, one) {
         waited = 0
         chunks.shift()
         s.runCommandSilent(`execute in ${dim} run forceload add ${q[0] * 16} ${q[1] * 16}`)
-        if (!landFree(level, q[0], q[1])) return leave('not wild')   // dune_landing.js
+        if (!landFree(level, q[0], q[1], VIL_TOWNS[h].scenery)) return leave('not wild')   // dune_landing.js
         return s.scheduleInTicks(TSK.load, next)
       }
       if (!townMgr().isFarEnoughFromColonies(level, new BlockPos(c.x + 23, 64, c.z + 24))) return leave('a colony is close')   // its chunk is there now
@@ -342,9 +467,11 @@ const tskTold = {}
 function townHeard(s, h, t, p, near) {
   const id = String(p.uuid)
   if (near) { if (!p.persistentData.getBoolean('dune_town_' + h)) p.persistentData.putBoolean('dune_town_' + h, true); return }
-  if (tskTold[id] || p.persistentData.getBoolean('dune_town_' + h) || t.hold) return
-  tskTold[id] = 1
-  p.tell(opsWhere(p, { dim: VIL_HOUSES[h].dim, x: t.x + 32, y: t.y, z: t.z + 13 }, 'vil.town.heard'))   // dune_ops.js
+  if (tskTold[h + id] || p.persistentData.getBoolean('dune_town_' + h) || t.hold) return
+  const v = vilGet(vilLoad(s), VIL_TOWNS[h].k)   // its name depends on the villages found before it
+  if (!v) return
+  tskTold[h + id] = 1
+  p.tell(opsWhere(p, { dim: VIL_HOUSES[h].dim, x: t.x + 32, y: t.y, z: t.z + 13 }, 'vil.town.heard.' + h, vilSietch(v)))   // dune_ops.js
 }
 // a founding that broke in the middle leaves no colony behind
 function townUndo(s, h) {
@@ -353,6 +480,9 @@ function townUndo(s, h) {
   s.runCommandSilent(`execute in ${VIL_HOUSES[h].dim} run minecolonies colony delete ${all[h].id} false true`)
   delete all[h]
   townSave(s, all)
+  const st = vilLoad(s)
+  st.list = st.list.filter(o => o.k != VIL_TOWNS[h].k || !!o.chief)
+  vilSave(s, st)
 }
 function townRelease(s, h) {
   const all = townLoad(s)
@@ -418,7 +548,7 @@ ServerEvents.tick(e => {
   if (s.getTickCount() % TOWN.every != 131 || !s.persistentData.getString(TOWN_KEY) || !vilOn(s)) return
   const all = townLoad(s)
   Object.keys(all).forEach(h => {
-    if (!VIL_TOWNS[h]) return
+    if (!VIL_TOWNS[h] || all[h].half) return
     const t = all[h], here = p => Math.hypot(p.x - t.x - 32, p.z - t.z - 13) < TOWN.near
     const men = joueurs(s).filter(p => String(p.level.dimension) == VIL_HOUSES[h].dim), near = men.filter(here)
     men.forEach(p => townHeard(s, h, t, p, here(p)))
@@ -426,8 +556,16 @@ ServerEvents.tick(e => {
     try { townLook(s, h, all, near) } catch (err) { console.error('[dune] the town was not looked after: ' + err) }
   })
 })
-// a founding cut short by a stop of the server leaves its chunks forced
-ServerEvents.loaded(e => { const s = e.server; Object.keys(townLoad(s)).forEach(h => { if (VIL_TOWNS[h]) townRelease(s, h) }) })
+// a founding cut short by a stop of the server leaves its chunks forced, or half a town: that one is given up, and the search goes on
+ServerEvents.loaded(e => {
+  const s = e.server
+  Object.keys(townLoad(s)).forEach(h => {
+    if (!VIL_TOWNS[h]) return
+    const half = townLoad(s)[h].half
+    townRelease(s, h)
+    if (half) townUndo(s, h)
+  })
+})
 // the same for a search cut short: it goes on elsewhere
 ServerEvents.loaded(e => {
   const s = e.server, all = tskLoad(s)
