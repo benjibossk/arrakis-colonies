@@ -12,6 +12,7 @@ import sys
 from relief_pillards import MAT, R
 import habitants_dune as H
 import tetes_dune as T
+import paliers_autres as X                                  # drawings, colours and heads of the other Houses
 
 MAT.update(ap_pale='878c84', ap_toile='5f5a48', ap_cuir='3b3128', ap_botte='1d1e1d',
            hp_vernis='1a1b21', hp_reflet='393c49', hp_lame='2d303d', hp_fil='6f7585', hp_toile='2a2724', hp_bande='45392f', hp_os='a39d8e')
@@ -24,10 +25,10 @@ H.P['hkr'] = dict(H.P['hk'], a='hp_toile', b='hp_toile', c='hp_bande')
 H.P['hkt'] = H.P['hke'] = H.P['hkc'] = dict(H.P['hk'], a='h_noir', b='h_noir', c='h_sous')
 
 RANGS = ('recruit', 'trooper', 'elite', 'champion')
-MAISONS = dict(atreides='at', harkonnen='hk')
-PALIERS = {f'{m}_{g}': (f'{h}_{g}', m, h+g[0]) for m, h in MAISONS.items() for g in RANGS}   # set -> relief, House, palette of the skin
-FERMES = ('atreides_elite', 'atreides_champion', 'harkonnen_trooper', 'harkonnen_elite', 'harkonnen_champion')   # closed helmets
-TETES = dict(at_recruit='at_ca', at_trooper='at_ca', hk_recruit='hk_ca')   # open faces: heads of the House's people
+MAISONS = dict(atreides=('at', 'atreides'), harkonnen=('hk', 'harkonnen'), corrino=('co', 'corrino'))   # set -> prefix, MineColonies folder
+PALIERS = {f'{m}_{g}': (f'{h}_{g}', d, h+g[0]) for m, (h, d) in MAISONS.items() for g in RANGS}   # set -> relief, House, palette of the skin
+FERMES = ('atreides_elite', 'atreides_champion', 'harkonnen_trooper', 'harkonnen_elite', 'harkonnen_champion') + tuple(X.FERMES)   # closed helmets
+TETES = dict(at_recruit='at_ca', at_trooper='at_ca', hk_recruit='hk_ca', **X.TETES)   # open faces: heads of the House's people
 
 # wear of the closed helmets (planes as in tetes_dune.CASQUES): the shape never changes
 _at = dict(griffe='a_nuit', plaque=('a_grisf', 'a_vert', 'a_beige'), poudre='8f7f63')
@@ -337,7 +338,8 @@ def hk_champion(r):
 
 def modele(nom):
     """(generator object, NPC skin) of the relief 'at_recruit'..., the form tenues_joueur.modeles() expects"""
-    r = R(nom); globals()[nom](r)
+    r = R(nom); (globals().get(nom) or getattr(X, nom))(r)
+    r.b('body', -4.42, 10.5, -2.44, 8.84, 1.55, 4.88, H.P[nom[:2]+nom[3]]['b'])   # hips under the belt: no skin shows when the leggings are worn alone
     return r, H.base(nom[:2]+nom[3], 'garde', 'a', False)
 
 

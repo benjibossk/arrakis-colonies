@@ -60,7 +60,7 @@ def piece(nom, q):
     if q['o'].endswith('arm'): return 'chestplate'
     if q['o'] == 'body':
         if q['y'] < TAILLE or nom.startswith('bg_'): return 'chestplate'                         # a robe keeps its cord
-        return 'chestplate' if nom in ('co_garde', 'at_champion', 'hk_champion') and q['a'] == 'cape' else 'leggings'   # cape hung from the shoulders, whole
+        return 'chestplate' if (nom == 'co_garde' or nom.endswith('_champion')) and q['a'] == 'cape' else 'leggings'   # cape hung from the shoulders, whole
     return 'leggings' if q['y'] < BOTTE or nom.startswith('bg_') else 'boots'                    # hem of the robe
 
 
