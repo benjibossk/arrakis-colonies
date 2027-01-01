@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vehicles_mod_models as vm
+from vehicles_mod_buggies import EMBLEMS
 from vehicles_mod_data import write_data
 from vehicles_mod_icons import write_icons
 
@@ -25,7 +26,7 @@ VARIANTS = {
 }
 BASE = {
     'sandbike': {'hull': (160, 126, 80), 'accent': (96, 64, 44)},
-    'buggy': {'green': (76, 101, 88), 'gold': (150, 146, 104), 'trim': (98, 84, 66), 'iron': (44, 46, 46), 'plate': (50, 54, 52),
+    'buggy': {'pattern': 'comb', 'ground': (38, 60, 50), 'sign': (202, 198, 172), 'sign2': (150, 146, 104), 'coat': (76, 101, 88), 'gold': (150, 146, 104), 'trim': (98, 84, 66), 'iron': (44, 46, 46), 'plate': (50, 54, 52),
               'pale': (150, 152, 140), 'tire': (34, 34, 35), 'lug': (46, 46, 47), 'metal': (100, 104, 104), 'eye': (206, 74, 40),
               'glass': (196, 208, 206), 'seat': (70, 56, 44), 'cloth': (136, 122, 92)},
     'groundcar': {'scales': (50, 43, 38), 'oiled': (134, 98, 58), 'gloss': (44, 38, 35), 'ribs': (92, 74, 56), 'joint': (24, 20, 18),
@@ -36,6 +37,7 @@ BASE = {
     'suspensor_scarab': {'shell': (47, 40, 36), 'oiled': (122, 88, 52), 'sandstone': (178, 146, 98), 'wood': (60, 42, 30), 'joint': (22, 18, 16), 'vent': (14, 11, 10),
                          'leather': (166, 118, 78), 'smoke': (36, 30, 28), 'glow': (255, 196, 112)},
 }
+PLATES = ('coat', 'plate', 'pale', 'trim', 'iron', 'band', 'kit', 'kit2', 'patch', 'hazard')
 FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
          'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
          'glass': (150, 200, 214), 'smoke': (70, 54, 46), 'glow': (120, 214, 228)}
@@ -76,9 +78,9 @@ def noise(rng, h, w, amp):
 
 
 def paint_face(rng, mat, face, w, h, pal):
-    if mat not in pal and mat not in FIXED:          # painted magenta before, in the texture of the game too
+    if mat not in pal and mat not in FIXED and mat != 'emblem':          # painted magenta before, in the texture of the game too
         raise KeyError('no colour for the material ' + mat)
-    color = np.array(pal.get(mat, FIXED.get(mat)), float)
+    color = np.array(pal['ground'] if mat == 'emblem' else pal.get(mat, FIXED.get(mat)), float)
     img = np.zeros((h, w, 4))
     img[..., :3] = color
     img[..., 3] = 255
@@ -104,16 +106,39 @@ def paint_face(rng, mat, face, w, h, pal):
             img[..., :3][m] = img[..., :3][m] * 0.6 + np.array((196, 164, 108)) * 0.4
     elif mat == 'vent':                     # thin upright blades over a dark intake
         img[..., :3][:, 1::2] = np.array(pal['oiled'], float) * 0.85
-    elif mat in ('green', 'plate', 'pale', 'trim', 'iron'):     # weathered plates of the buggy
+    elif mat == 'emblem':                   # the sign of the House, centred on each face that has room for it
+        img[..., :3] = np.array(pal['ground'], float) * shade + noise(rng, h, w, 4)
+        sign = pal['bitmap']
+        if min(w, h) >= len(sign):
+            top, left = (h - len(sign)) // 2, (w - len(sign[0])) // 2
+            for y, line in enumerate(sign):
+                for x, dot in enumerate(line):
+                    if dot != '.':
+                        img[top + y, left + x, :3] = np.array(pal['sign' if dot == '#' else 'sign2'], float) * shade
+    elif mat in PLATES:                     # weathered plates of the buggies
         if min(w, h) >= 3:
             img[..., :3][edge] *= 0.84
             img[0, 1:w - 1, :3] *= 1.3
-        if mat == 'green' and min(w, h) >= 5:                   # the honeycomb of fine lines of the Atreides paint
+        if mat == 'coat' and pal['pattern'] == 'comb' and min(w, h) >= 5:    # the honeycomb of fine lines of the Atreides paint
             row = yy // 6
             line = ((xx + 5 * (row % 2)) % 10 == 2) & (yy % 6 > 0) | (yy % 6 == 0) & ((xx + 5 * (row % 2)) % 10 < 5)
             line &= rng.random((h, w)) < 0.75
             img[..., :3][line] = img[..., :3][line] * 0.84 + np.array(pal['gold'], float) * 0.16
-        chip = edge & (rng.random((h, w)) < (0.16 if mat == 'green' else 0.03)) if min(w, h) >= 3 else np.zeros((h, w), bool)
+        elif mat == 'coat' and pal['pattern'] == 'ribs' and min(w, h) >= 5:     # black lacquer: upright ribs that shine
+            img[..., :3][xx % 4 == 1] *= 1.35
+            img[..., :3][xx % 4 == 2] *= 0.8
+        elif mat == 'coat' and pal['pattern'] == 'patch' and min(w, h) >= 7:    # mended with other plates
+            for _ in range(w * h // 110 + 1):
+                x, y, a, b = rng.integers(1, w - 5), rng.integers(1, h - 4), rng.integers(4, 9), rng.integers(3, 6)
+                box = img[y:min(y + b, h - 1), x:min(x + a, w - 1), :3]
+                box[:] = box * 0.35 + np.array(pal[('patch', 'trim', 'pale')[rng.integers(3)]], float) * 0.65 * shade
+                box[0] *= 1.2
+        elif mat == 'coat' and pal['pattern'] == 'dust' and h >= 5:  # sand settled in lines
+            img[..., :3][(yy % 5 == 3) & (rng.random((h, w)) < 0.8)] *= 0.88
+        elif mat == 'hazard' and min(w, h) >= 3:
+            img[..., :3][(xx + yy) // 3 % 2 == 0] *= 0.36
+        rate = {'comb': 0.16, 'patch': 0.2, 'dust': 0.1}.get(pal['pattern'], 0.03) if mat == 'coat' else 0.03
+        chip = edge & (rng.random((h, w)) < rate) if min(w, h) >= 3 else np.zeros((h, w), bool)
         img[..., :3][chip] = img[..., :3][chip] * 0.55 + np.array((150, 146, 132)) * 0.45
     elif mat == 'lug':
         img[..., :3][edge] *= 1.25
@@ -417,6 +442,8 @@ def main():
         variants = list(VARIANTS) if name == 'ornithopter' else ['']
         for i, variant in enumerate(variants):
             pal = VARIANTS[variant] if variant else dict(VARIANTS['neutral'], **BASE[name])
+            if name == 'buggy':
+                pal['bitmap'] = EMBLEMS['atreides']
             tex = paint(model, size, pal, 7)
             suffix = '_' + variant if i else ''
             tex.save(os.path.join(ASSETS, 'textures', 'entity', name + suffix + '.png'))

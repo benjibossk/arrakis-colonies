@@ -227,7 +227,7 @@ def buggy():
         pair(gear, (16, 17.2), (11.9, 13.3), (d - 2.6, d + 2.6), 'iron')
         pair(gear, (16, 17.3), (10, 15.2), (d - 0.7, d + 0.7), 'iron')
         s = 1 if f > 0 else -1
-        mirror(m, (12.5, 12.5, d + s * 2), (15.5, 7.6, f), 5, 4.4, 'green', (0.3, 1, 0))
+        mirror(m, (12.5, 12.5, d + s * 2), (15.5, 7.6, f), 5, 4.4, 'coat', (0.3, 1, 0))
         mirror(m, (9, 14, f - s * 5), (15.5, 9, f), 2.4, 2.4, 'metal')
         pair(gear, (13.4, 19.4), (5, 9.4), (f - 2.4, f + 2.4), 'iron')
     body = m.bone('body')
@@ -238,15 +238,15 @@ def buggy():
     box((-15, 15), (15.2, 17), (-32, 36), 'iron')                       # belly
     box((-14.5, 14.5), (16.4, 17.4), (-15, 17), 'dark')                 # floor
     # nose: one slope from the roof to a blunt tip, flanks leaning in above the belt
-    mirror(m, (17.6, 21.8, 0), (17.2, 20.4, 39), 7.8, 1.4, 'green', (0, 1, 0))
-    mirror(m, (17.2, 27.6, 0), (16.6, 22.6, 38.8), 4.8, 1.3, 'green', (-0.3, 1, 0))
-    mirror(m, (16.4, 30.2, 12), (16.5, 25.8, 29), 4.2, 1.3, 'green', (-0.36, 1, 0))
-    mirror(m, (15.2, 33.4, 12.6), (16.2, 24.5, 37.6), 4.6, 1.3, 'green', (-0.42, 1, 0))
-    mirror(m, (14.1, 36.1, 12.8), (15.3, 28, 29.6), 3.4, 1.2, 'green', (-0.42, 1, 0))       # no daylight under the slope
+    mirror(m, (17.6, 21.8, 0), (17.2, 20.4, 39), 7.8, 1.4, 'coat', (0, 1, 0))
+    mirror(m, (17.2, 27.6, 0), (16.6, 22.6, 38.8), 4.8, 1.3, 'coat', (-0.3, 1, 0))
+    mirror(m, (16.4, 30.2, 12), (16.5, 25.8, 29), 4.2, 1.3, 'coat', (-0.36, 1, 0))
+    mirror(m, (15.2, 33.4, 12.6), (16.2, 24.5, 37.6), 4.6, 1.3, 'coat', (-0.42, 1, 0))
+    mirror(m, (14.1, 36.1, 12.8), (15.3, 28, 29.6), 3.4, 1.2, 'coat', (-0.42, 1, 0))       # no daylight under the slope
     mirror(m, (17.8, 25.7, 0), (17.3, 23.2, 39.4), 1.3, 1.2, 'trim', (0, 1, 0))      # the crease along the belt
-    panel(m, (0, 28.2, 30.9), (0, 23.9, 39.6), 31, 1.4, 'green')
-    panel(m, (0, 28.1, 32.6), (0, 25.1, 38.4), 13, 1.2, 'green')
-    box((-16.6, 16.6), (18.2, 24), (38.2, 39.6), 'green')
+    panel(m, (0, 28.2, 30.9), (0, 23.9, 39.6), 31, 1.4, 'coat')
+    panel(m, (0, 28.1, 32.6), (0, 25.1, 38.4), 13, 1.2, 'coat')
+    box((-16.6, 16.6), (18.2, 24), (38.2, 39.6), 'coat')
     box((-8, 8), (21.4, 22.6), (39.4, 40.2), 'iron')                    # intake slit under the brow
     pair(body, (11, 14.6), (20.4, 22), (39.4, 40), 'iron')
     for r in (2.2, 6.4):
@@ -255,19 +255,19 @@ def buggy():
     pair(body, (12.4, 15), (15, 17.4), (37.4, 39), 'iron')
     pair(body, (13, 14.4), (15.6, 16.9), (38.8, 39.4), 'lamp')
     # cabin: roof, two slanted slits of glass, a small pane in each flank
-    box((-13.8, 13.8), (37.8, 39.2), (-1, 13), 'green')
-    box((-6, 6), (39, 39.9), (1, 11.6), 'green')
+    box((-13.8, 13.8), (37.8, 39.2), (-1, 13), 'coat')
+    box((-6, 6), (39, 39.9), (1, 11.6), 'coat')
     mirror(m, (6.7, 37.8, 13.6), (6.7, 28.7, 31), 9.8, 1, 'glass')
-    panel(m, (0, 38.5, 12.6), (0, 28.8, 31.4), 3.4, 1.5, 'green')
-    mirror(m, (12.9, 38.4, 12.6), (14.2, 28.8, 31.4), 3.8, 1.5, 'green')
-    panel(m, (0, 38.4, 13), (0, 37.5, 14.7), 28, 1.5, 'green')
+    panel(m, (0, 38.5, 12.6), (0, 28.8, 31.4), 3.4, 1.5, 'coat')
+    mirror(m, (12.9, 38.4, 12.6), (14.2, 28.8, 31.4), 3.8, 1.5, 'coat')
+    panel(m, (0, 38.4, 13), (0, 37.5, 14.7), 28, 1.5, 'coat')
     for u0, u1, f0, f1 in ((27.2, 33, 1, 13), (36.4, 38.4, 1, 13), (33, 36.4, 1, 3.4), (33, 36.4, 11.4, 13)):
         u = (u0 + u1) / 2
-        mirror(m, (17.3 - (u - 28) * 0.34, u, f0), (17.3 - (u - 28) * 0.34, u, f1), u1 - u0 + 0.3, 1.3, 'green', (-0.34, 1, 0))
+        mirror(m, (17.3 - (u - 28) * 0.34, u, f0), (17.3 - (u - 28) * 0.34, u, f1), u1 - u0 + 0.3, 1.3, 'coat', (-0.34, 1, 0))
     mirror(m, (17.3 - 6.7 * 0.34, 34.7, 3.4), (17.3 - 6.7 * 0.34, 34.7, 11.4), 3.5, 1, 'glass', (-0.34, 1, 0))
     # the pillar behind the cabin stands proud of the nose
-    mirror(m, (18.1, 18, -1), (18.3, 28.4, -1), 5.6, 1.6, 'green', (0, 0, 1))
-    mirror(m, (18.2, 28, -1), (14.4, 39, -1), 5.6, 1.6, 'green', (0, 0, 1))
+    mirror(m, (18.1, 18, -1), (18.3, 28.4, -1), 5.6, 1.6, 'coat', (0, 0, 1))
+    mirror(m, (18.2, 28, -1), (14.4, 39, -1), 5.6, 1.6, 'coat', (0, 0, 1))
     mirror(m, (17.5, 31.4, -1), (16.3, 35.2, -1), 2.2, 1.4, 'iron', (0, 0, 1))
     for r0, r1, f in ((-9.8, -1.6, 7), (1.6, 9.8, 7), (-9.8, -1.6, -8), (1.6, 9.8, -8)):
         box((r0, r1), (15.6, 17), (f - 3, f + 4.5), 'seat')
@@ -276,7 +276,7 @@ def buggy():
     box((-6, -5), (21, 26), (17, 18), 'metal')
     box((-14, 14), (22, 26.6), (18.4, 22), 'iron')
     # open middle: low sill, tubes, ring for a gun
-    pair(body, (16, 17.6), (17, 21.4), (-15, -3.6), 'green')
+    pair(body, (16, 17.6), (17, 21.4), (-15, -3.6), 'coat')
     pair(body, (15.8, 18), (21.2, 22.4), (-15, -3.6), 'trim')
     for f in (-14.4, -3.4):
         mirror(m, (17, 22, f), (14.6, 40.3, f), 1.4, 1.4, 'metal', (0, 0, 1))
@@ -294,19 +294,20 @@ def buggy():
     box((-2.4, 2.4), (42.2, 43.6), (-4, -1.4), 'iron')                  # empty gun mount
     pair(body, (1.4, 2.6), (43.4, 47), (-3.6, -2), 'iron')
     # tail block: hexagonal like the nose, its underside rising to the back
-    mirror(m, (17.8, 26, -15.4), (16.8, 27.6, -38), 8.6, 1.4, 'green', (0, 1, 0))
-    mirror(m, (17.7, 19.8, -15.4), (17.2, 20, -29.5), 5, 1.4, 'green', (0, 1, 0))
-    mirror(m, (17.1, 21.6, -28.4), (16.7, 26.6, -38), 4.6, 1.3, 'green', (0, 1, 0))
-    mirror(m, (16, 34, -15.4), (15.2, 34.2, -38.2), 9.4, 1.4, 'green', (-0.36, 1, 0))
+    mirror(m, (17.8, 26, -15.4), (16.8, 27.6, -38), 8.6, 1.4, 'coat', (0, 1, 0))
+    mirror(m, (17.7, 19.8, -15.4), (17.2, 20, -29.5), 5, 1.4, 'coat', (0, 1, 0))
+    mirror(m, (17.1, 21.6, -28.4), (16.7, 26.6, -38), 4.6, 1.3, 'coat', (0, 1, 0))
+    mirror(m, (16, 34, -15.4), (15.2, 34.2, -38.2), 9.4, 1.4, 'coat', (-0.36, 1, 0))
     mirror(m, (18.1, 30, -15.4), (17.2, 30.6, -38), 1.3, 1.2, 'trim', (0, 1, 0))
+    mirror(m, (18.5, 27.4, -20.6), (18, 28.2, -31.6), 11, 1, 'emblem', (0, 1, 0))                 # the hawk
     box((-15.4, 15.4), (17, 37.4), (-16.6, -15), 'iron')
     box((-15, 15), (17, 37), (-29, -16), 'iron')
     box((-14.6, 14.6), (25, 37), (-37, -29), 'iron')
     panel(m, (0, 17.4, -28), (0, 25.4, -37.4), 31, 1.4, 'iron')
-    box((-13.6, 13.6), (36.6, 38.4), (-37, -16), 'green')               # lid
-    box((-9, 9), (38.2, 39.1), (-34.5, -18.5), 'green')
-    panel(m, (0, 38, -36.4), (0, 31.4, -39), 24, 1.4, 'green')          # tailgate
-    panel(m, (0, 31.6, -39), (0, 25, -37.2), 26, 1.4, 'green')
+    box((-13.6, 13.6), (36.6, 38.4), (-37, -16), 'coat')               # lid
+    box((-9, 9), (38.2, 39.1), (-34.5, -18.5), 'coat')
+    panel(m, (0, 38, -36.4), (0, 31.4, -39), 24, 1.4, 'coat')          # tailgate
+    panel(m, (0, 31.6, -39), (0, 25, -37.2), 26, 1.4, 'coat')
     panel(m, (0, 36.6, -37.6), (0, 32.8, -39.1), 17, 1.4, 'pale')
     box((-3.4, 3.4), (30.4, 31.8), (-40.4, -39), 'iron')
     mirror(m, (15, 35.4, -38.4), (16.4, 29.6, -38.4), 1.8, 1, 'eye', (0, 0, 1))
@@ -333,6 +334,7 @@ def buggy():
     low = len(m.bones)
     mirror(m, (19.2, 23, 4.4), (18.9, 21.6, 35), 7.4, 1.6, 'plate', (0, 1, 0), ('kit_armor', 'kit_armor'))
     mirror(m, (19.3, 25, -17), (18.4, 26.4, -35), 7.4, 1.6, 'plate', (0, 1, 0), ('kit_armor', 'kit_armor'))
+    mirror(m, (20.3, 27.2, -20.6), (19.8, 28, -31.6), 11, 1, 'emblem', (0, 1, 0), ('kit_armor', 'kit_armor'))
     panel(m, (-15, 21.6, 41.4), (15, 21.6, 41.4), 8, 1.8, 'plate', (0, 1, 0.18), 'kit_armor')
     for f in (9, 19, 29):
         pair(armor, (19.4, 20.8), (20.4, 24.4), (f - 0.8, f + 0.8), 'metal')
@@ -426,98 +428,115 @@ def pair(b, r, u, f, mat):
     cube(b, -r[1], -r[0], u[0], u[1], f[0], f[1], mat)
 
 
-def loft(m, stations, section, mat, thick=1.2, parent=None):
-    """A smooth hull: plates between the cross sections of two neighbouring stations, both sides.
-    section(f) gives the points (r, u) of the right half, from the keel to the ridge; mat(i, j) the material of one plate."""
-    rings = [[(r, u, f) for r, u in section(f)] for f in stations]
-    sub = lambda a, b: [x - y for x, y in zip(a, b)]
-    mid = lambda a, b: [(x + y) / 2 for x, y in zip(a, b)]
-    size = lambda a: math.sqrt(sum(x * x for x in a))
-    for i, (one, two) in enumerate(zip(rings, rings[1:])):
-        for j in range(len(one) - 1):
-            stuff = mat(i, j)
-            if not stuff:
-                continue
-            a, b = sub(one[j + 1], one[j]), sub(two[j + 1], two[j])
-            p0, p1 = mid(one[j], one[j + 1]), mid(two[j], two[j + 1])
-            across = [x / size(a) + y / size(b) for x, y in zip(a, b)]
-            wide, along = size(a) * 0.35 + size(b) * 0.35 + max(size(a), size(b)) * 0.3, sub(p1, p0)
-            reach = (0 if stuff == 'smoke' else 0.25) / size(along)   # panes that overlap would show as bars
-            p0, p1 = [x - d * reach for x, d in zip(p0, along)], [x + d * reach for x, d in zip(p1, along)]
-            mirror(m, p0, p1, max(wide, 1.1) + (0 if stuff == 'smoke' else 0.5), thick + (0.7 if stuff == 'oiled' else 0), stuff, across, parent)
-
-
-CAR_PLAN = [(-39, 4.5), (-37, 8), (-33, 11.8), (-26, 15), (-17, 17), (-8, 17.6), (0, 17.4), (8, 16.4), (16, 14.2), (24, 11),
-            (31, 7.4), (37, 3.8), (40.5, 1.6)]
-CAR_ROOF = [(-39, 13), (-37, 16.5), (-33, 20.6), (-26, 25), (-17, 28.4), (-8, 29.9), (0, 30.1), (8, 29.4), (16, 26), (24, 19.9),
-            (31, 15), (37, 12), (40.5, 10.8)]
-CAR_KEEL = [(-39, 8.4), (-37, 6.4), (-33, 4.4), (-26, 3), (-17, 2.4), (-8, 2.2), (8, 2.2), (16, 2.5), (24, 3.4), (31, 5),
-            (37, 7), (40.5, 8.6)]
+CAR_STEPS = ((0, 9), (3.5, 4), (8, 0))      # blunt round ends: how much narrower, how far back from the tip
 
 
 def ground_hull(lift=0, wheels=True):
-    """The long almond of the suspensor cars of Prophecy: scaled skirt, bronze lip, one band of smoked glass, ribbed shell.
-    Cushions at u 6.5: see VehicleKind.GROUNDCAR."""
+    """The suspensor cars of Prophecy in square steps: scaled skirt, bronze lip, one band of smoked glass, ribbed shell.
+    Every face is square to the axes. Cushions at u 6.5: see VehicleKind.GROUNDCAR."""
     m = Model()
     body = m.bone('body')
-    stations = [f for f, _ in CAR_PLAN]
 
     def box(r, u, f, mat):
         cube(body, r[0], r[1], u[0] + lift, u[1] + lift, f[0], f[1], mat)
 
-    def section(f):
-        w, top, low = lerp_at(CAR_PLAN, f), lerp_at(CAR_ROOF, f) + lift, lerp_at(CAR_KEEL, f) + lift
-        h = top - low
-        return [(0, low), (w * 0.66, low + h * 0.03), (w * 0.95, low + h * 0.2), (w, low + h * 0.36), (w * 0.985, low + h * 0.42),
-                (w * 0.87, low + h * 0.66), (w * 0.73, low + h * 0.85), (w * 0.53, low + h * 0.96), (0, top)]
+    def both(r, u, f, mat):
+        pair(body, r, (u[0] + lift, u[1] + lift), f, mat)
 
-    def mat(i, j):
-        f = (stations[i] + stations[i + 1]) / 2
-        if j == 0:
-            return 'joint'
-        if j < 3:
-            return 'scales'
-        if j == 3:
-            return 'oiled'
-        if j == 4:
-            return 'smoke' if -25 < f < 28 else 'gloss'
-        if j in (5, 6):
-            return 'smoke' if 8 < f < 28 else 'gloss' if f > 28 else 'ribs'
-        return None
-    loft(m, stations, section, mat)
-    # the ridge is one plate across: no seam over the heads
-    for i, (f0, f1) in enumerate(zip(stations, stations[1:])):
-        f = (f0 + f1) / 2
-        r = (section(f0)[7][0] + section(f1)[7][0]) / 2 + 0.3
-        u0, u1 = [(section(x)[7][1] + 2 * section(x)[8][1]) / 3 for x in (f0, f1)]
-        stuff = 'smoke' if 8 < f < 28 else 'gloss' if f > 28 else 'ribs'
-        panel(m, (0, u0, f0 - 0.2), (0, u1, f1 + 0.2), 2 * r, 1.2, stuff)
-        if f < 28:                                                      # spine and the two seams of the petals
-            panel(m, (0, u0 + 0.5, f0), (0, u1 + 0.5, f1), 1.4, 1.2, 'oiled')
+    def end(u, width, tip, inner, mat):
+        """One solid end, from `inner` to `tip`, in three steps."""
+        way, last = (1 if tip > 0 else -1), inner
+        for narrow, back in CAR_STEPS:
+            f = tip - way * back
+            if way * (f - last) >= 1:
+                box((narrow - width, width - narrow), u, sorted((last, f)), mat)
+                last = f
+
+    def glasshouse(u, width, tip, inner, mat, post):
+        """The same three steps at the front, but hollow: upright panes with a post on every corner."""
+        last = inner
+        for i, (narrow, back) in enumerate(CAR_STEPS):
+            w, f = width - narrow, tip - back
+            both((w - 1, w), u, (last, f - 1.2), mat)
+            both((w - 1.2, w + 0.2), u, (f - 1.2, f + 0.2), post)
+            if i < 2:
+                both((width - CAR_STEPS[i + 1][0] - 1, w - 1.2), u, (f - 1, f), mat)
+            else:
+                both((0.6, w - 1.2), u, (f - 1, f), mat)
+                box((-0.6, 0.6), u, (f - 1.2, f + 0.2), post)
+            last = f - 1 if i == 2 else f + 0.2
+
+    # skirt: dark scales, two steps, square arches for the wheels
+    arches = ((-30.5, -15.5), (12.5, 27.5)) if wheels else ()
+    spans = ((-15.5, 12.5),) if wheels else ((-30.5, 27.5),)
+    for f in spans:
+        both((14, 17), (7, 12.5), f, 'scales')
+        both((13, 16), (3, 7), f, 'scales')
+    for u, w, tip in (((3, 7), 16, 37), ((7, 12.5), 17, 38)):
+        end(u, w, tip, 27.5, 'scales')
+        end(u, w, -tip - 1, -30.5, 'scales')
+    for f in arches:
+        box((-8.4, 8.4), (3.4, 12.4), f if f[0] > 0 else (f[0], -21.6), 'joint')
+    if wheels:                                                          # the cabin side of the arches
+        both((8.4, 12.9), (3.1, 12.5), (-15.4, -14.5), 'joint')
+        both((8.4, 12.9), (3.1, 12.5), (11.5, 12.4), 'joint')
+        both((8.3, 9.6), (4.8, 12.5), (-21.6, -15.5), 'joint')
+    # bronze lip, all the way round
+    both((15, 17.8), (12.5, 14), (-31, 27), 'oiled')
+    end((12.5, 14), 17.8, 38.8, 30, 'oiled')
+    end((12.5, 14), 17.8, -39.8, -31, 'oiled')
+    box((-5, 5), (10, 11.4), (37.6, 38.6), 'glow')
+    box((-5, 5), (10, 11.4), (-39.6, -38.6), 'glow')
+    box((-15, 15), (12.5, 13.8), (14, 27), 'joint')
+    box((-17.8, 17.8), (12.5, 14), (27, 30), 'oiled')
+    box((-15, 15), (12.5, 13.8), (-31, -21.6), 'joint')
+    # tail, window band, then the shell above it
+    end((14, 21), 17, -39, -21.6, 'gloss')
+    end((21, 27), 14.4, -35, -21.6, 'ribs')
+    both((15.8, 17), (14, 15.2), (-21.6, 14), 'gloss')
+    both((15.8, 16.8), (15.2, 20), (-18, 14), 'smoke')
+    both((15.8, 17), (15.2, 20), (-21.6, -18), 'gloss')
+    both((15.6, 17.2), (15.2, 20), (-4.6, -3.2), 'oiled')
+    both((13, 17.2), (20, 21), (-21.6, 23), 'oiled')
+    both((13.6, 17.2), (20, 21), (23, 28.2), 'oiled')
+    both((13, 14.4), (21, 27), (-21.6, 12), 'ribs')
+    glasshouse((14, 20), 16.9, 37, 14, 'smoke', 'oiled')
+    both((9.5, 13.6), (20, 21), (23, 33.3), 'oiled')                  # the one step between the two rows of glass
+    box((-9.5, 9.5), (20, 21), (28, 37.3), 'oiled')
+    glasshouse((21, 27), 14.2, 33, 12, 'smoke', 'oiled')
+    both((16.6, 17.5), (3, 12.5), (-9, -7.8), 'oiled')                  # door
+    both((16.6, 17.5), (3, 12.5), (7.8, 9), 'oiled')
+    both((16.6, 17.8), (10.4, 11.4), (3.6, 6.8), 'oiled')
+    # roof in two steps, with the spine and the seams of the petals
+    box((-14.5, 14.5), (27, 28.4), (-24, 12), 'ribs')
+    end((27, 28.4), 14.5, 33.4, 12, 'ribs')
+    end((27, 28.4), 14.5, -35, -24, 'ribs')
+    box((-11, 11), (28.4, 29.6), (-28, 24), 'ribs')
+    box((-7, 7), (28.4, 29.6), (24, 28), 'ribs')
+    box((-7, 7), (28.4, 29.6), (-31.6, -28), 'ribs')
+    box((-1, 1), (28.4, 30.6), (-33, 30), 'oiled')
+    for f in (-20, -6, 8):
+        both((1, 11.6), (28.4, 30.2), (f - 0.7, f + 0.7), 'oiled')
     # cabin
-    box((-11, 11), (3, 4.8), (-24, 15), 'joint')
+    box((-12.9, 12.9), (3.1, 4.8), (-14.5, 11.5), 'joint')
+    box((-8.4, 8.4), (3.4, 4.8), (-21.6, -14.5), 'joint')
     for f in (3, -12):
-        pair(body, (1, 8.6), (4.8 + lift, 6.5 + lift), (f - 3, f + 4.4), 'leather')
-        pair(body, (1, 8.6), (6.5 + lift, 17.5 + lift), (f - 4.6, f - 2.6), 'leather')
-    box((-9.5, 9.5), (4.8, 15.5), (16, 19), 'joint')                    # dashboard
-    box((-7.5, 7.5), (5.4, 14), (18.5, 27), 'joint')
-    box((-4.5, 4.5), (6.4, 13), (26.5, 33), 'joint')
-    box((-7.4, -1.6), (14.4, 15.4), (12.6, 13.6), 'joint')
+        pair(body, (1, 8.2), (4.8 + lift, 6.5 + lift), (f - 3, f + 4.4), 'leather')
+        pair(body, (1, 8.2), (6.5 + lift, 17.5 + lift), (f - 4.6, f - 2.6), 'leather')
+    box((-7.4, -1.6), (14.4, 15.4), (12.4, 13.4), 'joint')
     box((-5, -4), (11, 14.6), (13, 16.4), 'oiled')
-    box((-12.6, 12.6), (4.8, 20), (-24, -21.6), 'joint')
     if wheels:
-        for f, r, name in ((-22, 9.6, 'rear'), (20, 7, 'front')):
+        for f, r, name in ((-23, 13.6, 'rear'), (20, 13, 'front')):
             for side, lr in ((1, 'right'), (-1, 'left')):
                 up = None
                 if name == 'front':
                     up = 'steer_' + lr
-                    m.bone(up, (side * r, 4.6, f))
-                wheel(m, 'wheel_%s_%s' % (name, lr), up, side * r, 4.6, f, 4, 4.6, 'joint')
+                    m.bone(up, (side * r, 6, f))
+                wheel(m, 'wheel_%s_%s' % (name, lr), up, side * r, 6, f, 5, 6, 'oiled')
     else:
-        for f, r, w in ((-20, 8, 7), (0, 9, 8), (18, 6, 5)):            # suspensor plates, lit from inside
-            u = lerp_at(CAR_KEEL, f) + lift
-            cube(body, -r, r, u - 1.3, u + 0.4, f - w, f + w, 'joint')
-            cube(body, -r + 1.4, r - 1.4, u - 1.9, u - 0.9, f - w + 1.4, f + w - 1.4, 'glow')
+        for f, r, w in ((-22, 9, 8), (0, 10, 8), (21, 9, 7)):           # suspensor plates, lit from inside
+            box((-r, r), (1.4, 3), (f - w, f + w), 'joint')
+            box((1.5 - r, r - 1.5), (0.4, 1.4), (f - w + 1.5, f + w - 1.5), 'glow')
     return m
 
 
@@ -712,7 +731,9 @@ def settle(build):
         for b in m.bones:
             done = []
             for c in b['cubes']:
-                lo, hi = list(c['min']), [a + s for a, s in zip(c['min'], c['size'])]
+                ends = [sorted((a, a + s)) for a, s in zip(c['min'], c['size'])]
+                lo = [a for a, _ in ends]
+                hi = [max(z, a + 1) for a, z in ends]                   # under one pixel a face gets no texture in game
                 for axis in range(3):
                     others = [d for d in done if all(
                         min(hi[i], d[1][i]) - max(lo[i], d[0][i]) > 0.01 for i in range(3) if i != axis)]
