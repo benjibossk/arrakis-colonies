@@ -126,7 +126,8 @@ const DV_STAFF = { guild_agent: 2, choam_factor: -2 }
 // The Reverend Mother is here, not in DV_HOUSE, so that spaceports of Wallach IX built before her arrival get her too.
 const DV_GARRISON = { kaitain: { sardaukar_bashar: 5 }, wallach: { reverend_mother: 8 } }
 // Gives the mission of the prologue (dune_homeworld.js); the Bashar does it for House Corrino
-const DV_HOUSE = { caladan: { atreides_officer: 5 }, giedi: { harkonnen_officer: 5 }, kaitain: { sister_a: -5 }, wallach: { sister_a: 5, sister_b: -5 } }
+// the officer stands well off the Guild agent: closer, their names are read over one another
+const DV_HOUSE = { caladan: { atreides_officer: 8 }, giedi: { harkonnen_officer: 8 }, kaitain: { sister_a: -5 }, wallach: { sister_a: 5, sister_b: -5 } }
 // [dx, dz, yaw]: next to the smugglers' ship on Arrakis, in the free corner elsewhere
 const DV_SMUGGLERS = {
   arrakis: { smuggler_boss: [-6, 12, -90] },
