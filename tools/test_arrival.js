@@ -236,11 +236,23 @@ function old(edit) {
 }
 
 function others() {
-  // the hold cannot be placed: the wreck, as before
-  let w = world(disk(), (f, s) => f === 'dune_heighliner.js' ? s.replace('console.error(`[dune] the hold', 'console.info(`[dune] the hold') : s)
+  // the hold refuses for a moment (first seconds of a new world): tried again, and nothing is given before the arrival
+  const quiet = (f, s) => s.split('console.error(').join('console.info(')
+  let w = world(disk(), quiet)
   w.holdFails = true
-  let p = w.join('ana'); w.pass(100)
+  let p = w.join('ana')
+  assert.strictEqual(p.disk.dim, WORLD); assert(!p.persistentData.getBoolean('dune_arrived'), 'marked before arriving')
+  assert.strictEqual(p.disk.bag.length, 0, 'the kit before the arrival')
+  w.pass(25); assert.strictEqual(p.disk.dim, WORLD)
+  w.holdFails = false; w.pass(40)
+  assert.strictEqual(p.disk.dim, HOLD); assert(p.persistentData.getBoolean('dune_arrived')); assert(p.disk.bag.length > 5)
+  assert(!p.disk.seen.includes(SAND), 'sent to the sand while waiting')
+  // it never accepts: a bounded number of tries, then the wreck, as before
+  w = world(disk(), quiet)
+  w.holdFails = true
+  p = w.join('ana'); w.pass(300)
   assert.strictEqual(p.disk.dim, SAND); assert(!w.R.hlWaiting(p)); assert.strictEqual(w.asks.length, 1); assert(w.said.includes('welcome.arrived'))
+  assert.strictEqual(w.cmds.filter(c => c.includes('dune:block_heighliner')).length, 5, 'tries')
   // creative: no choice, no hold
   const d = disk()
   d.players.dev = { creative: true, dim: WORLD, x: 0, y: 70, z: 0, seen: [], data: {}, bag: [], worn: {}, spawn: null }
@@ -279,7 +291,7 @@ function calm(edit) {
 
 order(); comesBack(); friends(); old(); others(); calm(); fare()
 // the test sees the faults it is made for
-assert.throws(() => order((f, s) => f === 'dune_welcome.js' ? s.replace('if (hlOath(server, p)) return', '') : s))
+assert.throws(() => order((f, s) => f === 'dune_welcome.js' ? s.replace('if (hlOath(server, p)) { delete arriving[id]; return true }', '') : s))
 assert.throws(() => order((f, s) => f === 'dune_landing.js' ? s.replace('if (hlWaiting(q)) {', 'if (false) {') : s))
 assert.throws(() => old((f, s) => f === 'dune_welcome.js' ? s.replace("(!p.persistentData.getBoolean('dune_arrived') || hlWaiting(p))", 'true') : s))
 assert.throws(() => calm((f, s) => f === 'dune_welcome.js' ? s.replace('e.z, LAND_PATROL)', 'e.z, LAND_CALM)') : s))
