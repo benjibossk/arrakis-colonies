@@ -2,7 +2,9 @@
 // cache, the title. Design: docs/FOUNDING_RIGHT.md. Only a player who swore to the House after this came in is
 // asked for it (persistentData dune_found_due): worlds already running and the other Houses keep the old way.
 // State of a team: server.persistentData 'dune_found', one JSON by FTB team. Places come from structures by name.
-const FND = { trust: 4, bread: 16, fish: 8, clues: 3, hold: 120, wave: 40, price: 60, reach: 48, cache: 40, calm: 3 }
+const FND = { trust: 4, bread: 16, fish: 8, clues: 3, hold: 120, wave: 40, price: 60, reach: 56, cache: 40, calm: 3 }
+// the castle is 70 x 70 (structure_set box): its middle, and the ground a town may take around it (from its corner)
+const FND_CASTLE = 35, FND_TOWN = { x1: -55, z1: -16, x2: 184, z2: 223 }
 const FoundColonies = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const FND_HALL = 'minecolonies:blockhuttownhall', FND_WORLD = 'dune:caladan'
 const fndFresh = () => ({ t: 0, m: 0, b: 0, c: 0, k: [], h: 0, out: 0, q: 0, a: 0, r: 0 })
@@ -33,6 +35,38 @@ function fndSave(s, key, st) {
   const all = fndAll(s)
   all[key] = st
   s.persistentData.putString('dune_found', JSON.stringify(all))
+}
+// the team changed: what was done follows the player, the most advanced of each wins. Nothing of a titled team is
+// carried away by somebody who did not earn it.
+function fndFollow(s, p, key) {
+  const d = p.persistentData, last = String(d.getString('dune_found_key'))
+  if (last == key) return
+  d.putString('dune_found_key', key)
+  const old = last ? fndAll(s)[last] : null
+  if (!old) return
+  if (old.r) { if (fndWon(old, p)) fndFree(s, p); return }
+  fndSave(s, key, fndMerge(fndState(s, key), old))
+}
+function fndMerge(a, b) {
+  const most = ['t', 'm', 'b', 'c', 'h', 'q', 'a']
+  most.forEach(k => { a[k] = Math.max(a[k] || 0, b[k] || 0) })
+  let clues = a.k.slice()
+  b.k.forEach(id => { if (clues.length < FND.clues && clues.indexOf(id) < 0) clues.push(id) })
+  a.k = clues
+  if (!a.keep && b.keep) a.keep = b.keep
+  if (!a.cache && b.cache) a.cache = b.cache
+  return a
+}
+// who was of the team when the title was bought
+const fndWon = (st, p) => !st.won || st.won.indexOf(String(p.uuid)) >= 0
+function fndMembers(p) {
+  let ids = [String(p.uuid)]
+  const api = FactionTeams.api()
+  if (api.isManagerLoaded()) {
+    let team = api.getManager().getTeamForPlayerID(p.uuid)
+    if (team.isPresent()) team.get().getMembers().forEach(id => ids.push(String(id)))
+  }
+  return ids
 }
 // does this player still have to earn the right
 const fndDue = p => p.persistentData.getBoolean('dune_found_due') && !p.persistentData.getBoolean('dune_found_done')
@@ -143,15 +177,18 @@ function fndMoved(s, key, st) {
   fndSave(s, key, st)
   fndTeam(s, key).forEach(p => { p.tell(TR('found.tasks_done').color('green')); fndWhere(p, 'found.cache', st.cache) })
 }
-// dry land 150 to 200 blocks from the keep; the biome is asked of the noise, no chunk is loaded
-function fndDry(s, from) {
-  const level = s.getLevel(FND_WORLD)
+// dry land 190 to 240 blocks from the middle of the castle, out of any town around it; the biome is asked of the
+// noise, no chunk is loaded. Nothing after 60 draws: the last one
+const fndInTown = (c, keep) => c.x >= keep.x + FND_TOWN.x1 && c.x <= keep.x + FND_TOWN.x2 && c.z >= keep.z + FND_TOWN.z1 && c.z <= keep.z + FND_TOWN.z2
+const fndCentre = st => ({ x: st.keep.x + FND_CASTLE, z: st.keep.z + FND_CASTLE })
+function fndDry(s, keep) {
+  const level = s.getLevel(FND_WORLD), from = { x: keep.x + FND_CASTLE, z: keep.z + FND_CASTLE }
   let at = null
-  for (let i = 0; i < 40 && !at; i++) {
-    let c = opsAround(s, FND_WORLD, from.x, from.z, 150, 200, false)
-    if (i == 39 || String(level.getUncachedNoiseBiome(c.x >> 2, 20, c.z >> 2).getRegisteredName()).indexOf('ocean') < 0) at = c
+  for (let i = 0; i < 60 && !at; i++) {
+    let c = opsAround(s, FND_WORLD, from.x, from.z, 190, 240, false)
+    if (i == 59 || (!fndInTown(c, keep) && String(level.getUncachedNoiseBiome(c.x >> 2, 20, c.z >> 2).getRegisteredName()).indexOf('ocean') < 0)) at = c
   }
-  return { x: at.x, z: at.z }
+  return { x: Math.floor(at.x), z: Math.floor(at.z) }
 }
 function fndBuy(s, p) {
   const key = fndKey(p), st = fndState(s, key)
@@ -159,6 +196,8 @@ function fndBuy(s, p) {
   if (dvCount(p, 'dune:solari') < FND.price) { p.tell(TR('found.poor', String(FND.price)).color('red')); return }
   s.runCommandSilent(`clear ${p.username} dune:solari ${FND.price}`)
   st.r = 1
+  st.won = fndMembers(p)
+  fndTeam(s, key).forEach(q => st.won.push(String(q.uuid)))
   fndSave(s, key, st)
   dvGive(s, p, FND_HALL, 1)
   fndTell(fndTeam(s, key), TR('found.title', p.username).color('green'))
@@ -168,9 +207,58 @@ function fndBuy(s, p) {
 function fndFree(s, p) {
   if (!fndDue(p)) return
   p.persistentData.putBoolean('dune_found_done', true)
+  fndHand(s, p)
+}
+function fndHand(s, p) {
   const kept = p.persistentData.getInt('dune_found_hall')
   if (kept > 0) dvGive(s, p, FND_HALL, kept)
   p.persistentData.putInt('dune_found_hall', 0)
+}
+// Founded without the title, on a hall somebody else had set down (MineColonies asks nothing of us): a colony just
+// born is given up, the block stays. A colony already living is left alone, and its owner is a holder.
+function fndRefuse(s, p) {
+  let born = [], living = false
+  FoundColonies.getInstance().getAllColonies().forEach(c => {
+    if (String(c.getPermissions().getOwner()) != String(p.uuid)) return
+    if (Number(c.getCitizenManager().getCurrentCitizenCount()) > 0 || Number(c.getServerBuildingManager().getBuildings().size()) > 1) living = true
+    else born.push(c)
+  })
+  if (living) { fndFree(s, p); return }
+  born.forEach(c => {
+    FoundColonies.getInstance().deleteColonyByDimension(c.getID(), false, c.getDimension())
+    p.tell(TR('found.not_yet').color('red'))
+  })
+}
+// said before leaving for Arrakis (dune_voyages.js): a warning, never a refusal
+function fndWarn(p) {
+  if (fndDue(p) && !fndState(p.server, fndKey(p)).r) p.tell(TR('found.leaving').color('gold'))
+}
+
+// ---------- the fishers of the port ----------
+// Four who stay on the quay, south of the counter, so that requests and clues are at the port and nowhere far.
+// [dx, dz, yaw] from the booth, between the two landing bays. Called by dvStaff (dune_voyages.js).
+const FND_FISHERS = { port_fisher_1: [-3, 10, -90], port_fisher_2: [4, 10, 90], port_fisher_3: [-3, 15, -90], port_fisher_4: [4, 15, 90] }
+// they also sell the bread and the line the port asks for, and never run out: standing still, they do not restock
+function fndFisher(name, x, y, z, yaw) {
+  const more = [['minecraft:bread', 6, 4], ['minecraft:string', 6, 4]]
+    .map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:16,rewardExp:0b}`).join(',')
+  return CAMP_PECHEUR.replace('~ ~ ~', `${x} ${y} ${z}`)   // dune_camps.js
+    .replace('Tags:["caladan"]', `Tags:["caladan","dune_npc_${name}"],NoAI:1b,Invulnerable:1b,Rotation:[${yaw}f,0f]`)
+    .replace('Recipes:[', 'Recipes:[' + more + ',').split('maxUses:16').join('maxUses:9999')
+}
+function fndFolk(server, key, port) {
+  if (key != 'caladan') return
+  const level = server.getLevel(FND_WORLD), flag = 'dune_port_caladan_fishers'
+  if (!dvStaffAwake(level, port, FND_FISHERS)) return
+  let names = Object.keys(FND_FISHERS)
+  if (server.persistentData.getBoolean(flag)) names = dvStaffGone(server, key, port, FND_WORLD, names)
+  if (!names.length) return
+  names.forEach(name => {
+    let spot = FND_FISHERS[name]
+    server.runCommandSilent(`execute in ${FND_WORLD} run kill @e[type=minecraft:villager,tag=dune_npc_${name}]`)
+    server.runCommandSilent(`execute in ${FND_WORLD} run ${fndFisher(name, port.x + spot[0] + 0.5, port.y + 1, port.z + spot[1] + 0.5, spot[2])}`)
+  })
+  server.persistentData.putBoolean(flag, true)
 }
 
 // ---------- the town hall waits for the title ----------
@@ -195,23 +283,69 @@ function fndSoldiers(s, p, from, n, tag) {
   }
   return sent
 }
+// theirs still stand once the work is done: after 20 and 40 seconds they are brought to the player, after 60 they
+// run. One out of reach never holds the team.
+function fndLinger(s, st, foes, p, team) {
+  if (!foes.length) { st.w = 0; return }
+  st.w = (st.w || 0) + 1
+  if (st.w == 20 || st.w == 40) {
+    foes.forEach(en => {
+      let spot = errSpot(p.level, { x: p.x, y: p.y, z: p.z }, 3, 8)
+      if (spot) opsCmd(s, FND_WORLD, `tp ${en.uuid} ${spot.x + 0.5} ${spot.y} ${spot.z + 0.5}`)
+    })
+    fndTell(team, TR('found.gate_come').color('gold'))
+  } else if (st.w >= 60) {
+    foes.forEach(en => en.discard())
+    st.w = 0
+    fndTell(team, TR('found.gate_left').color('green'))
+  }
+}
 function fndGate(s, key, st, team) {
-  const near = fndNear(team, st.keep, FND.reach)
+  const centre = fndCentre(st), near = fndNear(team, centre, FND.reach)
   if (!near.length || fndHeld(st)) return false
   const p = near[0], tag = 'fnd_g_' + key.substring(0, 8)
   if (st.h < FND.hold) {
     if (st.h % FND.wave == 0) {
-      if (!fndSoldiers(s, p, { x: p.x, y: p.y, z: p.z }, fndWaveSize(near.length), tag)) return false
+      // up a tower or under the ground nobody can be sent to them: told to come down, and after a minute the wave
+      // comes to the ground south of the walls, so the count never stops for good
+      let from = { x: p.x, y: p.y, z: p.z }
+      if ((st.w || 0) >= 60) {
+        let z = centre.z + 45
+        from = { x: centre.x, y: Number(p.level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, centre.x, z)), z: z }
+      }
+      if (!fndSoldiers(s, p, from, fndWaveSize(near.length), tag)) {
+        st.w = (st.w || 0) + 1
+        if (st.w % 30 == 10) fndTell(team, TR('found.gate_down').color('red'))
+        return true
+      }
+      st.w = 0
       fndTell(team, TR(st.h ? 'found.wave' : 'found.gate').color('red'))
     }
     st.h++
     st.q = 0
   } else {
     // the time is held: the gate is safe when nobody of theirs stands
-    st.q = opsSoldiers(s, FND_WORLD, tag).length ? 0 : st.q + 1
-    if (fndHeld(st)) fndTell(team, TR('found.gate_held').color('green'))
+    let foes = opsSoldiers(s, FND_WORLD, tag)
+    st.q = foes.length ? 0 : st.q + 1
+    fndLinger(s, st, foes, p, team)
+    if (fndHeld(st)) { st.w = 0; fndTell(team, TR('found.gate_held').color('green')) }
   }
   return true
+}
+// no guard could be set at the cache, ten seconds running: another cache, then one north of the port counter, then
+// the cache is simply theirs. Always said, never a dead end
+function fndRedraw(s, st, team) {
+  st.miss = 0
+  st.tries = (st.tries || 0) + 1
+  const port = st.tries >= 3 ? dvStored(s, 'caladan') : null
+  if (st.tries <= 2) st.cache = fndDry(s, st.keep)
+  else if (st.tries == 3 && port) st.cache = { x: port.x, z: port.z - 20 }
+  else {
+    st.a = 1
+    fndTell(team, TR('found.cache_free').color('green'))
+    return
+  }
+  team.forEach(p => { p.tell(TR('found.cache_moved').color('gold')); fndWhere(p, 'found.cache', st.cache) })
 }
 function fndCache(s, key, st, team) {
   const near = fndNear(team, st.cache, FND.cache)
@@ -219,14 +353,22 @@ function fndCache(s, key, st, team) {
   const p = near[0], tag = 'fnd_c_' + key.substring(0, 8)
   if (!st.out) {
     let y = Number(p.level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, st.cache.x, st.cache.z))
-    if (!fndSoldiers(s, p, { x: st.cache.x, y: y, z: st.cache.z }, fndGuards(near.length), tag)) return false
+    if (!fndSoldiers(s, p, { x: st.cache.x, y: y, z: st.cache.z }, fndGuards(near.length), tag)) {
+      st.miss = (st.miss || 0) + 1
+      if (st.miss >= 10) fndRedraw(s, st, team)
+      return true
+    }
     st.out = 1
+    st.miss = 0
     st.q = FND.calm
     st.z = 0
+    st.w = 0
     fndTell(team, TR('found.assault').color('red'))
     return true
   }
-  st.z = opsSoldiers(s, FND_WORLD, tag).length ? 0 : (st.z || 0) + 1
+  const foes = opsSoldiers(s, FND_WORLD, tag)
+  st.z = foes.length ? 0 : (st.z || 0) + 1
+  fndLinger(s, st, foes, p, team)
   if (st.z >= FND.calm) {
     st.a = 1
     fndTell(team, TR('found.taken').color('green'))
@@ -237,8 +379,19 @@ function fndSecond(s) {
   const done = {}
   joueurs(s).forEach(p => {
     if (!fndDue(p)) return
-    const key = fndKey(p), st = fndState(s, key)
-    if (st.r || fndShut(s)) { fndFree(s, p); return }
+    const key = fndKey(p)
+    if (fndShut(s)) { fndFree(s, p); return }
+    fndFollow(s, p, key)
+    if (!fndDue(p)) return
+    const st = fndState(s, key)
+    if (st.r) {
+      // earned: for good. A later comer may found while of the team only, and who does is a holder
+      if (fndWon(st, p) || fndOwns(p)) fndFree(s, p)
+      else fndHand(s, p)
+      return
+    }
+    fndRefuse(s, p)
+    if (!fndDue(p)) return
     fndKeep(s, p)
     if (done[key] || !st.m) return
     done[key] = true
