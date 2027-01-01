@@ -344,6 +344,22 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         player.displayClientMessage(Component.translatable("message.dune_ships.fuel", percent(def)), true);
     }
 
+    boolean blades() {
+        return winged;
+    }
+
+    boolean gliding() {
+        return winged && !landed && wings.phase() == WingFlight.Phase.GLIDING;
+    }
+
+    void addFuel(int units) {
+        ShipDefinition def = definition();
+        if (def != null) {
+            fuel = Mth.clamp(fuel + units, 0, def.tank());
+            setChanged();
+        }
+    }
+
     void setFuel(int percent) {
         ShipDefinition def = definition();
         if (def != null) {

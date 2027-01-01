@@ -53,7 +53,7 @@ What comes after this story (supply, armies of soldiers, House leaders, eras of 
 7. **Final weapons in a plain crafting table.** `dune:fusil_lasgun` costs 3 plasteel sheets, 1 diamond and 1 redstone block (`dune_recipes.js:34`); the shop asks 50 reputation for the same item. All House weapons are open to everyone (`dune_recipes.js:26-37`).
 8. **The worm tooth is bought.** 12 spice in every caravan (`dune_factions.js:120-132`), so the maker hook and the crysknife do not require meeting a worm. c03.4 even gives a finished crysknife, before the act about worms (`c03.snbt:52`).
 9. **Create is bypassed.** `dunemm:spice_fuel` is smelted from 1 spice in a furnace, so the heated mixing recipe of `dune_recipes.js:6` has no use.
-10. **The mod ornithopter ignores the Guild.** `dune_vehicles:ornithopter` needs no schematic, while the built airship waits for c045.
+10. **The mod ornithopter ignored the Guild.** Closed: its recipe, same price and same schematic, now gives the block-built scout kit. The old item still flies, and swaps for the kit.
 11. **The House's own reputation is very slow to earn in the field** for Harkonnen, Corrino and Smugglers: only +1 per guard killed in a camp of an enemy faction (`dune_factions.js:82-88`). The rest comes from quests and city orders, and Corrino has no city that serves it alone.
 12. **The oath erases what was earned** (`dune_factions.js:268`) and starts at 15, already above the first shop rank (10).
 
@@ -151,7 +151,7 @@ Rules:
 | 3 | Thumper, maker hook, worm ride | worm tooth | kill or bleed a worm (c04.4) | Fremen reputation 10: hook sold for 16 solari |
 | 3 | Sandbike, buggy | c03.2 | craft | Smugglers reputation 25: sandbike for 60 solari (new offer) |
 | 3 | All passages (30 to 80 solari) | c04.2, the first 32 spice | quest | any House reputation at 25 |
-| 4 | Ornithopter of `dune_vehicles`, airship parts | ornithopter schematic | c045.2 | Smugglers reputation 25: schematic for 120 solari (new offer) |
+| 4 | Scout ornithopter kit (`dune_ships`), airship parts | ornithopter schematic | c045.2 | Smugglers reputation 25: schematic for 120 solari (new offer) |
 | 4 | Harvester, carryall | their schematics | c045.3, c045.4 | capture: killing the chief takes the machine (`dune_harvest.js`), which gives the harvester schematic |
 | 5 | Guild schematic, rocket | c06.2 | quest | Smugglers reputation 50: 300 solari |
 | 5 | Warden, final battle | one House story ended and c09.4 | own House story | an ally's House story in the same team (already how `c10` works) |
@@ -173,7 +173,7 @@ All ids below appear in this repository or in the installed jars.
 | `dune:lame_sardaukar` | table, 2 sheets, 2 gold, stick | remove the recipe | Sardaukar blades are not made on a table. Paths: Sardaukar loot, which exists already (5 % drop on tax raiders, `dune_imperium.js:15`; camp reward, `dune_camps.js:38`), or the Corrino shop at 10 |
 | `dunemm:spice_fuel` | smelting and blasting of 1 spice | remove both, keep heated mixing (3 spice + coal) and raise its result to 4 | Gives Create a purpose. Second path: Smugglers shop at 25, already there |
 | `dunemm:wormteeth` (caravan) | 12 spice, every caravan | 48 spice, reputation 25 and above | The worm must be met. Trade stays as the second path |
-| `dune_vehicles:ornithopter` | 3 `minecraft:phantom_membrane`, 3 sheets, brass, precision mechanism, iron | same, plus the ornithopter schematic kept in the grid | One gate for all flight. Confirm in game that the schematic is returned; if not, consume a cheap copy |
+| `dune_ships:ship_kit` of the scout | 3 `minecraft:phantom_membrane`, 3 sheets, brass, precision mechanism, iron | same, plus the ornithopter schematic kept in the grid | One gate for all flight. Confirm in game that the schematic is returned; if not, consume a cheap copy |
 | `dune:stilltent` | 4 fibers, 4 leather, 1 water ring | unchanged, but it sets the respawn point | See 5.6 |
 | c03.4 reward | `dunemm:crysknife` | 1 `dune_worms:thumper` | Opens act 3 instead of ending it |
 | c08 rewards | 48 solari, 8 plasteel | 0 solari, 1 House banner | A promise is not work |

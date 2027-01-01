@@ -21,8 +21,12 @@ ServerEvents.recipes(e => {
     result: { id: 'dune:fusil_lasgun' } })
   // one gate for all flight: the schematic stays in the grid
   e.remove({ id: 'dune_vehicles:ornithopter' })
-  e.shaped('dune_vehicles:ornithopter', ['MPM', 'SES', 'PIP'], { M: 'minecraft:phantom_membrane', P: 'dune:plasteel_sheet', S: 'create:brass_ingot',
-    E: 'create:precision_mechanism', I: 'dune:schematic_ornithopter' }).keepIngredient('dune:schematic_ornithopter')
+  // the small craft gave way to the block-built scout: same price, and the old item still swaps for it and still counts in the other kits
+  const scoutKit = Item.of('dune_ships:ship_kit[dune_ships:ship="dune_ships:scout"]')
+  const anyThopter = { type: 'neoforge:compound', children: [{ item: 'dune_vehicles:ornithopter' },
+    { type: 'neoforge:components', items: 'dune_ships:ship_kit', components: { 'dune_ships:ship': 'dune_ships:scout' }, strict: false }] }
+  e.shaped(Platform.isLoaded('dune_ships') ? scoutKit : 'dune_vehicles:ornithopter', ['MPM', 'SES', 'PIP'], { M: 'minecraft:phantom_membrane', P: 'dune:plasteel_sheet', S: 'create:brass_ingot',
+    E: 'create:precision_mechanism', I: 'dune:schematic_ornithopter' }).keepIngredient('dune:schematic_ornithopter').id('dune:ship_kit_scout')
   // side machines and gun parts asked for by no quest: a rare plan stays in the grid (dune_plans.js)
   const planned = (id, item, plan, pattern, keys) => {
     e.remove({ id: id })
@@ -51,7 +55,7 @@ ServerEvents.recipes(e => {
   }
   // block-built ships (mods-src/dune-ships): a kit unfolds into the ship; the shield is its Holtzman lift
   if (Platform.isLoaded('dune_ships')) {
-    let shipParts = { P: 'dune:plasteel_sheet', H: 'dune:holtzman_shield', O: 'dune_vehicles:ornithopter', U: 'dune_vehicles:buggy',
+    let shipParts = { P: 'dune:plasteel_sheet', H: 'dune:holtzman_shield', O: anyThopter, U: 'dune_vehicles:buggy',
       E: 'create:precision_mechanism', B: 'minecraft:iron_block' }
     let shipKit = (ship, plan, pattern) => {
       let keys = { I: plan }
@@ -59,7 +63,7 @@ ServerEvents.recipes(e => {
       e.shaped(Item.of('dune_ships:ship_kit[dune_ships:ship="dune_ships:' + ship + '"]'), pattern, keys).keepIngredient(plan).id('dune:ship_kit_' + ship)
     }
     shipKit('crawler', 'dune:schematic_harvester', ['PPP', 'UHE', 'BIB'])
-    shipKit('scout', 'dune:schematic_ornithopter', [' P ', 'EOH', 'PIP'])
+    e.shapeless(scoutKit, ['dune_vehicles:ornithopter']).id('dune:ship_kit_scout_swap')
     shipKit('assault', 'dune:schematic_ornithopter', ['PHP', 'EOE', 'BIB'])
     shipKit('transport', 'dune:schematic_ornithopter', ['PHP', 'OEO', 'BIB'])
     shipKit('carryall', 'dune:schematic_carryall', ['HPH', 'OEO', 'BIB'])
@@ -78,7 +82,7 @@ ServerEvents.recipes(e => {
     // ships of a House: the mod gives a result only to those sworn to it, and keeps the plan in the grid
     let houseKit = (ship, flag, plan, pattern) => {
       let keys = { I: { item: plan }, F: { item: 'dune:etendard_' + flag } }
-      for (let part in shipParts) if (pattern.join('').indexOf(part) >= 0) keys[part] = { item: shipParts[part] }
+      for (let part in shipParts) if (pattern.join('').indexOf(part) >= 0) keys[part] = part == 'O' ? anyThopter : { item: shipParts[part] }
       e.custom({ type: 'dune_ships:house_kit', pattern: pattern, key: keys, keep: { item: plan },
         result: { id: 'dune_ships:ship_kit', count: 1, components: { 'dune_ships:ship': 'dune_ships:' + ship } } }).id('dune:ship_kit_' + ship)
     }

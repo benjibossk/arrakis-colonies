@@ -68,7 +68,7 @@
 				{ count: 32, id: "4ABBA236B71DCCFD", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [
-				{ id: "3EF29201B1FA9310", item: { count: 1, id: "dune_vehicles:ornithopter" }, type: "item" }
+				{ id: "3EF29201B1FA9310", item: { components: { "dune_ships:ship": "dune_ships:scout" }, count: 1, id: "dune_ships:ship_kit" }, match_components: "fuzzy", type: "item" }
 			]
 			x: 4.0d
 			y: 1.0d
