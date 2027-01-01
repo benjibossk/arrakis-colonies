@@ -202,6 +202,7 @@ function vilCrown(s, p, k, lives, how, over) {
   const due = vilWin(v, String(p.uuid), String(p.username), lives, vilDay(s), over)
   if (gone && !there) vilTell(st, gone, String(p.username), k)
   vilSave(s, st)   // first, so that a crash never pays twice
+  playNote(s, 'village|chief|' + vilHouse(v))   // dune_playlog.js
   if (there) vilWarn(there, String(p.username), v)
   p.tell(vilSay(v, 'won.' + how, old, vilSietch(v)).color('gold'))
   p.tell(vilSay(v, 'duty').color('gray'))
@@ -232,6 +233,7 @@ function vilBeaten(s, p, k) {
   if (!v) return
   const cost = vilLose(v, String(p.uuid))
   vilSave(s, st)
+  playNote(s, 'village|duel_lost|' + vilHouse(v))
   p.tell(TR('vil.lost', cost, VIL.rest).color('gray'))
 }
 // the clear floor of a seat, where its people can watch. Elsewhere, no ring: the duel begins where the claimant stands
@@ -310,6 +312,7 @@ function vilStepDown(s, p, sure) {
   }
   vilLeave(h.v)
   vilSave(s, h.st)
+  playNote(s, 'village|stepped_down|' + vilHouse(h.v))
   vilDress(s, h.npc, h.v)
   p.tell(vilSay(h.v, 'left', vilNaib(h.v)).color('gold'))
 }
