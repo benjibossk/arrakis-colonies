@@ -24,7 +24,7 @@ const cubes = name => json(path.join(mod, 'resources/assets/dune_vehicles/vehicl
 // A slab bone is turned about its pivot: min and max are its bounds in the car, own is the box before the turn
 function placed(b, c) {
   const own = { min: c.min, max: c.min.map((v, i) => v + c.size[i]), mat: c.mat }
-  if (!b.rot.some(a => a)) return own
+  if (!b.rot.some(a => a)) return Object.assign(own, { bone: b })
   const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(n => turn(b, [0, 1, 2].map(i => (n >> i & 1 ? own.max : own.min)[i])))
   return { min: [0, 1, 2].map(i => Math.min(...corners.map(p => p[i]))), max: [0, 1, 2].map(i => Math.max(...corners.map(p => p[i]))), mat: c.mat, own, bone: b }
 }
@@ -60,16 +60,24 @@ const headOf = s => {
   return { min: [e[0] - 3.75, top - 7.5, e[2] - 3.75], max: [e[0] + 3.75, top, e[2] + 3.75] }
 }
 const overlap = (a, b) => [0, 1, 2].every(i => a.min[i] < b.max[i] && a.max[i] > b.min[i])
-function cabin(car, model) {
+const GLASS = ['glass', 'smoke']
+// A grid of points all over the head: a slanted plate is tested as it is, not by its bounds
+const grid = [0, 0.25, 0.5, 0.75, 1]
+const pointsOf = (h, ys) => grid.flatMap(x => ys.flatMap(y => grid.map(z => [x, y, z].map((t, i) => h.min[i] + (h.max[i] - h.min[i]) * t))))
+function holds(c, p) {
+  if (c.own) return holds(c.own, turn(c.bone, p, true))
+  return [0, 1, 2].every(i => p[i] > c.min[i] && p[i] < c.max[i])
+}
+function cabin(car, model, ahead = 96) {
   car.seats.forEach((s, i) => {
     const head = headOf(s)
-    assert.ok(!model.some(c => overlap(head, c)), 'seat ' + i + ': the head goes through the body')
-    assert.ok(model.some(c => c.min[1] >= head.max[1] && c.min[0] <= head.min[0] && c.max[0] >= head.max[0] && c.min[2] <= head.min[2] && c.max[2] >= head.max[2]), 'seat ' + i + ': no roof overhead')
+    assert.ok(!model.some(c => c.own ? overlap(head, c) && pointsOf(head, grid).some(p => holds(c, p)) : overlap(head, c)), 'seat ' + i + ': the head goes through the body')
+    assert.ok(pointsOf(head, [1]).every(p => model.some(c => crosses(c, p, [p[0], p[1] + 16, p[2]]))), 'seat ' + i + ': no roof overhead')
   })
-  const eye = eyeOf(car.seats[0]), solid = model.filter(c => c.mat != 'glass')
-  // first person: the road 6 blocks ahead of the eye, and the horizon, are seen
-  ;[[eye[0], 0, eye[2] + 96], [eye[0], eye[1], eye[2] + 96]].forEach(to => assert.ok(!solid.some(c => crosses(c, eye, to)), 'the driver does not see ' + to))
-  assert.ok(model.some(c => c.mat == 'glass' && crosses(c, eye, [eye[0], eye[1], eye[2] + 96])), 'no windscreen before the driver')
+  const eye = eyeOf(car.seats[0]), solid = model.filter(c => !GLASS.includes(c.mat))
+  // first person: the road ahead of the eye (6 blocks, or 12 over the long nose of the buggy), and the horizon, are seen
+  ;[[eye[0], 0, eye[2] + ahead], [eye[0], eye[1], eye[2] + 96]].forEach(to => assert.ok(!solid.some(c => crosses(c, eye, to)), 'the driver does not see ' + to))
+  assert.ok(model.some(c => GLASS.includes(c.mat) && crosses(c, eye, [eye[0], eye[1], eye[2] + 96])), 'no windscreen before the driver')
 }
 const car = kind('GROUNDCAR'), royal = kind('ROYAL_CART'), body = cubes('groundcar'), litter = cubes('royal_cart')
 
@@ -82,20 +90,28 @@ test('the groundcar: four seats, quick on rock, slow in sand, heard by the worm'
   assert.ok(read(path.join(mod, 'java/fr/dune/vehicles/VehicleEntity.java')).includes('if (rolling > 0 && !kind.flies() &&'))
   assert.ok(/startsWith\('dune_vehicles:'\)|dune_vehicles:/.test(src('dune_noise.js')), 'engine idle noise')
 })
-// The hitbox is square. Nobody drives the Royal Cart: its deck may run further past the box than a car's.
+// The hitbox is square: a long hull runs past it at both ends, like the suspensor sled (2.25) and the scarab (1.77) do.
 test('lengths: close to the box, and through a street of 4 blocks', () => {
-  ;[[car, body, 1.32], [royal, litter, 1.6]].forEach(([k, m, over]) => {
+  ;[[car, body, 1.72], [royal, litter, 1.6]].forEach(([k, m, over]) => {
     assert.ok(length(m) <= k.width * 16 * over, length(m) + ' px for a box of ' + k.width)
     assert.ok(k.width < 4 && width(m) < 4 * 16)
   })
 })
 test('the driver: no head through the roof, the road and the horizon through the windscreen', () => cabin(car, body))
+test('the buggy: the same for its closed cabin; behind, two heads under the gun ring', () => {
+  const buggy = kind('BUGGY'), hull = cubes('buggy').filter(c => !/^kit_/.test(c.bone.name) && !/^kit_/.test(c.bone.parent || ''))
+  assert.strictEqual(buggy.seats.length, 4)
+  cabin({ seats: buggy.seats.slice(0, 2) }, hull, 192)
+  buggy.seats.slice(2).forEach(s => assert.ok(!hull.some(c => overlap(headOf(s), c) && pointsOf(headOf(s), grid).some(p => holds(c, p)))))
+})
 test('the check of the cabin catches a low roof, a tall seat and a closed front', () => {
-  const low = body.map(c => c.min[1] >= 31 ? { min: [c.min[0], c.min[1] - 4, c.min[2]], max: [c.max[0], c.max[1] - 4, c.max[2]], mat: c.mat } : c)
+  const down = c => c && Object.assign({}, c, { min: [c.min[0], c.min[1] - 4, c.min[2]], max: [c.max[0], c.max[1] - 4, c.max[2]], own: down(c.own) },
+    c.own ? { bone: Object.assign({}, c.bone, { pivot: [c.bone.pivot[0], c.bone.pivot[1] - 4, c.bone.pivot[2]] }) } : {})
+  const low = body.map(c => c.min[1] >= 26 ? down(c) : c)
   assert.throws(() => cabin(car, low), /head goes through/)
   assert.throws(() => cabin({ seats: car.seats.map(s => [s[0], s[1] + 0.3, s[2]]) }, body), /head/)
-  assert.throws(() => cabin(car, body.concat({ min: [-12, 20, 16], max: [12, 31, 17], mat: 'hull' })), /does not see/)
-  assert.throws(() => cabin(car, body.map(c => c.mat == 'glass' ? Object.assign({}, c, { mat: 'hull' }) : c)), /does not see/)
+  assert.throws(() => cabin(car, body.concat({ min: [-12, 16, 13], max: [12, 27, 14], mat: 'hull' })), /does not see/)
+  assert.throws(() => cabin(car, body.map(c => GLASS.includes(c.mat) ? Object.assign({}, c, { mat: 'hull' }) : c)), /does not see/)
 })
 test('the front wheels steer: they hang under a steer bone that the renderer turns', () => {
   ;['sandbike', 'buggy', 'groundcar'].forEach(name => {

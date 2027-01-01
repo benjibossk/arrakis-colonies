@@ -49,10 +49,10 @@ Length x width x height of the model in blocks, without kits, next to a player o
 | Vehicle | Model | Collision box (width x height) |
 |---|---|---|
 | Sandbike | 3.67 x 2.26 x 1.70 | 1.7 x 1.2 |
-| Buggy | 4.31 x 3.56 x 2.6 (3.25 with the antenna) | 2.75 x 2.5 |
-| Groundcar | 3.95 x 2.29 x 2.12 | 3.0 x 2.15 |
+| Buggy | 5.19 x 3.59 x 2.6 (2.94 with the gun mount) | 2.75 x 2.5 |
+| Groundcar | 5.10 x 2.32 x 1.93 | 3.0 x 2.0 |
 | Royal Cart | 4.73 x 2.98 x 3.50 | 3.0 x 3.5 |
 | Suspensor sled | 5.38 x 2.53 x 2.25 | 2.4 x 1.9 |
 | Suspensor scarab | 4.86 x 2.62 x 2.48 | 2.75 x 2.5 |
 
-A garage door needs 4 blocks of width and 3 of height for the buggy, and 4 of height if its antenna must not go through the lintel.
+A garage door needs 4 blocks of width and 3 of height for the buggy, and 6 of depth: its hull runs about 1.2 blocks past the collision box at each end (1.1 for the groundcar).
