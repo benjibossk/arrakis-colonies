@@ -237,7 +237,7 @@ function eraPlayer(s, st, p) {
     d.putInt('era_banners', st.pages)
     eraOwed(st, seen).forEach(page => {
       let era = ERAS.filter(e => e.n == page.era)[0]
-      s.runCommandSilent(`give ${name} ${era.banner},custom_name='${TJ('era.name.' + era.id, 'gold')}']`)
+      dvGive(s, p, `${era.banner},custom_name='${TJ('era.name.' + era.id, 'gold')}']`, 1)
     })
   }
   // an ending lived before the eras existed counts for the first one
