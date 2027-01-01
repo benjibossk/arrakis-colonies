@@ -62,7 +62,11 @@
    "settler": "hk_civil",
    "guardsoldat": "barbarian",
    "guardcapitaine": "chiefbarbarian",
-   "bruleur": "flm_bruleur"
+   "bruleur": "flm_bruleur",
+   "recruitguard": "hk_recruit",
+   "trooperguard": "hk_trooper",
+   "eliteguard": "hk_elite",
+   "championguard": "hk_champion"
   },
   "atreides": {
    "defaut": "at_civil",
@@ -109,7 +113,11 @@
    "courier": "at_courrier",
    "child": "at_enfant",
    "citizen": "at_civil",
-   "settler": "at_civil"
+   "settler": "at_civil",
+   "recruitguard": "at_recruit",
+   "trooperguard": "at_trooper",
+   "eliteguard": "at_elite",
+   "championguard": "at_champion"
   },
   "fremen": {
    "defaut": "fr_civil",
