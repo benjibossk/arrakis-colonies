@@ -867,6 +867,7 @@
   "dune.shuttle.pay": "[%sソラリを払う]",
   "dune.shuttle.back": "[自分の%sソラリを取り戻す]",
   "dune.shuttle.old": "このボタンは古くなっています。現在の支払い状況はこちらです。",
+  "dune.shuttle.full": "バッグがいっぱいです。設計図のために枠を一つ空けてから、残りを支払ってください。",
   "dune.shuttle.paid": "%sがシャトルに%sソラリを支払いました：%s / %s。",
   "dune.shuttle.returned": "%sがシャトルの支払いから%sソラリを取り戻しました。",
   "dune.shuttle.given": "勘定は済んだ。これが設計図だ。すり減らないし、作業台があれば足りる。",

@@ -867,6 +867,7 @@
   "dune.shuttle.pay": "[%s Solari zahlen]",
   "dune.shuttle.back": "[Ihre %s Solari zurücknehmen]",
   "dune.shuttle.old": "Diese Schaltfläche ist veraltet. So steht es um die Zahlung.",
+  "dune.shuttle.full": "Ihre Tasche ist voll. Machen Sie einen Platz für den Plan frei und zahlen Sie dann den Rest.",
   "dune.shuttle.paid": "%s hat %s Solari für die Fähre gezahlt: %s von %s.",
   "dune.shuttle.returned": "%s hat %s Solari aus der Zahlung für die Fähre zurückgenommen.",
   "dune.shuttle.given": "Alles bezahlt. Hier ist der Plan: Er nutzt sich nicht ab, und eine Werkbank genügt.",

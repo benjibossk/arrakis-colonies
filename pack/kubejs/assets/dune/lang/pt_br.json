@@ -867,6 +867,7 @@
   "dune.shuttle.pay": "[Pagar %s solari]",
   "dune.shuttle.back": "[Retomar seus %s solari]",
   "dune.shuttle.old": "Este botão está vencido. Veja como está o pagamento.",
+  "dune.shuttle.full": "Sua bolsa está cheia. Libere um espaço para o projeto e pague o restante.",
   "dune.shuttle.paid": "%s pagou %s solari pelo ônibus espacial: %s de %s.",
   "dune.shuttle.returned": "%s retomou %s solari do pagamento do ônibus espacial.",
   "dune.shuttle.given": "Conta fechada. Aqui está o esquema: não se gasta, e uma bancada basta.",

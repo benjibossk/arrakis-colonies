@@ -867,6 +867,7 @@
   "dune.shuttle.pay": "[%s 솔라리 내기]",
   "dune.shuttle.back": "[내 %s 솔라리 되찾기]",
   "dune.shuttle.old": "오래된 버튼입니다. 현재 납부 상황은 다음과 같습니다.",
+  "dune.shuttle.full": "가방이 가득 찼습니다. 설계도를 넣을 칸을 하나 비운 뒤 나머지를 지불하세요.",
   "dune.shuttle.paid": "%s 님이 셔틀에 %s 솔라리를 냈습니다: %s / %s.",
   "dune.shuttle.returned": "%s 님이 셔틀 납부금에서 %s 솔라리를 되찾았습니다.",
   "dune.shuttle.given": "계산은 끝났다. 여기 설계도다. 닳지 않고, 제작대 하나면 된다.",

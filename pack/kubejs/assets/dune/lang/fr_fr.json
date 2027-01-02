@@ -867,6 +867,7 @@
   "dune.shuttle.pay": "[Verser %s solaris]",
   "dune.shuttle.back": "[Reprendre vos %s solaris]",
   "dune.shuttle.old": "Ce bouton est périmé. Voici où en est le paiement.",
+  "dune.shuttle.full": "Votre sac est plein. Libérez une case pour le plan, puis payez le reste.",
   "dune.shuttle.paid": "%s a versé %s solaris pour la navette : %s sur %s.",
   "dune.shuttle.returned": "%s a repris %s solaris versés pour la navette.",
   "dune.shuttle.given": "Le compte est bon. Voici le plan : il ne s'use pas, et un établi suffit.",
