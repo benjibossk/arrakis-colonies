@@ -344,3 +344,125 @@ function fnhShift(st, at, team, said) {
   fndTell(team, TR('found.har.count', String(st.n), '3').color('yellow'))
 }
 
+// ---------- the Fremen: water ----------
+// The camp of the water-master: near the landing site of the Fremen, at the port of Arrakis if there is none.
+function fnhCampRead(s) { try { return JSON.parse(String(s.persistentData.getString('dune_found_camp')) || 'null') } catch (err) { return null } }
+function fnhCamp(s) { const c = fnhCampRead(s); return c && c.at ? c.at : landAll(s).fremen || null }
+const FNH_MASTER = 'dune_npc_fnd_water'
+const fnhCampLook = { n: 0, gone: 0 }
+// each second with a Fremen who is still asked: set once, then set again when somebody is missing
+function fnhCampFolk(s, team) {
+  if (++fnhCampLook.n % 5) return
+  const level = s.getLevel('dune:arrakis'), site = landAll(s).fremen
+  let camp = fnhCampRead(s)
+  if (!site) landReady(s, 'fremen')   // dune_landing.js
+  const from = camp ? camp.at : site || dvStored(s, 'arrakis')
+  const p = from ? team.filter(q => String(q.level.dimension) == 'dune:arrakis' && fnhFar(q, from) <= FNH.near)[0] : null
+  if (!p || level.isPositionEntityTicking(new FrontPos(from.x, from.y, from.z)) != true) return
+  if (!camp) {
+    camp = { at: { x: from.x, y: from.y, z: from.z }, p: [] }
+    for (let i = 0; i < 60 && camp.p.length < 5; i++) {
+      let g = errSpot(level, from, site ? 3 : 8, 12)
+      if (g && Math.abs(g.y - from.y) <= (i < 40 ? 1 : 4) && camp.p.every(o => Math.hypot(o[0] - g.x, o[2] - g.z) >= 3)) camp.p.push([g.x, g.y, g.z])
+    }
+    if (camp.p.length < 5) return
+    camp.at = { x: camp.p[0][0], y: camp.p[0][1], z: camp.p[0][2] }
+    s.persistentData.putString('dune_found_camp', JSON.stringify(camp))
+    fnhCampLook.gone = FNH.gone
+  }
+  let here = 0
+  level.getEntities().forEach(en => { if (en.isAlive() && (en.tags.contains(FNH_MASTER) || en.tags.contains('dune_npc_fnd_asker'))) here++ })
+  fnhCampLook.gone = here >= 5 ? 0 : fnhCampLook.gone + 1
+  if (fnhCampLook.gone < FNH.gone) return
+  fnhCampLook.gone = 0
+  const run = c => s.runCommandSilent('execute in dune:arrakis run ' + c)
+  run(`kill @e[type=minecraft:villager,tag=${FNH_MASTER}]`)
+  run('kill @e[type=minecraft:villager,tag=dune_npc_fnd_asker]')
+  camp.p.forEach((o, i) => {
+    let yaw = Math.round(Math.atan2(camp.at.x - o[0], o[2] - camp.at.z) * 180 / Math.PI) + 180
+    run(i ? fnhAsker('fremen', 'fnd_asker', o[0] + 0.5, o[1], o[2] + 0.5, yaw % 360) : fnhPerson('found.fre.master', 'fremen/noble', o[0] + 0.5, o[1], o[2] + 0.5, 180, [FNH_MASTER]))
+  })
+}
+const fnhWater = p => p.persistentData.getInt('dune_found_water')
+const fnhSetWater = (p, n) => p.persistentData.putInt('dune_found_water', Math.max(0, Math.min(FNH.carry, n)))
+const fnhNight = s => Number(s.overworld().dayTime()) % 24000 >= 13000
+FND_MISSIONS.fremen = {
+  idle: fnhCampFolk,
+  start: (s, st, home) => ({ w: [0, 1, 2].map(i => Object.assign(fnhDraw(s, st, home, 80, 140, i / 3, 0.25), { h: FNH.well, w: {} })), d: 0, k: 0, c2: 0, cw: {} }),
+  // the water carried is poured when the card is asked for: nothing to press
+  card: (s, p, key, st) => {
+    const x = st.x, team = fndTeam(s, key)
+    let n = fnhWater(p)
+    if (x.c && !x.cw.won) n = 0   // the stolen water first
+    if (n > 0) {
+      fnhSetWater(p, 0)
+      if (x.c) x.c2 = Math.min(FNH.cistern, x.c2 + n)
+      else x.d = Math.min(FNH.water, x.d + n)
+      fndTell(team, TR('found.fre.poured', p.username, String(n)).color('yellow'))
+      if (x.c && x.c2 >= FNH.cistern) { fnhUnmark(s, st, x.c); fnhDone(s, st, team, 'home'); fndSave(s, key, st); return [] }
+      if (!x.c && x.d >= FNH.water) {
+        st.n = 1
+        x.w.forEach(a => fnhUnmark(s, st, a))
+        x.c = fnhDraw(s, st, x.home, 190, 240)
+        fnhSay(team, st, 'stolen', 'gold')
+      }
+      fndSave(s, key, st)
+    }
+    if (x.c) {
+      p.tell(TR('found.fre.card_cistern', String(x.c2), String(FNH.cistern)).color('gold'))
+      fnhAt([p], TR('found.fre.cistern_at'), x.c)
+      return []
+    }
+    p.tell(TR('found.fre.card_water', String(x.d), String(FNH.water)).color('gold'))
+    x.w.forEach(a => fnhAt([p], TR('found.fre.well_at'), a))
+    return []
+  },
+  second: (s, key, st, team, live) => {
+    const x = st.x, more = Math.max(0, team.length - 1)
+    x.k++
+    // the sun drinks what is carried
+    if (x.k % (fnhNight(s) ? 24 : 12) == 0) team.forEach(p => { if (fnhWater(p) > 0) { fnhSetWater(p, fnhWater(p) - 1); fnhBar(s, p, 'found.fre.dried', 'gold', String(fnhWater(p)), String(FNH.carry)) } })
+    team.forEach(p => { if (!p.isAlive()) fnhSetWater(p, 0) })
+    const spring = (at, all) => {
+      fnhNear(team, st, at, 3).forEach(p => {
+        if (fnhWater(p) >= FNH.carry) { fnhBar(s, p, 'found.fre.full', 'green', String(FNH.carry)); return }
+        if (!p.isCrouching()) { fnhBar(s, p, 'found.fre.kneel', 'aqua'); return }
+        if (!all && at.h <= 0) { fnhBar(s, p, 'found.fre.dry', 'gold'); return }
+        if (!all) at.h--
+        fnhSetWater(p, fnhWater(p) + 1)
+        fnhBar(s, p, 'found.fre.drawn', 'aqua', String(fnhWater(p)), String(FNH.carry))
+      })
+    }
+    if (!x.c) {
+      x.w.forEach((at, i) => {
+        if (x.k % 10 == 0) at.h = Math.min(FNH.well, at.h + 1)
+        if (!fnhNear(team, st, at, FNH.near).length || !fnhSettle(s, st, at, team, TR('found.fre.well_at'))) return
+        fnhMark(s, st, at, 'water_cauldron[level=3]')
+        fnhGlow(s, st, at, 'dripping_water')
+        spring(at, false)
+        // whoever draws water is seen: one patrol a well
+        if (at.w.won || at.h >= FNH.well && !at.w.o) return
+        let was = at.w.o, now = fnhFight(s, st, team, live, at, at.w, { tag: fnhTag(key, st, 'p' + i), house: 'harkonnen', n: 2 + more, min: 9, max: 18 })
+        if (!was && at.w.o) fnhSay(team, st, 'patrol', 'red')
+        if (now == 'won') at.w.won = 1
+      })
+      return
+    }
+    if (!fnhNear(team, st, x.c, FNH.near).length || !fnhSettle(s, st, x.c, team, TR('found.fre.cistern_at'))) return
+    fnhMark(s, st, x.c, 'water_cauldron[level=3]')
+    fnhGlow(s, st, x.c, 'dripping_water')
+    if (x.cw.won) { spring(x.c, true); return }
+    const was = x.cw.o
+    if (fnhFight(s, st, team, live, x.c, x.cw, { tag: fnhTag(key, st, 'c'), house: 'harkonnen', n: fndGuards(team.length) }) == 'won') { x.cw.won = 1; fnhSay(team, st, 'freed', 'green') }
+    else if (!was && x.cw.o) fnhSay(team, st, 'guards', 'red')
+  }
+}
+// the block that shows a place: set when it is missing, taken away at the end
+function fnhMark(s, st, at, block) {
+  if (!at.m) { fnhRun(s, st, `setblock ${at.x} ${at.y} ${at.z} ${block} replace`); at.m = 1 }
+}
+function fnhUnmark(s, st, at) {
+  if (at.m) fnhRun(s, st, `setblock ${at.x} ${at.y} ${at.z} air`)
+  at.m = 0
+}
+
