@@ -1,5 +1,5 @@
 // The tribute that grows with the town, the three late payments and the rebel House, in the game. Rules and numbers:
-// dune_tribute_engine.js. Closed by default (/dune_tribute_debt on, register of the lots): closed, dune_imperium.js goes on
+// dune_tribute_engine.js. Open by default (/dune_tribute_debt off closes it, register of the lots): closed, dune_imperium.js goes on
 // alone as before. The clock and the debt stay in its two records, so a world already begun keeps its deadline.
 // Who owes: the FTB team, as for the tribute itself. What a team lives through: notes of TBT, and docs/GAMEPLAY_DESIGN.md.
 // No raid is written here: MineColonies sends its own (dune_raids.js), the officers are those of dune_imperium.js.
