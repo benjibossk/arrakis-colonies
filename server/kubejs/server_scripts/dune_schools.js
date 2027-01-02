@@ -4,7 +4,7 @@
 //   Swordmaster   -> a blade passes a Holtzman shield without sneaking (dune_shield.js).
 //   Mentat        -> once a day, tomorrow's battles and spice price (dune_war.js), without sapho.
 //   Planetologist -> on Arrakis, reads the storms, the uncovered wrecks and the harvest patrol.
-const SCHOOL_FEE = { solari: 64, spice: 16 }
+const SCHOOL_FEE = 104 // solari
 const SCHOOLS = { bene_gesserit: 'reverend_mother', swordmaster: 'gurney', mentat: 'mentat_master', planetologist: 'planetologist' }
 const SCHOOL_POISONS = ['minecraft:poison', 'minecraft:wither', 'minecraft:nausea', 'minecraft:hunger']
 
@@ -42,7 +42,7 @@ function schoolOffer(s, p, id) {
     return
   }
   if (id == 'bene_gesserit') voixOffer(s, p)
-  p.tell(TR('school.fee', String(SCHOOL_FEE.solari), String(SCHOOL_FEE.spice)).color('gold'))
+  p.tell(TR('school.fee', String(SCHOOL_FEE)).color('gold'))
   if (mine != '') p.tell(TR('school.leave', schoolName(mine)).color('yellow')) // not red: dune-ui would keep a red line out of the teacher's window
   dvTellraw(s, p, [dvButton('school.button.join', 'gold', `/dune_school join ${id}`)])
 }
@@ -50,11 +50,10 @@ function schoolOffer(s, p, id) {
 function schoolJoin(s, p, id) {
   if (!SCHOOLS[id] || schoolOf(p) == id) return
   if (!smugNear(p, SCHOOLS[id])) return p.tell(TR('school.far').color('red'))
-  if (dvCount(p, 'dune:solari') < SCHOOL_FEE.solari || dvCount(p, 'dunemm:spice') < SCHOOL_FEE.spice) {
-    return p.tell(TR('school.poor', String(SCHOOL_FEE.solari), String(SCHOOL_FEE.spice)).color('red'))
+  if (dvCount(p, 'dune:solari') < SCHOOL_FEE) {
+    return p.tell(TR('school.poor', String(SCHOOL_FEE)).color('red'))
   }
-  dvTake(p, 'dune:solari', SCHOOL_FEE.solari, 'schools')
-  dvTake(p, 'dunemm:spice', SCHOOL_FEE.spice)
+  dvTake(p, 'dune:solari', SCHOOL_FEE, 'schools')
   // the day's use is not given back by changing school
   p.persistentData.putString('school', id)
   p.tell(TR('school.joined', schoolName(id)).color('green'))

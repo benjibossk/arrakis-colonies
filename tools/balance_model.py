@@ -64,6 +64,7 @@ def read():
     v['buy_min'] = min(p[1] for p in prices.values())
     common, own = fac.split('// Off-world imports')[1].split("if (f == 'fremen')")
     offer = r"o\((\d+), '([\w:]+)', (\d+)"
+    # the caravans ask solari, never spice (docs/SPICE_PAYMENTS.md): both lists are solari for one item
     v['goods'] = {i: int(a) / int(n) for a, i, n in re.findall(offer, common)}
     v['own_goods'] = [(i, int(a) / int(n)) for a, i, n in re.findall(offer, own.split('return list')[0])]
     v['tribute'] = {h: int(num(JS('dune_houses'), h + r': \{ hp.*?tribute: (\d+)')) for h in HOUSES}
@@ -87,7 +88,7 @@ def read():
 
 
 def spice_of(v, item, n=1):
-    worth = ASSUME['spice_value'].get(item, 1 if item == 'dunemm:spice' else v['goods'].get(item))
+    worth = ASSUME['spice_value'].get(item, 1 if item == 'dunemm:spice' else v['goods'][item] / v['caravan_sell'] if item in v['goods'] else None)
     if worth is None and item in v['choam']:
         worth = v['choam'][item] / v['caravan_sell']
     return (worth or 0) * n
@@ -116,7 +117,7 @@ def order_cost(v, h):
     """mean cost in solari of an order that is not a fight"""
     item, n = v['supply'][h]
     # in goods bought at the cheapest place
-    each = min([p for p in (v['choam'].get(item), v['goods'].get(item, 1e9) * v['caravan_sell'],
+    each = min([p for p in (v['choam'].get(item), v['goods'].get(item, 1e9),
                             spice_of(v, item) * v['caravan_sell'] or None) if p], default=0)
     return {'spice': v['war_spice'] * v['caravan_sell'], 'supply': each * n, 'sister': v['war_bribe'] if h == 'bene_gesserit' else 0}
 
@@ -283,9 +284,9 @@ def main():
         worth = n * (a['spice_value']['dune:literjon_craft'] if h == 'fremen' else 1) * v['caravan_sell']
         print('  %-15s %14d %8d' % (h, worth, paid))
         # the Fremen canteen can be made from fibers bought with solari
-        buy = min(buy, n * v['goods']['dunemm:plastic_fibers'] * v['caravan_buy']) if h == 'fremen' else buy
         rule(x['flags'].get('cooldown', 0) >= 1200, h + ': the contract can be delivered again at once')
         buy, worth = buy * v['buy_min'] / v['caravan_buy'], worth * v['sell_max'] / v['caravan_sell']  # worst prices of the war
+        buy = min(buy, n * v['goods']['dunemm:plastic_fibers']) if h == 'fremen' else buy  # sold at a fixed price
         rule(paid < buy, h + ': the contract pays more than its goods cost (%d for %d): endless solari' % (paid, buy))
         rule(h == 'fremen' or paid >= worth / 2, h + ': the contract pays less than half of a caravan')
 
@@ -306,9 +307,9 @@ def main():
 
     front = JS('dune_front_engine')
     fac = JS('dune_factions')
-    spice = lambda i: min(int(a) / int(n) for a, n in re.findall(r"o\((\d+), '%s', (\d+)" % i, fac))
-    bought = {'minecraft:bread': spice('minecraft:bread'), 'legendarysurvivaloverhaul:purified_water_bottle': spice('legendarysurvivaloverhaul:purified_water_bottle'),
-              'minecraft:gunpowder': spice('minecraft:gunpowder'), 'create:iron_sheet': spice('minecraft:iron_ingot')}  # one ingot, one sheet
+    price = lambda i: min(int(a) / int(n) for a, n in re.findall(r"o\((\d+), '%s', (\d+)" % i, fac))
+    bought = {'minecraft:bread': price('minecraft:bread'), 'legendarysurvivaloverhaul:purified_water_bottle': price('legendarysurvivaloverhaul:purified_water_bottle'),
+              'minecraft:gunpowder': price('minecraft:gunpowder'), 'create:iron_sheet': price('minecraft:iron_ingot')}  # one ingot, one sheet
     needs = [(i, int(n), int(val)) for i, n, val in re.findall(r"item: '([\w:]+)', base: (\d+), value: (\d+)", front)]
     table = [(int(n), int(p)) for n, p in re.findall(r'\[(\d), [\d.]+, \d+, \d, (\d+)\]', front)]
     rule(len(needs) == 4 and len(table) == 4, 'front: needs or pay table not found in the code')
@@ -317,17 +318,17 @@ def main():
     for n, pay in table:
         stock = 0.4 + 0.6 * n
         full = sum(round(base * stock) * val for _, base, val in needs)
-        cost = sum(round(base * stock) * bought[i] * v['buy_min'] for i, base, _ in needs)
+        cost = sum(round(base * stock) * bought[i] for i, base, _ in needs)
         print('  %28d %7d %17.0f %16d' % (n, pay, cost, hire))
         rule(cost >= pay, 'front, %d players: goods bought at the caravans are paid back with a gain: endless solari' % n)
         for i, _, val in needs:
-            rule(bought[i] * v['buy_min'] > 0.8 * pay * val / full, 'front, %d players: %s bought and handed in brings solari' % (n, i))
+            rule(bought[i] > 0.8 * pay * val / full, 'front, %d players: %s bought and handed in brings solari' % (n, i))
 
     lead = JS('dune_leaders_engine')
     goods = re.findall(r"\['(create:\w+)', \d+, ([\d.]+)\]", lead.split('LEAD_GOODS = ')[1].split('\n')[0])
     rule(len(goods) == 3, 'leaders: factory goods not found in the code')
     for i, unit in goods:
-        cost = spice({'create:iron_sheet': 'minecraft:iron_ingot', 'create:copper_sheet': 'minecraft:copper_ingot'}.get(i, i)) * v['buy_min']
+        cost = price({'create:iron_sheet': 'minecraft:iron_ingot', 'create:copper_sheet': 'minecraft:copper_ingot'}.get(i, i))
         rule(float(unit) * 1.25 < cost, 'leaders: a factory order pays more than the caravans sell ' + i + ' for: endless solari')
 
     town = JS('dune_colonywar_engine')
@@ -339,7 +340,7 @@ def main():
     rule(max(saved) * squad / men < 1, 'town: the healed give back as many squads as fell: endless soldiers')
     rule(care.get('bread', 0) > 0 and care.get('water', 0) > 0, 'town: care of the wounded is free')
     rule('solari' not in town and 'solari' not in JS('dune_colonywar'), 'town: the war aids pay solari')
-    cost = men * (care['bread'] * bought['minecraft:bread'] + care['water'] * bought['legendarysurvivaloverhaul:purified_water_bottle']) * v['buy_min']
+    cost = men * (care['bread'] * bought['minecraft:bread'] + care['water'] * bought['legendarysurvivaloverhaul:purified_water_bottle'])
     print('\nTOWN  one squad of healed soldiers: care worth %.0f solari at the caravans (a hired squad: %d); at best %.2f squad back for one lost' % (cost, hire, max(saved) * squad / men))
 
     # the fourth era: spice by quota, counted once per mission won for the first time

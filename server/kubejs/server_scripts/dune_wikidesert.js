@@ -59,7 +59,7 @@ ItemEvents.entityInteracted(e => {
 
 // The fitting at the sietch: asked from the naib, like the other rooms (dune_sietch.js)
 function wkdFitButton(server, p) {
-  if (getRep(p, 'fremen') >= WKD.fitRep) dvTellraw(server, p, ['  ', dvButton('wkd.suit.button', 'yellow', '/dune_suit fit', WKD.fitSpice)])
+  if (getRep(p, 'fremen') >= WKD.fitRep) dvTellraw(server, p, ['  ', dvButton('wkd.suit.button', 'yellow', '/dune_suit fit', WKD.fitPrice)])
 }
 function wkdFit(server, p) {
   if (!sietchGuest(p)) return
@@ -68,8 +68,8 @@ function wkdFit(server, p) {
   const suit = wkdSuitOf(p)
   if (!suit) { p.tell(TR('wkd.suit.none').color('gray')); return }
   if (suit.fit) { p.tell(TR('wkd.suit.already').color('gray')); return }
-  if (dvCount(p, 'dunemm:spice') < WKD.fitSpice) { p.tell(TR('wkd.suit.poor', String(WKD.fitSpice)).color('gray')); return }
-  dvTake(p, 'dunemm:spice', WKD.fitSpice)
+  if (dvCount(p, 'dune:solari') < WKD.fitPrice) { p.tell(TR('wkd.suit.poor', String(WKD.fitPrice)).color('gray')); return }
+  dvTake(p, 'dune:solari', WKD.fitPrice, 'wikidesert')
   suit.tag.putBoolean('dune_fit', true)
   wkdSuitSave(suit)
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.armor.equip_leather', 'player', 1, 0.8)
@@ -235,10 +235,10 @@ ItemEvents.rightClicked('dune:wkd_baliset', e => {
 // Added to the offers of a caravan (dune_factions.js); r: the reputation with that faction
 function wkdOffers(f, r, o, list) {
   if (f == 'fremen') {
-    list.push(o(4, 'dune:wkd_grass', 4, 8), o(5, 'dune:wkd_creosote', 2, 8), o(8, 'dune:wkd_shoot', 1, 4), o(3, 'dune:wkd_filter', 2, 16))
-    if (r >= 10) list.push(o(20, 'dune:wkd_paracompass', 1, 1))
+    list.push(o(10, 'dune:wkd_grass', 4, 8), o(13, 'dune:wkd_creosote', 2, 8), o(20, 'dune:wkd_shoot', 1, 4), o(8, 'dune:wkd_filter', 2, 16))
+    if (r >= 10) list.push(o(50, 'dune:wkd_paracompass', 1, 1))
   } else if (f == 'smugglers') {
-    list.push(o(12, 'dune:wkd_baliset', 1, 1), o(24, 'dune:wkd_paracompass', 1, 1))
+    list.push(o(30, 'dune:wkd_baliset', 1, 1), o(60, 'dune:wkd_paracompass', 1, 1))
   }
 }
 

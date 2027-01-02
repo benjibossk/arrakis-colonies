@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "Eine Nacht im Bunker"
 	quest.09541184933BFCC5.quest_desc: ["Stellt eine Bauhütte her und setzt sie in die Nähe des Rathauses. Öffnet den Block und gebt den Bau in Auftrag: Zuerst entsteht die Bauhütte selbst. Bringt, was verlangt wird."]
 	quest.09541184933BFCC5.title: "Der erste Baumeister"
-	quest.0A33B79BB36F2325.quest_desc: ["Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
+	quest.0A33B79BB36F2325.quest_desc: ["Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.0A33B79BB36F2325.title: "Der Preis des Schweigens"
 	quest.0A71892E3C4E6F25.quest_desc: ["Sprich mit dem Atreides-Offizier hinter dem Schalter der Gilde im Raumhafen von Caladan. Vor einer Kolonie muss die Stadt dir vertrauen: Hilf ihren Leuten."]
 	quest.0A71892E3C4E6F25.title: "Befehle von Caladan"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Plasstahl-Rüstung"
 	quest.0C4BD52FE631BF91.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
 	quest.0C4BD52FE631BF91.title: "Das Vertrauen der Schwestern"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Einigt euch mit der Gilde: Zahlt in Gewürz, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Einigt euch mit der Gilde: Liefert das Gewürz, das sie begehrt, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."]
 	quest.0C5ED7D4DEDEDB8E.title: "Bestechung der Gilde"
 	quest.0D2DD25D966F7080.quest_desc: ["Liefert einen Schatz an Gewürz. Wer das Gewürz hält, findet selbst beim Imperator Gehör."]
 	quest.0D2DD25D966F7080.title: "Der Goldene Löwenthron"
@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "Das Interesse der Schwesternschaft"
 	quest.2837C0A74761E1D4.quest_desc: ["Kommt heim und füllt die Lager. Arrakis ist die einzige Welt, die dem Imperium zählt."]
 	quest.2837C0A74761E1D4.title: "Rückkehr nach Dune"
-	quest.2947441EF989F3A0.quest_desc: ["Sprich mit dem Sardaukar-Bashar hinter dem Schalter der Gilde im Raumhafen von Kaitain."]
+	quest.2947441EF989F3A0.quest_desc: ["Sprich mit dem Sardaukar-Bashar hinter dem Schalter der Gilde im Raumhafen von Kaitain. Vor einer Kolonie muss die Stadt dir vertrauen: Hilf ihren Leuten."]
 	quest.2947441EF989F3A0.title: "Der Wille des Imperators"
 	quest.296C38709A740A2A.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Schlauchrolle × 1; Mechanische Pumpe × 4."]
 	quest.296C38709A740A2A.title: "Die Becken füllen sich"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "Der erste Auftrag"
 	quest.47F96D67C5410738.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."]
 	quest.47F96D67C5410738.title: "Ein Trupp Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an."]
+	quest.480D0AA4B438102E.quest_desc: ["Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Solari an."]
 	quest.480D0AA4B438102E.title: "Destillanzug-Filter"
 	quest.4AA5E6285201C4B0.quest_desc: ["Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.4AA5E6285201C4B0.title: "Die Arena von Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Überlebende"
 	quest.4BE9131DD01C3873.quest_desc: ["Erst Körperbeherrschung, dann Klingenkunst. Tragt die Klinge trotzdem."]
 	quest.4BE9131DD01C3873.title: "Die sonderbare Kampfweise"
-	quest.4BEA34C5B4157D43.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Wartest du zu lange, landen die Sardaukar. Dein Haus bestimmt den Preis: Die Gilde gibt zu viel Gezahltes zurück oder fordert den Rest. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
+	quest.4BEA34C5B4157D43.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Wartest du zu lange, landen die Sardaukar. Dein Haus bestimmt den Preis: Die Gilde gibt zu viel Gezahltes zurück oder fordert den Rest. Liefere ihn an die Raumgilde: Für den Tribut gibt sie ihre Baupläne heraus. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
 	quest.4BEA34C5B4157D43.title: "Das imperiale Dekret"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Wenn der Wurm kommt, hebt der Carryall die Erntemaschine an. Dafür braucht es zwei Spieler: einen beim Ernten, einen am Himmel."]
 	quest.4C0B0D9C67D8E9F0.title: "Der Carryall"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "Kynes' Traum"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Schließt eine Hülle über dem Brenner und verbindet den Schubhebel mit ihm. Smarte Propeller drücken nur nach oben: Für den Vortrieb braucht ihr Andesitpropeller, die ein Motor antreibt.", "Verklebt alles mit Superkleber: Was nicht verklebt ist, bleibt am Boden. Stellt euch aufs Deck und zieht dann den Hebel des Assemblers.", "Gebt langsam Schub und achtet auf die Tafelberge. Zum Landen schrittweise verringern: Wer ihn sofort abstellt, lässt das Schiff abstürzen."]
 	quest.5A3C71E94D0B8F26.title: "Erster Flug"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Sprich mit der Ehrwürdigen Mutter hinter dem Schalter der Gilde im Raumhafen von Wallach IX."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Sprich mit der Ehrwürdigen Mutter hinter dem Schalter der Gilde im Raumhafen von Wallach IX. Vor einer Kolonie muss die Stadt dir vertrauen: Hilf ihren Leuten."]
 	quest.5A3F4508B22A5FD9.title: "Das Wort der Schwesternschaft"
 	quest.5A4591F8A987D04A.quest_desc: ["Die Harkonnen jagen die Fremen wie Wild. Findet ihr Kriegslager und schlagt nachts gegen ihre Soldaten."]
 	quest.5A4591F8A987D04A.title: "Überfall auf die Harkonnen"
@@ -457,7 +457,7 @@
 	quest.6CDE29D3B9723201.title: "Verborgenes Wasser"
 	quest.6D511415EE25B728.quest_desc: ["Einigt euch mit den Fremen: Wasserringe als Pfand, und sie lassen euch ihren Sand durchqueren. Wählt diesen Weg oder den anderen."]
 	quest.6D511415EE25B728.title: "Der Handel mit dem Sietch"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Setzt das Rathaus mit dem Bauwerkzeug im Stil eures Hauses und benutzt dann den Block, um die Kolonie zu gründen. Die ersten vier Siedler kommen von selbst. Das Land ringsum gehört nun euch. Haus Atreides: Zuerst der Titel, geh zum Offizier des Herzogs auf Caladan."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Setzt das Rathaus mit dem Bauwerkzeug im Stil eures Hauses und benutzt dann den Block, um die Kolonie zu gründen. Die ersten vier Siedler kommen von selbst. Das Land ringsum gehört nun euch. Verlangt euer Haus zuerst einen Titel, sagt euer Ratgeber, wo ihr ihn verdient."]
 	quest.6F46A2B2E7F60FA1.title: "Die Kolonie gründen"
 	quest.6F75A7446E12D4BD.quest_desc: ["Der Gefängnisplanet des Imperators, auf dem die Sardaukar geformt werden. Das Gildenterminal dort weist zum nächsten Ort: einem Paradeplatz oder einem Gefängnis. Geht bewaffnet hin, niemand wird euch willkommen heißen."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -531,7 +531,7 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Schaltet den verstellbaren Brenner und die Winde frei (Deployer an einem Blaze-Brenner oder einer Seilrolle)."]
 	quest.7EEEF101901E719A.title: "Bauplan: Carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Sprich mit dem Harkonnen-Offizier hinter dem Schalter der Gilde im Raumhafen von Giedi Primus."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Sprich mit dem Harkonnen-Offizier hinter dem Schalter der Gilde im Raumhafen von Giedi Primus. Vor einer Kolonie muss die Stadt dir vertrauen: Hilf ihren Leuten."]
 	quest.7F0349AA996F6BAF.title: "Befehle von Giedi Primus"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."]
 	quest.7F24C1E83A6D0B95.title: "Befehle aus Carthag"

@@ -124,7 +124,7 @@ So roughly **300 spice per hour** with crushing. Today: 2320 / 300 = 7:45 hours 
 
 | Goal | Calculation from real values | Result |
 | --- | --- | --- |
-| Passage to Caladan | 40 solari = 16 spice (4 spice sell for 10 solari) | 3 to 5 min of spice (E): cheap, so it needs a story lock, not a price |
+| Passage to Caladan | 40 solari, the sale of 16 spice (4 spice sell for 10 solari); paid in solari only since 2027-01-02 | 3 to 5 min of spice (E): cheap, so it needs a story lock, not a price |
 | Atreides from 15 to 50 reputation | 35 points at +3 per Arrakeen order, one order per 20 min day | 12 orders, 4 hours minimum: correct |
 | Fremen from 15 to 50 | 35 points at +5 per ride, one ride counted per 10 min | 7 rides, 70 min: too fast. Lower the gain to +3: 12 rides, 2 hours |
 | Harkonnen from 15 to 50 | +3 per Carthag order, +1 per guard of an enemy camp | 4 hours at one place, against quests that give +5 to +20 |

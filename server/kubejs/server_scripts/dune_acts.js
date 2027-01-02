@@ -381,18 +381,17 @@ BlockEvents.placed('dunemm:mesquite_sapling', e => {
 // ---------- Corrino: the votes of the Landsraad ----------
 // Shaddam must be cleared of the fall of the Atreides: five Houses, each one dearer than the last. Shared by the House.
 const ACT_VOTES = ['ecaz', 'ginaz', 'taligari', 'richese', 'moritani']
-const ACT_PRICE = { spice: [64, 96, 128, 160, 192], solari: [96, 144, 192, 240, 288] }
+const ACT_PRICE = [96, 144, 192, 240, 288] // solari
 const actVotes = s => s.persistentData.getInt('dune_act_votes')
 function actVoteMenu(s, p) {
   const n = actVotes(s)
   if (n >= ACT_VOTES.length) return
   sietchSays(p, 'fenring', TR('act.vote.' + ACT_VOTES[n], n, ACT_VOTES.length))
-  dvTellraw(s, p, [dvButton('act.vote.spice', 'gold', '/dune_act vote spice', String(ACT_PRICE.spice[n])), '   ',
-    dvButton('act.vote.solari', 'yellow', '/dune_act vote solari', String(ACT_PRICE.solari[n]))])
+  dvTellraw(s, p, [dvButton('act.vote.solari', 'yellow', '/dune_act vote solari', String(ACT_PRICE[n]))])
 }
-function actVote(s, p, money) {
+function actVote(s, p) {
   if (getFaction(p) != 'corrino' || !actOpen(p) || !smugNear(p, 'fenring')) return
-  const n = Math.min(actVotes(s), ACT_VOTES.length - 1), cost = ACT_PRICE[money][n], item = money == 'spice' ? 'dunemm:spice' : 'dune:solari'
+  const n = Math.min(actVotes(s), ACT_VOTES.length - 1), cost = ACT_PRICE[n], item = 'dune:solari'
   if (dvCount(p, item) < cost) { p.tell(TR('act.vote.short', dvCount(p, item), cost).color('red')); return }
   dvTake(p, item, cost, 'acts')
   s.persistentData.putInt('dune_act_votes', n + 1)
@@ -662,6 +661,6 @@ ServerEvents.commandRegistry(e => {
       return later((s, p) => actAgonyAnswer(s, p, n))(c)
     })))
     .then(C.literal('vote')
-      .then(C.literal('spice').executes(later((s, p) => actVote(s, p, 'spice'))))
-      .then(C.literal('solari').executes(later((s, p) => actVote(s, p, 'solari'))))))
+      .then(C.literal('spice').executes(later((s, p) => dvNoSpice(p))))
+      .then(C.literal('solari').executes(later((s, p) => actVote(s, p))))))
 })

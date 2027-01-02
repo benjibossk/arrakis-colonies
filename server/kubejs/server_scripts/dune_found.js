@@ -1,18 +1,32 @@
-// The right to found a colony, House Atreides: the trust of the town, three tasks held at once, the Harkonnen
-// cache, the title. Design: docs/FOUNDING_RIGHT.md. Only a player who swore to the House after this came in is
-// asked for it (persistentData dune_found_due): worlds already running and the other Houses keep the old way.
-// State of a team: server.persistentData 'dune_found', one JSON by FTB team. Places come from structures by name.
+// The right to found a colony. House Atreides: the trust of the town, three tasks held at once, the Harkonnen
+// cache, the title. The other Houses have the same start and the same end, and a mission of their own in between
+// (dune_found_houses.js). Design: docs/FOUNDING_RIGHT.md. Only a player who swore to the House after its chain came in
+// is asked for it (persistentData dune_found_due): worlds already running keep the old way.
+// State of a team: server.persistentData 'dune_found', one JSON by FTB team (and by House, Atreides apart). Places come from structures by name.
 const FND = { trust: 4, bread: 16, fish: 8, clues: 3, hold: 120, wave: 40, price: 60, reach: 56, cache: 40, calm: 3 }
 // the ground the town of Caladan may take, from the middle of the castle (what /locate answers) as x1, z1, x2, z2:
 // one box for each way the place may be turned, 16 blocks of margin in
 const FND_TOWNS = [[-98, -59, 157, 196], [-196, -98, 59, 157], [-157, -196, 98, 59], [-59, -157, 196, 98]]
 const FoundColonies = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const FND_HALL = 'minecolonies:blockhuttownhall', FND_WORLD = 'dune:caladan', FND_TOOL = 'structurize:sceptergold'
+// where each House hands out the right: world, port (dune_voyages.js), who keeps it, the short name of its texts, whose
+// requests earn trust (errKind), and whether they always have one until the title is bought (no duty of a home world pays there)
+const FND_POSTS = {
+  atreides: { dim: FND_WORLD, port: 'caladan', who: 'atreides_officer', kind: 'fisher' },
+  harkonnen: { dim: 'dune:giedi_prime', port: 'giedi', who: 'harkonnen_officer', kind: 'worker', t: 'har' },
+  corrino: { dim: 'dune:kaitain', port: 'kaitain', who: 'sardaukar_bashar', kind: 'court', t: 'cor' },
+  bene_gesserit: { dim: 'dune:wallach_ix', port: 'wallach', who: 'reverend_mother', kind: 'sister', t: 'ben' },
+  fremen: { dim: 'dune:arrakis', port: 'arrakis', who: 'fnd_water', kind: 'fremen', t: 'fre', poor: true },
+  smugglers: { dim: 'dune:arrakis', port: 'arrakis', who: 'smuggler_boss', kind: 'port', t: 'smu', poor: true }
+}
+// a House asks for the right once its mission is written, never before
+const fndOpen = f => f == 'atreides' || !!FND_POSTS[f] && typeof FND_MISSIONS != 'undefined' && !!FND_MISSIONS[f]
 const fndFresh = () => ({ t: 0, m: 0, b: 0, c: 0, k: [], h: 0, out: 0, q: 0, a: 0, r: 0 })
 const fndHeld = st => st.h >= FND.hold && st.q >= FND.calm
 const fndTasks = st => st.b >= FND.bread && st.c >= FND.fish && st.k.length >= FND.clues && fndHeld(st)
 // where the chain stands: what the officer's card shows
-const fndStage = st => st.r ? 'title' : !st.m ? (st.t >= FND.trust ? 'offer' : 'trust') : !fndTasks(st) ? 'tasks' : !st.a ? 'cache' : 'buy'
+// another House: x is what its mission keeps (dune_found_houses.js), n how far it is
+const fndStage = st => st.f ? (st.r ? 'title' : !st.m ? (st.t >= FND.trust ? 'offer' : 'trust') : st.a ? 'buy' : 'work') : st.r ? 'title' : !st.m ? (st.t >= FND.trust ? 'offer' : 'trust') : !fndTasks(st) ? 'tasks' : !st.a ? 'cache' : 'buy'
 // one more of each enemy for each friend more
 const fndWaveSize = n => 2 + Math.max(0, n - 1)
 const fndGuards = n => 4 + 2 * Math.max(0, n - 1)
@@ -20,7 +34,12 @@ const fndGuards = n => 4 + 2 * Math.max(0, n - 1)
 // the requests closed by somebody (never touched: the lot is still to open): nobody is held up then
 const fndShut = s => s.persistentData.contains('dune_errands') && !s.persistentData.getBoolean('dune_errands')
 
-function fndKey(p) {
+// the House whose chain this player follows; a player due before the other Houses came in is of Atreides
+const fndHouse = p => String(p.persistentData.getString('dune_found_house') || '') || 'atreides'
+const fndKeyOf = (team, f) => f == 'atreides' ? team : team + '/' + f
+const fndKey = p => fndKeyOf(fndTeamKey(p), fndHouse(p))
+const fndKeyHouse = key => key.split('/')[1] || 'atreides'
+function fndTeamKey(p) {
   const api = FactionTeams.api()
   if (api.isManagerLoaded()) {
     let team = api.getManager().getTeamForPlayerID(p.uuid)
@@ -31,7 +50,8 @@ function fndKey(p) {
 function fndAll(s) {
   try { return JSON.parse(String(s.persistentData.getString('dune_found')) || '{}') } catch (err) { return {} }
 }
-const fndState = (s, key) => Object.assign(fndFresh(), fndAll(s)[key] || {})
+const fndBlank = key => fndKeyHouse(key) == 'atreides' ? fndFresh() : { f: fndKeyHouse(key), t: 0, m: 0, a: 0, r: 0, n: 0, x: null }
+const fndState = (s, key) => Object.assign(fndBlank(key), fndAll(s)[key] || {})
 function fndSave(s, key, st) {
   const all = fndAll(s)
   all[key] = st
@@ -49,6 +69,12 @@ function fndFollow(s, p, key) {
   fndSave(s, key, fndMerge(fndState(s, key), old))
 }
 function fndMerge(a, b) {
+  if (a.f) {
+    // a mission is not cut in two: the one that is further along is kept whole
+    if (b.m && (!a.m || (b.n || 0) > (a.n || 0))) { a.x = b.x; a.n = b.n }
+    ;['t', 'm', 'a'].forEach(k => { a[k] = Math.max(a[k] || 0, b[k] || 0) })
+    return a
+  }
   const most = ['t', 'm', 'b', 'c', 'h', 'q', 'a']
   most.forEach(k => { a[k] = Math.max(a[k] || 0, b[k] || 0) })
   let clues = a.k.slice()
@@ -72,14 +98,28 @@ function fndMembers(p) {
 // does this player still have to earn the right
 const fndDue = p => p.persistentData.getBoolean('dune_found_due') && !p.persistentData.getBoolean('dune_found_done')
 // the team of this player, whoever is online
-const fndTeam = (s, key) => joueurs(s).filter(q => fndKey(q) == key)
+const fndTeam = (s, key) => joueurs(s).filter(q => fndTeamKey(q) == key.split('/')[0])
+// the chains followed by the members of this team who are here
+function fndChains(s, p) {
+  const team = fndTeamKey(p), out = []
+  fndTeam(s, team).filter(fndDue).forEach(q => { let k = fndKey(q); if (out.indexOf(k) < 0) out.push(k) })
+  return out
+}
+// the title of one House is the right of the whole team, whatever its members swore to
+function fndTitled(s, p) {
+  const all = fndAll(s), team = fndTeamKey(p), own = all[fndKey(p)]
+  if (own && own.r) return own
+  const f = Object.keys(FND_POSTS).filter(h => { let st = all[fndKeyOf(team, h)]; return !!st && !!st.r })[0]
+  return f ? all[fndKeyOf(team, f)] : null
+}
 const fndTell = (list, text) => list.forEach(q => q.tell(text))
 
 // at the oath (dune_factions.js)
 function fndOath(p, f) {
-  if (f != 'atreides' || fndShut(p.server) || fndOwns(p)) return
+  if (!fndOpen(f) || fndShut(p.server) || fndOwns(p)) return
+  p.persistentData.putString('dune_found_house', f)
   p.persistentData.putBoolean('dune_found_due', true)
-  p.tell(TR('found.brief').color('gold'))
+  p.tell(TR(f == 'atreides' ? 'found.brief' : 'found.' + FND_POSTS[f].t + '.brief').color('gold'))
 }
 function fndOwns(p) {
   let owns = false
@@ -89,25 +129,25 @@ function fndOwns(p) {
 
 // ---------- the trust of the town: small requests (dune_errands.js) ----------
 function fndErrand(s, p, kind) {
-  if (kind != 'fisher') return
-  const key = fndKey(p)
-  if (!fndTeam(s, key).some(fndDue)) return
-  const st = fndState(s, key)
-  if (st.m || st.t >= FND.trust) return
-  st.t++
-  fndSave(s, key, st)
-  fndTell(fndTeam(s, key), TR('found.trust', String(st.t), String(FND.trust)).color('yellow'))
+  fndChains(s, p).forEach(key => {
+    let f = fndKeyHouse(key), st = fndState(s, key)
+    if (FND_POSTS[f].kind != kind || st.m || st.t >= FND.trust) return
+    st.t++
+    fndSave(s, key, st)
+    fndTell(fndTeam(s, key), TR('found.' + (st.f ? 'g.' : '') + 'trust', String(st.t), String(FND.trust)).color('yellow'))
+    if (st.f && st.t >= FND.trust) fndTell(fndTeam(s, key), TR('found.g.trusted', fndWho(f)).color('green'))
+  })
 }
-// trust still to earn: every fisher has something to ask (dune_errands.js)
-function fndWants(s, p) {
-  const key = fndKey(p)
-  if (!fndTeam(s, key).some(fndDue)) return false
-  const st = fndState(s, key)
-  return !st.m && st.t < FND.trust
+// trust still to earn: every one of those the officer names has something to ask (dune_errands.js)
+function fndWants(s, p, kind) {
+  return fndChains(s, p).some(key => {
+    let post = FND_POSTS[fndKeyHouse(key)], st = fndState(s, key)
+    return post.kind == (kind || 'fisher') && (!st.m && st.t < FND.trust || !!post.poor && !st.r)
+  })
 }
 // a word from somebody of Caladan is a clue; true: something was said
 function fndClue(s, p, en) {
-  if (!fndDue(p) || errKind(en) != 'fisher') return false
+  if (!fndDue(p) || fndHouse(p) != 'atreides' || errKind(en) != 'fisher') return false
   const key = fndKey(p), st = fndState(s, key), id = String(en.uuid)
   if (!st.m || st.k.length >= FND.clues || st.k.indexOf(id) >= 0) return false
   st.k.push(id)
@@ -119,8 +159,11 @@ function fndClue(s, p, en) {
 }
 
 // ---------- the officer ----------
+// who keeps the right, and where: said after a colon, whatever the House
+const fndWho = f => TR('found.' + FND_POSTS[f].t + '.who')   // never Atreides: the texts of Caladan name the officer
 function fndCard(s, p) {
   if (!fndDue(p)) return
+  if (fndHouse(p) != 'atreides') return fndHouseCard(s, p)   // dune_found_houses.js
   const st = fndState(s, fndKey(p)), stage = fndStage(st), buttons = []
   if (stage == 'trust') p.tell(TR('found.card_trust', String(st.t), String(FND.trust)).color('gold'))
   else if (stage == 'offer') {
@@ -142,11 +185,12 @@ function fndWhere(p, line, at) {
   if (!at) return
   p.tell(TR(line, String(Math.round(Math.hypot(at.x - p.x, at.z - p.z))), String(at.x), String(at.z)).color('aqua'))
 }
-const fndAtOfficer = p => String(p.level.dimension) == FND_WORLD && smugNear(p, 'atreides_officer')
+const fndAtOfficer = p => { const post = FND_POSTS[fndHouse(p)]; return String(p.level.dimension) == post.dim && smugNear(p, post.who) }
 
 function fndAccept(s, p) {
   const key = fndKey(p), st = fndState(s, key)
   if (fndStage(st) != 'offer') return fndCard(s, p)
+  if (st.f) return fndHouseAccept(s, p, key, st)   // dune_found_houses.js
   st.keep = fndPlace(s, p)
   st.m = 1
   fndSave(s, key, st)
@@ -161,7 +205,7 @@ function fndPlace(s, p) {
 }
 function fndGive(s, p) {
   const key = fndKey(p), st = fndState(s, key)
-  if (fndStage(st) != 'tasks') return fndCard(s, p)
+  if (st.f || fndStage(st) != 'tasks') return fndCard(s, p)
   let given = 0
   const take = (item, have, want) => {
     let n = Math.min(want - have, dvCount(p, item))
@@ -251,12 +295,15 @@ function fndRefuse(s, p) {
     let level = c.getWorld(), at = c.getCenter(), hall = level.getBlockState(at)
     FoundColonies.getInstance().deleteColonyByDimension(c.getID(), false, c.getDimension())
     if (level.getBlockState(at).isAir()) level.setBlockAndUpdate(at, hall)
-    p.tell(TR('found.not_yet').color('red'))
+    p.tell((fndHouse(p) == 'atreides' ? TR('found.not_yet') : TR('found.g.not_yet', fndWho(fndHouse(p)))).color('red'))
   })
 }
 // said before leaving for Arrakis (dune_voyages.js): a warning, never a refusal
 function fndWarn(p) {
-  if (fndDue(p) && !fndState(p.server, fndKey(p)).r) p.tell(TR('found.leaving').color('gold'))
+  const f = fndHouse(p)
+  // the right of these is earned on Arrakis itself
+  if (!fndDue(p) || FND_POSTS[f].port == 'arrakis' || fndTitled(p.server, p)) return
+  p.tell((f == 'atreides' ? TR('found.leaving') : TR('found.g.leaving', fndWho(f))).color('gold'))
 }
 
 // ---------- the fishers of the port ----------
@@ -272,7 +319,10 @@ function fndFisher(name, x, y, z, yaw) {
     .replace('Recipes:[', 'Recipes:[' + more + ',').split('maxUses:16').join('maxUses:9999')
 }
 function fndFolk(server, key, port) {
-  if (key != 'caladan') return
+  if (key != 'caladan') {
+    if (typeof fndHouseFolk == 'function') fndHouseFolk(server, key, port)   // dune_found_houses.js
+    return
+  }
   const level = server.getLevel(FND_WORLD), flag = 'dune_port_caladan_fishers'
   if (!dvStaffAwake(level, port, FND_FISHERS)) return
   let names = Object.keys(FND_FISHERS)
@@ -293,8 +343,9 @@ function fndKeep(s, p) {
   if (n <= 0) return
   s.runCommandSilent(`clear ${p.username} ${FND_HALL} ${n}`)
   p.persistentData.putInt('dune_found_hall', p.persistentData.getInt('dune_found_hall') + n)
-  p.tell(TR('found.hall_kept').color('red'))
+  fndHeldBack(p)
 }
+const fndHeldBack = p => p.tell((fndHouse(p) == 'atreides' ? TR('found.hall_kept') : TR('found.g.hall_kept', fndWho(fndHouse(p)))).color('red'))
 
 // ---------- the gate and the cache ----------
 const fndNear = (list, at, r) => list.filter(p => String(p.level.dimension) == FND_WORLD && p.isAlive() && Math.hypot(p.x - at.x, p.z - at.z) <= r)
@@ -310,19 +361,19 @@ function fndSoldiers(s, p, from, n, tag, min, max) {
 }
 // theirs still stand once the work is done: after 20 and 40 seconds they are brought to the player, after 60 they
 // run. One out of reach never holds the team.
-function fndLinger(s, st, foes, p, team) {
+function fndLinger(s, st, foes, p, team, dim) {
   if (!foes.length) { st.w = 0; return }
   st.w = (st.w || 0) + 1
   if (st.w == 20 || st.w == 40) {
     foes.forEach(en => {
       let spot = errSpot(p.level, { x: p.x, y: p.y, z: p.z }, 3, 8)
-      if (spot) opsCmd(s, FND_WORLD, `tp ${en.uuid} ${spot.x + 0.5} ${spot.y} ${spot.z + 0.5}`)
+      if (spot) opsCmd(s, dim || FND_WORLD, `tp ${en.uuid} ${spot.x + 0.5} ${spot.y} ${spot.z + 0.5}`)
     })
-    fndTell(team, TR('found.gate_come').color('gold'))
+    fndTell(team, TR(dim ? 'found.g.come' : 'found.gate_come').color('gold'))
   } else if (st.w >= 60) {
     foes.forEach(en => en.discard())
     st.w = 0
-    fndTell(team, TR('found.gate_left').color('green'))
+    fndTell(team, TR(dim ? 'found.g.left' : 'found.gate_left').color('green'))
   }
 }
 function fndGate(s, key, st, team) {
@@ -432,20 +483,23 @@ function fndSecond(s) {
   const done = {}
   joueurs(s).forEach(p => {
     if (!fndDue(p)) return
-    const key = fndKey(p)
-    if (fndShut(s)) { fndFree(s, p); return }
+    const key = fndKey(p), sworn = getFaction(p)
+    // closed by somebody, or the House was left (dune_defection.js): nobody is held up
+    if (fndShut(s) || sworn && sworn != fndHouse(p) || !fndOpen(fndHouse(p))) { fndFree(s, p); return }
     fndFollow(s, p, key)
     if (!fndDue(p)) return
-    const st = fndState(s, key)
-    if (st.r) {
+    const won = fndTitled(s, p)
+    if (won) {
       // earned: for good. A later comer may found while of the team only, and who does is a holder
-      if (fndWon(st, p) || fndOwns(p)) fndFree(s, p)
+      if (fndWon(won, p) || fndOwns(p)) fndFree(s, p)
       else fndHand(s, p)
       return
     }
     fndRefuse(s, p)
     if (!fndDue(p)) return
     fndKeep(s, p)
+    const st = fndState(s, key)
+    if (st.f) { if (!done[key]) fndHouseSecond(s, key, st); done[key] = true; return }   // dune_found_houses.js
     if (done[key] || !st.m) return
     done[key] = true
     const team = fndTeam(s, key), stage = fndStage(st)
@@ -462,14 +516,15 @@ let fndClock = 0
 ServerEvents.tick(e => { if (++fndClock % 20 == 0) fndSecond(e.server) })
 BlockEvents.placed(FND_HALL, e => {
   const p = e.player
-  if (!p || !fndDue(p) || fndState(p.server, fndKey(p)).r) return
-  p.tell(TR('found.hall_kept').color('red'))
+  if (!p || !fndDue(p) || fndTitled(p.server, p)) return
+  fndHeldBack(p)
   e.cancel()
 })
 ItemEvents.entityInteracted(e => {
   const p = e.player, s = e.server
-  if (!p || !s || String(e.hand) != 'MAIN_HAND' || !fndDue(p) || !e.target.tags.contains('dune_npc_atreides_officer')) return
-  if (String(p.level.dimension) != FND_WORLD) return
+  if (!p || !s || String(e.hand) != 'MAIN_HAND' || !fndDue(p)) return
+  const post = FND_POSTS[fndHouse(p)]
+  if (!e.target.tags.contains('dune_npc_' + post.who) || String(p.level.dimension) != post.dim) return
   const name = String(p.username)
   s.scheduleInTicks(1, () => { let q = playerNamed(s, name); if (q) fndCard(s, q) })
 })
@@ -478,9 +533,17 @@ ServerEvents.commandRegistry(e => {
   const door = (verb, act) => C.literal(verb).executes(c => {
     const p = c.source.player
     if (!p || !fndDue(p)) return 0
-    if (!fndAtOfficer(p)) { p.tell(TR('found.officer_far').color('red')); return 0 }
+    if (!fndAtOfficer(p)) { p.tell((fndHouse(p) == 'atreides' ? TR('found.officer_far') : TR('found.g.officer_far', fndWho(fndHouse(p)))).color('red')); return 0 }
     act(p.server, p)
     return 1
   })
-  e.register(C.literal('dune_found').then(door('accept', fndAccept)).then(door('give', fndGive)).then(door('buy', fndBuy)))
+  // the buttons of the people of a mission; the mission itself checks that they are near
+  const choice = verb => C.literal(verb).then(C.argument('who', e.arguments.INTEGER.create(e)).executes(c => {
+    const p = c.source.player
+    if (!p || !fndDue(p) || fndHouse(p) == 'atreides') return 0
+    fndHouseDo(p.server, p, verb + e.arguments.INTEGER.getResult(c, 'who'))   // dune_found_houses.js
+    return 1
+  }))
+  e.register(C.literal('dune_found').then(door('accept', fndAccept)).then(door('give', fndGive)).then(door('buy', fndBuy))
+    .then(choice('feed')).then(choice('break')).then(choice('name')))
 })

@@ -11,6 +11,15 @@ const WHY = {
   'dune_smugbase': 'the chief of the hideout opens this card when talked to',
   'dune_voyage': 'the agent of the Guild opens this menu',
   'dune_wr <station> <verb>': 'the button of a station writes the two forms of the command',
+  'dune_act vote spice': 'an old button, answered with one line: nobody takes spice any more (docs/SPICE_PAYMENTS.md)',
+  'dune_voyage join <leader> spice': 'the same',
+  'dune_voyage board arrakis spice': 'the same',
+  'dune_voyage board caladan spice': 'the same',
+  'dune_voyage board enfeil spice': 'the same',
+  'dune_voyage board giedi spice': 'the same',
+  'dune_voyage board kaitain spice': 'the same',
+  'dune_voyage board salusa spice': 'the same',
+  'dune_voyage board wallach spice': 'the same',
   'dune_fort list': 'the same card as /dune_fort, which has its button'
 }
 // Buttons built from a table: the word of the command is a key of that table, so it is never written as a text.

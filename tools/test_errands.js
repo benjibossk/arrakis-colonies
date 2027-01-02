@@ -13,7 +13,7 @@ function engine(defect) {
     ' errDone, errMissed, errBand, errEscort, errDayOf, TTL, ttlFind, ttlRead, ttlCount, ttlEarned, ttlNews, ttlBear }', c)
   return c.R
 }
-const KINDS = ['fremen', 'village', 'fisher', 'worker', 'city', 'port']
+const KINDS = ['fremen', 'village', 'fisher', 'worker', 'city', 'port', 'court', 'sister']
 const nobody = () => false
 const ctx = (day, more) => Object.assign({ day: day, house: '', foe: nobody, friend: nobody, other: true }, more)
 
@@ -60,6 +60,13 @@ function play(R) {
   assert.strictEqual(port.filter(id => R.errOffer(first, id, 'fisher', ctx(1, { must: true }))).length, 4, 'four fishers of four')
   assert.strictEqual(port.filter(id => R.errOffer(Object.assign({}, first, { paid: R.ERR.paid }), id, 'fisher', ctx(1, { must: true }))).length, 4)
   assert(!R.errOffer(Object.assign({}, first, { no: ['fisher-a'] }), 'fisher-a', 'fisher', ctx(1, { must: true })), 'said once, not again that day')
+  // the same in the five other Houses; never a bucket of water to somebody who may not have a bucket yet
+  ;['worker', 'court', 'sister', 'port', 'fremen'].forEach(kind => {
+    for (let i = 0; i < 60; i++) {
+      const r = R.errOffer(first, kind + i, kind, ctx(1, { must: true, other: false }))
+      assert(r && r.who.indexOf(kind) >= 0 && r.id != 'water', kind + ': always something to ask')
+    }
+  })
   // enemies, sworn requests, nobody to carry a word to
   assert(!asker(R, st, 'worker', 3, { foe: f => f == 'harkonnen' }), 'an enemy is asked nothing')
   for (let i = 0; i < 600; i++) {
@@ -240,6 +247,7 @@ const DEFECTS = {
   'title not earned': swap("if (id && earned.indexOf(id) < 0) return false", ''),
   'told again': swap('news.forEach(id => st.known.push(id))', '')
 }
+DEFECTS['a bucket of water asked first'] = swap("if (ctx.must && req.id == 'water') return false", '')
 DEFECTS['work lost past the cap'] = s => s.replace(/ {2}st\.done\+\+\r?\n/, '').replace('st.paid++', 'st.paid++; st.done++')
 Object.keys(DEFECTS).forEach(name => {
   let seen = null
@@ -247,4 +255,27 @@ Object.keys(DEFECTS).forEach(name => {
   assert(seen && !/changes something/.test(seen.message), 'defect not seen: ' + name + (seen ? ' (' + seen.message + ')' : ''))
   if (process.env.SHOW) console.log(name, '->', seen.message.split('\n')[0])
 })
-console.log(`errands: ${R.ERR_REQS.length} requests, ${R.TTL.length} titles, ${count} texts in 11 languages; ${Object.keys(DEFECTS).length} defects seen`)
+
+// a click settles what it can before it reminds of anything: the one who waits for an escort may be given a message
+function clicks(defect) {
+  const all = read('dune_errands.js').replace(/\r\n/g, '\n'), from = all.indexOf('function errTouch'), to = all.indexOf('// ---------- the light look')
+  let src = all.slice(from, to), click = null
+  assert(from > 0 && to > from, 'the click is where it was')
+  if (defect) { const was = src; src = defect(src); assert(src != was, 'the defect changes something') }
+  const said = [], st = { run: [{ n: 1, id: 'e', giver: 'A' }, { n: 2, id: 'm', giver: 'B', to: 'A' }] }, p = { uuid: 'p', server: {}, level: {}, mainHandItem: { id: 'x' }, isCrouching: () => false }
+  const word = k => ({ k: k, color() { return this }, append() { return this } })
+  vm.runInNewContext(src, {
+    ItemEvents: { entityInteracted: f => { click = f } }, errFind: id => ({ fam: id == 'e' ? 'escort' : 'message' }), errOpen: () => true, errTeam: () => [p], errGet: () => st, errAt: () => ({}),
+    errSay: (q, en, t) => said.push(t.k), TR: word, errHint: () => word('hint'), errButtons: () => {}, errButton: () => {}, errKind: () => null,
+    errFinish: (s, o, state, run) => { state.run = state.run.filter(r => r != run) }
+  })
+  const press = () => click({ player: p, server: {}, hand: 'MAIN_HAND', target: { uuid: 'A', tags: { contains: () => false } }, cancel: () => {} })
+  press()
+  assert.deepStrictEqual(st.run.map(r => r.n), [1], 'the message is given to one who waits for something else')
+  press()
+  assert.deepStrictEqual(said, ['dmd.received', 'dmd.remind'], 'then the reminder')
+}
+clicks()
+assert.throws(() => clicks(swap('!remind || ', '')), /the message is given/)
+
+console.log(`errands: ${R.ERR_REQS.length} requests, ${R.TTL.length} titles, ${count} texts in 11 languages; ${Object.keys(DEFECTS).length + 1} defects seen`)

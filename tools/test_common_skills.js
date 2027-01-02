@@ -127,8 +127,8 @@ function check(source) {
   w.skill(); assert.strictEqual(anvil(), 0.12); w.skill('anvil'); assert.strictEqual(anvil(), 0)
   // prices and pays
   const price = n => w.ctx.commonPrice(w.p, n)
-  w.skill(); assert.deepStrictEqual([2, 4, 20].map(price), [2, 4, 20]); w.skill('price'); assert.deepStrictEqual([2, 3, 4, 20].map(price), [2, 3, 3, 19])
-  w.skill('price', 'price2'); assert.deepStrictEqual([2, 5, 20, 40].map(price), [2, 4, 17, 35])
+  w.skill(); assert.deepStrictEqual([2, 4, 20].map(price), [2, 4, 20]); w.skill('price'); assert.deepStrictEqual([2, 9, 10, 20].map(price), [2, 9, 8, 18])
+  w.skill('price', 'price2'); assert.deepStrictEqual([2, 5, 20, 40].map(price), [2, 5, 16, 34])
   w.skill(); assert.strictEqual(w.ctx.commonPay(w.p, 'deal', 100, 0.2), 100)
   w.skill('deal'); assert.strictEqual(w.ctx.commonPay(w.p, 'deal', 100, 0.2), 120); assert.strictEqual(w.ctx.commonPay(w.p, 'deal', 2, 0.2), 3, 'a skill that gives nothing'); assert.strictEqual(w.ctx.commonPay(w.p, 'deal', 0, 0.2), 0)
 }
@@ -138,7 +138,7 @@ for (const [a, b] of [
   ["if (!d.getBoolean('common_moved'))", 'if (true)'], ["Math.min(COMMON.cap, back) - c.getExperience().get().getLevel(p)", 'back'], ['cap: 25', 'cap: 99'],
   ['rule[1] - today.getInt(kind)', 'rule[1]'], ["today.getInt('day') != day", 'false'], ['if (seen.contains(id) || seen.size() >= max) return false', ''], ['seen.size() >= max', 'false'],
   ["!tool.hasTag('minecraft:enchantable/mining')", 'false'], ["    d.putBoolean('common_moved', true)\n", ''], ['if (c != null) commonAdvance(p, c)', ''],
-  ['old.xp > xp.getTotal(p)', 'false'], ['COMMON_OLD_TAGS.forEach(t => p.tags.remove(t))', ''], ['asked >= 4', 'true']]) {
+  ['old.xp > xp.getTotal(p)', 'false'], ['COMMON_OLD_TAGS.forEach(t => p.tags.remove(t))', ''], ['asked >= 10', 'true']]) {
   assert(SOURCE.includes(a), 'defect not applicable: ' + a)
   let seen = false; try { check(SOURCE.replace(a, () => b)) } catch (x) { seen = true }
   assert(seen, 'defect not seen: ' + a)
@@ -193,6 +193,6 @@ assert(/cmsHere\(s, fresh\)\.forEach\(q => commonXp\(q, 'commission'\)\)/.test(r
 // caravans and water of the Houses
 { const src = read('dune_houses.js')
   const w = game(SOURCE), price = play('dune_houses.js', 'housePrice', { commonPrice: w.ctx.commonPrice, houseSkill: () => false, houseTraits: () => ({ price: 1 }), getFaction: () => 'atreides', getRep: () => 0, choamEmbargoed: () => false, leadPriced: () => false, eraLegacy: () => false })
-  assert.strictEqual(price(w.p, 'fremen', 'minecraft:bread', 20), 20); w.skill('price', 'price2'); assert.strictEqual(price(w.p, 'fremen', 'minecraft:bread', 20), 17); assert.strictEqual(price(w.p, 'fremen', 'dune:solari', 20), 20, 'a discount on money')
+  assert.strictEqual(price(w.p, 'fremen', 'minecraft:bread', 20), 20); w.skill('price', 'price2'); assert.strictEqual(price(w.p, 'fremen', 'minecraft:bread', 20), 16); assert.strictEqual(price(w.p, 'fremen', 'minecraft:elytra', 200), 128, 'a discount on money')
   assert(/commonSkill\(p, 'water'\) \? 1 : 0/.test(src)) }
 console.log('common skills ok: 30 skills, 50 points for 25, old points given back once')

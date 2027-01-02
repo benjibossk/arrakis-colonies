@@ -1,0 +1,24 @@
+{
+ "name": "Das Gründungsrecht",
+ "icon": "minecolonies:blockhuttownhall",
+ "category": "dune:depart",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Kein Haus gibt einem Fremden eine Stadt. Vor eurer ersten Kolonie:$(br2)$(li)$(l)4$() kleine Bitten der Leute.$(li)Ein Auftrag.$(li)Der Titel, $(l)60$() Solaris. Rathaus und Bauwerkzeug gehören dazu.$(br2)Euer Ratgeber sagt immer, wohin: schleichen und Rechtsklick mit diesem Buch."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Der Offizier des Herzogs, auf Caladan$(): die Burg halten, ein Lager nehmen.$(br2)$(l)Der Harkonnen-Offizier, am Raumhafen von Giedi Primus$(): drei Schichten stehen still: füttern oder brechen.$(br2)$(l)Der Bashar, am Raumhafen von Kaitain$(): fünf Banner gegen die Zeit, dann ein Duell."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Die Ehrwürdige Mutter, am Raumhafen von Wallach IX$(): vier Schwestern sprechen, eine lügt.$(br2)$(l)Der Wassermeister, im Fremenlager$(): leise Wasser schöpfen und heimbringen, ehe die Sonne es trinkt.$(br2)$(l)Der Schmugglerboss, am Raumhafen von Arrakis$(): Kisten hinter dem Rücken der Wachen holen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Alles zählt für das ganze Team: Jeder tut einen Teil, mehrere können den Titel zahlen, und er befreit alle.$(br2)Mit mehr Freunden kommen mehr Gegner; allein bleibt es möglich.$(br2)Schon in einer älteren Welt geschworen? Dann wird nichts verlangt."
+  }
+ ]
+}

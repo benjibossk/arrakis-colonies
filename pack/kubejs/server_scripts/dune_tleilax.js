@@ -3,13 +3,13 @@
 // wearing that face: two questions may be asked before naming one, and the dancer answers one subject falsely. Named
 // rightly it draws its knife (an ordinary duel, dune_duel.js); named wrongly the player pays for the insult.
 // Ghola: after the player has executed a captain (dune_officers.js) or beaten Jamis (dune_acts.js), a Tleilaxu master
-// offers to bring that man back, grown in an axlotl tank, for Solari and spice. A day later the ghola waits at a port:
+// offers to bring that man back, grown in an axlotl tank, for Solari. A day later the ghola waits at a port:
 // wake him with blades (a duel he stops before its end), or give him water and let him go.
 // What has been paid for is kept in persistentData; the figures and a running encounter are not, so a disconnection
 // or a restart removes them and nothing is lost. These two duels never kill (mercy): a lethal blow only ends them.
 const TL_SESSION = 'tl_s' + Math.floor(Math.random() * 1e9) // a figure without it was left by a restart
 const TL = { reach: 48, chance: 0.05, days: 3, limit: 3600, asks: 2, solari: 40, loss: 20,
-  price: 80, spice: 8, grow: 24000, water: 2 }
+  price: 100, grow: 24000, water: 2 }
 // faces the dancer borrows: people who have no business at a port
 const TL_FACES = [
   { npc: 'gurney', look: 'pnj/gurney' }, { npc: 'water_seller', look: 'pnj/waterseller' },
@@ -156,7 +156,7 @@ function tlOffer(server, p) {
   const key = tlDead(p)
   if (key === '' || String(p.persistentData.getString('tl_ghola')) !== '') return false
   p.persistentData.putInt('tl_offered', tlDay(server))
-  p.tell(TR('tleilax.offer', tlName(key), String(TL.price), String(TL.spice)).color('dark_purple'))
+  p.tell(TR('tleilax.offer', tlName(key), String(TL.price)).color('dark_purple'))
   dvTellraw(server, p, [dvButton('tleilax.buy', 'light_purple', '/dune_tleilax buy')])
   return true
 }
@@ -165,12 +165,11 @@ function tlBuy(server, p) {
   const d = p.persistentData, key = tlDead(p)
   if (key === '' || String(d.getString('tl_ghola')) !== '') { p.tell(TR('tleilax.nothing').color('gray')); return }
   if (!tlAtPort(p) && !p.hasPermissions(2)) { p.tell(TR('voyage.need_terminal').color('red')); return }
-  if (dvCount(p, DV_MONEY.solari) < TL.price || dvCount(p, DV_MONEY.spice) < TL.spice) {
-    p.tell(TR('tleilax.poor', String(TL.price), String(TL.spice)).color('red'))
+  if (dvCount(p, DV_MONEY.solari) < TL.price) {
+    p.tell(TR('tleilax.poor', String(TL.price)).color('red'))
     return
   }
   dvTake(p, DV_MONEY.solari, TL.price, 'tleilax')
-  dvTake(p, DV_MONEY.spice, TL.spice, 'tleilax')
   d.putString('tl_ghola', key)
   d.putDouble('tl_ready', tlNow(server) + TL.grow)
   p.tell(TR('tleilax.bought').color('light_purple'))

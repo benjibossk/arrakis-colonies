@@ -30,7 +30,7 @@ const CT_JOBS = [
 
   ctOne('spice', 'customs', 'smugglers', 'giedi_town', [['dunemm:spice', 32]], { pay: 78 }),
   ctOne('sapho', 'customs', 'choam', 'salusa_town', [['dune:sapho', 8]], { pay: 100 }),
-  ctOne('teeth', 'customs', 'smugglers', 'caladan_town', [['dunemm:wormteeth', 2]], { pay: 136 }),
+  ctOne('teeth', 'customs', 'smugglers', 'caladan_town', [['dunemm:wormteeth', 2]], { pay: 130 }),
 
   ctOne('water', 'blood', 'fremen', 'sietch', [['dune:literjon', 6]], { rep: true }),
   ctOne('antidote', 'blood', 'bene_gesserit', 'salusa_town', [['dune:antidote', 4]], { pay: 80 }),
@@ -40,7 +40,7 @@ const CT_JOBS = [
   ctOne('blocks', 'deadline', 'guild', 'kaitain_port', [['dunemm:spice_block', 6]], { pay: 130 }),
   ctOne('loader', 'deadline', 'atreides', 'caladan_town', [['dune:schematic_quickfiring', 1]], { pay: 110 }),
 
-  ctOne('sheets', 'colours', 'harkonnen', 'giedi_town', [['dune:plasteel_sheet', 16]], { frag: true, pay: 64 }),
+  ctOne('sheets', 'colours', 'harkonnen', 'giedi_town', [['dune:plasteel_sheet', 16]], { frag: true, pay: 57 }),
   ctOne('tents', 'colours', 'atreides', 'caladan_town', [['dune:stilltent', 2]], { pay: 90 }),
   ctOne('manta', 'colours', 'corrino', 'kaitain_town', [['dune:schematic_manta', 1]], { pay: 120 }),
   ctOne('rings', 'colours', 'fremen', 'sietch', [['dune:water_ring', 6]], { pay: 70 }),
@@ -60,7 +60,7 @@ const CT_JOBS = [
   { id: 'free', rule: 'split', client: 'smugglers', pay: 100, lots: [{ to: 'salusa_town', goods: [['dune:sapho', 4]] },
     { to: 'station', goods: [['dune:water_ring', 4]] }, { to: 'giedi_port', goods: [['dune:glowglobe', 2]] }] },
 
-  ctOne('ivory', 'launder', 'smugglers', 'kaitain_town', [['dunemm:wormteeth', 2]], { pay: 140 }),
+  ctOne('ivory', 'launder', 'smugglers', 'kaitain_town', [['dunemm:wormteeth', 2]], { pay: 130 }),
   ctOne('cakes', 'launder', 'choam', 'salusa_town', [['dunemm:spice_block', 6]], { pay: 130 }),
   ctOne('interface', 'launder', 'corrino', 'kaitain_town', [['dune:schematic_interface', 1]], { pay: 120 })
 ]

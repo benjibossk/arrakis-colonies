@@ -112,7 +112,7 @@ function scenario(defect) {
   assert(R.hlmWin(q, 'siege', 'storm', 'x'))
   assert.strictEqual(R.hlmOf(other).ids.length, 1)
 
-  // the krys: the naib only, no outsider, paid in spice
+  // the krys: the naib only, no outsider, paid in solari
   const krys = w.stack('dune:lame_crys'), h = w.player('rabban', 'harkonnen', krys)
   R.hlmName(h, 1)
   assert.strictEqual(R.hlmOf(krys).n, 0, 'no outsider')
@@ -123,8 +123,8 @@ function scenario(defect) {
   f.npcs = ['fremen_naib']
   R.hlmName(f, 1)
   assert.strictEqual(R.hlmOf(krys).n, 1)
-  assert.strictEqual(f.items['dunemm:spice'], 492)
-  assert.strictEqual(f.items['dune:solari'], 1000, 'the Fremen take no coin')
+  assert.strictEqual(f.items['dune:solari'], 980)
+  assert.strictEqual(f.items['dunemm:spice'], 500, 'nothing is paid in spice')
 
   // closed: nothing happens
   w.nbt.hlm_on = false
@@ -143,7 +143,7 @@ const DEFECTS = [
   ['too strong a top', s => s.replace('dmg: 1,', 'dmg: 3,')],
   ['all bearers kept', s => s.replace('.slice(0, HLM.past)', '')],
   ['an outsider with a krys', s => s.replace("m.kind == 'krys' ? sietchGuest(p) &&", "m.kind == 'krys' ? true ||")],
-  ['a krys paid in coin', s => s.replace("krys: ['dunemm:spice', 8]", "krys: ['dune:solari', 8]")],
+  ['a krys paid in spice', s => s.replace("krys: ['dune:solari', 20]", "krys: ['dunemm:spice', 20]")],
   ['only the hand remembers', s => s.replace('for (i = 0; i < 9; i++)', 'for (i = 0; i < 0; i++)')],
   ['open while closed', s => s.replace("!hlmOn(p.server) || !stack", '!stack')]
 ]

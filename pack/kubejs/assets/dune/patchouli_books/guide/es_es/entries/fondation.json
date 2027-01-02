@@ -1,0 +1,24 @@
+{
+ "name": "El derecho a fundar",
+ "icon": "minecolonies:blockhuttownhall",
+ "category": "dune:depart",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Ninguna Casa da una ciudad a un extraño. Antes de tu primera colonia:$(br2)$(li)$(l)4$() pequeños encargos de su gente.$(li)Una misión.$(li)El título, $(l)60$() solaris. Incluye el ayuntamiento y la herramienta de construcción.$(br2)Tu consejero siempre dice adónde ir: agáchate y haz clic derecho con esta guía."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)El oficial del duque, en Caladan$(): defender el castillo, tomar un alijo.$(br2)$(l)El oficial Harkonnen, en el puerto de Giedi Prime$(): tres turnos parados: dales pan o dóblegalos.$(br2)$(l)El Bashar, en el puerto de Kaitain$(): cinco estandartes contra reloj y un duelo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)La Reverenda Madre, en el puerto de Wallach IX$(): cuatro hermanas hablan, una miente.$(br2)$(l)El maestro del agua, en el campamento fremen$(): sacar agua con sigilo y traerla antes de que el sol la beba.$(br2)$(l)El jefe contrabandista, en el puerto de Arrakis$(): cajas que coger a espaldas de los guardias."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Todo se comparte en el equipo: cada uno hace una parte, varios pueden pagar el título y libera a todos.$(br2)Los enemigos aumentan con los amigos; en solitario sigue siendo posible.$(br2)¿Ya habías jurado en un mundo antiguo? No se te pide nada."
+  }
+ ]
+}

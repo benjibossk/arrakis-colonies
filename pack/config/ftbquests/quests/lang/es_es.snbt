@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "Una noche en el búnker"
 	quest.09541184933BFCC5.quest_desc: ["Fabrica un taller del constructor y colócalo cerca del ayuntamiento. Abre el bloque y encarga la obra: el constructor levanta primero su propio taller. Llévale lo que pida."]
 	quest.09541184933BFCC5.title: "El primer constructor"
-	quest.0A33B79BB36F2325.quest_desc: ["Último acto. Las Grandes Casas sospechan que los Sardaukar destruyeron a los Atreides. Cuando la Casa Corrino alcance 60 puntos de influencia en la guerra, el conde Fenring comprará sus votos en el Landsraad, una Casa tras otra. Llévale especia o solari: cinco votos, cada uno más caro que el anterior, y toda la Casa puede pagar.", "El último acto se abre cuando la ciudad, la fuerza y las máquinas del acto III están listas."]
+	quest.0A33B79BB36F2325.quest_desc: ["Último acto. Las Grandes Casas sospechan que los Sardaukar destruyeron a los Atreides. Cuando la Casa Corrino alcance 60 puntos de influencia en la guerra, el conde Fenring comprará sus votos en el Landsraad, una Casa tras otra. Llévale solari: cinco votos, cada uno más caro que el anterior, y toda la Casa puede pagar.", "El último acto se abre cuando la ciudad, la fuerza y las máquinas del acto III están listas."]
 	quest.0A33B79BB36F2325.title: "El precio del silencio"
 	quest.0A71892E3C4E6F25.quest_desc: ["Habla con el oficial Atreides, detrás del mostrador de la Cofradía en el puerto espacial de Caladan. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."]
 	quest.0A71892E3C4E6F25.title: "Órdenes de Caladan"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Armadura de plasacero"
 	quest.0C4BD52FE631BF91.quest_desc: ["Cumple cinco órdenes. Tu Casa ya cuenta contigo, y sus rivales conocen tu nombre."]
 	quest.0C4BD52FE631BF91.title: "La confianza de las Hermanas"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Pactad con la Cofradía: pagad en especia y ningún satélite os verá. Elegid este camino o el otro."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Pactad con la Cofradía: entregad la especia que codicia y ningún satélite os verá. Elegid este camino o el otro."]
 	quest.0C5ED7D4DEDEDB8E.title: "El soborno a la Cofradía"
 	quest.0D2DD25D966F7080.quest_desc: ["Entregad un tesoro de especia. Quien tiene la especia se hace escuchar hasta por un Emperador."]
 	quest.0D2DD25D966F7080.title: "El trono del León Dorado"
@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "El interés de la Hermandad"
 	quest.2837C0A74761E1D4.quest_desc: ["Volved y llenad las bodegas. Arrakis es el único mundo que importa al Imperio."]
 	quest.2837C0A74761E1D4.title: "Regreso a Dune"
-	quest.2947441EF989F3A0.quest_desc: ["Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain."]
+	quest.2947441EF989F3A0.quest_desc: ["Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."]
 	quest.2947441EF989F3A0.title: "La voluntad del Emperador"
 	quest.296C38709A740A2A.quest_desc: ["En marcha a la vez en tu colonia, contigo cerca: Polea de manguera × 1; Bomba mecánica × 4."]
 	quest.296C38709A740A2A.title: "Los estanques se llenan"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "El primer trabajo"
 	quest.47F96D67C5410738.quest_desc: ["En una colonia, y entre todo el equipo: Guardias: 5; Cuartel (nivel 1); Escuadras reclutadas en el cuartel: 1."]
 	quest.47F96D67C5410738.title: "Una tropa de Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de especia."]
+	quest.480D0AA4B438102E.quest_desc: ["Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de solari."]
 	quest.480D0AA4B438102E.title: "Filtros de destiltraje"
 	quest.4AA5E6285201C4B0.quest_desc: ["Último acto. Cuando la Casa Harkonnen alcance 60 puntos de influencia en la guerra, el Barón abrirá la arena en tu honor. El gladiador es un soldado de los Atreides, y esta vez nadie lo ha drogado. Vence ante la multitud: solo hojas, sin escudo.", "El último acto se abre cuando la ciudad, la fuerza y las máquinas del acto III están listas."]
 	quest.4AA5E6285201C4B0.title: "La arena de Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Supervivientes"
 	quest.4BE9131DD01C3873.quest_desc: ["Dominad el cuerpo antes que la hoja. Y llevad la hoja de todos modos."]
 	quest.4BE9131DD01C3873.title: "El arte extraño del combate"
-	quest.4BEA34C5B4157D43.quest_desc: ["El Emperador exige la especia de Arrakis. Cada entrega de tributo reinicia el impuesto imperial a cero: si tardáis demasiado, los Sardaukar desembarcan. Vuestra Casa decide el precio: el Gremio devuelve lo que sobra o reclama el resto. Entregadlo al Gremio Espacial: a cambio, os vende sus esquemas. Sin esquema, no hay tecnología avanzada. La especia entregada se consume."]
+	quest.4BEA34C5B4157D43.quest_desc: ["El Emperador exige la especia de Arrakis. Cada entrega de tributo reinicia el impuesto imperial a cero: si tardáis demasiado, los Sardaukar desembarcan. Vuestra Casa decide el precio: el Gremio devuelve lo que sobra o reclama el resto. Entregadlo al Gremio Espacial: a cambio del tributo, os entrega sus esquemas. Sin esquema, no hay tecnología avanzada. La especia entregada se consume."]
 	quest.4BEA34C5B4157D43.title: "El decreto imperial"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Cuando llega el gusano, el carryall levanta la cosechadora. Hacen falta dos jugadores: uno recolecta, otro en el cielo."]
 	quest.4C0B0D9C67D8E9F0.title: "El carryall"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "El sueño de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Cierra una envoltura sobre el quemador y conéctale la palanca de potencia. Las hélices inteligentes solo empujan hacia arriba: para avanzar, usa hélices de andesita movidas por un motor.", "Pégalo todo con superpegamento: lo que no esté pegado se queda en tierra. Sube a la cubierta y tira de la palanca del ensamblador.", "Aumenta la potencia poco a poco y cuidado con las mesetas. Para aterrizar, bájala por pasos: cortarla de golpe hace caer la nave."]
 	quest.5A3C71E94D0B8F26.title: "Primer vuelo"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Wallach IX."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Wallach IX. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."]
 	quest.5A3F4508B22A5FD9.title: "La palabra de la Hermandad"
 	quest.5A4591F8A987D04A.quest_desc: ["Los Harkonnen cazan a los Fremen como a presas. Encontrad su campamento y atacad a sus soldados de noche."]
 	quest.5A4591F8A987D04A.title: "Incursión contra los Harkonnen"
@@ -457,7 +457,7 @@
 	quest.6CDE29D3B9723201.title: "Agua escondida"
 	quest.6D511415EE25B728.quest_desc: ["Pactad con los Fremen: anillos de agua como prenda de confianza, y os dejarán cruzar sus arenas. Elegid este camino o el otro."]
 	quest.6D511415EE25B728.title: "El trato del sietch"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo. Casa Atreides: primero el título; ve al oficial del duque en Caladan."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo. Si tu Casa exige antes un título, tu consejero dice dónde ganarlo."]
 	quest.6F46A2B2E7F60FA1.title: "Fundar la colonia"
 	quest.6F75A7446E12D4BD.quest_desc: ["El planeta prisión del Emperador, donde se forjan los Sardaukar. El terminal de la Cofradía indica allí el lugar más cercano: una explanada o una prisión. Id armados, nadie os dará la bienvenida."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -531,7 +531,7 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Desbloquea el quemador ajustable y el cabrestante (desplegador sobre un quemador de blaze o una polea de cuerda)."]
 	quest.7EEEF101901E719A.title: "Esquema: carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."]
 	quest.7F0349AA996F6BAF.title: "Órdenes de Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Encuentra Carthag: el agente de la Cofradía en Arrakis da sus coordenadas. Cumple cuatro órdenes para el oficial de la ciudadela, una al día como máximo. La cuarta otorga un fusil Harkonnen."]
 	quest.7F24C1E83A6D0B95.title: "Órdenes de Carthag"

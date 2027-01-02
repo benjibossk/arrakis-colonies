@@ -27,7 +27,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 /**
  * The site of a town on many seeds without starting a world: the vanilla noise of the planet, read by the mod's own search.
  * Run by tools/town_sites.py. Never in the jar.
- *   TownSites datapack planet from to x1 z1 x2 z2 width depth rise minY seed...      (width, depth: the place at the corner of the town)
+ *   TownSites datapack planet from to x1 z1 x2 z2 mx mz seed...      (mx, mz: the spot /locate answers)
  */
 public final class TownSites {
     public static void main(String[] a) throws Exception {
@@ -40,14 +40,13 @@ public final class TownSites {
         RegistryAccess read = RegistryDataLoader.load(files, RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY),
                 RegistryDataLoader.WORLDGEN_REGISTRIES.stream().filter(d -> keep.contains(d.key())).toList());
         var settings = read.registryOrThrow(Registries.NOISE_SETTINGS).getOrThrow(ResourceKey.create(Registries.NOISE_SETTINGS, ResourceLocation.parse("dune:" + a[1])));
-        int[] n = Arrays.stream(a, 2, 12).mapToInt(Integer::parseInt).toArray();
-        var town = new OneSitePlacement.Around(n[0], n[1], List.of(n[2], n[3], n[4], n[5]));
-        var seat = new ClearOfPlacement.Footprint(n[6], n[7], 0, 0, n[6] - 1, n[7] - 1);
-        for (int s = 12; s < a.length; s++) {
+        int[] n = Arrays.stream(a, 2, 10).mapToInt(Integer::parseInt).toArray();
+        var town = new OneSitePlacement.Around(n[0], n[1], List.of(n[2], n[3], n[4], n[5]), Optional.of(List.of(n[6], n[7])));
+        for (int s = 10; s < a.length; s++) {
             long seed = Long.parseLong(a[s]);
             long began = System.nanoTime();
             var density = RandomState.create(settings, read.lookupOrThrow(Registries.NOISE), seed).router().finalDensity();
-            var found = OneSitePlacement.search(density, seed, town, it -> seat.suits(density, seed, it.x, it.z, n[8], n[9]), it -> true);
+            var found = OneSitePlacement.search(density, seed, town, it -> true, it -> true);
             long took = (System.nanoTime() - began) / 1_000_000;
             var site = found.site();
             int cx = site.chunk().x;

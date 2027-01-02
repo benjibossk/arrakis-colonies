@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtros de trajestilador",
-  "Fabrique-os com fibras plásticas e carvão vegetal e use-os vestindo o traje completo. Um naib que confia em você pode ajustar o traje em troca de especiaria."
+  "Fabrique-os com fibras plásticas e carvão vegetal e use-os vestindo o traje completo. Um naib que confia em você pode ajustar o traje em troca de solari."
  ],
  "c01/desertplants": [
   "Segurar a areia",
@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Fundar a colônia",
-  "Coloque a prefeitura com a ferramenta de construção, no estilo da sua Casa, e use o bloco para fundar a colônia. Os quatro primeiros colonos chegam sozinhos. O terreno em volta agora é seu. Casa Atreides: primeiro o título; fale com o oficial do duque em Caladan."
+  "Coloque a prefeitura com a ferramenta de construção, no estilo da sua Casa, e use o bloco para fundar a colônia. Os quatro primeiros colonos chegam sozinhos. O terreno em volta agora é seu. Se a sua Casa exigir antes um título, seu conselheiro diz onde ganhá-lo."
  ],
  "c025/builder": [
   "O primeiro construtor",
@@ -229,7 +229,7 @@
  "c045": "O Tributo do Imperador",
  "c045/decree": [
   "O Decreto Imperial",
-  "O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: demore demais e os Sardaukar desembarcam. Sua Casa decide o preço: a Guilda devolve o excedente ou cobra o restante. Entregue-a à Guilda Espacial: em troca, ela vende seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."
+  "O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: demore demais e os Sardaukar desembarcam. Sua Casa decide o preço: a Guilda devolve o excedente ou cobra o restante. Entregue-a à Guilda Espacial: em troca do tributo, ela entrega seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."
  ],
  "c045/s_orni": [
   "Esquema: Ornitóptero",
@@ -473,7 +473,7 @@
  ],
  "cf_smugglers/guild": [
   "O suborno à Guilda",
-  "Negociem com a Guilda: paguem em especiaria e nenhum satélite os verá. Escolham este caminho ou o outro."
+  "Negociem com a Guilda: entreguem a especiaria que ela cobiça e nenhum satélite os verá. Escolham este caminho ou o outro."
  ],
  "cf_smugglers/hoard": [
   "O tesouro escondido",
@@ -656,7 +656,7 @@
  ],
  "c00h/harkonnen_meet": [
   "Ordens de Giedi Prime",
-  "Fale com o oficial Harkonnen, atrás do balcão da Guilda no espaçoporto de Giedi Prime."
+  "Fale com o oficial Harkonnen, atrás do balcão da Guilda no espaçoporto de Giedi Prime. Antes de uma colônia, a cidade precisa confiar em você: ajude o povo."
  ],
  "c00h/harkonnen_ship": [
   "A nave para Arrakis",
@@ -664,7 +664,7 @@
  ],
  "c00h/corrino_meet": [
   "A vontade do Imperador",
-  "Fale com o Bashar Sardaukar, atrás do balcão da Guilda no espaçoporto de Kaitain."
+  "Fale com o Bashar Sardaukar, atrás do balcão da Guilda no espaçoporto de Kaitain. Antes de uma colônia, a cidade precisa confiar em você: ajude o povo."
  ],
  "c00h/corrino_ship": [
   "A nave para Arrakis",
@@ -672,7 +672,7 @@
  ],
  "c00h/bene_gesserit_meet": [
   "A palavra da Irmandade",
-  "Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Wallach IX."
+  "Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Wallach IX. Antes de uma colônia, a cidade precisa confiar em você: ajude o povo."
  ],
  "c00h/bene_gesserit_ship": [
   "A nave para Arrakis",
@@ -888,7 +888,7 @@
  "cf_corrino/last": [
   "O preço do silêncio",
   [
-   "Último ato. As Grandes Casas suspeitam que os Sardaukar destruíram os Atreides. Quando a Casa Corrino alcançar 60 pontos de influência na guerra, o conde Fenring comprará os votos delas no Landsraad, uma Casa após a outra. Levem a ele especiaria ou solari: cinco votos, cada um mais caro que o anterior, e a Casa inteira pode pagar.",
+   "Último ato. As Grandes Casas suspeitam que os Sardaukar destruíram os Atreides. Quando a Casa Corrino alcançar 60 pontos de influência na guerra, o conde Fenring comprará os votos delas no Landsraad, uma Casa após a outra. Levem a ele solari: cinco votos, cada um mais caro que o anterior, e a Casa inteira pode pagar.",
    "O último ato se abre quando a cidade, a força e as máquinas do ato III estão prontas."
   ]
  ],

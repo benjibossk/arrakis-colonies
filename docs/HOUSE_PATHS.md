@@ -14,6 +14,9 @@ Numbers live in `server/kubejs/server_scripts/dune_paths_engine.js`, the quests 
 
 Town, everywhere: act I town hall 2 and 8 citizens; act II 3 and 16; act III 4 and 24. The third building changes with the House.
 
+Before act I, a player who swears now also earns the right to found the first colony, by a mission of their House:
+see `docs/FOUNDING_RIGHT.md`.
+
 ## 2. The Houses
 
 | House | Act | Town | Force | Machines (Create) |

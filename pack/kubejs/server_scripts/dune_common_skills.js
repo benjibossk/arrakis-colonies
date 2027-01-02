@@ -30,9 +30,9 @@ function commonSkill(p, tag) { return p.tags.contains('dune_cs_' + tag) }
 // A pay raised by a skill, never by less than 1
 function commonPay(p, tag, n, part) { return n > 0 && commonSkill(p, tag) ? Math.max(n + 1, Math.round(n * (1 + part))) : n }
 // What a caravan asks, after the House and the Landsraad (housePrice, dune_houses.js)
-function commonPrice(p, spice) {
-  const asked = Math.round(commonSkill(p, 'price2') ? spice * 0.9 : spice)
-  return commonSkill(p, 'price') && asked >= 4 ? asked - 1 : asked
+function commonPrice(p, price) {
+  const asked = commonSkill(p, 'price2') ? price * 0.9 : price
+  return Math.round(commonSkill(p, 'price') && asked >= 10 ? asked - 2.5 : asked)
 }
 function commonTree() {
   const c = CommonAPI.getCategory(CommonRL.parse('dune:common'))
