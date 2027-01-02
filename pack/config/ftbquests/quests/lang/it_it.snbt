@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "L'interesse della Sorellanza"
 	quest.2837C0A74761E1D4.quest_desc: ["Tornate a casa e riempite le stive. Arrakis è l'unico mondo che conta per l'Imperium."]
 	quest.2837C0A74761E1D4.title: "Ritorno a Dune"
-	quest.2947441EF989F3A0.quest_desc: ["Parla con il Bashar Sardaukar, dietro il banco della Gilda nello spazioporto di Kaitain."]
+	quest.2947441EF989F3A0.quest_desc: ["Parla con il Bashar Sardaukar, dietro il banco della Gilda nello spazioporto di Kaitain. Prima di una colonia, la città deve fidarsi di te: aiuta la sua gente."]
 	quest.2947441EF989F3A0.title: "La volontà dell'Imperatore"
 	quest.296C38709A740A2A.quest_desc: ["In moto nello stesso momento nella tua colonia, con te vicino: Carrucola per fluidi × 1; Pompa meccanica × 4."]
 	quest.296C38709A740A2A.title: "Le vasche si riempiono"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "Il sogno di Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Chiudi un involucro sopra il bruciatore e collegagli la leva del gas. Le eliche intelligenti spingono solo verso l'alto: per avanzare servono eliche di andesite mosse da un motore.", "Incolla tutto con la supercolla: ciò che non è incollato resta a terra. Sali sul ponte, poi tira la leva dell'assemblatore.", "Aumenta il gas con dolcezza e attento alle mesa. Per atterrare, abbassalo a gradi: toglierlo di colpo fa cadere la nave."]
 	quest.5A3C71E94D0B8F26.title: "Primo volo"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Parla con la Reverenda Madre, dietro il banco della Gilda nello spazioporto di Wallach IX."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Parla con la Reverenda Madre, dietro il banco della Gilda nello spazioporto di Wallach IX. Prima di una colonia, la città deve fidarsi di te: aiuta la sua gente."]
 	quest.5A3F4508B22A5FD9.title: "La parola della Sorellanza"
 	quest.5A4591F8A987D04A.quest_desc: ["Gli Harkonnen cacciano i Fremen come selvaggina. Trovate il loro accampamento e colpite i soldati di notte."]
 	quest.5A4591F8A987D04A.title: "Razzia contro gli Harkonnen"
@@ -457,7 +457,7 @@
 	quest.6CDE29D3B9723201.title: "Acqua nascosta"
 	quest.6D511415EE25B728.quest_desc: ["Accordatevi coi Fremen: anelli d'acqua in pegno di fiducia, e vi lasciano attraversare le sabbie. Scegliete questa strada o l'altra."]
 	quest.6D511415EE25B728.title: "Il patto del sietch"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Posa il municipio con lo strumento di costruzione, nello stile della tua Casata, poi usa il blocco per fondare la colonia. I primi quattro coloni arrivano da soli. Il terreno intorno ora è tuo. Casa Atreides: prima serve il titolo; parla con l'ufficiale del duca su Caladan."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Posa il municipio con lo strumento di costruzione, nello stile della tua Casata, poi usa il blocco per fondare la colonia. I primi quattro coloni arrivano da soli. Il terreno intorno ora è tuo. Se la tua Casata chiede prima un titolo, il tuo consigliere dice dove guadagnarlo."]
 	quest.6F46A2B2E7F60FA1.title: "Fondare la colonia"
 	quest.6F75A7446E12D4BD.quest_desc: ["Il pianeta prigione dell'Imperatore, dove si forgiano i Sardaukar. Il terminale della Gilda indica il luogo più vicino: una piazza d'armi o una prigione. Andateci armati, nessuno vi darà il benvenuto."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -531,7 +531,7 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Sblocca il bruciatore regolabile e il verricello (deployer su un bruciatore di blaze o su una puleggia a corda)."]
 	quest.7EEEF101901E719A.title: "Schema: carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Parla con l'ufficiale Harkonnen, dietro il banco della Gilda nello spazioporto di Giedi Primo."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Parla con l'ufficiale Harkonnen, dietro il banco della Gilda nello spazioporto di Giedi Primo. Prima di una colonia, la città deve fidarsi di te: aiuta la sua gente."]
 	quest.7F0349AA996F6BAF.title: "Ordini da Giedi Primo"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Trova Carthag: l'agente della Gilda su Arrakis ne fornisce le coordinate. Esegui quattro ordini per l'ufficiale della cittadella, al massimo uno al giorno. Il quarto vale un fucile Harkonnen."]
 	quest.7F24C1E83A6D0B95.title: "Ordini da Carthag"
