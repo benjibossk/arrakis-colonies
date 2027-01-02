@@ -24,12 +24,16 @@ const errCode = (p, n) => String(p.uuid).substring(0, 8) + '_' + n
 function errAround(level, x, y, z, r) {
   return level.getEntitiesWithin(AABB.of(x - r, y - 24, z - r, x + r, y + 24, z + r))
 }
+const ERR_POSTED = ['worker', 'court', 'sister', 'port', 'fremen']
 // who asks, from what the inhabitant is; null: not one of those who ask
 function errKind(en) {
   if (!en.isAlive() || en.tags.contains('dune_err') || en.tags.contains('arb_npc') || en.tags.contains('dune_csl') || en.tags.contains('dune_tlr')) return null
   const type = String(en.type)
   if (type == 'easy_npc:humanoid') return en.tags.contains('dune_npc_water_seller') ? 'city' : en.tags.contains('dune_npc_smuggler_contact') ? 'port' : null
   if (type != 'minecraft:villager' || en.tags.contains('dune_seat_guard')) return null
+  // those who stand near the keeper of the right to found (dune_found_houses.js)
+  const posted = ERR_POSTED.filter(k => en.tags.contains('dune_ask_' + k))[0]
+  if (posted) return posted
   if (en.tags.contains('fremen')) return 'fremen'
   if (en.tags.contains('caladan')) return 'fisher'
   if (!en.tags.contains('dune_seat_folk')) return null
@@ -75,7 +79,7 @@ function errOfferOf(s, p, st, en, folk) {
   if (!kind) return null
   const other = folk.filter(o => String(o.uuid) != String(en.uuid))[0]
   const ctx = errCtx(s, p, !!other)
-  ctx.must = kind == 'fisher' && typeof fndWants == 'function' && fndWants(s, p)   // dune_found.js
+  ctx.must = typeof fndWants == 'function' && fndWants(s, p, kind)   // dune_found.js
   return errOffer(errRoll(st, errDayOf(s.overworld().time)), String(en.uuid), kind, ctx)
 }
 const errButton = (key, color, cmd) => ({ translate: 'dune.dmd.btn.' + key, color: color, clickEvent: { action: 'run_command', value: cmd } })
@@ -107,7 +111,7 @@ function errSpot(level, from, min, max) {
   return null
 }
 const ERR_LOOKS = { fremen: 'fremen/citizen', village: 'fremen/citizen', fisher: 'atreides/fisherman',
-  worker: 'harkonnen/mechanist', city: 'fremen/citizen', port: 'contrebande/citizen' }
+  worker: 'harkonnen/mechanist', city: 'fremen/citizen', port: 'contrebande/citizen', court: 'corrino/citizen', sister: 'benegesserit/citizen' }
 // the one who is looked for or walked home: dressed like the people of the place
 function errPerson(s, dim, at, req, kind, code) {
   s.runCommandSilent(`execute in ${dim} run summon minecraft:villager ${at.x + 0.5} ${at.y} ${at.z + 0.5} ` +

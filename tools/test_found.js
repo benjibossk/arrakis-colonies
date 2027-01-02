@@ -1,5 +1,6 @@
 // The right to found a colony, House Atreides (dune_found.js, docs/FOUNDING_RIGHT.md): the whole chain played
 // against a small stand-in for the game, alone and with four friends, and what it must never do.
+// The five other Houses: tools/test_found_houses.js
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
 const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_found.js'), 'utf8')
 const HALL = 'minecolonies:blockhuttownhall', TOOL = 'structurize:sceptergold'
@@ -38,6 +39,7 @@ function world(names, owned) {
     Java: { loadClass: () => ({ getInstance: () => ({ getAllColonies: () => w.colonies.slice(), deleteColonyByDimension: (id) => { w.deleted.push(id); w.hall = null; w.colonies = w.colonies.filter(c => c.getID() !== id) } }) }) },
     dvStored: () => w.port, dvStaffAwake: () => true, dvStaffGone: (sv, key, port, dim, names) => names.filter(n => !w.ran.some(c => c.indexOf('summon') >= 0 && c.indexOf('"dune_npc_' + n + '"') >= 0)),
     CAMP_PECHEUR: 'summon minecraft:villager ~ ~ ~ {Tags:["caladan"],Offers:{Recipes:[{maxUses:16}]}}',
+    getFaction: p => p.sworn || '',
     TR: key => ({ key, color: () => ({ key }) }),
     joueurs: () => w.players.slice(), playerNamed: (s, n) => w.players.find(p => p.username === n),
     dvGive: (s, p, what, n) => { p.inv[what] = (p.inv[what] || 0) + n }, dvCount: (p, id) => p.inv[id] || 0,
