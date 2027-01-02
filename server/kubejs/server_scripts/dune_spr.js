@@ -173,7 +173,7 @@ function sprFinish(s, run, site) {
   if (site.s === 'live') { site.s = 'spr_end'; sprKeepSite(s, site) }
   Object.keys(shares).forEach(id => {
     if (shares[id] <= 0) return
-    fieldGive(s, id, DV_MONEY.spice, shares[id], 'spr')
+    fieldGive(s, id, 'dunemm:spice', shares[id], 'spr')
     let p = frontOnline(s, id)
     if (p) p.tell(TR('spr.paid', String(shares[id])).color('gold'))
   })

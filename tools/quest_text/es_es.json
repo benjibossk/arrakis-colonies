@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtros de destiltraje",
-  "Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de especia."
+  "Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de solari."
  ],
  "c01/desertplants": [
   "Sujetar la arena",
@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Fundar la colonia",
-  "Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo. Casa Atreides: primero el título; ve al oficial del duque en Caladan."
+  "Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo. Si tu Casa exige antes un título, tu consejero dice dónde ganarlo."
  ],
  "c025/builder": [
   "El primer constructor",
@@ -229,7 +229,7 @@
  "c045": "El tributo del Emperador",
  "c045/decree": [
   "El decreto imperial",
-  "El Emperador exige la especia de Arrakis. Cada entrega de tributo reinicia el impuesto imperial a cero: si tardáis demasiado, los Sardaukar desembarcan. Vuestra Casa decide el precio: el Gremio devuelve lo que sobra o reclama el resto. Entregadlo al Gremio Espacial: a cambio, os vende sus esquemas. Sin esquema, no hay tecnología avanzada. La especia entregada se consume."
+  "El Emperador exige la especia de Arrakis. Cada entrega de tributo reinicia el impuesto imperial a cero: si tardáis demasiado, los Sardaukar desembarcan. Vuestra Casa decide el precio: el Gremio devuelve lo que sobra o reclama el resto. Entregadlo al Gremio Espacial: a cambio del tributo, os entrega sus esquemas. Sin esquema, no hay tecnología avanzada. La especia entregada se consume."
  ],
  "c045/s_orni": [
   "Esquema: ornitóptero",
@@ -473,7 +473,7 @@
  ],
  "cf_smugglers/guild": [
   "El soborno a la Cofradía",
-  "Pactad con la Cofradía: pagad en especia y ningún satélite os verá. Elegid este camino o el otro."
+  "Pactad con la Cofradía: entregad la especia que codicia y ningún satélite os verá. Elegid este camino o el otro."
  ],
  "cf_smugglers/hoard": [
   "El botín escondido",
@@ -656,7 +656,7 @@
  ],
  "c00h/harkonnen_meet": [
   "Órdenes de Giedi Prime",
-  "Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime."
+  "Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."
  ],
  "c00h/harkonnen_ship": [
   "La nave a Arrakis",
@@ -664,7 +664,7 @@
  ],
  "c00h/corrino_meet": [
   "La voluntad del Emperador",
-  "Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain."
+  "Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."
  ],
  "c00h/corrino_ship": [
   "La nave a Arrakis",
@@ -672,7 +672,7 @@
  ],
  "c00h/bene_gesserit_meet": [
   "La palabra de la Hermandad",
-  "Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Wallach IX."
+  "Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Wallach IX. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."
  ],
  "c00h/bene_gesserit_ship": [
   "La nave a Arrakis",
@@ -888,7 +888,7 @@
  "cf_corrino/last": [
   "El precio del silencio",
   [
-   "Último acto. Las Grandes Casas sospechan que los Sardaukar destruyeron a los Atreides. Cuando la Casa Corrino alcance 60 puntos de influencia en la guerra, el conde Fenring comprará sus votos en el Landsraad, una Casa tras otra. Llévale especia o solari: cinco votos, cada uno más caro que el anterior, y toda la Casa puede pagar.",
+   "Último acto. Las Grandes Casas sospechan que los Sardaukar destruyeron a los Atreides. Cuando la Casa Corrino alcance 60 puntos de influencia en la guerra, el conde Fenring comprará sus votos en el Landsraad, una Casa tras otra. Llévale solari: cinco votos, cada uno más caro que el anterior, y toda la Casa puede pagar.",
    "El último acto se abre cuando la ciudad, la fuerza y las máquinas del acto III están listas."
   ]
  ],

@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "One Night in the Bunker"
 	quest.09541184933BFCC5.quest_desc: ["Craft a builder's hut and place it near the town hall. Open the block and order its construction: the builder raises their own hut first. Bring what they ask for."]
 	quest.09541184933BFCC5.title: "The First Builder"
-	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay.", "The last act opens once the town, the force and the machines of act III are ready."]
+	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him solari: five votes, each dearer than the last, and the whole House can pay.", "The last act opens once the town, the force and the machines of act III are ready."]
 	quest.0A33B79BB36F2325.title: "The Price of Silence"
 	quest.0A71892E3C4E6F25.quest_desc: ["Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport. Before a colony, the town must trust you: help its people."]
 	quest.0A71892E3C4E6F25.title: "Orders from Caladan"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Plasteel Armor"
 	quest.0C4BD52FE631BF91.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
 	quest.0C4BD52FE631BF91.title: "The Sisterhood's Trust"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Deal with the Guild: pay in spice and no satellite will ever see you. Choose this road, or the other."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Deal with the Guild: deliver the spice it covets, and no satellite will ever see you. Choose this road, or the other."]
 	quest.0C5ED7D4DEDEDB8E.title: "The Guild Bribe"
 	quest.0D2DD25D966F7080.quest_desc: ["Deliver a treasury of spice. Whoever holds the spice can make even an Emperor listen."]
 	quest.0D2DD25D966F7080.title: "The Golden Lion Throne"
@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "The Sisterhood's Interest"
 	quest.2837C0A74761E1D4.quest_desc: ["Come home and fill the holds. Arrakis is the only world that matters to the Imperium."]
 	quest.2837C0A74761E1D4.title: "Return to Dune"
-	quest.2947441EF989F3A0.quest_desc: ["Speak to the Sardaukar Bashar, behind the Guild counter of the Kaitain spaceport."]
+	quest.2947441EF989F3A0.quest_desc: ["Speak to the Sardaukar Bashar, behind the Guild counter of the Kaitain spaceport. Before a colony, the town must trust you: help its people."]
 	quest.2947441EF989F3A0.title: "The Will of the Emperor"
 	quest.296C38709A740A2A.quest_desc: ["Turning at the same time in your colony, with you nearby: Hose Pulley × 1; Mechanical Pump × 4."]
 	quest.296C38709A740A2A.title: "The Basins Fill"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "The First Job"
 	quest.47F96D67C5410738.quest_desc: ["In one colony, and by the whole team: Guards: 5; Barracks (level 1); Squads raised at the barracks: 1."]
 	quest.47F96D67C5410738.title: "A Troop of Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice."]
+	quest.480D0AA4B438102E.quest_desc: ["Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for solari."]
 	quest.480D0AA4B438102E.title: "Stillsuit Filters"
 	quest.4AA5E6285201C4B0.quest_desc: ["Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield.", "The last act opens once the town, the force and the machines of act III are ready."]
 	quest.4AA5E6285201C4B0.title: "The Arena of Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Survivors"
 	quest.4BE9131DD01C3873.quest_desc: ["Body control before blade skill. Then carry the blade anyway."]
 	quest.4BE9131DD01C3873.title: "The Weirding Way"
-	quest.4BEA34C5B4157D43.quest_desc: ["The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: wait too long and the Sardaukar land. Your House decides the price: the Guild gives back what it does not owe, or asks for the rest. Deliver it to the Spacing Guild: in exchange, it sells its schematics. No schematic, no advanced technology. Delivered spice is consumed."]
+	quest.4BEA34C5B4157D43.quest_desc: ["The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: wait too long and the Sardaukar land. Your House decides the price: the Guild gives back what it does not owe, or asks for the rest. Deliver it to the Spacing Guild: in return for the tribute, it hands over its schematics. No schematic, no advanced technology. Delivered spice is consumed."]
 	quest.4BEA34C5B4157D43.title: "The Imperial Decree"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["When the worm arrives, the carryall lifts the harvester. It takes two players: one harvesting, one in the sky."]
 	quest.4C0B0D9C67D8E9F0.title: "The Carryall"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "Kynes' Dream"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Close an envelope above the burner and wire the throttle lever to it. Smart propellers only push upwards: to move forward, use andesite propellers turned by an engine.", "Glue everything with super glue: whatever is not glued stays on the ground. Stand on the deck, then pull the assembler lever.", "Raise the throttle gently and watch out for the mesas. To land, lower it step by step: cutting it at once drops the ship."]
 	quest.5A3C71E94D0B8F26.title: "First Flight"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport. Before a colony, the town must trust you: help its people."]
 	quest.5A3F4508B22A5FD9.title: "The Word of the Sisterhood"
 	quest.5A4591F8A987D04A.quest_desc: ["The Harkonnen hunt the Fremen like game. Find their war camp and strike its troopers at night."]
 	quest.5A4591F8A987D04A.title: "Raid on the Harkonnen"
@@ -457,7 +457,7 @@
 	quest.6CDE29D3B9723201.title: "Hidden Water"
 	quest.6D511415EE25B728.quest_desc: ["Deal with the Fremen: water rings as a token of trust, and they let you cross their sands. Choose this road, or the other."]
 	quest.6D511415EE25B728.title: "The Sietch Deal"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you. House Atreides: the title comes first, see the Duke's officer on Caladan."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you. If your House asks for a title first, your counsellor says where to earn it."]
 	quest.6F46A2B2E7F60FA1.title: "Found the Colony"
 	quest.6F75A7446E12D4BD.quest_desc: ["The Emperor's prison planet, where the Sardaukar are made. The Guild terminal there points to the nearest place: a parade ground or a prison. Go in armed, nobody will welcome you."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -531,7 +531,7 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Unlocks the adjustable burner and the winch (deployer on a blaze burner or a rope pulley)."]
 	quest.7EEEF101901E719A.title: "Schematic: Carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Speak to the Harkonnen Officer, behind the Guild counter of the Giedi Prime spaceport."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Speak to the Harkonnen Officer, behind the Guild counter of the Giedi Prime spaceport. Before a colony, the town must trust you: help its people."]
 	quest.7F0349AA996F6BAF.title: "Orders from Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Find Carthag: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the citadel, one per day at most. The fourth earns a Harkonnen rifle."]
 	quest.7F24C1E83A6D0B95.title: "Orders from Carthag"

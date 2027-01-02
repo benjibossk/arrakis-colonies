@@ -4,7 +4,7 @@
 const WKD = {
   // one cycle = one water return of dune_survival.js (20 s): filters last 20 minutes worn, 30 when a friend fits them
   filter: 60, friendFilter: 90,
-  fitRep: 10, fitSpice: 6,
+  fitRep: 10, fitPrice: 15,
   cell: 320, edge: 40, refill: 10, reach: 4,
   hear: 12, duet: 8, song: 300, duetSong: 600
 }

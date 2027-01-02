@@ -10,7 +10,7 @@ spaceports are scenery: static blocks, not flyable.
 
 - Every planet has one spaceport, next to the arrival point (on Arrakis, about 80 blocks east of the
   crash site). Right-click the lodestone terminal of the Guild booth.
-- Pay in Solari or spice. Arrakis 30 / 12, Caladan 40 / 16, Giedi Prime 40 / 16, Kaitain 80 / 32.
+- Pay in solari, never in spice ([SPICE_PAYMENTS.md](SPICE_PAYMENTS.md)). Arrakis 30, Caladan 40, Giedi Prime 40, Kaitain 80.
 - Ten seconds of boarding; players within 16 blocks of the terminal can join and pay their own fare.
   Combat, riding, leaving the booth or missing funds cancels the passage. Nothing is charged before
   departure.

@@ -75,7 +75,7 @@ function hlmTalk(p, who) {
   const d = hlmOf(stack), s = p.server
   if (d.b != String(p.username) && (hlmNamed(d) || d.ids.length)) { hlmBearer(d, String(p.username)); hlmWrite(stack, d) }
   if (!hlmNamed(d)) {
-    let fee = HLM.fee[kind], price = TR('hlm.cost.' + (kind == 'krys' ? 'spice' : 'solari'), String(fee[1]))
+    let fee = HLM.fee[kind], price = TR('hlm.cost.solari', String(fee[1]))
     sietchSays(p, who, TR('hlm.' + kind + '.name', price))
     let day = Math.floor(Number(s.overworld().dayTime()) / 24000)
     hlmOffer(day).forEach(n => dvTellraw(s, p, [dvButton('hlm.button.name', 'gold', '/dune_heirloom name ' + n, TO('hlm.name.' + n))]))

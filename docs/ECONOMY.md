@@ -102,7 +102,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | gold, eras | dune_eras.js | 1 |  |  |
 | greatbattle | dune_greatbattle.js | 1 | 1 | 2 |
 | handarms | dune_handarms.js |  | 1 |  |
-| heighliner | dune_heighliner.js |  | 1 | 1 |
+| heighliner | dune_heighliner.js |  |  | 1 |
 | heighliner, red | dune_heighliner.js |  | 1 |  |
 | hlm | dune_hlm.js |  | 2 |  |
 | homeworld | dune_homeworld.js | 1 | 1 |  |
@@ -125,7 +125,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | lct | dune_lct.js | 2 |  |  |
 | leaders | dune_leaders.js |  | 3 | 2 |
 | lift | dune_lift.js | 1 |  | 1 |
-| line | dune_line.js | 2 | 2 |  |
+| line | dune_line.js | 1 | 1 |  |
 | livery | dune_livery.js |  |  | 1 |
 | lostsietch | dune_lostsietch.js | 1 |  |  |
 | lwk | dune_lwk.js |  | 1 | 1 |
@@ -154,16 +154,17 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | siege | dune_siege.js | 1 | 2 |  |
 | siege_hold | dune_siege_hold.js |  | 2 |  |
 | siege_stake | dune_siege_stake.js | 2 |  |  |
+| sietch | dune_sietch.js |  | 2 |  |
 | sietchfarm | dune_sietchfarm.js | 1 |  |  |
 | smugbase | dune_smugbase.js | 2 | 2 |  |
 | smugglers | dune_smugglers.js |  | 6 | 1 |
 | smugglers.deposit | dune_smugglers.js |  | 1 |  |
 | sortie | dune_sortie.js | 1 |  |  |
-| spr | dune_spr.js | 1 | 2 |  |
+| spr | dune_spr.js |  | 2 |  |
 | standard | dune_standard.js | 1 |  |  |
 | surplus | dune_surplus.js |  | 1 | 1 |
 | tender | dune_tender.js | 1 | 1 |  |
-| tleilax | dune_tleilax.js |  | 3 | 1 |
+| tleilax | dune_tleilax.js |  | 2 | 1 |
 | trade | dune_trade.js | 1 | 2 |  |
 | trail | dune_trail.js | 1 |  |  |
 | trials | dune_trials.js | 1 |  |  |
@@ -175,7 +176,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | voyages | dune_voyages.js |  | 1 |  |
 | wages | dune_wages.js |  | 1 |  |
 | war | dune_war.js |  | 1 | 4 |
-| wikidesert | dune_wikidesert.js |  |  | 2 |
+| wikidesert | dune_wikidesert.js |  | 1 | 2 |
 | wikipeople_kulon | dune_wikipeople_kulon.js |  | 1 |  |
 | wikipeople_seeker | dune_wikipeople_seeker.js |  |  | 1 |
 | wikipeople_suk | dune_wikipeople_suk.js |  | 2 |  |
@@ -190,15 +191,19 @@ A name in the cells is a price computed in the script.
 |---|---|---|
 | server_scripts/dune_camps.js |  | price list in the script |
 | server_scripts/dune_domes.js |  | price list in the script |
-| server_scripts/dune_factions.js | price.sell | price.buy, 16, ERA_OUTFIT_PRICE[s], 60, 64 + 56, 64, x[1] |
+| server_scripts/dune_factions.js | price.sell | Math.min(n, 64), price.buy, 16, ERA_OUTFIT_PRICE[s], 60, 64 + 56, 64, x[1], 64 caravan offers from 5 to 120 |
+| server_scripts/dune_floaters.js |  | 64 + 16, 64 + 64 |
 | server_scripts/dune_found.js |  | price list in the script |
+| server_scripts/dune_found_houses.js |  | price list in the script |
 | server_scripts/dune_groundcars.js |  | 64 |
-| server_scripts/dune_scarab.js |  | 96 + 64 |
+| server_scripts/dune_scarab.js |  | 64 + 64 |
 | server_scripts/dune_sled.js |  | 64 + 32 |
 | server_scripts/dune_villages_town.js |  | price list in the script |
 | server_scripts/dune_water_poison.js | WP.sale[f] |  |
+| server_scripts/dune_wikidesert.js |  | 7 caravan offers from 8 to 60 |
+| server_scripts/dune_wikismall.js |  | 1 caravan offers from 50 to 50 |
 | data/dune_peuples/easy_npc/preset/humanoid/choam_factor.npc.snbt | 8, 2, 3 | 12, 10, 6, 20, 8, 48 |
-| data/dune_peuples/easy_npc/preset/humanoid/water_seller.npc.snbt |  | 7 |
+| data/dune_peuples/easy_npc/preset/humanoid/water_seller.npc.snbt |  | 8, 20, 7, 10 |
 
 ## Quests
 

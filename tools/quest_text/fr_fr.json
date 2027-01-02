@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtres de distille",
-  "Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre de l'épice."
+  "Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre des solaris."
  ],
  "c01/desertplants": [
   "Fixer le sable",
@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Fonder la colonie",
-  "Placez l'hôtel de ville avec l'outil de construction, dans le style de votre Maison, puis utilisez le bloc pour fonder la colonie. Les quatre premiers colons arrivent seuls. Le terrain alentour est désormais à vous. Maison Atréides : il faut d'abord le titre, voyez l'officier du duc sur Caladan."
+  "Placez l'hôtel de ville avec l'outil de construction, dans le style de votre Maison, puis utilisez le bloc pour fonder la colonie. Les quatre premiers colons arrivent seuls. Le terrain alentour est désormais à vous. Si votre Maison exige d'abord un titre, votre conseiller dit où le gagner."
  ],
  "c025/builder": [
   "Le premier bâtisseur",
@@ -229,7 +229,7 @@
  "c045": "Le tribut de l'Empereur",
  "c045/decree": [
   "Le décret impérial",
-  "L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : attendez trop et les Sardaukar débarquent. Votre Maison décide du prix : la Guilde rend le trop-perçu ou réclame le reste. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Pas de schéma, pas de technologie avancée. L'épice livrée est consommée."
+  "L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : attendez trop et les Sardaukar débarquent. Votre Maison décide du prix : la Guilde rend le trop-perçu ou réclame le reste. Livrez-la à la Guilde spatiale : contre le tribut, elle remet ses schémas. Pas de schéma, pas de technologie avancée. L'épice livrée est consommée."
  ],
  "c045/s_orni": [
   "Schéma : Ornithoptère",
@@ -473,7 +473,7 @@
  ],
  "cf_smugglers/guild": [
   "Le pot-de-vin à la Guilde",
-  "Traitez avec la Guilde : payez en épice et aucun satellite ne vous verra. Choisissez cette route, ou l'autre."
+  "Traitez avec la Guilde : livrez l'épice qu'elle convoite, et aucun satellite ne vous verra. Choisissez cette route, ou l'autre."
  ],
  "cf_smugglers/hoard": [
   "Le magot caché",
@@ -656,7 +656,7 @@
  ],
  "c00h/harkonnen_meet": [
   "Les ordres de Giedi Prime",
-  "Parlez à l'officier Harkonnen, derrière le comptoir de la Guilde au port spatial de Giedi Prime."
+  "Parlez à l'officier Harkonnen, derrière le comptoir de la Guilde au port spatial de Giedi Prime. Avant toute colonie, la ville doit vous faire confiance : aidez ses habitants."
  ],
  "c00h/harkonnen_ship": [
   "Le vaisseau pour Arrakis",
@@ -664,7 +664,7 @@
  ],
  "c00h/corrino_meet": [
   "La volonté de l'Empereur",
-  "Parlez au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain."
+  "Parlez au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain. Avant toute colonie, la ville doit vous faire confiance : aidez ses habitants."
  ],
  "c00h/corrino_ship": [
   "Le vaisseau pour Arrakis",
@@ -672,7 +672,7 @@
  ],
  "c00h/bene_gesserit_meet": [
   "La parole de l'Ordre",
-  "Parlez à la Révérende Mère, derrière le comptoir de la Guilde au port spatial de Wallach IX."
+  "Parlez à la Révérende Mère, derrière le comptoir de la Guilde au port spatial de Wallach IX. Avant toute colonie, la ville doit vous faire confiance : aidez ses habitants."
  ],
  "c00h/bene_gesserit_ship": [
   "Le vaisseau pour Arrakis",
@@ -888,7 +888,7 @@
  "cf_corrino/last": [
   "Le prix du silence",
   [
-   "Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.",
+   "Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui des solaris : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.",
    "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."
   ]
  ],

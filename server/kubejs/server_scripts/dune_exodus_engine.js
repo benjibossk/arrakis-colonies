@@ -41,7 +41,7 @@ const EXODUS_WORKS = {
     charter: [
       { id: 'ports', kind: 'ports', worlds: ['caladan', 'giedi', 'kaitain', 'salusa', 'wallach'], n: 3, price: 30 },
       { id: 'trust', kind: 'deed', deeds: ['tender', 'enfeil_won', 'battle_enfeil'], n: 1 },
-      { id: 'contract', kind: 'bring', items: [['dune:solari', 120], ['dunemm:spice', 32], ['minecraft:paper', 24]] }
+      { id: 'contract', kind: 'bring', items: [['dune:solari', 200], ['minecraft:paper', 24]] }
     ],
     stores: [
       { id: 'signs', kind: 'search', places: { ruins: 'fremen_ruins', village: 'fremen_village', station: 'ecological_station', sietch: 'sietch', wreck: 'harvester_wreck', temple: 'alia_temple' }, n: 4 },
@@ -67,7 +67,21 @@ const EXODUS_SHIP = ['hull', 'camp', 'charter', 'escort']
 const EXODUS_CARGO = { families: 4, library: 2, tanks: 3, veterans: 3, trout: 3 }
 
 function exodusState(raw) {
-  return Object.assign({ ways: {}, works: {}, load: [], saved: null, spare: {} }, raw ? JSON.parse(raw) : {})
+  const x = Object.assign({ ways: {}, works: {}, load: [], saved: null, spare: {} }, raw ? JSON.parse(raw) : {})
+  exodusCoin(x.spare)
+  Object.keys(x.works).forEach(k => {
+    const kept = x.works[k].kept || {}
+    exodusCoin(x.works[k].got)
+    Object.keys(kept).forEach(plan => exodusCoin(kept[plan]))
+  })
+  return x
+}
+// The contract asked 32 spice before 2027-01-02: what was handed in then counts as solari, at the base rate
+function exodusCoin(bag) {
+  const n = bag && bag['dunemm:spice']
+  if (!n) return
+  bag['dune:solari'] = (bag['dune:solari'] || 0) + Math.round(n * 2.5)
+  delete bag['dunemm:spice']
 }
 const exodusIn = era => era == EXODUS_ERA
 const exodusPlans = work => Object.keys(EXODUS_WORKS[work])

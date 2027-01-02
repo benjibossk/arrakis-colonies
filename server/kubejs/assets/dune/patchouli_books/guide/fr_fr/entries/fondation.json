@@ -1,0 +1,24 @@
+{
+ "name": "Le droit de fonder",
+ "icon": "minecolonies:blockhuttownhall",
+ "category": "dune:depart",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Aucune Maison ne confie une ville à un inconnu. Avant votre première colonie :$(br2)$(li)$(l)4$() petites demandes de ses habitants.$(li)Une mission.$(li)Le titre, $(l)60$() solaris. L'hôtel de ville et l'outil de construction viennent avec.$(br2)Votre conseiller dit toujours où aller : accroupi, clic droit avec ce guide."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)L'officier du duc, sur Caladan$(): tenir le château, prendre une cache.$(br2)$(l)L'officier harkonnen, au port de Giedi Prime$(): trois équipes ont cessé le travail : nourrir ou briser.$(br2)$(l)Le Bashar, au port de Kaitain$(): cinq bannières contre la montre, puis un duel."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)La Révérende Mère, au port de Wallach IX$(): quatre sœurs parlent, une ment.$(br2)$(l)Le maître de l'eau, au camp fremen$(): puiser l'eau sans bruit, la rapporter avant que le soleil la boive.$(br2)$(l)Le chef contrebandier, au port d'Arrakis$(): des caisses à prendre dans le dos des gardes."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Tout est partagé dans l'équipe : chacun fait une part, plusieurs peuvent payer le titre, et il libère tout le monde.$(br2)Les ennemis augmentent avec le nombre d'amis ; seul, cela reste possible.$(br2)Vous aviez déjà juré dans un ancien monde ? Rien ne vous est demandé."
+  }
+ ]
+}

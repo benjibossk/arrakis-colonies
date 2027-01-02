@@ -87,17 +87,16 @@ ServerEvents.tick(e => {
   })
 })
 
-// Price in spice asked by a caravan of faction f. Money exchange is never discounted: it could be turned into profit.
+// Price in solari asked by a caravan of faction f, two stacks at most. The exchange of spice does not pass here.
 const HOUSE_METALS = ['create:zinc_ingot', 'minecraft:copper_ingot', 'minecraft:iron_ingot', 'minecraft:iron_nugget', 'dunemm:plasteel_ingot', 'create:brass_ingot', 'dune:plasteel_sheet']
-function housePrice(p, f, item, spice) {
+function housePrice(p, f, item, price) {
   const mine = getFaction(p)
   let k = 1
-  if (item == 'dune:solari') k = 1
-  else if (mine == 'smugglers' || (mine == 'bene_gesserit' && getRep(p, f) >= 10)) k = 0.75
+  if (mine == 'smugglers' || (mine == 'bene_gesserit' && getRep(p, f) >= 10)) k = 0.75
   else if (mine == 'fremen' && HOUSE_METALS.indexOf(item) >= 0) k = 1.25
-  if (item != 'dune:solari' && houseSkill(p, 'price')) k *= 0.9
-  if (item != 'dune:solari' && (choamEmbargoed(p.server, mine) || leadPriced(p.server, mine))) k *= CHOAM.dearer   // Landsraad embargo (dune_choam.js) or a leader's (dune_leaders.js), never both
-  if (item != 'dune:solari' && typeof eraLegacy == 'function' && eraLegacy(p.server, 'caravan')) k *= 0.9 // dune_eras.js
-  if (item != 'dune:solari' && typeof commonPrice == 'function') return Math.max(1, commonPrice(p, spice * k)) // dune_common_skills.js
-  return Math.max(1, Math.round(spice * k))
+  if (houseSkill(p, 'price')) k *= 0.9
+  if ((choamEmbargoed(p.server, mine) || leadPriced(p.server, mine))) k *= CHOAM.dearer   // Landsraad embargo (dune_choam.js) or a leader's (dune_leaders.js), never both
+  if (typeof eraLegacy == 'function' && eraLegacy(p.server, 'caravan')) k *= 0.9 // dune_eras.js
+  const asked = typeof commonPrice == 'function' ? commonPrice(p, price * k) : Math.round(price * k) // dune_common_skills.js
+  return Math.min(128, Math.max(1, asked))
 }

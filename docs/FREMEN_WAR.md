@@ -58,7 +58,7 @@ Coded in `server/kubejs/server_scripts/dune_sietch.js` (`dressTalk`, `dressBuy`)
 
 1. **Who:** players sworn to the Fremen (`getFaction(p) == 'fremen'`) who served in the war. `warHonour` in `dune_war.js` already checks both, once per triumph and also after an absence.
 2. **When:** after the Fremen win the war (`dune_war_won_fremen`).
-3. **How:** the naib of a sietch gives the set once per player (`war_dress`). He sells back a lost piece for 4 plasteel sheets and 16 spice. It is not crafted.
+3. **How:** the naib of a sietch gives the set once per player (`war_dress`). He sells back a lost piece for 4 plasteel sheets and 40 solari. It is not crafted.
 4. **No other source:** no recipe, loot or trade. The set stays a proof of service.
 5. **After leaving the Fremen:** the player keeps the set, but the naib no longer replaces it. Blocking the wearing itself would need a check every tick for little gain.
 

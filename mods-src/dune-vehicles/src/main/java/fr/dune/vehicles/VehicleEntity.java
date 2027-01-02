@@ -47,8 +47,10 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * One entity class for all the vehicles. Movement follows the vanilla boat model: the client of the
@@ -118,6 +120,14 @@ public class VehicleEntity extends Entity {
     public float steerO;
     public float flapPhase;
     public float flapPhaseO;
+    /** Spotter: 1 on its legs, 0 folded. */
+    public float stance = 1;
+    public float stanceO = 1;
+    private int still;
+    /** Spotter: angle of the turbine, and how fast it turns. */
+    public float spin;
+    public float spinO;
+    private float spinRate;
 
     public VehicleEntity(EntityType<? extends VehicleEntity> type, Level level, VehicleKind kind) {
         super(type, level);
@@ -380,7 +390,8 @@ public class VehicleEntity extends Entity {
 
     @Override
     public AABB getBoundingBoxForCulling() {
-        return getBoundingBox().inflate(3.0);
+        // From the middle of a turned craft to the tip of its tail, whatever way it points.
+        return getBoundingBox().inflate(kind.hull() == null ? 3.0 : kind.hull().reach());
     }
 
     @Override
@@ -757,7 +768,7 @@ public class VehicleEntity extends Entity {
             if (!kind.flies() && speed < -0.01F) {
                 turn = -turn;
             }
-            setYRot(getYRot() + turn * kind.turnRate);
+            turnBy(turn * kind.turnRate);
         }
 
         float max = topSpeed(airborne);
@@ -775,9 +786,11 @@ public class VehicleEntity extends Entity {
         } else if (powered && inputBack) {
             target = -Math.min(max, kind.slowSpeed) * 0.5F;
         }
-        if (kind == VehicleKind.SUSPENSOR_SCARAB) {
-            // It hangs over sand, rock and fords, never over deep water.
-            if (target != 0 && deepWaterAhead(Math.signum(target))) {
+        if (kind.glides()) {
+            // It hangs over sand, rock and fords, never over deep water. A craft that is in it already may leave:
+            // the van took the place of cars that were sometimes parked in a lake.
+            boolean here = kind != VehicleKind.SUSPENSOR_SCARAB && deepWaterAt(position());
+            if (target != 0 && DriftRules.stopsAt(deepWaterAhead(Math.signum(target)), here)) {
                 target = ScarabRules.throttle(target, true);
                 speed = 0;
             }
@@ -828,13 +841,83 @@ public class VehicleEntity extends Entity {
 
     /** Is there deep water just beyond the nose (way 1) or the tail (way -1)? */
     private boolean deepWaterAhead(float way) {
-        Vec3 ahead = position().add(Vec3.directionFromRotation(0, getYRot()).scale(way * (kind.width / 2.0 + 0.8)));
-        BlockPos pos = BlockPos.containing(ahead.x, getY() + 0.1, ahead.z);
+        return deepWaterAt(position().add(Vec3.directionFromRotation(0, getYRot()).scale(way * (kind.width / 2.0 + 0.8))));
+    }
+
+    private boolean deepWaterAt(Vec3 where) {
+        BlockPos pos = BlockPos.containing(where.x, getY() + 0.1, where.z);
         return ScarabRules.deep(isWater(pos), isWater(pos.below()), isWater(pos.below(2)));
     }
 
     private boolean isWater(BlockPos pos) {
         return level().getFluidState(pos).is(FluidTags.WATER);
+    }
+
+    // ---- The nose and the tail of a long craft ----
+
+    /**
+     * Turns the craft, less if its tail would sweep into a wall.
+     * Only the side that steers comes here: the others copy the heading they are sent.
+     */
+    public void turnBy(float degrees) {
+        HullRules.Hull hull = kind.hull();
+        if (hull != null && degrees != 0) {
+            degrees = HullRules.turn(hull, pose(), degrees, blocksAround(hull, 0.1));
+        }
+        setYRot(getYRot() + degrees);
+    }
+
+    @Override
+    public void move(MoverType type, Vec3 by) {
+        HullRules.Hull hull = kind.hull();
+        // A driver's move reaches the server as PLAYER, already cut by the client: cutting it twice would pull them back.
+        if (hull == null || type != MoverType.SELF || Math.abs(by.x) + Math.abs(by.z) < 1.0E-5) {
+            super.move(type, by);
+            return;
+        }
+        double[] free = HullRules.clip(hull, pose(), by.x, by.z, blocksAround(hull, by.horizontalDistance()));
+        HullRules.Pose from = pose();
+        super.move(type, new Vec3(free[0], by.y, free[1]));
+        // The box may have cut the move to one axis, and that other path was not the one the hull agreed to.
+        double dx = getX() - from.x(), dz = getZ() - from.z();
+        if ((Math.abs(dx - free[0]) > 1.0E-5 || Math.abs(dz - free[1]) > 1.0E-5) && !HullRules.allows(hull, from,
+                new HullRules.Pose(getX(), from.y(), getZ(), from.yaw()), blocksAround(hull, by.horizontalDistance()))) {
+            setPos(from.x(), getY(), from.z());
+        }
+        horizontalCollision |= free[0] != by.x || free[1] != by.z;
+    }
+
+    /** False when the nose or the tail stands in a wall: an item is not laid there. */
+    public boolean hullFits() {
+        HullRules.Hull hull = kind.hull();
+        return hull == null || HullRules.inside(hull, pose(), blocksAround(hull, 0), true) < 0.05;
+    }
+
+    private HullRules.Pose pose() {
+        return new HullRules.Pose(getX(), getY(), getZ(), getYRot());
+    }
+
+    /** Solid blocks the hull may meet. Sand does not count: a dune is a slope, and the tail would hang on each of its steps. */
+    private List<double[]> blocksAround(HullRules.Hull hull, double margin) {
+        List<double[]> out = new ArrayList<>();
+        double far = hull.reach() + margin;
+        BlockPos from = BlockPos.containing(getX() - far, getY(), getZ() - far);
+        BlockPos to = BlockPos.containing(getX() + far, getY() + hull.high(), getZ() + far);
+        if (!level().hasChunksAt(from, to)) {
+            return out;
+        }
+        CollisionContext context = CollisionContext.of(this);
+        for (BlockPos pos : BlockPos.betweenClosed(from, to)) {
+            BlockState state = level().getBlockState(pos);
+            if (state.isAir() || state.is(DuneVehicles.SAND)) {
+                continue;
+            }
+            for (AABB box : state.getCollisionShape(level(), pos, context).toAabbs()) {
+                out.add(new double[] {pos.getX() + box.minX, pos.getY() + box.minY, pos.getZ() + box.minZ,
+                        pos.getX() + box.maxX, pos.getY() + box.maxY, pos.getZ() + box.maxZ});
+            }
+        }
+        return out;
     }
 
     private static double approach(double value, double target, double step) {
@@ -898,7 +981,8 @@ public class VehicleEntity extends Entity {
             return;
         }
         if (fuel() > 0) {
-            setFuel(fuel() - (kind == VehicleKind.SUSPENSOR_SCARAB ? ScarabRules.burn(tickCount)
+            // The van burns like the car whose tanks it inherits; the other gliding craft are greedier.
+            setFuel(fuel() - (kind.glides() && kind != VehicleKind.GROUNDCAR ? ScarabRules.burn(tickCount)
                         : KitRules.burn(tickCount, flying ? 2 : 1, kitMask())));
             if (fuel() == 0) {
                 driver.displayClientMessage(Component.translatable("hud.dune_vehicles.no_fuel"), true);
@@ -923,6 +1007,17 @@ public class VehicleEntity extends Entity {
             // read from the turn itself: every client sees it, not only the driver's
             float turn = Mth.clamp(Mth.wrapDegrees(getYRot() - yRotO) / kind.turnRate, -1, 1);
             steer += ((travelled < -0.01 ? -turn : turn) * MAX_STEER - steer) * 0.35F;
+        }
+        if (kind == VehicleKind.SUSPENSOR_SPOTTER) {
+            stanceO = stance;
+            spinO = spin;
+            boolean moves = dx * dx + dz * dz > 0.0004 || Math.abs(getY() - yo) > 0.02;
+            still = moves ? 0 : still + 1;
+            // The first ticks after a loading show it as it stands, not folding its legs down in front of the player.
+            stance = tickCount < 3 ? 1 : DriftRules.stance(stance, still);
+            spinRate = DriftRules.spin(spinRate, getControllingPassenger() != null && fuel() > 0,
+                    kmh() / 72.0F / kind.speed);
+            spin += spinRate;
         }
         if (isFlapping()) {
             flapPhase += 1.1F;

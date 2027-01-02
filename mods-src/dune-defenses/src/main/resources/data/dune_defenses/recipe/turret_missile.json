@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " I ",
+  "IGI",
+  "IEI"
+ ],
+ "key": {
+  "I": {
+   "item": "create:iron_sheet"
+  },
+  "G": {
+   "item": "minecraft:gunpowder"
+  },
+  "E": {
+   "item": "create:electron_tube"
+  }
+ },
+ "result": {
+  "id": "dune_defenses:turret_missile",
+  "count": 4
+ }
+}
