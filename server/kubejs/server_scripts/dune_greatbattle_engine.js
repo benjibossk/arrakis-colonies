@@ -56,7 +56,7 @@ function gbWhy(st, key, day, ids) {
 function gbDeclare(st, q, day) {
   if (gbWhy(st, q.key, day, [q.a.id, q.b.id])) return null
   const side = () => ({ men: {}, order: Array.from([0, 1, 2]).map(() => ({ o: 'hold' })), ready: 0, flag: 0, out: 0, purse: 0 })
-  const b = { id: ++st.n, kind: q.kind, key: q.key, h: q.h || '', cap: q.cap || '', a: q.a, b: q.b, day: day, seen: q.b.id ? -1 : day, state: 'notice',
+  const b = { id: ++st.n, kind: q.kind, key: q.key, h: q.h || '', cap: q.cap || '', a: q.a, b: q.b, day: day, seen: q.b.id ? null : day, state: 'notice',
     wait: 0, sec: 0, site: null, help: {}, chief: q.b.id ? 0 : GB.chief, side: { a: side(), b: side() } }
   st.list.push(b)
   return b
@@ -64,9 +64,10 @@ function gbDeclare(st, q, day) {
 const gbOf = (st, id) => st.list.filter(b => b.a.id == id || b.b.id == id)[0] || null
 const gbSide = (b, id) => (b.a.id == id ? 'a' : b.b.id && b.b.id == id ? 'b' : '')
 const gbHelp = (b, id) => b.help[id] || null
-// the challenged leader has read the news: the notice runs from here
+// the challenged leader has read the news: the notice runs from here. null: not yet (a day may be 0, or less after a test)
+const gbUnread = b => b.seen === null || b.seen === undefined
 function gbSeen(b, id, day) {
-  if (b.seen >= 0 || b.b.id != id) return false
+  if (!gbUnread(b) || b.b.id != id) return false
   b.seen = day
   return true
 }
@@ -75,7 +76,7 @@ function gbClock(st, day) {
   let n = 0
   st.list.forEach(b => {
     if (b.day > day) { b.day = day; n++ }
-    if (b.seen > day) { b.seen = day; n++ }
+    if (!gbUnread(b) && b.seen > day) { b.seen = day; n++ }
   })
   Object.keys(st.rest).forEach(k => { if (st.rest[k] > day + GB.rest) { st.rest[k] = day + GB.rest; n++ } })
   Object.keys(st.short).forEach(h => { if (st.short[h] > day) { st.short[h] = day; n++ } })
@@ -83,7 +84,7 @@ function gbClock(st, day) {
 }
 // once a look: notice -> call -> expired. -> what changed
 function gbDay(b, day) {
-  if (b.seen < 0) return day - b.day >= GB.notice + GB.expire ? 'expired' : ''
+  if (gbUnread(b)) return day - b.day >= GB.notice + GB.expire ? 'expired' : ''
   if (b.state == 'notice' && day >= b.seen + GB.notice) { b.state = 'call'; return 'call' }
   if (b.state != 'notice' && day >= b.seen + GB.notice + GB.expire) return 'expired'
   return ''

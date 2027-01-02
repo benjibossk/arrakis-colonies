@@ -28,7 +28,13 @@ const RULES = {
     assert.equal(g.gbClock(st, 3), 4)
     assert.equal(b.day, 3); assert.equal(g.gbDay(b, 4), 'call'); assert.equal(st.rest.x, 10); assert.equal(st.short.atreides, 3)
     const c = g.gbDeclare(st, { kind: 'title', key: 'title:corrino', h: 'corrino', a: { id: 'uc' }, b: { id: 'ud' } }, 3)
-    g.gbClock(st, 3); assert.equal(c.seen, -1)
+    g.gbClock(st, 3); assert.ok(g.gbUnread(c))
+  },
+  'a challenge read on the first day of a world is read'(g) {
+    const st = g.gbRead(''), b = g.gbDeclare(st, { kind: 'title', key: 'title:atreides', h: 'atreides', a: A, b: B }, 0)
+    assert.ok(g.gbUnread(g.gbRead(JSON.stringify(st)).list[0]))
+    assert.ok(g.gbSeen(b, 'ub', 0)); b.seen = -1; b.day = -1
+    assert.ok(!g.gbUnread(b)); assert.equal(g.gbDay(b, 0), 'call')
   },
   'both leaders accept and both are there'(g) {
     const b = called(g)
@@ -197,8 +203,8 @@ Object.keys(RULES).forEach(k => RULES[k](good))
 // every rule broken on purpose: [what is replaced, by what]
 const BREAK = [
   ['notice: 1,', 'notice: 0,'], ['rest: 7,', 'rest: 6,'], ['expire: 7,', 'expire: 70,'], ['absent: 1200,', 'absent: 1000,'], ['flee: 60,', 'flee: 50,'],
-  ['if (b.day > day)', 'if (false)'], ['if (b.seen > day)', 'if (false)'], ['if (st.rest[k] > day + GB.rest)', 'if (false)'], ['if (st.short[h] > day)', 'if (false)'],
-  ['banner: 20,', 'banner: 30,'], ['share: 4,', 'share: 2,'], ['shown: 24,', 'shown: 99,'], ['if (b.seen >= 0 || b.b.id != id)', 'if (b.seen >= 0)'],
+  ['if (b.day > day)', 'if (false)'], ['!gbUnread(b) && b.seen > day', 'false'], ['b.seen === null || b.seen === undefined', 'b.seen === null || b.seen < 0'], ['if (st.rest[k] > day + GB.rest)', 'if (false)'], ['if (st.short[h] > day)', 'if (false)'],
+  ['banner: 20,', 'banner: 30,'], ['share: 4,', 'share: 2,'], ['shown: 24,', 'shown: 99,'], ['if (!gbUnread(b) || b.b.id != id)', 'if (!gbUnread(b))'],
   ['if (b.state != \'call\') return false', ''], ['on.a && (on.b || !b.b.id) ? \'start\'', 'on.a ? \'start\''], ['a != c && on.a && on.b &&', 'a != c &&'],
   ['if (b.paused) return null', ''], ['r.foe > r.own', 'r.foe >= r.own'], ['side.out = f.away[k] ? side.out + 1 : 0', 'side.out += f.away[k] ? 1 : 0'],
   ["out.gear = why != 'yield'", 'out.gear = true'], ["b.kind == 'title' && fought", 'fought'], ["b.kind == 'title' && fought", "b.kind == 'title'"],

@@ -236,7 +236,7 @@ function gbAnnounce(s) {
   const st = gbLoad(s), day = gbToday(s)
   let put = false
   st.list.forEach(b => {
-    const p = b.seen < 0 ? gbHere(s, b.b.id) : null
+    const p = gbUnread(b) ? gbHere(s, b.b.id) : null
     if (!p || !gbSeen(b, b.b.id, day)) return
     put = true
     s.runCommandSilent(`title ${p.username} subtitle ${TJ('gb.sub', 'yellow')}`)
@@ -519,7 +519,7 @@ function gbMine(s, p, b, rows) {
   p.tell(TR('gb.line', gbName(b, 'a'), gbName(b, 'b'), gbWhat(b)).color('yellow'))
   p.tell(TR(b.kind == 'title' ? 'gb.stakes' : 'gb.stakes.cap').color('gray'))
   p.tell(TR('gb.place', TR('gb.world.' + b.site.dim.replace('dune:', '')), String(b.site.x), String(b.site.z), String(gbCount(me))).color('white'))
-  if (b.state == 'notice') p.tell(TR(b.seen < 0 ? 'gb.unread' : 'gb.soon').color('aqua'))
+  if (b.state == 'notice') p.tell(TR(gbUnread(b) ? 'gb.unread' : 'gb.soon').color('aqua'))
   if (b.state != 'fight') {
     if (!b.sec && !me.ready) {
       let inv = p.getInventory(), kinds = Object.keys(FRONT_SQUADS).filter(x => dvCount(p, 'dune:muster_' + x) > 0)
@@ -627,8 +627,7 @@ ServerEvents.commandRegistry(e => {
     // one game day passes for every battle and every rest, without moving the sun of the other systems
     .then(C.literal('day').executes(c => {
       const s = c.source.server, st = gbLoad(s)
-      if (st.list.some(b => b.seen == 0)) return say(c, 'great battle: the world is on its first day, use /time add 1d')   // under 0 means unread
-      st.list.forEach(b => { b.day--; if (b.seen >= 0) b.seen-- })
+      st.list.forEach(b => { b.day--; if (!gbUnread(b)) b.seen-- })
       Object.keys(st.rest).forEach(k => { st.rest[k]-- })
       gbSave(s, st)
       gbMinute(s)
