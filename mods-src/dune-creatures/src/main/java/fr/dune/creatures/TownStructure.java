@@ -29,6 +29,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSetting
 public final class TownStructure extends Structure {
     private static final int SEA = 62;      // the highest block of water
     private static final int WATER = 58;    // nothing that grows starts lower
+    private static final int VEIN = 12;     // how far the vein of an ore reaches
 
     /** x1, z1, x2, z2 */
     private static final Codec<List<Integer>> BOX = Codec.intRange(-143, 143).listOf(4, 4);
@@ -40,7 +41,8 @@ public final class TownStructure extends Structure {
             Codec.intRange(1, 128).fieldOf("max_distance_from_center").forGetter(s -> s.reach),
             BOX.fieldOf("area").forGetter(s -> s.area),
             Codec.intRange(0, 32).fieldOf("margin").forGetter(s -> s.margin),
-            BOX.listOf().optionalFieldOf("roads", List.of()).forGetter(s -> s.roads)).apply(i, TownStructure::new));
+            BOX.listOf().optionalFieldOf("roads", List.of()).forGetter(s -> s.roads),
+            BOX.listOf().optionalFieldOf("clear", List.of()).forGetter(s -> s.clear)).apply(i, TownStructure::new));
 
     private static volatile boolean any;
 
@@ -50,9 +52,10 @@ public final class TownStructure extends Structure {
     final List<Integer> area;
     final int margin;
     final List<List<Integer>> roads;    // the strips of the margin where a road leaves by a gate
+    private final List<List<Integer>> clear;    // where nothing grows outside the walls: before the gates
 
     public TownStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, int size, int reach, List<Integer> area, int margin,
-            List<List<Integer>> roads) {
+            List<List<Integer>> roads, List<List<Integer>> clear) {
         super(settings);
         this.startPool = startPool;
         this.size = size;
@@ -60,6 +63,7 @@ public final class TownStructure extends Structure {
         this.area = area;
         this.margin = margin;
         this.roads = roads;
+        this.clear = clear;
         any = true;
     }
 
@@ -98,24 +102,35 @@ public final class TownStructure extends Structure {
         }).toArray();
     }
 
-    /** Whether nothing may grow there: a tree on a street, a rock on a roof. Asked for every plant of the world: the quick answers first. */
-    public static boolean paved(WorldGenLevel level, BlockPos pos) {
-        if (!any || pos.getY() < WATER || !level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
+    /**
+     * Whether nothing may grow there: a tree on a street, a rock on a roof. The veins come after the towns too, and turn the stone
+     * and the andesite of a wall into earth: none starts near one. Asked for every plant of the world: the quick answers first.
+     */
+    public static boolean paved(WorldGenLevel level, BlockPos pos, boolean vein) {
+        if (!any || pos.getY() < (vein ? WATER - VEIN : WATER) || !level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
             return false;
         }
         ChunkAccess chunk = level.getChunk(pos);
         for (var entry : chunk.getAllReferences().entrySet()) {
             if (entry.getKey() instanceof TownStructure town) {
                 for (long start : entry.getValue()) {
-                    int[] box = ClearOfPlacement.Footprint.area(level.getSeed(), ChunkPos.getX(start), ChunkPos.getZ(start),
-                            town.area.get(0), town.area.get(1), town.area.get(2), town.area.get(3));
-                    if (pos.getX() >= box[0] && pos.getX() <= box[2] && pos.getZ() >= box[1] && pos.getZ() <= box[3]) {
+                    if (within(level, start, town.area, vein ? VEIN : 0, pos)) {
                         return true;
+                    }
+                    for (List<Integer> box : town.clear) {
+                        if (within(level, start, box, 0, pos)) {
+                            return true;
+                        }
                     }
                 }
             }
         }
         return false;
+    }
+
+    private static boolean within(WorldGenLevel level, long start, List<Integer> of, int more, BlockPos pos) {
+        int[] box = ClearOfPlacement.Footprint.area(level.getSeed(), ChunkPos.getX(start), ChunkPos.getZ(start), of.get(0), of.get(1), of.get(2), of.get(3));
+        return pos.getX() >= box[0] - more && pos.getX() <= box[2] + more && pos.getZ() >= box[1] - more && pos.getZ() <= box[3] + more;
     }
 
     @Override

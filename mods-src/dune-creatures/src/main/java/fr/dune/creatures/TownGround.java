@@ -28,7 +28,8 @@ public final class TownGround extends StructurePiece {
     private static final int DEEPEST = 80;
     private static final int ROCK = 6;      // this many full blocks in a row carry a town: stop there
     private static final int EARTH = 3;     // blocks of earth under the surface
-    private static final int SHOULDER = 7;  // blocks beside a road that bend to it
+    private static final int VERGE = 4;     // trodden blocks on each side of a road, level with it
+    private static final int SHOULDER = 7;  // blocks beside these that bend to them
 
     private final Rotation turn;            // the town is saved unturned, its corner at the corner of the start chunk
     private final BlockPos corner;
@@ -109,18 +110,28 @@ public final class TownGround extends StructurePiece {
         int land = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
         double part = away / (margin + 1);
         double wanted = Mth.lerp(part * part * (3 - 2 * part), street, land);
-        boolean road = false;
+        int road = VERGE + 1;
         for (int i = 0; i < roads.length; i += 5) {
             int beside = Math.max(beyond(saved.getX(), roads[i], roads[i + 2]), beyond(saved.getZ(), roads[i + 1], roads[i + 3]));
-            if (beside < SHOULDER) {
-                wanted = Mth.lerp((double) beside / SHOULDER, Mth.lerp(part, street, roads[i + 4]), wanted);
-                road |= beside == 0;
+            if (beside < VERGE + SHOULDER) {
+                wanted = Mth.lerp((double) Math.max(0, beside - VERGE) / SHOULDER, Mth.lerp(part, street, roads[i + 4]), wanted);
+                road = Math.min(road, beside);
             }
         }
         int top = (int) Math.round(wanted);
-        if (top != land || road) {
-            bring(level, x, z, top, road ? paving(x, z) : null, false);
+        BlockState paved = road == 0 ? paving(x, z) : road <= VERGE ? trodden(x, z, road) : null;
+        if (top != land || paved != null) {
+            bring(level, x, z, top, paved, false);
         }
+    }
+
+    /** The verge of a road: gravel, cobbles and trodden earth, the grass coming back at its edge. */
+    private static BlockState trodden(int x, int z, int beside) {
+        int pick = Math.floorMod((int) (Mth.getSeed(x, 0, z) >> 16), 20);
+        if (beside == VERGE && pick >= 11) {
+            return null;
+        }
+        return (pick < 9 ? Blocks.GRAVEL : pick < 12 ? Blocks.COBBLESTONE : pick < 17 ? Blocks.DIRT_PATH : Blocks.ANDESITE).defaultBlockState();
     }
 
     private static BlockState paving(int x, int z) {
