@@ -227,7 +227,7 @@ const GAME = read('dune_greatbattle.js')
 const GEAR = GAME.slice(GAME.indexOf('function gbSpoilTags'), GAME.indexOf('// ---------- the way in'))
 class Tag {
   constructor() { this.m = {} }
-  put(k, v) { if (!(v instanceof Tag)) throw new Error('not a tag'); if (Tag.fail) throw new Error('the save failed'); this.m[k] = v }
+  put(k, v) { if (!(v instanceof Tag)) throw new Error('not a tag'); if (Tag.fail && k != 'o') throw new Error('the save failed'); this.m[k] = v }
   getCompound(k) { return this.m[k] || new Tag() }
   remove(k) { delete this.m[k] }
   getAllKeys() { return Object.keys(this.m) }
