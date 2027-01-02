@@ -28110,11 +28110,11 @@ hash = "4e0284f7aeeb73e4f1e7d4c22a05efbac05e8b82a6e5745e20543f98b2da482d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tribute.js"
-hash = "ecb8f558f45a790855132225a990cc24d470e910efd7f54a27e17cffc6ebc11d"
+hash = "f206697fb47248bf1238363fd793c3ef831f26bc021484fec5199bc25ad81ad3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tribute_engine.js"
-hash = "f539d35f1409eae4814128fc4601d15d36bc1c72e77c6d9d4397e4345d66da02"
+hash = "8794379cbf7aa7c346610cf393bee58ec9ec145183e014c6f5fbc8cdf3dbd490"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trophyhall.js"

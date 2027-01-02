@@ -126,7 +126,7 @@ function tbtRaidMinute(A, f, out) {
     if (A.won >= TBT.wins) { tbtRevolt(A); out.push('rebel') } else tbtAnnounce(A, out)
     return
   }
-  if (R.left > 0) return
+  if (R.left > 0 && f.raid != 'lost') return
   A.raid = null
   A.next = TBT.rest
   if (R.by == 'corrino') A.sack = R.town
