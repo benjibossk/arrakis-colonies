@@ -226,7 +226,7 @@ function ladCard(s, p) {
       else rows.push(['lad.go.ask', 'gold', '/dune_ladder ask'])
     }
     if (H.head && H.posts.heir && H.posts.heir.id == ladId(p)) p.tell(TR('lad.heir', H.head.name, String(ladLeft(H, ladNow()))).color('yellow'))
-    const rival = n == 5 && H.head && ladContender(st, f)
+    let rival = n == 5 && H.head && ladContender(st, f)
     if (rival) ladRival(f).forEach(x => p.tell(TR.apply(null, ['lad.need.' + x.id].concat(x.a.map(String))).color('gray')))
     if (n == 6 && !miss.length || rival && !ladRival(f).length) {
       if (!H.head) rows.push(['lad.go.claim', 'gold', '/dune_ladder claim'])
