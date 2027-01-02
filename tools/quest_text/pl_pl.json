@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtry filtrfraka",
-  "Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę."
+  "Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za solari."
  ],
  "c01/desertplants": [
   "Utrwalić piasek",
@@ -229,7 +229,7 @@
  "c045": "Danina dla Imperatora",
  "c045/decree": [
   "Dekret imperialny",
-  "Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: gdy zwlekasz zbyt długo, lądują Sardaukarzy. Cena zależy od twojego Rodu: Gildia oddaje nadwyżkę albo żąda reszty. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."
+  "Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: gdy zwlekasz zbyt długo, lądują Sardaukarzy. Cena zależy od twojego Rodu: Gildia oddaje nadwyżkę albo żąda reszty. Dostarcz ją Gildii Kosmicznej: w zamian za daninę wydaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."
  ],
  "c045/s_orni": [
   "Schemat: ornitopter",
@@ -473,7 +473,7 @@
  ],
  "cf_smugglers/guild": [
   "Łapówka dla Gildii",
-  "Dogadajcie się z Gildią: płaćcie przyprawą, a żaden satelita was nie zobaczy. Wybierzcie tę drogę albo drugą."
+  "Dogadajcie się z Gildią: dostarczcie przyprawę, której pragnie, a żaden satelita was nie zobaczy. Wybierzcie tę drogę albo drugą."
  ],
  "cf_smugglers/hoard": [
   "Ukryty skarb",
@@ -888,7 +888,7 @@
  "cf_corrino/last": [
   "Cena milczenia",
   [
-   "Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród.",
+   "Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród.",
    "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."
   ]
  ],

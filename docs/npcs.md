@@ -38,7 +38,7 @@ Nine of them have a job:
 - `worm_master` gives the trial of the worm to players with 10 Fremen reputation: a maker hook and a thumper, then
   300 blocks to ride on a worm. The reward is a crysknife and 10 reputation. `/dune_trial reset <player>` (operator)
   starts it over.
-- `water_seller` trades (`WATER_OFFERS` in the generator): purified water, a literjon and farm sand for spice, solaris
+- `water_seller` trades (`WATER_OFFERS` in the generator): purified water, a literjon and farm sand for solari, solaris
   or leather.
 
 The first two are placed automatically, once, at every spaceport, and the Bashar at the Kaitain spaceport only, when a player comes within 48 blocks, including spaceports

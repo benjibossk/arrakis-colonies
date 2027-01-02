@@ -32,12 +32,12 @@ const player = {
 }
 const withSkill = (names, f) => { tags.clear(); names.forEach(n => tags.add('dune_sk_' + n)); const r = f(); tags.clear(); return r }
 
-// Price: 10 % off what a caravan asks, never on money
+// Price: 10 % off what a caravan asks, two stacks of solari at most
 const price = (item, spice) => vm.runInContext('housePrice', ctx)(player, 'fremen', item, spice)
 faction = 'atreides'
 assert.strictEqual(price('minecraft:bread', 20), 20)
 assert.strictEqual(withSkill(['price'], () => price('minecraft:bread', 20)), 18)
-assert.strictEqual(withSkill(['price'], () => price('dune:solari', 20)), 20)
+assert.strictEqual(price('minecraft:elytra', 150), 128)
 console.log('price: 20 spice -> 18, solari unchanged')
 
 // Water: one more thirst point every 10 minutes on Arrakis

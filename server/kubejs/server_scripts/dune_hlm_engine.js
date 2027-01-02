@@ -11,12 +11,12 @@ const HLM = {
   offered: 4,             // names proposed a day
   past: 3,                // past bearers kept
   shown: 4,               // victories written on the blade
-  fee: { house: ['dune:solari', 20], krys: ['dunemm:spice', 8] },
+  fee: { house: ['dune:solari', 20], krys: ['dune:solari', 20] },
   // need: notable victories; dmg: total damage added to a blow
   steps: [
-    { need: 3, dmg: 0.5, mats: [['minecraft:iron_ingot', 8], ['minecraft:leather', 4]], solari: 60, spice: 16 },
-    { need: 7, dmg: 0.75, mats: [['minecraft:iron_ingot', 16], ['minecraft:diamond', 2]], solari: 120, spice: 32 },
-    { need: 14, dmg: 1, mats: [['minecraft:diamond', 4], ['minecraft:netherite_scrap', 1]], solari: 250, spice: 64 }
+    { need: 3, dmg: 0.5, mats: [['minecraft:iron_ingot', 8], ['minecraft:leather', 4]], house: 60, krys: 40 },
+    { need: 7, dmg: 0.75, mats: [['minecraft:iron_ingot', 16], ['minecraft:diamond', 2]], house: 120, krys: 80 },
+    { need: 14, dmg: 1, mats: [['minecraft:diamond', 4], ['minecraft:netherite_scrap', 1]], house: 250, krys: 160 }
   ]
 }
 
@@ -45,11 +45,11 @@ function hlmVictory(d, kind, what, label, bearer) {
   return true
 }
 const hlmBonus = d => d.t > 0 ? HLM.steps[Math.min(d.t, HLM.steps.length) - 1].dmg : 0
-// the price of the next step: [[item, count]], the Fremen take spice where an armsmaster takes solari
+// the price of the next step: [[item, count]], a naib asks less than an armsmaster, both in solari
 function hlmCost(d, kind) {
   const s = HLM.steps[d.t]
   if (!s) return []
-  return s.mats.concat([kind == 'krys' ? ['dunemm:spice', s.spice] : ['dune:solari', s.solari]])
+  return s.mats.concat([['dune:solari', s[kind]]])
 }
 // why the next step is refused, or null. count: item id -> how many the player holds
 function hlmStepRefuse(d, kind, count) {

@@ -360,7 +360,7 @@ const DEFECTS = [
   ['taken from anywhere', G, "if (!lneAt(p, l.caches[l.caches.length - 1])) return lneNo(p, 'last')", ''],
   ['walked from afar', G, 'if (!lneAt(p, c)) return\n', '\n'],
   ['a walk starts anywhere', G, "if (!lneAt(p, l.caches[to - 1])) {", 'if (false) {'],
-  ['the cargo is free', G, "dvTake(p, DV_MONEY.spice, LNE.cargo, 'line')", ''],
+  ['the cargo is free', G, "dvTake(p, 'dunemm:spice', LNE.cargo, 'line')", ''],
   ['the bribe is free', G, 'if (out.cost) dvTake', 'if (false) dvTake'],
   ['another war is fed', G, ' || cmpHouseNow(s) != getFaction(p)', ''],
   ['a closed line goes on', G, 'if (!on) lneMem.walk = {}\n  p.tell(TR(on ? \'lne.opened\'', 'p.tell(TR(on ? \'lne.opened\'']

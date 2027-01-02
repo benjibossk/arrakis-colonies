@@ -29,7 +29,7 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 11. The New Desert of the sixth era pays each work once, 480 solari at most in all. Four worms, the most it holds, give no more spice in a day than the care of one costs, and a worm sells for no more than one plan pays, one time in ten days of the world at most.
 
 The price of spice at a caravan follows the war (`WAR_PRICES`, `dune_war_engine.js`): 9, 10 or 11 solari paid for
-4 spice, 11, 12 or 14 asked. The tables use the normal price; rules 4, 5 and 7 are checked at the worst one.
+4 spice, 11, 12 or 14 asked. The other goods of a caravan are priced in solari (`docs/SPICE_PAYMENTS.md`) and do not follow it. The tables use the normal price; rules 4, 5 and 7 are checked at the worst one.
 
 ## Before and after
 
@@ -50,7 +50,7 @@ The price of spice at a caravan follows the war (`WAR_PRICES`, `dune_war_engine.
 | War order 'burn the hidden store' | 72 solari | 72 | rule 5: the Guild to Giedi Prime (40) and back (30) |
 | Spice asked by a war order | 24 | 8 | rule 5 |
 | Iron asked by a Harkonnen supply order | 16 | 8 | rule 5 |
-| Harkonnen caravan iron | 5 spice for 4 | 4 spice for 5 | dearer than the common offer (4 for 4) |
+| Harkonnen caravan iron | 5 spice for 4 | 4 spice for 5 (10 solari since 2027-01-02) | dearer than the common offer (4 for 4) |
 | Loot of an unpaid tribute, 2 / 5 Sardaukar | 54 / 135 spice | 21 / 52 | five men brought more than the tribute of 64 |
 | Landsraad, spice sand | placing and breaking it counted | placing takes 1 off | endless progress |
 | Landsraad, reward of an absent player | goal of the current week | goal of the week played | wrong reward |

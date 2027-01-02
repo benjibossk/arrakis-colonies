@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtri per tuta distillante",
-  "Costruiscili con fibre plastiche e carbonella, poi usali indossando la tuta completa. Un naib che si fida di te può adattarti la tuta in cambio di spezia."
+  "Costruiscili con fibre plastiche e carbonella, poi usali indossando la tuta completa. Un naib che si fida di te può adattarti la tuta in cambio di solari."
  ],
  "c01/desertplants": [
   "Fermare la sabbia",
@@ -229,7 +229,7 @@
  "c045": "Il tributo dell'Imperatore",
  "c045/decree": [
   "Il decreto imperiale",
-  "L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: se aspetti troppo, i Sardaukar sbarcano. La tua Casa decide il prezzo: la Gilda rende ciò che avanza o chiede il resto. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."
+  "L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: se aspetti troppo, i Sardaukar sbarcano. La tua Casa decide il prezzo: la Gilda rende ciò che avanza o chiede il resto. Consegnala alla Gilda Spaziale: in cambio del tributo, ti consegna i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."
  ],
  "c045/s_orni": [
   "Schema: ornitottero",
@@ -473,7 +473,7 @@
  ],
  "cf_smugglers/guild": [
   "La mazzetta alla Gilda",
-  "Accordatevi con la Gilda: pagate in spezia e nessun satellite vi vedrà. Scegliete questa strada o l'altra."
+  "Accordatevi con la Gilda: consegnate la spezia che brama e nessun satellite vi vedrà. Scegliete questa strada o l'altra."
  ],
  "cf_smugglers/hoard": [
   "Il tesoro nascosto",
@@ -888,7 +888,7 @@
  "cf_corrino/last": [
   "Il prezzo del silenzio",
   [
-   "Ultimo atto. Le Grandi Case sospettano che siano stati i Sardaukar a distruggere gli Atreides. Quando Casa Corrino raggiungerà 60 punti di influenza nella guerra, il conte Fenring ne comprerà i voti nel Landsraad, una Casa dopo l'altra. Portagli spezia o solari: cinque voti, ognuno più caro del precedente, e tutta la Casa può pagare.",
+   "Ultimo atto. Le Grandi Case sospettano che siano stati i Sardaukar a distruggere gli Atreides. Quando Casa Corrino raggiungerà 60 punti di influenza nella guerra, il conte Fenring ne comprerà i voti nel Landsraad, una Casa dopo l'altra. Portagli solari: cinque voti, ognuno più caro del precedente, e tutta la Casa può pagare.",
    "L'ultimo atto si apre quando la città, la forza e le macchine dell'atto III sono pronte."
   ]
  ],

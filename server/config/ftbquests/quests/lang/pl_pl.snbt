@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "Noc w bunkrze"
 	quest.09541184933BFCC5.quest_desc: ["Wytwórz chatę budowniczego i postaw ją blisko ratusza. Otwórz blok i zleć budowę: budowniczy najpierw wznosi własną chatę. Przynieś to, o co prosi."]
 	quest.09541184933BFCC5.title: "Pierwszy budowniczy"
-	quest.0A33B79BB36F2325.quest_desc: ["Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
+	quest.0A33B79BB36F2325.quest_desc: ["Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
 	quest.0A33B79BB36F2325.title: "Cena milczenia"
 	quest.0A71892E3C4E6F25.quest_desc: ["Porozmawiaj z oficerem Atreidów za ladą Gildii w porcie kosmicznym na Kaladanie. Przed kolonią miasto musi ci zaufać: pomagaj mieszkańcom."]
 	quest.0A71892E3C4E6F25.title: "Rozkazy z Kaladanu"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Pancerz z plastalu"
 	quest.0C4BD52FE631BF91.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
 	quest.0C4BD52FE631BF91.title: "Zaufanie Sióstr"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Dogadajcie się z Gildią: płaćcie przyprawą, a żaden satelita was nie zobaczy. Wybierzcie tę drogę albo drugą."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Dogadajcie się z Gildią: dostarczcie przyprawę, której pragnie, a żaden satelita was nie zobaczy. Wybierzcie tę drogę albo drugą."]
 	quest.0C5ED7D4DEDEDB8E.title: "Łapówka dla Gildii"
 	quest.0D2DD25D966F7080.quest_desc: ["Dostarczcie skarbiec przyprawy. Kto ma przyprawę, zmusi do słuchania nawet Imperatora."]
 	quest.0D2DD25D966F7080.title: "Tron Złotego Lwa"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "Pierwsza robota"
 	quest.47F96D67C5410738.quest_desc: ["W jednej kolonii i przez całą drużynę: Strażnicy: 5; Koszary (poziom 1); Oddziały zebrane w koszarach: 1."]
 	quest.47F96D67C5410738.title: "Oddział Fedaykinów"
-	quest.480D0AA4B438102E.quest_desc: ["Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za przyprawę."]
+	quest.480D0AA4B438102E.quest_desc: ["Zrób je z włókien plastikowych i węgla drzewnego i użyj, mając na sobie cały filtrfrak. Naib, który ci ufa, dopasuje strój za solari."]
 	quest.480D0AA4B438102E.title: "Filtry filtrfraka"
 	quest.4AA5E6285201C4B0.quest_desc: ["Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz.", "Ostatni akt otwiera się, gdy miasto, siły zbrojne i maszyny aktu III są gotowe."]
 	quest.4AA5E6285201C4B0.title: "Arena na Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Rozbitkowie"
 	quest.4BE9131DD01C3873.quest_desc: ["Najpierw władza nad ciałem, potem nad ostrzem. Ostrze i tak miejcie przy sobie."]
 	quest.4BE9131DD01C3873.title: "Niezwykła sztuka walki"
-	quest.4BEA34C5B4157D43.quest_desc: ["Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: gdy zwlekasz zbyt długo, lądują Sardaukarzy. Cena zależy od twojego Rodu: Gildia oddaje nadwyżkę albo żąda reszty. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."]
+	quest.4BEA34C5B4157D43.quest_desc: ["Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: gdy zwlekasz zbyt długo, lądują Sardaukarzy. Cena zależy od twojego Rodu: Gildia oddaje nadwyżkę albo żąda reszty. Dostarcz ją Gildii Kosmicznej: w zamian za daninę wydaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."]
 	quest.4BEA34C5B4157D43.title: "Dekret imperialny"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Gdy nadciąga czerw, carryall unosi żniwiarkę. Potrzeba dwóch graczy: jeden zbiera, drugi jest w powietrzu."]
 	quest.4C0B0D9C67D8E9F0.title: "Carryall"

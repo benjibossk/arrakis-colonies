@@ -10,7 +10,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Rangs : Étranger, Ami du sietch (10), Frère d'eau (25), Fedaykin (50).$(br2)Dès 5 points, des $(l)caravanes fremen$() viennent la nuit dans le désert. Elles échangent de l'eau contre de l'épice, puis crochets, distilles et krys selon votre rang."
+   "text": "Rangs : Étranger, Ami du sietch (10), Frère d'eau (25), Fedaykin (50).$(br2)Dès 5 points, des $(l)caravanes fremen$() viennent la nuit dans le désert. Elles vendent de l'eau contre des solaris, puis des crochets, des distilles et des krys selon votre rang."
   },
   {
    "type": "patchouli:text",

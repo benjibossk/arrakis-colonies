@@ -184,11 +184,11 @@ test('no contract pays for goods that a shop sells for less', () => {
   const war = read('dune_war_engine.js'), spice = Math.min.apply(null, [...war.matchAll(/sell: \d+, buy: (\d+)/g)].map(m => Number(m[1]))) / 4
   assert.ok(spice > 0)
   offer('dunemm:spice', spice)
-  // the caravans: priced in spice, at the best discount a player can have (dune_houses.js housePrice)
+  // the caravans: priced in solari, at the best discount a player can have (dune_houses.js housePrice)
   let n = 0
   for (const m of read('dune_factions.js').matchAll(/\bo\((\d+), '([\w:.]+)', (\d+)/g)) {
     if (m[2] == 'dune:solari') continue
-    offer(m[2], Math.max(1, Math.round(Number(m[1]) * 0.75 * 0.9 * 0.9)) * spice / Number(m[3])); n++
+    offer(m[2], Math.max(1, Math.round(Number(m[1]) * 0.75 * 0.9 * 0.9)) / Number(m[3])); n++
   }
   assert.ok(n > 40, 'caravan offers not read: ' + n)
   // the shops that take solari

@@ -143,10 +143,10 @@ function lneSendCmd(s, p, words) {
   if (words.length < LNE_ASK.length) return lneAsk(s, p, words)
   const o = { courier: words[0], cover: words[1], buyer: words[2], cut: Number(words[3]), use: words[4] }
   if (o.use == 'war' && !lneCampaign(s, p)) return lneNo(p, 'nowar')
-  if (dvCount(p, DV_MONEY.spice) < LNE.cargo) { p.tell(TR('lne.no.spice', String(LNE.cargo)).color('red')); return }
+  if (dvCount(p, 'dunemm:spice') < LNE.cargo) { p.tell(TR('lne.no.spice', String(LNE.cargo)).color('red')); return }
   const no = lneSend(l, o, lneDay(s), lneNow(s), lneTrial(s, p))
   if (no) return lneNo(p, no)
-  dvTake(p, DV_MONEY.spice, LNE.cargo, 'line')
+  dvTake(p, 'dunemm:spice', LNE.cargo, 'line')
   lneSave(p, l)
   p.tell(TR('lne.sent', String(lneWait(l, lneTrial(s, p))), String(Math.round(l.ship.risk * 100))).color('gold'))
   if (o.use == 'purse') p.tell(TR('lne.promised', String(lneNet(l, l.ship)), String(o.cut)).color('gray'))
@@ -169,7 +169,7 @@ function lneSettle(s, p, l, out, use) {
     // the war is over: the spice comes back
     l.sent = l.sent - 1
     lneSave(p, l)
-    dvGive(s, p, DV_MONEY.spice, LNE.cargo, 'line')
+    dvGive(s, p, 'dunemm:spice', LNE.cargo, 'line')
     p.tell(TR('lne.nowar_back').color('gray'))
     return
   }

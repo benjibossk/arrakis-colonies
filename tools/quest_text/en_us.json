@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Stillsuit Filters",
-  "Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice."
+  "Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for solari."
  ],
  "c01/desertplants": [
   "Holding the Sand",
@@ -229,7 +229,7 @@
  "c045": "The Emperor's Tribute",
  "c045/decree": [
   "The Imperial Decree",
-  "The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: wait too long and the Sardaukar land. Your House decides the price: the Guild gives back what it does not owe, or asks for the rest. Deliver it to the Spacing Guild: in exchange, it sells its schematics. No schematic, no advanced technology. Delivered spice is consumed."
+  "The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: wait too long and the Sardaukar land. Your House decides the price: the Guild gives back what it does not owe, or asks for the rest. Deliver it to the Spacing Guild: in return for the tribute, it hands over its schematics. No schematic, no advanced technology. Delivered spice is consumed."
  ],
  "c045/s_orni": [
   "Schematic: Ornithopter",
@@ -473,7 +473,7 @@
  ],
  "cf_smugglers/guild": [
   "The Guild Bribe",
-  "Deal with the Guild: pay in spice and no satellite will ever see you. Choose this road, or the other."
+  "Deal with the Guild: deliver the spice it covets, and no satellite will ever see you. Choose this road, or the other."
  ],
  "cf_smugglers/hoard": [
   "The Hidden Hoard",
@@ -888,7 +888,7 @@
  "cf_corrino/last": [
   "The Price of Silence",
   [
-   "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay.",
+   "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him solari: five votes, each dearer than the last, and the whole House can pay.",
    "The last act opens once the town, the force and the machines of act III are ready."
   ]
  ],

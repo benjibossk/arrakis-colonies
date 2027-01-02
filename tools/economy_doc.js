@@ -53,6 +53,9 @@ function offers() {
     while ((m = deals.exec(text))) add('pays', m[2] ? m[1] + ' + ' + m[2] : m[1])
     const war = /o\(\d+, 'dune:solari', ([^,]+),/g
     while ((m = war.exec(text))) add('earns', m[1])
+    // the lists of the caravans: o(solari, goods, count, stock)
+    const list = Array.from(text.matchAll(/\bo\((\d+), '(?!dune:solari')[\w:.]+', \d+/g), x => Number(x[1]))
+    if (list.length) add('pays', `${list.length} caravan offers from ${Math.min(...list)} to ${Math.max(...list)}`)
     if (found.pays.length || found.earns.length) rows.push([rel(f).replace('server/kubejs/', ''), found.earns.join(', '), found.pays.join(', ')])
   })
   return rows

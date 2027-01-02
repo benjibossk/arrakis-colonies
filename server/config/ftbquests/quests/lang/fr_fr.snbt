@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "Une nuit au bunker"
 	quest.09541184933BFCC5.quest_desc: ["Fabriquez une hutte du bâtisseur et placez-la près de l'hôtel de ville. Ouvrez le bloc et commandez sa construction : le bâtisseur monte d'abord sa propre hutte. Apportez-lui ce qu'il demande."]
 	quest.09541184933BFCC5.title: "Le premier bâtisseur"
-	quest.0A33B79BB36F2325.quest_desc: ["Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
+	quest.0A33B79BB36F2325.quest_desc: ["Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui des solaris : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.0A33B79BB36F2325.title: "Le prix du silence"
 	quest.0A71892E3C4E6F25.quest_desc: ["Parlez à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan. Avant toute colonie, la ville doit vous faire confiance : aidez ses habitants."]
 	quest.0A71892E3C4E6F25.title: "Les ordres de Caladan"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Armure de plastacier"
 	quest.0C4BD52FE631BF91.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
 	quest.0C4BD52FE631BF91.title: "La confiance des Sœurs"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Traitez avec la Guilde : payez en épice et aucun satellite ne vous verra. Choisissez cette route, ou l'autre."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Traitez avec la Guilde : livrez l'épice qu'elle convoite, et aucun satellite ne vous verra. Choisissez cette route, ou l'autre."]
 	quest.0C5ED7D4DEDEDB8E.title: "Le pot-de-vin à la Guilde"
 	quest.0D2DD25D966F7080.quest_desc: ["Livrez un trésor d'épice. Qui tient l'épice se fait écouter même d'un Empereur."]
 	quest.0D2DD25D966F7080.title: "Le trône du Lion d'or"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "Le premier travail"
 	quest.47F96D67C5410738.quest_desc: ["Dans une colonie, et par toute l'équipe : Gardes : 5; Casernes (niveau 1); Escouades levées à la caserne : 1."]
 	quest.47F96D67C5410738.title: "Une troupe de Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre de l'épice."]
+	quest.480D0AA4B438102E.quest_desc: ["Fabriquez-les avec des fibres plastiques et du charbon de bois, puis utilisez-les avec un distille complet. Un naïb qui vous fait confiance peut ajuster le distille contre des solaris."]
 	quest.480D0AA4B438102E.title: "Filtres de distille"
 	quest.4AA5E6285201C4B0.quest_desc: ["Dernier acte. Quand la Maison Harkonnen atteint 60 points d'influence dans la guerre, le Baron ouvre l'arène en votre honneur. Le gladiateur est un soldat des Atréides, et cette fois personne ne l'a drogué. Gagnez devant la foule : des lames, pas de bouclier.", "Le dernier acte s'ouvre quand la ville, la force et les machines de l'acte III sont prêtes."]
 	quest.4AA5E6285201C4B0.title: "L'arène de Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Les survivants"
 	quest.4BE9131DD01C3873.quest_desc: ["La maîtrise du corps avant celle de la lame. Puis portez quand même la lame."]
 	quest.4BE9131DD01C3873.title: "La voie étrange"
-	quest.4BEA34C5B4157D43.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : attendez trop et les Sardaukar débarquent. Votre Maison décide du prix : la Guilde rend le trop-perçu ou réclame le reste. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Pas de schéma, pas de technologie avancée. L'épice livrée est consommée."]
+	quest.4BEA34C5B4157D43.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : attendez trop et les Sardaukar débarquent. Votre Maison décide du prix : la Guilde rend le trop-perçu ou réclame le reste. Livrez-la à la Guilde spatiale : contre le tribut, elle remet ses schémas. Pas de schéma, pas de technologie avancée. L'épice livrée est consommée."]
 	quest.4BEA34C5B4157D43.title: "Le décret impérial"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Quand le ver arrive, le porteur soulève la moissonneuse. Il faut deux joueurs : un qui récolte, un dans le ciel."]
 	quest.4C0B0D9C67D8E9F0.title: "Le porteur"
