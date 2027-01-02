@@ -279,7 +279,7 @@ function lctAccept(s, st, job, p) {
   p.tell(TR('lct.accepted', brief.n, String(entry.merit), String(entry.laid)).color('green'))
   if (sum) {   // nothing is said of a pay of nothing
     p.tell(TR('lct.paid', String(sum)).color('gold'))
-    routesPay(p, sum)
+    routesPay(p, sum, 'lct')
   }
   if (!settled) { p.tell(TR('lct.waiting', brief.n).color('gray')); return }
   brief.entries.forEach(x => {
@@ -295,7 +295,7 @@ function lctPayOwed(s, p) {
   delete st.owed[id]
   lctSave(s, st)
   p.tell(TR('lct.bonus', String(sum)).color('gold'))
-  routesPay(p, sum)
+  routesPay(p, sum, 'lct')
 }
 PlayerEvents.loggedIn(e => lctPayOwed(e.server, e.player))
 

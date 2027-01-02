@@ -343,7 +343,7 @@ CH = [
         Q('sandbike', [('dune_vehicles:sandbike', 1)], [('dune_vehicles:seed_oil_can', 2), ('dunemm:spiced_ration', 8)], ['rubber'], 2, 0),
         Q('buggy', [('dune_vehicles:buggy', 1)], [('dune_vehicles:seed_oil_can', 4), ('dune:literjon', 2)], ['sandbike'], 4, -1),
         Q('kulon', ['custom:minecraft:lead'], [('dune:literjon', 1)], ['c04/spice'], 0, 2, icon='minecraft:lead'),
-        Q('ornithopter', [('dune_vehicles:ornithopter', 1)], [('dunemm:spice', 16), ('dune:solari', 32)], ['sandbike'], 4, 1),
+        Q('ornithopter', [('dune_ships:ship_kit=scout', 1)], [('dunemm:spice', 16), ('dune:solari', 32)], ['sandbike'], 4, 1),
     ]),
     ('c10', 'dunemm:spice_block', [
         Q('gather', ['check'], [('dune:solari', 64)],
@@ -375,6 +375,9 @@ def q(x):
 
 
 def stack(item, count=1):
+    if '=' in item:  # the kit of one ship: the ship is a component of the item
+        item, ship = item.split('=')
+        return '{ components: { "dune_ships:ship": "dune_ships:%s" }, count: %d, id: %s }' % (ship, count, q(item))
     return '{ count: %d, id: %s }' % (count, q(item))
 
 
@@ -391,8 +394,9 @@ def task(tid, spec, consume):
     if what.startswith('kill:'):
         return '{ entity: %s, id: "%s", type: "kill", value: %dL }' % (q(what[5:]), tid, n)
     # the amount belongs to the task, not to the item stack
-    return '{ %s%sid: "%s", item: %s, type: "item" }' % (
-        'consume_items: true, ' if consume else '', 'count: %dL, ' % n if n > 1 else '', tid, stack(what))
+    return '{ %s%sid: "%s", item: %s, %stype: "item" }' % (
+        'consume_items: true, ' if consume else '', 'count: %dL, ' % n if n > 1 else '', tid, stack(what),
+        'match_components: "fuzzy", ' if '=' in what else '')
 
 
 # A command reward would show a command block; give it the banner of its House instead.

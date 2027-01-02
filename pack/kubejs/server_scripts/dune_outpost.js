@@ -132,7 +132,7 @@ function outpostPlace(s, p) {
   if (!kind) return no('no_order')
   const o = outpostAdd(d, house, { x: x + 2, z: z + 2 }, frontId(p), st.day)
   if (typeof drdHeld == 'function') drdHeld(s, o, p)
-  if (price) dvTake(p, FRONT_NEEDS.sheet.item, price)
+  if (price) dvTake(p, FRONT_NEEDS.sheet.item, price, 'outpost')
   dvTake(p, 'dune:muster_' + kind, 1)
   outpostEnlist(o, FRONT_SQUADS[kind].slice())
   outpostBuild(s, o)
@@ -146,7 +146,7 @@ function outpostGiveFood(s, p) {
   let n = 0
   Object.keys(OUTPOST_EATS).forEach(k => {
     let item = FRONT_NEEDS[k].item, take = outpostFill(o, k, dvCount(p, item))
-    if (take) { dvTake(p, item, take); n += take }
+    if (take) { dvTake(p, item, take, 'outpost'); n += take }
   })
   if (n) outpostPut(s)
   p.tell(TR(n ? 'outpost.stocked' : 'outpost.no_food', n).color(n ? 'green' : 'red'))
@@ -177,7 +177,7 @@ function outpostLeave(s, p) {
   if (outpostMem.busy == o.id) { p.tell(TR('outpost.busy').color('red')); return }
   outpostRemove(d, o.id)
   outpostPut(s)
-  Object.keys(o.food).forEach(k => fieldGive(s, o.owner, FRONT_NEEDS[k].item, outpostBack(o, k)))
+  Object.keys(o.food).forEach(k => fieldGive(s, o.owner, FRONT_NEEDS[k].item, outpostBack(o, k), 'back.outpost'))
   fieldGive(s, o.owner, 'dunemm:spice', o.spice)
   // whole squads come back as the orders that raised them: the House's men on a House order
   const squads = Math.floor(o.men.length / 3), own = Math.min(squads, Math.round(o.men.filter(m => (FRONT_SQUADS[o.house] || []).indexOf(m) >= 0).length / 3))
@@ -273,7 +273,7 @@ function outpostOver(s, g, o, raid, near, what) {
   outpostPut(s)
   const pay = Math.round(frontScale(near.length).solari / 5)
   near.forEach(p => {
-    fieldGive(s, frontId(p), 'dune:solari', pay)
+    fieldGive(s, frontId(p), 'dune:solari', pay, 'outpost')
     addRep(p, 2, 'front', o.house)
   })
   outpostTell(s, o.house, TR('outpost.held', String(o.id), TR('house.' + raid.foe).color(WAR_TONES[raid.foe]), pay).color('green'))

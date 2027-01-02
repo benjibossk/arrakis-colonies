@@ -35,6 +35,11 @@
  },
  "result": {
   "id": "dune_vehicles:buggy",
-  "count": 1
+  "count": 1,
+  "components": {
+   "minecraft:custom_data": {
+    "NewBuggy": true
+   }
+  }
  }
 }

@@ -75,22 +75,26 @@ public final class DuneVehicles {
                 .icon(() -> new ItemStack(item(VehicleKind.ORNITHOPTER)))
                 .displayItems((params, out) -> {
                     out.accept(item(VehicleKind.SANDBIKE));
-                    out.accept(item(VehicleKind.BUGGY));
+                    addLooks(out, VehicleKind.BUGGY);
                     out.accept(item(VehicleKind.GROUNDCAR));
                     out.accept(item(VehicleKind.SUSPENSOR_SLED));
                     out.accept(item(VehicleKind.SUSPENSOR_SCARAB));
                     out.accept(FUEL_CAN.get());
                     out.accept(SEED_OIL_CAN.get());
                     KIT_ITEMS.values().forEach(kit -> out.accept(kit.get()));
-                    for (int variant = 0; variant < VehicleEntity.VARIANTS.length; variant++) {
-                        ItemStack stack = new ItemStack(item(VehicleKind.ORNITHOPTER));
-                        if (variant > 0) {
-                            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(variant));
-                        }
-                        out.accept(stack);
-                    }
+                    addLooks(out, VehicleKind.ORNITHOPTER);
                 })
                 .build());
+    }
+
+    private static void addLooks(CreativeModeTab.Output out, VehicleKind kind) {
+        for (int variant = 0; variant < VehicleEntity.variants(kind).length; variant++) {
+            ItemStack stack = new ItemStack(item(kind));
+            if (variant > 0) {
+                stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(variant));
+            }
+            out.accept(stack);
+        }
     }
 
     public DuneVehicles(IEventBus modBus) {

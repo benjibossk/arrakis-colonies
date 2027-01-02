@@ -1,5 +1,6 @@
 package fr.dune.ships;
 
+import dev.ryanhcode.sable.Sable;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -29,9 +30,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.AABB;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -50,9 +53,12 @@ final class ShipCommands {
                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                 .executes(c -> spawn(c, BlockPosArgument.getLoadedBlockPos(c, "pos"))))))
                 .then(Commands.literal("info").then(id().executes(ShipCommands::info)))
+                .then(Commands.literal("riders").then(id().executes(ShipCommands::riders)))
                 .then(Commands.literal("pack").then(id().executes(ShipCommands::pack)))
                 .then(Commands.literal("hook").then(id().then(Commands.argument("from", BlockPosArgument.blockPos())
-                        .then(Commands.argument("to", BlockPosArgument.blockPos()).executes(ShipCommands::hook)))))
+                        .then(Commands.argument("to", BlockPosArgument.blockPos()).executes(c -> hook(c, false))
+                                .then(Commands.literal("winch").executes(c -> hook(c, true)))))))
+                .then(Commands.literal("rehook").then(id().executes(ShipCommands::rehook)))
                 .then(Commands.literal("unhook").then(id().executes(ShipCommands::unhook)))
                 .then(Commands.literal("board").then(id().executes(ShipCommands::board)))
                 .then(Commands.literal("fuel").then(id().then(Commands.argument("percent",
@@ -151,7 +157,7 @@ final class ShipCommands {
         Direction front = helm.getBlockState().getValue(HelmBlock.FACING);
         Vector3d nose = craft.logicalPose().transformNormal(
                 new Vector3d(front.getStepX(), 0, front.getStepZ()), new Vector3d());
-        say(context, "%s %s: %s", shortId(helm), helm.ship(), helm.landed() ? "landed" : "in the air");
+        say(context, "%s %s: %s, %s", shortId(helm), helm.ship(), helm.landed() ? "landed" : "in the air", helm.wingState());
         say(context, "position %.2f %.2f %.2f, bottom %.2f, heading %.0f deg", pos.x(), pos.y(), pos.z(),
                 craft.boundingBox().minY(), Math.toDegrees(Math.atan2(-nose.x, nose.z)));
         say(context, "speed %.2f m/s (%.2f %.2f %.2f), turning %.1f deg/s, tilt %.1f deg", velocity.length(),
@@ -178,6 +184,34 @@ final class ShipCommands {
         return 1;
     }
 
+    /** Where everybody near the ship is, counted from the helm in the frame of the ship: a still passenger keeps the same numbers. */
+    private static int riders(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        HelmBlockEntity helm = find(context);
+        ServerSubLevel craft = helm.craft();
+        var box = craft.boundingBox();
+        AABB around = new AABB(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()).inflate(3);
+        List<Entity> near = new ArrayList<>(ShipBuilder.passengers(craft));
+        for (LivingEntity entity : craft.getLevel().getEntitiesOfClass(LivingEntity.class, around)) {
+            if (!near.contains(entity)) {
+                near.add(entity);
+            }
+        }
+        BlockPos zero = helm.getBlockPos();
+        Vector3d wheel = craft.logicalPose().transformPosition(new Vector3d(zero.getX(), zero.getY(), zero.getZ()), new Vector3d());
+        say(context, "helm %.3f %.3f %.3f;", wheel.x, wheel.y, wheel.z);
+        for (Entity entity : near) {
+            // somebody in a seat is already counted in the blocks of the ship
+            Vector3d at = new Vector3d(entity.getX(), entity.getY(), entity.getZ());
+            if (Sable.HELPER.getContaining(craft.getLevel(), at) != craft) {
+                craft.logicalPose().transformPositionInverse(at);
+            }
+            say(context, "%s %.3f %.3f %.3f %s %s %s;", entity.getScoreboardName(), at.x - zero.getX(), at.y - zero.getY(),
+                    at.z - zero.getZ(), entity.isPassenger() ? "seated" : "standing",
+                    ShipBuilder.holds(craft, entity) ? "aboard" : "loose", entity.onGround() ? "on_floor" : "in_air");
+        }
+        return near.size();
+    }
+
     private static int drive(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         HelmBlockEntity helm = find(context);
         float seconds = FloatArgumentType.getFloat(context, "seconds");
@@ -187,7 +221,7 @@ final class ShipCommands {
         return 1;
     }
 
-    private static int hook(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int hook(CommandContext<CommandSourceStack> context, boolean winch) throws CommandSyntaxException {
         HelmBlockEntity helm = find(context);
         ServerSubLevel craft = helm.craft();
         BoundingBox box = BoundingBox.fromCorners(BlockPosArgument.getLoadedBlockPos(context, "from"),
@@ -198,7 +232,11 @@ final class ShipCommands {
             throw error("Nothing to lift in this box");
         }
         long lifted = System.nanoTime();
-        helm.hook(craft, load);
+        if (winch) {
+            helm.winch(craft, load, "");
+        } else {
+            helm.hook(craft, load);
+        }
         say(context, "%s holds %s, mass %.0f under a ship of %.0f, lifted in %.0f ms", shortId(helm),
                 load.getUniqueId().toString().substring(0, 8), load.getMassTracker().getMass(),
                 craft.getMassTracker().getMass(), (lifted - start) / 1.0E6);
@@ -208,6 +246,19 @@ final class ShipCommands {
     /** Seats the player who runs it at the helm. */
     private static int board(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         find(context).takeSeat(context.getSource().getPlayerOrException(), null);
+        return 1;
+    }
+
+    /** Hooks again what a carryall has set down whole, as the hook key does. */
+    private static int rehook(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        HelmBlockEntity helm = find(context);
+        if (helm.cargo() != null) {
+            throw error("This ship holds something already");
+        }
+        if (!Lifts.again(helm, helm.craft())) {
+            throw error("Nothing set down under this ship");
+        }
+        say(context, "%s holds its load again", shortId(helm));
         return 1;
     }
 

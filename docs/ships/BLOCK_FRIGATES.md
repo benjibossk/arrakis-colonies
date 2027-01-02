@@ -16,11 +16,11 @@ flown in the game yet. Everything said here about weight is a judgement from the
 | Ship | Size x, y, z | Blocks | Block entities | Walkable cells | Crew stations | Other places | Suggested use |
 |---|---|---|---|---|---|---|---|
 | `block_shuttle` | 15 x 12 x 26 | 1243 | 4 | 136 | 6 | 4 of the 6 are passenger seats | first one to try in flight |
-| `block_frigate_atreides` | 25 x 19 x 52 | 6352 | 28 | 1076 | 5 | 6 beds, 3 mess seats, 6 hold seats | landed base until weight is measured |
+| `block_frigate_atreides` | 29 x 31 x 62 | 9383 | 29 | 2165 | 6 | 6 beds, 24 hold seats, 6 mess seats, 6 council seats | the heaviest ship of the pack |
 | `block_frigate_harkonnen` | 43 x 23 x 46 | 6815 | 28 | 1439 | 5 | 6 beds, 4 seats | landed base until weight is measured |
 | `block_frigate_corrino` | 23 x 28 x 60 | 4396 | 23 | 636 | 5 | 6 beds, 2 seats, throne | second group to try |
 | `block_frigate_smugglers` | 25 x 14 x 46 | 3592 | 23 | 460 | 5 | 5 beds | second group to try |
-| `block_troop_transport` | 25 x 18 x 41 | 5665 | 36 | 1233 | 19 | 12 bunks; 14 of the 19 are trooper seats | landed base until weight is measured |
+| `block_troop_transport` | 35 x 22 x 51 | 8873 | 36 | 2704 | 33 | 12 bunks; 28 of the 33 are trooper seats | 7381 kpg: as slow to answer as the Atreides frigate |
 | `block_heighliner` | 53 x 41 x 91 | 31030 | 4 | 2888 | 3 | gallery seats | fixed place, never assembled |
 
 ## How to read the coordinates
@@ -41,7 +41,8 @@ The script ends with an error, and does not write the faulty ship, if one of the
 - Every block id exists in the 1.21.1 jar or the pack's mods (needs `DUNE_CLIENT_DIR`; skipped without it).
 - Walking simulation from the ground: every station and room can be reached on foot, and no walkable edge drops dangerously.
 - Headroom of 3 on the decks (2 only in declared low zones), no dark cell inside, no hole to the sky except declared doors.
-- Heighliner only: the Atreides frigate fits in the docking hall.
+- Heighliner only: the smugglers' frigate fits in the docking hall.
+- No ship flies into the heighliner: a passage moves the players alone, so nothing in the game needs the Atreides frigate (larger than the hall) to fit. Should ships be carried one day, those wider than the hall moor outside, before the open mouth.
 
 ## Sources and labels
 
@@ -83,51 +84,60 @@ An off-white faceted wedge with a stepped belt, an undercut belly, a raked grey 
 
 ## Atreides frigate: `block_frigate_atreides`
 
-25 x 19 x 52 blocks (x, y, z), 6352 blocks, 28 block entities.
+29 x 31 x 62 blocks (x, y, z), 9383 blocks, 29 block entities, 7635 kpg computed.
 
-A long grey-green hull with a pale edge, olive bands, the white eagle of the house banner on both flanks, twin swept fins and two glowing drives.
+A tall concrete-grey slab on skids, after the landing ships of the film. The roof climbs by steps to the bow, where two
+flared shoulders lean out over the field with the bridge windows at their top. Between them a pale sloping face comes down
+to the ramp. Casting joints, water marks and the white hawk on both flanks break up the concrete.
 
-- **Deck 4**: hold with crates and six green seats, engine room aft with two copper machines. The entrance is the ramp under the chin.
-- **Deck 8**: mess at the bow, a gun sponson on each side, crew quarters with 6 beds, a free cabin aft to furnish.
-- **Deck 12**: bridge with commander, pilot and copilot behind the front window.
+- **Deck 4**: a hold seven blocks high with 24 green seats, engine room aft. The entrance is the ramp under the chin.
+- **Deck 12**: mess and a gun post in each shoulder, crew quarters with 6 beds, armoury aft.
+- **Deck 18**: council room with its table.
+- **Deck 24**: bridge across both shoulders: commander, pilot, copilot, navigator.
+
+The hull of before (25 x 19 x 52) is kept as `block_frigate_atreides_v1`: the mod still recognises ships built with it.
 
 | Station | Seat | Controls | Faces |
 |---|---|---|---|
-| Commander | 12, 13, 15 | 12, 13, 14 | north |
-| Pilot | 10, 13, 12 | 10, 13, 11 | north |
-| Copilot | 14, 13, 12 | 14, 13, 11 | north |
-| Gunner port | 3, 9, 12 | 2, 9, 12 | west |
-| Gunner starboard | 21, 9, 12 | 22, 9, 12 | east |
+| Commander | 14, 25, 14 | 14, 25, 13 | north |
+| Pilot | 14, 25, 10 | 14, 25, 9 | north |
+| Copilot | 21, 25, 6 | 21, 25, 5 | north |
+| Navigator | 7, 25, 6 | 7, 25, 5 | north |
+| Gunner port | 6, 13, 12 | 5, 13, 12 | west |
+| Gunner starboard | 22, 13, 12 | 23, 13, 12 | east |
 
 | Room | Standing point |
 |---|---|
-| Hold | 15, 5, 24 |
-| Engine room | 12, 5, 42 |
-| Mess | 13, 9, 6 |
-| Quarters | 16, 9, 30 |
-| Free cabin | 12, 9, 42 |
+| Hold | 14, 5, 32 |
+| Engine room | 14, 5, 51 |
+| Mess | 19, 13, 22 |
+| Quarters | 20, 13, 39 |
+| Armoury | 14, 13, 50 |
+| Council room | 18, 19, 27 |
+| Bridge | 17, 25, 17 |
 
 | Source | What it says | How it is used here |
 |---|---|---|
 | Wiki | `Hawk`: the red (sometimes green) hawk is worn on uniforms and ships. | The banner of the pack, and the films, show a pale eagle on green: that one is used, on both flanks. |
-| Wiki | House colours green, black and red. | Olive bands, white eagle on a green field, dark waterline. |
+| Wiki | House colours green, black and red. | White hawk on a green field on both flanks, green seats and beds inside. |
 | Wiki | `Shield`: ships can carry Holtzman shields. | Not built: there is no matching block. |
-| Film | Heavy, sober, stone-like Atreides ships. | Tuff hull, few openings. |
-| Ours | - | Fins, sponsons, all rooms and the crew of 5. Roof seams, inlaid panels, radiators, sensor boxes and hatch. |
+| Film | Heavy, sober, concrete-like Atreides ships, taller at the bow, a pale sloping face over the ramp. | Tuff hull in steps, flared shoulders, few openings. |
+| Ours | - | Gun posts, all rooms and the crew of 6, casting joints and water marks. |
 
 ## Harkonnen frigate: `block_frigate_harkonnen`
 
 43 x 23 x 46 blocks (x, y, z), 6815 blocks, 28 block entities.
 
-A plated egg lying on its side: dark seams, red bridge windows like two eyes over a dark field, rows of pale spheres under the
-belly, a ribbed roller on each side that holds a gunner, the ram's head of the house banner, black on red, on both flanks.
+A plated egg lying on its side: overlapping dark plates, grey bridge windows, rows of pale spheres under the belly, a ribbed
+roller on each side that holds a gunner. No emblem on the hull: none is seen on the ship of the reference.
+`block_frigate_harkonnen_v1` is the former hull, same size, with red glass and the ram's head.
 
 The egg of the reference stands **upright**. Inside this footprint (23 blocks high, stations kept in place) it cannot, so the
 ship keeps its lying orientation.
 
 - **Deck 4**: hold, entered by a five-wide ramp under the bow.
 - **Deck 8**: war room with a table and 4 red seats, a corridor through each roller to its gunner, weapon racks, quarters with 6 beds, tail room free to furnish.
-- **Deck 16**: bridge in a closed box behind the red windows, reached by a ladder from deck 8.
+- **Deck 16**: bridge in a closed box behind the grey windows, reached by a ladder from deck 8.
 
 | Station | Seat | Controls | Faces |
 |---|---|---|---|
@@ -221,50 +231,66 @@ Five beds for five stations.
 
 ## Troop transport (Sardaukar or Harkonnen): `block_troop_transport`
 
-25 x 18 x 41 blocks (x, y, z), 5665 blocks, 36 block entities.
+35 x 22 x 51 blocks (x, y, z), 8873 blocks, 36 block entities. The first version, 25 x 18 x 41, is kept as `block_troop_transport_v1`: a transport
+already built from it still folds into its kit, and the decor of the battle of Rakis is copied from it.
 
-A dark hexagonal prism with a cut-gem bow, chevron ribs with copper lines, one red eye slot and three glowing drives.
+A wide, low gem after the troopship: roof and keel each rise to a ridge, both ends are cut in triangles, dark beams run along every edge.
+A red slot and two pairs of lamps on the flat bow, thin copper veins on the plates, two ribbed drums on each flank, three drives across the stern.
 
-- **Deck 4**: troop deck, 14 seats facing each other, seven-wide bow ramp, stores aft.
-- **Deck 8**: gun deck with a gunner on each side, dormitory with 12 bunks on two levels, mess.
-- **Deck 12**: bridge, staff room with a table. Stairs are three wide.
+- **Deck 4**: troop deck, 18 seats facing each other, bow ramp, yellow and black lane to the stairs, stores aft.
+- **Deck 8**: gun deck with a gunner on each side, 10 more trooper seats, 12 bunks on two levels, mess.
+- **Deck 12**: bridge behind the red slot, staff room with a table. Stairs are three wide.
 
 | Station | Seat | Controls | Faces |
 |---|---|---|---|
-| Commander | 12, 13, 14 | 12, 13, 13 | north |
-| Pilot | 10, 13, 11 | 10, 13, 10 | north |
-| Copilot | 14, 13, 11 | 14, 13, 10 | north |
-| Gunner port | 5, 9, 10 | 4, 9, 10 | west |
-| Gunner starboard | 19, 9, 10 | 20, 9, 10 | east |
-| Trooper | 6, 5, 10 | - | - |
-| Trooper | 6, 5, 12 | - | - |
-| Trooper | 6, 5, 14 | - | - |
-| Trooper | 6, 5, 16 | - | - |
-| Trooper | 6, 5, 19 | - | - |
-| Trooper | 6, 5, 21 | - | - |
-| Trooper | 6, 5, 23 | - | - |
-| Trooper | 18, 5, 10 | - | - |
-| Trooper | 18, 5, 12 | - | - |
-| Trooper | 18, 5, 14 | - | - |
-| Trooper | 18, 5, 16 | - | - |
-| Trooper | 18, 5, 19 | - | - |
-| Trooper | 18, 5, 21 | - | - |
-| Trooper | 18, 5, 23 | - | - |
+| Commander | 17, 13, 14 | 17, 13, 13 | north |
+| Pilot | 15, 13, 10 | 15, 13, 9 | north |
+| Copilot | 19, 13, 10 | 19, 13, 9 | north |
+| Gunner port | 5, 9, 17 | 4, 9, 17 | west |
+| Gunner starboard | 29, 9, 17 | 30, 9, 17 | east |
+| Trooper | 11, 5, 16 | - | - |
+| Trooper | 11, 5, 18 | - | - |
+| Trooper | 11, 5, 20 | - | - |
+| Trooper | 11, 5, 22 | - | - |
+| Trooper | 11, 5, 24 | - | - |
+| Trooper | 11, 5, 26 | - | - |
+| Trooper | 11, 5, 28 | - | - |
+| Trooper | 11, 5, 30 | - | - |
+| Trooper | 11, 5, 32 | - | - |
+| Trooper | 23, 5, 16 | - | - |
+| Trooper | 23, 5, 18 | - | - |
+| Trooper | 23, 5, 20 | - | - |
+| Trooper | 23, 5, 22 | - | - |
+| Trooper | 23, 5, 24 | - | - |
+| Trooper | 23, 5, 26 | - | - |
+| Trooper | 23, 5, 28 | - | - |
+| Trooper | 23, 5, 30 | - | - |
+| Trooper | 23, 5, 32 | - | - |
+| Trooper | 12, 9, 8 | - | - |
+| Trooper | 12, 9, 10 | - | - |
+| Trooper | 12, 9, 12 | - | - |
+| Trooper | 12, 9, 14 | - | - |
+| Trooper | 12, 9, 16 | - | - |
+| Trooper | 22, 9, 8 | - | - |
+| Trooper | 22, 9, 10 | - | - |
+| Trooper | 22, 9, 12 | - | - |
+| Trooper | 22, 9, 14 | - | - |
+| Trooper | 22, 9, 16 | - | - |
 
 | Room | Standing point |
 |---|---|
-| Troop deck | 12, 5, 19 |
-| Gun deck | 12, 9, 10 |
-| Dormitory | 12, 9, 19 |
-| Mess | 16, 9, 33 |
-| Staff room | 16, 13, 27 |
+| Troop deck | 17, 5, 26 |
+| Gun deck | 26, 9, 17 |
+| Dormitory | 24, 9, 26 |
+| Mess | 21, 9, 40 |
+| Staff room | 20, 13, 34 |
 
 | Source | What it says | How it is used here |
 |---|---|---|
-| Wiki | `Desert_War`, `Thufir_Hawat`: a troop carrier with about 300 Sardaukar was destroyed by a Fremen ornithopter. | Function of the ship. Reduced to 14 seats and 12 bunks at our scale. |
+| Wiki | `Desert_War`, `Thufir_Hawat`: a troop carrier with about 300 Sardaukar was destroyed by a Fremen ornithopter. | Function of the ship. Reduced to 28 seats and 12 bunks at our scale. |
 | Wiki | `Battle_of_Arrakeen`: Fremen boarded captured Sardaukar ships under Atreides banners. | No fixed crest on the hull, so it can change hands. |
-| Film | Dark, sharp-edged, monolithic military ships. | Hexagonal section, deepslate, one eye slot. |
-| Ours | - | Capacity, side guns, dormitory, mess, staff room, tuff and deepslate faces, yellow and black lane on the troop deck. |
+| Film | The Sardaukar troopship: a faceted hull wider than it is high, triangular cuts at both ends, beams along the edges, drums on the flanks. | Shape and proportions of the hull. |
+| Ours | - | Capacity, side guns, dormitory, mess, staff room, tuff and deepslate faces, red slot, lane on the troop deck. |
 
 ## Guild heighliner (docking hall section): `block_heighliner`
 
@@ -274,8 +300,8 @@ A dark hexagonal prism with a cut-gem bow, chevron ribs with copper lines, one r
 place and must not be assembled. It is an oval tunnel with ring ribs, open to the north, closed at the south end.
 
 - **Ground**: nine-wide stairs up to the mouth.
-- **Deck 8**: docking hall, about 27 wide, 62 long and 25 high, with lights along the pad. The Atreides frigate fits
-  inside by calculation; this is the only frigate checked.
+- **Deck 8**: docking hall, about 27 wide, 62 long and 25 high, with lights along the pad. The smugglers' frigate
+  fits inside by calculation; this is the only frigate checked. The Atreides frigate is now too tall for it.
 - **Deck 16**: balcony at the end of the hall (two flights of stairs), a passenger gallery along each side with bays
   over the hall and orange portholes, and the Navigator's chamber behind the balcony: an orange tank with a pale figure
   in it, one attendant seat and two Steersman seats, barrels.

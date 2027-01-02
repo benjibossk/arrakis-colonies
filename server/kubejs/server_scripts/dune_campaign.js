@@ -240,7 +240,7 @@ function cmpEnded(s, c, pay) {
   frontKeep(s, 'dune_campaign_mem', mem)
   cmpTellHouse(s, c, TR('cmp.end.' + c.end).color('gold'))
   Object.keys(pay).forEach(id => {
-    fieldGive(s, id, 'dune:solari', pay[id])
+    fieldGive(s, id, 'dune:solari', pay[id], 'campaign')
     let p = frontOnline(s, id)
     if (p) p.tell(TR('cmp.paid', String(pay[id])).color('green'))
   })
@@ -374,7 +374,7 @@ function cmpStoreCmd(s, p) {
   Object.keys(CMP_STOCK).forEach(k => {
     let item = FRONT_NEEDS[k].item, n = Math.min(dvCount(p, item), CMP_STOCK[k][1] - c.stock[k])
     took[k] = 0
-    if (n > 0) { dvTake(p, item, n); took[k] = cmpStore(c, k, n) }
+    if (n > 0) { dvTake(p, item, n, 'campaign'); took[k] = cmpStore(c, k, n) }
   })
   if (!Object.keys(took).some(k => took[k] > 0)) return cmpNo(p, 'nothing')
   cmpPut(s, c)

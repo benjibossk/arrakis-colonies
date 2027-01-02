@@ -476,7 +476,7 @@ function hnaBuy(s, p, id) {
   if (!price || !hnaOn(s)) return
   if (!poisonSeller(p) || getRep(p, 'smugglers') < 0) { p.tell(TR('poison.far').color('red')); return }
   if (dvCount(p, 'dune:solari') < price) { p.tell(TR('poison.poor', String(price)).color('red')); return }
-  dvTake(p, 'dune:solari', price)
+  dvTake(p, 'dune:solari', price, 'handarms')
   p.give(Item.of('dune:' + id))
 }
 

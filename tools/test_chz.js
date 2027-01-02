@@ -129,7 +129,7 @@ function world() {
     have.run = have.run || n.run
     Object.values(n.kids).forEach(k => merge(have.kids, k))
   }
-  vm.createContext(ctx)
+  vm.createContext(Object.assign(ctx, require('./fake_ledger.js')))
   const files = ['dune_chz_engine.js', 'dune_chz.js', 'dune_chz_vine.js', 'dune_chz_fog.js'].filter(f => fs.existsSync(path.join(DIR, f)))
   vm.runInContext(files.map(read).join('\n'), ctx)
   w.js = code => vm.runInContext(code, ctx)

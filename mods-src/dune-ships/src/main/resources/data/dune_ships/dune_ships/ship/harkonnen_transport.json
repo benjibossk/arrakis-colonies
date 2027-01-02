@@ -1,7 +1,7 @@
 {
   "structure": "dune:block_harkonnen_transport",
-  "helm": [11, 3, 7],
-  "pilot_seat": [11, 3, 8],
+  "helm": [17, 3, 7],
+  "pilot_seat": [17, 3, 8],
   "speed": 13.0,
   "acceleration": 3.0,
   "climb": 5.0,
@@ -10,5 +10,6 @@
   "tank": 60000,
   "burn": 1.2,
   "house": "harkonnen",
-  "previous": [{"structure": "dune:block_harkonnen_transport_v1", "helm": [6, 3, 3]}]
+  "previous": [{"structure": "dune:block_harkonnen_transport_v2", "helm": [11, 3, 7]},
+               {"structure": "dune:block_harkonnen_transport_v1", "helm": [6, 3, 3]}]
 }

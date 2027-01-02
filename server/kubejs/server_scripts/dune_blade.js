@@ -115,7 +115,7 @@ function bladeAsk(s, p, n) {
   if (!st.open) return bladeNo(p, 'closed')
   if (n > 1 && !book.won[n - 1]) return bladeNo(p, 'order')
   if (dvCount(p, 'dune:solari') < BLADE.account) return bladeNo(p, 'solari')
-  dvTake(p, 'dune:solari', BLADE.account)
+  dvTake(p, 'dune:solari', BLADE.account, 'blade')
   const said = bladeAccount(String(p.uuid), n)
   p.tell(TR('blade.account', bladeName(n), TR('blade.style.' + said[0]), TR('blade.style.' + said[1])).color('white'))
   p.tell(TR('blade.account.doubt').color('gray'))
@@ -226,14 +226,14 @@ function bladeWon(s, p, bout) {
     bladeSave(s)
     if (!res.first) return
     p.tell(TR('blade.cup.won', TR('blade.cup.' + (bout.n + 1)), String(res.pay)).color('gold'))
-    routesPay(p, res.pay)
+    routesPay(p, res.pay, 'blade')
     if (typeof eraDeed == 'function') eraDeed(s, 'blade')
   } else {
     let res = bladeWin(book, bout.n)
     bladeSave(s)
     if (!res.first) return
     p.tell(TR('blade.won', bladeName(bout.n), String(res.pay)).color('gold'))
-    routesPay(p, res.pay)
+    routesPay(p, res.pay, 'blade')
     if (res.guard) p.tell(TR('blade.learned', TR('blade.guard.' + res.guard)).color('green'))
   }
   if (!book.rank && bladeRanked(book)) {

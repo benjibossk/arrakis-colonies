@@ -209,7 +209,7 @@ function tenderAccepted(s, st, team) {
   tenderSave(s, st)
   let pay = tenderPay(t.target), share = Math.floor(pay / Math.max(1, here.length))
   here.forEach(q => {
-    routesPay(q, share)   // dune_plans.js
+    routesPay(q, share, 'tender')   // dune_plans.js
     q.tell(tenderVoice(TR('tender.won', tenderGoods(t.product), here.map(x => String(x.username)).join(', '))))
     q.tell(TR('tender.paid', String(share)).color('green'))
     soundAt(q.level, q.x, q.y, q.z, 'minecraft:ui.toast.challenge_complete', 'player', 1, 1)
@@ -425,7 +425,7 @@ function tenderInspect(s, p) {
   let fee = tenderFee(t.tries)
   if (fee) {
     if (dvCount(p, 'dune:solari') < fee) { p.tell(TR('choam.poor', String(fee)).color('red')); return }
-    dvTake(p, 'dune:solari', fee)
+    dvTake(p, 'dune:solari', fee, 'tender')
   }
   tenderStage(t, 'proof')
   m.st.num++

@@ -114,7 +114,7 @@ function hlmName(p, n) {
   const d = hlmOf(at.stack), fee = HLM.fee[at.kind], custom = at.stack.get($HlmData.CUSTOM_NAME)
   if (hlmNamed(d) || n < 0 || n > HLM.names || n == 0 && !custom) return
   if (dvCount(p, fee[0]) < fee[1]) { sietchSays(p, at.m.who, TR('hlm.poor')); return }
-  dvTake(p, fee[0], fee[1])
+  dvTake(p, fee[0], fee[1], 'hlm')
   if (n == 0) d.own = at.stack.hoverName.getString()
   else d.n = n
   hlmBearer(d, String(p.username))
@@ -128,7 +128,7 @@ function hlmWork(p) {
   const d = hlmOf(at.stack), why = hlmStepRefuse(d, at.kind, id => dvCount(p, id))
   if (why) { sietchSays(p, at.m.who, why == 'young' ? TR('hlm.young', String(HLM.steps[d.t].need - d.ids.length)) : TR('hlm.' + why)); return }
   // all is there: taken and written in the same tick
-  hlmCost(d, at.kind).forEach(c => dvTake(p, c[0], c[1]))
+  hlmCost(d, at.kind).forEach(c => dvTake(p, c[0], c[1], 'hlm'))
   d.t++
   hlmBearer(d, String(p.username))
   hlmWrite(at.stack, d)

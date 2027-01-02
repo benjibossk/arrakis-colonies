@@ -2,6 +2,7 @@
   "structure": "dune:block_frigate_smugglers",
   "helm": [7, 5, 3],
   "pilot_seat": [7, 5, 4],
+  "previous": [{"structure": "dune:block_frigate_smugglers_v1", "helm": [7, 5, 3]}],
   "speed": 14.0,
   "acceleration": 2.5,
   "climb": 5.0,

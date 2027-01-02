@@ -19,14 +19,16 @@ function routesOpen(p) {
 }
 // By stacks: with a full bag the rest falls on the ground, and a pile of more than 99 is lost when the chunk is saved
 // On the death screen the bag is about to be thrown away: the pay is written down and given with the new body
-function routesPay(p, n) {
+function routesPay(p, n, src) {
   if (!p.isAlive()) {
     let due = routesDue(p.server)
     due[String(p.uuid)] = (due[String(p.uuid)] || 0) + n
     p.server.persistentData.putString('dune_pay_due', JSON.stringify(due))
+    if (src !== null) ledAway(p.server, String(p.uuid), src, n)
     return
   }
   for (let left = n; left > 0; left -= 64) p.give(Item.of('dune:solari', Math.min(64, left)))
+  if (src !== null) ledNote(p, src, n)
 }
 function routesDue(s) {
   try { return JSON.parse(String(s.persistentData.getString('dune_pay_due')) || '{}') } catch (err) { console.error('[dune] the pay due could not be read: ' + err); return {} }
@@ -36,7 +38,8 @@ PlayerEvents.respawned(e => {
   if (!n) return
   delete due[id]
   e.server.persistentData.putString('dune_pay_due', JSON.stringify(due))
-  routesPay(e.player, n)
+  routesPay(e.player, n, null)
+  if (e.player.isAlive()) ledPaid(e.player, n, 'pay.due')
 })
 const planItem = plan => 'dune:schematic_' + plan
 const planName = plan => Text.translate('item.dune.schematic_' + plan)
@@ -142,7 +145,7 @@ function plansBuy(s, p, plan) {
     p.tell(TR('plan.no.' + why, TR('lead.name.' + house), String(why == 'rep' ? PLAN_PRICE.rep : why == 'money' ? PLAN_PRICE.solari : PLAN_PRICE.days)).color('red'))
     return
   }
-  dvTake(p, 'dune:solari', PLAN_PRICE.solari)
+  dvTake(p, 'dune:solari', PLAN_PRICE.solari, 'plans')
   const now = planBuy(st, team, plan, day)
   plansSave(s, st)
   planNews(s, p, team, plan, now)

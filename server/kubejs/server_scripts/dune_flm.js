@@ -290,7 +290,7 @@ function flmBuy(s, p, id) {
   if (!price || !flmOn(s)) return
   if (!poisonSeller(p) || getRep(p, 'smugglers') < 0) { p.tell(TR('poison.far').color('red')); return }
   if (dvCount(p, 'dune:solari') < price) { p.tell(TR('poison.poor', String(price)).color('red')); return }
-  dvTake(p, 'dune:solari', price)
+  dvTake(p, 'dune:solari', price, 'flm')
   p.give(Item.of('dune:' + id))
 }
 ServerEvents.commandRegistry(e => {

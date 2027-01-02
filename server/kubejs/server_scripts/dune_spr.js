@@ -113,7 +113,7 @@ function sprHire(s, p, pick) {
   if (!sprMem.test && campNow(s) < next) { p.tell(TR('spr.rest', String(Math.ceil((next - campNow(s)) / 1200))).color('red')); return false }
   if (!sprMem.test) {
     if (dvCount(p, DV_MONEY.solari) < SPR.fee) return no('no_money')
-    dvTake(p, DV_MONEY.solari, SPR.fee)
+    dvTake(p, DV_MONEY.solari, SPR.fee, 'spr')
   }
   let n = s.persistentData.getInt('spr_count') + 1
   s.persistentData.putInt('spr_count', n)
@@ -173,7 +173,7 @@ function sprFinish(s, run, site) {
   if (site.s === 'live') { site.s = 'spr_end'; sprKeepSite(s, site) }
   Object.keys(shares).forEach(id => {
     if (shares[id] <= 0) return
-    fieldGive(s, id, DV_MONEY.spice, shares[id])
+    fieldGive(s, id, DV_MONEY.spice, shares[id], 'spr')
     let p = frontOnline(s, id)
     if (p) p.tell(TR('spr.paid', String(shares[id])).color('gold'))
   })
@@ -187,7 +187,7 @@ function sprCancel(s, run, site, why) {
   if (site != null) {
     sprDrop(s, site)
   }
-  if (run.fee > 0) fieldGive(s, run.owner, DV_MONEY.solari, run.fee)
+  if (run.fee > 0) fieldGive(s, run.owner, DV_MONEY.solari, run.fee, 'back.spr')
 }
 
 // The site is no longer wanted: once the ground has been touched, it is put back from the saved terrain
@@ -578,7 +578,7 @@ function sprCommand(s, p, verb, arg, n) {
     if (!run.call) return no('no_call')
     if (run.call.id == 'scout' && verb == 'yes' && !run.test) {
       if (dvCount(p, DV_MONEY.solari) < SPR.scout) return no('no_money')
-      dvTake(p, DV_MONEY.solari, SPR.scout)
+      dvTake(p, DV_MONEY.solari, SPR.scout, 'spr')
     }
     let id = sprAnswer(run, verb == 'yes')
     sprKeep(s, run)

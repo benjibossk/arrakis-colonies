@@ -41,3 +41,33 @@ To add a fuel without code, put an item in `#dune_fuel:vegetable_fuel` (ground e
 `#dune_fuel:refined_spice` (every engine and ship, 6 000), or a fluid in the fluid tag
 `#dune_fuel:vegetable_fuel` so that a spout fills the seed oil can with it. A fuel worth another figure needs its own
 line in a datapack. A container is given back when the item has a crafting remainder (a bucket, the can).
+
+## The buggy of each House
+
+Seven looks, one box, the same seats, kits and numbers. The look is the `Variant` already saved on the entity and the
+`custom_model_data` of the item: 0 Atreides, 1 Harkonnen, 2 Corrino, 3 Fremen, 4 Bene Gesserit, 5 Smugglers, 6 CHOAM.
+Never reorder them (`Houses.java`, and `HOUSES` in `tools/vehicles_mod_buggies.py`).
+
+The recipe gives a marked item (`custom_data` `NewBuggy`), by hand or by machine. The mark becomes the House of the
+first player who takes, carries or uses it, and never changes after that; without a House it is the Atreides one. An
+item without the mark, such as an older buggy, one from `/give` or one picked up, is left alone, so a script that hands
+out a buggy must add the mark or the number itself. The CHOAM one is sold at the counter
+of a CHOAM factor (`dune_choam.js`): 160 solari, only to the holder of the ten shares.
+
+Tests: `node tools/test_buggy_houses.js`, `node tools/test_choam_buggy.js`.
+
+## Sizes
+
+Length x width x height of the model in blocks, without kits, next to a player of 1.8 blocks. The collision box is square.
+
+| Vehicle | Model | Collision box (width x height) |
+|---|---|---|
+| Sandbike | 3.67 x 2.26 x 1.70 | 1.7 x 1.2 |
+| Buggy | 5.19 x 3.59 x 2.6 (2.94 with the gun mount) | 2.75 x 2.5 |
+| Groundcar | 3.13 x 2.00 x 2.13 | 2.5 x 2.15 |
+| Royal Cart | 4.73 x 2.98 x 3.50 | 3.0 x 3.5 |
+| Suspensor sled | 5.38 x 2.53 x 2.25 | 2.4 x 1.9 |
+| Suspensor scarab | 4.86 x 2.62 x 2.48 | 2.75 x 2.5 |
+
+A garage door needs 4 blocks of width and 3 of height for the buggy, and 6 of depth: its hull runs about 1.2 blocks past the collision box at each end.
+That is the Atreides one; the others are 4.8 to 5.1 long and 3.65 to 3.8 wide, but the spiked wheels of the Harkonnen one take 4.01: give it 5 blocks.

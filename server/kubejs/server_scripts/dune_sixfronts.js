@@ -150,7 +150,7 @@ function sixRigSecond(s) {
     sixSlotKeep(s, { op: f.id, i: 0, mid: mid, site: sixRigSite(mid, 0) })
     return
   }
-  DEEP_KINDS[SIX_RIG] = DEEP_KINDS[SIX_RIG] || { w: 27, h: 20, l: 54, name: 'harvester', event: true }
+  DEEP_KINDS[SIX_RIG] = DEEP_KINDS[SIX_RIG] || { w: 27, h: 18, l: 54, name: 'harvester', event: true }
   const rig = slot.site
   let mine = want && slot.op == f.id
   if (want && !mine) {

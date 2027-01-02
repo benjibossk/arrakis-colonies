@@ -159,6 +159,7 @@ function vrdEnd(s, run, how) {
   won.forEach(p => {
     p.tell(TR('vil.raid.won', vilSietch(v), vilOwn(v, String(p.uuid))).color('green'))
     p.give(Item.of(prize[0], Math.max(1, Math.floor(prize[1] / 4))))
+    ledItem(p, prize[0], Math.max(1, Math.floor(prize[1] / 4)), 'villages_raids')
     musicMoment(p, 'victory')
   })
 }

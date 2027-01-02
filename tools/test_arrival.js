@@ -36,7 +36,7 @@ function world(disk, edit) {
   const sites = disk.sites
   const mc = n => ({ of: () => ({}), Types: {}, WORLD_SURFACE: n })
   const ev = list => (a, b) => list.push(b || a)
-  const ctx = vm.createContext({
+  const ctx = vm.createContext({ ...require('./fake_ledger.js'),
     console: { error: t => { throw new Error(t) }, info() {}, log() {} }, JSON: JSON, Math: Math,
     PlayerEvents: { loggedIn: ev(on.login), respawned: ev(on.respawn), loggedOut() {}, tick() {} },
     ServerEvents: { tick: ev(on.tick), commandRegistry() {}, loaded() {} },

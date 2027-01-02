@@ -53,7 +53,7 @@ function schoolJoin(s, p, id) {
   if (dvCount(p, 'dune:solari') < SCHOOL_FEE.solari || dvCount(p, 'dunemm:spice') < SCHOOL_FEE.spice) {
     return p.tell(TR('school.poor', String(SCHOOL_FEE.solari), String(SCHOOL_FEE.spice)).color('red'))
   }
-  dvTake(p, 'dune:solari', SCHOOL_FEE.solari)
+  dvTake(p, 'dune:solari', SCHOOL_FEE.solari, 'schools')
   dvTake(p, 'dunemm:spice', SCHOOL_FEE.spice)
   // the day's use is not given back by changing school
   p.persistentData.putString('school', id)

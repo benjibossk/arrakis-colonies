@@ -330,7 +330,7 @@ function psgSettle(s, st) {
   if (!pay.length) return
   psgSave(s, st)
   pay.forEach(x => {
-    routesPay(x[0], x[1])   // dune_plans.js
+    routesPay(x[0], x[1], 'presage')   // dune_plans.js
     x[0].tell(TR('psg.paid', String(x[1])).color('gold'))
   })
 }

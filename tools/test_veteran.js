@@ -718,7 +718,7 @@ m('three of a trait', E, 'const VET_SAME = 2', 'const VET_SAME = 3', () => battl
 m('a trait moves nobody outside', V, 'if (want) return vetObey(s, en, m, who, want, p)', '', () => ways())
 m('a trait moves nobody at the front', V, "if (vetObey(s, en, m, who, want, p)) en.addTag('vet_stay')", '', () => atFront('bold', 'attack'))
 m('the squad takes him back', V, "if (vetObey(s, en, m, who, want, p)) en.addTag('vet_stay')", 'vetObey(s, en, m, who, want, p)', () => atFront('bold', 'attack'))
-m('goods are free', V, 'if (st.cost) dvTake(p, item, st.cost)', '', () => company())
+m('goods are free', V, "if (st.cost) dvTake(p, item, st.cost, 'veteran')", '', () => company())
 m('every meeting is near', V, 'VET_STORIES[m.story].far))', 'false))', () => company())
 m('the wall is written again and again', V, 'if (ix.wall.length == 1 && ix.wall[0].getTags().contains(mark)) return', '', () => wall())
 m('the company is praised every time', V, 'q.whole = changed = true', 'changed = true', () => wall())

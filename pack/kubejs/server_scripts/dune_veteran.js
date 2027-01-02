@@ -534,7 +534,7 @@ function vetAct(s, p, i, what, arg) {
     if (st.cost && dvCount(p, item) < st.cost) return no(st.pay || 'solari', st.cost)
     vetPick(m, arg, vetMeetAt(s, p, VET_STORIES[m.story].far))
     vetPut(s, d) // chosen before it is paid: never twice
-    if (st.cost) dvTake(p, item, st.cost)
+    if (st.cost) dvTake(p, item, st.cost, 'veteran')
     return vetWay(p, m)
   }
   if (what == 'end') {

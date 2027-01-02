@@ -501,7 +501,7 @@ function crsSettle(s, st) {
   if (!pay.length) return
   crsSave(s, st)
   pay.forEach(x => {
-    routesPay(x[0], x[1])   // dune_plans.js
+    routesPay(x[0], x[1], 'crossing')   // dune_plans.js
     x[0].tell(TR('crs.paid', String(x[1])).color('gold'))
   })
 }
@@ -686,7 +686,7 @@ function crsTake(s, p, name) {
   if (why) { p.tell(TR('crs.no.' + why, crsItem(way.need[0])).color('red')); return }
   let cost = crsChoose(run, leg, name)
   crsSave(s, st)
-  if (cost.use) dvTake(p, id, cost.use)   // dune_voyages.js
+  if (cost.use) dvTake(p, id, cost.use, 'crossing')   // dune_voyages.js
   let here = crsHere(s, run)
   if (cost.water) here.forEach(q => crsThirst(q, cost.water))
   crsSay(s, run, TR('crs.chosen', String(p.username), TR('crs.w.' + leg.kind + '.' + name)).color('aqua'))
