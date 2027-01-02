@@ -26326,7 +26326,7 @@ hash = "fd82122eb17cf14ec9a1ae4ae5d6dfc5b6cd7b4f04479e0ec1a4487009e8a3ce"
 
 [[files]]
 file = "kubejs/server_scripts/dune_errands.js"
-hash = "08994d4ce50d51e1ba49ed74445c015c7fe1b8f5d99337ad43cc93a744ad9d84"
+hash = "4307369ece8ec5686c37bc878a7d235d54a5d792af443adb4ebbc2ac0ed3bafb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_errands_engine.js"
@@ -26418,7 +26418,7 @@ hash = "3c42fdc94d83a60c43c4a5a07b53a8973d8663f2d483f420235083418e66e2ac"
 
 [[files]]
 file = "kubejs/server_scripts/dune_found_houses.js"
-hash = "f85a33076afe2e58107d6aa8a3cb7eefd01ec9dbc1deac19378b57bd71cdb1ca"
+hash = "2e851afff386cd75a8fd9a169f6f83361f3fec5dd48cd95829d778fe44745019"
 
 [[files]]
 file = "kubejs/server_scripts/dune_freight.js"

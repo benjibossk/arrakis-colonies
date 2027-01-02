@@ -204,7 +204,8 @@ function errClose(s, p, st, run) {
 
 // ---------- clicking somebody ----------
 // What a click on this entity does for one request of "owner", clicked by p (owner or teammate). true: something was said
-function errTouch(s, p, owner, st, run, en) {
+// remind: false for what the click settles, true for what is still awaited (said only when nothing could be settled)
+function errTouch(s, p, owner, st, run, en, remind) {
   const req = errFind(run.id), id = String(en.uuid), mine = en.tags.contains('dune_err_' + run.code)
   if (!req) return false
   if (req.fam == 'find' && mine && run.stage != 'back') {
@@ -230,7 +231,7 @@ function errTouch(s, p, owner, st, run, en) {
     return true
   }
   if (req.fam == 'find' && run.stage == 'back' || req.fam == 'bounty' && run.stage == 'clear') { errFinish(s, owner, st, run, en); return true }
-  if (String(owner.uuid) != String(p.uuid)) return false
+  if (!remind || String(owner.uuid) != String(p.uuid)) return false
   errSay(p, en, TR('dmd.remind').color('white').append(' ').append(errHint(p, req, run).color('gray')))
   errButtons(s, p, [errButton('drop', 'red', '/dune_errand drop ' + run.n)])
   return true
@@ -240,9 +241,10 @@ ItemEvents.entityInteracted(e => {
   if (!p || !s || String(e.hand) != 'MAIN_HAND' || !errOpen(s) || p.isCrouching()) return
   if (String(p.mainHandItem.id) == 'dune:poison_vial') return
   const team = errTeam(p)
-  for (var i = 0; i < team.length; i++) {
-    let owner = team[i], st = errGet(owner), runs = st.run.slice()
-    for (var k = 0; k < runs.length; k++) if (errTouch(s, p, owner, st, runs[k], en)) { e.cancel(); return }
+  // twice: somebody who waits for one thing may also be the one a message is for
+  for (var i = 0; i < team.length * 2; i++) {
+    let owner = team[i % team.length], st = errGet(owner), runs = st.run.slice()
+    for (var k = 0; k < runs.length; k++) if (errTouch(s, p, owner, st, runs[k], en, i >= team.length)) { e.cancel(); return }
   }
   if (!errKind(en)) return
   if (typeof fndClue == 'function' && fndClue(s, p, en)) { e.cancel(); return }   // dune_found.js
