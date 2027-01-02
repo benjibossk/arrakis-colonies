@@ -26142,7 +26142,7 @@ hash = "b64c1c097f06ff96f679b9462ba9a4d00a3f3db3cabec1054794df14a8c30037"
 
 [[files]]
 file = "kubejs/server_scripts/dune_choam.js"
-hash = "1ce5ff4ec5bd5924322a8b4b3975d6c077a3091797f5f4c6cf710406abc0e6ad"
+hash = "9d776004a2d6f2fc10a00a8bcc5a211640be5fa64942d1b3a91ca6b6809dd080"
 
 [[files]]
 file = "kubejs/server_scripts/dune_chz.js"

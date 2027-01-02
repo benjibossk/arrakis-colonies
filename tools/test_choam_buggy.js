@@ -12,6 +12,8 @@ const g = { ItemEvents: events, ServerEvents: events, console, Text: { translate
   TR: (key, ...a) => ({ key, a, color() { return this } }), TO: (key, ...a) => ({ translate: key, with: a }),
   Item: { of: (id, n) => ({ id, n }) }, smugNear: () => near, getFaction: () => 'harkonnen', warMarketLines: () => [], warGet: () => ({}),
   warBoardButton: () => ({}), warLandsOf: () => [], WAR_LANDS: {}, dvTellraw: (s, p, row) => rows.push(...row) }
+const booked = []
+g.ledItem = (p, item, n, source) => booked.push([String(item), n, source].join(' '))
 vm.createContext(g)
 vm.runInContext(['dvGive', 'dvCount', 'dvTake', 'dvButton'].map(pick).join('') + read('server/kubejs/server_scripts/dune_choam.js') +
   '\nthis.CHOAM = CHOAM; this.BUGGY = CHOAM_BUGGY', g)
@@ -49,6 +51,7 @@ refused(player(g.CHOAM.max, g.BUGGY.price - 1), 'choam.poor')
 refused(player(g.CHOAM.max, g.BUGGY.price, SLOTS - 3), 'choam.buggy_room')
 near = false; refused(player(g.CHOAM.max, 1000), 'choam.far'); near = true
 const p = click(player(g.CHOAM.max, 200))
+assert(booked.includes('dune:solari ' + g.BUGGY.price + ' choam') || booked.includes('dune:solari -' + g.BUGGY.price + ' choam'), booked.join())
 assert.strictEqual(p.said, 'choam.buggy_sold'); assert.strictEqual(p.solari(), 200 - g.BUGGY.price); assert.strictEqual(p.got.length, 1)
 click(player(g.CHOAM.max, g.BUGGY.price, SLOTS - 4))   // one slot left is enough
 

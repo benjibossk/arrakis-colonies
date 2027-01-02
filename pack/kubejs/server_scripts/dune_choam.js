@@ -152,8 +152,8 @@ function choamBuggy(s, p) {
   if (p.persistentData.getInt('choam_shares') < CHOAM.max) { choamSays(p, TR('choam.buggy_shares', String(CHOAM.max))); return }
   if (dvCount(p, 'dune:solari') < CHOAM_BUGGY.price) { choamSays(p, TR('choam.poor', String(CHOAM_BUGGY.price))); return }
   if (p.inventory.getFreeSlot() < 0) { choamSays(p, TR('choam.buggy_room')); return }   // asked before the money is taken
-  dvTake(p, 'dune:solari', CHOAM_BUGGY.price)
-  dvGive(s, p, CHOAM_BUGGY.item, 1)
+  dvTake(p, 'dune:solari', CHOAM_BUGGY.price, 'choam')
+  dvGive(s, p, CHOAM_BUGGY.item, 1, 'choam')
   choamSays(p, TR('choam.buggy_sold'))
 }
 
