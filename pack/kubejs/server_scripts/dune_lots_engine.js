@@ -65,7 +65,7 @@ const LOTS = [
   { id: 'spicerun', cmd: 'dune_spicerun', wave: 0, open: true, when: { colony: 1, mission: 5 }, says: 'colony', key: 'spr_on', t: 'b' },
   { id: 'pilots', cmd: 'dune_hop', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'desert', key: 'hop_on', t: 'b' },
   // the sisters use the Voice on who fights them (dune_voix_school.js); learning it does not wait for this
-  { id: 'voice', cmd: 'dune_voice', wave: 4, open: false, quiet: true, when: { oath: 1, mission: 1 }, key: 'dune_voice_on', t: 'b' },
+  { id: 'voice', cmd: 'dune_voice', wave: 0, open: true, quiet: true, when: { oath: 1, mission: 1 }, key: 'dune_voice_on', t: 'b' },
   // wave 3: trials and war
   { id: 'ranks', cmd: 'dune_ranks', wave: 0, open: true, when: { oath: 1, mission: 2 }, says: 'house', key: 'rnk_on', t: 's' },
   { id: 'blade', cmd: 'dune_blade', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'house', doc: 'dune_blade', f: 'open' },
