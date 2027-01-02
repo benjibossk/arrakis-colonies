@@ -447,47 +447,6 @@ def pair(b, r, u, f, mat):
     cube(b, -r[1], -r[0], u[0], u[1], f[0], f[1], mat)
 
 
-def groundcar():
-    """Closed six wheel car, four seats, as published in 1.4.0. Seat cushions end at u 9: see VehicleKind.GROUNDCAR."""
-    m = Model()
-    body = m.bone('body')
-
-    def box(r, u, f, mat):
-        cube(body, r[0], r[1], u[0], u[1], f[0], f[1], mat)
-
-    box((-11, 11), (5, 7), (-22, 17), 'dark')                       # floor pan
-    pair(body, (12, 14), (10, 19), (-21, 14), 'hull')               # flanks, above the wheels
-    pair(body, (14, 15), (10, 12), (-21, 14), 'accent')
-    pair(body, (12, 15), (19, 21), (-21, 14), 'accent')             # belt line
-    box((-12, 12), (9, 21), (14, 17), 'hull')                       # front wall
-    box((-11, 11), (8, 20), (17, 21), 'hull')                       # stepped prow
-    box((-8, 8), (9, 18), (21, 24), 'hull')
-    box((-5, 5), (9, 15), (24, 27), 'hull')
-    box((-6, 6), (18, 19), (21, 22), 'accent')
-    pair(body, (8, 11), (13, 16), (21, 22), 'lamp')
-    box((-12, 12), (7, 20), (-22, -19), 'hull')                     # tail and small trunk
-    box((-9, 9), (20, 22), (-22, -19), 'accent')
-    pair(body, (7, 10), (12, 15), (-23, -22), 'lamp')
-    box((-7, 7), (9, 17), (-23, -22), 'engine')
-    for f in (3, -11):                                              # two rows of two seats
-        pair(body, (2, 9), (7, 9), (f - 1, f + 5), 'seat')
-        pair(body, (2, 9), (9, 20), (f - 3, f - 1), 'seat')
-    box((-8, -3), (18, 19), (10, 11), 'dark')                       # steering wheel
-    box((-6, -5), (13, 18), (11, 12), 'metal')
-    box((-10, 10), (21, 31), (15, 16), 'glass')                     # windscreen
-    pair(body, (12, 13), (21, 31), (-18, 12), 'glass')              # side windows
-    box((-10, 10), (22, 30), (-21, -20), 'glass')                   # rear window
-    pair(body, (10, 13), (19, 31), (14, 17), 'accent')              # pillars
-    pair(body, (12, 14), (21, 31), (-4, -2), 'accent')
-    pair(body, (10, 13), (19, 31), (-22, -18), 'accent')
-    box((-13, 13), (31, 33), (-22, 17), 'hull')                     # roof
-    box((-9, 9), (33, 34), (-18, 12), 'accent')
-    for f, name in ((-15, 'rear'), (1, 'mid'), (15, 'front')):
-        wheel(m, 'wheel_%s_left' % name, None, -13, 5, f, 4, 5, cut=4)
-        wheel(m, 'wheel_%s_right' % name, None, 13, 5, f, 4, 5, cut=4)
-    return m
-
-
 CART_SCALE = 1.4
 
 
@@ -685,5 +644,5 @@ def settle(build):
 
 
 MODELS = {'sandbike': settle(sandbike), 'buggy': settle(buggy), 'ornithopter': ornithopter,
-          'groundcar': groundcar, 'royal_cart': settle(royal_cart),
+          'royal_cart': settle(royal_cart),
           'suspensor_sled': suspensor_sled, 'suspensor_scarab': settle(suspensor_scarab)}

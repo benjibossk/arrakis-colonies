@@ -79,6 +79,8 @@ public final class DuneVehicles {
                     out.accept(item(VehicleKind.GROUNDCAR));
                     out.accept(item(VehicleKind.SUSPENSOR_SLED));
                     out.accept(item(VehicleKind.SUSPENSOR_SCARAB));
+                    out.accept(item(VehicleKind.SUSPENSOR_SHUTTLE));
+                    out.accept(item(VehicleKind.SUSPENSOR_SPOTTER));
                     out.accept(FUEL_CAN.get());
                     out.accept(SEED_OIL_CAN.get());
                     KIT_ITEMS.values().forEach(kit -> out.accept(kit.get()));

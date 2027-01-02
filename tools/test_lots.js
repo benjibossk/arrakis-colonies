@@ -6,8 +6,8 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts'), read = f =>
 const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
-const OPEN = ('teller intrigue rally lands rakis dfive evening giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
-  'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke').split(' ')
+const OPEN = ('teller intrigue rally lands rakis dfive evening giedi ixian network industry prisoner spicerun scarab floaters smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
+  'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke greatbattle').split(' ')
 // a wave holds the lots that wait for their trial, as { 1: 'name name' }. None waits today
 const WAVES = { 1: 'tribute_debt' }
 // switches that are not a lot: the trial mode of an operator

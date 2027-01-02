@@ -64,10 +64,15 @@ Length x width x height of the model in blocks, without kits, next to a player o
 |---|---|---|
 | Sandbike | 3.67 x 2.26 x 1.70 | 1.7 x 1.2 |
 | Buggy | 5.19 x 3.59 x 2.6 (2.94 with the gun mount) | 2.75 x 2.5 |
-| Groundcar | 3.13 x 2.00 x 2.13 | 2.5 x 2.15 |
+| Suspensor van (id `groundcar`) | 6.13 x 2.88 x 2.94 | 2.75 x 2.9 |
+| Suspensor shuttle | 9.53 x 3.76 x 4.31 | 3.25 x 3.65 |
+| Suspensor spotter | 2.63 x 2.94 x 3.25 | 2.5 x 3.2 |
 | Royal Cart | 4.73 x 2.98 x 3.50 | 3.0 x 3.5 |
 | Suspensor sled | 5.38 x 2.53 x 2.25 | 2.4 x 1.9 |
 | Suspensor scarab | 4.86 x 2.62 x 2.48 | 2.75 x 2.5 |
+
+The nose and the tail of the shuttle stop at walls by themselves (`HullRules.java`); sand does not stop them. Its door needs 4 blocks of width and 4 of height, its garage 7 by 11.
+The van passes the same door as the buggy.
 
 A garage door needs 4 blocks of width and 3 of height for the buggy, and 6 of depth: its hull runs about 1.2 blocks past the collision box at each end.
 That is the Atreides one; the others are 4.8 to 5.1 long and 3.65 to 3.8 wide, but the spiked wheels of the Harkonnen one take 4.01: give it 5 blocks.

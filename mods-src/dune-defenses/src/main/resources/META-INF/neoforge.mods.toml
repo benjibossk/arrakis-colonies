@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "GPL-3.0 and CC-BY-SA-4.0"
+issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
+
+[[mods]]
+modId = "dune_defenses"
+version = "0.1.0"
+authors = "Arrakis Colonies team"
+credits = "Arrakis Colonies contributors. Unofficial fan project; Dune names belong to their owners. Built with the blocks of Create (simibubi and contributors)."
+displayURL = "https://github.com/benjibossk/arrakis-colonies"
+displayName = "Dune - Defenses"
+description = "Anti-air turrets built block by block with Create, hidden under the roof, for Arrakis Colonies."
+
+[[dependencies.dune_defenses]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.dune_defenses]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.10,6.1)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.dune_defenses]]
+modId = "createdeco"
+type = "required"
+versionRange = "[2,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.dune_defenses]]
+modId = "sable"
+type = "required"
+versionRange = "[2.0.6,)"
+ordering = "AFTER"
+side = "BOTH"

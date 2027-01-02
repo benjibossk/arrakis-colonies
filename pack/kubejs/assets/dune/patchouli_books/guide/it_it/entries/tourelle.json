@@ -1,0 +1,21 @@
+{
+ "name": "Torretta da tetto",
+ "icon": "dune_defenses:turret_control",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "flag": "mod:dune_defenses",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Una torretta antiaerea che esce dal tetto. Mettete il comando due blocchi sopra il suolo e cliccate: il progetto appare strato per strato, un messaggio indica il blocco successivo. La rotazione, 16 giri/min o più, entra dall'albero in basso, dal vostro lato.$(br2)Accovacciati, un clic cambia il progetto: Atreides o Harkonnen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Progetto completo: cliccate per assemblare. Mettete i missili nei due barili della base. Spara da sola ai nemici in volo, mai a un giocatore o alla sua nave.$(br2)Un segnale di redstone la tiene fuori. Accovacciati, un clic la ritira e restituisce tutti i blocchi."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Tienila fuori quando il pericolo è vicino. Una torretta tenuta fuori dalla redstone è pronta a sparare. Riposta, deve prima uscire e poi mirare: contro un veloce cercatore-assassino può sparare troppo tardi.$(br2)Basta una leva o un segnale di redstone continuo sul comando."
+  }
+ ]
+}

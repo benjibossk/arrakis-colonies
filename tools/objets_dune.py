@@ -522,9 +522,17 @@ BLUEPRINTS = {
         d.line((14, 9, 26, 9, 29, 12, 12, 12, 14, 9), fill=c), d.line((19, 4, 19, 6), fill=c),
         [d.ellipse((x, 21, x + 9, 24), outline=c) for x in (7, 24)])),
     'groundcar': ((214, 196, 150), lambda d, c: (
-        d.polygon([(3, 19), (5, 13), (11, 12), (13, 6), (26, 6), (29, 12), (37, 16), (37, 19)], outline=c),
-        d.rectangle((15, 8, 19, 11), fill=c), d.rectangle((21, 8, 25, 11), fill=c),
-        [(d.ellipse((x, 17, x + 7, 24), outline=c), d.point((x + 3, 20), fill=c)) for x in (6, 16, 27)])),
+        d.polygon([(2, 15), (4, 7), (25, 7), (31, 11), (38, 15), (36, 18), (4, 18), (2, 15)], outline=c),
+        d.polygon([(25, 9), (30, 12), (25, 12)], fill=c), d.rectangle((7, 10, 14, 12), fill=c),
+        [d.ellipse((x, 21, x + 8, 24), outline=c) for x in (6, 24)])),
+    'suspshuttle': ((150, 196, 226), lambda d, c: (
+        d.polygon([(2, 8), (8, 9), (27, 7), (34, 11), (38, 15), (33, 18), (12, 18), (2, 12), (2, 8)], outline=c),
+        d.polygon([(28, 9), (33, 12), (28, 12)], fill=c), [d.rectangle((x, 11, x + 2, 13), fill=c) for x in (11, 15, 19, 23)],
+        [d.ellipse((x, 21, x + 9, 24), outline=c) for x in (11, 23)])),
+    'suspspotter': ((236, 168, 104), lambda d, c: (
+        d.ellipse((4, 4, 18, 18), outline=c), d.line((11, 5, 11, 17), fill=c), d.line((5, 11, 17, 11), fill=c),
+        d.polygon([(18, 9), (28, 7), (36, 13), (30, 17), (18, 15)], outline=c), d.polygon([(28, 9), (33, 13), (28, 13)], fill=c),
+        d.line([(22, 16), (19, 24)], fill=c), d.line([(28, 17), (31, 24)], fill=c))),
 }
 
 

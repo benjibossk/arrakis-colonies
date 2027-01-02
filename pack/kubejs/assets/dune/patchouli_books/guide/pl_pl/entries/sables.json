@@ -31,12 +31,17 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)Skarabeusz na dryfach$()$(br2)Zamknięty wóz szlachetnych Rodów, unoszony przez dryfy. Przy $(l)35$() reputacji u przemytników ich karawana sprzeda ci schemat za $(l)160$() solari.$(br2)$(l)4$() miejsca, $(l)18$() pól bagażnika, szybszy na skale i drodze niż na piasku. Pali więcej niż wóz naziemny, staje przed głęboką wodą, a czerw go słyszy."
+   "text": "$(l)Skarabeusz na dryfach$()$(br2)Zamknięty wóz szlachetnych Rodów, unoszony przez dryfy. Przy $(l)35$() reputacji u przemytników ich karawana sprzeda ci schemat za $(l)128$() solari.$(br2)$(l)4$() miejsca, $(l)18$() pól bagażnika, szybszy na skale i drodze niż na piasku. Pali więcej niż furgon na dryfach, staje przed głęboką wodą, a czerw go słyszy."
   },
   {
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)Sieć Kynesa$()$(br2)Kynes zostawił na Arrakis stacje, wszystkie zepsute. Doradca podaje kurs: 0 to północ, 90 to wschód.$(br2)Przeczytaj dziennik i przyrządy, postaw brakującą część i sprawdź ją przy stole kowalskim: za każdym razem $(l)2$() sztabki miedzi i $(l)1$() redstone.$(br2)Naprawiona stacja płaci $(l)24$() solari i uzupełnia wspólną mapę. Po $(l)3$() wybierzcie: więcej zieleni albo więcej przyprawy."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "floaters",
+   "text": "$(l)Pojazdy na dryfach$()$(br2)Karawana przemytników sprzedaje schematy tym, których ceni.$(br)Furgon: miejsca: $(l)4$(), pola: $(l)9$(), reputacja $(l)25$(), $(l)64$() solari.$(br)Zwiadowca: miejsce: $(l)1$(), bez bagażnika, reputacja $(l)28$(), $(l)80$() solari.$(br)Prom: miejsca: $(l)8$(), pola: $(l)27$(), reputacja $(l)40$(), $(l)128$() solari.$(br2)Przechodzą brody, stają przed głęboką wodą, a czerw je słyszy. Prom potrzebuje miejsca na zakręt: dziób i ogon zatrzymują się na ścianach."
   }
  ]
 }

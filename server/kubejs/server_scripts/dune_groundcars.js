@@ -1,5 +1,5 @@
-// The groundcar: its plan is sold by the smugglers once its lot is open (dune_lots_engine.js, or an operator
-// with /dune_groundcars on). The car itself and its recipe live in the vehicle mod and in dune_recipes.js.
+// The suspensor van. Its ids, commands and switches keep the name of the groundcar it replaced. Its plan is sold by the smugglers once its lot is open (dune_lots_engine.js, or an operator
+// with /dune_groundcars on). The van itself and its recipe live in the vehicle mod and in dune_recipes.js.
 
 const gcrOpen = s => s.persistentData.getBoolean('dune_groundcars')
 
@@ -13,7 +13,7 @@ ServerEvents.commandRegistry(e => {
   const turn = on => c => {
     c.source.server.persistentData.putBoolean('dune_groundcars', on)
     // the console and RCON cannot read a language key
-    c.source.sendSystemMessage(c.source.player ? TR(on ? 'groundcar.on' : 'groundcar.off').color('gold') : Text.of('Groundcar plan on sale: ' + (on ? 'yes.' : 'no.')))
+    c.source.sendSystemMessage(c.source.player ? TR(on ? 'groundcar.on' : 'groundcar.off').color('gold') : Text.of('Suspensor van plan on sale: ' + (on ? 'yes.' : 'no.')))
     return 1
   }
   e.register(Commands.literal('dune_groundcars').requires(src => src.hasPermission(2))

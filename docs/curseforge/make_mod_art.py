@@ -1,10 +1,14 @@
 """Draws the square avatars of our own mod projects: python docs/curseforge/make_mod_art.py
 
-Original art only: the dunes of make_art.py and hand-drawn 16x16 icons.
+Original art only: a dusk sky and hand-drawn 16x16 icons.
 """
+from pathlib import Path
+
+import numpy as np
 from PIL import Image, ImageDraw
 
-from make_art import HERE, SS, scene
+HERE = Path(__file__).resolve().parent
+SS = 3  # supersampling
 
 SIZE = 512
 PALETTE = {
@@ -133,6 +137,23 @@ kGGGGGGk........
 ....kyk.........
 ....kk..........
 ................""",
+    "dune-defenses": """
+..............kk
+.............krk
+............kwwk
+.kkkkkkkkk.kwwk.
+.kewekewekkGwk..
+.kewekewek.kGk..
+.kewekewek.Okk..
+.kewekewekoO....
+.kyyykyyykkkk...
+.keeeeeeekeek...
+.keeeeGKGkyyk...
+.keeeeGKGkeek...
+.kyyyyyyyyyyk...
+.keeeeeeeeeek...
+kkkkkkkkkkkkkkkk
+kgGgkKKKKKkgGgkk""",
     "dune-worms": """
 .....kkkkkk.....
 ...kkBBBBBBkk...
@@ -151,6 +172,27 @@ kGGGGGGk........
 TTTkkbbbbbbkkTTT
 tTTTTTttttTTTTTt""",
 }
+
+
+def gradient(width, height, stops):
+    ys = np.linspace(0, 1, height)
+    positions = [p for p, _ in stops]
+    columns = [np.interp(ys, positions, [c[i] for _, c in stops]) for i in range(3)]
+    rows = np.stack(columns, axis=1).astype(np.uint8)
+    return Image.fromarray(np.repeat(rows[:, None, :], width, axis=1), "RGB").convert("RGBA")
+
+
+def scene(width, height, horizon):
+    image = gradient(width, height, [(0, (24, 19, 52)), (0.3, (78, 37, 74)),
+                                     (horizon - 0.12, (188, 78, 60)), (horizon, (246, 170, 88)), (1, (246, 170, 88))])
+    rng = np.random.default_rng(7)
+    draw = ImageDraw.Draw(image)
+    for _ in range(int(width * height / 9000)):
+        x, y = rng.uniform(0, width), rng.uniform(0, height * horizon * 0.55)
+        r = rng.uniform(0.4, 1.2) * height / 500
+        level = int(rng.uniform(140, 235))
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=(level, level, min(255, level + 20), 255))
+    return image
 
 
 def avatar(name, rows):

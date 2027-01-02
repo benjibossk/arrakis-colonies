@@ -39,7 +39,8 @@ public class KitRulesTest {
             check(slots == 3, "three slots on the " + vehicle);
         }
         check(!KitRules.fits("sandbike", Kit.ARMOR) && !KitRules.fits("buggy", Kit.ENGINE), "closed slots");
-        for (String other : new String[] {"ornithopter", "groundcar", "royal_cart", "suspensor_sled", "suspensor_scarab"}) {
+        for (String other : new String[] {"ornithopter", "groundcar", "royal_cart", "suspensor_sled", "suspensor_scarab",
+                "suspensor_shuttle", "suspensor_spotter"}) {
             for (Kit kit : Kit.values()) {
                 check(!KitRules.fits(other, kit), "no kit on the " + other);
             }
@@ -61,6 +62,7 @@ public class KitRulesTest {
         check(KitRules.trunkSlots("buggy", 0) == 18 && KitRules.trunkSlots("buggy", mask(Kit.BAG)) == 27, "buggy trunk");
         check(KitRules.trunkSlots("groundcar", 0) == 9 && KitRules.trunkSlots("suspensor_scarab", 0) == 18
                 && KitRules.trunkSlots("ornithopter", 0) == 0, "the other trunks are as before");
+        check(KitRules.trunkSlots("suspensor_shuttle", 0) == 27 && KitRules.trunkSlots("suspensor_spotter", 0) == 0, "shuttle and spotter");
 
         check(near(KitRules.rescale(40, 40, 55), 55), "whole stays whole");
         check(near(KitRules.rescale(KitRules.rescale(20, 40, 55), 55, 40), 20), "fitting and removing repairs nothing");

@@ -1,0 +1,24 @@
+{
+ "name": "The right to found",
+ "icon": "minecolonies:blockhuttownhall",
+ "category": "dune:depart",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "No House gives a town to a stranger. Before your first colony:$(br2)$(li)$(l)4$() small requests of its people.$(li)One mission.$(li)The title, $(l)60$() solaris. The town hall and the build tool come with it.$(br2)Your counsellor always says where to go next: sneak and right-click with this guide."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)The Duke's officer, on Caladan$(): hold the castle, take a cache.$(br2)$(l)The Harkonnen officer, at the port of Giedi Prime$(): three shifts have stopped: feed them or break them.$(br2)$(l)The Bashar, at the port of Kaitain$(): five banners against time, then a duel."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)The Reverend Mother, at the port of Wallach IX$(): four sisters speak, one lies.$(br2)$(l)The water-master, at the Fremen camp$(): draw water by stealth, bring it back before the sun drinks it.$(br2)$(l)The smuggler boss, at the port of Arrakis$(): crates to lift behind the backs of the guards."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "All of it is shared by your team: each can do a part, several can pay for the title, and it frees everybody.$(br2)The enemies grow with the number of friends, and alone it stays possible.$(br2)Already sworn in an older world? Nothing is asked of you."
+  }
+ ]
+}

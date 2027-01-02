@@ -144,6 +144,7 @@ function vilCard(s, p) {
     if (v.chief == id && (townHouse(v) || vcoIs(s, v))) p.tell(TR('vil.town.officer').color('aqua'))
     if (!vilAwake(v, era)) p.tell(TR('vil.no.era').color('gray'))
     else if (v.s != day && !shut) dvTellraw(s, p, ['  ', dvButton('vil.share_button', 'gold', '/dune_village share')])
+    if (typeof spcVillage == 'function') spcVillage(s, p, v)   // dune_townspec.js
     if (v.chief == id) dvTellraw(s, p, ['  ', dvButton('vil.' + vilWord(v, 'leave_button'), 'dark_gray', '/dune_village leave')])
     return
   }

@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "El interés de la Hermandad"
 	quest.2837C0A74761E1D4.quest_desc: ["Volved y llenad las bodegas. Arrakis es el único mundo que importa al Imperio."]
 	quest.2837C0A74761E1D4.title: "Regreso a Dune"
-	quest.2947441EF989F3A0.quest_desc: ["Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain."]
+	quest.2947441EF989F3A0.quest_desc: ["Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."]
 	quest.2947441EF989F3A0.title: "La voluntad del Emperador"
 	quest.296C38709A740A2A.quest_desc: ["En marcha a la vez en tu colonia, contigo cerca: Polea de manguera × 1; Bomba mecánica × 4."]
 	quest.296C38709A740A2A.title: "Los estanques se llenan"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "El sueño de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Cierra una envoltura sobre el quemador y conéctale la palanca de potencia. Las hélices inteligentes solo empujan hacia arriba: para avanzar, usa hélices de andesita movidas por un motor.", "Pégalo todo con superpegamento: lo que no esté pegado se queda en tierra. Sube a la cubierta y tira de la palanca del ensamblador.", "Aumenta la potencia poco a poco y cuidado con las mesetas. Para aterrizar, bájala por pasos: cortarla de golpe hace caer la nave."]
 	quest.5A3C71E94D0B8F26.title: "Primer vuelo"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Wallach IX."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Wallach IX. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."]
 	quest.5A3F4508B22A5FD9.title: "La palabra de la Hermandad"
 	quest.5A4591F8A987D04A.quest_desc: ["Los Harkonnen cazan a los Fremen como a presas. Encontrad su campamento y atacad a sus soldados de noche."]
 	quest.5A4591F8A987D04A.title: "Incursión contra los Harkonnen"
@@ -457,7 +457,7 @@
 	quest.6CDE29D3B9723201.title: "Agua escondida"
 	quest.6D511415EE25B728.quest_desc: ["Pactad con los Fremen: anillos de agua como prenda de confianza, y os dejarán cruzar sus arenas. Elegid este camino o el otro."]
 	quest.6D511415EE25B728.title: "El trato del sietch"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo. Casa Atreides: primero el título; ve al oficial del duque en Caladan."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo. Si tu Casa exige antes un título, tu consejero dice dónde ganarlo."]
 	quest.6F46A2B2E7F60FA1.title: "Fundar la colonia"
 	quest.6F75A7446E12D4BD.quest_desc: ["El planeta prisión del Emperador, donde se forjan los Sardaukar. El terminal de la Cofradía indica allí el lugar más cercano: una explanada o una prisión. Id armados, nadie os dará la bienvenida."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -531,7 +531,7 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Desbloquea el quemador ajustable y el cabrestante (desplegador sobre un quemador de blaze o una polea de cuerda)."]
 	quest.7EEEF101901E719A.title: "Esquema: carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."]
 	quest.7F0349AA996F6BAF.title: "Órdenes de Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Encuentra Carthag: el agente de la Cofradía en Arrakis da sus coordenadas. Cumple cuatro órdenes para el oficial de la ciudadela, una al día como máximo. La cuarta otorga un fusil Harkonnen."]
 	quest.7F24C1E83A6D0B95.title: "Órdenes de Carthag"

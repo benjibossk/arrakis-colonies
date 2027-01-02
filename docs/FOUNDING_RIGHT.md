@@ -1,20 +1,55 @@
-# The right to found a colony (House Atreides)
+# The right to found a colony
 
-A group does not get its first colony for free: the town must trust it, the group holds a mission together, takes
-a Harkonnen cache, and buys the title. Code: `server/kubejs/server_scripts/dune_found.js`. Test:
-`node tools/test_found.js`. Only House Atreides has it; **the other Houses keep the old path** (the town hall is
-crafted and set down as before). Each House will get its own mission later.
+No group gets its first colony for free: people must trust it, it carries out one mission of its House, and it buys
+the title. The start (4 small requests), the end (60 solari, town hall, build tool) and the rules of teams are the
+same for the six Houses; the mission is not.
+
+| File | What it holds |
+| --- | --- |
+| `dune_found.js` | the shared part, and the mission of House Atreides |
+| `dune_found_houses.js` | the missions of the five other Houses, one object each in `FND_MISSIONS` |
+| `tools/test_found.js`, `tools/test_found_houses.js` | every chain played from oath to hall, alone and with five; broken rules that must be seen |
+| `tools/found_guide.py` | the entry "The right to found" of the guide |
+
+A House without an entry in `FND_MISSIONS` keeps the old path: its town hall is crafted and set down freely. Taking
+an entry out gives that path back.
 
 ## Who is asked
-Only a player who **swears to House Atreides after this came in** (`dune_found_due`) and owns no colony yet.
-Worlds already running, players already sworn and players of another House change in nothing. The state belongs to
-the FTB team: what one member does counts for all, and the title frees every member who is online. A member who is
+Only a player who **swears after the mission of their House came in** (`dune_found_due`) and owns no colony yet.
+Worlds already running and players already sworn change in nothing. A team with friends of several Houses has one state
+a House, and the title won by one House counts for the whole team. The state belongs to the FTB team: what one member does counts for all, and the title frees every member who is online. A member who is
 offline at that moment is freed as soon as they are back online.
 
-If somebody closes the requests (lot `errands`), trust could not be earned: nobody is then asked for the right, those\nwho were get their town hall back and stay free. A lot that is only still to open changes nothing.
+If somebody closes the requests (lot `errands`), trust could not be earned: nobody is then asked for the right, those
+who were get their town hall back and stay free. A lot that is only still to open changes nothing.
 
 `errands` is a `quiet` lot: it opens at the first look after the oath, because the first stage of the chain needs it.
-Waiting for its turn would have kept it shut for about 39 minutes in a new world.\n\nThe player is guided by the officer's card, by the counsellor (the stage the team is at) and by two lines of the\nquest book (`c00h/atreides_meet`, `c025/hall`).\n\n## Stages
+Waiting for its turn would have kept it shut for about 39 minutes in a new world.
+
+The player is guided by the officer's card, by the counsellor (the stage the team is at) and by two lines of the
+quest book (`c00h/atreides_meet`, `c025/hall`).
+
+## The five other missions
+Everything starts from the keeper of the right, in the open around that place, never at written coordinates.
+Distances are in blocks.
+
+| House | Keeper, people who ask | Mission |
+| --- | --- | --- |
+| Harkonnen | officer, workers of the port of Giedi Prime | **Output.** Three shifts have stopped, 70 to 120 away. Each is fed (8 bread) or broken (fight). Then the ringleader, 190 to 240 away. |
+| Fremen | water-master, a camp near the landing site on Arrakis | **Water.** Three wells, 80 to 140 away, drawn from while sneaking; 10 measures at most are carried, and the sun drinks one every 12 s (24 s at night). Bring 18. A patrol comes once to each well. Then a stolen cistern. |
+| Corrino | Bashar, courtiers of the port of Kaitain | **The ordeal.** Five banners, 75 to 100 apart, against time (each failure gives 10 s more). Then a ring: three duels and the captain; leaving the ring starts the duels again. |
+| Bene Gesserit | Reverend Mother, acolytes of the port of Wallach IX | **The lie.** Four sisters, 45 to 80 away, each say where they were; one contradicts the others. Name her before the Reverend Mother; a wrong name means new testimonies. Then listen to a Harkonnen meeting for 20 s, sneaking. Seen: a fight instead. |
+| Smugglers | boss, dockers of the port of Arrakis | **Behind their backs.** Three crates, 80 to 130 away, each between two Sardaukar who turn. Seen: a fight. A crate slows its bearer down to the boss. Then the register of the customs post, 190 to 240 away. |
+
+Every place is marked by blocks that are taken away afterwards, and the action bar gives distance and coordinates.
+No ground is levelled. Where no fair ground is found the place moves, and after a few tries the step is given.
+The enemies of a mission carry the tag `dune_fnd_foe`: no bounty, no change of reputation. Their number follows the
+players who are there.
+
+While trust is still to earn, each person who asks for the keeper always has a request, and none of them asks for a
+bucket of water. Fremen and smugglers have no daily duty at their start, so their people keep asking until the title.
+
+## Stages of House Atreides
 | Stage | What the group does | What it reuses |
 | --- | --- | --- |
 | 1. Trust | finish 4 small requests of people of Caladan | `dune_errands.js` (lot `errands`, open) |
@@ -37,7 +72,7 @@ The cache is marked when the team first comes: a barrel on black stone, a post w
 signal fire (put out once taken). Leaves and bushes are cleared around it, and its guards stand 4 to 11 blocks away.
 
 ## The 60 solari
-A sure income exists before the title: the daily duties of the Atreides officer (`dune_homeworld.js`), 10 solari
+The same price for every House, and no new income. A sure one exists before the title: the daily duties of the Atreides officer (`dune_homeworld.js`), 10 solari
 each, 3 a day. The 4 requests of trust pay 34 solari at least, so 3 duties on the same day make 64. Duties alone:
 6 duties, 2 game days. The Arrakis passage costs 30.
 

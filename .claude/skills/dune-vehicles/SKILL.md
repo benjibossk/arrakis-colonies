@@ -9,6 +9,7 @@ Boards first: skill `dune-reference-boards` (side, front, top, cockpit, landing 
 ## A. Drivable entity (mod `mods-src/dune-vehicles`)
 - Shape: `tools/vehicles_mod_models.py`, with `Model`, `bone`, `cube`, `wheel`. 16 px = 1 block; axes r (right), u (up), f (front). Put every moving part (wing, wheel, leg, rotor) in its own bone with its pivot on the hinge.
 - Export and preview: `python tools/vehicles_mod_assets.py [preview folder]`.
+- Suspensor van, shuttle, spotter: `tools/vehicles_mod_floaters.py` (shells cut from a volume, `vehicles_mod_voxel.py`). A hull longer than its box: `HullRules.java`, checked against the model by `tools/test_floaters.js`.
 - Names, recipes: `tools/vehicles_mod_data.py` (all 11 languages).
 - Check in game: seat height, view from the seat, collision box, wings or wheels turning the right way, look from 60 blocks.
 

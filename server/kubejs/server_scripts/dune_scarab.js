@@ -6,7 +6,7 @@ const scarabOpen = s => s.persistentData.getBoolean('dune_scarab')
 
 // Called by the caravan offers of dune_factions.js.
 function scarabOffers(f, r, s, deal, list) {
-  if (f == 'smugglers' && r >= 35 && scarabOpen(s)) list.push(deal(['dune:solari', 96], ['dune:solari', 64], 'dune:schematic_suspscarab', 1))
+  if (f == 'smugglers' && r >= 35 && scarabOpen(s)) list.push(deal(['dune:solari', 64], ['dune:solari', 64], 'dune:schematic_suspscarab', 1))
 }
 
 ServerEvents.commandRegistry(e => {

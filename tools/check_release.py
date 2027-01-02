@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_release as build  # noqa: E402
 
 ROOT = build.ROOT
-OWN_MODS = ("dune-creatures", "dune-pillards", "dune-ships", "dune-ui", "dune-vehicles", "dune-worms")
+OWN_MODS = ("dune-creatures", "dune-defenses", "dune-pillards", "dune-ships", "dune-ui", "dune-vehicles", "dune-worms")
 TEST_TOOLS = re.compile(r"(?i)dune[-_](bench[-_]?client|testplayers|battles)|zz_bench")
 BANNED_NAMES = {
     "game font": re.compile(r"(?i)\.(ttf|otf|woff2?)$|assets/minecraft/(textures/)?font/"),

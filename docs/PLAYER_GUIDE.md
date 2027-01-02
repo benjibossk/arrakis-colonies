@@ -75,6 +75,16 @@ Sneak and right-click any CHOAM factor (spaceports, Kaitain). The counter sells 
 
 The same counter takes your Landsraad vote (10 solari, one a day, sworn players only, never against your own House). The ballot is counted at dawn and the leading motion holds for three days; a tie passes nothing. An **embargo** makes that House's caravans ask a quarter more spice and halves its dividends. A **sanction** takes eight from its war reserve and sets back its progress, once. The same House cannot be struck twice in a row.
 
+## The head of a House, and the great battle
+Talk to your counsellor: every step below is a button. Nothing has to be typed.
+- **To lead your House** you need its story finished, one capital taken by war, and three towns with three different specialities. A town is a village you lead or the colony you founded (town hall of level 3). Your allies of the same House count. It can be done alone. Whoever already leads a House keeps it.
+- **A capital** (Arrakeen, Carthag, the castle of Caladan, the palace of Kaitain) is taken on a field outside its walls: its streets, merchants and quests are not touched. Against the garrison, you fight alone or with friends.
+- **The challenge**: a rival of the same House may fight its head for the title. The battle comes one game day after the head has read the challenge, never before, and only with both of them there. Then seven days of rest.
+- **The field**: bring muster orders and enlist them, go to the field, and press Ready. You lead three groups: follow, hold, attack, guard. Hold the enemy banner for 20 seconds, or bring down their leader.
+- **What the beaten head loses**: the title, the soldiers engaged, what they carry, and a quarter of the solari in the chests of their town. Never the colony. They are offered a post. Giving up keeps what they carry.
+- **Leaving the game** stops the battle where it is. Nothing is lost while you are away.
+- Only the two leaders can hurt each other. Nobody else can be harmed by a player.
+
 ## Kanly, the war of assassins
 
 Sworn to Atreides, Harkonnen or Corrino? Sneak and right-click an officer of your House with an empty hand (the officer of Arrakeen or Carthag, the Sardaukar Bashar) and declare kanly on one of the two other Great Houses (40 solari, three days, announced to everyone). The soldiers of both Houses are then lawful targets for both: camp guards, raiders, patrols; a captain counts three, a soldier one. At five you take the blood price: 80 solari, standing with your House, and the rival's progress in the war set back. Once per kanly for each sworn player.

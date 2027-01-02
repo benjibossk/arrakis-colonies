@@ -1,0 +1,24 @@
+{
+ "name": "O direito de fundar",
+ "icon": "minecolonies:blockhuttownhall",
+ "category": "dune:depart",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Nenhuma Casa dá uma cidade a um estranho. Antes da sua primeira colônia:$(br2)$(li)$(l)4$() pequenos pedidos do povo.$(li)Uma missão.$(li)O título, $(l)60$() solaris. Inclui a prefeitura e a ferramenta de construção.$(br2)Seu conselheiro sempre diz aonde ir: agache e clique direito com este guia."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)O oficial do duque, em Caladan$(): defender o castelo, tomar um esconderijo.$(br2)$(l)O oficial Harkonnen, no porto de Giedi Prime$(): três turnos parados: alimente-os ou dobre-os.$(br2)$(l)O Bashar, no porto de Kaitain$(): cinco estandartes contra o tempo, depois um duelo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)A Reverenda Madre, no porto de Wallach IX$(): quatro irmãs falam, uma mente.$(br2)$(l)O mestre da água, no acampamento fremen$(): tirar água em silêncio e trazê-la antes que o sol a beba.$(br2)$(l)O chefe contrabandista, no porto de Arrakis$(): caixas a pegar pelas costas dos guardas."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Tudo é compartilhado pela equipe: cada um faz uma parte, vários podem pagar o título, e ele libera todos.$(br2)Os inimigos aumentam com os amigos; sozinho, continua possível.$(br2)Já tinha jurado em um mundo antigo? Nada é pedido a você."
+  }
+ ]
+}
