@@ -130,7 +130,7 @@ function lorClose(s, data, won, counts) {
     team.forEach(name => {
       let p = playerNamed(s, name)
       if (!p) { data.owed[name] = (data.owed[name] || 0) + share; return } // paid at the next login by dune_ops.js
-      frontGive(s, p, share)
+      frontGive(s, p, share, 'landorders')
       addRep(p, LOR_REP, 'mission', o.house)
     })
     let wrote = { key: lorWrite(st, o.house, o.foe, o.land, effect), n: effect[1], land: o.land }
@@ -183,7 +183,7 @@ function lorSecond(s) {
     if (!help || !op.payer) return
     d.help.splice(d.help.indexOf(help), 1)
     changed = true
-    lorHelpFor(LANDS_PRICE[op.plan]).forEach(g => fieldGive(s, op.payer, g[0] == 'order' ? 'dune:muster_' + (FRONT_SQUADS[house] ? house : 'mercenary') : landsItem(g[0]), g[1]))
+    lorHelpFor(LANDS_PRICE[op.plan]).forEach(g => fieldGive(s, op.payer, g[0] == 'order' ? 'dune:muster_' + (FRONT_SQUADS[house] ? house : 'mercenary') : landsItem(g[0]), g[1], 'back.landorders'))
     landsTell(s, house, TR('lor.help.given', lorPlan(op.land, op.plan)).color('green'))
   })
   if (changed) lorSave(s, d)

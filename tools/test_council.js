@@ -288,7 +288,7 @@ const events = group => new Proxy({}, { get: (t, what) => function () {
 let G
 const boot = () => {
   world.on = {}
-  const ctx = vm.createContext({
+  const ctx = vm.createContext({ ...require('./fake_ledger.js'),
     console: { info: () => {} }, // the chronometer lines are not needed here
     Java: { loadClass: n => n.indexOf('ftbteams') >= 0 ? { api: () => ({ isManagerLoaded: () => !!world.team, getManager: () => ({ getTeamForPlayerID: () => ({ isPresent: () => true, get: () => ({ getId: () => world.team, getMembers: () => world.members }) }) }) }) }
       : { getInstance: () => ({ getColonyByPosFromWorld: (l, p) => inColony(p), getAllColonies: () => [colony] }) } },

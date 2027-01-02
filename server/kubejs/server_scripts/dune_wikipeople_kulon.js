@@ -8,7 +8,7 @@ function wkpKulonBuy(s, p) {
   const all = wkpJson(s, 'wkp_kulons'), id = String(p.uuid), mine = all[id] || []
   if (mine.length >= WKP_KULON.max) { p.tell(TR('wkp.kulon.full', String(WKP_KULON.max)).color('gray')); return }
   if (dvCount(p, 'dune:solari') < WKP_KULON.price) { p.tell(TR('wkp.kulon.poor', String(WKP_KULON.price)).color('red')); return }
-  dvTake(p, 'dune:solari', WKP_KULON.price)
+  dvTake(p, 'dune:solari', WKP_KULON.price, 'wikipeople_kulon')
   const n = wkpNow(s) + '_' + Math.floor(Math.random() * 1e6)
   mine.push(n)
   all[id] = mine

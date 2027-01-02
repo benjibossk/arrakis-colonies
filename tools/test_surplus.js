@@ -105,7 +105,7 @@ const DEFECTS = [
   [ENGINE, 'r.w[id] = Math.min(SUR.tires, (r.w[id] || 0) + SUR.tired)', ''], [ENGINE, 'if (k != id && --r.w[k] <= 0) delete r.w[k]', ''], [ENGINE, 'left[ids[0]] -= SUR.lot', ''],
   [ENGINE, 'left[id] >= SUR.lot', 'left[id] >= 1'], [ENGINE, 'r.used += row.cost', ''], [ENGINE, 'delete book.teams[from]', ''], [ENGINE, "return who == id ? '' : 'other'", "return ''"],
   [ENGINE, 'if (SUR_GOODS[id]) left[id]', 'left[id]'], [ENGINE, 'r.sc.length >= SUR.scales', 'false'], [ENGINE, 'Math.min(r.got, SUR.last)', 'r.got'],
-  [GAME, '    r.given = true\n    surSave(s, book)', ''], [GAME, "dvTake(p, 'dune:solari', SUR.price)", ''], [GAME, '  surSave(s, book)\n  p.give(Item.of(row.id', '  p.give(Item.of(row.id'],
+  [GAME, '    r.given = true\n    surSave(s, book)', ''], [GAME, "dvTake(p, 'dune:solari', SUR.price, 'surplus')", ''], [GAME, '  surSave(s, book)\n  p.give(Item.of(row.id', '  p.give(Item.of(row.id'],
   [GAME, '!r || !surHere(p, r)', '!r'], [GAME, 'turn.take[id] -= want', ''], [GAME, '  if (changed) surSave(s, book)', ''], [GAME, "e.server.tickCount % SUR.every == 57 && surOn(e.server)", 'e.server.tickCount % SUR.every == 57'],
   [GAME, '<= SUR.near)) return', '<= 1e9)) return'], [GAME, "String(e.hand) != 'MAIN_HAND' || ", ''], [GAME, 'if (surRemove(book, surAt(e.block))) surSave(s, book)', ''], [GAME, '{ surRemove(book, at); changed = true; return }', 'return']
 ]

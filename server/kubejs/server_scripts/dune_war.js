@@ -72,6 +72,7 @@ function warHonour(s, p) {
   if (typeof pathHonour == 'function') pathHonour(s, p) // dune_paths.js: the ending of the House
   else storyStep(s, p, 'war_aim')
   p.give(Item.of('dune:solari', 64))
+  ledNote(p, 'war', 64)
   p.give(Item.of('dunemm:spice', 64))
   p.tell(TR('war.honour', warHouse(h)).color('gold'))
   musicMoment(p, 'credits')
@@ -121,7 +122,8 @@ function warDone(s, p, st, h) {
   if (st.orders[h].kind == 'strike' || st.orders[h].kind == 'burn') leadNote(st, 'strike', st.orders[h].foe, h)
   warPut(s, st)
   p.give(Item.of('dune:solari', WAR_PAY))
-  if (st.orders[h].kind == 'burn') p.give(Item.of('dune:solari', WAR_BURN_PAY - WAR_PAY)) // the fares
+  ledNote(p, 'war', WAR_PAY)
+  if (st.orders[h].kind == 'burn') { p.give(Item.of('dune:solari', WAR_BURN_PAY - WAR_PAY)); ledNote(p, 'war', WAR_BURN_PAY - WAR_PAY) } // the fares
   addRep(p, 2, 'war_order', h)
   storyOrder(s, p, h)
   if (st.orders[h].kind == 'sister' && typeof pathNote == 'function') pathNote(s, p.uuid, 'sisters', 1) // dune_paths.js
@@ -144,7 +146,7 @@ function warDeliver(s, p) {
     return
   }
   if (dvCount(p, o.item) < o.n) { p.tell(TR('war.short', dvCount(p, o.item), o.n).color('red')); return }
-  dvTake(p, o.item, o.n)
+  dvTake(p, o.item, o.n, 'war')
   warDone(s, p, st, h)
 }
 // House a soldier fights for, '' for anybody else
@@ -192,6 +194,7 @@ function warSell(s, p, to) {
   leadNote(st, 'leak', to, h)
   warPut(s, st)
   p.give(Item.of('dune:solari', WAR_PAY))
+  ledNote(p, 'war', WAR_PAY)
   addRep(p, 5, 'war_leak', to)
   p.tell(TR('war.betray.sold', warHouse(to)).color('dark_red'))
   defectOffers(s, p) // dune_defection.js

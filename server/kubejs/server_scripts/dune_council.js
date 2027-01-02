@@ -255,7 +255,7 @@ function councilSettle(s, c, data, col) {
   out.opened.forEach(k => {
     let house = COUNCIL_HOUSES[k], gift = 'house/' + team + '/' + house.id
     councilTell(s, c, [TR('council.house.' + house.id).color('green')])
-    if (!data.paid[gift] && !askable.some(q => data.got[q].house.indexOf(house.id) >= 0)) councilManagers(s, c).forEach(p => p.give(Item.of(house.item, house.n)))
+    if (!data.paid[gift] && !askable.some(q => data.got[q].house.indexOf(house.id) >= 0)) councilManagers(s, c).forEach(p => { p.give(Item.of(house.item, house.n)); ledItem(p, house.item, house.n, 'council') })
     payees.forEach(q => { if (data.got[q].house.indexOf(house.id) < 0) data.got[q].house.push(house.id) })
   })
   if (out.ended) {
@@ -320,7 +320,7 @@ function councilGive(s, p) {
     }
     const n = Math.min(w.n - w.have, dvCount(p, w.item))
     if (n <= 0) { p.tell(TR('council.nothing').color('red')); return }
-    dvTake(p, w.item, n)
+    dvTake(p, w.item, n, 'council')
     w.have += n
     councilWorkLines(w).forEach(line => councilTell(s, c, [line.color('white')]))
     if (w.have >= w.n) councilSettle(s, c, data, col)
@@ -335,6 +335,7 @@ function councilRefund(p, w) {
     p.give(Item.of(w.item, n))
     left -= n
   }
+  ledItem(p, w.item, w.have, 'back.council')
 }
 function councilBack(s, p) {
   councilAct(s, p, (c, data, col) => {

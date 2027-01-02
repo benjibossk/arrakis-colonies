@@ -394,7 +394,7 @@ function actVote(s, p, money) {
   if (getFaction(p) != 'corrino' || !actOpen(p) || !smugNear(p, 'fenring')) return
   const n = Math.min(actVotes(s), ACT_VOTES.length - 1), cost = ACT_PRICE[money][n], item = money == 'spice' ? 'dunemm:spice' : 'dune:solari'
   if (dvCount(p, item) < cost) { p.tell(TR('act.vote.short', dvCount(p, item), cost).color('red')); return }
-  dvTake(p, item, cost)
+  dvTake(p, item, cost, 'acts')
   s.persistentData.putInt('dune_act_votes', n + 1)
   s.players.filter(q => getFaction(q) == 'corrino').forEach(q => q.tell(TR('act.vote.bought', p.username, TR('act.house.' + ACT_VOTES[n]), n + 1, ACT_VOTES.length).color('gold')))
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.bell.use', 'player', 1, 0.7)

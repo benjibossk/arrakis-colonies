@@ -85,6 +85,7 @@ function rlyTakeCmd(s, p) {
   playNote(s, 'rally|goods_taken|' + rlyRole(st, h.v.k))
   goods.forEach(g => {
     p.give(Item.of(g[0], g[1]))
+    ledItem(p, g[0], g[1], 'rally')
     p.tell(TR('rly.took', g[1], vilThing(g[0])).color('green'))
   })
 }

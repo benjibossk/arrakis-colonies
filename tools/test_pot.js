@@ -16,6 +16,7 @@ const ctx = {
   PlayerEvents: { loggedIn: f => login.push(f) },
   ServerEvents: { commandRegistry: () => {} }
 }
+Object.assign(ctx, require('./fake_ledger.js'))
 vm.createContext(ctx)
 vm.runInContext(fs.readFileSync(path.join(root, 'server/kubejs/server_scripts/dune_pot.js'), 'utf8'), ctx)
 const reset = () => { Object.keys(paid).forEach(k => delete paid[k]); told.length = 0 }

@@ -258,7 +258,7 @@ function fallPay(s, x, p) {
   const id = frontId(p), owed = x.owed[id]
   if (!owed) return
   delete x.owed[id]
-  frontGive(s, p, owed)
+  frontGive(s, p, owed, 'fall')
 }
 
 // ---------- the end ----------
@@ -735,7 +735,7 @@ function fallSupply(s, p) {
   FALL_GOODS.forEach(k => {
     const take = Math.min(dvCount(p, goods[k]), 200 - (x.stock[k] || 0))
     if (take <= 0) return
-    dvTake(p, goods[k], take)
+    dvTake(p, goods[k], take, 'fall')
     x.stock[k] = (x.stock[k] || 0) + take
     any = true
   })

@@ -372,7 +372,7 @@ const DEFECTS = [
   ['the same columns for eight players', testColumns, RULES, 'LANDS_GROW = 0.25', 'LANDS_GROW = 0'],
   ['heard from anywhere', testRally, GAME, 'if (landsHearers(op, [p]).length == 0)', 'if (false)'],
   ['the price is given twice', testRally, GAME, '  op.owed = []\n', ''],
-  ['the price is never given back', testRally, GAME, "fieldGive(s, q.who, 'dune:solari', q.cost)", ''],
+  ['the price is never given back', testRally, GAME, "fieldGive(s, q.who, 'dune:solari', q.cost, 'back.lands_retake')", ''],
   ['won without a fight', testWay, MAIN, '{ landsComeBack(s, op); return }', '{ landsWon(s, op); return }'],
   ['the captain fights alone', testWay, GAME, '? LANDS_GUARD : 1) : 1', '? 1 : 1) : 1'],
   ['the officer brings nothing', testWay, RULES, 'caught: 40', 'caught: 0'],
