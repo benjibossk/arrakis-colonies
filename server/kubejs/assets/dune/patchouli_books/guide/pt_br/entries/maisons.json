@@ -35,6 +35,11 @@
   },
   {
    "type": "patchouli:text",
+   "title": "A Voz",
+   "text": "Ela não se compra. Uma Reverenda Madre a ensina, uma ordem por vez, à Casa Bene Gesserit e a quem estuda na sua escola: $(l)agache-se e clique com o direito$() de mão vazia.$(br2)Cada uma das cinco ordens pede um nível mais alto da árvore comum, uma prova de escuta e três dias de jogo de descanso."
+  },
+  {
+   "type": "patchouli:text",
    "title": "Fremen",
    "text": "Dificuldade: 4 de 5, muito difícil$(br2)O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis.$(br2)$(l)No início$(): Literjon, traje destilador completo, Thumper"
   }

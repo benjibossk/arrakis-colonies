@@ -35,6 +35,11 @@
   },
   {
    "type": "patchouli:text",
+   "title": "Głos",
+   "text": "Nie można go kupić. Wielebna Matka uczy go po jednym rozkazie Ród Bene Gesserit i uczniów swojej szkoły: $(l)kucnij i kliknij prawym$() pustą ręką.$(br2)Każdy z pięciu rozkazów wymaga wyższego poziomu wspólnego drzewa, próby słuchu, a potem trzech dni gry odpoczynku."
+  },
+  {
+   "type": "patchouli:text",
    "title": "Fremeni",
    "text": "Trudność: 4 z 5, bardzo trudna$(br2)Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis.$(br2)$(l)Na start$(): Literjon, pełny filtrfrak, Stukacz"
   }

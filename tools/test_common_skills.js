@@ -86,10 +86,10 @@ function check(source) {
   w = game(source); w.tags = new Set(['dune_voix', 'dune_still', 'faction_atreides'])
   w.old = { 'dune:ginaz': old(['a', 'b', 'idaho'], 0, 5), 'dune:bene_gesserit': old(['x', 'y', 'voix', 'z'], 0, 5), 'dune:house_atreides': old(['q', 'r'], 0, 9) }
   w.login(); assert.strictEqual(w.back(), 10); assert.strictEqual(w.said.length, 1); assert(w.said[0].includes('dune.skill.common.back') && w.said[0].includes('"10"'))
-  assert.deepStrictEqual([...w.tags], ['faction_atreides'], 'the tags of the dead trees stay, or too many go')
-  w.tags.add('dune_voix')   // bought again in the common tree
+  assert.deepStrictEqual([...w.tags].sort(), ['dune_voix', 'faction_atreides'], 'the tags of the dead trees stay, or too many go')
+  w.tags.add('dune_still')   // bought again in the common tree
   for (let i = 0; i < 5; i++) { w.login(); w.tick(27 + 20 * i) }
-  assert.strictEqual(w.points(), 10, 'points added at each connection'); assert.strictEqual(w.said.length, 1); assert(w.tags.has('dune_voix'), 'a skill bought again is lost')
+  assert.strictEqual(w.points(), 10, 'points added at each connection'); assert.strictEqual(w.said.length, 1); assert(w.tags.has('dune_still'), 'a skill bought again is lost'); assert(w.tags.has('dune_voix'), 'the Voice of the old school is lost')
   assert.strictEqual(w.reads, 1)
   // the levels repay the advance: the sum never goes down and never passes the cap
   let before = w.points()
@@ -148,7 +148,7 @@ for (const [a, b] of [
 const given = new Set(), plain = new Set()
 for (const k in skills) for (const r of skills[k].rewards) if (r.data.tag) (r.data.tag.startsWith('dune_cs_') ? given : plain).add(r.data.tag.replace('dune_cs_', ''))
 const R = game(SOURCE).ctx.R
-assert.deepStrictEqual([...given].sort(), [...R.COMMON_TAGS].sort()); assert.deepStrictEqual([...plain].sort(), ['dune_sidestep', 'dune_still', 'dune_voix'])
+assert.deepStrictEqual([...given].sort(), [...R.COMMON_TAGS].sort()); assert.deepStrictEqual([...plain].sort(), ['dune_sidestep', 'dune_still'], 'the Voice is taught, never bought')
 assert(read('dune_voix.js').includes("contains('dune_voix')") && read('dune_prana.js').includes("contains('dune_still')") && read('dune_prana.js').includes("contains('dune_sidestep')"))
 
 // ---------- the scripts that pay, with the real functions ----------

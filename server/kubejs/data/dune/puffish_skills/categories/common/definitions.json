@@ -723,9 +723,9 @@
     ],
     "cost": 2
   },
-  "fight_voice": {
+  "fight_steady": {
     "title": {
-      "translate": "dune.skill.common.fight_voice.title"
+      "translate": "dune.skill.common.fight_steady.title"
     },
     "description": {
       "text": "",
@@ -738,14 +738,14 @@
           "text": "\n"
         },
         {
-          "translate": "dune.skill.common.fight_voice.description"
+          "translate": "dune.skill.common.fight_steady.description"
         }
       ]
     },
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:bell"
+        "item": "minecraft:netherite_boots"
       }
     },
     "frame": {
@@ -756,9 +756,19 @@
     },
     "rewards": [
       {
-        "type": "puffish_skills:tag",
+        "type": "puffish_skills:attribute",
         "data": {
-          "tag": "dune_voix"
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2,
+          "operation": "addition"
         }
       }
     ],
