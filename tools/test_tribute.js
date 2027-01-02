@@ -29,7 +29,7 @@ function boot(edit) {
   const node = name => ({ name, kids: [], then(k) { this.kids.push(k); return this }, requires(f) { this.op = f; return this }, executes(f) { this.run = f; return this } })
   const ctx = vm.createContext({
     console: { error: m => { throw new Error(m) }, log() {}, info() {}, warn: m => { throw new Error(m) } }, Text: { of: x => x }, Item: { of: (id, n) => ({ id, n }) },
-    EntityEvents: { beforeHurt: (type, f) => w.hurt.push(f ? [type, f] : ['', type]) },
+    EntityEvents: { beforeHurt: (type, f) => w.hurt.push(f ? [type, f] : ['', type]), death: (type, f) => { w.death = f } },
     ServerEvents: { commandRegistry: f => f({ commands: { literal: node, argument: node }, arguments: { PLAYER: { create: () => 0 } }, register: n => { w.commands[n.name] = n } }) },
     longLoad: (d, k) => d.getString(k), longSave: (d, k, v) => d.putString(k, v), TributeTag: function () { return store() },
     joueurs: () => w.players, difficulty: () => ({ days: 5 }), TR, playNote() {}, musicMoment() {},
@@ -61,7 +61,7 @@ function boot(edit) {
     const list = [], c = { id, owner, house, people, hall, guards: 4, list, getID: () => id, getName: () => 'Town', getCenter: () => ({ getX: () => 0, getZ: () => 0 }), getDimension: () => ({ location: () => 'dune:arrakis' }),
       getPermissions: () => ({ getOwner: () => c.owner }), getCitizenManager: () => ({ getCurrentCitizenCount: () => people }),
       getEventManager: () => ({ getEvents: () => ({ values: () => list }) }),
-      getRaiderManager: () => ({ isRaided: () => !!c.raided, raiderEvent: r => { if (w.raids == 'SUCCESS') { const n = (c.last = (c.last || 6) + 1), ev = { kind: r.kind, st: 'PROGRESSING', getID: () => n, getStatus: () => ev.st, setStatus: x => { ev.st = x } }; list.push(ev) } return w.raids } }) }
+      getRaiderManager: () => ({ isRaided: () => !!c.raided, raiderEvent: r => { if (w.raids == 'SUCCESS') { const n = (c.last = (c.last || 6) + 1), ev = { kind: r.kind, men: 5, getEntities: () => Array.from({ length: ev.men }, () => ({ isAlive: () => true })), st: 'PROGRESSING', getID: () => n, getStatus: () => ev.st, setStatus: x => { ev.st = x } }; list.push(ev) } return w.raids } }) }
     w.colonies.push(c)
     return c
   }
@@ -244,6 +244,18 @@ const tests = {
     }
     assert.deepEqual(['clear', 'late1', 'soon', 'raid', 'rebel'].filter(k => !seen[k]), [])
   },
+  // half of the town dead: MineColonies calls its raid off with its men alive, and that is no victory
+  overrun(e) {
+    const w = start(e), landed = () => w.until(w.p, a => a.raid && !a.raid.soon)
+    landed()
+    w.death({ server: w.s }); w.minutes(w.p, 1); assert(w.acc(w.p).raid, 'one dead is no defeat')
+    w.c.list[0].st = 'DONE'; w.death({ server: w.s }); w.c.list.length = 0
+    w.minutes(w.p, 1); let A = w.acc(w.p)
+    assert.deepEqual([A.raid, A.won], [null, 0]); assert(w.said.indexOf('tbt.lost') >= 0 || w.said.some(x => (x.key || x) == 'tbt.lost'))
+    const v = start(e); v.until(v.p, a => a.raid && !a.raid.soon)
+    v.c.list[0].st = 'DONE'; v.c.list[0].men = 0; v.death({ server: v.s }); v.c.list.length = 0   // the last raider fell first
+    v.minutes(v.p, 1); assert.equal(v.acc(v.p).won, 1)
+  },
   // no citizen dies by the hand of the tribute, and the one who should have died does not fight on
   lives(e) {
     const w = start(e), s = w.s, other = w.colony(2, 'z', 'atreides', 25, 2)
@@ -297,6 +309,8 @@ const DEFECTS = {
   'the title is kept': [GAME, '    delete H.head\n', ''],
   'the mark of the town stays': [GAME, '  tbtMark(s, R.town, false)\n', ''],
   'no mark: the raid is called off': [GAME, '  tbtMark(s, T.key, true)\n', ''],
+  'a town overrun is a victory': [GAME, '  if (R.fell) return \'lost\'\n', ''],
+  'every end is a defeat': [GAME, '    if (left == 0) return\n', ''],
   'a citizen dies in the raid': [GAME, 'e.damage < v.health || ', 'true || '],
   'every death is stopped': [GAME, ' || !tbtMan(s, foe)) return', ') return'],
   'a guard who should be dead fights on': [GAME, '  tbtDown[String(v.uuid)] = s.tickCount + TBT_DOWN\n', ''],

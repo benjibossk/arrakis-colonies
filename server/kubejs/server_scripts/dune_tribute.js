@@ -113,11 +113,37 @@ function tbtEvent(c, id) {
   c.getEventManager().getEvents().values().forEach(ev => { if (Number(ev.getID()) == id) found = ev })
   return found
 }
+// MineColonies calls a raid off by itself once half of what the town can house is dead, whoever killed them. Its men are still
+// there, so that is no victory: the raid is written down as lost. Seen at the death, since the event is struck off soon after.
+function tbtOverrun(s) {
+  const all = tbtAll(s)
+  let change = false
+  Object.keys(all).forEach(id => {
+    const R = all[id].raid
+    if (!R || R.soon || R.fell) return
+    const c = councilByKey(R.town), ev = c ? tbtEvent(c, R.ev) : null
+    if (!ev || String(ev.getStatus()) != 'DONE') return
+    let left = 0
+    ev.getEntities().forEach(en => { if (en.isAlive()) left++ })
+    if (left == 0) return
+    R.fell = true
+    change = true
+    if (RaidMuet) RaidMuet.rappeler(ev)      // no cry of victory (dune_raids.js)
+  })
+  if (change) longSave(s.persistentData, TBT_KEY, JSON.stringify(all))
+}
+EntityEvents.death('minecolonies:citizen', e => {
+  const s = e.server
+  if (!s || !tbtOn(s)) return
+  tbtOverrun(s)
+  s.scheduleInTicks(1, () => tbtOverrun(s))  // the town may count its dead after this event
+})
 // An event that ended is struck from the list of the colony: the raiders are all dead. Ours ends by itself only after three
 // nights, later than TBT.fight.
 function tbtRaidNow(R, ids, today) {
   const c = councilByKey(R.town)
   if (!c || !tbtOurs(c, ids)) return 'gone'
+  if (R.fell) return 'lost'
   const ev = tbtEvent(c, R.ev), st = ev ? String(ev.getStatus()) : 'DONE'
   return st == 'DONE' ? tbtEnded(R, today) : st == 'CANCELED' ? 'gone' : 'going'
 }
