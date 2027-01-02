@@ -14,7 +14,7 @@ function boot(code) {
     townMgr: () => ({ getColonyByWorld: id => w.cols[id] || null }), townChief: (on, v) => (on && v && v.chief) || '', townOfficer: (c, l, was, now) => w.officers.push([was, now]), vilGet: (st, k) => st[k] || null })
   vm.runInContext(code, ctx)
   w.s = { persistentData: {}, getLevel: () => ({}), runCommandSilent: c => w.cmds.push(c), getTickCount: () => w.t }
-  return Object.assign(w, vm.runInContext('({ VCO, VCO_PEOPLES, VCO_KINDS, vcoRead, vcoNumber, vcoGrows, vcoRoom, vcoIs, vcoRanks, vcoCol, vcoLoad, vcoQueue })', ctx))
+  return Object.assign(w, vm.runInContext('({ VCO, VCO_PEOPLES, VCO_KINDS, vcoRead, vcoNumber, vcoGrows, vcoRoom, vcoIs, vcoRanks, vcoCol, vcoLoad, vcoQueue, vcoLearn })', ctx), { ctx, code })
 }
 const tests = []
 const test = (name, f) => tests.push([name, f])
@@ -61,6 +61,17 @@ test('a capital has its own name, forty people and no place in the register', t 
   ;['count', 'boats'].forEach(n => assert(OPS.OPS_PLACES[n].near > out + 14, n + ' is inside the town'))
   Object.values(OPS.OPS.d1_caladan.ways).forEach(w => w.forEach(o => assert(o.place != 'castle', o.id + ' is played inside the town')))
 })
+test('a capital has done the research its forty people need, once', t => {
+  const done = {}, gifts = [], e = { full: 1 }
+  const law = id => ({ getBranch: () => 'minecolonies:civilian', getDepth: () => 1, getEffects: () => [id] })
+  assert(t.code.indexOf('if (size == VCO.capital) vcoLearn(col, e)') < t.code.indexOf('const men = col.getCitizenManager(), n =') && t.code.includes('if (size == VCO.capital) vcoLearn(col, e)'), 'the research comes after the count, or never')
+  t.ctx.ArkRL = { parse: s => s }
+  t.ctx.Java.loadClass = n => n.endsWith('MinecoloniesAPIProxy') ? { getInstance: () => ({ getGlobalResearchTree: () => ({ getResearch: id => id.endsWith('keen') || id.endsWith('outpost') ? law(id) : null }) }) }
+    : n.endsWith('LocalResearch') ? function (id) { this.id = id; this.setState = s => { this.state = s } } : n.endsWith('ResearchState') ? { FINISHED: 'finished' } : assert.fail(n)
+  const col = { getResearchManager: () => ({ getResearchTree: () => ({ hasCompletedResearch: id => !!done[id], addResearch: (b, r) => { if (r.state == 'finished') done[r.id] = 1 } }), getResearchEffects: () => ({ applyEffect: g => gifts.push(g) }) }) }
+  t.vcoLearn(col, e); assert(done['minecolonies:civilian/outpost'], 'a colony stops at 25 people'); assert.strictEqual(gifts.length, 2); assert(!('full' in e), 'the places are only filled the next day')
+  e.full = 1; t.vcoLearn(col, e); assert.strictEqual(gifts.length, 2, 'the effects are added at each look'); assert(e.full)
+})
 test('nothing runs while the villages are closed, or on another world', t => {
   let asked = 0
   const p = { x: 0, z: 0, level: { dimension: 'dune:arrakis', getChunkSource() { asked++; return { getChunkNow: () => null } } } }
@@ -100,6 +111,8 @@ const defects = [
   [' && String(col.getPermissions().getOwner()) == VCO_PEOPLES[vcoKind(k).h].owner', '', 'the colony of a player is taken'],
   ["    if ((e.officer || '') == id) return\n", '', 'the rank is given at each save'],
   ['start: 1, huts', 'start: 0, huts', 'the ground of a capital is its middle'],
+  ["'minecolonies:civilian/outpost'", '', 'a capital stops at 25 people'],
+  ['if (size == VCO.capital) vcoLearn(col, e)', '', 'nobody calls the research'],
   ['wide: 160', 'wide: 110', 'the corners of a capital are forgotten'],
   ['t % VCO.scan == 41 && vilOn(s)', 't % VCO.scan == 41', 'searching while closed'],
   ['t % VCO.scan == 41', 't % 10 == 1', 'searching all the time'],
