@@ -23,11 +23,12 @@ const run = word => commands.dune_scarab.kids.find(k => k.name === word).run({ s
 
 test('closed by default', () => assert.strictEqual(offers('smugglers', 100).length, 0))
 test('operators only', () => assert.ok(commands.dune_scarab.need({ hasPermission: n => n === 2 }) && !commands.dune_scarab.need({ hasPermission: () => false })))
-test('opened, sold by smugglers of rank 35 for 160 solari', () => {
+test('opened, sold by smugglers of rank 35 for 128 solari, each pile one a trade slot can hold', () => {
   run('on')
   const [o] = offers('smugglers', 35)
   assert.strictEqual(o.id, 'dune:schematic_suspscarab')
-  assert.strictEqual(o.a[1] + o.b[1], 160)
+  assert.strictEqual(o.a[1] + o.b[1], 128)
+  assert.ok(o.a[1] <= 64 && o.b[1] <= 64)
   assert.strictEqual(offers('smugglers', 34).length, 0)
   assert.strictEqual(offers('atreides', 100).length, 0)
 })
