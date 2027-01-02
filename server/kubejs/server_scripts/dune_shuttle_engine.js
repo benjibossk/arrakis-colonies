@@ -13,7 +13,7 @@ function shtPrice(size) {
 
 function shtNew() { return { n: 0, open: {}, made: {} } }
 
-// who: { id, party, team: [uuids], rep, purse }. A purchase belongs to the team that began it. One begun alone carries
+// who: { id, party, team: [uuids], rep, purse, room }, room false when the bag has no free slot. A purchase belongs to the team that began it. One begun alone carries
 // the player's own id: it follows them into the team they join.
 function shtDeal(st, who) {
   const keys = Object.keys(st.open)
@@ -52,6 +52,7 @@ function shtPay(st, who, id, got, amount) {
   if (v.id !== Number(id) || v.got !== Number(got)) return { why: 'old' }
   const n = Math.min(Math.floor(Number(amount)), v.left, who.purse)
   if (!(n > 0) || (!v.open && n < Math.min(SHT.first, v.left))) return { why: 'poor' }
+  if (v.got + n >= v.price && !who.room) return { why: 'full' }
   if (!v.open) {
     st.n = v.id
     st.open[v.id] = { price: v.price, size: v.size, party: who.party, got: 0, paid: {} }

@@ -11,7 +11,8 @@ function shtPut(s, st) { s.persistentData.putString(SHT_SAVE, JSON.stringify(st)
 
 function shtWho(p) {
   const id = String(p.uuid)
-  return { id: id, party: planParty(id) || id, team: potMembers(p), rep: getRep(p, 'smugglers'), purse: dvCount(p, DV_MONEY.solari) }
+  return { id: id, party: planParty(id) || id, team: potMembers(p), rep: getRep(p, 'smugglers'), purse: dvCount(p, DV_MONEY.solari),
+    room: p.inventory.getFreeSlot() >= 0 }
 }
 
 function shtBoard(s, p) {
@@ -35,6 +36,8 @@ function shtGivePay(s, p, id, got, amount) {
   if (!smugNear(p, 'smuggler_boss')) { p.tell(TR('smug.boss_far').color('red')); return }
   const st = shtGet(s), who = shtWho(p), r = shtPay(st, who, id, got, amount)
   if (r.why) {
+    // asked before the last coins are taken: on the ground, the plan could be picked up by somebody else
+    if (r.why == 'full') { p.tell(TR('shuttle.full').color('red')); return }
     if (r.why == 'old') p.tell(TR('shuttle.old').color('yellow'))
     shtBoard(s, p)
     return

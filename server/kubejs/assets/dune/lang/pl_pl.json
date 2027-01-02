@@ -920,6 +920,7 @@
   "dune.shuttle.pay": "[Wpłać %s solari]",
   "dune.shuttle.back": "[Odbierz swoje %s solari]",
   "dune.shuttle.old": "Ten przycisk jest nieaktualny. Oto stan płatności.",
+  "dune.shuttle.full": "Twoja torba jest pełna. Zwolnij jedno miejsce na plan, a potem zapłać resztę.",
   "dune.shuttle.paid": "%s: wpłata %s solari na prom, razem %s z %s.",
   "dune.shuttle.returned": "%s: odebrano %s solari z wpłat na prom.",
   "dune.shuttle.given": "Rachunek wyrównany. Oto schemat: nie zużywa się i wystarczy stół rzemieślniczy.",

@@ -920,6 +920,7 @@
   "dune.shuttle.pay": "[Pay %s solari]",
   "dune.shuttle.back": "[Take back your %s solari]",
   "dune.shuttle.old": "That button is out of date. Here is where the payment stands.",
+  "dune.shuttle.full": "Your bag is full. Free one slot for the plan, then pay the rest.",
   "dune.shuttle.paid": "%s paid %s solari for the shuttle: %s of %s.",
   "dune.shuttle.returned": "%s took back %s solari from the shuttle payment.",
   "dune.shuttle.given": "Paid in full. Here is the plan: it does not wear out, and a crafting table is enough.",

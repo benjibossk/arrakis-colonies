@@ -8,10 +8,10 @@ const LANGS = fs.readdirSync(path.join(kube, 'assets/dune/lang')).map(f => f.sli
 
 // A small world around the real script: purses, teams, the chief, the save, the ledger
 function world(src) {
-  const w = { purse: {}, plans: {}, rep: {}, party: {}, near: true, told: [], buttons: [], book: {}, doors: {}, save: {}, soon: [], click: null }
+  const w = { full: {}, purse: {}, plans: {}, rep: {}, party: {}, near: true, told: [], buttons: [], book: {}, doors: {}, save: {}, soon: [], click: null }
   const members = id => { const t = w.party[id] || id; const l = Object.keys(w.purse).filter(k => (w.party[k] || k) === t); return l.length ? l : [id] }
   const s = { persistentData: { getString: k => w.save[k] || '', putString: (k, v) => { w.save[k] = String(v) } }, scheduleInTicks: (n, f) => w.soon.push(f) }
-  const player = id => ({ uuid: id, username: id, server: s, tell: t => w.told.push([id, t.key].concat(t.args)), give: i => { assert.strictEqual(i, 'dune:schematic_shuttle'); w.plans[id] = (w.plans[id] || 0) + 1 } })
+  const player = id => ({ uuid: id, username: id, server: s, inventory: { getFreeSlot: () => w.full[id] ? -1 : 0 }, tell: t => w.told.push([id, t.key].concat(t.args)), give: i => { assert.strictEqual(i, 'dune:schematic_shuttle'); w.plans[id] = (w.plans[id] || 0) + 1 } })
   const text = (key, ...args) => { const t = { key, args }; t.color = () => t; return t }
   const node = name => ({ name, kids: [], then(k) { this.kids.push(k); return this }, executes(f) { this.run = f; return this } })
   const ctx = {
@@ -50,6 +50,14 @@ const RULES = {
   prices(src) {
     const c = world(src).ctx
     assert.deepStrictEqual([1, 2, 3, 4, 5, 12].map(n => c.price(n)), [700, 1033, 1367, 1700, 1700, 1700])
+  },
+  fullBag(src) {
+    const w = world(src); w.setup({ a: 1000 }); w.full.a = true
+    w.press('a', 200); assert.strictEqual(w.purse.a, 800, 'a payment before the last needs no room')
+    w.press('a', 500)
+    assert.strictEqual(w.purse.a, 800, 'a full bag: the last coins are not taken'); assert(!w.plans.a && w.says('shuttle.full'))
+    w.full.a = false; w.press('a', 500)
+    assert.strictEqual(w.purse.a, 300); assert.strictEqual(w.plans.a, 1)
   },
   alone(src) {
     const w = world(src); w.setup({ a: 1000 })
@@ -156,6 +164,7 @@ Object.keys(RULES).forEach(r => { try { RULES[r](SRC) } catch (err) { err.messag
 
 // faults put back on purpose: [rule that must see it, file, what, by what]
 const FAULTS = [
+  ['fullBag', 'engine', "if (v.got + n >= v.price && !who.room) return { why: 'full' }", ''],
   ['prices', 'engine', 'solo: 700', 'solo: 800'],
   ['prices', 'engine', 'Math.min(SHT.team, Number(size) || 1)', 'Number(size) || 1'],
   ['reputation', 'engine', "if (!v.trusted) return { why: 'refuse' }", ''],

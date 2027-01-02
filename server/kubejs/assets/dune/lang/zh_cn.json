@@ -920,6 +920,7 @@
   "dune.shuttle.pay": "[支付%s索拉里]",
   "dune.shuttle.back": "[取回您的%s索拉里]",
   "dune.shuttle.old": "这个按钮已过期。目前的付款情况如下。",
+  "dune.shuttle.full": "您的背包已满。请为图纸腾出一格，然后支付余款。",
   "dune.shuttle.paid": "%s为穿梭机支付了%s索拉里：%s / %s。",
   "dune.shuttle.returned": "%s从穿梭机款项中取回了%s索拉里。",
   "dune.shuttle.given": "账清了。这是设计图：不会磨损，有工作台就够。",
