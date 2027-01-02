@@ -14448,6 +14448,8 @@
   "dune.sur.won": "잉여물 창구: 새 증표 %1$s, 모두 %2$s. 계량대에서 장식을 골라라.",
   "dune.sur.on": "잉여물 창구가 열렸다.",
   "dune.sur.off": "잉여물 창구가 닫혔다.",
+  "dune.silo.on": "스파이스 저장고가 열렸다.",
+  "dune.silo.off": "스파이스 저장고가 닫혔다.",
   "block.dune.trophy_stand": "전리품 전당의 단",
   "dune.thr.tip": "콜로니의 지붕 아래에 놓으면 관리인이 찾아옵니다.",
   "dune.thr.keeper": "전리품 관리인",

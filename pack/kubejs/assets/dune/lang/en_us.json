@@ -14448,6 +14448,8 @@
   "dune.sur.won": "Surplus counter: %1$s new token(s), %2$s in all. Choose a decoration at the desk.",
   "dune.sur.on": "The surplus counter is open.",
   "dune.sur.off": "The surplus counter is closed.",
+  "dune.silo.on": "The spice silos are open.",
+  "dune.silo.off": "The spice silos are closed.",
   "block.dune.trophy_stand": "Trophy Hall Stand",
   "dune.thr.tip": "Set it down in your colony, under a roof: a keeper comes to it.",
   "dune.thr.keeper": "Keeper of the Trophies",

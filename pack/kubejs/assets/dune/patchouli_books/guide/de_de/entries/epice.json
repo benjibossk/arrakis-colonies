@@ -12,6 +12,11 @@
    "type": "patchouli:text",
    "anchor": "spicerun",
    "text": "$(l)Die Spice-Fahrt$()$(br2)Dein Berater vermietet einen Ernter und $(l)6$() Mann für $(l)40$() Solari. Wähle eines von $(l)3$() Feldern, stelle deine Leute auf und fang an.$(br2)Halte einen Ausguck: Ohne ihn hörst du den Wurm spät. Ruf den Carryall rechtzeitig, sonst holt der Wurm alles. Der Laderaum fasst $(l)144$() Spice für die ganze Mannschaft. Nächste Miete nach $(l)30$() Minuten."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "silo",
+   "text": "$(l)Das Spice-Silo$()$(br2)Eine Hütte für das Spice der Kolonie. Stelle sie aus $(l)7$() Brettern, einem Bauwerkzeug und einem Spice-Block her, setze sie mit dem Werkzeug und lass deinen Baumeister arbeiten.$(br2)Platz je Stufe: $(l)300$(), $(l)600$(), $(l)1200$(), $(l)2000$(), $(l)3000$().$(br2)Öffne die Hütte zum Einlagern oder Entnehmen. Wer Hütten öffnen darf, lagert ein; nur die Leitung entnimmt."
   }
  ]
 }

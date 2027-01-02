@@ -14448,6 +14448,8 @@
   "dune.sur.won": "Überschussschalter: %1$s neue Marke(n), insgesamt %2$s. Wähle am Pult eine Dekoration.",
   "dune.sur.on": "Der Überschussschalter ist offen.",
   "dune.sur.off": "Der Überschussschalter ist geschlossen.",
+  "dune.silo.on": "Die Spice-Silos sind offen.",
+  "dune.silo.off": "Die Spice-Silos sind geschlossen.",
   "block.dune.trophy_stand": "Podest der Trophäenhalle",
   "dune.thr.tip": "In deiner Kolonie unter einem Dach aufstellen: Ein Hüter kommt dazu.",
   "dune.thr.keeper": "Hüter der Trophäen",
