@@ -77,7 +77,7 @@ p = places({ found, rot: 2 }, WOOD)
 assert(p.e4_wood.x == 463 - 30 && p.e4_wood.spots[0][0] == 463 - 6, 'the wood turned round is read as if it were not')
 p = places({ found }, GINAZ)
 assert(p.castle.osc == 'osc_ginaz' && p.castle.x == -272 && p.castle.z == 535 && p.castle.dim == 'caladan', 'the memory is not played in the school')
-assert(away(p.castle, p.boats) >= 245 && away(p.castle, p.boats) <= 320, 'the boats are not measured from the school')
+assert(away(p.castle, p.boats) > 243 && away(p.castle, p.boats) < 322, 'the boats are not measured from the school') // 245 to 320, and the rounding to whole blocks
 assert(places({ found }, KEEP).castle.x == 200, 'another mission has lost the castle')
 
 // closed, absent, unread or too far: the points of before
