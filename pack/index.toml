@@ -26366,7 +26366,7 @@ hash = "d1c390f63f7578a9e4a9a54b02c3dea5bee98d39c8bf13b9e97888bcc674b3f8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall.js"
-hash = "8ffc9569fd8ff085c92e7160a0c2527424ee3130c2ef04617dbea72615706226"
+hash = "0c0f16412d1e340abac55089a920e5836828dce130e6b5bb0803c310773a4dbf"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall_engine.js"

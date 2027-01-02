@@ -577,7 +577,7 @@ function fallSecondGame(s) {
   const next = FALL_BUILD[run.ch].filter(j => j[0] <= b.t && run.built.indexOf(j[1] + j[2]) < 0)[0]
   if (next) {
     run.built.push(next[1] + next[2])
-    const gone = FALL_LEAVES[next[1]], size = gone && FALL_SIZE[gone[0]]
+    let gone = FALL_LEAVES[next[1]], size = gone && FALL_SIZE[gone[0]]
     if (gone) fallSlices([gone[1], FALL_Y, gone[2], gone[1] + size[0] - 1, FALL_Y + size[1] - 1, gone[2] + size[2] - 1]).forEach(c => fallDo(s, `fill ${c.join(' ')} minecraft:air`))
     fallPiece(s, x, next[1], next[2], next[3])
   }
