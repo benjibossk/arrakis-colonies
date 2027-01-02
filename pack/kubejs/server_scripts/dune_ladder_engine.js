@@ -26,6 +26,9 @@ const LAD = {
   }
 }
 LAD.need[7].colonies = LAD.colonies
+// The seventh step once the great battle is open (f.city, dune_greatbattle.js): a capital taken by war and three towns of
+// different specialities, in place of the colonies. Who already holds the title is never asked again
+LAD.city = { last: 1, capital: 1, towns: 3 }
 const LAD_OWN = 6     // the last step a player climbs alone: 7 is the title of the House, 8 is the recognised claim to the throne
 // posts of a House, one holder each, given by its head. The first free one goes to the loser of a challenge
 const LAD_POSTS = ['warmaster', 'mentat', 'swordmaster', 'assassin', 'governor', 'heir']
@@ -51,7 +54,7 @@ function ladTitle(h, n, era) {
 const ladNum = n => Number(n) || 0
 // The facts, read by ladFacts (dune_ladder.js) -> the conditions of a step: { id, ok, a: what the text says }
 function ladNeeds(n, f) {
-  const need = LAD.need[n] || {}
+  const need = n == 7 && f.city ? LAD.city : LAD.need[n] || {}
   return Object.keys(need).map(id => {
     const want = need[id]
     if (id == 'victories') return { id: id, ok: ladNum(f.victories) >= want || ladNum(f.missions) >= LAD.envoy, a: [ladNum(f.victories), want, ladNum(f.missions), LAD.envoy] }
@@ -124,8 +127,10 @@ function ladGive(H, post, who) {
 }
 
 // ---------- the challenge ----------
+// what a rival still misses: everything but the capital, since the head holds it and the battle is fought for it
+const ladRival = f => ladMissing(7, f).filter(x => x.id != 'capital')
 // Why `from` cannot challenge the head of their House, '' when they can
-const ladNoFight = (H, id, st, f) => (!H.head ? 'free' : H.head.id == id ? 'self' : H.fight ? 'busy' : st.lv < LAD_OWN || !ladReady(7, f) ? 'step' : '')
+const ladNoFight = (H, id, st, f) => (!H.head ? 'free' : H.head.id == id ? 'self' : H.fight ? 'busy' : st.lv < LAD_OWN || ladRival(f).length ? 'step' : '')
 function ladOpenFight(H, from, day) {
   H.fight = { from: { id: from.id, name: from.name }, to: { id: H.head.id, name: H.head.name }, day: day }
   return H.fight

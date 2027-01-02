@@ -28,10 +28,8 @@ final class VehicleSound extends AbstractTickableSoundInstance {
             case SANDBIKE -> SoundEvents.BEE_LOOP_AGGRESSIVE;
             case BUGGY -> SoundEvents.MINECART_RIDING;
             case ORNITHOPTER -> SoundEvents.BEE_LOOP;
-            case GROUNDCAR -> SoundEvents.MINECART_RIDING;
-            case ROYAL_CART -> SoundEvents.BEACON_AMBIENT;
-            case SUSPENSOR_SLED -> SoundEvents.BEACON_AMBIENT;
-            case SUSPENSOR_SCARAB -> SoundEvents.BEACON_AMBIENT;
+            case GROUNDCAR, ROYAL_CART, SUSPENSOR_SLED, SUSPENSOR_SCARAB, SUSPENSOR_SHUTTLE, SUSPENSOR_SPOTTER ->
+                    SoundEvents.BEACON_AMBIENT;
         };
     }
 
@@ -51,7 +49,7 @@ final class VehicleSound extends AbstractTickableSoundInstance {
         z = vehicle.getZ();
         boolean running = vehicle.getControllingPassenger() != null && vehicle.fuel() > 0;
         VehicleKind kind = vehicle.kind();
-        // Top speed over both grounds: the groundcar is faster off the sand than on it.
+        // Top speed over both grounds: the van is faster off the sand than on it.
         float top = kind.flies() ? kind.speed : Math.max(kind.speed, kind.slowSpeed);
         float load = Math.min(1.0F, vehicle.kmh() / (top * 72.0F));
         volume = running ? 0.25F + 0.55F * load : 0.0F;

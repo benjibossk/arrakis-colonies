@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Found the Colony",
-  "Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you. House Atreides: the title comes first, see the Duke's officer on Caladan."
+  "Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you. If your House asks for a title first, your counsellor says where to earn it."
  ],
  "c025/builder": [
   "The First Builder",
@@ -635,6 +635,10 @@
   "The Ornithopter",
   "Leather and string make a wing membrane. Craft the scout kit with the ornithopter schematic, which stays yours, then unfold it on flat, open ground. A crafting table swaps an old small ornithopter for it."
  ],
+ "c11/shuttle": [
+  "The Shuttle",
+  "The chief of the smugglers sells its plan from 25 standing, in several payments. Its kit needs no ornithopter: plasteel, one Holtzman shield, two precision mechanisms. It flies on seed oil."
+ ],
  "c11/kulon": [
   "The Kulon",
   "Once a day, the smuggler chief or contact offers a kulon for 150 solari. It carries your load and follows on a lead. Give it a literjon when it slows."
@@ -656,7 +660,7 @@
  ],
  "c00h/harkonnen_meet": [
   "Orders from Giedi Prime",
-  "Speak to the Harkonnen Officer, behind the Guild counter of the Giedi Prime spaceport."
+  "Speak to the Harkonnen Officer, behind the Guild counter of the Giedi Prime spaceport. Before a colony, the town must trust you: help its people."
  ],
  "c00h/harkonnen_ship": [
   "The Ship to Arrakis",
@@ -664,7 +668,7 @@
  ],
  "c00h/corrino_meet": [
   "The Will of the Emperor",
-  "Speak to the Sardaukar Bashar, behind the Guild counter of the Kaitain spaceport."
+  "Speak to the Sardaukar Bashar, behind the Guild counter of the Kaitain spaceport. Before a colony, the town must trust you: help its people."
  ],
  "c00h/corrino_ship": [
   "The Ship to Arrakis",
@@ -672,7 +676,7 @@
  ],
  "c00h/bene_gesserit_meet": [
   "The Word of the Sisterhood",
-  "Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."
+  "Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport. Before a colony, the town must trust you: help its people."
  ],
  "c00h/bene_gesserit_ship": [
   "The Ship to Arrakis",

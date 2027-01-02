@@ -487,6 +487,12 @@ BLUEPRINTS = {
     'guild': ((190, 132, 240), lambda d, c: (
         d.rounded_rectangle((3, 8, 36, 20), 5, outline=c), d.ellipse((29, 8, 37, 20), outline=c),
         d.ellipse((31, 11, 35, 17), fill=c), [d.line((x, 8, x, 20), fill=c) for x in (10, 17, 24)])),
+    # the shuttle, seen from the side: round nose, tail fin, two lifts below
+    'shuttle': ((120, 214, 255), lambda d, c: (
+        d.polygon([(3, 17), (6, 11), (13, 8), (31, 8), (36, 12), (36, 17)], outline=c), d.polygon([(28, 8), (34, 2), (36, 2), (35, 9)], fill=c),
+        d.rectangle((8, 11, 13, 13), fill=c), [d.rectangle((x, 11, x + 2, 13), fill=c) for x in (18, 23, 28)],
+        d.rectangle((9, 18, 15, 20), outline=c), d.rectangle((25, 18, 31, 20), outline=c),
+        d.line((10, 23, 14, 23), fill=c), d.line((26, 23, 30, 23), fill=c))),
     # the rare plans in three fragments (dune_plans.js)
     'accumulator': ((236, 212, 84), lambda d, c: (
         [d.rectangle((x, 8, x + 7, 23), outline=c) for x in (5, 16, 27)], [d.rectangle((x + 2, 5, x + 5, 8), fill=c) for x in (5, 16, 27)],
@@ -522,9 +528,17 @@ BLUEPRINTS = {
         d.line((14, 9, 26, 9, 29, 12, 12, 12, 14, 9), fill=c), d.line((19, 4, 19, 6), fill=c),
         [d.ellipse((x, 21, x + 9, 24), outline=c) for x in (7, 24)])),
     'groundcar': ((214, 196, 150), lambda d, c: (
-        d.polygon([(3, 19), (5, 13), (11, 12), (13, 6), (26, 6), (29, 12), (37, 16), (37, 19)], outline=c),
-        d.rectangle((15, 8, 19, 11), fill=c), d.rectangle((21, 8, 25, 11), fill=c),
-        [(d.ellipse((x, 17, x + 7, 24), outline=c), d.point((x + 3, 20), fill=c)) for x in (6, 16, 27)])),
+        d.polygon([(2, 15), (4, 7), (25, 7), (31, 11), (38, 15), (36, 18), (4, 18), (2, 15)], outline=c),
+        d.polygon([(25, 9), (30, 12), (25, 12)], fill=c), d.rectangle((7, 10, 14, 12), fill=c),
+        [d.ellipse((x, 21, x + 8, 24), outline=c) for x in (6, 24)])),
+    'suspshuttle': ((150, 196, 226), lambda d, c: (
+        d.polygon([(2, 8), (8, 9), (27, 7), (34, 11), (38, 15), (33, 18), (12, 18), (2, 12), (2, 8)], outline=c),
+        d.polygon([(28, 9), (33, 12), (28, 12)], fill=c), [d.rectangle((x, 11, x + 2, 13), fill=c) for x in (11, 15, 19, 23)],
+        [d.ellipse((x, 21, x + 9, 24), outline=c) for x in (11, 23)])),
+    'suspspotter': ((236, 168, 104), lambda d, c: (
+        d.ellipse((4, 4, 18, 18), outline=c), d.line((11, 5, 11, 17), fill=c), d.line((5, 11, 17, 11), fill=c),
+        d.polygon([(18, 9), (28, 7), (36, 13), (30, 17), (18, 15)], outline=c), d.polygon([(28, 9), (33, 13), (28, 13)], fill=c),
+        d.line([(22, 16), (19, 24)], fill=c), d.line([(28, 17), (31, 24)], fill=c))),
 }
 
 

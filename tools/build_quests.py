@@ -344,6 +344,7 @@ CH = [
         Q('buggy', [('dune_vehicles:buggy', 1)], [('dune_vehicles:seed_oil_can', 4), ('dune:literjon', 2)], ['sandbike'], 4, -1),
         Q('kulon', ['custom:minecraft:lead'], [('dune:literjon', 1)], ['c04/spice'], 0, 2, icon='minecraft:lead'),
         Q('ornithopter', [('dune_ships:ship_kit=scout', 1)], [('dunemm:spice', 16), ('dune:solari', 32)], ['sandbike'], 4, 1),
+        Q('shuttle', [('dune_ships:ship_kit=shuttle', 1)], [('dune_vehicles:seed_oil_can', 4), ('dunemm:spiced_ration', 8)], ['sandbike'], 4, 3),
     ]),
     ('c10', 'dunemm:spice_block', [
         Q('gather', ['check'], [('dune:solari', 64)],

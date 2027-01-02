@@ -105,6 +105,8 @@ const CSL_PAGES = {
   ],
   self: [
     ['dune_ladder', 'csl.go.ladder', 'gold'],
+    ['dune_great', 'gb.title', 'gold', s => gbOn(s)],
+    ['dune_towns', 'spc.title', 'gold', s => gbOn(s)],
     ['dune_rank', 'csl.go.rank', 'gold', s => rnkOn(s)],
     ['dune_title menu', 'ttl.ask', 'gold', (s, p) => ttlAsk(s, p)],
     ['dune_signet', 'csl.go.signet', 'gold', s => sgnOn(s)],
@@ -142,10 +144,18 @@ const cslHall = facts => {
   const h = facts.buildings.filter(b => b.type == 'townhall')[0]
   return h ? { dim: facts.dim, x: h.x, y: h.y, z: h.z } : null
 }
-// House Atreides still has to earn the right to found (dune_found.js): the officer, then the stage the team is at
+// The right to found still to earn (dune_found.js): who keeps it, then the stage the team is at
 function cslFound(s, p) {
   if (typeof fndDue != 'function' || !fndDue(p)) return null
   const st = fndState(s, fndKey(p)), stage = fndStage(st), port = dvStored(s, 'caladan')
+  if (st.f) {
+    let home = fnhHome(s, st), who = fndWho(st.f)   // dune_found_houses.js
+    let at = home ? Object.assign({ dim: FND_POSTS[st.f].dim }, home) : null
+    if (stage == 'trust') return { key: 'found_g_trust', args: [String(st.t), String(FND.trust), who], at: at }
+    if (stage == 'offer') return { key: 'found_g_offer', args: [who], at: at }
+    if (stage == 'work') return { key: 'found_g_work', args: [who], at: at }
+    return stage == 'buy' ? { key: 'found_g_buy', args: [String(FND.price), who], at: at } : null
+  }
   const on = at => at ? { dim: FND_WORLD, x: at.x, y: at.y || 64, z: at.z } : null
   if (stage == 'trust') return { key: 'found_trust', args: [String(st.t), String(FND.trust)], at: on(port) }
   if (stage == 'offer') return { key: 'found_offer', at: on(port) }

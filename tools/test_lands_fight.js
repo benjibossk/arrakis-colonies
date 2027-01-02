@@ -95,7 +95,8 @@ function testVigour() {
   t.api.g.fieldSummon(t.api.s, t.api.g.fieldScan(t.api.s), 'front-9', 'harkonnen_trooper', 'theirs', { x: t.p.x, z: t.p.z }, { x: t.p.x, z: t.p.z }, 'hold', '')
   const c = t.cmds.filter(x => x.indexOf('summon') >= 0)
   assert(c.length == 1 && c[0].indexOf('max_health') < 0 && c[0].indexOf('Health:') < 0, 'a soldier of the fronts is made stronger')
-  fs.readdirSync(path.join(__dirname, '../server/kubejs/server_scripts')).filter(f => f.indexOf('dune_lands') != 0).forEach(f =>
+  // the great battle is new and uses the same soldiers and the same blows on purpose (dune_greatbattle.js)
+  fs.readdirSync(path.join(__dirname, '../server/kubejs/server_scripts')).filter(f => f.indexOf('dune_lands') != 0 && f != 'dune_greatbattle.js').forEach(f =>
     assert(read(f).indexOf('landsVigour') < 0, f + ' uses the health of the lands'))
 }
 // ---------- the camp ----------

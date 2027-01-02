@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Fondare la colonia",
-  "Posa il municipio con lo strumento di costruzione, nello stile della tua Casata, poi usa il blocco per fondare la colonia. I primi quattro coloni arrivano da soli. Il terreno intorno ora è tuo. Casa Atreides: prima serve il titolo; parla con l'ufficiale del duca su Caladan."
+  "Posa il municipio con lo strumento di costruzione, nello stile della tua Casata, poi usa il blocco per fondare la colonia. I primi quattro coloni arrivano da soli. Il terreno intorno ora è tuo. Se la tua Casata chiede prima un titolo, il tuo consigliere dice dove guadagnarlo."
  ],
  "c025/builder": [
   "Il primo costruttore",
@@ -635,6 +635,10 @@
   "L'ornitottero",
   "Cuoio e filo danno una membrana. Fabbricate il kit da ricognitore con lo schema, che resta vostro, e apritelo su terreno piano e sgombro. Un banco da lavoro lo scambia con un vecchio ornitottero piccolo."
  ],
+ "c11/shuttle": [
+  "La navetta",
+  "Il capo dei contrabbandieri vende lo schema da 25 di reputazione, in più versamenti. Il kit non chiede ornitotteri: plasteel, uno scudo Holtzman, due meccanismi di precisione. Vola con olio di semi."
+ ],
  "c11/kulon": [
   "Il kulon",
   "Una volta al giorno, il capo o il contatto dei contrabbandieri offre un kulon per 150 solari. Porta il tuo carico e segue al guinzaglio. Dagli un literjon quando rallenta."
@@ -656,7 +660,7 @@
  ],
  "c00h/harkonnen_meet": [
   "Ordini da Giedi Primo",
-  "Parla con l'ufficiale Harkonnen, dietro il banco della Gilda nello spazioporto di Giedi Primo."
+  "Parla con l'ufficiale Harkonnen, dietro il banco della Gilda nello spazioporto di Giedi Primo. Prima di una colonia, la città deve fidarsi di te: aiuta la sua gente."
  ],
  "c00h/harkonnen_ship": [
   "La nave per Arrakis",
@@ -664,7 +668,7 @@
  ],
  "c00h/corrino_meet": [
   "La volontà dell'Imperatore",
-  "Parla con il Bashar Sardaukar, dietro il banco della Gilda nello spazioporto di Kaitain."
+  "Parla con il Bashar Sardaukar, dietro il banco della Gilda nello spazioporto di Kaitain. Prima di una colonia, la città deve fidarsi di te: aiuta la sua gente."
  ],
  "c00h/corrino_ship": [
   "La nave per Arrakis",
@@ -672,7 +676,7 @@
  ],
  "c00h/bene_gesserit_meet": [
   "La parola della Sorellanza",
-  "Parla con la Reverenda Madre, dietro il banco della Gilda nello spazioporto di Wallach IX."
+  "Parla con la Reverenda Madre, dietro il banco della Gilda nello spazioporto di Wallach IX. Prima di una colonia, la città deve fidarsi di te: aiuta la sua gente."
  ],
  "c00h/bene_gesserit_ship": [
   "La nave per Arrakis",

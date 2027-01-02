@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Fundar la colonia",
-  "Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo. Casa Atreides: primero el título; ve al oficial del duque en Caladan."
+  "Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo. Si tu Casa exige antes un título, tu consejero dice dónde ganarlo."
  ],
  "c025/builder": [
   "El primer constructor",
@@ -635,6 +635,10 @@
   "El ornitóptero",
   "Cuero e hilo dan una membrana. Fabrique el kit de explorador con el esquema, que conserva, y despliéguelo en suelo llano y despejado. Una mesa de trabajo lo cambia por un viejo ornitóptero pequeño."
  ],
+ "c11/shuttle": [
+  "La lanzadera",
+  "El jefe de los contrabandistas vende su plano desde 25 de reputación, en varios pagos. El kit no pide ornitóptero: plasacero, un escudo Holtzman y dos mecanismos de precisión. Vuela con aceite de semillas."
+ ],
  "c11/kulon": [
   "El kulon",
   "Una vez al día, el jefe o el contacto de los contrabandistas ofrece un kulon por 150 solaris. Lleva tu carga y sigue con rienda. Dale un literjon cuando vaya lento."
@@ -656,7 +660,7 @@
  ],
  "c00h/harkonnen_meet": [
   "Órdenes de Giedi Prime",
-  "Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime."
+  "Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."
  ],
  "c00h/harkonnen_ship": [
   "La nave a Arrakis",
@@ -664,7 +668,7 @@
  ],
  "c00h/corrino_meet": [
   "La voluntad del Emperador",
-  "Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain."
+  "Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."
  ],
  "c00h/corrino_ship": [
   "La nave a Arrakis",
@@ -672,7 +676,7 @@
  ],
  "c00h/bene_gesserit_meet": [
   "La palabra de la Hermandad",
-  "Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Wallach IX."
+  "Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Wallach IX. Antes de una colonia, la ciudad debe confiar en ti: ayuda a su gente."
  ],
  "c00h/bene_gesserit_ship": [
   "La nave a Arrakis",

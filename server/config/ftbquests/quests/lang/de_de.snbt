@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "Das Interesse der Schwesternschaft"
 	quest.2837C0A74761E1D4.quest_desc: ["Kommt heim und füllt die Lager. Arrakis ist die einzige Welt, die dem Imperium zählt."]
 	quest.2837C0A74761E1D4.title: "Rückkehr nach Dune"
-	quest.2947441EF989F3A0.quest_desc: ["Sprich mit dem Sardaukar-Bashar hinter dem Schalter der Gilde im Raumhafen von Kaitain."]
+	quest.2947441EF989F3A0.quest_desc: ["Sprich mit dem Sardaukar-Bashar hinter dem Schalter der Gilde im Raumhafen von Kaitain. Vor einer Kolonie muss die Stadt dir vertrauen: Hilf ihren Leuten."]
 	quest.2947441EF989F3A0.title: "Der Wille des Imperators"
 	quest.296C38709A740A2A.quest_desc: ["Gleichzeitig in Bewegung in eurer Kolonie, mit dir in der Nähe: Schlauchrolle × 1; Mechanische Pumpe × 4."]
 	quest.296C38709A740A2A.title: "Die Becken füllen sich"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "Kynes' Traum"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Schließt eine Hülle über dem Brenner und verbindet den Schubhebel mit ihm. Smarte Propeller drücken nur nach oben: Für den Vortrieb braucht ihr Andesitpropeller, die ein Motor antreibt.", "Verklebt alles mit Superkleber: Was nicht verklebt ist, bleibt am Boden. Stellt euch aufs Deck und zieht dann den Hebel des Assemblers.", "Gebt langsam Schub und achtet auf die Tafelberge. Zum Landen schrittweise verringern: Wer ihn sofort abstellt, lässt das Schiff abstürzen."]
 	quest.5A3C71E94D0B8F26.title: "Erster Flug"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Sprich mit der Ehrwürdigen Mutter hinter dem Schalter der Gilde im Raumhafen von Wallach IX."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Sprich mit der Ehrwürdigen Mutter hinter dem Schalter der Gilde im Raumhafen von Wallach IX. Vor einer Kolonie muss die Stadt dir vertrauen: Hilf ihren Leuten."]
 	quest.5A3F4508B22A5FD9.title: "Das Wort der Schwesternschaft"
 	quest.5A4591F8A987D04A.quest_desc: ["Die Harkonnen jagen die Fremen wie Wild. Findet ihr Kriegslager und schlagt nachts gegen ihre Soldaten."]
 	quest.5A4591F8A987D04A.title: "Überfall auf die Harkonnen"
@@ -457,7 +457,9 @@
 	quest.6CDE29D3B9723201.title: "Verborgenes Wasser"
 	quest.6D511415EE25B728.quest_desc: ["Einigt euch mit den Fremen: Wasserringe als Pfand, und sie lassen euch ihren Sand durchqueren. Wählt diesen Weg oder den anderen."]
 	quest.6D511415EE25B728.title: "Der Handel mit dem Sietch"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Setzt das Rathaus mit dem Bauwerkzeug im Stil eures Hauses und benutzt dann den Block, um die Kolonie zu gründen. Die ersten vier Siedler kommen von selbst. Das Land ringsum gehört nun euch. Haus Atreides: Zuerst der Titel, geh zum Offizier des Herzogs auf Caladan."]
+	quest.6F000C37F61500FB.quest_desc: ["Der Schmugglerchef verkauft ihren Bauplan ab Ruf 25, auch in Raten. Der Bausatz braucht keinen Ornithopter: Plasstahl, ein Holtzman-Schild, zwei Präzisionsmechanismen. Sie fliegt mit Samenöl."]
+	quest.6F000C37F61500FB.title: "Die Fähre"
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Setzt das Rathaus mit dem Bauwerkzeug im Stil eures Hauses und benutzt dann den Block, um die Kolonie zu gründen. Die ersten vier Siedler kommen von selbst. Das Land ringsum gehört nun euch. Verlangt euer Haus zuerst einen Titel, sagt euer Ratgeber, wo ihr ihn verdient."]
 	quest.6F46A2B2E7F60FA1.title: "Die Kolonie gründen"
 	quest.6F75A7446E12D4BD.quest_desc: ["Der Gefängnisplanet des Imperators, auf dem die Sardaukar geformt werden. Das Gildenterminal dort weist zum nächsten Ort: einem Paradeplatz oder einem Gefängnis. Geht bewaffnet hin, niemand wird euch willkommen heißen."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -531,7 +533,7 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Schaltet den verstellbaren Brenner und die Winde frei (Deployer an einem Blaze-Brenner oder einer Seilrolle)."]
 	quest.7EEEF101901E719A.title: "Bauplan: Carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Sprich mit dem Harkonnen-Offizier hinter dem Schalter der Gilde im Raumhafen von Giedi Primus."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Sprich mit dem Harkonnen-Offizier hinter dem Schalter der Gilde im Raumhafen von Giedi Primus. Vor einer Kolonie muss die Stadt dir vertrauen: Hilf ihren Leuten."]
 	quest.7F0349AA996F6BAF.title: "Befehle von Giedi Primus"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."]
 	quest.7F24C1E83A6D0B95.title: "Befehle aus Carthag"

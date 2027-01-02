@@ -12,10 +12,10 @@ const ERR = {
   gift: 3            // every third request done comes with something useful
 }
 // who asks: fremen (sietch and camps), village (peopled village), fisher (Caladan), worker (Giedi Prime),
-// city (water seller of a town), port (smugglers' man)
-const ERR_HOUSE = { fremen: 'fremen', village: 'fremen', fisher: 'atreides', worker: 'harkonnen', city: 'smugglers', port: 'smugglers' }
+// city (water seller of a town), port (smugglers' man), court (Kaitain), sister (Wallach IX)
+const ERR_HOUSE = { fremen: 'fremen', village: 'fremen', fisher: 'atreides', worker: 'harkonnen', city: 'smugglers', port: 'smugglers', court: 'corrino', sister: 'bene_gesserit' }
 const ERR_GIFT = { fremen: ['minecraft:torch', 16], village: ['minecraft:bread', 6], fisher: ['minecraft:cooked_cod', 4],
-  worker: ['minecraft:iron_ingot', 3], city: ['minecraft:copper_ingot', 6], port: ['dunemm:plastic_fibers', 6] }
+  worker: ['minecraft:iron_ingot', 3], city: ['minecraft:copper_ingot', 6], port: ['dunemm:plastic_fibers', 6], court: ['minecraft:candle', 4], sister: ['minecraft:book', 2] }
 const errQFetch = (id, who, item, n, pay) => ({ id: id, fam: 'fetch', who: who, item: item, n: n, pay: pay, rep: 1 })
 const errQFind = (id, who, icon, person, pay) => ({ id: id, fam: 'find', who: who, icon: icon, person: person, pay: pay, rep: 1 })
 const errQEscort = (id, who, pay) => ({ id: id, fam: 'escort', who: who, pay: pay, rep: 2 })
@@ -58,7 +58,19 @@ const ERR_REQS = [
   errQBounty('runaways', ['worker'], 'smugglers', 3, 16),
   errQBounty('knives', ['city'], 'corrino', 2, 18),
   errQBounty('toll', ['port'], 'corrino', 2, 18),
-  errQSworn('harkonnen', errQBounty('strikers', ['worker'], 'atreides', 3, 18))
+  errQSworn('harkonnen', errQBounty('strikers', ['worker'], 'atreides', 3, 18)),
+  errQFetch('paper', ['court'], 'minecraft:paper', 6, 9),
+  errQFetch('candle', ['court'], 'minecraft:candle', 4, 9),
+  errQFind('seal', ['court'], 'minecraft:gold_nugget', false, 12),
+  errQFind('page', ['court'], '', true, 14),
+  errQEscort('guest', ['court'], 14),
+  errQMsg('invite', ['court'], 10),
+  errQFetch('book', ['sister'], 'minecraft:book', 2, 10),
+  errQFetch('bottle', ['sister'], 'minecraft:glass_bottle', 6, 9),
+  errQFind('psalter', ['sister'], 'minecraft:book', false, 12),
+  errQFind('novice', ['sister'], '', true, 14),
+  errQEscort('student', ['sister'], 14),
+  errQMsg('whisper', ['sister'], 10)
 ]
 const errFind = id => ERR_REQS.filter(r => r.id == id)[0] || null
 
@@ -93,10 +105,12 @@ function errFits(req, kind, ctx) {
   if (req.house && req.house != ctx.house) return false
   if (ctx.foe(ERR_HOUSE[kind]) || req.band && ctx.friend(req.band)) return false
   if (req.fam == 'message' && !ctx.other) return false
+  // on the way to the right to found: nobody is sent for a bucket of water before having a bucket
+  if (ctx.must && req.id == 'water') return false
   return req.id != ctx.last && !ctx.held.some(id => id == req.id)
 }
 // what this inhabitant asks of this player today, or null. ctx: day, house, foe(f), friend(f), other (somebody to carry a word to),
-// must: this one always has something (a fisher while the town's trust is still to earn, dune_found.js)
+// must: this one always has something (who is named by the keeper of the right, while the town's trust is still to earn, dune_found.js)
 function errOffer(st, who, kind, ctx) {
   if (st.run.length >= ERR.max || !ctx.must && st.paid >= ERR.paid || st.no.indexOf(who) >= 0) return null
   if (st.run.some(r => r.giver == who)) return null

@@ -164,6 +164,8 @@ BIG = [
     ('sandbike', 'dune_factions', r"'dune:solari', (\d+)\], null, 'dune_vehicles:sandbike'", 3, 'guess'),
     ('ground car plan', 'dune_groundcars', r"'dune:solari', (\d+)\], null, 'dune:schematic_groundcar'", 6, 'guess'),
     ('ornithopter plan (small ship)', 'dune_factions', r"'dune:solari', (\d+)\], \['dune:solari', (\d+)\], 'dune:schematic_ornithopter'", 6, 'decided'),
+    ('shuttle plan, one player', 'dune_shuttle_engine', r'const SHT = \{[^}]*?solo: (\d+)', 6, 'guess'),
+    ('shuttle plan, team of four', 'dune_shuttle_engine', r'const SHT = \{[^}]*?full: (\d+)', 6, 'guess'),
     ('suspensor sled plan', 'dune_sled', r"'dune:solari', (\d+)\], \['dune:solari', (\d+)\], 'dune:schematic_suspsled'", 9, 'guess'),
     ('suspensor scarab plan', 'dune_scarab', r"'dune:solari', (\d+)\], \['dune:solari', (\d+)\], 'dune:schematic_suspscarab'", 14, 'guess'),
     ('rare plan, 3 fragments', 'dune_plans_engine', r'PLAN_PRICE = \{[^}]*?solari: (\d+)', 15, 'guess'),

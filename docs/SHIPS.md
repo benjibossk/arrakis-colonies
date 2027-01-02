@@ -21,6 +21,17 @@ spaceports are scenery: static blocks, not flyable.
   the terminal), so friends of different Houses can start together. Fremen and smugglers already live
   on Arrakis.
 
+## The first ship: the shuttle
+
+`dune_ships:shuttle`, a ship made of blocks that is unfolded from a kit. It is not the suspensor shuttle of `dune-vehicles`
+(`dune_vehicles:suspensor_shuttle`), a small hovering vehicle with its own plan.
+
+- Plan: `dune:schematic_shuttle`, sold by the chief of the smugglers from reputation 25, button "The shuttle". Prices and
+  rules of the payments: `docs/BALANCE.md`.
+- Kit: the recipe of the other ships without the ornithopter. The plan is kept.
+- The Guild plan also builds it. A world that already has a shuttle kit can turn a paper into the new plan. A shuttle already
+  unfolded does not give the plan: use the Guild plan, or buy the new one.
+
 ## Building your own airship (Create Aeronautics 1.3.3, Sable 2.0.6)
 
 Block names and steps come from the shipped jars (in-game Ponder texts). A small balloon was flown on

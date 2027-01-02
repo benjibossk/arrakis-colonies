@@ -206,7 +206,23 @@ bring 54 solari before bonuses at most: less than one contract of 64 spice.
 price that would put each item at its hour. It is calculated from the `ASSUME` values, not measured. Today
 every big item is paid for in under 3 hours of income: what holds it back is reputation and quests, not
 its price. Prices above 2,304 solari do not fit in one inventory, and a merchant offer takes 128 coins at
-most, so a much higher price needs another way to pay first. No price has been changed.
+most, so a much higher price needs another way to pay first.
+
+The shuttle is the first item above that limit, and the first one paid in several payments
+(`dune_shuttle_engine.js`, `dune_shuttle.js`). Its plan, `dune:schematic_shuttle`, opens the kit of the
+shuttle and no other ship. The chief of the smugglers sells it from reputation 25:
+
+| Players in the team | 1 | 2 | 3 | 4 and more |
+| --- | --- | --- | --- | --- |
+| Price in solari | 700 | 1,033 | 1,367 | 1,700 |
+| Hours to afford it, half of the income set aside | 5.6 | not computed | not computed | 5.4 |
+
+- The price is fixed by the first payment (50 solari at least). Somebody who joins or leaves later does not change it.
+  So a player who starts alone and then forms a team still pays 700.
+- Until the last payment, each person can take back all they paid, also after leaving the team.
+- The plan goes once to the person who makes the last payment. One kit and one paper make a copy of the plan.
+- The Guild plan keeps its price and its use, and it still builds the shuttle.
+- The ledger books `smugglers.shuttle` for a payment and `back.smugglers.shuttle` for money taken back.
 
 The real numbers come from the ledger (`docs/ECONOMY.md`, `/dune_ledger`): active hours of each player and
 the hour each big item was first bought.

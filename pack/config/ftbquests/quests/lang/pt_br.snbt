@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "O interesse da Irmandade"
 	quest.2837C0A74761E1D4.quest_desc: ["Voltem para casa e encham os porões. Arrakis é o único mundo que importa ao Império."]
 	quest.2837C0A74761E1D4.title: "Volta a Duna"
-	quest.2947441EF989F3A0.quest_desc: ["Fale com o Bashar Sardaukar, atrás do balcão da Guilda no espaçoporto de Kaitain."]
+	quest.2947441EF989F3A0.quest_desc: ["Fale com o Bashar Sardaukar, atrás do balcão da Guilda no espaçoporto de Kaitain. Antes de uma colônia, a cidade precisa confiar em você: ajude o povo."]
 	quest.2947441EF989F3A0.title: "A vontade do Imperador"
 	quest.296C38709A740A2A.quest_desc: ["Girando ao mesmo tempo na sua colônia, com você por perto: Roldana de Mangueira × 1; Bomba Mecânica × 4."]
 	quest.296C38709A740A2A.title: "As bacias se enchem"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "O sonho de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Feche um envelope acima do queimador e ligue a alavanca de potência a ele. As hélices inteligentes só empurram para cima: para avançar, use hélices de andesito movidas por um motor.", "Cole tudo com supercola: o que não estiver colado fica no chão. Suba no convés e puxe a alavanca do montador.", "Aumente a potência devagar e cuidado com as mesas. Para pousar, reduza aos poucos: cortar de uma vez derruba a nave."]
 	quest.5A3C71E94D0B8F26.title: "Primeiro voo"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Wallach IX."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Wallach IX. Antes de uma colônia, a cidade precisa confiar em você: ajude o povo."]
 	quest.5A3F4508B22A5FD9.title: "A palavra da Irmandade"
 	quest.5A4591F8A987D04A.quest_desc: ["Os Harkonnen caçam os Fremen como animais. Achem o acampamento deles e ataquem os soldados à noite."]
 	quest.5A4591F8A987D04A.title: "Ataque aos Harkonnen"
@@ -457,7 +457,9 @@
 	quest.6CDE29D3B9723201.title: "Água escondida"
 	quest.6D511415EE25B728.quest_desc: ["Negociem com os Fremen: anéis de água como prova de confiança, e eles deixam vocês cruzar suas areias. Escolham este caminho ou o outro."]
 	quest.6D511415EE25B728.title: "O acordo do sietch"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Coloque a prefeitura com a ferramenta de construção, no estilo da sua Casa, e use o bloco para fundar a colônia. Os quatro primeiros colonos chegam sozinhos. O terreno em volta agora é seu. Casa Atreides: primeiro o título; fale com o oficial do duque em Caladan."]
+	quest.6F000C37F61500FB.quest_desc: ["O chefe dos contrabandistas vende o esquema a partir de 25 de reputação, em várias vezes. O kit não pede ornitóptero: plasteel, um escudo Holtzman, dois mecanismos de precisão. Voa com óleo de sementes."]
+	quest.6F000C37F61500FB.title: "O ônibus espacial"
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Coloque a prefeitura com a ferramenta de construção, no estilo da sua Casa, e use o bloco para fundar a colônia. Os quatro primeiros colonos chegam sozinhos. O terreno em volta agora é seu. Se a sua Casa exigir antes um título, seu conselheiro diz onde ganhá-lo."]
 	quest.6F46A2B2E7F60FA1.title: "Fundar a colônia"
 	quest.6F75A7446E12D4BD.quest_desc: ["O planeta-prisão do Imperador, onde os Sardaukar são forjados. O terminal da Guilda aponta para o lugar mais próximo: um campo de parada ou uma prisão. Vá armado, ninguém dará boas-vindas."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -531,7 +533,7 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Desbloqueia o queimador ajustável e o guincho (implantador sobre um queimador de blaze ou uma polia de corda)."]
 	quest.7EEEF101901E719A.title: "Esquema: Carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Fale com o oficial Harkonnen, atrás do balcão da Guilda no espaçoporto de Giedi Prime."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Fale com o oficial Harkonnen, atrás do balcão da Guilda no espaçoporto de Giedi Prime. Antes de uma colônia, a cidade precisa confiar em você: ajude o povo."]
 	quest.7F0349AA996F6BAF.title: "Ordens de Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Encontre Carthag: o agente da Guilda em Arrakis informa as coordenadas. Cumpra quatro ordens para o oficial da cidadela, no máximo uma por dia. A quarta rende um fuzil Harkonnen."]
 	quest.7F24C1E83A6D0B95.title: "Ordens de Carthag"
