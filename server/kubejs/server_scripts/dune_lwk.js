@@ -1,13 +1,13 @@
 // Two small things of the wiki audit, closed until /dune_lwk on:
 // - a training bout against the swordmaster of the school (dune_oldschools.js, /dune_osc on as well): sneak and right-click
 //   him with a blade. Nobody dies: he yields at a quarter of his strength, and stops before the player falls;
-// - the Ixian navigation machine of the landed no-ship of Wallach IX: it folds space without the Guild, in spice only,
+// - the Ixian navigation machine of the landed no-ship of Wallach IX: it folds space without the Guild, for half as much again,
 //   once the mission e4_order is won.
 
 const LWK_KEY = 'lwk_ginaz'
 const LWK_FLOOR = 6        // half hearts: the master lowers his blade instead of striking the player down to this
 const LWK_PAY = 40         // Solari, once per player, with the blade of the school
-const LWK_NAV_RATE = 1.5   // times the Guild's fare in spice: the machine never undercuts the Guild
+const LWK_NAV_RATE = 1.5   // times the Guild's fare: the machine never undercuts the Guild
 const LWK_NAV_REACH = 8
 const LWK_MISSION = 'e4_order'
 const LWK_MACHINE = ['create:flywheel', 'create:gearbox', 'create:mechanical_pump', 'create:encased_fan', 'create:andesite_casing']
@@ -78,7 +78,7 @@ function lwkAboard(level, x, y, z) {
 }
 // the mission about the machine comes first: it is what the players earn there
 const lwkTrusted = s => !!opsLoad(s).done[LWK_MISSION]
-const lwkPrice = key => Math.ceil(DV_PLANETS[key].spice * LWK_NAV_RATE)
+const lwkPrice = key => Math.ceil(DV_PLANETS[key].solari * LWK_NAV_RATE)
 
 function lwkMenu(s, p) {
   p.tell(TR('lwk.nav.intro').color('gold'))
@@ -100,13 +100,13 @@ function lwkJump(s, p, key) {
   if (dvBusy(String(p.uuid)) || duelOf(p) || boutOf(p)) return p.tell(TR('voyage.busy').color('red'))
   const price = lwkPrice(key)
   // the Guild's refusals hold here too (fight, mount, worlds not yet open); only the fare differs
-  if (dvCount(p, DV_MONEY.spice) < price) return p.tell(TR('voyage.funds', price, TR('voyage.money.spice')).color('red'))
-  const why = dvRefusal(s, p, key, 'spice')
+  if (dvCount(p, DV_MONEY.solari) < price) return p.tell(TR('voyage.funds', price, TR('voyage.money.solari')).color('red'))
+  const why = dvRefusal(s, p, key)
   if (why) return p.tell(why.color('red'))
   if (!dvSend(s, p, key)) return
-  dvTake(p, DV_MONEY.spice, price, 'lwk')
+  dvTake(p, DV_MONEY.solari, price, 'lwk')
   delete lwkAt[String(p.uuid)]
-  p.tell(TR('voyage.paid', price, TR('voyage.money.spice')).color('gray'))
+  p.tell(TR('voyage.paid', price, TR('voyage.money.solari')).color('gray'))
 }
 
 BlockEvents.rightClicked(e => {

@@ -4,23 +4,23 @@
 
 const DV_HALF = 27 // pad is 55 x 55 (tools/gen_ships.py)
 const DV_PLANETS = {
-  arrakis: { dim: 'dune:arrakis', x: 80, z: 0, solari: 30, spice: 12, ships: ['atreides:-1:-1', 'harkonnen:1:-1', 'smugglers:-1:1', 'guild:1:1'] },
-  caladan: { dim: 'dune:caladan', x: 0, z: 0, solari: 40, spice: 16, ships: ['atreides:-1:-1', 'guild:1:1', 'cargo_yard:1:-1', 'cargo_yard:-1:1'] },
-  giedi: { dim: 'dune:giedi_prime', x: 0, z: 0, solari: 40, spice: 16, ships: ['harkonnen:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] },
-  kaitain: { dim: 'dune:kaitain', x: 0, z: 0, solari: 80, spice: 32, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] },
+  arrakis: { dim: 'dune:arrakis', x: 80, z: 0, solari: 30, ships: ['atreides:-1:-1', 'harkonnen:1:-1', 'smugglers:-1:1', 'guild:1:1'] },
+  caladan: { dim: 'dune:caladan', x: 0, z: 0, solari: 40, ships: ['atreides:-1:-1', 'guild:1:1', 'cargo_yard:1:-1', 'cargo_yard:-1:1'] },
+  giedi: { dim: 'dune:giedi_prime', x: 0, z: 0, solari: 40, ships: ['harkonnen:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] },
+  kaitain: { dim: 'dune:kaitain', x: 0, z: 0, solari: 80, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] },
   // nobody's home: worlds to visit, the dearest of the Guild's fares
-  salusa: { dim: 'dune:salusa_secundus', x: 0, z: 0, solari: 100, spice: 40, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:1'] },
-  wallach: { dim: 'dune:wallach_ix', x: 0, z: 0, solari: 100, spice: 40, ships: ['guild:1:1', 'cargo_yard:-1:-1'] },
+  salusa: { dim: 'dune:salusa_secundus', x: 0, z: 0, solari: 100, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:1'] },
+  wallach: { dim: 'dune:wallach_ix', x: 0, z: 0, solari: 100, ships: ['guild:1:1', 'cargo_yard:-1:-1'] },
   // the world of House Synoche: closed until the Fremen have won their war (dune_enfeil.js)
-  enfeil: { dim: 'dune:enfeil', x: 0, z: 0, solari: 100, spice: 40, ships: ['guild:1:1'], needs: 'dune_war_won_fremen' }
+  enfeil: { dim: 'dune:enfeil', x: 0, z: 0, solari: 100, ships: ['guild:1:1'], needs: 'dune_war_won_fremen' }
 }
 // ... or until the second era, whoever won: its siege is for every House (dune_eras.js)
 const dvShut = (server, key) => !!DV_PLANETS[key].needs && !(server.persistentData.getInt(DV_PLANETS[key].needs) > 0) && eraOf(eraLoad(server)).n < 2
 const DV_SHIP_SIZE = { harkonnen: [21, 23], atreides: [21, 23], corrino: [17, 21], smugglers: [16, 22], guild: [17, 23], cargo_yard: [20, 18] } // [x, z] of the templates, printed by tools/gen_ships.py
-const DV_MONEY = { solari: 'dune:solari', spice: 'dunemm:spice' }
+const DV_MONEY = { solari: 'dune:solari' } // the only money: spice is a tribute and a good (docs/SPICE_PAYMENTS.md)
 
 // Volatile state, keyed by player uuid
-const dvBoarding = {} // leader -> { key, sec, members: { uuid: currency } }
+const dvBoarding = {} // leader -> { key, sec, members: { uuid: true } }
 const dvTransit = {}  // uuid -> true between end of countdown and teleport
 const dvRescue = {}   // uuid -> seconds left
 const dvHome = {}     // uuid -> { key, sec }, free passage to the world of the player's House
@@ -315,7 +315,9 @@ function dvTake(p, id, amount, src) {
   inv.setChanged()
   ledItem(p, id, left - amount, src)
 }
-function dvCanPay(p, key, cur) { return dvCount(p, DV_MONEY[cur]) >= DV_PLANETS[key][cur] }
+function dvCanPay(p, key) { return dvCount(p, DV_MONEY.solari) >= DV_PLANETS[key].solari }
+// A button from before (chat of a running world) that offered to pay in spice
+function dvNoSpice(p) { p.tell(TR('pay.no_spice').color('gold')) }
 
 // ---------- checks ----------
 function dvInCombat(server, p) {
@@ -370,13 +372,13 @@ function dvTickLocks(server) {
 }
 
 // null when the player may leave, otherwise the reason
-function dvRefusal(server, p, key, cur) {
+function dvRefusal(server, p, key) {
   if (!p.isAlive()) return TR('voyage.aborted')
   if (dvInCombat(server, p)) return TR('voyage.combat')
   if (p.isPassenger()) return TR('voyage.riding')
   if (key !== 'arrakis' && !dvTravelOpen(p)) return TR('voyage.locked', DV_VOUCH)
   if (dvShut(server, key)) return TR('enfeil.locked')
-  if (!dvCanPay(p, key, cur)) return TR('voyage.funds', DV_PLANETS[key][cur], TR('voyage.money.' + cur))
+  if (!dvCanPay(p, key)) return TR('voyage.funds', DV_PLANETS[key].solari, TR('voyage.money.solari'))
   return null
 }
 function dvBusy(id) {
@@ -427,8 +429,7 @@ function dvMenu(server, p) {
     if (dvShut(server, k)) { p.tell(TR('enfeil.locked').color('dark_gray')); return }
     const P = DV_PLANETS[k]
     dvTellraw(server, p, [Object.assign(TO('voyage.dest.' + k), { color: 'yellow' }), '  ',
-      dvButton('voyage.menu.pay_solari', 'green', `/dune_voyage board ${k} solari`, P.solari), '  ',
-      dvButton('voyage.menu.pay_spice', 'gold', `/dune_voyage board ${k} spice`, P.spice)])
+      dvButton('voyage.menu.pay_solari', 'green', `/dune_voyage board ${k} solari`, P.solari)])
   })
   if (open) hlMenuLine(server, p)   // dune_heighliner.js
   if (open) dvTellraw(server, p, [dvButton('trade.button.open', 'gold', '/dune_trade'), ' ', dvButton('order.open', 'gold', '/dune_factory'), ' ',
@@ -436,7 +437,7 @@ function dvMenu(server, p) {
     ' ', dvButton('chr.open', 'gold', '/dune_charter')])   // dune_charter.js, dune_trade.js, dune_orders.js, dune_plans.js, dune_champions.js
   if (open && typeof clMenuRow == 'function') clMenuRow(server, p)   // dune_createlife.js
   if (open && typeof cldMenuRow == 'function') cldMenuRow(server, p)   // dune_freight.js
-  if (here !== 'arrakis' && homePlanet(p) === '' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
+  if (here !== 'arrakis' && homePlanet(p) === '' && !dvCanPay(p, 'arrakis')) {
     dvTellraw(server, p, [dvButton('voyage.menu.emergency', 'aqua', '/dune_voyage rescue')])
   }
   if (dvHomeworld(p) && dvHomeworld(p) !== here) {
@@ -471,52 +472,51 @@ function dvPlace(server, key) {
 }
 
 // ---------- boarding ----------
-function dvStartBoarding(server, p, key, cur) {
+function dvStartBoarding(server, p, key) {
   const id = dvId(p)
   const here = dvAtTerminal(server, p, 8)
   if (!here) { p.tell(TR('voyage.need_terminal').color('red')); return }
   if (here === key) { p.tell(TR('voyage.same_planet').color('red')); return }
   if (dvBusy(id)) { p.tell(TR('voyage.busy').color('red')); return }
-  const why = dvRefusal(server, p, key, cur)
+  const why = dvRefusal(server, p, key)
   if (why) { p.tell(why.color('red')); return }
   if (key === 'arrakis' && typeof fndWarn == 'function') fndWarn(p)   // dune_found.js
   const members = {}
-  members[id] = cur
+  members[id] = true
   dvBoarding[id] = { key: key, from: here, sec: 10, members: members }
   p.tell(TR('voyage.countdown', dvName(key), 10).color('gold'))
   const port = dvStored(server, here)
   server.players.forEach(q => {
     if (dvId(q) === id || String(q.level.dimension) !== DV_PLANETS[here].dim || dvTerminalDist(q, port) > 16) return
     dvTellraw(server, q, [Object.assign(TO('voyage.invite', p.username, TO('voyage.dest.' + key)), { color: 'gold' }), '  ',
-      dvButton('voyage.menu.pay_solari', 'green', `/dune_voyage join ${p.username} solari`, DV_PLANETS[key].solari), '  ',
-      dvButton('voyage.menu.pay_spice', 'gold', `/dune_voyage join ${p.username} spice`, DV_PLANETS[key].spice)])
+      dvButton('voyage.menu.pay_solari', 'green', `/dune_voyage join ${p.username} solari`, DV_PLANETS[key].solari)])
   })
 }
 
-function dvJoin(server, p, leader, cur) {
+function dvJoin(server, p, leader) {
   const b = dvBoarding[dvId(leader)]
   if (!b || dvId(p) === dvId(leader)) { p.tell(TR('voyage.nothing_to_join').color('red')); return }
   if (dvBusy(dvId(p))) { p.tell(TR('voyage.busy').color('red')); return }
   if (dvAtTerminal(server, p, 16) !== b.from) { p.tell(TR('voyage.need_terminal').color('red')); return }
-  const why = dvRefusal(server, p, b.key, cur)
+  const why = dvRefusal(server, p, b.key)
   if (why) { p.tell(why.color('red')); return }
   if (b.key === 'arrakis' && typeof fndWarn == 'function') fndWarn(p)
-  b.members[dvId(p)] = cur
+  b.members[dvId(p)] = true
   p.tell(TR('voyage.countdown', dvName(b.key), b.sec).color('gold'))
   leader.tell(TR('voyage.joined', p.username).color('yellow'))
 }
 
-function dvDepart(server, id, key, cur, from) {
+function dvDepart(server, id, key, from) {
   delete dvTransit[id]
   const p = dvPlayer(server, id)
   if (!p) return
-  const why = dvRefusal(server, p, key, cur) || (dvAtTerminal(server, p, 16) === from ? null : TR('voyage.aborted'))
+  const why = dvRefusal(server, p, key) || (dvAtTerminal(server, p, 16) === from ? null : TR('voyage.aborted'))
   if (why) { p.tell(why.color('red')); return }
   // the destination must exist before any money changes hands
   if (!dvPort(server, key)) { p.tell(TR('voyage.port.failed').color('red')); return }
-  const price = DV_PLANETS[key][cur]
-  dvTake(p, DV_MONEY[cur], price, 'voyages')
-  p.tell(TR('voyage.paid', price, TR('voyage.money.' + cur)).color('gray'))
+  const price = DV_PLANETS[key].solari
+  dvTake(p, DV_MONEY.solari, price, 'voyages')
+  p.tell(TR('voyage.paid', price, TR('voyage.money.solari')).color('gray'))
   if (!hlBoard(server, p, key)) dvSend(server, p, key)   // dune_heighliner.js
 }
 
@@ -543,8 +543,7 @@ function dvTickBoarding(server) {
     Object.keys(b.members).forEach(id => {
       const m = dvPlayer(server, id)
       if (!m) return
-      const cur = b.members[id]
-      const why = dvRefusal(server, m, b.key, cur)
+      const why = dvRefusal(server, m, b.key)
       if (why) { m.tell(why.color('red')); return }
       dvTransit[id] = true
       const n = m.username
@@ -553,7 +552,7 @@ function dvTickBoarding(server) {
       server.runCommandSilent(`title ${n} title ${TJ('voyage.departing', 'gold')}`)
       server.runCommandSilent(`title ${n} subtitle ${TJ('voyage.departing_to', 'yellow', TO('voyage.dest.' + b.key))}`)
       server.runCommandSilent(`execute at ${n} run playsound minecraft:block.portal.trigger master ${n} ~ ~ ~ 0.6 0.6`)
-      server.scheduleInTicks(70, () => dvDepart(server, id, b.key, cur, b.from))
+      server.scheduleInTicks(70, () => dvDepart(server, id, b.key, b.from))
     })
   })
 }
@@ -564,7 +563,7 @@ function dvStartRescue(server, p) {
   const here = dvKeyOfDim(p.level.dimension)
   if (!here || here === 'arrakis') { p.tell(TR('voyage.rescue.not_needed').color('red')); return }
   if (homePlanet(p) !== '') { p.tell(TR('home.no_free').color('red')); homeMoney(server, p); return } // paid work is on the spot
-  if (dvCanPay(p, 'arrakis', 'solari') || dvCanPay(p, 'arrakis', 'spice')) { p.tell(TR('voyage.rescue.can_pay').color('red')); return }
+  if (dvCanPay(p, 'arrakis')) { p.tell(TR('voyage.rescue.can_pay').color('red')); return }
   if (dvBusy(id)) { p.tell(TR('voyage.busy').color('red')); return }
   if (dvInCombat(server, p)) { p.tell(TR('voyage.combat').color('red')); return }
   dvRescue[id] = 30
@@ -727,14 +726,13 @@ ServerEvents.commandRegistry(e => {
   const join = C.literal('join')
   const leader = C.argument('leader', A.PLAYER.create(e))
   const port = C.literal('port').requires(op)
-  Object.keys(DV_MONEY).forEach(cur => {
-    leader.then(C.literal(cur).executes(self((server, p, c) => dvJoin(server, p, A.PLAYER.getResult(c, 'leader'), cur))))
-  })
+  // 'spice' only answers an old button: nobody pays in spice any more
+  leader.then(C.literal('solari').executes(self((server, p, c) => dvJoin(server, p, A.PLAYER.getResult(c, 'leader')))))
+  leader.then(C.literal('spice').executes(self((server, p) => dvNoSpice(p))))
   Object.keys(DV_PLANETS).forEach(key => {
     const dest = C.literal(key)
-    Object.keys(DV_MONEY).forEach(cur => {
-      dest.then(C.literal(cur).executes(self((server, p) => dvStartBoarding(server, p, key, cur))))
-    })
+    dest.then(C.literal('solari').executes(self((server, p) => dvStartBoarding(server, p, key))))
+    dest.then(C.literal('spice').executes(self((server, p) => dvNoSpice(p))))
     board.then(dest)
 
     // operators: instant travel, free

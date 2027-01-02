@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "Eine Nacht im Bunker"
 	quest.09541184933BFCC5.quest_desc: ["Stellt eine Bauhütte her und setzt sie in die Nähe des Rathauses. Öffnet den Block und gebt den Bau in Auftrag: Zuerst entsteht die Bauhütte selbst. Bringt, was verlangt wird."]
 	quest.09541184933BFCC5.title: "Der erste Baumeister"
-	quest.0A33B79BB36F2325.quest_desc: ["Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
+	quest.0A33B79BB36F2325.quest_desc: ["Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.0A33B79BB36F2325.title: "Der Preis des Schweigens"
 	quest.0A71892E3C4E6F25.quest_desc: ["Sprich mit dem Atreides-Offizier hinter dem Schalter der Gilde im Raumhafen von Caladan. Vor einer Kolonie muss die Stadt dir vertrauen: Hilf ihren Leuten."]
 	quest.0A71892E3C4E6F25.title: "Befehle von Caladan"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Plasstahl-Rüstung"
 	quest.0C4BD52FE631BF91.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
 	quest.0C4BD52FE631BF91.title: "Das Vertrauen der Schwestern"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Einigt euch mit der Gilde: Zahlt in Gewürz, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Einigt euch mit der Gilde: Liefert das Gewürz, das sie begehrt, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."]
 	quest.0C5ED7D4DEDEDB8E.title: "Bestechung der Gilde"
 	quest.0D2DD25D966F7080.quest_desc: ["Liefert einen Schatz an Gewürz. Wer das Gewürz hält, findet selbst beim Imperator Gehör."]
 	quest.0D2DD25D966F7080.title: "Der Goldene Löwenthron"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "Der erste Auftrag"
 	quest.47F96D67C5410738.quest_desc: ["In einer Kolonie und durch das ganze Team: Wachen: 5; Kaserne (Stufe 1); In der Kaserne aufgestellte Trupps: 1."]
 	quest.47F96D67C5410738.title: "Ein Trupp Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an."]
+	quest.480D0AA4B438102E.quest_desc: ["Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Solari an."]
 	quest.480D0AA4B438102E.title: "Destillanzug-Filter"
 	quest.4AA5E6285201C4B0.quest_desc: ["Letzter Akt. Wenn das Haus Harkonnen im Krieg 60 Punkte Einfluss erreicht, öffnet der Baron die Arena dir zu Ehren. Der Gladiator ist ein Soldat der Atreides, und diesmal hat ihn niemand betäubt. Siege vor der Menge: nur Klingen, kein Schild.", "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."]
 	quest.4AA5E6285201C4B0.title: "Die Arena von Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Überlebende"
 	quest.4BE9131DD01C3873.quest_desc: ["Erst Körperbeherrschung, dann Klingenkunst. Tragt die Klinge trotzdem."]
 	quest.4BE9131DD01C3873.title: "Die sonderbare Kampfweise"
-	quest.4BEA34C5B4157D43.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Wartest du zu lange, landen die Sardaukar. Dein Haus bestimmt den Preis: Die Gilde gibt zu viel Gezahltes zurück oder fordert den Rest. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
+	quest.4BEA34C5B4157D43.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Wartest du zu lange, landen die Sardaukar. Dein Haus bestimmt den Preis: Die Gilde gibt zu viel Gezahltes zurück oder fordert den Rest. Liefere ihn an die Raumgilde: Für den Tribut gibt sie ihre Baupläne heraus. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
 	quest.4BEA34C5B4157D43.title: "Das imperiale Dekret"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Wenn der Wurm kommt, hebt der Carryall die Erntemaschine an. Dafür braucht es zwei Spieler: einen beim Ernten, einen am Himmel."]
 	quest.4C0B0D9C67D8E9F0.title: "Der Carryall"

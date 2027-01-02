@@ -254,7 +254,7 @@ function sroomChoose(server, p, n, choice) {
 // what the choices and the rooms change in the menu of the naib (dune_sietch.js)
 function sroomPerks(server) {
   const st = sroomLoad(server)
-  return { mend: st.opened > 0 ? 4 : 8, water: 2 + st.keep, saplings: 1 + st.plant, apples: 4 + 4 * st.plant }
+  return { mend: st.opened > 0 ? 10 : 20, water: 2 + st.keep, saplings: 1 + st.plant, apples: 4 + 4 * st.plant }
 }
 
 // /dune_cistern: the level; dig and decide: next to the naib. Operators: /dune_cistern set <buckets>

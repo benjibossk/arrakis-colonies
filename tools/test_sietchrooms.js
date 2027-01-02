@@ -213,7 +213,7 @@ function onlyGround(t, site, what) {
   t.api.sroomChoose(t.server, t.player, 2, 'lend')
   const perks = t.api.sroomPerks(t.server)
   check(t.state().level == 68000 && t.w.rep == 5, 'the chosen water leaves the cistern once')
-  check(perks.mend == 4 && perks.water == 3 && perks.saplings == 2 && perks.apples == 8 && t.player.spice == 24, 'the choices and the workshop count')
+  check(perks.mend == 10 && perks.water == 3 && perks.saplings == 2 && perks.apples == 8 && t.player.spice == 24, 'the choices and the workshop count')
 
   // the world closed and opened again
   const before = t.w.data.dune_cistern, again = boot(t.w), changes = t.w.changed.size

@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "Uma noite no bunker"
 	quest.09541184933BFCC5.quest_desc: ["Fabrique uma cabana do construtor e coloque-a perto da prefeitura. Abra o bloco e encomende a obra: o construtor ergue primeiro a própria cabana. Leve o que ele pedir."]
 	quest.09541184933BFCC5.title: "O primeiro construtor"
-	quest.0A33B79BB36F2325.quest_desc: ["Último ato. As Grandes Casas suspeitam que os Sardaukar destruíram os Atreides. Quando a Casa Corrino alcançar 60 pontos de influência na guerra, o conde Fenring comprará os votos delas no Landsraad, uma Casa após a outra. Levem a ele especiaria ou solari: cinco votos, cada um mais caro que o anterior, e a Casa inteira pode pagar.", "O último ato se abre quando a cidade, a força e as máquinas do ato III estão prontas."]
+	quest.0A33B79BB36F2325.quest_desc: ["Último ato. As Grandes Casas suspeitam que os Sardaukar destruíram os Atreides. Quando a Casa Corrino alcançar 60 pontos de influência na guerra, o conde Fenring comprará os votos delas no Landsraad, uma Casa após a outra. Levem a ele solari: cinco votos, cada um mais caro que o anterior, e a Casa inteira pode pagar.", "O último ato se abre quando a cidade, a força e as máquinas do ato III estão prontas."]
 	quest.0A33B79BB36F2325.title: "O preço do silêncio"
 	quest.0A71892E3C4E6F25.quest_desc: ["Fale com o oficial Atreides, atrás do balcão da Guilda no espaçoporto de Caladan. Antes de uma colônia, a cidade precisa confiar em você: ajude o povo."]
 	quest.0A71892E3C4E6F25.title: "Ordens de Caladan"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Armadura de Plasteel"
 	quest.0C4BD52FE631BF91.quest_desc: ["Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."]
 	quest.0C4BD52FE631BF91.title: "A confiança das Irmãs"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Negociem com a Guilda: paguem em especiaria e nenhum satélite os verá. Escolham este caminho ou o outro."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Negociem com a Guilda: entreguem a especiaria que ela cobiça e nenhum satélite os verá. Escolham este caminho ou o outro."]
 	quest.0C5ED7D4DEDEDB8E.title: "O suborno à Guilda"
 	quest.0D2DD25D966F7080.quest_desc: ["Entreguem um tesouro em especiaria. Quem tem a especiaria é ouvido até por um Imperador."]
 	quest.0D2DD25D966F7080.title: "O trono do Leão Dourado"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "O primeiro trabalho"
 	quest.47F96D67C5410738.quest_desc: ["Em uma colônia, e por toda a equipe: Guardas: 5; Quartel (nível 1); Esquadrões reunidos no quartel: 1."]
 	quest.47F96D67C5410738.title: "Uma tropa de Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Fabrique-os com fibras plásticas e carvão vegetal e use-os vestindo o traje completo. Um naib que confia em você pode ajustar o traje em troca de especiaria."]
+	quest.480D0AA4B438102E.quest_desc: ["Fabrique-os com fibras plásticas e carvão vegetal e use-os vestindo o traje completo. Um naib que confia em você pode ajustar o traje em troca de solari."]
 	quest.480D0AA4B438102E.title: "Filtros de trajestilador"
 	quest.4AA5E6285201C4B0.quest_desc: ["Último ato. Quando a Casa Harkonnen alcançar 60 pontos de influência na guerra, o Barão abrirá a arena em honra de vocês. O gladiador é um soldado dos Atreides, e desta vez ninguém o drogou. Vençam diante da multidão: apenas lâminas, sem escudo.", "O último ato se abre quando a cidade, a força e as máquinas do ato III estão prontas."]
 	quest.4AA5E6285201C4B0.title: "A arena de Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Sobreviventes"
 	quest.4BE9131DD01C3873.quest_desc: ["Domínio do corpo antes da arte da lâmina. E levem a lâmina mesmo assim."]
 	quest.4BE9131DD01C3873.title: "O modo estranho de lutar"
-	quest.4BEA34C5B4157D43.quest_desc: ["O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: demore demais e os Sardaukar desembarcam. Sua Casa decide o preço: a Guilda devolve o excedente ou cobra o restante. Entregue-a à Guilda Espacial: em troca, ela vende seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."]
+	quest.4BEA34C5B4157D43.quest_desc: ["O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: demore demais e os Sardaukar desembarcam. Sua Casa decide o preço: a Guilda devolve o excedente ou cobra o restante. Entregue-a à Guilda Espacial: em troca do tributo, ela entrega seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."]
 	quest.4BEA34C5B4157D43.title: "O Decreto Imperial"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Quando o verme chega, o carryall ergue a colheitadeira. São necessários dois jogadores: um colhendo, outro no céu."]
 	quest.4C0B0D9C67D8E9F0.title: "O Carryall"

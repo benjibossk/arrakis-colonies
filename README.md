@@ -60,7 +60,7 @@ The visual rules are in [docs/HOUSE_STYLE.md](docs/HOUSE_STYLE.md) and in the [H
 
 ### Worlds and places
 
-Only the Spacing Guild crosses space: you board at a spaceport and pay in solari or spice. Your own craft stay on their planet ([docs/SHIPS.md](docs/SHIPS.md)). Besides the home worlds you can reach Salusa Secundus and the battlefield of Enfeil ([docs/ENFEIL.md](docs/ENFEIL.md)).
+Only the Spacing Guild crosses space: you board at a spaceport and pay in solari. Your own craft stay on their planet ([docs/SHIPS.md](docs/SHIPS.md)). Besides the home worlds you can reach Salusa Secundus and the battlefield of Enfeil ([docs/ENFEIL.md](docs/ENFEIL.md)).
 
 ![The worlds: the rocks of Arrakis, the coast of Caladan, Giedi Prime, the gardens of Kaitain, Wallach IX and Salusa Secundus](docs/img/tour_worlds.jpg)
 

@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "One Night in the Bunker"
 	quest.09541184933BFCC5.quest_desc: ["Craft a builder's hut and place it near the town hall. Open the block and order its construction: the builder raises their own hut first. Bring what they ask for."]
 	quest.09541184933BFCC5.title: "The First Builder"
-	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay.", "The last act opens once the town, the force and the machines of act III are ready."]
+	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him solari: five votes, each dearer than the last, and the whole House can pay.", "The last act opens once the town, the force and the machines of act III are ready."]
 	quest.0A33B79BB36F2325.title: "The Price of Silence"
 	quest.0A71892E3C4E6F25.quest_desc: ["Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport. Before a colony, the town must trust you: help its people."]
 	quest.0A71892E3C4E6F25.title: "Orders from Caladan"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Plasteel Armor"
 	quest.0C4BD52FE631BF91.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
 	quest.0C4BD52FE631BF91.title: "The Sisterhood's Trust"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Deal with the Guild: pay in spice and no satellite will ever see you. Choose this road, or the other."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Deal with the Guild: deliver the spice it covets, and no satellite will ever see you. Choose this road, or the other."]
 	quest.0C5ED7D4DEDEDB8E.title: "The Guild Bribe"
 	quest.0D2DD25D966F7080.quest_desc: ["Deliver a treasury of spice. Whoever holds the spice can make even an Emperor listen."]
 	quest.0D2DD25D966F7080.title: "The Golden Lion Throne"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "The First Job"
 	quest.47F96D67C5410738.quest_desc: ["In one colony, and by the whole team: Guards: 5; Barracks (level 1); Squads raised at the barracks: 1."]
 	quest.47F96D67C5410738.title: "A Troop of Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for spice."]
+	quest.480D0AA4B438102E.quest_desc: ["Craft them from plastic fibres and charcoal, then use them while wearing a full stillsuit. A naib who trusts you can fit the suit to you for solari."]
 	quest.480D0AA4B438102E.title: "Stillsuit Filters"
 	quest.4AA5E6285201C4B0.quest_desc: ["Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield.", "The last act opens once the town, the force and the machines of act III are ready."]
 	quest.4AA5E6285201C4B0.title: "The Arena of Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Survivors"
 	quest.4BE9131DD01C3873.quest_desc: ["Body control before blade skill. Then carry the blade anyway."]
 	quest.4BE9131DD01C3873.title: "The Weirding Way"
-	quest.4BEA34C5B4157D43.quest_desc: ["The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: wait too long and the Sardaukar land. Your House decides the price: the Guild gives back what it does not owe, or asks for the rest. Deliver it to the Spacing Guild: in exchange, it sells its schematics. No schematic, no advanced technology. Delivered spice is consumed."]
+	quest.4BEA34C5B4157D43.quest_desc: ["The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: wait too long and the Sardaukar land. Your House decides the price: the Guild gives back what it does not owe, or asks for the rest. Deliver it to the Spacing Guild: in return for the tribute, it hands over its schematics. No schematic, no advanced technology. Delivered spice is consumed."]
 	quest.4BEA34C5B4157D43.title: "The Imperial Decree"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["When the worm arrives, the carryall lifts the harvester. It takes two players: one harvesting, one in the sky."]
 	quest.4C0B0D9C67D8E9F0.title: "The Carryall"

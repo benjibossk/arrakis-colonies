@@ -101,7 +101,7 @@ The novels come first, then the films; the wiki is used to check both. "Keep" an
 | Atreides | Gurney Halleck, with the smugglers after the fall | Kanly: a duel against Feyd-Rautha in the hall of Arrakeen |
 | Harkonnen | Rabban on Arrakis, the Baron and Feyd-Rautha on Giedi Prime | The arena of Giedi Prime, against an Atreides soldier nobody drugged |
 | Fremen | Stilgar, as naib; Jamis, for the Amtal | The first green ground of Arrakis, held against five waves |
-| Corrino | Count Fenring, on Kaitain | Five votes of the Landsraad, bought in spice or solari |
+| Corrino | Count Fenring, on Kaitain | Five votes of the Landsraad, bought in solari |
 | Smugglers | Staban Tuek | One cargo for a Navigator, past the patrols, before the heighliner leaves |
 | Bene Gesserit | Reverend Mother Mohiam | The Water of Life: five questions of the poison |
 

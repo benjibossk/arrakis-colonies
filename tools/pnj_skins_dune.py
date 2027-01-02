@@ -599,12 +599,12 @@ CHOAM_OFFERS = [
     (SOLARI, 8, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16),
     (SOLARI, 48, 'minecraft:diamond', 1, 8),
 ]
-# Water seller of a sietch: water is dear, spice is what the Fremen take.
+# Water seller of a sietch: water is dear. Nobody takes spice as payment (docs/SPICE_PAYMENTS.md).
 WATER_OFFERS = [
-    (SPICE, 3, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 32),
-    (SPICE, 8, 'dune:literjon', 1, 8),
+    (SOLARI, 8, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 32),
+    (SOLARI, 20, 'dune:literjon', 1, 8),
     (SOLARI, 7, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16),
-    (SPICE, 4, 'dunemm:farmsand', 4, 16),
+    (SOLARI, 10, 'dunemm:farmsand', 4, 16),
     ('minecraft:leather', 6, 'legendarysurvivaloverhaul:purified_water_bottle', 1, 16),
 ]
 RESTOCK_MINUTES = 30

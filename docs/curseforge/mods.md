@@ -16,6 +16,7 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 | Dune - House Outfits and Shields | 1899756 | Approved | 10704695 (1.0.0), 10735994 (1.0.10), 10753606 (1.1.0), 10762224 (1.1.2) | - |
 | Dune - Sandworms | 1899762 | Approved | 10704700 (1.0.0) | - |
 | Dune - Ships | 1915589 | Approved | 10704706 (1.0.0), 10720031 (1.1.0) | - |
+| Dune - Defenses | - | Not created | - | - |
 | Dune - Interface | 1915594 | Approved | 10704686 (1.0.0), 10720035 (1.0.2), 10755430 (1.1.0) | - |
 
 ## Summaries and relations
@@ -29,4 +30,5 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 | dune-world (online slug: arrakis-colonies-world-data) | Ad Astra planet entries and team names used by the Arrakis Colonies modpack. No terrain included. | Ad Astra | - | - |
 | dune-worms | Giant sandworms that hunt by vibration, with thumpers to call them. A modified fork of Desert Behemoths: Sandworms! | GeckoLib | Sable | Desert Behemoths: Sandworms! |
 | dune-ships | Walk inside flying ornithopters, a carryall, a spice harvester and House frigates. Requires Sable. | Sable | Dune - Vehicles, MineColonies, KubeJS | - |
+| dune-defenses | A multiblock anti-air turret, built from Create blocks, that rises out of a roof. Requires Create, Create Deco and Sable. | Create, Create Deco, Sable | - | - |
 | dune-ui | House choice screen, message cards and journal for the Arrakis Colonies modpack. Does nothing on its own. | - | - | - |

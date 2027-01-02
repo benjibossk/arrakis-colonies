@@ -108,7 +108,9 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainer
   const p = e.entity, menu = e.container
   if (!p.server) return
   ledMem.marks[String(p.uuid)] = 'box'
-  if (typeof menu.getOffers == 'function') ledDealsOpen(p, menu)
+  if (typeof menu.getOffers != 'function') return
+  offersToSolari(p.server, menu.getOffers())   // dune_factions.js
+  ledDealsOpen(p, menu)
 })
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainerEvent$Close', e => {
   if (e.entity.server) ledDealsClose(e.entity)
