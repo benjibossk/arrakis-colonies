@@ -7,12 +7,13 @@ Layers: 0 = earth under the town, 1 = the street, 2 = the feet. Nothing is store
 before a tile is laid. North is -z; the keep stands in the north, its stair comes down to the south.
 
 Usage: python -X utf8 tools/gen_caladan_capital.py            checks only, writes nothing
-       python -X utf8 tools/gen_caladan_capital.py --out DIR  also writes DIR/structure/caladan_capital/*.nbt, DIR/worldgen/..., DIR/huts.json
+       python -X utf8 tools/gen_caladan_capital.py --out DIR  also writes DIR/structure/caladan_capital/*.nbt and DIR/worldgen/...; --huts FILE: where every hut stands
        ... --views DIR                                        also draws it (needs DUNE_CLIENT_DIR, see render_build.py)
-It is NOT wired into the game: nothing here writes under server/."""
+The game takes it from server/kubejs/data/dune (--out server/kubejs/data/dune, then gen_structures.py for the structure, keep_apart.py last)."""
 import collections, functools, gzip, itertools, json, os, re, sys, zlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import nbtrw
+import gen_capital_defenses as D
 import gen_colony_villages as G
 import colony_house_caladan as K
 from place_waterworks import turned, turn
@@ -510,7 +511,7 @@ def keep():
     return {tuple(b['pos'][1][1]): pal[b['state'][1]] for b in n['blocks'][1][1] if 'jigsaw' not in pal[b['state'][1]] and 'structure_void' not in pal[b['state'][1]]}
 
 
-def build():
+def build(armed=True, guns=False):
     c = City(); c.keep = {(x + KEEP[0], y + STREET + LIFT, z + KEEP[1]): st for (x, y, z), st in keep().items()}
     c.rock = {(x, z) for (x, y, z), st in c.keep.items() if y == STREET + LIFT}
     for path, *r in HUTS + HOMES + TOWERS + GATES: c.claim(path, r)
@@ -533,7 +534,23 @@ def build():
     c.fountain()
     for i, r in enumerate(STALLS): c.stall(r, i)
     c.nlamps = c.lamps(); c.live()
+    if armed: arm(c, guns)
     return c
+
+
+def arm(c, guns=False):
+    """The defences on the plots the plan holds for them: shield house, watch post, emitters, and the five turrets when guns is asked for.
+    The guns are laid as blocks, each one tied to the next as if a hand had set it: without these ties the mount refuses to put the gun together."""
+    new, gone, c.guns = D.place(c, guns=guns)
+    for p in gone: c.b.pop(p, None); c.te.pop(p, None)
+    for (x, y, z), st in new.items(): c.put(x, y, z, st)
+    for (x, y, z), face in c.guns:
+        i, k = D.AWAY[face]; back = next(n for n, v in D.AWAY.items() if v == (-i, -k)); parts = D.gun(face)
+        for (a, _, b), st in parts.items():
+            ties = [to for to, q in ((face, (a + i, 0, b + k)), (back, (a - i, 0, b - k))) if q in parts]
+            if (x + a, y, z + b) in c.b: c.faults.append(('a gun goes through the town', x + a, y, z + b, c.b[x + a, y, z + b]))
+            kind = 'autocannon' + ('_breech' if 'breech' in st else '_recoil_spring' if 'spring' in st else '')
+            c.put(x + a, y, z + b, st, {'id': [8, D.CBC + kind], 'Facing': [8, face], 'Connections': [9, (8, ties)]})
 
 
 # ---------------------------------------------------------------- the checks
@@ -633,7 +650,9 @@ def check(c, tiles=None):
     for h in c.huts:
         x, y, z = h['pos']
         if not any((x + i, y + d, z + k) in seen for seen in reached.values() for i, k in K.DIR.values() for d in (-1, 0, 1)): bad.append(('nobody can reach the hut', h['hut'], h['box'], h['pos']))
-    bad += [('floats', len(g), min(g), name({**c.b, **c.keep}[min(g)])) for g in floating(c)]
+    # a gun hangs one block clear of its mount: that gap is the rule of Create Big Cannons, the mount takes the gun up when it is put together
+    tubes = {(x + i, y, z + k) for (x, y, z), face in getattr(c, 'guns', ()) for i, _, k in D.gun(face)}
+    bad += [('floats', len(g), min(g), name({**c.b, **c.keep}[min(g)])) for g in floating(c) if not set(g) <= tubes]
     lift = [q for q in c.b if q[1] >= STREET + LIFT and KEEP[0] <= q[0] < KEEP[0] + KEEP[2] and KEEP[1] <= q[2] < KEEP[1] + KEEP[3]]
     if lift: bad.append(('the crag is higher than the keep allows', len(lift), lift[:3]))
     bad += twins(c)
@@ -723,7 +742,7 @@ def lay_keep(out, path, at, nm):
     f = f'{out}/structure/{path}.nbt'; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'wb').write(gzip.compress(nbtrw.dump(n), 9, mtime=0))
 
 
-def cut(c, tiles, out):
+def cut(c, tiles, out, huts=None):
     """Writes the tiles, their pools and a structure, in the layout of data/dune, under out."""
     G.DATA = out; links = tree(tiles); name_of = {t: f'caladan_capital/t{i:02d}' for i, t in enumerate(tiles)}; name_of[KEEP] = 'caladan_capital/keep'
     T = {}
@@ -752,7 +771,7 @@ def cut(c, tiles, out):
     for n in ['caladan_capital/start'] + [name_of[t] for t in tiles] + [name_of[KEEP]]:
         js('template_pool/' + n, {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': 'dune:' + n, 'projection': 'rigid', 'processors': 'minecraft:empty'}}]})
     json.dump({'size': N, 'layers': {'earth': 0, 'street': 1, 'feet': 2}, 'keep': {'at': [KEEP[0], STREET + LIFT, KEEP[1]]}, 'tiles': {name_of[t]: list(t) for t in tiles}, 'huts': c.huts},
-              open(f'{out}/huts.json', 'w', encoding='utf-8', newline='\n'), indent=1)
+              open(huts, 'w', encoding='utf-8', newline='\n'), indent=1) if huts else None
     return sizes
 
 
@@ -787,7 +806,7 @@ def main():
     bad, fig = check(c, tiles); print(fig, 'tiles', len(tiles))
     for b in bad: print('FAULT', *b)
     if arg('--out'):
-        s = cut(c, tiles, arg('--out')); print('tiles written', len(s), 'bytes', sum(v[3] for v in s.values()), 'largest', max(s.values(), key=lambda v: v[3]))
+        s = cut(c, tiles, arg('--out'), arg('--huts')); print('tiles written', len(s), 'bytes', sum(v[3] for v in s.values()), 'largest', max(s.values(), key=lambda v: v[3]))
     if arg('--views'): views(c, arg('--views'), (arg('--only') or '').split(',') if arg('--only') else ())
     sys.exit(bool(bad))
 

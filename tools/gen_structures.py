@@ -79,11 +79,15 @@ SEATS = {k: (d, salt, {'alia_temple': 8, 'imperial_keep': 8, 'veterans_district'
 SEATS['oath_field'] = (16, 51101, {k: 12 for k in ('arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district')}, (46, 10, -64))
 # The Emperor's camp, one per world as the field: it stays clear of the seats and of the field, none of them looks back.
 SEATS['imperial_hutment'] = (16, 51102, {k: 12 for k in ('arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district', 'oath_field')}, (46, 10, -64))
-# Castle Caladan, one per world. Its town is to grow in front of it, about 500 blocks from the landing field at 0, 0: "around" measures
-# all the ground at that distance and takes the easiest (tools/town_sites.py, 24 seeds: 21 within 600 blocks, the others at 765 to 988). Around: from, to, then the ground of the
-# town as seen from the north-west corner of the castle, which looks south (x1, z1, x2, z2). keep_apart.py keeps every place off it.
-SEATS['caladan_keep'] = (8, 51007, {}, (32, 16, 63))
-AROUND = {'caladan_keep': (400, 600, (-47, -8, 176, 215))}
+# Castle Caladan and its town, one per world, about 500 blocks from the landing field at 0, 0: "around" measures all the ground at that
+# distance and takes the easiest (tools/town_sites.py). No rule on the ground: the town makes its own level (TownStructure).
+# The boxes are seen from the corner of the start chunk, which is TOWN_AT in the plan of tools/gen_caladan_capital.py.
+# around: from, to, ground of the town, then the spot /locate and the missions answer: the middle of the castle. keep_apart.py keeps every place off the ground.
+SEATS['caladan_keep'] = (8, 51007, {}, None)
+TOWN_AT = 110
+AROUND = {'caladan_keep': (400, 600, (-TOWN_AT, -TOWN_AT, 223 - TOWN_AT, 223 - TOWN_AT), (82 - TOWN_AT, 43 - TOWN_AT))}
+# name: (depth of the tiles, blocks of slope around the town, where a road leaves by a gate: x1, z1, x2, z2 in the plan)
+TOWNS = {'caladan_keep': (8, 14, ((84, 224, 92, 237), (-14, 101, -1, 104), (224, 138, 237, 142)))}
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, 'oath_field': 8, 'imperial_hutment': 8}
 SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_ruins': 7, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
@@ -145,7 +149,6 @@ FOOTPRINT = {
     'imperial_keep': (86, 96, 0, 0, 85, 95),
     'veterans_district': (67, 84, 0, 0, 66, 83),
     'oath_field': (93, 96, 0, 0, 92, 95),
-    'caladan_keep': (71, 70, 0, 0, 70, 69),
     'imperial_hutment': (93, 93, 0, 0, 92, 92),
 }
 # The Cursed Pyramid of Cataclysm stands on the same sands. The five seats are in its own avoid tag; every other place of Arrakis
@@ -165,6 +168,14 @@ def spread(sp, sep, salt, clear, ground, foot=None):
 # Open ground too wide to light: no monster is born there at night.
 QUIET = {'oath_field', 'imperial_hutment'}
 for name, tpl, biomes, adapt in S:
+    if name in TOWNS:                                                                                     # its pools and tiles come from tools/gen_caladan_capital.py --out
+        depth, margin, roads = TOWNS[name]
+        w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})
+        w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
+        w(f'worldgen/structure/{name}.json', {'type': 'dune_creatures:town', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures',
+            'spawn_overrides': {'monster': {'bounding_box': 'full', 'spawns': []}}, 'terrain_adaptation': 'none', 'start_pool': 'dune:caladan_capital/start', 'size': depth,
+            'max_distance_from_center': 128, 'area': list(AROUND[name][2]), 'margin': margin, 'roads': [[q - TOWN_AT for q in r] for r in roads]})
+        continue
     if name in RING or name in SOUGHT or name in CHIEFS or name == 'giedi_factory': w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
@@ -189,8 +200,8 @@ for name, tpl, biomes, adapt in S:
             'distance': RING[name][0], 'spread': 1, 'count': 1, 'preferred_biomes': PREFERRED.get(name, f'#dune:has_structure/{name}'), 'salt': RING[name][1]}})
 for name, (distance, salt, clear, ground) in SEATS.items():
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
-        'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], 'ground': level(ground, FOOTPRINT[name]),
-        **({'around': dict(zip(('from', 'to', 'area'), AROUND[name]))} if name in AROUND else {})}})
+        'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], **({'ground': level(ground, FOOTPRINT[name])} if ground else {}),
+        **({'around': dict(zip(('from', 'to', 'area', 'middle'), AROUND[name]))} if name in AROUND else {})}})
 for name, (who, sp, sep, salt, clear, ground) in SETS.items():
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, {**clear, **PYRAMID} if 'arrakeen' in clear else clear, ground, FOOTPRINT.get(name))})
 assert sorted([k for v in SETS.values() for k in v[0]] + list(RING) + list(SEATS)) == sorted(x[0] for x in S), 'every structure needs one set'
