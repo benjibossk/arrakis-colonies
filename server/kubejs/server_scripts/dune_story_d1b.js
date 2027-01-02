@@ -9,8 +9,10 @@ Object.assign(OPS_PLACES, {
   hamlet: { planet: 'caladan', find: 'caladan_hamlet' },
   castle: { planet: 'caladan', find: 'caladan_keep' },
   cove: { planet: 'caladan', from: 'hamlet', near: 90, far: 130 },
+  // the Count's camp: in sight of the castle, outside its town (its far corner is 229 blocks from the middle of the castle), where nobody fights or builds
+  count: { planet: 'caladan', from: 'castle', near: 245, far: 320 },
   // a memory: Ginaz and Grumman are not worlds of the pack, so it borrows the shore of Caladan and a pavilion of Kaitain
-  boats: { planet: 'caladan', from: 'castle', near: 220, far: 300 },
+  boats: { planet: 'caladan', from: 'castle', near: 245, far: 320 },
   pavilion: { planet: 'kaitain', find: 'kaitain_pavilion' }
 })
 
@@ -45,14 +47,14 @@ Object.assign(OPS, {
       quota: [
         opsStep('hamlet', 'go', 'hamlet', ['explorer'], 5, {}),
         opsStep('table', 'give', 'hamlet', ['colony'], 7, { items: [['minecraft:cooked_cod', 32], [OPS_BREAD, 16]] }),
-        opsStep('ledgers', 'use', 'castle', ['explorer', 'builder'], 3, { caches: 3, item: 'minecraft:paper', label: true, sneak: true, spread: 20 }),
+        opsStep('ledgers', 'use', 'count', ['explorer', 'builder'], 3, { caches: 3, item: 'minecraft:paper', label: true, sneak: true, spread: 20 }),
         opsStep('nets', 'carry', 'hamlet', ['colony', 'fighter'], 5, { from: 'cove', loads: 4, ambush: 4, troops: ['corrino_trooper'] })
       ],
       banner: [
         opsStep('veterans', 'calm', 'hamlet', ['colony'], 6, { item: OPS_BREAD, troops: ['atreides_trooper'], guards: 6 }),
-        opsStep('banner', 'build', 'castle', ['builder'], 2, { block: '_banner', count: 8 }),
-        opsStep('garrison', 'clear', 'castle', ['fighter', 'explorer'], 2, { troops: ['corrino_trooper', 'corrino_trooper', 'sardaukar'], guards: 7 }),
-        opsStep('night', 'hold', 'castle', ['fighter'], 7, { sec: 420, waves: 3, guards: 5, troops: ['corrino_trooper', 'sardaukar'] }),
+        opsStep('banner', 'build', 'count', ['builder'], 2, { block: '_banner', count: 8 }),
+        opsStep('garrison', 'clear', 'count', ['fighter', 'explorer'], 2, { troops: ['corrino_trooper', 'corrino_trooper', 'sardaukar'], guards: 7 }),
+        opsStep('night', 'hold', 'count', ['fighter'], 7, { sec: 420, waves: 3, guards: 5, troops: ['corrino_trooper', 'sardaukar'] }),
         opsStep('winter', 'give', 'hamlet', ['colony'], 5, { items: [[OPS_WATER, 16], [OPS_WOOL, 16]] })
       ]
     }
