@@ -1,0 +1,22 @@
+{
+  "assault": [{"sha1": "9f9c485501b400c4d653d8b110894a9026e5ddaf", "helm": [13, 2, 4]}],
+  "carryall": [{"sha1": "3c0ec55e8de28ee39f9b0eff3a33766667b36426", "helm": [19, 7, 4]}],
+  "crawler": [{"sha1": "0d11ec480177a81b5882227dc854b1c1226369c9", "helm": [7, 3, 8]}],
+  "escape_pod": [{"sha1": "a96e90d1ff2dac402cb48e9ccdc0126e1db15943", "helm": [4, 1, 3]}],
+  "fremen_transport": [{"sha1": "84473fc2f3c4f12165d9ba9b494985ec5b640034", "helm": [19, 2, 3]}],
+  "frigate_atreides": [{"sha1": "f84fa015ab41e938aadc3fac6a96a3939c26e6d2", "helm": [10, 13, 11]}],
+  "frigate_corrino": [{"sha1": "ee725cb23f4fe8c250f8a22f9eb7d56dcdc5cb65", "helm": [9, 17, 25]}],
+  "frigate_harkonnen": [{"sha1": "737426bdb35deae860bc1ede54a5f49874f97429", "helm": [19, 17, 10]}],
+  "frigate_smugglers": [{"sha1": "8c54e07b5b0ef80981506995b87f3dcdac451c88", "helm": [7, 5, 3]}],
+  "gunship_harkonnen": [{"sha1": "d6b7d8f8bc513da260dd0e1b9cf65231e2f5645b", "helm": [9, 18, 3]}],
+  "harkonnen_transport": [{"sha1": "e6904360436fc1b3e99bb0dcc58c25ccd4a7fdc2", "helm": [11, 3, 7]}, {"sha1": "d05c8eb48d0afbb13450c31ef4a902e0268dc58b", "helm": [6, 3, 3]}],
+  "harvester": [{"sha1": "97f1f88498b5289021ecb844789710150c1575c7", "helm": [13, 9, 5]}],
+  "irulan_ship": [{"sha1": "7338ef6693f91fcc9ee5d57af209d5997a2d0d56", "helm": [6, 9, 4]}],
+  "manta": [{"sha1": "e27a539c84b64a8918ed722cea2a0acd74c07943", "helm": [19, 4, 13]}],
+  "scout": [{"sha1": "303ceb4950f6b0cc634e9d4a187faa2212bf71da", "helm": [15, 2, 3]}],
+  "shuttle": [{"sha1": "6e9da27a9b119d1ed5839eef06d593578d0def3d", "helm": [6, 4, 4]}],
+  "sisterhood_ship": [{"sha1": "25cbf4fb144599e3e1f1a316ad17b5201920903b", "helm": [6, 9, 6]}],
+  "transport": [{"sha1": "13abcf1faa32cc7a2d5e9f25dc466e6452529ede", "helm": [19, 3, 4]}],
+  "troop_transport": [{"sha1": "ff048312c8a7364ca592541f734d9c4bab7149d8", "helm": [10, 13, 10]}],
+  "worm_tractor": [{"sha1": "26712e5a7bf6b7d20bb262c43a43877631df4433", "helm": [16, 9, 4]}]
+}

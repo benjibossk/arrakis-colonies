@@ -87,7 +87,7 @@ const DEFECTS = [
   ['wrong size', 'fall', 'block_harkonnen_gunship: [23, 31, 19]', 'block_harkonnen_gunship: [21, 31, 19]'],
   ['fire inside the hull', 'fall', 'z: FALL_GUN[3] }', 'z: FALL_GUN[3] + 9 }'],
   ['silent guns', 'fall', "if (x.run.ch == 'c') fallGuns(s, m)", ''],
-  ['wheel elsewhere', 'ship', '"helm"', '"helm": [0, 0, 0], "was"'],
+  ['wheel elsewhere', 'ship', '\n  "helm"', '\n  "helm": [0, 0, 0], "was"'],
   ['no recipe', 'recipes', "houseKit('gunship_harkonnen'", "houseKit('gunship_none'"]
 ]
 DEFECTS.forEach(d => {

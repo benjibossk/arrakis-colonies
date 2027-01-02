@@ -76,6 +76,7 @@ ServerEvents.tick(event => {
     const gain = choamDividend(s, p)
     if (gain < 1) return
     p.give(Item.of('dune:solari', gain))
+    ledNote(p, 'choam', gain)
     p.tell(TR('choam.dividend', String(gain)).color('green'))
   })
 })
@@ -132,7 +133,7 @@ function choamBuy(s, p) {
   const data = p.persistentData, n = data.getInt('choam_shares')
   if (n >= CHOAM.max) { choamSays(p, TR('choam.full')); return }
   if (dvCount(p, 'dune:solari') < CHOAM.price) { choamSays(p, TR('choam.poor', String(CHOAM.price))); return }
-  dvTake(p, 'dune:solari', CHOAM.price)
+  dvTake(p, 'dune:solari', CHOAM.price, 'choam')
   if (n == 0) data.putInt('choam_paid', choamDay(s))   // first dividend at the next dawn
   data.putInt('choam_shares', n + 1)
   choamSays(p, TR('choam.bought', String(n + 1)))
@@ -143,6 +144,7 @@ function choamSell(s, p) {
   if (n < 1) { choamSays(p, TR('choam.none')); return }
   data.putInt('choam_shares', n - 1)
   p.give(Item.of('dune:solari', CHOAM.resale))
+  ledNote(p, 'choam', CHOAM.resale)
   choamSays(p, TR('choam.sold', String(n - 1)))
 }
 
@@ -150,8 +152,8 @@ function choamBuggy(s, p) {
   if (p.persistentData.getInt('choam_shares') < CHOAM.max) { choamSays(p, TR('choam.buggy_shares', String(CHOAM.max))); return }
   if (dvCount(p, 'dune:solari') < CHOAM_BUGGY.price) { choamSays(p, TR('choam.poor', String(CHOAM_BUGGY.price))); return }
   if (p.inventory.getFreeSlot() < 0) { choamSays(p, TR('choam.buggy_room')); return }   // asked before the money is taken
-  dvTake(p, 'dune:solari', CHOAM_BUGGY.price)
-  dvGive(s, p, CHOAM_BUGGY.item, 1)
+  dvTake(p, 'dune:solari', CHOAM_BUGGY.price, 'choam')
+  dvGive(s, p, CHOAM_BUGGY.item, 1, 'choam')
   choamSays(p, TR('choam.buggy_sold'))
 }
 
@@ -164,7 +166,7 @@ function choamVote(s, p, type, house) {
   const free = p.persistentData.getInt('cld_vote') > 0
   if (!free && dvCount(p, 'dune:solari') < CHOAM.fee) { choamSays(p, TR('choam.poor', String(CHOAM.fee))); return }
   if (free) p.persistentData.putInt('cld_vote', 0)
-  else dvTake(p, 'dune:solari', CHOAM.fee)
+  else dvTake(p, 'dune:solari', CHOAM.fee, 'choam')
   st.votes[id] = type + ':' + house
   choamWrite(s, st)
   choamSays(p, TR('choam.cast_' + type, warHouse(house)))

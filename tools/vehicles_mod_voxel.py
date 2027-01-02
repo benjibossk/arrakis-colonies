@@ -7,7 +7,7 @@ import math
 
 import numpy as np
 
-from vehicles_mod_uv import faces_uv
+from vehicles_mod_uv import bleed, faces_uv
 import vehicles_mod_models as vm
 
 CLEAR = ('glass', 'smoke')
@@ -191,5 +191,6 @@ def paint(model, size, pal, seed=7):
                     rgb *= (1 - np.minimum(dim, 0.42))[..., None]
                 out[..., :3] = rgb
                 tex[v:v + h, u:u + w] = out
+            bleed(tex, c)
     from PIL import Image
     return Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8), 'RGBA')

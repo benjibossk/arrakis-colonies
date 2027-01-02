@@ -73,6 +73,11 @@
    "type": "patchouli:text",
    "anchor": "fuels",
    "text": "$(l)Deux carburants$()$(br2)$(l)L'huile de graines$() est le carburant des premières heures. Pressez des graines avec Create, puis un bec verseur remplit un bidon vide.$(br2)$(l)Le carburant à l'épice$() va dans tous les moteurs et dure plus. À part la navette, les vaisseaux n'acceptent que lui.$(br2)Clic droit sur le véhicule, ou sur la barre du vaisseau."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "wings",
+   "text": "$(l)Piloter un ornithoptère$()$(br2)Au sol, les pales longent la queue. Montez : elles s'ouvrent, battent, et il décolle.$(br2)$(l)Planer$() : en vol rapide, relâchez toutes les touches. Il descend lentement, presque sans carburant. Réservoir vide, il plane tout seul.$(br2)$(l)Piquer$() : en altitude, maintenez avancer et descendre. Les pales se replient. Relâchez pour redresser ; près du sol, il le fait seul.$(br2)Reculer freine. Descendre seul atterrit."
   }
  ]
 }

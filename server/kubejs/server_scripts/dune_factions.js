@@ -72,7 +72,10 @@ EntityEvents.death(e => {
   const id = String(e.entity.type)
   const n = HARKONNEN.includes(id) || BRIGANDS.includes(id) ? 1 + Math.floor(Math.random() * 3) : SARDAUKAR.includes(id) ? 2 + Math.floor(Math.random() * 4) : 0
   const paid = n > 0 ? killAllowed(e.source.player, 'solari', n, KILL_CAP.solari) : 0
-  if (paid > 0) e.entity.block.popItem(Item.of('dune:solari', paid))
+  if (paid > 0) {
+    e.entity.block.popItem(Item.of('dune:solari', paid))
+    ledCoins(e.server, 'kill', paid)
+  }
 })
 EntityEvents.death(e => {
   const p = e.source.player
@@ -366,6 +369,7 @@ function serment(p, f) {
   const server = p.server, name = p.username
   server.scheduleInTicks(1, () => server.runCommandSilent(`ftbquests change_progress ${name} complete ${QUEST_IDS[f]}`))
   landOath(p)
+  if (typeof fndOath == 'function') fndOath(p, f) // dune_found.js
   playNote(p.server, 'oath|' + f + (String(p.persistentData.getString('dune_kit_owed')) === '' ? '' : '|bag_full')) // dune_playlog.js
   return 1
 }

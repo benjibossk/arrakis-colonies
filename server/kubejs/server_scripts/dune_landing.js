@@ -294,7 +294,8 @@ function landTellFriends(server, q) {
   })
 }
 function landRefused(server, p) {
-  if (!p.isAlive() || (homePlanet(p) === '' && !(landOffer[dvId(p)] > server.getTickCount()))) return 'landing.expired'
+  if (homePlanet(p) !== '') return 'home.no_free' // the passage of a prologue is bought (dune_homeworld.js)
+  if (!p.isAlive() || !(landOffer[dvId(p)] > server.getTickCount())) return 'landing.expired'
   if (dvInCombat(server, p)) return 'voyage.combat'
   return p.persistentData.getBoolean('dune_site_wait') ? 'landing.wait' : null
 }

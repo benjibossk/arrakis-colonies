@@ -14,14 +14,16 @@ const FALL_OURS = { a: ['atreides_trooper'], c: ['fremen_warrior', 'fremen_rifle
 const FALL_THEIRS = { a: ['harkonnen_trooper', 'harkonnen_rifleman'], c: ['harkonnen_trooper', 'harkonnen_rifleman'], b: ['sardaukar', 'harkonnen_trooper'], r: ['harkonnen_overseer@matre', 'harkonnen_trooper@matretrooper'] }
 // [second, structure, x, z]: z of the north-west corner, on the ground
 const FALL_BUILD = {
-  a: [[0, 'spaceport', -27, -130], [180, 'block_harkonnen_transport', -61, 66], [181, 'block_harkonnen_transport', -13, 72],
-    [182, 'block_harkonnen_transport', 35, 66], [600, 'block_frigate_corrino', -11, 84], [720, 'crusher', -16, 6]],
+  a: [[0, 'spaceport', -27, -130], [180, 'block_harkonnen_transport', -68, 66], [181, 'block_harkonnen_transport', -20, 72],
+    [182, 'block_harkonnen_transport', 28, 66], [600, 'block_frigate_corrino', -11, 84], [720, 'crusher', -16, 6]],
   c: [[0, 'sietch_tabr', -34, -144], [1, 'block_harkonnen_gunship', 56, 6]],
   b: [[0, 'imperial_flagship', -23, 80]],
   r: []
 }
 const FALL_SIZE = { spaceport: [55, 16, 55], crusher: [33, 17, 33], imperial_flagship: [47, 43, 55], sietch_tabr: [68, 44, 83],
-  block_harkonnen_transport: [27, 13, 37], block_harkonnen_gunship: [23, 31, 19], rakis_apron_transport: [25, 18, 41], rakis_apron_noship: [41, 18, 29], block_frigate_corrino: [23, 28, 60] }
+  block_harkonnen_transport: [41, 18, 45], block_harkonnen_gunship: [23, 31, 19], rakis_apron_transport: [35, 22, 51], rakis_apron_noship: [41, 18, 29], block_frigate_corrino: [23, 28, 60] }
+// The Sardaukar frigate lands where the middle transport stood: that one has left, its box is emptied first.
+const FALL_LEAVES = { block_frigate_corrino: ['block_harkonnen_transport', -20, 72] }
 // The gunship of the bombing hangs in the air, east of the lanes (the right one ends at x 55) and some 70
 // blocks from the sietch. It is scenery: nobody flies it, so it calls no worm.
 const FALL_HIGH = { block_harkonnen_gunship: 30 }
@@ -258,7 +260,7 @@ function fallPay(s, x, p) {
   const id = frontId(p), owed = x.owed[id]
   if (!owed) return
   delete x.owed[id]
-  frontGive(s, p, owed)
+  frontGive(s, p, owed, 'fall')
 }
 
 // ---------- the end ----------
@@ -575,6 +577,8 @@ function fallSecondGame(s) {
   const next = FALL_BUILD[run.ch].filter(j => j[0] <= b.t && run.built.indexOf(j[1] + j[2]) < 0)[0]
   if (next) {
     run.built.push(next[1] + next[2])
+    let gone = FALL_LEAVES[next[1]], size = gone && FALL_SIZE[gone[0]]
+    if (gone) fallSlices([gone[1], FALL_Y, gone[2], gone[1] + size[0] - 1, FALL_Y + size[1] - 1, gone[2] + size[2] - 1]).forEach(c => fallDo(s, `fill ${c.join(' ')} minecraft:air`))
     fallPiece(s, x, next[1], next[2], next[3])
   }
   // nobody on the field: the figures wait, then it is given up
@@ -735,7 +739,7 @@ function fallSupply(s, p) {
   FALL_GOODS.forEach(k => {
     const take = Math.min(dvCount(p, goods[k]), 200 - (x.stock[k] || 0))
     if (take <= 0) return
-    dvTake(p, goods[k], take)
+    dvTake(p, goods[k], take, 'fall')
     x.stock[k] = (x.stock[k] || 0) + take
     any = true
   })

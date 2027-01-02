@@ -51,7 +51,7 @@ const LOTS = [
   { id: 'supply', cmd: 'dune_supply', wave: 0, open: true, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_supply', t: 'b' },
   { id: 'appuis', cmd: 'dune_appuis', wave: 0, open: true, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', key: 'dune_appuis', t: 'b' },
   { id: 'banners', cmd: 'dune_banners', wave: 0, open: true, when: { colony: 1, mission: 5 }, need: 'villages', says: 'war', key: 'dune_banners_on', t: 'b' },
-  { id: 'errands', cmd: 'dune_errands', wave: 0, open: true, when: { oath: 1 }, says: 'folk', key: 'dune_errands', t: 'b' },
+  { id: 'errands', cmd: 'dune_errands', wave: 0, open: true, quiet: true, when: { oath: 1 }, key: 'dune_errands', t: 'b' },
   { id: 'titles', cmd: 'dune_titles', wave: 0, open: true, when: { oath: 1 }, need: 'errands', says: 'folk', key: 'dune_titles_on', t: 'b' },
   { id: 'surplus', cmd: 'dune_surplus', wave: 0, open: true, when: { colony: 1, mission: 3 }, says: 'colony', key: 'dune_surplus_on', t: 'b' },
   // wave 2: work and danger in the desert

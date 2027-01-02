@@ -64,7 +64,7 @@ function cldHarvest(s, p, good) {
   if (season == 'fields' && good != 'fish') n = Math.floor(n * 1.5)
   if (season == 'fishers' && good == 'fish') n = n * 2
   const id = cldRaw(good, found.blend)
-  dvGive(s, p, id, n)
+  dvGive(s, p, id, n, 'freight')
   p.tell(TR('cld.harvest', String(n), Text.translate('item.' + id.replace(':', '.'))).color('green'))
   cldSave(s, st)
 }
@@ -93,8 +93,8 @@ function cldShip(s, p, route, kind) {
   if (dvCount(p, id) < 1) return p.tell(TR('cld.nocrate', cldCrateName(kind)).color('red'))
   if (cldWeight(hold.load) + CLD_CRATES[kind].weight > CLD.hold) return cldNo(p, 'full')
   if (dvCount(p, 'dune:solari') < fare) return p.tell(TR('cld.fare', String(fare)).color('red'))
-  dvTake(p, id, 1)
-  dvTake(p, 'dune:solari', fare)
+  dvTake(p, id, 1, 'freight')
+  dvTake(p, 'dune:solari', fare, 'freight')
   // a fresh crate beside tired ones: the hold keeps the mean
   const n = hold.load[kind] || 0
   hold.q[kind] = n ? Math.floor((hold.q[kind] * n + 100) / (n + 1)) : 100
@@ -111,7 +111,7 @@ function cldUnload(s, p) {
   if (!me.hold) return cldNo(p, 'empty')
   if (!cldNear(p, CLD_DIM, 0, 0, CLD.port)) return cldNo(p, 'port')
   Object.keys(me.hold.load).forEach(k => {
-    if (me.hold.q[k] >= CLD.spoiled) dvGive(s, p, `dune:cld_crate_${k}`, me.hold.load[k])
+    if (me.hold.q[k] >= CLD.spoiled) dvGive(s, p, `dune:cld_crate_${k}`, me.hold.load[k], 'freight')
   })
   delete me.hold
   p.tell(TR('cld.unloaded').color('yellow'))
@@ -181,7 +181,7 @@ function cldDeliver(s, p) {
     hold.accepted = 1
     me.earned += out.pay   // what a skill adds stays out of the limit of the day
     if (typeof commonPay == 'function') { out.pay = commonPay(p, 'freight', out.pay, 0.15); commonXp(p, 'freight') } // dune_common_skills.js
-    dvGive(s, p, 'dune:solari', out.pay)
+    dvGive(s, p, 'dune:solari', out.pay, 'freight')
     p.tell(TR('cld.paid', String(out.pay), TR('cld.route.' + hold.route)).color('gold'))
     if (!me.treaty[hold.route]) {
       me.treaty[hold.route] = 1
@@ -202,7 +202,7 @@ function cldColony(s, p, me, kind) {
   const data = councilData(s), col = councilState(data, councilKey(c))
   councilBump(col, { health: CLD.gauge, faith: CLD.gauge })
   councilKeep(s, data)
-  dvTake(p, 'dune:cld_crate_' + kind, 1)
+  dvTake(p, 'dune:cld_crate_' + kind, 1, 'freight')
   p.tell(TR('cld.used.colony', String(CLD.gauge)).color('green'))
 }
 function cldFremen(s, p, me, kind) {
@@ -212,7 +212,7 @@ function cldFremen(s, p, me, kind) {
   if (dvCount(p, 'dune:literjon') < 1) return cldNo(p, 'water')
   if (!cldOnce(s, me, 'fremen')) return cldNo(p, 'tomorrow')
   dvTake(p, 'dune:literjon', 1)
-  dvTake(p, 'dune:cld_crate_' + kind, 1)
+  dvTake(p, 'dune:cld_crate_' + kind, 1, 'freight')
   addRep(p, 3, 'freight', 'fremen')
   p.tell(TR('cld.used.fremen').color('green'))
 }
@@ -220,7 +220,7 @@ function cldBanquet(s, p, me, kind) {
   if (String(p.level.dimension) != 'dune:kaitain' || !resultat(s, `execute in dune:kaitain positioned ${p.x} ${p.y} ${p.z} if entity @e[type=marker,tag=banquet_table,distance=..${BANQUET.reach}]`)) return cldNo(p, 'table')
   if (p.persistentData.getInt('cld_vote') > 0) return cldNo(p, 'voter')
   if (!cldOnce(s, me, 'banquet')) return cldNo(p, 'tomorrow')
-  dvTake(p, 'dune:cld_crate_' + kind, 1)
+  dvTake(p, 'dune:cld_crate_' + kind, 1, 'freight')
   p.persistentData.putInt('cld_vote', 1)   // dune_choam.js: the next vote costs no fee
   addRep(p, 1, 'freight', 'corrino')
   p.tell(TR('cld.used.banquet').color('green'))

@@ -26,7 +26,7 @@
 			dependencies: ["7BD3689460133B1C"]
 			id: "0F7BF1D797C09909"
 			rewards: [
-				{ count: 32, id: "5EC9FD1765572C97", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "5EC9FD1765572C97", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "2860FF9621881EDB", structure: "#dune:caladan_places", type: "structure" }
@@ -38,7 +38,7 @@
 			dependencies: ["7BD3689460133B1C"]
 			id: "149C12B5C25760B9"
 			rewards: [
-				{ count: 32, id: "2000ECD5A58CBA18", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "2000ECD5A58CBA18", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "61F294C1D92E204F", structure: "#dune:giedi_places", type: "structure" }
@@ -50,7 +50,7 @@
 			dependencies: ["7BD3689460133B1C"]
 			id: "6F75A7446E12D4BD"
 			rewards: [
-				{ count: 64, id: "617F51F6ECFC57ED", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "617F51F6ECFC57ED", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "7EE65AC9F22045EC", structure: "#dune:salusa_places", type: "structure" }
@@ -62,7 +62,7 @@
 			dependencies: ["7BD3689460133B1C"]
 			id: "51F87DD7698FA7A6"
 			rewards: [
-				{ count: 64, id: "717D5B6E3BCC3B08", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "717D5B6E3BCC3B08", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "4F654F4DA1980616", structure: "#dune:wallach_places", type: "structure" }

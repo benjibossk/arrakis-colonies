@@ -203,6 +203,7 @@ function cruChooseCmd(s, p, how) {
     if (!cruMember(q)) return
     if (!out.pay) { q.tell(TR('crus.unpaid').color('gray')); return }
     q.give(Item.of('dune:solari', out.pay))
+    ledNote(q, 'crusade', out.pay)
     q.tell(TR('crus.paid', String(out.pay)).color('green'))
   })
   out.events.forEach(e => cruTell(s, c, TR('crus.' + e[0], dvName(e[1])).color('red')))

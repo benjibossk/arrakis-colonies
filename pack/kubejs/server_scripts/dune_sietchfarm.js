@@ -89,7 +89,7 @@ function sfTable(s, p) {
   sfSave(s, st)
   due.forEach(step => {
     p.tell(TR('sf.step', String(step.days)).color('gold'))
-    Object.keys(step.gift).forEach(id => { dvGive(s, p, id, step.gift[id]) })
+    Object.keys(step.gift).forEach(id => { dvGive(s, p, id, step.gift[id], 'sietchfarm') })
     addRep(p, step.rep, 'sietch_farm', 'fremen')   // dune_factions.js
   })
   if (why) { if (!due.length) sfNo(p, why); return }

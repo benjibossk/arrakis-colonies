@@ -74,7 +74,9 @@ function errOfferOf(s, p, st, en, folk) {
   const kind = errKind(en)
   if (!kind) return null
   const other = folk.filter(o => String(o.uuid) != String(en.uuid))[0]
-  return errOffer(errRoll(st, errDayOf(s.overworld().time)), String(en.uuid), kind, errCtx(s, p, !!other))
+  const ctx = errCtx(s, p, !!other)
+  ctx.must = kind == 'fisher' && typeof fndWants == 'function' && fndWants(s, p)   // dune_found.js
+  return errOffer(errRoll(st, errDayOf(s.overworld().time)), String(en.uuid), kind, ctx)
 }
 const errButton = (key, color, cmd) => ({ translate: 'dune.dmd.btn.' + key, color: color, clickEvent: { action: 'run_command', value: cmd } })
 const errButtons = (s, p, list) => {
@@ -177,9 +179,10 @@ function errFinish(s, p, st, run, en) {
     if (out.rep > 0 && commonSkill(p, 'word')) out.rep++
   }
   if (en) errSay(p, en, TR('dmd.thanks.' + run.kind).color('green'))
-  if (out.solari > 0) dvGive(s, p, 'dune:solari', out.solari)
+  if (out.solari > 0) dvGive(s, p, 'dune:solari', out.solari, 'errands')
   p.tell(TR(out.solari > 0 ? 'dmd.done' : 'dmd.capped', String(out.solari)).color('yellow'))
   if (out.rep > 0) addRep(p, out.rep, 'errand', ERR_HOUSE[run.kind])
+  if (typeof fndErrand == 'function') fndErrand(s, p, run.kind) // dune_found.js
   if (out.gift) {
     p.give(Item.of(ERR_GIFT[run.kind][0], ERR_GIFT[run.kind][1]))
     p.tell(TR('dmd.gift').color('gray'))
@@ -217,7 +220,7 @@ function errTouch(s, p, owner, st, run, en) {
   if (id != run.giver) return false
   run.giverAt = errAt(en)
   if (req.fam == 'fetch' && dvCount(p, req.item) >= req.n) {   // dune_voyages.js
-    dvTake(p, req.item, req.n)
+    dvTake(p, req.item, req.n, 'errands')
     if (req.item == 'minecraft:water_bucket') p.give('minecraft:bucket')
     errFinish(s, owner, st, run, en)
     return true
@@ -238,6 +241,7 @@ ItemEvents.entityInteracted(e => {
     for (var k = 0; k < runs.length; k++) if (errTouch(s, p, owner, st, runs[k], en)) { e.cancel(); return }
   }
   if (!errKind(en)) return
+  if (typeof fndClue == 'function' && fndClue(s, p, en)) { e.cancel(); return }   // dune_found.js
   const st = errGet(p), req = errOfferOf(s, p, st, en, errFolk(p.level, en, 48))
   if (req) { errAsk(s, p, en, req); e.cancel(); return }
   if (typeof ttlGreet == 'function') ttlGreet(p, en, false)

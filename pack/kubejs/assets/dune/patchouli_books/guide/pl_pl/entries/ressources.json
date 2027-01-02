@@ -73,6 +73,11 @@
    "type": "patchouli:text",
    "anchor": "fuels",
    "text": "$(l)Dwa paliwa$()$(br2)$(l)Olej z nasion$() to paliwo pierwszych godzin. Wyciśnij nasiona w Create, a dozownik napełni pusty kanister. Dla motocykla, łazika, furgonu na dryfach i statku Prom.$(br2)$(l)Paliwo przyprawowe$() pasuje do każdego silnika i starcza na dłużej. Ornitoptery nie biorą oleju, a inne statki biorą tylko to paliwo.$(br2)Kliknij prawym pojazd albo ster statku."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "wings",
+   "text": "$(l)Pilotowanie ornitoptera$()$(br2)Na ziemi łopaty leżą wzdłuż ogona. Wznieś się: otwierają się, biją i maszyna startuje.$(br2)$(l)Szybowanie$(): w szybkim locie puść wszystkie klawisze. Opada powoli i prawie nie pali. Z pustym bakiem szybuje sam.$(br2)$(l)Nurkowanie$(): wysoko przytrzymaj naprzód i w dół. Łopaty się składają. Puść, by wyrównać; przy ziemi wyrówna sam.$(br2)Wstecz hamuje. Samo w dół ląduje."
   }
  ]
 }

@@ -1,12 +1,18 @@
 {
   "structure": "dune:block_troop_transport",
-  "helm": [10, 13, 10],
-  "pilot_seat": [10, 13, 11],
+  "helm": [15, 13, 9],
+  "pilot_seat": [15, 13, 10],
   "speed": 10.0,
   "acceleration": 2.0,
   "climb": 4.0,
   "descend": 4.0,
   "turn": 18.0,
   "tank": 96000,
-  "burn": 2.0
+  "burn": 2.0,
+  "previous": [
+    {
+      "structure": "dune:block_troop_transport_v1",
+      "helm": [10, 13, 10]
+    }
+  ]
 }

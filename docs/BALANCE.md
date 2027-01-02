@@ -175,9 +175,38 @@ Write down the time, the spice and the solari of each player at the end of each 
 - The Fremen contract stays the cheapest reputation in the game.
 - Spice sand kept from an earlier week, once placed, lowers the current Landsraad progress.
 
+## The quest pot
+
+Money of the quest book is one pot for the team, not a full reward for each member (owner, 2027-01-01).
+
+- Pot = base x (1 + 25 % for each friend more). Ten solari: 10 alone, 20 among five (4 each).
+- Share = base x (team size + 3) / (4 x team size), **rounded up**. A player alone gets exactly the base; a team never gets less than the pot and at most one solari per member less one above it (ten among two: 7 each).
+- A quest each member claims: each claim pays that member's share. A friend who is away finds the quest in their book and claims their share later.
+- A contract (repeatable) is claimed once for the team: every share goes out at once. The share of a member who is away is kept in the world and handed over at their next login.
+- Items stay as before: useful items for each member, and one per team for contracts and spice.
+- The team counts as it is at the time of the claim. A player who claims alone and then invites friends has had the full base already, and the friends can still claim their shares.
+- Worlds already running: rewards claimed stay claimed, nothing is paid again; rewards not yet claimed pay a share.
+- Money given by scripts (missions, errands, duty of the port) is not part of the pot.
+
+Code: `server/kubejs/server_scripts/dune_pot.js`, test `tools/test_pot.js`.
+
+The size is not frozen when a quest is completed: KubeJS has no completion event without the FTB XMod Compat mod,
+which the pack does not carry, and a second auto-claimed reward on every quest was judged not worth it.
+
 ## Caravans (Chronicle Caravans)
 
 Wares and prices: `config/dune-caravans.json`; rules checked by `tools/test_caravans.js`; see `docs/CARAVANS.md`.
 A player buys at x0.49 of the price at best and sells at x2.35 at best, with every skill and the best market. Even then,
 no caravan ware can be sold at a profit to a House, and goods of Caladan stay cheaper on Caladan. The wants of one visit
 bring 54 solari before bonuses at most: less than one contract of 64 spice.
+
+## Big purchases and the ledger
+
+`python tools/balance_model.py` ends with "hours of play to afford a big item": one player and four, and the
+price that would put each item at its hour. It is calculated from the `ASSUME` values, not measured. Today
+every big item is paid for in under 3 hours of income: what holds it back is reputation and quests, not
+its price. Prices above 2,304 solari do not fit in one inventory, and a merchant offer takes 128 coins at
+most, so a much higher price needs another way to pay first. No price has been changed.
+
+The real numbers come from the ledger (`docs/ECONOMY.md`, `/dune_ledger`): active hours of each player and
+the hour each big item was first bought.

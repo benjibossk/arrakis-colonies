@@ -343,7 +343,7 @@ CH = [
         Q('sandbike', [('dune_vehicles:sandbike', 1)], [('dune_vehicles:seed_oil_can', 2), ('dunemm:spiced_ration', 8)], ['rubber'], 2, 0),
         Q('buggy', [('dune_vehicles:buggy', 1)], [('dune_vehicles:seed_oil_can', 4), ('dune:literjon', 2)], ['sandbike'], 4, -1),
         Q('kulon', ['custom:minecraft:lead'], [('dune:literjon', 1)], ['c04/spice'], 0, 2, icon='minecraft:lead'),
-        Q('ornithopter', [('dune_vehicles:ornithopter', 1)], [('dunemm:spice', 16), ('dune:solari', 32)], ['sandbike'], 4, 1),
+        Q('ornithopter', [('dune_ships:ship_kit=scout', 1)], [('dunemm:spice', 16), ('dune:solari', 32)], ['sandbike'], 4, 1),
     ]),
     ('c10', 'dunemm:spice_block', [
         Q('gather', ['check'], [('dune:solari', 64)],
@@ -375,6 +375,9 @@ def q(x):
 
 
 def stack(item, count=1):
+    if '=' in item:  # the kit of one ship: the ship is a component of the item
+        item, ship = item.split('=')
+        return '{ components: { "dune_ships:ship": "dune_ships:%s" }, count: %d, id: %s }' % (ship, count, q(item))
     return '{ count: %d, id: %s }' % (count, q(item))
 
 
@@ -391,8 +394,9 @@ def task(tid, spec, consume):
     if what.startswith('kill:'):
         return '{ entity: %s, id: "%s", type: "kill", value: %dL }' % (q(what[5:]), tid, n)
     # the amount belongs to the task, not to the item stack
-    return '{ %s%sid: "%s", item: %s, type: "item" }' % (
-        'consume_items: true, ' if consume else '', 'count: %dL, ' % n if n > 1 else '', tid, stack(what))
+    return '{ %s%sid: "%s", item: %s, %stype: "item" }' % (
+        'consume_items: true, ' if consume else '', 'count: %dL, ' % n if n > 1 else '', tid, stack(what),
+        'match_components: "fuzzy", ' if '=' in what else '')
 
 
 # A command reward would show a command block; give it the banner of its House instead.
@@ -425,6 +429,8 @@ def reward_title(command, locale):
         with io.open(path, encoding='utf-8') as f:
             names.update(json.load(f))
     words = command.split()
+    if words[0] == '/dune_pot':
+        return names['dune.pot.reward'] % words[2]
     if words[0] == '/dune_serment':
         oath = names['dune.rep.header_oath'].strip('\u2500 ').split(' \u2014 ', 1)[1]
         return oath[0].upper() + oath[1:] % names['dune.house.' + words[2]]
@@ -440,6 +446,12 @@ def reward(rid, spec, repeat=None):
         return '{ command: %s, icon: %s, id: "%s", permission_level: 2, silent: true, type: "command" }' % (
             q(spec), stack(reward_icon(spec)), rid)
     item, n = spec
+    # Money is a pot for the team (dune_pot.js). A quest claimed by each member pays each their share; a contract
+    # is claimed once, so it pays every share at once
+    if item == 'dune:solari':
+        command = '/dune_pot_team {p} %d' % n if repeat else '/dune_pot {p} %d' % n
+        return '{ command: %s, icon: %s, id: "%s", permission_level: 2, silent: true, %stype: "command" }' % (
+            q(command), stack(reward_icon(command)), rid, 'team_reward: true, ' if repeat else '')
     # The book takes spice once per team, so it gives spice back once per team: with one claim
     # for each player, four friends got back more than the main line asks for (docs/BALANCE.md)
     team = 'team_reward: true, ' if repeat or item in TEAM_REWARDS else ''
@@ -494,8 +506,9 @@ def lang_snbt(text, locale):
             if ck + '/' + d['key'] + '/task' in text:  # shown on the first task
                 lines.append('\ttask.%s.title: %s' % (sub_id(ck, d['key'], 'tasks', 0), q(text[ck + '/' + d['key'] + '/task'])))
             for i, spec in enumerate(d['rewards']):
-                if isinstance(spec, str):
-                    lines.append('\treward.%s.title: %s' % (sub_id(ck, d['key'], 'rewards', i), q(reward_title(spec, locale))))
+                if isinstance(spec, str) or spec[0] == 'dune:solari':
+                    title = reward_title(spec if isinstance(spec, str) else '/dune_pot {p} %d' % spec[1], locale)
+                    lines.append('\treward.%s.title: %s' % (sub_id(ck, d['key'], 'rewards', i), q(title)))
     return '{\n' + '\n'.join(sorted(lines)) + '\n}\n'
 
 

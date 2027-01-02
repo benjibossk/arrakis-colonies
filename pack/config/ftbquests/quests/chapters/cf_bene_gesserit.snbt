@@ -66,7 +66,7 @@
 			id: "43AB77D6BD67D68D"
 			rewards: [
 				{ command: "/dune_rep {p} 10 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "2935EF5DF4C4715F", permission_level: 2, silent: true, type: "command" }
-				{ count: 24, id: "4035FA208B2FC40D", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "4035FA208B2FC40D", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "4348C92D85ABBCCF", item: { count: 1, id: "dunemm:dart" }, type: "item" }
@@ -79,7 +79,7 @@
 			id: "27136BDC7CD1F219"
 			rewards: [
 				{ command: "/dune_rep {p} 15 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "3374E83E741BFFBE", permission_level: 2, silent: true, type: "command" }
-				{ count: 32, id: "60DE964D516B5E45", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "60DE964D516B5E45", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "0B91028F464531FA", item: { count: 1, id: "dunemm:spice" }, type: "item" }
@@ -119,7 +119,7 @@
 			dependencies: ["0B0C32145C64C61F"]
 			id: "1584014434D1AD92"
 			rewards: [
-				{ count: 48, id: "4BC516180827E8E7", item: { count: 1, id: "dune:solari" }, team_reward: true, type: "item" }
+				{ command: "/dune_pot_team {p} 48", icon: { count: 1, id: "dune:solari" }, id: "4BC516180827E8E7", permission_level: 2, silent: true, team_reward: true, type: "command" }
 				{ command: "/dune_rep {p} 3 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "1A7930670918C5EB", permission_level: 2, silent: true, type: "command" }
 			]
 			repeat_cooldown: 1200
@@ -134,7 +134,7 @@
 			icon: { count: 1, id: "minecraft:writable_book" }
 			id: "6A6B31FE0A4075C8"
 			rewards: [
-				{ count: 32, id: "60F7832525B034F9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "60F7832525B034F9", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "100DD13768BA5965", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -148,7 +148,7 @@
 			icon: { count: 1, id: "dunemm:spiced_ration" }
 			id: "1B34EE2F779A6FE8"
 			rewards: [
-				{ count: 48, id: "725885356ADC7CFE", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 48", icon: { count: 1, id: "dune:solari" }, id: "725885356ADC7CFE", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "4E3B85B4D1758AB7", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -162,7 +162,7 @@
 			icon: { count: 1, id: "minecraft:cobweb" }
 			id: "10280A45C88C5BC9"
 			rewards: [
-				{ count: 48, id: "31744B272FD2A38E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 48", icon: { count: 1, id: "dune:solari" }, id: "31744B272FD2A38E", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "3BE9F3A0517EF820", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -176,7 +176,7 @@
 			icon: { count: 1, id: "minecraft:book" }
 			id: "56D5645128D2468B"
 			rewards: [
-				{ count: 16, id: "02C78B5668752FFA", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "02C78B5668752FFA", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "089104F74C0C88F0", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
 			]
 			tasks: [
@@ -190,7 +190,7 @@
 			icon: { count: 1, id: "dune:fanion_bene_gesserit" }
 			id: "5E81A6EE935A80FF"
 			rewards: [
-				{ count: 32, id: "312D0ABB8EEE1C67", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "312D0ABB8EEE1C67", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "3DCCAC2BAB1E7344", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -204,7 +204,7 @@
 			icon: { count: 1, id: "dune:fanion_bene_gesserit" }
 			id: "5EC0F7929B428790"
 			rewards: [
-				{ count: 16, id: "778EEEB145BB150A", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "778EEEB145BB150A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "76D60D7A4214D10B", type: "custom" }
@@ -217,7 +217,7 @@
 			icon: { count: 1, id: "dune:mat_bene_gesserit" }
 			id: "0C4BD52FE631BF91"
 			rewards: [
-				{ count: 48, id: "7D8DA71B9EF711C9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 48", icon: { count: 1, id: "dune:solari" }, id: "7D8DA71B9EF711C9", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 10 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "48A1F4DE20067BE8", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -231,7 +231,7 @@
 			icon: { count: 1, id: "minecraft:brewing_stand" }
 			id: "3D8FA5BB9B39D016"
 			rewards: [
-				{ count: 64, id: "066115EA67640A7D", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "066115EA67640A7D", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "2C4094BA31A22043", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
 				{ command: "/dune_rep {p} 10 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "7A74E1CE1176EC1A", permission_level: 2, silent: true, type: "command" }
 			]
@@ -247,7 +247,7 @@
 			icon: { count: 1, id: "dune:etendard_bene_gesserit" }
 			id: "39CF562036BCF985"
 			rewards: [
-				{ count: 128, id: "7448C67A4F56D1C0", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 128", icon: { count: 1, id: "dune:solari" }, id: "7448C67A4F56D1C0", permission_level: 2, silent: true, type: "command" }
 				{ count: 8, id: "7DC98290B0A3192F", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
 			]
 			size: 1.5d
@@ -262,7 +262,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutuniversity" }
 			id: "44634E8B9E0B3578"
 			rewards: [
-				{ count: 16, id: "37BDEB7CE5E87ADB", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "37BDEB7CE5E87ADB", permission_level: 2, silent: true, type: "command" }
 				{ count: 16, id: "5D18EF29AD830FD0", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -276,7 +276,7 @@
 			icon: { count: 1, id: "dune:muster_mercenary" }
 			id: "7FCB8CF0E514C284"
 			rewards: [
-				{ count: 16, id: "0718F42D09C6EE4E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "0718F42D09C6EE4E", permission_level: 2, silent: true, type: "command" }
 				{ count: 2, id: "532473F742CC0123", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -290,7 +290,7 @@
 			icon: { count: 1, id: "create:millstone" }
 			id: "0D63428C6F0CB8E7"
 			rewards: [
-				{ count: 16, id: "3B7F7C8DC6FCA4FE", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "3B7F7C8DC6FCA4FE", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "5AF6A187008C7DBB", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -304,7 +304,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutlibrary" }
 			id: "15B43D861E43F395"
 			rewards: [
-				{ count: 24, id: "5E8D81C8FC41B11F", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "5E8D81C8FC41B11F", permission_level: 2, silent: true, type: "command" }
 				{ count: 32, id: "09E22399F387A67B", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -318,7 +318,7 @@
 			icon: { count: 1, id: "dune:muster_mercenary" }
 			id: "564132CF4EE59A7E"
 			rewards: [
-				{ count: 24, id: "09E65B6D1BBE4667", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "09E65B6D1BBE4667", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "285C616ADE95C2DC", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -332,7 +332,7 @@
 			icon: { count: 1, id: "create:deployer" }
 			id: "56779520DFB7C5AC"
 			rewards: [
-				{ count: 24, id: "7A5FCE9170756AF3", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "7A5FCE9170756AF3", permission_level: 2, silent: true, type: "command" }
 				{ count: 8, id: "7672F6339BDA49E5", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -346,7 +346,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutschool" }
 			id: "505694123072B90B"
 			rewards: [
-				{ count: 32, id: "5A58ADCDD0F4EB38", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "5A58ADCDD0F4EB38", permission_level: 2, silent: true, type: "command" }
 				{ count: 48, id: "777F8B7D366DB98A", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -360,7 +360,7 @@
 			icon: { count: 1, id: "dune:muster_mercenary" }
 			id: "7987A049B9E88104"
 			rewards: [
-				{ count: 32, id: "47B4DDECB36F74B8", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "47B4DDECB36F74B8", permission_level: 2, silent: true, type: "command" }
 				{ count: 6, id: "342809F101A240F5", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -374,7 +374,7 @@
 			icon: { count: 1, id: "create:cuckoo_clock" }
 			id: "57D6FC2AAACF3567"
 			rewards: [
-				{ count: 32, id: "4EDAC37FF1D6436C", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "4EDAC37FF1D6436C", permission_level: 2, silent: true, type: "command" }
 				{ count: 12, id: "718CC754283AE1F6", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [

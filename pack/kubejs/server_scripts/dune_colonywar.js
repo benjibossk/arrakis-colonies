@@ -171,7 +171,7 @@ function cwSendGoods(s, p) {
   Object.keys(out).forEach(k => {
     let n = cwTake(racks, FRONT_NEEDS[k].item, out[k])
     total += n
-    fieldGive(s, frontId(p), FRONT_NEEDS[k].item, n)
+    fieldGive(s, frontId(p), FRONT_NEEDS[k].item, n, 'colonywar')
   })
   if (!total) { cwNo(p, 'spare'); return }
   p.tell(TR('cw_shipped', total).color('green'))

@@ -2,6 +2,7 @@
   "structure": "dune:block_irulan_ship",
   "helm": [6, 9, 4],
   "pilot_seat": [6, 9, 5],
+  "previous": [{"structure": "dune:block_irulan_ship_v1", "helm": [6, 9, 4]}],
   "speed": 16.0,
   "acceleration": 3.5,
   "climb": 6.0,

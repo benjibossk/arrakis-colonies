@@ -181,7 +181,7 @@ function lvbColonies(s, p) {
     if (lvbHas(h, c.id) || !companyLeft(d, c.id, c.level, day)) return
     if (Object.keys(COMPANY_FOOD).some(k => dvCount(p, FRONT_NEEDS[k].item) < COMPANY_FOOD[k])) { short = true; return }
     companyRaise(d, c.id, c.level, day)
-    Object.keys(COMPANY_FOOD).forEach(k => dvTake(p, FRONT_NEEDS[k].item, COMPANY_FOOD[k]))
+    Object.keys(COMPANY_FOOD).forEach(k => dvTake(p, FRONT_NEEDS[k].item, COMPANY_FOOD[k], 'banners'))
     let call = lvbCall(h, c.id, names[c.id] || c.id, lvbColonySize(c.level), LVB_COLONY_RATIONS)
     sent++
     lvbTeamTell(s, h, TR('lvb.called', call.name, call.size).color('green'))

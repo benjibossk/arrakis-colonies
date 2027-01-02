@@ -73,6 +73,11 @@
    "type": "patchouli:text",
    "anchor": "fuels",
    "text": "$(l)Two fuels$()$(br2)$(l)Seed oil$() is the fuel of the first hours. Press seeds into oil with Create, then let a spout fill an empty can. It feeds the sandbike, the buggy, the suspensor van and the Shuttle ship.$(br2)$(l)Spice fuel$() feeds every engine and lasts longer. Ornithopters refuse seed oil, and the other ships take only spice fuel.$(br2)Right-click the vehicle, or the helm of a ship, with the fuel."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "wings",
+   "text": "$(l)Flying an ornithopter$()$(br2)On the ground its blades lie along the tail. Ask for height: they open, beat, and it lifts.$(br2)$(l)Glide$(): in fast flight, let go of every key. It sinks slowly and burns almost nothing. With a dry tank it glides down by itself.$(br2)$(l)Dive$(): high up, hold forward and down. The blades fold and it drops nose first. Let go to pull out. Near the ground it pulls out by itself.$(br2)Back brakes. Down alone lands."
   }
  ]
 }

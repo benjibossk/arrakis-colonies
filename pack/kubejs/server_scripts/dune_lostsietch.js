@@ -245,7 +245,7 @@ function lsiEnd(s, st, run) {
     let id = lsiId(q), book = st.p[id] || (st.p[id] = lsiBook())
     let pay = lsiPay(book, lsiGeo(run).draw, run.tries, Number(s.overworld().time))
     if (!pay.solari) { q.tell(TR('lsi.pay.none').color('gray')); return }
-    routesPay(q, pay.solari)
+    routesPay(q, pay.solari, 'lostsietch')
     q.tell(TR('lsi.pay', String(pay.solari)).color('gold'))
     if (pay.water) {
       dvGive(s, q, 'dune:literjon', pay.water)

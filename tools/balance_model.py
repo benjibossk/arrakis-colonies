@@ -26,6 +26,11 @@ ASSUME = {
     'smuggler_runs_per_hour': 0.5,
     # Value of goods in spice, when no caravan sells them
     'spice_value': {'dunemm:spice_block': 9, 'dunemm:plasteel_block': 27, 'minecraft:paper': 0.1, 'minecraft:gunpowder': 0.7, 'dune:literjon_craft': 0.5},
+    # Hours of play to afford a big item (calculated, not measured; the ledger will give real numbers)
+    'spice_sold': 1 / 3,          # share of the spice dug that is sold, the rest goes to tributes, quests and goods
+    'other_solari': (125, 2.5),   # per hour besides spice, one player (BALANCE.md: 100 to 151), and how much four bring
+    'phase_ends': (10, 25),       # hours: end of the early and of the middle game
+    'set_aside': 0.5,             # share of the income put toward one big purchase
     'start_rep': 15,              # after the oath and the first story steps
 }
 HOUSES = ['atreides', 'corrino', 'harkonnen', 'smugglers', 'bene_gesserit', 'fremen']
@@ -149,6 +154,67 @@ def war_hours():
         return json.loads(r.stdout)
     except (OSError, ValueError):
         return {}
+
+
+# item, the file and pattern that give its price, and the hour it should be affordable at.
+# 'decided': notes of the owner; 'guess': only a proposal.
+BIG = [
+    ('town hall (first colony)', 'dune_found', r'const FND = \{[^}]*?price: (\d+)', 5, 'decided'),
+    ('sandbike', 'dune_factions', r"'dune:solari', (\d+)\], null, 'dune_vehicles:sandbike'", 3, 'guess'),
+    ('ground car plan', 'dune_groundcars', r"'dune:solari', (\d+)\], null, 'dune:schematic_groundcar'", 6, 'guess'),
+    ('ornithopter plan (small ship)', 'dune_factions', r"'dune:solari', (\d+)\], \['dune:solari', (\d+)\], 'dune:schematic_ornithopter'", 6, 'decided'),
+    ('suspensor sled plan', 'dune_sled', r"'dune:solari', (\d+)\], \['dune:solari', (\d+)\], 'dune:schematic_suspsled'", 9, 'guess'),
+    ('suspensor scarab plan', 'dune_scarab', r"'dune:solari', (\d+)\], \['dune:solari', (\d+)\], 'dune:schematic_suspscarab'", 14, 'guess'),
+    ('rare plan, 3 fragments', 'dune_plans_engine', r'PLAN_PRICE = \{[^}]*?solari: (\d+)', 15, 'guess'),
+    ('family atomics', 'dune_atomics', r'const ATOMIC = \{ price: (\d+)', 40, 'decided'),
+]
+POCKET = 36 * 64   # coins an inventory holds; a merchant offer takes two stacks at most
+
+
+def income(v, phase, players):
+    base, four = ASSUME['other_solari']
+    other = base * (1 + (four - 1) * (players - 1) / 3)
+    return other + rate(phase, players) * ASSUME['spice_sold'] * v['caravan_sell']
+
+
+def phases():
+    ends = list(ASSUME['phase_ends'])
+    return zip(range(3), [0] + ends, ends + [1e9])
+
+
+def earned(v, hours, players):
+    return sum(max(0, min(hours, end) - start) * income(v, i, players) for i, start, end in phases())
+
+
+def hours_for(v, price, players):
+    need = price / ASSUME['set_aside']
+    for i, start, end in phases():
+        step = (end - start) * income(v, i, players)
+        if need <= step:
+            return start + need / income(v, i, players)
+        need -= step
+
+
+def big_price(name, file, pattern):
+    m = re.search(pattern, JS(file))
+    if not m:
+        sys.exit('balance_model: price not found in the code: ' + name)
+    n = sum(int(x) for x in m.groups())
+    return 3 * n if 'fragments' in name else n
+
+
+def afford(v):
+    print('\nHOURS OF PLAY TO AFFORD A BIG ITEM  (calculated, not measured)')
+    print('  solari per hour, early / middle / late:  one player %s, four %s' % tuple(
+        '/'.join('%d' % income(v, i, n) for i in range(3)) for n in (1, 4)))
+    print('  %-30s %6s %8s %8s %7s %16s %16s' % ('item', 'price', 'h solo', 'h four', 'target', 'price for solo', 'price for four'))
+    for name, file, pattern, target, how in BIG:
+        price = big_price(name, file, pattern)
+        want = [int(round(earned(v, target, n) * ASSUME['set_aside'], -2)) for n in (1, 4)]
+        mark = '  over one inventory' if want[0] > POCKET else ''
+        print('  %-30s %6d %8.1f %8.1f %4d h%s %16d %16d%s' % (name, price, hours_for(v, price, 1), hours_for(v, price, 4),
+              target, ' ' if how == 'decided' else '?', want[0], want[1], mark))
+    print('  target with ?: a proposal, not decided. One inventory holds %d solari.' % POCKET)
 
 
 def main():
@@ -384,6 +450,7 @@ def main():
     rule(rate_d * 60 <= 400, 'messages of the bats: an hour pays more than an hour of trade')
     print('\nBATS  %d messages once each, %d min and %d of false answers planned (a guess), at most %d solari in all: %d an hour' % (len(msgs_d), mins_d, back_d, rate_d * (mins_d + back_d), rate_d * 60))
 
+    afford(v)
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 

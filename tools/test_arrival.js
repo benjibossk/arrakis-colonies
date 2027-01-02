@@ -36,7 +36,7 @@ function world(disk, edit) {
   const sites = disk.sites
   const mc = n => ({ of: () => ({}), Types: {}, WORLD_SURFACE: n })
   const ev = list => (a, b) => list.push(b || a)
-  const ctx = vm.createContext({
+  const ctx = vm.createContext({ ...require('./fake_ledger.js'),
     console: { error: t => { throw new Error(t) }, info() {}, log() {} }, JSON: JSON, Math: Math,
     PlayerEvents: { loggedIn: ev(on.login), respawned: ev(on.respawn), loggedOut() {}, tick() {} },
     ServerEvents: { tick: ev(on.tick), commandRegistry() {}, loaded() {} },
@@ -112,7 +112,7 @@ function order(edit) {
       assert(!p.disk.seen.includes(SAND), house + ': through Arrakis')
       assert(!w.R.hlWaiting(p))
       if (house !== 'atreides') w.built(house)
-      w.R.landGo(w.server, p)          // the free ship of the officer
+      p.disk.dim = SAND                // the passage bought at the Guild counter
     } else {
       assert.strictEqual(p.disk.dim, HOLD, 'waits in the hold while the site is built')
       assert(w.R.awaitingOath(p), 'nothing hurts who waits for the ship')
@@ -129,6 +129,36 @@ function order(edit) {
     assert(!w.R.hlWaiting(p) && !p.leaving)
     assert.strictEqual(w.said.filter(k => k === 'welcome.arrived').length, 1, 'announced once')
   })
+}
+
+// The passage is paid: no free way out of a prologue, and nobody is ever stuck without money.
+function fare() {
+  const w = world(disk()), p = w.join('ana')
+  w.pass(400); w.swear(p, 'atreides'); w.pass(200)
+  assert.strictEqual(p.disk.dim, 'dune:caladan')
+  assert.strictEqual(w.R.landRefused(w.server, p), 'home.no_free', 'the old free button still works')
+  const bag = {}, got = []
+  let day = 0
+  Object.assign(w.R, { DV_PLANETS: Object.assign({}, w.R.DV_PLANETS, { arrakis: { solari: 30, dim: SAND } }),
+    dvAtTerminal: () => 'caladan', dvCount: (q, id) => bag[id] || 0, dvTake: (q, id, n) => { bag[id] -= n }, dvGive: (s, q, id, n) => got.push(n) })
+  w.server.overworld = () => ({ time: day * 24000 })
+  w.R.homeDuty(w.server, p)
+  assert.deepStrictEqual(got, [], 'paid for nothing'); assert(p.told.includes('home.duty_none'))
+  bag['minecraft:cobblestone'] = 32 * 5
+  for (let i = 0; i < 5; i++) w.R.homeDuty(w.server, p)
+  assert.deepStrictEqual(got, [10, 10, 10], 'three duties a day pay one passage')
+  assert.strictEqual(bag['minecraft:cobblestone'], 64, 'only what was paid for is taken')
+  day = 1; w.R.homeDuty(w.server, p)
+  assert.strictEqual(got.length, 4, 'nothing the next day')
+  const port = w.R.dvAtTerminal
+  w.R.dvAtTerminal = () => null; w.R.homeDuty(w.server, p)
+  assert(got.length === 4 && p.told.includes('home.duty_far'), 'handed over from anywhere')
+  w.R.dvAtTerminal = port
+  p.disk.dim = SAND; w.pass(100)   // a paid passage
+  assert.strictEqual(p.persistentData.getString('dune_prologue'), '', 'the prologue did not end')
+  assert.strictEqual(p.disk.spawn.dim, SAND)
+  w.R.homeDuty(w.server, p)
+  assert.strictEqual(got.length, 4, 'the duty outlives the prologue')
 }
 
 function comesBack() {
@@ -206,11 +236,23 @@ function old(edit) {
 }
 
 function others() {
-  // the hold cannot be placed: the wreck, as before
-  let w = world(disk(), (f, s) => f === 'dune_heighliner.js' ? s.replace('console.error(`[dune] the hold', 'console.info(`[dune] the hold') : s)
+  // the hold refuses for a moment (first seconds of a new world): tried again, and nothing is given before the arrival
+  const quiet = (f, s) => s.split('console.error(').join('console.info(')
+  let w = world(disk(), quiet)
   w.holdFails = true
-  let p = w.join('ana'); w.pass(100)
+  let p = w.join('ana')
+  assert.strictEqual(p.disk.dim, WORLD); assert(!p.persistentData.getBoolean('dune_arrived'), 'marked before arriving')
+  assert.strictEqual(p.disk.bag.length, 0, 'the kit before the arrival')
+  w.pass(25); assert.strictEqual(p.disk.dim, WORLD)
+  w.holdFails = false; w.pass(40)
+  assert.strictEqual(p.disk.dim, HOLD); assert(p.persistentData.getBoolean('dune_arrived')); assert(p.disk.bag.length > 5)
+  assert(!p.disk.seen.includes(SAND), 'sent to the sand while waiting')
+  // it never accepts: a bounded number of tries, then the wreck, as before
+  w = world(disk(), quiet)
+  w.holdFails = true
+  p = w.join('ana'); w.pass(300)
   assert.strictEqual(p.disk.dim, SAND); assert(!w.R.hlWaiting(p)); assert.strictEqual(w.asks.length, 1); assert(w.said.includes('welcome.arrived'))
+  assert.strictEqual(w.cmds.filter(c => c.includes('dune:block_heighliner')).length, 5, 'tries')
   // creative: no choice, no hold
   const d = disk()
   d.players.dev = { creative: true, dim: WORLD, x: 0, y: 70, z: 0, seen: [], data: {}, bag: [], worn: {}, spawn: null }
@@ -247,9 +289,9 @@ function calm(edit) {
   assert.strictEqual(sweeps().length, 0, 'a sweep for a player on another world')
 }
 
-order(); comesBack(); friends(); old(); others(); calm()
+order(); comesBack(); friends(); old(); others(); calm(); fare()
 // the test sees the faults it is made for
-assert.throws(() => order((f, s) => f === 'dune_welcome.js' ? s.replace('if (hlOath(server, p)) return', '') : s))
+assert.throws(() => order((f, s) => f === 'dune_welcome.js' ? s.replace('if (hlOath(server, p)) { delete arriving[id]; return true }', '') : s))
 assert.throws(() => order((f, s) => f === 'dune_landing.js' ? s.replace('if (hlWaiting(q)) {', 'if (false) {') : s))
 assert.throws(() => old((f, s) => f === 'dune_welcome.js' ? s.replace("(!p.persistentData.getBoolean('dune_arrived') || hlWaiting(p))", 'true') : s))
 assert.throws(() => calm((f, s) => f === 'dune_welcome.js' ? s.replace('e.z, LAND_PATROL)', 'e.z, LAND_CALM)') : s))

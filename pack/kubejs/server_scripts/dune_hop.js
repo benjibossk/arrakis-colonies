@@ -222,7 +222,7 @@ function hopJoin(server, p, leader) {
 function hopTakeOff(server, p, from, to) {
   const go = hopCan(server, p, from, to)
   if (!go) return
-  dvTake(p, 'dune:solari', go.price)
+  dvTake(p, 'dune:solari', go.price, 'hop')
   p.persistentData.putString('hop_flight', hopFlight(to, go.to, go.price, go.secs))
   p.persistentData.putString('hop_label', JSON.stringify(hopName(to, go.to)))
   const n = p.username
@@ -241,6 +241,7 @@ function hopVeil(server, p, secs) {
 
 // ---------- landing ----------
 function hopRefund(p, amount) {
+  ledNote(p, 'back.hop', amount)
   let left = amount
   while (left > 0) { p.give(Item.of('dune:solari', Math.min(64, left))); left -= 64 }
 }

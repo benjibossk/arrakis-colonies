@@ -320,15 +320,19 @@ public final class ShipBuilder {
         return null;
     }
 
+    static boolean holds(ServerSubLevel craft, Entity entity) {
+        return Sable.HELPER.getTrackingOrVehicleSubLevel(entity) == craft;
+    }
+
     /** Players and creatures standing or sitting in the ship. */
     static List<Entity> passengers(ServerSubLevel craft) {
         BoundingBox3dc box = craft.boundingBox();
         List<Entity> aboard = craft.getLevel().players().stream()
-                .filter(p -> Sable.HELPER.getTrackingOrVehicleSubLevel(p) == craft)
+                .filter(p -> holds(craft, p))
                 .collect(Collectors.toCollection(ArrayList::new));
         AABB around = new AABB(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()).inflate(1);
         for (LivingEntity entity : craft.getLevel().getEntitiesOfClass(LivingEntity.class, around)) {
-            if (!aboard.contains(entity) && Sable.HELPER.getTrackingOrVehicleSubLevel(entity) == craft) {
+            if (!aboard.contains(entity) && holds(craft, entity)) {
                 aboard.add(entity);
             }
         }

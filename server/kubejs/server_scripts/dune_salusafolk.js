@@ -29,7 +29,7 @@ const slhOn = p => String(p.level.dimension) == SLH_DIM
 const slhNo = (p, why, n, m) => { p.tell(TR('slh.no.' + why, String(n || ''), String(m || '')).color('red')) }
 const slhSays = (p, job, text) => { p.tell(TR('slh.says', TR('slh.npc.' + job).color('gold'), text.color('white')).color('gray')) }
 const slhButtons = (s, p, list) => { if (list.length) dvTellraw(s, p, list.reduce((out, b, i) => out.concat(i ? ['  '] : []).concat([b]), [])) }
-const slhPay = (s, p, id, n) => { dvGive(s, p, id, n) }
+const slhPay = (s, p, id, n) => { dvGive(s, p, id, n, 'salusafolk') }
 function slhClose(p, tag) {
   let found = false
   p.level.getEntitiesWithin(p.boundingBox.inflate(SLH_NEAR)).forEach(en => { if (en.tags.contains(tag) == true && en.isAlive()) found = true })
@@ -175,7 +175,7 @@ function slhRumour(s, p) {
   let what = SLH.rumours[b.r], at = what == 'prison' ? opsFind(s, 'salusa_prison', Math.floor(p.x), Math.floor(p.z), SLH_DIM) : null
   b.r++
   slhSave(s, st)
-  dvTake(p, DV_MONEY.solari, SLH.rumour)
+  dvTake(p, DV_MONEY.solari, SLH.rumour, 'salusafolk')
   slhSays(p, 'convict', at ? TR('slh.rumour.prison', slhWhere(p, at)) : TR('slh.rumour.' + (what == 'prison' ? 'nowhere' : what)))
   SLH_TALK.convict(s, p, b)
 }
@@ -209,7 +209,7 @@ function slhSell(s, p) {
   if (dvCount(p, SLH.vine.id) < SLH.vine.n) { slhNo(p, 'vine', SLH.vine.n); return }
   slhSold(b, day)
   slhSave(s, st)
-  dvTake(p, SLH.vine.id, SLH.vine.n)
+  dvTake(p, SLH.vine.id, SLH.vine.n, 'salusafolk')
   slhPay(s, p, DV_MONEY.solari, SLH.vine.pay)
   p.tell(TR('slh.sold', String(SLH.vine.pay)).color('green'))
 }
@@ -218,7 +218,7 @@ function slhBuy(s, p) {
   if (!slhMay(p, st, 'slh_spinner')) return
   let price = slhPrice(slhBook(st, p))
   if (dvCount(p, DV_MONEY.solari) < price) { slhNo(p, 'money', price); return }
-  dvTake(p, DV_MONEY.solari, price)
+  dvTake(p, DV_MONEY.solari, price, 'salusafolk')
   slhPay(s, p, SLH.thread.id, SLH.thread.n)
   p.tell(TR('slh.bought', String(SLH.thread.n)).color('green'))
 }
@@ -242,7 +242,7 @@ function slhGarden(s, p) {
   if (dvCount(p, SLH_WATER) < G.water || slhPlants(p, 0) < G.plants) { slhNo(p, 'garden', G.water, G.plants); return }
   b.g = 1
   slhSave(s, st)
-  dvTake(p, SLH_WATER, G.water)
+  dvTake(p, SLH_WATER, G.water, 'salusafolk')
   slhPlants(p, G.plants)
   slhPlant(s, p)
   slhPay(s, p, DV_MONEY.solari, G.pay)

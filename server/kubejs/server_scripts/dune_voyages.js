@@ -126,7 +126,8 @@ const DV_STAFF = { guild_agent: 2, choam_factor: -2 }
 // The Reverend Mother is here, not in DV_HOUSE, so that spaceports of Wallach IX built before her arrival get her too.
 const DV_GARRISON = { kaitain: { sardaukar_bashar: 5 }, wallach: { reverend_mother: 8 } }
 // Gives the mission of the prologue (dune_homeworld.js); the Bashar does it for House Corrino
-const DV_HOUSE = { caladan: { atreides_officer: 5 }, giedi: { harkonnen_officer: 5 }, kaitain: { sister_a: -5 }, wallach: { sister_a: 5, sister_b: -5 } }
+// the officer stands well off the Guild agent: closer, their names are read over one another
+const DV_HOUSE = { caladan: { atreides_officer: 8 }, giedi: { harkonnen_officer: 8 }, kaitain: { sister_a: -5 }, wallach: { sister_a: 5, sister_b: -5 } }
 // [dx, dz, yaw]: next to the smugglers' ship on Arrakis, in the free corner elsewhere
 const DV_SMUGGLERS = {
   arrakis: { smuggler_boss: [-6, 12, -90] },
@@ -142,6 +143,7 @@ function dvStaff(server, key, port) {
   if (DV_HOUSE[key]) dvPlaceStaff(server, key, port, DV_HOUSE[key], 'house')
   if (DV_SMUGGLERS[key]) dvPlaceStaff(server, key, port, DV_SMUGGLERS[key], 'smugglers')
   if (typeof chzPost == 'function') chzPost(server, key, port)   // dune_chz.js
+  if (typeof fndFolk == 'function') fndFolk(server, key, port)   // dune_found.js
 }
 // Placed long ago and missing now. Entities load after their chunk, so one look proves nothing:
 // somebody is gone after three looks in a row, ten seconds apart, with a player near the booth all along.
@@ -285,8 +287,9 @@ function dvSend(server, p, key) {
 // ---------- money ----------
 // n of an item, whose text may carry components. Never the command `give`: it also throws a false item on the ground for the
 // sound, which MineColonies refuses on the land of a village and puts back in the bag, one item too many
-function dvGive(s, p, what, n) {
+function dvGive(s, p, what, n, src) {
   for (let left = Number(n); left > 0; left -= 64) p.give(Item.of(what, Math.min(64, left)))
+  ledItem(p, what, Number(n), src) // dune_ledger.js
 }
 
 function dvCount(p, id) {
@@ -298,7 +301,7 @@ function dvCount(p, id) {
   }
   return n
 }
-function dvTake(p, id, amount) {
+function dvTake(p, id, amount, src) {
   const inv = p.getInventory()
   var i, st, take, left = amount
   for (i = 0; i < inv.getContainerSize() && left > 0; i++) {
@@ -310,6 +313,7 @@ function dvTake(p, id, amount) {
     }
   }
   inv.setChanged()
+  ledItem(p, id, left - amount, src)
 }
 function dvCanPay(p, key, cur) { return dvCount(p, DV_MONEY[cur]) >= DV_PLANETS[key][cur] }
 
@@ -417,7 +421,6 @@ function dvMenu(server, p) {
   if (!here) return
   // said by the agent, so that the window bears a name (dune_ui)
   p.tell(Text.translate('entity.dune.npc_guild_agent').color('gold').append(Text.of(': ').color('gold')).append(TR('voyage.menu.title').color('gold')))
-  if (homePlanet(p) !== '' && here !== 'arrakis') homeButton(server, p)
   const open = dvTravelOpen(p)
   if (!open) p.tell(TR('voyage.locked', DV_VOUCH).color('gray'))
   Object.keys(DV_PLANETS).filter(k => k !== here && (open || k === 'arrakis')).forEach(k => {
@@ -433,7 +436,7 @@ function dvMenu(server, p) {
     ' ', dvButton('chr.open', 'gold', '/dune_charter')])   // dune_charter.js, dune_trade.js, dune_orders.js, dune_plans.js, dune_champions.js
   if (open && typeof clMenuRow == 'function') clMenuRow(server, p)   // dune_createlife.js
   if (open && typeof cldMenuRow == 'function') cldMenuRow(server, p)   // dune_freight.js
-  if (here !== 'arrakis' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
+  if (here !== 'arrakis' && homePlanet(p) === '' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
     dvTellraw(server, p, [dvButton('voyage.menu.emergency', 'aqua', '/dune_voyage rescue')])
   }
   if (dvHomeworld(p) && dvHomeworld(p) !== here) {
@@ -476,6 +479,7 @@ function dvStartBoarding(server, p, key, cur) {
   if (dvBusy(id)) { p.tell(TR('voyage.busy').color('red')); return }
   const why = dvRefusal(server, p, key, cur)
   if (why) { p.tell(why.color('red')); return }
+  if (key === 'arrakis' && typeof fndWarn == 'function') fndWarn(p)   // dune_found.js
   const members = {}
   members[id] = cur
   dvBoarding[id] = { key: key, from: here, sec: 10, members: members }
@@ -496,6 +500,7 @@ function dvJoin(server, p, leader, cur) {
   if (dvAtTerminal(server, p, 16) !== b.from) { p.tell(TR('voyage.need_terminal').color('red')); return }
   const why = dvRefusal(server, p, b.key, cur)
   if (why) { p.tell(why.color('red')); return }
+  if (b.key === 'arrakis' && typeof fndWarn == 'function') fndWarn(p)
   b.members[dvId(p)] = cur
   p.tell(TR('voyage.countdown', dvName(b.key), b.sec).color('gold'))
   leader.tell(TR('voyage.joined', p.username).color('yellow'))
@@ -510,7 +515,7 @@ function dvDepart(server, id, key, cur, from) {
   // the destination must exist before any money changes hands
   if (!dvPort(server, key)) { p.tell(TR('voyage.port.failed').color('red')); return }
   const price = DV_PLANETS[key][cur]
-  dvTake(p, DV_MONEY[cur], price)
+  dvTake(p, DV_MONEY[cur], price, 'voyages')
   p.tell(TR('voyage.paid', price, TR('voyage.money.' + cur)).color('gray'))
   if (!hlBoard(server, p, key)) dvSend(server, p, key)   // dune_heighliner.js
 }
@@ -558,6 +563,7 @@ function dvStartRescue(server, p) {
   const id = dvId(p)
   const here = dvKeyOfDim(p.level.dimension)
   if (!here || here === 'arrakis') { p.tell(TR('voyage.rescue.not_needed').color('red')); return }
+  if (homePlanet(p) !== '') { p.tell(TR('home.no_free').color('red')); homeMoney(server, p); return } // paid work is on the spot
   if (dvCanPay(p, 'arrakis', 'solari') || dvCanPay(p, 'arrakis', 'spice')) { p.tell(TR('voyage.rescue.can_pay').color('red')); return }
   if (dvBusy(id)) { p.tell(TR('voyage.busy').color('red')); return }
   if (dvInCombat(server, p)) { p.tell(TR('voyage.combat').color('red')); return }

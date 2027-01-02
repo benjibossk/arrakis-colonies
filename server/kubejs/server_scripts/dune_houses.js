@@ -12,7 +12,7 @@ const HOUSE_TRAITS = {
 const HOUSE_NEUTRAL = { hp: 0, heat: 0, water: 0, noise: 1, tribute: 64, camp: 1 }
 // the recruit outfit of the House, first step of its armour (dune_recettes_armures.js). The Fremen have their stillsuit.
 const HOUSE_KITS = {
-  atreides: [['dune:atreides_recruit_helmet', 1], ['dune:atreides_recruit_chestplate', 1], ['dune:atreides_recruit_leggings', 1], ['dune:atreides_recruit_boots', 1], ['dune:windtrap', 1], ['minecraft:bread', 8]],
+  atreides: [['dune:atreides_recruit_helmet', 1], ['dune:atreides_recruit_chestplate', 1], ['dune:atreides_recruit_leggings', 1], ['dune:atreides_recruit_boots', 1], ['dune:windtrap', 1], ['minecraft:bread', 8], ['minecraft:stone_pickaxe', 1], ['minecraft:stone_axe', 1], ['minecraft:fishing_rod', 1], ['minecraft:oak_log', 6]],
   corrino: [['dune:corrino_recruit_helmet', 1], ['dune:corrino_recruit_chestplate', 1], ['dune:corrino_recruit_leggings', 1], ['dune:corrino_recruit_boots', 1], ['dune:solari', 60]],
   harkonnen: [['dune:harkonnen_recruit_helmet', 1], ['dune:harkonnen_recruit_chestplate', 1], ['dune:harkonnen_recruit_leggings', 1], ['dune:harkonnen_recruit_boots', 1], ['minecraft:iron_ingot', 16], ['minecraft:coal', 8], ['dune:plasteel_sheet', 4]],
   smugglers: [['dune:smugglers_recruit_helmet', 1], ['dune:smugglers_recruit_chestplate', 1], ['dune:smugglers_recruit_leggings', 1], ['dune:smugglers_recruit_boots', 1], ['dune:solari', 30], ['minecraft:spyglass', 1], ['dunemm:spice', 8]],
@@ -33,7 +33,7 @@ function houseWear(p, id) {
 // The ship leaves right after the oath: a thing dropped at the feet of a player whose bag is full would be lost.
 // It is kept aside instead (dune_kit_owed, one "id count" per entry) and handed over as soon as there is room.
 function houseGive(p, id, n) {
-  if (p.inventory.getFreeSlot() >= 0) { p.give(Item.of(id, n)); return true }
+  if (p.inventory.getFreeSlot() >= 0) { p.give(Item.of(id, n)); ledItem(p, id, n, 'houses'); return true }
   const d = p.persistentData, owed = String(d.getString('dune_kit_owed'))
   d.putString('dune_kit_owed', (owed === '' ? '' : owed + ';') + id + ' ' + n)
   return false

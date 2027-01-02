@@ -749,7 +749,7 @@ const DEFECTS = [
   ['an errand pays nothing back', 'dune_charter_engine.js', 'o.debt -= out.cleared', ''],
   ['the debt closes the errands', 'dune_charter_engine.js', 't.errand ? 0 : chrCost', 'false ? 0 : chrCost'],
   ['a story that stands still', 'dune_charter_engine.js', 'if (met) { o.step[t.to]++', 'if (met) { o.step[t.to] += 0'],
-  ['the load is never paid', 'dune_charter.js', "if (!t.credit && t.cost > 0) dvTake(p, 'dune:solari', t.cost)", ''],
+  ['the load is never paid', 'dune_charter.js', "if (!t.credit && t.cost > 0) dvTake(p, 'dune:solari', t.cost, 'charter')", ''],
   ['the voyage stays after the sale', 'dune_charter_engine.js', 'd.trips = d.trips.filter(x => x !== t)', 'd.trips = d.trips'],
   ['nothing is saved', 'dune_charter.js', "const chrPut = s => frontKeep(s, 'dune_charter', chrMem.d)", 'const chrPut = s => {}'],
   ['the persons are never taken away', 'dune_charter.js', 'const chrSweepLater = s => { s.scheduleInTicks(100, () => chrPeople(s)) }', 'const chrSweepLater = s => {}'],

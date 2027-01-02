@@ -14,7 +14,7 @@ import vehicles_mod_voxel as voxel
 from vehicles_mod_buggies import BUGGIES, EMBLEMS, HOUSES, PALETTES
 from vehicles_mod_data import write_data
 from vehicles_mod_icons import write_icons
-from vehicles_mod_uv import faces_uv, pack_uv, size_px
+from vehicles_mod_uv import bleed, faces_uv, pack_uv
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mods-src', 'dune-vehicles')
 RES = os.path.join(ROOT, 'src', 'main', 'resources')
@@ -223,6 +223,8 @@ def paint(model, size, pal, seed):
                 else:
                     img = paint_face(rng, mat, face, w, h, pal)
                 tex[v:v + h, u:u + w] = img
+            if mat not in ('wing_r', 'wing_l', 'tip_r', 'tip_l', 'fin', 'fan'):
+                bleed(tex, c)
     return Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8), 'RGBA')
 
 

@@ -55,6 +55,11 @@ function play(R) {
     if (a) { asks++; assert(a.who.indexOf('fremen') >= 0 && !a.house, 'only what this one may ask a stranger') }
   }
   assert(asks > 150 && asks < 350, 'about a quarter ask: ' + asks)
+  // the fishers of the founding card (dune_found.js fndWants): on day 1, four of four ask, whatever was paid today
+  const first = R.errRoll(R.errRead(''), 1), port = ['fisher-a', 'fisher-b', 'fisher-c', 'fisher-d']
+  assert.strictEqual(port.filter(id => R.errOffer(first, id, 'fisher', ctx(1, { must: true }))).length, 4, 'four fishers of four')
+  assert.strictEqual(port.filter(id => R.errOffer(Object.assign({}, first, { paid: R.ERR.paid }), id, 'fisher', ctx(1, { must: true }))).length, 4)
+  assert(!R.errOffer(Object.assign({}, first, { no: ['fisher-a'] }), 'fisher-a', 'fisher', ctx(1, { must: true })), 'said once, not again that day')
   // enemies, sworn requests, nobody to carry a word to
   assert(!asker(R, st, 'worker', 3, { foe: f => f == 'harkonnen' }), 'an enemy is asked nothing')
   for (let i = 0; i < 600; i++) {

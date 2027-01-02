@@ -1,7 +1,15 @@
 {
   "structure": "dune:block_carryall",
-  "helm": [19, 7, 4],
-  "pilot_seat": [19, 7, 5],
+  "helm": [
+    13,
+    7,
+    4
+  ],
+  "pilot_seat": [
+    13,
+    7,
+    5
+  ],
   "speed": 9.0,
   "acceleration": 2.0,
   "climb": 3.5,
@@ -9,5 +17,46 @@
   "turn": 20.0,
   "tank": 72000,
   "burn": 2.0,
-  "hook": true
+  "hook": true,
+  "previous": [
+    {
+      "structure": "dune:block_carryall_v1",
+      "helm": [
+        19,
+        7,
+        4
+      ]
+    }
+  ],
+  "balloons": {
+    "canvas": "dune_ships:textures/rig/canvas.png",
+    "roots": [
+      [
+        9.5,
+        12.5,
+        11.5
+      ],
+      [
+        19.5,
+        12.5,
+        11.5
+      ],
+      [
+        9.5,
+        12.5,
+        21.5
+      ],
+      [
+        19.5,
+        12.5,
+        21.5
+      ]
+    ],
+    "length": 74,
+    "radius": 14,
+    "lean": 11,
+    "inflate": 4,
+    "deflate": 6,
+    "cable": 6
+  }
 }

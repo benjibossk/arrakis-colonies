@@ -266,6 +266,35 @@ test('storm: nothing on the ground, in creative or in calm weather', () => {
   assert(c.v.hp === 30 && c.v.f === 500 && p.told.length === 0)
 })
 
+// The same flight in a block-built ship: no entity to damage, the tank is read and filled through the mod
+function ship(t, pilot, speed, gliding) {
+  const c = { at: { x: 0, y: F.GROUND + 30, z: 0 }, f: 300, down: false, id: () => 'craft-9', x: () => c.at.x, y: () => c.at.y, z: () => c.at.z, piloted: p => p === pilot,
+    gliding: () => gliding, landed: () => c.down, fuel: () => c.f, addFuel: n => { c.f += n } }
+  t.w.craft = pilot.aboard = c
+  t.w.data.storm_left = 100000
+  return { c, fly: n => { for (let i = 0; i < n; i++) { c.at.x += speed; pilot.x = c.at.x; t.w.tick = 7 + 20 * i; t.api.fire('ServerEvents.tick', { server: t.api.s }) } } }
+}
+test('storm: gliding in a block ship rides the currents at any speed, for all aboard', () => {
+  const t = setup(), p = t.add('Paul', 0, 0), mate = t.add('Chani', 0, 0), left = t.add('Liet', 0, 0), s = ship(t, p, 16, true)
+  mate.aboard = s.c
+  s.fly(35)
+  assert(t.g.wkpLost(p) && t.g.wkpLost(mate) && !t.g.wkpLost(left) && s.c.f === 300)
+})
+test('storm: a block ship that fights the wind runs dry and gets its fuel back once, on the ground', () => {
+  const t = setup(), p = t.add('Paul', 0, 0), s = ship(t, p, 16, false)
+  s.fly(60)
+  assert(s.c.f === 0 && said(p, 'wkp.fly.choked') && !t.g.wkpLost(p))
+  s.c.down = true
+  s.fly(2)
+  assert.strictEqual(s.c.f, 300)
+})
+test('storm: a passenger of a block ship is not its pilot', () => {
+  const t = setup(), p = t.add('Paul', 0, 0), s = ship(t, p, 16, false)
+  s.c.piloted = () => false
+  s.fly(60)
+  assert(s.c.f === 300 && p.told.length === 0)
+})
+
 // ---- kulon
 function beast(t, i) {
   const e = F.tagged(t.w, 'dune_wkp_kulon')[i || 0], d = e.data
