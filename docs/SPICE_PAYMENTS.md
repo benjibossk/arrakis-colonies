@@ -31,7 +31,7 @@ Base rate: 4 spice for 10 solari, the price of a caravan in a calm market. A pri
 
 Waiting for a decision: the plan of the Guild ship (`dune:schematic_guild`) still asks 64 solari and 11 spice blocks. At the
 base rate this is about 311 solari, more than the two cells of a trade can hold (128). Its price is part of the work on the
-first ship.
+first ship. The shuttle no longer depends on it: its own plan is paid in solari only, in several payments (`docs/BALANCE.md`).
 
 ## What was paid in spice and is paid in solari
 

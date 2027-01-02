@@ -73,5 +73,18 @@
 			x: 4.0d
 			y: 1.0d
 		}
+		{
+			dependencies: ["0AEDCF96C0EEF774"]
+			id: "6F000C37F61500FB"
+			rewards: [
+				{ count: 4, id: "6B6F57624EC19DD8", item: { count: 1, id: "dune_vehicles:seed_oil_can" }, type: "item" }
+				{ count: 8, id: "4AE89108516204E4", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ id: "3272CD9C697A383B", item: { components: { "dune_ships:ship": "dune_ships:shuttle" }, count: 1, id: "dune_ships:ship_kit" }, match_components: "fuzzy", type: "item" }
+			]
+			x: 4.0d
+			y: 3.0d
+		}
 	]
 }

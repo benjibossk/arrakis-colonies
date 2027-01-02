@@ -47,6 +47,10 @@ public final class VehicleItem extends Item {
         if (!level.noCollision(vehicle, vehicle.getBoundingBox())) {
             return InteractionResultHolder.fail(stack);
         }
+        if (!vehicle.hullFits()) {
+            player.displayClientMessage(Component.translatable("hud.dune_vehicles.no_room"), true);
+            return InteractionResultHolder.fail(stack);
+        }
         if (!level.isClientSide) {
             level.addFreshEntity(vehicle);
             level.gameEvent(player, GameEvent.ENTITY_PLACE, pos);

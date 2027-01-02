@@ -9,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
@@ -47,6 +48,20 @@ final class ClientEvents {
                 && vehicle.getControllingPassenger() == player) {
             vehicle.setInput(player.input.up, player.input.down, player.input.left, player.input.right,
                     player.input.jumping, minecraft.options.keySprint.isDown());
+        }
+    }
+
+    /** From outside, the camera of the game stands 4 blocks back: inside the hull of the long ones. */
+    @SubscribeEvent
+    static void camera(CalculateDetachedCameraDistanceEvent event) {
+        if (event.getCamera().getEntity().getVehicle() instanceof VehicleEntity vehicle) {
+            float far = switch (vehicle.kind()) {
+                case SUSPENSOR_SHUTTLE -> 13F;
+                case GROUNDCAR -> 8F;
+                case SUSPENSOR_SPOTTER -> 6F;
+                default -> 0F;
+            };
+            event.setDistance(Math.max(event.getDistance(), far));
         }
     }
 

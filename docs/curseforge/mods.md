@@ -23,7 +23,7 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 
 | Slug | Summary (one line) | Required | Optional | Incompatible |
 |---|---|---|---|---|
-| dune-vehicles | Six vehicles to cross the desert: sandbike, dune buggy, flapping-wing ornithopter, groundcar and suspensor craft. | - | Dune - Sandworms, DuneCraft | - |
+| dune-vehicles | Eight vehicles to cross the desert: sandbike, dune buggy, flapping-wing ornithopter and five suspensor craft. | - | Dune - Sandworms, DuneCraft | - |
 | dune-creatures | 20 animals and 11 fighters for desert, ocean and city worlds, from sandtrout and desert hawks to Fremen warriors. | - | - | - |
 | dune-pillards | Eight MineColonies building styles of the great Houses. In the Arrakis Colonies modpack, also draws their outfits and energy shields. | Curios API | MineColonies, Create, Create Deco, DuneCraft | - |
 | dune-guide | Registers the Arrakis Colonies guide book for Patchouli. The pages ship with the modpack. | Patchouli | - | - |

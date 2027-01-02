@@ -56,6 +56,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | back.siege_hold | dune_siege_hold.js | 2 |  |  |
 | back.siege_wiles | dune_siege_wiles.js | 1 |  |  |
 | back.smugglers | dune_smugglers.js |  |  | 1 |
+| back.smugglers.shuttle | dune_shuttle.js | 1 |  |  |
 | back.spr | dune_spr.js | 1 |  |  |
 | banners | dune_banners.js |  | 1 |  |
 | banquet | dune_banquet.js |  | 1 |  |
@@ -100,6 +101,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | front | dune_front.js | 2 | 1 |  |
 | giedi | dune_giedi.js | 1 |  |  |
 | gold, eras | dune_eras.js | 1 |  |  |
+| greatbattle | dune_greatbattle.js | 1 | 1 | 2 |
 | handarms | dune_handarms.js |  | 1 |  |
 | heighliner | dune_heighliner.js |  |  | 1 |
 | heighliner, red | dune_heighliner.js |  | 1 |  |
@@ -158,6 +160,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | smugbase | dune_smugbase.js | 2 | 2 |  |
 | smugglers | dune_smugglers.js |  | 6 | 1 |
 | smugglers.deposit | dune_smugglers.js |  | 1 |  |
+| smugglers.shuttle | dune_shuttle.js |  | 1 |  |
 | sortie | dune_sortie.js | 1 |  |  |
 | spr | dune_spr.js |  | 2 |  |
 | standard | dune_standard.js | 1 |  |  |
@@ -191,10 +194,11 @@ A name in the cells is a price computed in the script.
 | server_scripts/dune_camps.js |  | price list in the script |
 | server_scripts/dune_domes.js |  | price list in the script |
 | server_scripts/dune_factions.js | price.sell | Math.min(n, 64), price.buy, 16, ERA_OUTFIT_PRICE[s], 60, 64 + 56, 64, x[1], 64 caravan offers from 5 to 120 |
+| server_scripts/dune_floaters.js |  | 64 + 16, 64 + 64 |
 | server_scripts/dune_found.js |  | price list in the script |
 | server_scripts/dune_found_houses.js |  | price list in the script |
 | server_scripts/dune_groundcars.js |  | 64 |
-| server_scripts/dune_scarab.js |  | 96 + 64 |
+| server_scripts/dune_scarab.js |  | 64 + 64 |
 | server_scripts/dune_sled.js |  | 64 + 32 |
 | server_scripts/dune_villages_town.js |  | price list in the script |
 | server_scripts/dune_water_poison.js | WP.sale[f] |  |

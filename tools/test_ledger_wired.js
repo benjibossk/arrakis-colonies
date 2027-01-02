@@ -17,6 +17,7 @@ const NEVER_MONEY = {
   'dune_handarms.js: p.give(one)': 'a weapon or a dose handed back',
   'dune_lift.js: crew[0].give(stack)': 'a cargo of spice',
   'dune_plans.js: p.give(planItem(plan))': 'a schematic',
+  'dune_shuttle.js: p.give(Item.of(SHT_PLAN))': 'a schematic',
   'dune_poison.js: p.give(one)': 'a dose handed back',
   'dune_quota.js: p.give(Item.of(QUOTA_SPICE': 'spice',
   'dune_sietch.js: p.give(Item.of(dressId': 'clothes',

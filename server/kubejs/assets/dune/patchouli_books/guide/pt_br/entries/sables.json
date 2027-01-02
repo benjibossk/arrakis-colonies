@@ -31,12 +31,22 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)O escaravelho de suspensores$()$(br2)Um carro fechado das Casas nobres, erguido por suspensores. Com $(l)35$() de reputação entre os contrabandistas, a caravana que eles enviam vende o esquema por $(l)160$() solaris.$(br2)$(l)4$() lugares, $(l)18$() espaços, mais rápido na rocha e na estrada que na areia. Gasta mais que um carro terrestre, para diante de água funda, e o verme o ouve."
+   "text": "$(l)O escaravelho de suspensores$()$(br2)Um carro fechado das Casas nobres, erguido por suspensores. Com $(l)35$() de reputação entre os contrabandistas, a caravana que eles enviam vende o esquema por $(l)128$() solaris.$(br2)$(l)4$() lugares, $(l)18$() espaços, mais rápido na rocha e na estrada que na areia. Gasta mais que um furgão de suspensores, para diante de água funda, e o verme o ouve."
   },
   {
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)A rede de Kynes$()$(br2)Kynes deixou estações em Arrakis, todas quebradas. Seu conselheiro dá o rumo: 0 é norte, 90 é leste.$(br2)Leia o diário e os instrumentos, ponha a peça que falta e teste na bancada de ferraria: $(l)2$() barras de cobre e $(l)1$() redstone por vez.$(br2)Uma estação consertada paga $(l)24$() solaris e completa o mapa comum. Depois de $(l)3$(), escolham: terra mais verde ou mais especiaria."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)O ônibus espacial$()$(br2)Com $(l)25$() de reputação, o chefe dos contrabandistas, no espaçoporto de Arrakis, vende o esquema: $(l)700$() solari sozinho, $(l)1033$() em dois, $(l)1367$() em três, $(l)1700$() em quatro ou mais.$(br2)Pague em várias vezes. O preço fica fixo desde o primeiro pagamento, e você pode retomar suas moedas até quitá-lo.$(br2)O kit não pede ornitóptero, e o motor aceita óleo de sementes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "floaters",
+   "text": "$(l)Os veículos de suspensores$()$(br2)A caravana dos contrabandistas vende os esquemas a quem ela estima.$(br)Furgão: $(l)4$() lugares, $(l)9$() espaços, reputação $(l)25$(), $(l)64$() solaris.$(br)Batedor: $(l)1$() lugar, sem porta-malas, reputação $(l)28$(), $(l)80$() solaris.$(br)Transporte: $(l)8$() lugares, $(l)27$() espaços, reputação $(l)40$(), $(l)128$() solaris.$(br2)Passam por vaus, param diante de água funda, e o verme os ouve. O transporte precisa de espaço para virar: nariz e cauda batem nas paredes."
   }
  ]
 }

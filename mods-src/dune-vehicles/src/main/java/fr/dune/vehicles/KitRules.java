@@ -56,6 +56,7 @@ public final class KitRules {
             case "buggy" -> 18 + bag;
             case "groundcar" -> 9;
             case "suspensor_scarab" -> 18;
+            case "suspensor_shuttle" -> 27;
             default -> 0;
         };
     }

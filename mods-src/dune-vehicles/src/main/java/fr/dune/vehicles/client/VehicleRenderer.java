@@ -3,6 +3,7 @@ package fr.dune.vehicles.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import fr.dune.vehicles.DriftRules;
 import fr.dune.vehicles.Kit;
 import fr.dune.vehicles.DuneVehicles;
 import fr.dune.vehicles.VehicleEntity;
@@ -17,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
+    private static final String[] SIDES = {"right", "left"};
     private static final String[] WINGS = {"wing_fr", "wing_fl", "wing_rr", "wing_rl"};
 
     /** By look: one for each House for the buggy, the same one throughout for the other kinds. */
@@ -81,6 +83,9 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
             for (String name : WINGS) {
                 wing(model, name, flying, phase);
             }
+        } else if (entity.kind() == VehicleKind.SUSPENSOR_SPOTTER) {
+            spotter(model, DriftRules.ease(Mth.lerp(partialTick, entity.stanceO, entity.stance)),
+                    Mth.lerp(partialTick, entity.spinO, entity.spin));
         } else {
             float angle = Mth.lerp(partialTick, entity.wheelAngleO, entity.wheelAngle);
             float steer = Mth.lerp(partialTick, entity.steerO, entity.steer);
@@ -92,6 +97,16 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
                 }
             });
         }
+    }
+
+    /** The model is drawn with its legs folded. down = 1 gives the pose LANDED of tools/vehicles_mod_floaters.py. */
+    private static void spotter(VehicleModel model, float down, float spin) {
+        for (String side : SIDES) {
+            model.bones.get("leg_" + side).xRot = 0.08F * down;
+            model.bones.get("foot_" + side).xRot = -1.53F * down;
+        }
+        model.bones.get("foot_rear").xRot = 0.85F * (1 - down);
+        model.bones.get("spin").yRot = spin;
     }
 
     /** Same poses as pose() in tools/vehicles_mod_models.py. */

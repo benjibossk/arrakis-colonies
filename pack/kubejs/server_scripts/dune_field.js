@@ -24,7 +24,7 @@ function fieldScan(s) {
       let g = ix.groups[key] = ix.groups[key] || { ours: [], theirs: [] }
       g[tags.contains('dune_field_ours') ? 'ours' : 'theirs'].push(en)
       ix.total++
-    } else if (tags.contains('dune_front') || tags.contains('dune_battle') || tags.contains('dop') || tags.contains('drd') || tags.contains('dco') ||
+    } else if (tags.contains('dune_front') || tags.contains('dune_battle') || tags.contains('dop') || tags.contains('drd') || tags.contains('dco') || tags.contains('dune_gb') ||
       (tags.contains('dune_vet') && !tags.contains('vet_view') && !tags.contains('vet_npc'))) ix.others++
   })
   fieldMem.live = ix.total
