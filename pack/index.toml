@@ -28516,7 +28516,7 @@ metafile = true
 
 [[files]]
 file = "mods/dune-vehicles.pw.toml"
-hash = "5d04e9b70cab143bfc7207686b4f1fe2b48702582a00040bcb26fd2bb96067d1"
+hash = "be8401b3083a560760dfe1fcfdbe69584113240c06d4e89ae2fee03abf13bd51"
 metafile = true
 
 [[files]]
