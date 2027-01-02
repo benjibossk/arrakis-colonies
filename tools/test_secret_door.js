@@ -76,6 +76,11 @@ test('the leaf waits for whoever stands in it, for a block in the way and for it
     const G = shelf(world()); G.touch(0, 1, 0, 0, 2); stop(G); G.wait(200); assert.notEqual(G.get(0, 1, 0).id, SHELF); go(G); G.wait(20); assert.equal(ids(G), `${SHELF} ${SHELF}`)
   }
 })
+test('the box of the leaf is its own block, not half of the next one', () => {
+  const G = shelf(world()), seen = []; const run = G.server.runCommandSilent
+  G.server.runCommandSilent = cmd => { const at = /positioned (\S+) (\S+) (\S+)/.exec(cmd); if (at) seen.push(...at.slice(1)); return run(cmd) }
+  G.touch(0, 1, 0, 0, 2); G.wait(80); assert(seen.length); assert(seen.every(v => /\.0$/.test(v)), 'a whole number is moved to the middle of its block')
+})
 test('a server that stops while a leaf is away puts it back', () => {
   const G = rock(world()); G.touch(0, 2, 0, -2, 0.5); const H = world(G.data); H.b = G.b; const K = H
   H.loaded({ server: H.server }); H.wait(80); assert.equal(K.data.dune_secret_doors, '[]')

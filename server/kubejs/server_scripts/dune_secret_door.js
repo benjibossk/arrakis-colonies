@@ -60,7 +60,8 @@ Object.keys(SDR_LEAF).forEach(id => BlockEvents.rightClicked(id, e => sdrClick(e
 
 // True once the leaf is whole again: its ground is loaded, nothing stands in it, and nobody built there.
 function sdrShut(s, a) {
-  const at = `execute in ${a.d} positioned ${a.x} ${a.y} ${a.z} if loaded ~ ~ ~ `
+  // .0: the game moves a whole number to the middle of its block, and the box would then reach over the neighbour
+  const at = `execute in ${a.d} positioned ${a.x}.0 ${a.y}.0 ${a.z}.0 if loaded ~ ~ ~ `
   if (!resultat(s, at + 'if block ~ ~ ~ minecraft:air if block ~ ~1 ~ minecraft:air')) return false
   if (resultat(s, at + 'if entity @e[type=!minecraft:item,dx=0,dy=1,dz=0]')) return false
   s.runCommandSilent(at + 'run setblock ~ ~ ~ ' + a.low)
