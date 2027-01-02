@@ -28110,7 +28110,7 @@ hash = "4e0284f7aeeb73e4f1e7d4c22a05efbac05e8b82a6e5745e20543f98b2da482d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tribute.js"
-hash = "a1e07e4d2884e7ea86e087850a13c31b6af3921689c697edc8c89a699ed38c73"
+hash = "ecb8f558f45a790855132225a990cc24d470e910efd7f54a27e17cffc6ebc11d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tribute_engine.js"
