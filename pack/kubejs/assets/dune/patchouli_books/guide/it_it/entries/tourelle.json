@@ -12,6 +12,10 @@
   {
    "type": "patchouli:text",
    "text": "Progetto completo: cliccate per assemblare. Mettete i missili nei due barili della base. Spara da sola ai nemici in volo, mai a un giocatore o alla sua nave.$(br2)Un segnale di redstone la tiene fuori. Accovacciati, un clic la ritira e restituisce tutti i blocchi."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Tienila fuori quando il pericolo è vicino. Una torretta tenuta fuori dalla redstone è pronta a sparare. Riposta, deve prima uscire e poi mirare: contro un veloce cercatore-assassino può sparare troppo tardi.$(br2)Basta una leva o un segnale di redstone continuo sul comando."
   }
  ]
 }

@@ -12,6 +12,10 @@
   {
    "type": "patchouli:text",
    "text": "Plan fertig: Klicken baut den Turm zusammen. Legen Sie Raketen in die zwei Fässer der Basis. Er schießt selbst auf fliegende Feinde, nie auf Spieler oder ihre Schiffe.$(br2)Ein Redstone-Signal hält ihn oben. Schleichen und klicken fährt ihn ein und gibt alle Blöcke zurück."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Halten Sie ihn oben, wenn Gefahr naht. Ein von Redstone oben gehaltener Turm ist schussbereit. Eingefahren muss er erst ausfahren und dann zielen: Gegen einen schnellen Jäger-Sucher schießt er vielleicht zu spät.$(br2)Ein Hebel oder ein anderes dauerhaftes Redstone-Signal an der Steuerung genügt."
   }
  ]
 }

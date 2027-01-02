@@ -12,6 +12,10 @@
   {
    "type": "patchouli:text",
    "text": "Plan gotowy: kliknij, aby złożyć. Włóż pociski do dwóch beczek w podstawie. Sama strzela do latających wrogów, nigdy do gracza ani jego statku.$(br2)Sygnał redstone trzyma ją wysuniętą. Kliknięcie w kucki chowa ją i zwraca wszystkie bloki."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Trzymaj ją wysuniętą, gdy zbliża się zagrożenie. Wieżyczka wysunięta na stałe sygnałem redstone jest gotowa do strzału. Schowana musi najpierw się wysunąć, a potem wycelować: wobec szybkiego łowcy-szukacza może strzelić za późno.$(br2)Wystarczy dźwignia lub inny stały sygnał redstone przy sterowniku."
   }
  ]
 }

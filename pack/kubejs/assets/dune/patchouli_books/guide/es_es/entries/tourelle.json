@@ -12,6 +12,10 @@
   {
    "type": "patchouli:text",
    "text": "Plano completo: haga clic para montarla. Ponga misiles en los dos barriles de la base. Dispara sola a los enemigos que vuelan, nunca a un jugador ni a su nave.$(br2)Una señal de redstone la mantiene fuera. Agachado, un clic la guarda y devuelve todos los bloques."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Mantenla fuera cuando se acerque el peligro. Una torreta que la redstone mantiene fuera está lista para disparar. Guardada, primero debe salir y luego apuntar: contra un cazador-buscador, rápido, puede disparar demasiado tarde.$(br2)Basta una palanca o cualquier señal de redstone continua en el control."
   }
  ]
 }

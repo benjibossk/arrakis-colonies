@@ -12,6 +12,10 @@
   {
    "type": "patchouli:text",
    "text": "Plan complete: click to assemble. Put missiles in the two barrels of the base. The turret fires by itself at flying enemies, never at a player or their ship.$(br2)A redstone signal keeps it raised. Sneak and click to stow it and get every block back."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Keep it raised when danger is near. A turret held raised by redstone is ready to fire. A stowed one must first come out, then aim: against a fast hunter-seeker, it may fire too late.$(br2)A lever or any steady redstone signal on the control is enough."
   }
  ]
 }
