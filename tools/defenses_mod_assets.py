@@ -167,7 +167,9 @@ def block_files():
     for name, screen in (('turret_control', 'control_screen'), ('turret_control_on', 'control_screen_on')):
         t = {k: 'dune_defenses:block/control_' + k for k in ('side', 'top', 'bottom', 'rim')}
         va.save_json(os.path.join(RES, 'assets/dune_defenses/models/block', name + '.json'), {'parent': 'block/block', 'textures': {**t, 'screen': 'dune_defenses:block/' + screen, 'particle': t['side']}, 'elements': el})
-    va.save_json(os.path.join(RES, 'assets/dune_defenses/blockstates/turret_control.json'), {'variants': {'assembled=false': {'model': 'dune_defenses:block/turret_control'}, 'assembled=true': {'model': 'dune_defenses:block/turret_control_on'}}})
+    va.save_json(os.path.join(RES, 'assets/dune_defenses/blockstates/turret_control.json'), {'variants': {
+        f'assembled={on},facing={side}': {'model': 'dune_defenses:block/turret_control' + ('_on' if on == 'true' else ''), **({'y': y} if y else {})}
+        for on in ('false', 'true') for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
     va.save_json(os.path.join(RES, 'assets/dune_defenses/models/item/turret_control.json'), {'parent': 'dune_defenses:block/turret_control'})
 
 

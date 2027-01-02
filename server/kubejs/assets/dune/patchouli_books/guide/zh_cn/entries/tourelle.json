@@ -1,0 +1,17 @@
+{
+ "name": "屋顶炮塔",
+ "icon": "dune_defenses:turret_control",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "flag": "mod:dune_defenses",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "从屋顶升起的防空炮塔。把炮塔控制台放在转速不低于 16 RPM 的传动杆上，然后点击：图纸会逐层显示，消息会说明下一个方块。$(br2)潜行点击可切换图纸：厄崔迪或哈克南。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "图纸完成后，点击即可组装。把导弹放进底座的两个木桶。炮塔会自动射击飞行的敌人，绝不射击玩家或其飞船。$(br2)红石信号会让它保持升起。潜行点击可收回炮塔，并取回所有方块。"
+  }
+ ]
+}

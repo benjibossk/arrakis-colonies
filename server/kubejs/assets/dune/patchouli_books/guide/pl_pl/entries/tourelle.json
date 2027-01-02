@@ -1,0 +1,17 @@
+{
+ "name": "Wieżyczka dachowa",
+ "icon": "dune_defenses:turret_control",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "flag": "mod:dune_defenses",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Wieżyczka przeciwlotnicza wysuwana z dachu. Postaw sterownik na wale o prędkości co najmniej 16 obr./min i kliknij: plan pojawia się warstwa po warstwie, a komunikat podaje następny blok.$(br2)Kliknięcie w kucki zmienia plan: Atrydzi lub Harkonnenowie."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Plan gotowy: kliknij, aby złożyć. Włóż pociski do dwóch beczek w podstawie. Sama strzela do latających wrogów, nigdy do gracza ani jego statku.$(br2)Sygnał redstone trzyma ją wysuniętą. Kliknięcie w kucki chowa ją i zwraca wszystkie bloki."
+  }
+ ]
+}
