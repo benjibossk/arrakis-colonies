@@ -32,6 +32,7 @@ Minecraft 1.21.1, NeoForge, **Sable** (required). Optional: Dune - Vehicles, Min
 ## Questions
 
 - **How do I hook cargo?** Fly the carryall over it and press the hook key (U by default).
+- **How do I set it down?** Hover over the place and hold the descend key: the load is lowered and let go when it touches the ground. It can be hooked again.
 - **Can anyone fly a House frigate?** No. A frigate needs the oath of its House, sworn in the modpack.
 - **Can friends walk on deck in flight?** It is meant to work, but walking on a moving ship has only been checked with one player.
 - **Known limits?** A full delivery flight of the carryall to a far port has not been tested.
