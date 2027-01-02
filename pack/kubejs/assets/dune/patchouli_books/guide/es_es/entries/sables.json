@@ -31,7 +31,7 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)El escarabajo de suspensores$()$(br2)Un coche cerrado de las Casas nobles, sostenido por suspensores. Con $(l)35$() de reputación entre los contrabandistas, la caravana que te envían vende su esquema por $(l)160$() solaris.$(br2)$(l)4$() plazas, $(l)18$() huecos, más rápido en roca y camino que en arena. Gasta más que una furgoneta de suspensores, se detiene ante el agua profunda y el gusano lo oye."
+   "text": "$(l)El escarabajo de suspensores$()$(br2)Un coche cerrado de las Casas nobles, sostenido por suspensores. Con $(l)35$() de reputación entre los contrabandistas, la caravana que te envían vende su esquema por $(l)128$() solaris.$(br2)$(l)4$() plazas, $(l)18$() huecos, más rápido en roca y camino que en arena. Gasta más que una furgoneta de suspensores, se detiene ante el agua profunda y el gusano lo oye."
   },
   {
    "type": "patchouli:text",

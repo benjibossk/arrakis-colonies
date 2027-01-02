@@ -31,7 +31,7 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)Le scarabée à suspenseurs$()$(br2)Une voiture fermée des Maisons nobles, portée par des suspenseurs. À $(l)35$() de réputation chez les contrebandiers, la caravane qu'ils vous envoient vend son schéma $(l)160$() solaris.$(br2)$(l)4$() places, $(l)18$() cases de coffre, plus rapide sur roche et route que sur sable. Elle brûle plus qu'un fourgon à suspenseurs, s'arrête devant l'eau profonde, et le ver l'entend."
+   "text": "$(l)Le scarabée à suspenseurs$()$(br2)Une voiture fermée des Maisons nobles, portée par des suspenseurs. À $(l)35$() de réputation chez les contrebandiers, la caravane qu'ils vous envoient vend son schéma $(l)128$() solaris.$(br2)$(l)4$() places, $(l)18$() cases de coffre, plus rapide sur roche et route que sur sable. Elle brûle plus qu'un fourgon à suspenseurs, s'arrête devant l'eau profonde, et le ver l'entend."
   },
   {
    "type": "patchouli:text",

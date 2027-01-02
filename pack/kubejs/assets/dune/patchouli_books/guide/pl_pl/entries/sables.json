@@ -31,7 +31,7 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)Skarabeusz na dryfach$()$(br2)Zamknięty wóz szlachetnych Rodów, unoszony przez dryfy. Przy $(l)35$() reputacji u przemytników ich karawana sprzeda ci schemat za $(l)160$() solari.$(br2)$(l)4$() miejsca, $(l)18$() pól bagażnika, szybszy na skale i drodze niż na piasku. Pali więcej niż furgon na dryfach, staje przed głęboką wodą, a czerw go słyszy."
+   "text": "$(l)Skarabeusz na dryfach$()$(br2)Zamknięty wóz szlachetnych Rodów, unoszony przez dryfy. Przy $(l)35$() reputacji u przemytników ich karawana sprzeda ci schemat za $(l)128$() solari.$(br2)$(l)4$() miejsca, $(l)18$() pól bagażnika, szybszy na skale i drodze niż na piasku. Pali więcej niż furgon na dryfach, staje przed głęboką wodą, a czerw go słyszy."
   },
   {
    "type": "patchouli:text",

@@ -31,7 +31,7 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)The suspensor scarab$()$(br2)A closed car of the noble Houses, held up by suspensors. At $(l)35$() standing with the smugglers, the caravan they send you sells its plan for $(l)160$() solari.$(br2)It seats $(l)4$(), carries $(l)18$() slots, and is quicker on rock and road than on sand. It burns more fuel than a suspensor van, stops before deep water, and the worm hears it on the sand."
+   "text": "$(l)The suspensor scarab$()$(br2)A closed car of the noble Houses, held up by suspensors. At $(l)35$() standing with the smugglers, the caravan they send you sells its plan for $(l)128$() solari.$(br2)It seats $(l)4$(), carries $(l)18$() slots, and is quicker on rock and road than on sand. It burns more fuel than a suspensor van, stops before deep water, and the worm hears it on the sand."
   },
   {
    "type": "patchouli:text",
