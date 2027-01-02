@@ -71,7 +71,7 @@ Sneak and right-click a smuggler (spaceports): chaumurky 25, antidote 10, snoope
 
 ## CHOAM shares and Landsraad votes
 
-Sneak and right-click any CHOAM factor (spaceports, Kaitain). The counter sells shares at 100 solari (ten at most) and buys them back at 70. At each dawn, while you are online, a share pays half a solari per spice point of the lands your House holds in the war of the Houses.
+Sneak and right-click any CHOAM factor (spaceports, Kaitain). The counter sells shares at 100 solari (ten at most) and buys them back at 70. Whoever holds all ten may also buy a buggy in the colours of CHOAM there, for 160 solari. At each dawn, while you are online, a share pays half a solari per spice point of the lands your House holds in the war of the Houses.
 
 The same counter takes your Landsraad vote (10 solari, one a day, sworn players only, never against your own House). The ballot is counted at dawn and the leading motion holds for three days; a tie passes nothing. An **embargo** makes that House's caravans ask a quarter more spice and halves its dividends. A **sanction** takes eight from its war reserve and sets back its progress, once. The same House cannot be struck twice in a row.
 
