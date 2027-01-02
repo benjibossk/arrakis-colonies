@@ -1,0 +1,17 @@
+{
+ "name": "Dachturm",
+ "icon": "dune_defenses:turret_control",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "flag": "mod:dune_defenses",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Ein Flugabwehrturm, der aus dem Dach fährt. Setzen Sie die Turmsteuerung zwei Blöcke über den Boden und klicken Sie: Der Bauplan erscheint Schicht für Schicht, eine Nachricht nennt den nächsten Block. Mindestens 16 U/min kommen durch die untere Welle auf Ihrer Seite.$(br2)Schleichen und klicken wechselt den Plan."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Plan fertig: Klicken baut den Turm zusammen. Legen Sie Raketen in die zwei Fässer der Basis. Er schießt selbst auf fliegende Feinde, nie auf Spieler oder ihre Schiffe.$(br2)Ein Redstone-Signal hält ihn oben. Schleichen und klicken fährt ihn ein und gibt alle Blöcke zurück."
+  }
+ ]
+}

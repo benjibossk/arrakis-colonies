@@ -1,0 +1,17 @@
+{
+ "name": "Torreta de tejado",
+ "icon": "dune_defenses:turret_control",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "flag": "mod:dune_defenses",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Una torreta antiaérea que sale del tejado. Ponga el control de torreta dos bloques sobre el suelo y haga clic: el plano aparece capa por capa y un mensaje nombra el siguiente bloque. La rotación, 16 RPM o más, entra por el eje de abajo, del lado donde estaba usted.$(br2)Agachado, un clic cambia el plano: Atreides o Harkonnen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Plano completo: haga clic para montarla. Ponga misiles en los dos barriles de la base. Dispara sola a los enemigos que vuelan, nunca a un jugador ni a su nave.$(br2)Una señal de redstone la mantiene fuera. Agachado, un clic la guarda y devuelve todos los bloques."
+  }
+ ]
+}

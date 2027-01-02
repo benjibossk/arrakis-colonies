@@ -28,6 +28,7 @@ function launchSeeker(level, x, y, z, target, owner) {
   drone.mergeNbt('{item:{id:"dune:hunter_seeker",count:1},item_display:"none",teleport_duration:1,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]},brightness:{sky:9,block:9}}')
   drone.setPosition(x, y, z)
   drone.addTag('dune_seeker')
+  if (!owner) drone.addTag('dune_air_foe') // what the turrets of dune_defenses fire at
   drone.spawn()
   seekers.push({ drone: drone, target: target, owner: owner, age: 0, still: 0, px: target.x, pz: target.z })
 }
