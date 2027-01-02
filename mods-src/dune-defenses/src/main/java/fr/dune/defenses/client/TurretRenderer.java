@@ -27,6 +27,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 final class TurretRenderer implements BlockEntityRenderer<TurretControlBlockEntity> {
     private static final float LIFT = 144;
     private static final int LAMPS_ABOVE = 10;
+    private static final int ABOVE_DOORS = 10;
     private static List<DefenseModel> models = List.of();
 
     TurretRenderer(BlockEntityRendererProvider.Context context) {
@@ -61,10 +62,17 @@ final class TurretRenderer implements BlockEntityRenderer<TurretControlBlockEnti
         float tilt = (float) Math.toRadians(turret.tilt(partial));
         model.pose("doorl", part -> part.zRot = door);
         model.pose("doorr", part -> part.zRot = -door);
-        model.pose("lift", part -> part.y -= up);
+        boolean seen = !unseen(turret, progress);
+        model.pose("lift", part -> {
+            part.visible = seen;
+            part.y -= up;
+        });
         for (int i = 0; i < 3; i++) {
             float share = up * i / 3;
-            model.pose("mast" + i, part -> part.y -= share);
+            model.pose("mast" + i, part -> {
+                part.visible = seen;
+                part.y -= share;
+            });
         }
         model.pose("yaw", part -> part.yRot = yaw);
         model.pose("head", part -> part.xRot = tilt);
@@ -77,6 +85,12 @@ final class TurretRenderer implements BlockEntityRenderer<TurretControlBlockEnti
             model.pose("tipl" + i, part -> part.visible = left > rank);
             model.pose("tipr" + i, part -> part.visible = left > rank + 1);
         }
+    }
+
+    /** Doors shut, solid walls around the well, and the eye above the doors: nothing of the head can be seen. */
+    private static boolean unseen(TurretControlBlockEntity turret, float progress) {
+        return progress == 0 && turret.walled()
+                && Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().y > turret.getBlockPos().getY() + ABOVE_DOORS;
     }
 
     private static void showPlan(TurretControlBlockEntity turret, PoseStack poses, MultiBufferSource buffers) {

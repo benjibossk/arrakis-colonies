@@ -140,6 +140,10 @@ public final class TurretControlBlockEntity extends KineticBlockEntity {
 
     // ------------------------------------------------------------------ plan and clicks
 
+    private static final int WALLED_TICKS = 20;
+    private long walledUntil;
+    private boolean walled;
+
     public boolean assembled() {
         return getBlockState().getValue(TurretControlBlock.ASSEMBLED);
     }
@@ -714,6 +718,16 @@ public final class TurretControlBlockEntity extends KineticBlockEntity {
 
     public int missiles() {
         return ammo;
+    }
+
+    /** Client: is the well of the head closed by solid blocks on its four sides? Looked up once a second at most. */
+    public boolean walled() {
+        long now = level.getGameTime();
+        if (now >= walledUntil || now < walledUntil - WALLED_TICKS) {
+            walledUntil = now + WALLED_TICKS;
+            walled = TurretPlan.walled(at -> level.getBlockState(at).isSolidRender(level, at), worldPosition);
+        }
+        return walled;
     }
 
     public float progress(float partial) {

@@ -13,6 +13,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -79,6 +80,20 @@ public final class TurretPlan {
             throw new IllegalStateException("Cannot read the turret plan " + house, e);
         }
         return new TurretPlan(List.copyOf(cells));
+    }
+
+    /** The blocks around the well, from the turntable up to the one under the doors. */
+    public static boolean walled(Predicate<BlockPos> solid, BlockPos control) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int y = 1; y <= 8; y++) {
+            for (int i = -2; i <= 2; i++) {
+                if (!solid.test(at.setWithOffset(control, i, y, -3)) || !solid.test(at.setWithOffset(control, i, y, 3))
+                        || !solid.test(at.setWithOffset(control, -3, y, i)) || !solid.test(at.setWithOffset(control, 3, y, i))) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     /** Null when everything is in place. */
