@@ -1,0 +1,36 @@
+<!-- The page of the spice silo (SiloWindow.java). The pictures come from tools/silo_ui.py. -->
+<window xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/ldtteam/BlockUI/version/main/src/main/resources/assets/blockui/gui/block_ui.xsd"
+        size="190 244">
+    <image source="dune_pillards:textures/gui/silo/back.png" size="190 244"/>
+    <text id="name" size="144 11" pos="14 14" textalign="MIDDLE" color="#E6802C"/>
+    <button id="editName" size="15 15" pos="162 10" source="minecolonies:textures/gui/builderhut/edit.png" tooltip="$(com.minecolonies.gui.edit)"/>
+    <text size="162 9" pos="14 35" textalign="MIDDLE" color="#C9A56B" label="$(dune_pillards.silo.held)"/>
+    <text id="stock" size="162 11" pos="14 46" textalign="MIDDLE" color="#ECE0C6"/>
+    <gradient id="gauge" size="156 10" pos="17 59" gradientstart="rgba(240,150,66,1.0)" gradientend="rgba(168,78,18,1.0)" visible="false"/>
+    <text id="status" size="162 19" pos="14 73" textalign="MIDDLE" color="#ECE0C6" wrap="true"/>
+    <text id="next" size="162 9" pos="14 93" textalign="MIDDLE" color="#A8967C"/>
+    <text size="162 9" pos="14 111" textalign="MIDDLE" color="#C9A56B" label="$(dune_pillards.silo.give)"/>
+    <button id="in_1" size="50 17" pos="16 122" source="dune_pillards:textures/gui/silo/small_on.png" highlight="dune_pillards:textures/gui/silo/small_hover.png" disabled="dune_pillards:textures/gui/silo/small_off.png"
+            textcolor="#ECE0C6" texthovercolor="#FFFFFF" textdisabledcolor="#6E6254" label="1"/>
+    <button id="in_64" size="50 17" pos="70 122" source="dune_pillards:textures/gui/silo/small_on.png" highlight="dune_pillards:textures/gui/silo/small_hover.png" disabled="dune_pillards:textures/gui/silo/small_off.png"
+            textcolor="#ECE0C6" texthovercolor="#FFFFFF" textdisabledcolor="#6E6254" label="64"/>
+    <button id="in_all" size="50 17" pos="124 122" source="dune_pillards:textures/gui/silo/small_on.png" highlight="dune_pillards:textures/gui/silo/small_hover.png" disabled="dune_pillards:textures/gui/silo/small_off.png"
+            textcolor="#ECE0C6" texthovercolor="#FFFFFF" textdisabledcolor="#6E6254" label="$(dune_pillards.silo.all)"/>
+    <text size="162 9" pos="14 145" textalign="MIDDLE" color="#C9A56B" label="$(dune_pillards.silo.take)"/>
+    <button id="out_1" size="50 17" pos="16 156" source="dune_pillards:textures/gui/silo/small_on.png" highlight="dune_pillards:textures/gui/silo/small_hover.png" disabled="dune_pillards:textures/gui/silo/small_off.png"
+            textcolor="#ECE0C6" texthovercolor="#FFFFFF" textdisabledcolor="#6E6254" label="1"/>
+    <button id="out_64" size="50 17" pos="70 156" source="dune_pillards:textures/gui/silo/small_on.png" highlight="dune_pillards:textures/gui/silo/small_hover.png" disabled="dune_pillards:textures/gui/silo/small_off.png"
+            textcolor="#ECE0C6" texthovercolor="#FFFFFF" textdisabledcolor="#6E6254" label="64"/>
+    <button id="out_all" size="50 17" pos="124 156" source="dune_pillards:textures/gui/silo/small_on.png" highlight="dune_pillards:textures/gui/silo/small_hover.png" disabled="dune_pillards:textures/gui/silo/small_off.png"
+            textcolor="#ECE0C6" texthovercolor="#FFFFFF" textdisabledcolor="#6E6254" label="$(dune_pillards.silo.all)"/>
+    <text id="carried" size="162 9" pos="14 181" textalign="MIDDLE" color="#A8967C"/>
+    <button id="build" size="158 17" pos="16 194" source="dune_pillards:textures/gui/silo/wide_on.png" highlight="dune_pillards:textures/gui/silo/wide_hover.png" disabled="dune_pillards:textures/gui/silo/wide_off.png"
+            textcolor="#ECE0C6" texthovercolor="#FFFFFF" textdisabledcolor="#6E6254" label="$(com.minecolonies.coremod.gui.workerhuts.buildrepair)"/>
+    <button id="inventory" size="86 17" pos="52 216" source="dune_pillards:textures/gui/silo/half_on.png" highlight="dune_pillards:textures/gui/silo/half_hover.png" disabled="dune_pillards:textures/gui/silo/half_off.png"
+            textcolor="#ECE0C6" texthovercolor="#FFFFFF" textdisabledcolor="#6E6254" label="$(container.inventory)"/>
+    <button id="info" size="17 17" pos="16 216" source="minecolonies:textures/gui/red_wax_information.png"
+            tooltip="$(com.minecolonies.core.building.help)"/>
+    <button id="allinventory" size="17 17" pos="157 216" source="minecolonies:textures/gui/chest.png" label=""
+            tooltip="$(com.minecolonies.core.building.inv_sum)"/>
+</window>

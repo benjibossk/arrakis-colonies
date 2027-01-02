@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "minecolonies" },
+    { "type": "neoforge:mod_loaded", "modid": "dunemm" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": { "item": "dunemm:spice_block" },
+    "T": { "item": "structurize:sceptergold" },
+    "X": { "tag": "minecraft:planks" }
+  },
+  "pattern": ["XTX", "XBX", "XXX"],
+  "result": { "count": 1, "id": "dune_pillards:blockhutspicesilo" }
+}
