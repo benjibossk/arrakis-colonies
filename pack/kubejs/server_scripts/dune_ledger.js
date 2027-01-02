@@ -163,7 +163,7 @@ function ledLook(p) {
   ledPlayer(st, id, String(p.username), String(getFaction(p) || ''))
   if (p.isCreative() || p.isSpectator()) { st.players[id].base = null; return }
   // in a chest or at a merchant the coins are between two places: look again once it is closed
-  if (!p.containerMenu.equals(p.inventoryMenu)) return
+  if (Number(p.containerMenu.containerId) !== 0) return   // 0: their own inventory
   const how = ledMem.marks[id] || 'loose'
   delete ledMem.marks[id]
   ledTellOps(s, ledSample(st, id, ledHeld(p), how))
