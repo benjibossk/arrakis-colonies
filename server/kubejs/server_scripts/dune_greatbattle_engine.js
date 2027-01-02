@@ -10,6 +10,7 @@ const GB = {
   expire: 7,        // game days a called battle waits; after them nobody has won and every order is given back
   absent: 1200,     // seconds both leaders are connected and only one is ready: the other forfeits the title, nothing else
   flee: 60,         // seconds a connected leader may stay out of the field; longer is giving up
+  long: 1800,       // seconds: a fight nobody wins in half an hour is nobody's
   near: 48,         // blocks: a leader this close may be ready
   field: 88,        // blocks: the field, around its middle
   camp: 30,         // blocks between the middle and each banner
@@ -80,7 +81,7 @@ function gbDay(b, day) {
 // ---------- soldiers ----------
 const gbCount = side => Object.keys(side.men).reduce((n, k) => n + side.men[k], 0)
 function gbEnlist(b, side, kind, orders) {
-  if (b.state == 'fight' || b.side[side].ready || orders <= 0) return 0
+  if (b.sec > 0 || b.state == 'fight' || b.side[side].ready || orders <= 0) return 0
   b.side[side].men[kind] = gbNum(b.side[side].men[kind]) + orders * GB.order
   return orders
 }
@@ -127,10 +128,20 @@ function gbCall(b, on) {
 }
 function gbStart(b, purse) {
   b.state = 'fight'
-  b.sec = 0
+  if (b.sec > 0) return       // a fight taken up again keeps its figures
   b.side.a.purse = Math.floor(gbNum(purse.a) / GB.share)
   b.side.b.purse = Math.floor(gbNum(purse.b) / GB.share)
 }
+
+// A leader left the game in the middle: the battle is called again with its figures, and waits for both. Nothing is lost
+function gbHalt(b, day) {
+  b.state = 'call'
+  b.seen = day - GB.notice
+  b.wait = 0
+  Array.from(['a', 'b']).forEach(k => { b.side[k].ready = 0; b.side[k].out = 0 })
+}
+// who does not come back to a fight begun gives it up; before it, only the title or the capital is lost
+const gbLate = b => (b.sec > 0 ? 'yield' : 'forfeit')
 
 // ---------- the fight ----------
 // one second. f: { on: {a, b}, away: {a, b}, ring: {a: {own, foe}, b: {own, foe}} }. A leader who is not connected stops
@@ -147,6 +158,7 @@ function gbSecond(b, f) {
     if (!end && side.out >= GB.flee) end = { side: k, why: 'yield' }
     if (!end && side.flag >= GB.banner) end = { side: k, why: 'banner' }
   })
+  if (!end && b.sec >= GB.long) end = { side: '', why: 'void' }
   return end
 }
 
@@ -155,7 +167,7 @@ function gbSecond(b, f) {
 // The title and a capital follow the result. Only the title costs the gear worn and the quarter of the purse.
 function gbResult(b, side, why) {
   const out = { kind: b.kind, why: why, winner: '', loser: '', gear: false, pay: 0, back: { a: {}, b: {} } }
-  if (!side || why == 'void') {
+  if (!side || why == 'void' || why == 'withdraw') {
     out.why = 'void'
     Array.from(['a', 'b']).forEach(k => { if (b[k].id) out.back[k] = gbOrdersBack(b.side[k]) })
     return out
@@ -178,6 +190,7 @@ function gbClose(st, id, side, why, day) {
   const out = gbResult(b, side, why)
   st.list = st.list.filter(x => x.id != id)
   if (out.winner) st.rest[b.key] = day + GB.rest
+  else if (why == 'withdraw') st.rest[b.key] = day + 1
   if (out.winner && b.kind == 'capital' && out.winner == 'a') st.caps[b.cap] = { id: b.a.id, name: b.a.name, house: b.a.house, day: day }
   // the title of a House goes with the capital its head held
   if (out.winner && b.kind == 'title') gbCapsOf(st, b[out.loser].id).forEach(c => { st.caps[c] = Object.assign(gbWho(b[out.winner], b.h), { day: day }) })

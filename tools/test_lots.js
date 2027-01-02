@@ -9,7 +9,7 @@ const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 const OPEN = ('teller intrigue rally lands rakis dfive evening giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
   'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke').split(' ')
 // a wave holds the lots that wait for their trial, as { 1: 'name name' }. None waits today
-const WAVES = {}
+const WAVES = { 1: 'greatbattle' }
 // switches that are not a lot: the trial mode of an operator
 const NOT_LOTS = { dune_guerrilla_test: 'trial', dune_campaign_test: 'trial', dune_crus_test: 'trial', dune_tactics_test: 'trial', dune_lne_test: 'trial' }
 

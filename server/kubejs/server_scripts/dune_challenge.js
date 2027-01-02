@@ -18,7 +18,7 @@ const boutLater = fn => c => { const p = c.source.player, s = c.source.server; s
 // Friends cannot hurt each other on a server with PvP off: it opens for the length of a duel, for the duellists only.
 // The flag is saved, so that a restart or a reload in the middle of a duel closes it again.
 function boutPvp(s) {
-  const forced = s.persistentData.getBoolean('duel_pvp'), any = Object.keys(bouts).length > 0
+  const forced = s.persistentData.getBoolean('duel_pvp'), any = Object.keys(bouts).length > 0 || typeof gbDuel == 'function' && gbDuel()   // dune_greatbattle.js
   if (any && !forced && !s.isPvpAllowed()) { s.persistentData.putBoolean('duel_pvp', true); s.setPvpAllowed(true) }
   if (!any && forced) { s.persistentData.remove('duel_pvp'); s.setPvpAllowed(false) }
 }
@@ -156,7 +156,7 @@ EntityEvents.beforeHurt(e => {
   if (!foe) return
   const mine = v.isPlayer() ? boutOf(v) : null, his = foe.isPlayer() ? boutOf(foe) : null
   if (!mine && !his) {
-    if (v.isPlayer() && foe.isPlayer() && v != foe && v.server.persistentData.getBoolean('duel_pvp')) e.cancel()
+    if (v.isPlayer() && foe.isPlayer() && v != foe && v.server.persistentData.getBoolean('duel_pvp') && !(typeof gbMayDuel == 'function' && gbMayDuel(foe, v))) e.cancel()
     return
   }
   if (mine !== his || shieldIsShot(e.source)) return e.cancel()

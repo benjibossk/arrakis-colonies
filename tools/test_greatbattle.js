@@ -68,6 +68,8 @@ const RULES = {
     assert.equal(g.gbWhy(st, q.key, 19, []), '')
     const c = g.gbDeclare(st, q, 19); g.gbClose(st, c.id, '', 'void', 20)
     assert.equal(g.gbWhy(st, q.key, 20, []), '')     // nobody won: no rest
+    const w = g.gbDeclare(st, q, 20), o = g.gbClose(st, w.id, '', 'withdraw', 20)
+    assert.ok(!o.winner && !o.pay); assert.equal(g.gbWhy(st, q.key, 20, []), 'rest'); assert.equal(g.gbWhy(st, q.key, 21, []), '')
   },
   'a leader who leaves the game stops the clock'(g) {
     const b = fighting(g)
@@ -89,6 +91,22 @@ const RULES = {
     assert.equal(g.gbSecond(b, calm), null)
     for (let i = 0; i < 59; i++) assert.equal(g.gbSecond(b, out), null)
     assert.deepEqual(plain(g.gbSecond(b, out)), { side: 'a', why: 'yield' })
+  },
+  'a fight broken off waits with its figures, and who does not come back gives it up'(g) {
+    const b = fighting(g)
+    for (let i = 0; i < 9; i++) g.gbSecond(b, f({ ring: { a: { own: 0, foe: 1 }, b: { own: 0, foe: 0 } } }))
+    assert.equal(g.gbLate(called(g)), 'forfeit')
+    g.gbHalt(b, 30)
+    assert.equal(g.gbLate(b), 'yield'); assert.equal(g.gbCall(b, { a: true, b: true }), ''); assert.equal(g.gbEnlist(b, 'a', 'atreides', 1), 0)
+    assert.equal(g.gbDay(b, 36), ''); assert.equal(g.gbDay(b, 37), 'expired')
+    g.gbReady(b, 'a'); g.gbReady(b, 'b'); assert.equal(g.gbCall(b, { a: true, b: true }), 'start'); g.gbStart(b, { a: 9999, b: 9999 })
+    assert.deepEqual([b.sec, b.side.a.flag, b.side.a.purse, b.side.a.men.atreides], [9, 9, 25, 12])
+  },
+  'nobody wins in half an hour: nobody loses'(g) {
+    const b = fighting(g)
+    let end = null, n = 0
+    while (!end && n < 5000) { end = g.gbSecond(b, calm); n++ }
+    assert.deepEqual([n, end.side, end.why], [1800, '', 'void'])
   },
   'no soldier is made twice'(g) {
     const b = called(g)
@@ -160,6 +178,7 @@ function called(g) {
 function fighting(g) {
   const b = called(g)
   g.gbEnlist(b, 'a', 'atreides', 4); g.gbEnlist(b, 'b', 'fremen', 2)
+  g.gbReady(b, 'a'); g.gbReady(b, 'b')
   g.gbStart(b, { a: 103, b: 400 })
   return b
 }
@@ -173,7 +192,8 @@ const BREAK = [
   ['if (b.state != \'call\') return false', ''], ['on.a && (on.b || !b.b.id) ? \'start\'', 'on.a ? \'start\''], ['a != c && on.a && on.b &&', 'a != c &&'],
   ['if (b.paused) return null', ''], ['r.foe > r.own', 'r.foe >= r.own'], ['side.out = f.away[k] ? side.out + 1 : 0', 'side.out += f.away[k] ? 1 : 0'],
   ["out.gear = why != 'yield'", 'out.gear = true'], ["b.kind == 'title' && fought", 'fought'], ["b.kind == 'title' && fought", "b.kind == 'title'"],
-  ["if (!side || why == 'void')", 'if (!side)'], ['st.list = st.list.filter(x => x.id != id)', ''], ['if (out.winner) st.rest', 'st.rest'],
+  ["!side || why == 'void' ||", '!side ||'], ['if (b.sec > 0) return ', ''], ['if (b.sec > 0 || ', 'if ('], ['long: 1800,', 'long: 18000,'], ["why == 'withdraw') st.rest", 'false) st.rest'],
+  ["(b.sec > 0 ? 'yield' : 'forfeit')", "'forfeit'"], ['b.side[k].ready = 0;', ''], ['st.list = st.list.filter(x => x.id != id)', ''], ['if (out.winner) st.rest', 'st.rest'],
   ['if (!(men[kind] > 0)) return false', ''], ["b.state == 'fight' || b.side[side].ready", 'false'], ['gbNum(shown[k]))[0]', '0)[0]'],
   ["|| (p.k == 'l' && q.k == 'l')", '|| true'], ["p.k == 'x' || q.k == 'x' ||", ''], ["p.k == 'o' || q.k == 'o' ||", ''], ['|| p.side == q.side', ''],
   ["out.winner && b.kind == 'capital' && out.winner == 'a'", "out.winner && b.kind == 'capital'"], ["if (out.winner && b.kind == 'title') gbCapsOf", "if (false) gbCapsOf"],
@@ -186,4 +206,20 @@ BREAK.forEach(([a, b]) => {
   try { const g = load(SRC.replace(a, () => b)); Object.keys(RULES).forEach(k => RULES[k](g)) } catch (err) { seen = true }
   assert.ok(seen, 'a broken rule is not seen: ' + a + ' -> ' + b)
 })
-console.log(`great battle: ${Object.keys(RULES).length} rules, ${BREAK.length} faults seen`)
+// every text of the two scripts exists in the 11 languages and fits a card
+const fsT = require('fs'), dirT = require('path').join(__dirname, '../server/kubejs')
+const used = new Set()
+;['dune_greatbattle.js', 'dune_townspec.js'].forEach(f => (fsT.readFileSync(`${dirT}/server_scripts/${f}`, 'utf8').match(/'(gb|spc)\.[a-z_.]+[a-z]'/g) || []).forEach(k => used.add(k.slice(1, -1))))
+Object.keys(good.GB_CAPS).forEach(c => used.add('gb.cap.' + c))
+;['fallen', 'banner', 'yield', 'forfeit', 'void'].forEach(k => used.add('gb.end.' + k))
+;['busy', 'own', 'house', 'rest'].forEach(k => used.add('gb.' + k))
+;['follow', 'hold', 'attack', 'guard'].forEach(k => { used.add('gb.order.' + k); used.add('gb.order.b.' + k) })
+;['arrakis', 'caladan', 'kaitain'].forEach(k => used.add('gb.world.' + k))
+;['spice', 'army', 'trade', 'workshops', 'knowledge'].forEach(k => used.add('spc.k.' + k))
+const langs = fsT.readdirSync(`${dirT}/assets/dune/lang`).filter(f => f.endsWith('.json'))
+assert.equal(langs.length, 11)
+langs.forEach(f => {
+  const d = JSON.parse(fsT.readFileSync(`${dirT}/assets/dune/lang/${f}`, 'utf8'))
+  used.forEach(k => { assert.ok(d['dune.' + k], `${f} ${k}`); assert.ok(d['dune.' + k].length <= 210, `${f} ${k} too long`) })
+})
+console.log(`great battle: ${Object.keys(RULES).length} rules, ${BREAK.length} faults seen, ${used.size} texts in 11 languages`)

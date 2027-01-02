@@ -105,6 +105,8 @@ const CSL_PAGES = {
   ],
   self: [
     ['dune_ladder', 'csl.go.ladder', 'gold'],
+    ['dune_great', 'gb.title', 'gold', s => gbOn(s)],
+    ['dune_towns', 'spc.title', 'gold', s => gbOn(s)],
     ['dune_rank', 'csl.go.rank', 'gold', s => rnkOn(s)],
     ['dune_title menu', 'ttl.ask', 'gold', (s, p) => ttlAsk(s, p)],
     ['dune_signet', 'csl.go.signet', 'gold', s => sgnOn(s)],

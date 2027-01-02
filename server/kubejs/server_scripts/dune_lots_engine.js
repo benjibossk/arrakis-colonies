@@ -85,7 +85,8 @@ const LOTS = [
   { id: 'rakis', cmd: 'dune_rakis', wave: 0, open: true, when: { colony: 1, era: 5 }, need: 'fall', says: 'war', doc: 'dune_fall', f: 'ron' },
   { id: 'rally', cmd: 'dune_rally', wave: 0, open: true, when: { oath: 1, mission: 4 }, need: 'villages', says: 'desert', doc: 'dune_rally', f: 'open' },
   { id: 'intrigue', cmd: 'dune_intrigue', wave: 0, open: true, when: { colony: 1, mission: 3 }, need: 'front', says: 'war', doc: 'dune_intrigue', f: 'open' },
-  { id: 'teller', cmd: 'dune_teller', wave: 0, open: true, when: { oath: 1, mission: 2 }, says: 'desert', doc: 'dune_teller', f: 'open' }
+  { id: 'teller', cmd: 'dune_teller', wave: 0, open: true, when: { oath: 1, mission: 2 }, says: 'desert', doc: 'dune_teller', f: 'open' },
+  { id: 'greatbattle', cmd: 'dune_great', wave: 1, open: false, when: { oath: 1, mission: 4 }, says: 'war', key: 'dune_gb_on', t: 'b' }
 ]
 const LOTS_LOOK = 60        // seconds between two looks
 const LOTS_REST = 12        // looks with somebody online between two openings that are told
