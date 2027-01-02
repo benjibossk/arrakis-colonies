@@ -14381,6 +14381,8 @@
   "dune.sur.won": "Balcão de excedentes: %1$s nova(s) ficha(s), %2$s no total. Escolha uma decoração na mesa.",
   "dune.sur.on": "O balcão de excedentes está aberto.",
   "dune.sur.off": "O balcão de excedentes está fechado.",
+  "dune.silo.on": "Os silos de especiaria estão abertos.",
+  "dune.silo.off": "Os silos de especiaria estão fechados.",
   "block.dune.trophy_stand": "Estrado da sala de troféus",
   "dune.thr.tip": "Coloque-o na sua colônia, sob um teto: um guardião virá.",
   "dune.thr.keeper": "Guardião dos troféus",

@@ -14381,6 +14381,8 @@
   "dune.sur.won": "Comptoir des surplus : %1$s nouveau(x) jeton(s), %2$s en tout. Choisis une décoration au bureau.",
   "dune.sur.on": "Le comptoir des surplus est ouvert.",
   "dune.sur.off": "Le comptoir des surplus est fermé.",
+  "dune.silo.on": "Les silos à épice sont ouverts.",
+  "dune.silo.off": "Les silos à épice sont fermés.",
   "block.dune.trophy_stand": "Estrade de la salle des trophées",
   "dune.thr.tip": "À poser dans ta colonie, sous un toit : un gardien vient s'y tenir.",
   "dune.thr.keeper": "Gardien des trophées",

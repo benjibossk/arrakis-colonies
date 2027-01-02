@@ -14381,6 +14381,8 @@
   "dune.sur.won": "余剰品の窓口：新しい引換札%1$s、合計%2$s。机で飾りを選ぼう。",
   "dune.sur.on": "余剰品の窓口を開いた。",
   "dune.sur.off": "余剰品の窓口を閉じた。",
+  "dune.silo.on": "スパイスサイロを開いた。",
+  "dune.silo.off": "スパイスサイロを閉じた。",
   "block.dune.trophy_stand": "戦利品の間の壇",
   "dune.thr.tip": "自分のコロニーの屋根の下に置くと、番人がやって来る。",
   "dune.thr.keeper": "戦利品の番人",

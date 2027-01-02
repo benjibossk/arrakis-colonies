@@ -8,8 +8,8 @@ const LANG = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 // The default of every lot. Opening a tried lot for everybody is changed here and in the register, on purpose twice
 const OPEN = ('teller intrigue rally lands rakis dfive evening giedi ixian network industry prisoner spicerun scarab smugbase buriedrig createlife salusa lostsietch blade ranks villages pilots heirloom errands sortie surplus front sbo emperor oldschools chk trains salusafolk rbr lwk signet trail sled belt ambush handarms missionaria plan_orders ' +
   'groundcars warmap banners line case lct breakers chz sea campaign flm betrayal fall crusade siege freight sietchfarm rockline titles supply appuis banner trophies provoke').split(' ')
-// a wave holds the lots that wait for their trial, as { 1: 'name name' }. None waits today
-const WAVES = {}
+// a wave holds the lots that wait for their trial, as { 1: 'name name' }
+const WAVES = { 1: 'silo' }
 // switches that are not a lot: the trial mode of an operator
 const NOT_LOTS = { dune_guerrilla_test: 'trial', dune_campaign_test: 'trial', dune_crus_test: 'trial', dune_tactics_test: 'trial', dune_lne_test: 'trial' }
 
@@ -70,7 +70,7 @@ const DOCS = { tlrSwitch: ['dune_teller', 'open'], itgSwitch: ['dune_intrigue', 
   ixnSwitch: ['dune_ixian', 'open'], lsiSwitch: ['dune_lsi', 'open'], mprSwitch: ['dune_mpr', 'open'], netSwitch: ['dune_network', 'open'],
   rlSwitch: ['dune_rockline', 'open'], slsSwitch: ['dune_salusa', 'open'], slhSwitch: ['dune_slh', 'open'], seaSwitch: ['dune_sea', 'open'],
   sfSwitch: ['dune_sietchfarm', 'open'], fallSwitch: ['dune_fall', 'on'], rakisSwitch: ['dune_fall', 'ron'], rlySwitch: ['dune_rally', 'open'], trlOps: ['dune_trail', 'on'] }
-const KEYS = { lneSwitch: 'dune_lne_on', apuSwitch: 'dune_appuis', supSwitch: 'dune_supply', chzGate: 'dune_chz_open' }
+const KEYS = { lneSwitch: 'dune_lne_on', apuSwitch: 'dune_appuis', supSwitch: 'dune_supply', chzGate: 'dune_chz_open', siloSwitch: 'dune_silo' }
 function world(data, group, eng, broken) {
   const w = { data: data || {}, group: Object.assign({ online: 1, oath: '', colony: 0, travel: 0, mission: 0, era: 1 }, group), told: [], log: [], tick: null, cmd: {}, calls: [] }
   const text = (k, a) => ({ k, color: () => ({ k }) })

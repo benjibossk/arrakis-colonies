@@ -14381,6 +14381,8 @@
   "dune.sur.won": "Mostrador de excedentes: %1$s ficha(s) nueva(s), %2$s en total. Elige una decoración en la mesa.",
   "dune.sur.on": "El mostrador de excedentes está abierto.",
   "dune.sur.off": "El mostrador de excedentes está cerrado.",
+  "dune.silo.on": "Los silos de especia están abiertos.",
+  "dune.silo.off": "Los silos de especia están cerrados.",
   "block.dune.trophy_stand": "Estrado de la sala de trofeos",
   "dune.thr.tip": "Colócalo en tu colonia, bajo techo: vendrá un guardián.",
   "dune.thr.keeper": "Guardián de los trofeos",
