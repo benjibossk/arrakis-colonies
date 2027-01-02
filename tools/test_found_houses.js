@@ -16,7 +16,7 @@ function text(key, args) {
   args.forEach(a => assert(a !== undefined && String(a) !== 'NaN' && String(a) !== 'undefined', key + ': ' + a))
 }
 function world(names, house, defect) {
-  const w = { players: [], ents: [], said: [], bar: [], ran: [], marks: {}, buttons: [], ticks: 0, night: 1000, n: 0, flat: true }
+  const w = { players: [], ents: [], said: [], bar: [], ran: [], marks: {}, buttons: [], ticks: 0, night: 1000, n: 0, booked: [], flat: true }
   const data = () => { const m = {}; return { contains: k => k in m, getBoolean: k => !!m[k], putBoolean: (k, v) => { m[k] = v }, getInt: k => m[k] || 0, putInt: (k, v) => { m[k] = v }, getString: k => m[k] || '', putString: (k, v) => { assert(v.length < 65535); m[k] = v } } }
   const levels = {}
   const levelOf = dim => levels[dim] = levels[dim] || {
@@ -79,6 +79,7 @@ function world(names, house, defect) {
     landFree: () => true, landAll: () => ({ fremen: { x: 300, y: 64, z: 300 } }), landReady: () => {},
     ServerEvents: { tick: f => { w.tick = f }, commandRegistry: () => {} }, BlockEvents: { placed: (id, f) => { w.placed = f } }, ItemEvents: { entityInteracted: f => (w.clicks = w.clicks || []).push(f) }
   }
+  Object.assign(ctx, require('./fake_ledger.js'), { ledTakes: (p, item, n, source) => { w.booked.push([item, Number(n), source].join()) } })
   vm.createContext(ctx)
   const src = Object.assign({}, SRC)
   if (defect) { src[defect[0]] = src[defect[0]].split(defect[1]).join(defect[2]); assert(src[defect[0]] !== SRC[defect[0]], 'the defect changes something: ' + defect[1]) }
@@ -322,6 +323,7 @@ function chain(house, n, defect) {
   assert(!w.st().r, 'not without the price')
   a.inv['dune:solari'] = ctx.FND.price + 5; ctx.fndBuy(server, a)
   assert.strictEqual(a.inv['dune:solari'], 5)
+  assert.deepStrictEqual(w.booked.filter(x => /solari/.test(x)), [`dune:solari,${ctx.FND.price},found`], 'the price is booked once in the ledger')
   assert.strictEqual(a.inv[HALL], 2, 'the hall of the title and the one kept back')
   assert.strictEqual(a.inv[TOOL], 1)
   w.sec(2)
@@ -421,6 +423,7 @@ const DEFECTS = [
   ['smugglers', 'houses', 'x: x.home.x - 6, z: x.home.z + 12', 'x: x.home.x - 60, z: x.home.z + 12'],
   ['smugglers', 'found', "FND_POSTS[f].kind != kind ||", ''],
   ['corrino', 'found', "dvCount(p, 'dune:solari') < FND.price", 'false'],
+  ['fremen', 'found', "ledTakes(p, 'dune:solari', FND.price, 'found')", ''],
   ['harkonnen', 'found', "st.m ? (st.t >= FND.trust ? 'offer' : 'trust') : st.a", "st.m ? 'offer' : st.a"]
 ]
 DEFECTS.forEach(d => {
