@@ -95,20 +95,21 @@ def shuttle():
     def mat(r, u, f):
         if 37 < u < 40 and r > 20 and -8 < f < 34:
             return 'smoke'
+        if r < 13 and 30 < u < 42 and f > 41:       # the windscreen: a cell of glass, the cabin reaches right up to it
+            return 'smoke'
         return 'hull'
 
-    def outer(r, u, f):                         # the nose is open behind its square door
-        return egg(SHIP_TOP, SHIP_LOW, SHIP_HALF, 3.6)(r, u, f) & ~((f > 41) & (r < 13) & (u > 17) & (u < 42))
+    def outer(r, u, f):                         # the nose is squared inside its frame, or the cabin stops at a wall
+        return egg(SHIP_TOP, SHIP_LOW, SHIP_HALF, 3.6)(r, u, f) | ((f > 38) & (r < 16) & (u > 17) & (u < 45))
 
     shell(b, [0, 5, 9, 13, 16, 19, 22, 24, 26],
-          [11, 12, 14, 17, 21, 27, 33, 37, 40, 42, 45, 48, 51, 54],
+          [11, 12, 14, 17, 21, 27, 30, 33, 37, 40, 42, 45, 48, 51, 54],
           [-60, -55, -50, -45, -39, -33, -26, -18, -8, 12, 24, 34, 38, 41, 44],
           outer, lambda r, u, f: (room(r, u, f) | ((r < 13) & (u > 17) & (u < 42) & (f > 30) & (f < 41.5))) & (u > 14) & (f > -50), mat)
     # the box of the nose: a thick square frame, a pane above, a door below
     pair(b, (13, 18), (15, 45), (40, 51), 'frame')
     cube(b, -13, 13, 42, 45, 40, 51, 'frame')
     cube(b, -13, 13, 15, 18, 40, 51, 'frame')
-    cube(b, -13, 13, 30, 42, 43, 44.4, 'smoke')
     cube(b, -13, 13, 18, 30, 42, 45, 'joint')
     pair(b, (0.5, 12), (19, 29), (44, 46), 'door')                  # two leaves
     pair(b, (1.5, 2.8), (22, 26), (45.5, 46.6), 'metal')
@@ -274,8 +275,8 @@ def slats(p, face, rgb, out):
         out[..., 3][bar] = 255
         rgb[bar] = (86, 74, 78)
     elif face in ('front', 'back'):
-        out[..., 3][np.abs(p[..., 0]) < 0.9] = 255                  # one upright in the windscreen
-        rgb[np.abs(p[..., 0]) < 0.9] = (58, 50, 54)
+        out[..., 3][np.abs(np.abs(p[..., 0]) - 7.5) < 0.5] = 255                  # two uprights in the windscreen, none before the pilot
+        rgb[np.abs(np.abs(p[..., 0]) - 7.5) < 0.5] = (58, 50, 54)
         rgb[((np.floor(p[..., 0] + p[..., 1]) % 17) < 2)] *= 1.6
 
 
@@ -332,7 +333,7 @@ PALETTES = {
     'suspensor_shuttle': dict(COMMON, hull={'color': (122, 105, 110), 'wear': 0.2, 'edge': 0.17, 'stain': ((84, 72, 80), 0.45), 'marks': ribs},
                               spike={'color': (104, 88, 94), 'wear': 0.16, 'edge': 0.2, 'marks': long_lines},
                               frame={'color': (88, 75, 81), 'edge': 0.26}, door={'color': (134, 110, 98), 'edge': 0.24, 'marks': long_lines},
-                              smoke={'color': (44, 44, 54), 'alpha': 120, 'flat': True, 'marks': slats}),
+                              smoke={'color': (44, 44, 54), 'alpha': 74, 'flat': True, 'marks': slats}),
     'suspensor_spotter': dict(COMMON, hull={'color': (134, 105, 76), 'wear': 0.26, 'grain': 0.05, 'edge': 0.14, 'stain': ((84, 74, 58), 0.6), 'marks': planks},
                               rim={'color': (58, 40, 30), 'edge': 0.3}, mech={'color': (102, 95, 78), 'wear': 0.3, 'edge': 0.26, 'stain': ((62, 58, 50), 0.6)},
                               ring={'color': (72, 58, 46), 'wear': 0.25, 'edge': 0.3}, blades={'color': (52, 38, 30), 'marks': blades},

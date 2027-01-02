@@ -88,6 +88,20 @@ test('four, eight and one seat, nobody in a wall', () => {
     assert.deepStrictEqual(head.map(c => [c.mat, c.min, c.size]), [], k.id + ': something in the head at ' + [r, u, f])
   }
 })
+test('the pilot sees ahead: nothing but glass before the eyes', () => {
+  for (const k of craft) {
+    const [r, u, f] = k.seats[0], eye = [r, u + 16.7, f]
+    const still = k.cubes.filter(c => !pane(c) && !k.bones.some(b => b.cubes.includes(c) && b.rot.some(a => a)))
+    const blocked = (side, up) => still.some(c => {
+      for (let d = 5; d < 48; d += 0.5) {
+        const at = [eye[0] + side * d, eye[1] + up * d, eye[2] + d]
+        if (at.every((x, i) => x > c.min[i] && x < c.min[i] + c.size[i])) return true
+      }
+      return false
+    })
+    for (const side of [-0.25, -0.12, 0, 0.12, 0.25]) for (const up of [-0.1, 0, 0.1]) assert.ok(!blocked(side, up), k.id + ': a wall before the pilot at ' + side + ' ' + up)
+  }
+})
 test('glass, lit texels, 330 boxes at most, no wheel, no box under a pixel', () => {
   for (const k of craft) {
     for (const f of ['.png', '_glow.png']) assert.ok(fs.existsSync(path.join(res, 'textures/entity', k.id + f)), k.id + f)
