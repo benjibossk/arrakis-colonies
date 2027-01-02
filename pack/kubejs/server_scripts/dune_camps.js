@@ -150,7 +150,8 @@ const campHostile = (p, f, rancune) => {
 }
 // The guards of a city (dune_post) let in whoever the city deals with: anyone but an enemy House or a known enemy.
 // The Sardaukar of the banquet hall (dune_host) receive guests: they only answer whoever strikes them (aAttaque).
-const mobHostile = (ent, p, f, rancune) => ent.tags.contains('dune_host') ? false : ent.tags.contains('dune_post')
+// Those of a founding mission strike whoever comes (dune_fnd_foe, dune_found_houses.js).
+const mobHostile = (ent, p, f, rancune) => ent.tags.contains('dune_fnd_foe') ? true : ent.tags.contains('dune_host') ? false : ent.tags.contains('dune_post')
   ? DUNE_SIDES[f].enemies.indexOf(getFaction(p)) >= 0 || getRep(p, f) <= -20
   : campHostile(p, f, rancune)
 const rancuneDe = (s, id) => { const c = getCamps(s).find(k => k.id == id); return c && c.rancune ? c.rancune : [] }
