@@ -57,6 +57,7 @@ function world(names, owned) {
     ServerEvents: { tick: f => { w.tick = f }, commandRegistry: () => {} },
     BlockEvents: { placed: (id, f) => { w.placed = f } }, ItemEvents: { entityInteracted: f => { w.clicked = f } }
   }
+  Object.assign(ctx, require('./fake_ledger.js'))
   vm.createContext(ctx)
   vm.runInContext(src + '\nthis.FND = FND; this.fndStage = fndStage; this.fndState = fndState; this.fndHeld = fndHeld', ctx)
   w.ctx = ctx

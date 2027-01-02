@@ -245,7 +245,7 @@ function cmsPaid(s, m, sum, key, id) {
   let here = cmsHere(s, m), share = Math.floor(sum / Math.max(1, here.length))
   here.forEach(q => {
     let own = typeof commonPay == 'function' ? commonPay(q, 'commission', share, 0.15) : share   // dune_common_skills.js
-    routesPay(q, own)   // dune_plans.js
+    routesPay(q, own, 'commission')   // dune_plans.js
     q.tell(cmsVoice(TR(key, TR('cms.n.' + id))))
     q.tell(TR('cms.paid', String(own)).color('green'))
     soundAt(q.level, q.x, q.y, q.z, 'minecraft:ui.toast.challenge_complete', 'player', 1, 1)

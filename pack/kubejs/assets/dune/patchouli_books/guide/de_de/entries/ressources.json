@@ -73,6 +73,11 @@
    "type": "patchouli:text",
    "anchor": "fuels",
    "text": "$(l)Zwei Treibstoffe$()$(br2)$(l)Samenöl$() ist der Treibstoff der ersten Stunden. Presse Samen mit Create, dann füllt ein Ausguss den leeren Kanister.$(br2)$(l)Spice-Treibstoff$() passt in jeden Motor und hält länger. Außer der Fähre nehmen Schiffe und Ornithopter nur diesen.$(br2)Rechtsklick auf das Fahrzeug oder auf das Steuer des Schiffs."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "wings",
+   "text": "$(l)Ornithopter fliegen$()$(br2)Am Boden liegen die Flügel am Heck an. Steige: Sie öffnen sich, schlagen, und er hebt ab.$(br2)$(l)Gleiten$(): Lass im schnellen Flug alle Tasten los. Er sinkt langsam und braucht kaum Treibstoff. Mit leerem Tank gleitet er von selbst.$(br2)$(l)Sturzflug$(): Halte in der Höhe Vorwärts und Sinken. Die Flügel klappen ein. Lass los zum Abfangen; nahe am Boden fängt er sich selbst.$(br2)Rückwärts bremst. Nur Sinken landet."
   }
  ]
 }

@@ -183,7 +183,7 @@ function qtrAccept(s, st, c, key, town, R) {
   here.forEach(p => {
     p.tell(TR(already ? 'qtr.already' : 'qtr.accepted', TR('qtr.n.' + t.id)).color('gold'))
     if (pay.who.indexOf(String(p.uuid)) >= 0 && pay.each > 0) {
-      routesPay(p, pay.each)   // dune_plans.js
+      routesPay(p, pay.each, 'quarters')   // dune_plans.js
       p.tell(TR('qtr.paid', String(pay.each)).color('green'))
     } else p.tell(TR('qtr.paid_before').color('gray'))
     soundAt(p.level, p.x, p.y, p.z, 'minecraft:ui.toast.challenge_complete', 'player', 1, 1)

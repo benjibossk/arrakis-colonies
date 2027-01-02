@@ -152,8 +152,8 @@ function leadHandIn(s, p) {
   if (have <= 0) { p.tell(TR('lead.short', e.need - e.got, leadThing(item)).color('red')); return }
   const r = leadGive(st, mine, have)
   warPut(s, st)
-  dvTake(p, item, r.take)
-  if (r.pay > 0) p.give(Item.of('dune:solari', r.pay))
+  dvTake(p, item, r.take, 'leaders')
+  if (r.pay > 0) { p.give(Item.of('dune:solari', r.pay)); ledNote(p, 'leaders', r.pay) }
   p.tell(TR('lead.given', r.take, leadThing(item), r.pay, e.got, e.need).color('green'))
   if (r.full) addRep(p, 3, 'lead_order', mine)
 }
@@ -186,7 +186,7 @@ function leadInform(s, p) {
   if (dvCount(p, 'dune:solari') < LEAD_INFORMER) { p.tell(TR('lead.watch.poor', LEAD_INFORMER).color('red')); return }
   const author = leadWatch(st, mine)
   warPut(s, st)
-  dvTake(p, 'dune:solari', LEAD_INFORMER)
+  dvTake(p, 'dune:solari', LEAD_INFORMER, 'leaders')
   s.tell(TR('lead.stopped.betrayal', warHouse(author), warHouse(mine)).color('gold'))
 }
 
@@ -213,7 +213,7 @@ function leadRuin(s, p) {
   if (dvCount(p, 'dune:solari') < LEAD_SABOTAGE) { p.tell(TR('lead.watch.poor', LEAD_SABOTAGE).color('red')); return }
   const both = leadSpoil(st, mine)
   warPut(s, st)
-  dvTake(p, 'dune:solari', LEAD_SABOTAGE)
+  dvTake(p, 'dune:solari', LEAD_SABOTAGE, 'leaders')
   both.forEach(h => { addRep(p, -3, 'lead_sabotage', h) })
   s.tell(TR('lead.stopped.marriage', warHouse(both[0]), warHouse(both[1])).color('gold'))
   p.tell(TR('lead.sabotage.known').color('red'))
@@ -257,6 +257,7 @@ ServerEvents.tick(e => {
     if (!how) return
     warPut(s, st)
     found.give(Item.of('dune:solari', LEAD_FIND))
+    ledNote(found, 'leaders', LEAD_FIND)
     addRep(found, 3, 'lead_expedition', mine)
     s.tell(TR('lead.found.' + how, String(found.username), warHouse(mine), warHouse(x.h)).color('gold'))
   })

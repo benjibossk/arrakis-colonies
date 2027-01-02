@@ -4,7 +4,7 @@
 
 // outer ring x0..x1, z0..z1: a curb, two blocks of water, a curb, then the sand (9 x 7). (14,-48) stays free.
 const RKD_PEN = { x0: 18, x1: 34, z0: -55, z1: -41 }
-const RKD_APRON = { half: 15, z0: -124, z1: -80, gate: 4, ship: -123 }
+const RKD_APRON = { half: 19, z0: -132, z1: -80, gate: 4, ship: -131 }
 const RKD_NOSHIP = { x: 66, z: -70 }              // beyond the field of the other chapters: its own chunks
 const RKD_CURB = 'minecraft:smooth_sandstone', RKD_POST = 'minecraft:polished_deepslate'
 
@@ -95,7 +95,7 @@ const RKD_STEPS = [
 // a ship lifts off: dust and roar where it stood, then nothing
 function rkdLift(s, box) {
   const cx = (box[0] + box[3]) / 2, cz = (box[2] + box[5]) / 2
-  rkdFill(s, box, 'minecraft:air')
+  fallSlices(box).forEach(part => rkdFill(s, part, 'minecraft:air'))      // larger than one /fill takes
   fallDo(s, `particle minecraft:campfire_signal_smoke ${cx} ${FALL_Y + 3} ${cz} 9 2 14 0.03 220 force`)
   fallDo(s, `particle minecraft:dust 0.82 0.72 0.55 3 ${cx} ${FALL_Y + 2} ${cz} 12 2 18 0 200 force`)
   fallDo(s, `playsound minecraft:entity.generic.explode master @a ${cx} ${FALL_Y} ${cz} 6 0.5`)

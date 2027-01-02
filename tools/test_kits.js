@@ -34,7 +34,11 @@ for (const id of ids) {
 // every kit a vehicle can take shows on its model, and only those
 const bones = name => json(path.join(assets, 'vehicle_models', name + '.json')).bones.map(b => b.name).filter(n => n.startsWith('kit_')).sort()
 assert.deepStrictEqual(bones('sandbike'), ['kit_bag', 'kit_engine', 'kit_tank'])
-assert.deepStrictEqual(bones('buggy'), ['kit_armor', 'kit_bag', 'kit_tank'])
+const versions = fs.readdirSync(path.join(assets, 'vehicle_models')).filter(f => /^buggy/.test(f)).map(f => f.slice(0, -5))
+assert.strictEqual(versions.length, 7)
+// the guards on the front tracks of the plain buggy are bones of their own, which steer with them
+versions.forEach(name => assert.deepStrictEqual(bones(name), name === 'buggy'
+  ? ['kit_armor', 'kit_armor_left', 'kit_armor_right', 'kit_bag', 'kit_tank'] : ['kit_armor', 'kit_bag', 'kit_tank'], name))
 assert.ok(java('client/VehicleRenderer.java').includes('part.visible = kit.in(entity.kitMask())'))
 
 // one door to the kits, and what they change is read where it counts

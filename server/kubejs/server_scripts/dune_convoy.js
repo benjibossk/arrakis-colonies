@@ -104,7 +104,7 @@ function convoyFill(s, p, to) {
   let n = 0
   if (place) Object.keys(FRONT_NEEDS).forEach(k => {
     let take = convoyLoad(c, place.room, frontId(p), k, dvCount(p, FRONT_NEEDS[k].item))
-    if (take) { dvTake(p, FRONT_NEEDS[k].item, take); n += take }
+    if (take) { dvTake(p, FRONT_NEEDS[k].item, take, 'convoy'); n += take }
   })
   if (n) convoyPut(s, c)
   p.tell(TR(n ? 'convoy.loaded' : 'convoy.no_goods', n).color(n ? 'green' : 'red'))
@@ -134,7 +134,7 @@ function convoyLeave(s, p) {
 }
 
 // ---------- the end ----------
-const convoyRefund = (s, back) => Object.keys(back).forEach(id => Object.keys(back[id]).forEach(k => fieldGive(s, id, FRONT_NEEDS[k].item, back[id][k])))
+const convoyRefund = (s, back) => Object.keys(back).forEach(id => Object.keys(back[id]).forEach(k => fieldGive(s, id, FRONT_NEEDS[k].item, back[id][k], 'back.convoy')))
 // The escort goes on at the place when it can, or its order comes back when two men of three are left
 function convoyDisband(s, c, place, st) {
   let joined = 0
@@ -175,7 +175,7 @@ function convoyEnd(s, c, how) {
   } else if (place) {
     outpostStock(s, place.to, share.have)
     // the House pays for the road; what a post eats in a day keeps this small
-    Object.keys(share.value).forEach(id => fieldGive(s, id, 'dune:solari', Math.floor(share.value[id] / 6)))
+    Object.keys(share.value).forEach(id => fieldGive(s, id, 'dune:solari', Math.floor(share.value[id] / 6), 'convoy'))
   }
   const joined = convoyDisband(s, c, place, st)
   if (place && place.to == 'front') warPut(s, st)

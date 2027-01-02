@@ -2,6 +2,7 @@
   "structure": "dune:block_harkonnen_gunship",
   "helm": [9, 18, 3],
   "pilot_seat": [9, 18, 4],
+  "previous": [{"structure": "dune:block_harkonnen_gunship_v1", "helm": [9, 18, 3]}],
   "speed": 9.0,
   "acceleration": 1.8,
   "climb": 3.5,

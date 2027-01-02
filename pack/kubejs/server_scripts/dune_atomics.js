@@ -43,7 +43,7 @@ function atomicClaim(s, p) {
   if (atomicClaimed(s, h)) { p.tell(TR('atomic.gone').color('red')); return }
   if (!atomicHead(p)) { p.tell(TR('atomic.head').color('red')); return }
   if (dvCount(p, 'dune:solari') < ATOMIC.price) { p.tell(TR('atomic.poor', String(ATOMIC.price)).color('red')); return }
-  dvTake(p, 'dune:solari', ATOMIC.price)
+  dvTake(p, 'dune:solari', ATOMIC.price, 'atomics')
   s.persistentData.putBoolean('dune_atomic_' + h, true)
   p.give('dune:family_atomics')
   p.tell(TR('atomic.given').color('gold'))

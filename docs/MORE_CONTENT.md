@@ -1830,7 +1830,7 @@ Closed by default: an operator opens it with `/dune_sea on`. Not seen in the gam
 
 ## The great rock arches (built, never seen in game)
 
-Three landmarks of bare rock on the open sand, in the beds of the massifs and in vanilla blocks: `dune:rock_arch_gate` (55 wide, 46 over the sand, way through 31 x 21), `dune:rock_arch_window` (one thick rock pierced by a window, 91 x 46, way through 20 x 15) and, one time in eight, `dune:rock_arch_span` (a thin span, 109 x 46). The harvester (27 x 20) passes the gate and the span, the crawler (17 x 11) passes all three.
+Three landmarks of bare rock on the open sand, in the beds of the massifs and in vanilla blocks: `dune:rock_arch_gate` (55 wide, 46 over the sand, way through 31 x 21), `dune:rock_arch_window` (one thick rock pierced by a window, 91 x 46, way through 20 x 15) and, one time in eight, `dune:rock_arch_span` (a thin span, 109 x 46). The harvester (27 x 18) and the crawler (19 x 15) pass the gate and the span; the window is left to ground vehicles and people on foot.
 
 **Where.** Set `dune:rock_arches`, spacing 64 and separation 28 chunks, erg and deep desert, **new chunks only**. It stays clear of every set that puts a place on the sands and of the cursed pyramid; nothing avoids the arches. The ground under the whole arch may rise 10 blocks at most; the piers go 12 under the sand; no air is stored, so an arch never digs. How many starts the ground check accepts has not been measured.
 

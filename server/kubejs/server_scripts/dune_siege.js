@@ -254,7 +254,7 @@ function sgeRent(s, p) {
   }
   const sides = sgeSidesOf(g.low)
   if (!sides.length) return sgeNoGround(s, p, 'steep', x, z)
-  dvTake(p, 'dune:solari', SGE_LEASE)
+  dvTake(p, 'dune:solari', SGE_LEASE, 'siege')
   st = sgeNew(x, z, g, sides[Math.floor(Math.random() * sides.length)], next)
   sgeSeal(st, g.low)
   st.phase = 'build'
@@ -341,7 +341,7 @@ function sgePost(s, p) {
   if (st.posts.some(q => q[0] == at[0] && q[2] == at[2])) return sgeNo(p, 'same')
   if (!sgeStand(sgeMap(sgeMem.ground.low, sgeWalls(st)), sgeAt(at[0], at[2]), at[1])) return sgeNo(p, 'stand')
   if (dvCount(p, 'dune:solari') < SGE_HIRE) return sgeNo(p, 'solari', SGE_HIRE)
-  dvTake(p, 'dune:solari', SGE_HIRE)
+  dvTake(p, 'dune:solari', SGE_HIRE, 'siege')
   if (typeof sghHired == 'function') sghHired(st, at) // dune_siege_hold.js
   st.posts.push(at)
   sgePut(s)
@@ -359,7 +359,7 @@ function sgeUnpost(s, p) {
   if (typeof sghFired == 'function') sghFired(st, st.posts[best])
   st.posts.splice(best, 1)
   sgePut(s)
-  if (!st.fought) fieldGive(s, st.owner, 'dune:solari', SGE_HIRE)
+  if (!st.fought) fieldGive(s, st.owner, 'dune:solari', SGE_HIRE, 'back.siege')
   p.tell(TR('sge.unpost', st.posts.length, SGE_POSTS).color('green'))
   return true
 }
@@ -572,7 +572,7 @@ function sgeOver(s, st, end) {
   frontKeep(s, 'dune_siege_report', report)
   sgeHome(s)
   sgePut(s) // written before it is paid: never twice
-  pay.forEach(q => fieldGive(s, q[0], 'dune:solari', q[1]))
+  pay.forEach(q => fieldGive(s, q[0], 'dune:solari', q[1], 'siege'))
   // dune_hlm.js: those who held it, and are there to hear it
   if (!taken && !st.robot && typeof hlmWin == 'function') joueurs(s).filter(p => pay.some(q => q[0] == String(p.uuid))).forEach(p => hlmWin(p, 'siege', st.doctrine, 'dune.sge.army.' + sgeName(st.doctrine)))
   // the holder is paid twice, for the defence and for the lease: one siege all the same
@@ -669,8 +669,8 @@ function sgeGiveBack(s, st) {
   sgeMem.blocks = {}
   sgeMem.ground = null
   sgePut(s) // struck before it is given
-  Object.keys(owed).forEach(id => fieldGive(s, st.owner, id, owed[id]))
-  if (coins) fieldGive(s, st.owner, 'dune:solari', coins)
+  Object.keys(owed).forEach(id => fieldGive(s, st.owner, id, owed[id], 'back.siege'))
+  if (coins) fieldGive(s, st.owner, 'dune:solari', coins, 'back.siege')
   if (st.bait) fieldGive(s, st.owner, 'dunemm:spice', st.bait.n) // dune_siege_stake.js
   let p = st.robot ? null : frontOnline(s, st.owner)
   if (p) p.tell(TR('sge.given').color('green'))

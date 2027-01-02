@@ -77,13 +77,14 @@ function liftDeliver(server, cargo, run) {
   cargo.unload('dunemm:spice').forEach(stack => crew[0].give(stack))
   cargo.deliver()
   if (run.mode === 'spr') {         // a leased machine brought home: its owner has the lease back, and 20 more
-    fieldGive(server, run.owner, DV_MONEY.solari, run.pay)
+    fieldGive(server, run.owner, DV_MONEY.solari, run.pay, 'lift')
     return
   }
   const solari = Math.ceil(LIFT_PAY[run.mode] / crew.length)
   const share = Math.floor((run.mode === 'taken' ? spice : spice / 2) / crew.length)
   crew.forEach(p => {
     p.give(Item.of(DV_MONEY.solari, solari))
+    ledNote(p, 'lift', solari)
     for (let left = share; left > 0; left -= 64) p.give(Item.of('dunemm:spice', Math.min(64, left)))
     if (run.mode === 'saved') addRep(p, LIFT_REP, 'lift', run.f)
     p.tell(TR('harvest.lift_paid', String(solari), String(share)).color('green'))

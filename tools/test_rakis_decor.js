@@ -51,7 +51,7 @@ const count = (t, box, kind) => {
   }
   return n
 }
-const ship = i => [[-60, -12, 36][i], 64, -123, [-36, 12, 60][i], 81, -83]
+const ship = i => [[-65, -17, 31][i], 64, -131, [-31, 17, 65][i], 85, -81]
 const NOSHIP = [66, 64, -70, 106, 81, -42]
 const AROUND = [13, 64, -55, 35, 70, -41]
 const overlap = (a, b) => a[0] <= b[3] && b[0] <= a[3] && a[1] <= b[4] && b[1] <= a[4] && a[2] <= b[5] && b[2] <= a[5]
@@ -305,7 +305,7 @@ const DEFECTS = [
   ['the water before its curb', R, "rkdRing(0, 1).forEach(box => rkdFill(s, box, RKD_CURB))\n  rkdFill(s, rkdInside(1), 'minecraft:water')", "rkdFill(s, rkdInside(1), 'minecraft:water')\n  rkdRing(0, 1).forEach(box => rkdFill(s, box, RKD_CURB))"],
   ['curbs taken away before the water', R, 'fallNote(s, x, [RKD_PEN.x0, y, RKD_PEN.z0, RKD_PEN.x1, y, RKD_PEN.z1])', 'rkdRing(0, 1).concat(rkdRing(1, 2)).forEach(box => fallNote(s, x, box))\n  fallNote(s, x, rkdInside(3))'],
   ['the pen not noted', R, 'fallNote(s, x, [RKD_PEN.x0, y, RKD_PEN.z0, RKD_PEN.x1, y, RKD_PEN.z1])', ''],
-  ['an apron closed to the south', R, 'const RKD_APRON = { half: 15, z0: -124, z1: -80, gate: 4', 'const RKD_APRON = { half: 15, z0: -124, z1: -80, gate: 0'],
+  ['an apron closed to the south', R, 'const RKD_APRON = { half: 19, z0: -132, z1: -80, gate: 4', 'const RKD_APRON = { half: 19, z0: -132, z1: -80, gate: 0'],
   ['the ship of a fallen sector leaves', R, 'd.pad[i] = b.sectors[i].lost ? 2 : 1', 'd.pad[i] = 1'],
   ['a ship that has left is put down', R, 'if (d.pad[i] == 1) return', ''],
   ['pieces set again after a restart', R, 'run.rkd || (run.rkd =', '(run.rkd ='],

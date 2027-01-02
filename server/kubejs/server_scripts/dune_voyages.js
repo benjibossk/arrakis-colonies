@@ -287,8 +287,9 @@ function dvSend(server, p, key) {
 // ---------- money ----------
 // n of an item, whose text may carry components. Never the command `give`: it also throws a false item on the ground for the
 // sound, which MineColonies refuses on the land of a village and puts back in the bag, one item too many
-function dvGive(s, p, what, n) {
+function dvGive(s, p, what, n, src) {
   for (let left = Number(n); left > 0; left -= 64) p.give(Item.of(what, Math.min(64, left)))
+  ledItem(p, what, Number(n), src) // dune_ledger.js
 }
 
 function dvCount(p, id) {
@@ -300,7 +301,7 @@ function dvCount(p, id) {
   }
   return n
 }
-function dvTake(p, id, amount) {
+function dvTake(p, id, amount, src) {
   const inv = p.getInventory()
   var i, st, take, left = amount
   for (i = 0; i < inv.getContainerSize() && left > 0; i++) {
@@ -312,6 +313,7 @@ function dvTake(p, id, amount) {
     }
   }
   inv.setChanged()
+  ledItem(p, id, left - amount, src)
 }
 function dvCanPay(p, key, cur) { return dvCount(p, DV_MONEY[cur]) >= DV_PLANETS[key][cur] }
 
@@ -513,7 +515,7 @@ function dvDepart(server, id, key, cur, from) {
   // the destination must exist before any money changes hands
   if (!dvPort(server, key)) { p.tell(TR('voyage.port.failed').color('red')); return }
   const price = DV_PLANETS[key][cur]
-  dvTake(p, DV_MONEY[cur], price)
+  dvTake(p, DV_MONEY[cur], price, 'voyages')
   p.tell(TR('voyage.paid', price, TR('voyage.money.' + cur)).color('gray'))
   if (!hlBoard(server, p, key)) dvSend(server, p, key)   // dune_heighliner.js
 }

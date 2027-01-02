@@ -29,6 +29,7 @@ function arenaWave(s, p) {
   // the wave could not start (a shield on, no room): the stake goes back, unless a wave was already fought
   if (run.wave == 0 && run.stake > 0) {
     p.give(Item.of('dune:solari', run.stake))
+    ledNote(p, 'back.arena', run.stake)
     p.persistentData.putInt('arena_bet_day', 0)
   }
   delete arenaRuns[String(p.uuid)]
@@ -54,7 +55,7 @@ function arenaNext(s, p) {
   }
   delete arenaRuns[k]
   const purse = killAllowed(p, 'solari', ARENA.purse, KILL_CAP.solari), pay = purse + run.stake * 2
-  if (pay > 0) p.give(Item.of('dune:solari', pay))
+  if (pay > 0) { p.give(Item.of('dune:solari', pay)); ledNote(p, 'arena', pay) }
   p.tell(TR('arena.won', pay).color('gold'))
   s.players.forEach(o => { if (String(o.uuid) != k) o.tell(TR('arena.champion', String(p.username)).color('gray')) })
 }
@@ -70,7 +71,7 @@ function arenaFight(s, p, stake) {
     if (p.persistentData.getInt('arena_bet_day') == day) { p.tell(TR('arena.bet_done').color('red')); return }
     if (dvCount(p, DV_MONEY.solari) < stake) { p.tell(TR('arena.poor', stake).color('red')); return }
     if (BOUCLIER.isOn(p)) { p.tell(TR('duel.shield_off').color('red')); return }
-    dvTake(p, DV_MONEY.solari, stake)
+    dvTake(p, DV_MONEY.solari, stake, 'arena')
     p.persistentData.putInt('arena_bet_day', day)
   }
   arenaRuns[String(p.uuid)] = { wave: 0, stake: stake, x: marker.x, y: marker.y, z: marker.z, dim: String(p.level.dimension), restUntil: 0 }

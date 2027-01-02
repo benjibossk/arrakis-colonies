@@ -33,7 +33,7 @@ function houseWear(p, id) {
 // The ship leaves right after the oath: a thing dropped at the feet of a player whose bag is full would be lost.
 // It is kept aside instead (dune_kit_owed, one "id count" per entry) and handed over as soon as there is room.
 function houseGive(p, id, n) {
-  if (p.inventory.getFreeSlot() >= 0) { p.give(Item.of(id, n)); return true }
+  if (p.inventory.getFreeSlot() >= 0) { p.give(Item.of(id, n)); ledItem(p, id, n, 'houses'); return true }
   const d = p.persistentData, owed = String(d.getString('dune_kit_owed'))
   d.putString('dune_kit_owed', (owed === '' ? '' : owed + ';') + id + ' ' + n)
   return false

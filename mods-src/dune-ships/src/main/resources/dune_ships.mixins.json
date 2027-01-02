@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "fr.dune.ships.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["CraftingMenuMixin", "LoginLevelMixin"],
+  "mixins": ["CraftingMenuMixin", "LoginLevelMixin", "LowCeilingMixin"],
   "injectors": { "defaultRequire": 1 }
 }

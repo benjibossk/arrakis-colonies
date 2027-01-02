@@ -5,29 +5,29 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 
 | Ship | Size x, y, z | Blocks | Mass (kpg, computed) | Speed | Turn (deg/s) | In game |
 |---|---|---|---|---|---|---|
-| scout | 31 x 8 x 17 | 344 | 239 | 18 | 50 | flown |
-| assault | 27 x 8 x 23 | 678 | 509 | 15 | 40 | flown |
-| transport | 41 x 10 x 30 | 965 | 714 | 12 | 30 | flown |
-| carryall | 41 x 13 x 35 | 4134 | 3470 | 9 | 20 | flown |
-| harvester | 27 x 20 x 54 | 6759 | 6320 | 3.5 | 10 | hovered |
-| crawler | 17 x 11 x 22 | 878 | 775 | 6 | 30 | hovered |
+| scout | 13 x 10 x 31 | 719 | 594 | 18 | 50 | flown |
+| assault | 17 x 11 x 42 | 1198 | 1012 | 15 | 40 | flown |
+| transport | 19 x 12 x 48 | 2286 | 2004 | 12 | 30 | flown |
+| carryall | 29 x 16 x 32 | 3700 | 3156 | 9 | 20 | flown, with the harvester |
+| harvester | 27 x 18 x 54 | 7627 | 7124 | 3.5 | 10 | hovered |
+| crawler | 19 x 15 x 30 | 2008 | 1782 | 6 | 30 | hovered |
 | shuttle | 15 x 12 x 26 | 1138 | 955 | 14 | 35 | flown |
-| frigate_atreides | 25 x 19 x 52 | 6270 | 5427 | 11 | 18 | flown |
-| frigate_harkonnen | 43 x 23 x 46 | 6173 | 5148 | 9 | 15 | flown |
+| frigate_atreides | 29 x 31 x 62 | 9383 | 7635 | 11 | 18 | flown |
+| frigate_harkonnen | 43 x 23 x 46 | 6815 | 5842 | 9 | 15 | flown |
 | gunship_harkonnen | 23 x 31 x 19 | 3354 | 2816 | 9 | 15 | not flown yet |
 | frigate_corrino | 23 x 28 x 60 | 4396 | 3891 | 12 | 16 | flown |
 | frigate_smugglers | 25 x 14 x 46 | 3580 | 3339 | 14 | 24 | flown |
-| troop_transport | 25 x 18 x 41 | 5665 | 5150 | 10 | 18 | flown |
+| troop_transport | 35 x 22 x 51 | 8873 | 7381 | 10 | 18 | flown |
 | fremen_transport | 27 x 9 x 30 | 2534 | 2005 | 12 | 28 | flown |
-| harkonnen_transport | 27 x 13 x 37 | 3004 | 2469 | 13 | 28 | not flown (new hull) |
+| harkonnen_transport | 41 x 18 x 45 | 6020 | 5112 | 13 | 28 | not flown (new hull) |
 | escape_pod | 9 x 5 x 21 | 316 | 244 | 10 | 45 | flown |
 | worm_tractor | 35 x 20 x 17 | 2405 | 2013 | 6 | 18 | flown |
 | irulan_ship | 15 x 14 x 47 | 2892 | 2335 | 16 | 30 | flown |
 | sisterhood_ship | 17 x 19 x 63 | 3751 | 3158 | 15 | 26 | flown |
-| manta | 41 x 11 x 52 | 2026 | 1661 | 14 | 30 | flown |
+| manta | 23 x 11 x 40 | 1806 | 1555 | 14 | 30 | flown |
 
 - **Size limits**: a Sable plot is 128 x 128 chunks (2048 x 2048 blocks), and nothing in `dune_ships` caps a ship. No
-  ship had to be reduced. The real limit is the cost, and the harvester, already flown, is heavier than every frigate.
+  ship had to be reduced. The real limit is the cost: the heaviest one, the Atreides frigate, is already flown.
 - **The heighliner does not fly.** It has no definition: 31030 blocks, a fixed place.
 - **The Fremen ramp stays open.** Its hinge is an ordinary block, so the ramp is part of the hull. A moving ramp would be a
   second body with its own contacts and saving: not worth it before the ship has flown.

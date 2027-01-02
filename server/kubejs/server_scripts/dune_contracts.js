@@ -26,6 +26,7 @@ function ctGive(p, o) {
   back.forEach(id => {
     let top = Math.max(1, Number(Item.of(id).maxStackSize))
     for (let left = o.owed[id]; left > 0; left -= top) p.give(Item.of(id, Math.min(top, left)))
+    ledItem(p, id, o.owed[id], 'back.contracts')
   })
   o.owed = {}
   p.tell(TR('ct_back').color('gray'))
@@ -158,7 +159,7 @@ function ctLoadIn(s, p) {
   const why = ctLoadNo(o, ctx)
   if (why) return ctNo(p, why)
   const goods = ctLoad(o, ctx)
-  Object.keys(goods).forEach(id => dvTake(p, id, goods[id]))
+  Object.keys(goods).forEach(id => dvTake(p, id, goods[id], 'contracts'))
   ctWrite(p, o)
   p.tell(TR('ct_loaded').color('green'))
   ctShow(s, p)
@@ -168,7 +169,7 @@ function ctLaunderIn(s, p) {
   const o = ctSettle(s, p), why = ctLaunderNo(o, { here: ctHere(s, p), have: ctHave(p, Object.keys(CT.fee)) })
   if (why) return ctNo(p, why)
   const fee = ctLaunder(o)
-  Object.keys(fee).forEach(id => dvTake(p, id, fee[id]))
+  Object.keys(fee).forEach(id => dvTake(p, id, fee[id], 'contracts'))
   ctWrite(p, o)
   p.tell(TR('ct_washed').color('green'))
 }
@@ -188,7 +189,7 @@ function ctDeliverIn(s, p, bribe) {
   // planGift writes the archive of the team and tells the news itself (dune_plans.js)
   if (out.frag) planGift(s, p, Object.keys(PLANS))
   if (typeof commonPay == 'function') { out.pay = commonPay(p, 'deal', out.pay, 0.2); commonXp(p, 'deal') } // dune_common_skills.js
-  if (out.pay) routesPay(p, out.pay)
+  if (out.pay) routesPay(p, out.pay, 'contracts')
   Object.keys(out.rep).forEach(h => addRep(p, out.rep[h], 'ct_deal', h))
   p.tell(TR('ct_done').color('gold'))
   if (out.pay) p.tell(TR('ct_paid', String(out.pay)).color('green'))

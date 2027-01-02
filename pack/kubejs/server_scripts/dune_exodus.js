@@ -117,7 +117,7 @@ function exodusEnd(s, x, work) {
   if (how == 'plan') {
     s.tell(TR('e5_ex.plan_done.' + plan).color('gold'))
     let share = Math.floor(EXODUS.pay * opsRow(here.length)[3] / Math.max(1, here.length))
-    here.forEach(q => frontGive(s, q, share)) // dune_front.js
+    here.forEach(q => frontGive(s, q, share, 'exodus')) // dune_front.js
   }
   here.forEach(q => soundAt(q.level, q.x, q.y, q.z, 'minecraft:ui.toast.challenge_complete', 'master', 0.6, 1))
   here.forEach(q => exodusCard(s, q))
@@ -151,7 +151,7 @@ const EXODUS_DO = {
     exodusOwed(stage, w, n).forEach(i => {
       let take = Math.min(i[1], dvCount(p, i[0]))
       if (take <= 0) return
-      dvTake(p, i[0], take)
+      dvTake(p, i[0], take, 'exodus')
       w.got[i[0]] = (w.got[i[0]] || 0) + take
       some = true
     })
@@ -185,7 +185,7 @@ const EXODUS_DO = {
     if (!here || stage.worlds.indexOf(here) < 0) { p.tell(TR('e5_ex.other_world').color('red')); return false }
     if (w.got[here]) { p.tell(TR('e5_ex.signed').color('gray')); return false }
     if (dvCount(p, OPS_SOLARI) < stage.price) { p.tell(TR('e5_ex.price', String(stage.price)).color('red')); return false }
-    dvTake(p, OPS_SOLARI, stage.price)
+    dvTake(p, OPS_SOLARI, stage.price, 'exodus')
     w.got[here] = true
     exodusWrite(s, x)
     const n = Object.keys(w.got).length

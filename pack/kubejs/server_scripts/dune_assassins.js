@@ -83,7 +83,7 @@ function asnAmendDo(s, p, i) {
   if (!asnOnSpot(p, st, run, i)) return
   if (run.case.cold !== i) { cseNo(p, 'none'); return }
   if (dvCount(p, 'dune:solari') < ASN.amends) { cseNo(p, 'poor'); return }
-  dvTake(p, 'dune:solari', ASN.amends)
+  dvTake(p, 'dune:solari', ASN.amends, 'assassins')
   asnAmend(run.case, i)
   let camp = st.camps[run.owner]
   cseSay(s, run, TR('case.amends', TR('case.role.' + CASE_ROLES[i])).color('green'))
@@ -232,7 +232,7 @@ function asnOursDo(s, p, kind, said) {
   if (dvCount(p, 'dune:solari') < ASN.ours) { cseNo(p, 'poor'); return }
   let why = asnOur(camp, kind, said)
   if (why == 'early' || why == 'done' || why == 'none') { cseNo(p, why); return }
-  dvTake(p, 'dune:solari', ASN.ours)
+  dvTake(p, 'dune:solari', ASN.ours, 'assassins')
   cseSave(s, st)
   if (why) { p.tell(TR('case.ours.failed').color('red')); return }
   p.tell(TR('case.ours.done.' + kind).color('green'))
@@ -298,7 +298,7 @@ function asnWorkDo(s, p, id, reel) {
   if (mine.indexOf(id) >= 0) { p.tell(TR('case.work.have').color('gray')); return }
   if (reel) {
     if (dvCount(p, ASN_REEL) < ASN_REELS) { p.tell(TR('lse.case.noreel', ASN_REELS).color('red')); return }
-    dvTake(p, ASN_REEL, ASN_REELS)
+    dvTake(p, ASN_REEL, ASN_REELS, 'assassins')
   } else if (!asnBuilt(s, p, id)) { p.tell(TR('case.work.need.' + id).color('red')); return }
   mine.push(id)
   cseSave(s, st)

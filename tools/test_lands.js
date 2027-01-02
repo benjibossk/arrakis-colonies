@@ -763,7 +763,7 @@ const DEFECTS = [
   ['only the middle is looked at', testGround, GAME, 'spots.every(q => campRelief(level, q.x, q.z)', 'spots.slice(0, 1).every(q => campRelief(level, q.x, q.z)'],
   ['nobody walks the way', testGround, GAME, "if (!landsWays(op.land, c).every(way => landsWalk(high, way))) break", ''],
   ['accepted after a few moves, whatever it is', testGround, GAME, "    landsDrop(s, op, 'lnd.no.ground')", '    op.site.firm = true'],
-  ['the work paid is lost with the ground', testGround, GAME, "Object.keys(op.spent || {}).forEach(id => fieldGive(s, id, 'dune:solari', op.spent[id]))", ''],
+  ['the work paid is lost with the ground', testGround, GAME, "Object.keys(op.spent || {}).forEach(id => fieldGive(s, id, 'dune:solari', op.spent[id], 'back.lands'))", ''],
   ['too strict for the dunes', testGround, ENGINE, 'LANDS_ROUGH = 16', 'LANDS_ROUGH = 4'],
   ['beside a village', testGround, GAME, '|| landsHook(op).homes(spots, site).some(q => home(q))', ''],
   ['heights without a limit', testGround, GAME, 'if (read >= LANDS_HEIGHTS) break', ''],

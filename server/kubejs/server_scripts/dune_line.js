@@ -146,7 +146,7 @@ function lneSendCmd(s, p, words) {
   if (dvCount(p, DV_MONEY.spice) < LNE.cargo) { p.tell(TR('lne.no.spice', String(LNE.cargo)).color('red')); return }
   const no = lneSend(l, o, lneDay(s), lneNow(s), lneTrial(s, p))
   if (no) return lneNo(p, no)
-  dvTake(p, DV_MONEY.spice, LNE.cargo)
+  dvTake(p, DV_MONEY.spice, LNE.cargo, 'line')
   lneSave(p, l)
   p.tell(TR('lne.sent', String(lneWait(l, lneTrial(s, p))), String(Math.round(l.ship.risk * 100))).color('gold'))
   if (o.use == 'purse') p.tell(TR('lne.promised', String(lneNet(l, l.ship)), String(o.cut)).color('gray'))
@@ -169,12 +169,12 @@ function lneSettle(s, p, l, out, use) {
     // the war is over: the spice comes back
     l.sent = l.sent - 1
     lneSave(p, l)
-    dvGive(s, p, DV_MONEY.spice, LNE.cargo)
+    dvGive(s, p, DV_MONEY.spice, LNE.cargo, 'line')
     p.tell(TR('lne.nowar_back').color('gray'))
     return
   }
   lneSave(p, l)
-  if (out.pay > 0) routesPay(p, out.pay) // dune_plans.js
+  if (out.pay > 0) routesPay(p, out.pay, 'line') // dune_plans.js
   if (war) {
     let took = {}
     Object.keys(out.goods).forEach(k => { took[k] = cmpStore(war, k, out.goods[k]) })
@@ -206,7 +206,7 @@ function lneChooseCmd(s, p, what) {
     p.tell(TR('lne.sacrificed', String(out.cache)).color('yellow'))
     return
   }
-  if (out.cost) dvTake(p, DV_MONEY.solari, out.cost)
+  if (out.cost) dvTake(p, DV_MONEY.solari, out.cost, 'line')
   lneSettle(s, p, l, out, use)
 }
 

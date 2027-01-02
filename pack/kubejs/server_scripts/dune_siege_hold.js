@@ -52,7 +52,7 @@ function sghStock(s, p) {
   if (st.ids.indexOf(id) < 0) return sghNo(p, 'block')
   let n = Math.min(dvCount(p, id), SGH_YARD - sghHeld(st))
   if (n < 1) return sghNo(p, 'full', SGH_YARD)
-  dvTake(p, id, n)
+  dvTake(p, id, n, 'siege_hold')
   st.yard = st.yard || {}
   st.yard[id] = (st.yard[id] || 0) + n
   sgePut(s)
@@ -66,7 +66,7 @@ function sghReturn(st) {
 }
 // the walls stay for good: the store comes back whole
 function sghSettle(s, st) {
-  Object.keys(st.yard || {}).forEach(id => fieldGive(s, st.owner, id, st.yard[id]))
+  Object.keys(st.yard || {}).forEach(id => fieldGive(s, st.owner, id, st.yard[id], 'back.siege_hold'))
   st.yard = {}
 }
 // an assault called off has cost nothing
@@ -305,7 +305,7 @@ function sghUse(s, p, n) {
   const low = sgeMem.ground.low, m = sgeMap(low, sgeWalls(st))
   // those posted now go home first, as with unpost
   if (st.posts.length) {
-    if (!st.fought) fieldGive(s, st.owner, 'dune:solari', st.posts.length * SGE_HIRE)
+    if (!st.fought) fieldGive(s, st.owner, 'dune:solari', st.posts.length * SGE_HIRE, 'back.siege_hold')
     st.posts.forEach(q => sghFired(st, q))
     st.posts = []
   }
@@ -315,7 +315,7 @@ function sghUse(s, p, n) {
     if (!sgeInPlot(x, z) || st.posts.length >= SGE_POSTS || st.posts.some(o => o[0] == x && o[2] == z)) return
     let y = low[sgeAt(x, z)] + q[1]
     if (!sgeStand(m, sgeAt(x, z), y) || dvCount(p, 'dune:solari') < SGE_HIRE) return
-    dvTake(p, 'dune:solari', SGE_HIRE)
+    dvTake(p, 'dune:solari', SGE_HIRE, 'siege_hold')
     let at = [x, y, z]
     sghHired(st, at)
     at[3] = q[3]

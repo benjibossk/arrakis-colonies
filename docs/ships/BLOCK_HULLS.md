@@ -10,19 +10,19 @@ The five ships fly in the game (`FLYING_SHIPS.md`). The checks read the block gr
 
 | Ship | Size x, y, z | Blocks | Mass (kpg) | Block entities | Places | Use |
 |---|---|---|---|---|---|---|
-| `block_harkonnen_transport` | 27 x 13 x 37 | 3004 | 2469 | 5 | 2 crew, 12 troopers | not flown since the new hull |
+| `block_harkonnen_transport` | 41 x 18 x 45 | 6020 | 5112 | 5 | 2 crew, 12 troopers | not flown since the new hull |
 | `block_escape_pod` | 9 x 5 x 21 | 316 | 243 | 2 | pilot, 4 survivors | can be tried in flight |
 | `block_worm_tractor` | 35 x 20 x 17 | 2405 | 2013 | 15 | 4 crew, 4 bunks | can be tried in flight |
 | `block_irulan_ship` | 15 x 14 x 47 | 2892 | 2334 | 20 | 2 crew, 4 guests, 2 attendants | can be tried in flight |
-| `block_thopter_manta` | 41 x 11 x 52 | 2026 | 1661 | 3 | 2 crew, 12 troopers | can be tried in flight |
+| `block_thopter_manta` | 23 x 11 x 40 | 1806 | 1555 | 3 | 2 crew, 12 troopers | can be tried in flight |
 | `block_troop_carrier` | 27 x 34 x 29 | 8114 | 7397 | 4 | 4 officers, 36 troopers | **fixed place, not a flying ship** |
 
 Conventions are those of BLOCK_FLYERS.md: the nose points to -z, coordinates are counted from the lowest corner of the structure, brass plate = control, copper plate = engine mount. All sizes, crews and colours are ours unless a table says otherwise. No official size was found.
 
 ## block_harkonnen_transport
 
-- **Crew**: pilot (11, 3, 8), copilot (15, 3, 8), troopers at x = 10 and 16, y = 3, z = 11, 13, 15, 17, 19, 21.
-- **Controls**: steering wheel (11, 3, 7), throttle levers (15, 3, 7). **Mounts**: engines (10 and 16, 4, 27).
+- **Crew**: pilot (17, 3, 8), copilot (23, 3, 8), troopers at x = 16 and 24, y = 3, z = 13, 16, 19, 22, 25, 28.
+- **Controls**: steering wheel (17, 3, 7), throttle levers (23, 3, 7). **Mounts**: engines (16 and 24, 4, 33).
 - One deck in the middle nacelle: cockpit, hold with two facing rows, armoury at the stern, ramp at the front. The two lobes are empty shells of one block, without a way in.
 
 | From the pictures | Ours |
@@ -31,7 +31,9 @@ Conventions are those of BLOCK_FLYERS.md: the nose points to -z, coordinates are
 
 The pictures used are a 2021 concept view and one still of the ship in flight; the back and the inside are made up.
 
-### The first hull
+### The earlier hulls
+
+The second hull (27 x 13 x 37, thin dark lobes) stays as `block_harkonnen_transport_v2.nbt` under the same rule as the first.
 
 Ships of the first hull (15 x 11 x 38, one egg) already built in a world keep their blocks and fly as before. The old template stays as `block_harkonnen_transport_v1.nbt`, listed under `previous` in the ship definition, so such a ship still folds into its kit; the kit then unfolds the new hull. It has no generator: do not delete or rebuild it.
 
@@ -75,16 +77,17 @@ Weak points: blocky struts, stepped flanks. The small companion craft of the pic
 
 ## block_thopter_manta
 
-- **Crew**: pilot (19, 4, 14), copilot (21, 4, 14), troopers at x = 16 and 24, y = 2, z = 22, 24, 26, 28, 30, 32.
-- **Controls**: steering wheel (19, 4, 13), throttle lever (21, 4, 13). **Mounts**: wing engines (12 and 28, 6, 26).
+- **Crew**: pilot (10, 4, 14), copilot (12, 4, 14), troopers at x = 7 and 15, y = 2, z = 22, 24, 26, 28, 30, 32.
+- **Controls**: steering wheel (10, 4, 13), throttle lever (12, 4, 13). **Mounts**: wing engines (3 and 19, 6, 26).
 - Hold with two facing rows, lit rear opening with a ribbed ramp, two steps up to the cockpit.
-- **Parts**: six folded blades, three on each side.
+- **Parts**: eight moving blades, four on each side, drawn by the clients (`wings` in `manta.json`): they beat, lock for the glide and fold for the dive, as on the other ornithopters. They are not blocks.
+- `block_thopter_manta_v1` is the former hull (41 x 11 x 52) with fixed blades.
 
 | From the picture | Ours |
 |---|---|
-| Dark angular body, tan plated hump, two open forks at the nose, round engines at the wing roots, long blades folded to the rear, six-sided rear opening, facing folding seats, ceiling lights, low skids | Cockpit and its glazing, colours, three blades per side |
+| Dark angular body, tan plated hump, two open forks at the nose, round engines at the wing roots, long blades folded to the rear, six-sided rear opening, facing folding seats, ceiling lights, low skids | Cockpit and its glazing, colours, four blades per side |
 
-Weak points: the nose is very dark, the blades zigzag, the round engines look square.
+Weak points: the nose is very dark, the round engines look square.
 
 ## block_troop_carrier
 

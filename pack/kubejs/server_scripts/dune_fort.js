@@ -391,7 +391,7 @@ function frtSettle(s, st) {
   if (!pay.length) return
   frtSave(s, st)
   pay.forEach(x => {
-    routesPay(x[0], x[1])   // dune_plans.js
+    routesPay(x[0], x[1], 'fort')   // dune_plans.js
     x[0].tell(TR('frt.paid', String(x[1])).color('gold'))
   })
 }

@@ -33,7 +33,7 @@ function trlSettle(s, st) {
   if (!pay.length) return
   trlSave(s)
   pay.forEach(x => {
-    routesPay(x[0], x[1])   // dune_plans.js
+    routesPay(x[0], x[1], 'trail')   // dune_plans.js
     trlTell(x[0], 'gold', 'paid', String(x[1]))
   })
 }
