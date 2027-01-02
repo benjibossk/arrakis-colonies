@@ -120,6 +120,8 @@ function vcoFind(s, p) {
     if (start.isEmpty()) continue
     let at = start.get(0).getChunkPos(), k = kind + ':' + Number(at.x) + ',' + Number(at.z)
     if (vcoLoad(s)[k] || vcoNow == k || vcoQueue.some(q => q.k == k)) continue
+    // in a world begun before the capital, the castle is one piece and no town: nothing to found there
+    if (Number(start.get(0).getPieces().size()) <= (VCO_KINDS[kind].start || 0)) { vcoEmpty[id] = true; continue }
     let box = start.get(0).getBoundingBox(), mid = start.get(0).getPieces().get(VCO_KINDS[kind].start || 0).getBoundingBox()
     vcoQueue.push({ k: k, level: level, box: [box.minX(), box.minZ(), box.maxX(), box.maxZ()].map(Number),
       x: (Number(mid.minX()) + Number(mid.maxX())) >> 1, y: Number(mid.minY()), z: (Number(mid.minZ()) + Number(mid.maxZ())) >> 1 })
