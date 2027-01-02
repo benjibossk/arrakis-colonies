@@ -3,7 +3,7 @@
 // Two uses of the same engine: the title of a House (dune_ladder.js, ladBattle) and the war for a capital.
 // The field is always OUTSIDE the town: no block is placed, no merchant and no quest of a capital is touched.
 // Opened by the counsellor and by the ladder; every command below stands behind a button. Texts: dune.gb.
-const GbList = Java.loadClass('net.minecraft.nbt.ListTag')
+const GbTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const GbStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 const GB_KEY = 'dune_greatbattle', GB_SPOILS = 'dune_gb_spoils'
 const GB_SESSION = 'gbs' + Math.floor(Math.random() * 1e9)
@@ -175,33 +175,52 @@ function gbPay(s, from, to, n) {
 }
 
 // ---------- the gear of the beaten ----------
-// What they wear and carry goes, in the same tick, from their bag to a list kept for the winner. Never both, never neither
-function gbStrip(s, p, to) {
-  try { p.closeMenu() } catch (err) { console.warn('[dune] great battle, a window stayed open: ' + err) }
-  const inv = p.getInventory(), list = inv.save(new GbList()), n = list.size()
-  if (!n) return 0
-  const d = s.persistentData, all = d.getCompound(GB_SPOILS), had = all.getList(to, 10)
-  for (let i = 0; i < n; i++) had.add(list.getCompound(i))
-  all.put(to, had)
-  d.put(GB_SPOILS, all)
-  inv.clearContent()
-  p.inventoryMenu.broadcastChanges()
-  return n
+// What they wear and carry goes, in the same tick, from their bag to a list kept for the winner. Never both, never neither:
+// the list is written first and the bag emptied last, so a fault on the way leaves the bag as it was.
+// Each object is a compound { o: the object }: a list tag handed from a script to the game throws (seen on the server).
+function gbSpoilTags(s, id) {
+  const all = s.persistentData.getCompound(GB_SPOILS).getCompound(id), out = []
+  all.getAllKeys().forEach(k => { out.push(all.getCompound(String(k))) })
+  return out
 }
-const gbSpoils = (s, id) => s.persistentData.getCompound(GB_SPOILS).getList(id, 10).size()
-function gbCollect(s, p) {
-  const d = s.persistentData, all = d.getCompound(GB_SPOILS), id = String(p.uuid), list = all.getList(id, 10), left = new GbList(), inv = p.getInventory()
-  const n = list.size()
-  for (let i = 0; i < n; i++) {
-    let tag = list.getCompound(i), item = GbStack.parseOptional(s.registryAccess(), tag)
-    if (item.isEmpty()) { left.add(tag); continue }          // an item nobody reads any more is kept, never thrown away
-    if (inv.getFreeSlot() >= 0) inv.add(item)
-    if (!item.isEmpty()) left.add(item.save(s.registryAccess()))
-  }
-  if (left.size()) all.put(id, left)
+function gbSpoilKeep(s, id, tags) {
+  const d = s.persistentData, all = d.getCompound(GB_SPOILS), box = new GbTag()
+  tags.forEach((tag, i) => { box.put('i' + i, tag) })
+  if (tags.length) all.put(id, box)
   else all.remove(id)
   d.put(GB_SPOILS, all)
-  p.tell(TR(left.size() ? 'gb.spoils.left' : 'gb.spoils.all', String(left.size())).color('yellow'))
+}
+function gbStrip(s, p, to) {
+  try { p.closeMenu() } catch (err) { console.warn('[dune] great battle, a window stayed open: ' + err) }
+  const inv = p.getInventory(), size = inv.getContainerSize(), tags = gbSpoilTags(s, to), had = tags.length
+  for (let i = 0; i < size; i++) {
+    let item = inv.getItem(i)
+    if (item.isEmpty()) continue
+    let box = new GbTag()
+    box.put('o', item.save(s.registryAccess()))
+    tags.push(box)
+  }
+  if (tags.length == had) return 0
+  gbSpoilKeep(s, to, tags)
+  if (gbSpoils(s, to) != tags.length) throw new Error('the gear was not written down')
+  inv.clearContent()
+  p.inventoryMenu.broadcastChanges()
+  return tags.length - had
+}
+const gbSpoils = (s, id) => gbSpoilTags(s, id).length
+function gbCollect(s, p) {
+  const id = String(p.uuid), left = [], inv = p.getInventory()
+  gbSpoilTags(s, id).forEach(box => {
+    const item = GbStack.parseOptional(s.registryAccess(), box.getCompound('o'))
+    if (item.isEmpty()) { left.push(box); return }          // an item nobody reads any more is kept, never thrown away
+    if (inv.getFreeSlot() >= 0) inv.add(item)
+    if (item.isEmpty()) return
+    const rest = new GbTag()
+    rest.put('o', item.save(s.registryAccess()))
+    left.push(rest)
+  })
+  gbSpoilKeep(s, id, left)
+  p.tell(TR(left.length ? 'gb.spoils.left' : 'gb.spoils.all', String(left.length)).color('yellow'))
 }
 
 // ---------- the way in ----------
@@ -264,8 +283,8 @@ function gbEnd(s, id, side, why) {
   if (won) {
     let p = lost && b[lost].id ? frontOnline(s, b[lost].id) : null
     if (out.gear && p && b[won].id) {
-      gbStrip(s, p, b[won].id)
-      gbTell(s, b[won].id, TR('gb.spoils', p.username).color('gold'))
+      // a fault here must never stop the rest: the title and the money still move, the bag stays full
+      if (ladTry('spoils', 0, () => gbStrip(s, p, b[won].id))) gbTell(s, b[won].id, TR('gb.spoils', p.username).color('gold'))
     }
     let paid = out.pay > 0 ? gbPay(s, b[lost].id, b[won].id, out.pay) : 0
     if (paid) Array.from([b.a.id, b.b.id]).forEach(x => gbTell(s, x, TR('gb.paid', gbName(b, lost), String(paid)).color('yellow')))
@@ -454,7 +473,7 @@ EntityEvents.death('minecraft:player', e => {
     s.runCommandSilent(`effect give ${name} minecraft:resistance 10 4 true`)
     s.runCommandSilent(`effect give ${name} minecraft:fire_resistance 10 0 true`)
   })
-  if (k) gbEnd(s, b.id, k, 'fallen')
+  if (k) ladTry('fallen', null, () => gbEnd(s, b.id, k, 'fallen'))   // whatever happens in there, they do not die
   else if (!b.help[id].out) {
     let st = gbLoad(s)
     b.help[id].out = 1

@@ -222,6 +222,67 @@ BREAK.forEach(([a, b]) => {
   try { const g = load(SRC.replace(a, () => b)); Object.keys(RULES).forEach(k => RULES[k](g)) } catch (err) { seen = true }
   assert.ok(seen, 'a broken rule is not seen: ' + a + ' -> ' + b)
 })
+// ---------- the gear of the beaten: the real functions, on a small copy of the tags and bags of the game ----------
+const GAME = read('dune_greatbattle.js')
+const GEAR = GAME.slice(GAME.indexOf('function gbSpoilTags'), GAME.indexOf('// ---------- the way in'))
+class Tag {
+  constructor() { this.m = {} }
+  put(k, v) { if (!(v instanceof Tag)) throw new Error('not a tag'); if (Tag.fail) throw new Error('the save failed'); this.m[k] = v }
+  getCompound(k) { return this.m[k] || new Tag() }
+  remove(k) { delete this.m[k] }
+  getAllKeys() { return Object.keys(this.m) }
+}
+const thing = (id, n) => ({ id: id, n: n, isEmpty() { return !(this.n > 0) }, save() { const g = new Tag(); g.id = this.id; g.n = this.n; return g } })
+function bag(size, list) {
+  const slots = Array.from({ length: size }, (_, i) => list[i] || thing('', 0))
+  return {
+    slots: slots, getContainerSize: () => size, getItem: i => slots[i], clearContent: () => slots.forEach((x, i) => { slots[i] = thing('', 0) }),
+    getFreeSlot: () => slots.findIndex(x => x.isEmpty()), add(x) { slots[this.getFreeSlot()] = thing(x.id, x.n); x.n = 0 }, all: () => slots.filter(x => !x.isEmpty()).map(x => x.id + x.n).sort().join()
+  }
+}
+function gearTest(src) {
+  Tag.fail = false
+  const words = [], g = vm.runInNewContext(`${src};({ gbStrip, gbCollect, gbSpoils })`, { GbTag: Tag, GB_SPOILS: 'sp', GbStack: { parseOptional: (r, tag) => thing(tag.id, tag.id == 'gone' ? 0 : tag.n) }, TR: k => ({ color: () => k }), console: console, String: String, Error: Error })
+  const s = { persistentData: new Tag(), registryAccess: () => null }, who = (id, b) => ({ uuid: id, closeMenu() {}, getInventory: () => b, inventoryMenu: { broadcastChanges() {} }, tell: x => words.push(x) })
+  const lost = bag(41, [thing('sword', 1), thing('bread', 8), thing('gone', 2)]), won = bag(2, [thing('dirt', 1)]), loser = who('l', lost), winner = who('w', won)
+  // the save fails: the bag stays as it was
+  Tag.fail = true
+  assert.throws(() => g.gbStrip(s, loser, 'w'))
+  Tag.fail = false
+  assert.equal(lost.all(), 'bread8,gone2,sword1')
+  assert.equal(g.gbStrip(s, loser, 'w'), 3)
+  assert.equal(lost.all(), '')
+  assert.equal(g.gbSpoils(s, 'w'), 3)
+  assert.equal(g.gbStrip(s, loser, 'w'), 0)
+  // one free place: one object, the others wait; a second battle adds to the list
+  g.gbCollect(s, winner)
+  assert.equal(won.all(), 'dirt1,sword1')
+  assert.equal(g.gbSpoils(s, 'w'), 2)
+  assert.equal(g.gbStrip(s, who('m', bag(41, [thing('axe', 1)])), 'w'), 1)
+  won.clearContent()
+  g.gbCollect(s, winner)
+  assert.equal(won.all(), 'axe1,bread8')
+  won.clearContent()
+  g.gbCollect(s, winner)
+  assert.equal(won.all(), '')               // nothing twice, and what nobody can read is kept
+  assert.equal(g.gbSpoils(s, 'w'), 1)
+  // everything taken: the list is closed
+  g.gbStrip(s, who('n', bag(41, [thing('bow', 1)])), 'z')
+  const last = who('z', bag(5, []))
+  g.gbCollect(s, last)
+  g.gbCollect(s, last)
+  assert.equal(last.getInventory().all(), 'bow1')
+  assert.equal(g.gbSpoils(s, 'z'), 0)
+}
+gearTest(GEAR)
+;[["  gbSpoilKeep(s, to, tags)\n", "  inv.clearContent()\n  gbSpoilKeep(s, to, tags)\n"], ['  inv.clearContent()\n', ''], ['if (item.isEmpty()) { left.push(box); return }', 'if (item.isEmpty()) return'],
+  ['  left.push(rest)\n', ''].map(x => x.replace('  left', '    left')), ['else all.remove(id)', ''], ['tags = gbSpoilTags(s, to)', 'tags = []'], ['gbSpoilKeep(s, id, left)', '']].forEach(([a, b]) => {
+  assert.ok(GEAR.includes(a), 'the code to break is gone: ' + a)
+  assert.throws(() => gearTest(GEAR.replace(a, () => b)), undefined, 'a fault with the gear is not seen: ' + a)
+})
+// a list tag handed from a script to the game throws on the server; the end of a battle survives a fault with the gear
+assert.ok(!/nbt\.ListTag/.test(GAME), 'a list tag again')
+assert.ok(GAME.includes("ladTry('spoils', 0, () => gbStrip(") && GAME.includes("ladTry('fallen', null, () => gbEnd("), 'a fault with the gear would stop the end of the battle')
 // every text of the two scripts exists in the 11 languages and fits a card
 const fsT = require('fs'), dirT = require('path').join(__dirname, '../server/kubejs')
 const used = new Set()
