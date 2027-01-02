@@ -1,4 +1,4 @@
-// The Voice (Bene Gesserit): Pufferfish skill "The Voice" -> dune_voix tag.
+// The Voice (Bene Gesserit): taught by a Reverend Mother, one order at a time (dune_voix_school.js) -> dune_voix tag.
 // The player looks at a target (player or creature, 12 blocks) and speaks the order in chat.
 // Triggered by chat, or by voice (Simple Voice Chat + dune_voix server mod / Vosk -> /dune_voix_ordre).
 const VOIX_PORTEE = 12, VOIX_RECHARGE = 1200 // ticks
@@ -62,9 +62,13 @@ function lancerVoix(p, ordre) {
   }
   const t = cibleVisee(p)
   if (!t) return 0
+  if (!voixKnows(p, ordre.id)) {
+    p.tell(TR('voice.unknown', TR('voice.' + ordre.id)).color('gray'))
+    return 0
+  }
   data.putLong('voix_t', now)
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.warden.sonic_charge', 'players', 0.6, 1.6)
-  if (t.player && t.tags.contains('dune_voix')) {
+  if (t.player && voixKnows(t, ordre.id)) {   // who knows an order does not obey it
     t.tell(TR('voice.resisted_target', p.username).color('gold'))
     p.tell(TR('voice.resists', t.username).color('red'))
     return 0

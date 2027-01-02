@@ -578,47 +578,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "464164d6912ea1ad1499c41605a320f3a4d07d4c3a997d303e2e056b26bbc33b"
+hash = "f80582f0681599672afa51b0d1f83a5cf32151cf22890c6c762ebd6c2fc59d4a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "a8a8dbbedb91212cb06a03266baf70e566d6aba2039c55d00562193ec76765b9"
+hash = "8ae8301214198128e1aea3d712d3c559fda7f428f28b39a9692a5e3657a47d7d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "fcf6278baf6b8ef3bea92e8c99f3c98386e52e1a347983a4bc5255ea06e026c8"
+hash = "81ba3f9a5525e0fe9438300a6ecf12d33d8272a07b97f006dd055c2a71279d77"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "67ee9015eda372b96657daeb65e36ea1f0c5f24f842f81ff726ac4892b91bc97"
+hash = "07ae54afbebd841156a26d1d929cdb53217d4a55c8bc53dbe9a6042398dc0bf8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "9a3ae8909abb6a911d69fccfac8f596af62d41d34edbdce81d248202b5107953"
+hash = "86a5a165cb5c346745d8f95f8b046eabeba1b920cfd550cb9504c58a1565ea13"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "58b650e8fb6e4bb24a187d5b904f52eaf10ab443fbca99c57f9198d3a24b7ec8"
+hash = "4f47cc8a9829eba1a4c3256d71b3de7701418533039a2a3cfe2f841da6471d10"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "17e73214cbf36fec381174789308eabae1d08b7d73acb28af150b72cfcfc11e8"
+hash = "d47db691d3528a1a9eff9e7adfcb608233b894378377bb212c2b0c580e289add"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "83da0907ae13ccf498b54de1a5f033f73a9fd6274991a859530c6648439c739c"
+hash = "c977bfc278d4fd37e4a0453ffb3b1e8e485d5fb85dad57427d47715b470af79d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "776bd0fd92668dc196e40e0e1a14fcf334e6dd13fd0a6596a90f9cc835adb7c6"
+hash = "1b3a87d6fad7772a90ed646c21b504d9281ddcfe8dcf8586f7a3488d563d0ae4"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "82835bcbf8ca57ccf478072fd9c0a6a1705230f361636f39741975f741a2fb81"
+hash = "4a3523e9862e9ad4e09b1e0de7d8a065dd3612628e3e30f85d242d434bff9e66"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "f27ae0b9468b865128b87c01cab988de0c1cfd47da0729287f7b81003e1ac5da"
+hash = "0beab7835c828728cd16411f14d738f63c18169604f977d01eca9476e80f6fd9"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/chz_box.json"
@@ -1606,7 +1606,7 @@ hash = "8373d789e8e347ab73d9024969ad46cf52285f8e8df5a6f92da0b0e3447767cb"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/maisons.json"
-hash = "ce562425f65bfae1310622609fc31e7965eab6af1815fdb45cc507891ff36250"
+hash = "73614e111bd88db7d7f4025a038bc8b935c82c1761d1cc101611e423a555b268"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/manette.json"
@@ -1694,7 +1694,7 @@ hash = "1b9a0eb877dac7a983a401adb13a4d08af0d0a1192133519f2f013667a388894"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/maisons.json"
-hash = "9cbde21db161dea9a3f07bf8d307e353cf9ef2d7395cbb298e6403a82cf77df2"
+hash = "ba45adf588ceda304d3709b4837f2f159889bd94ef84f37f99209f4d9e5d5c74"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/manette.json"
@@ -1782,7 +1782,7 @@ hash = "2c7c25aed1cf0381ac3cd325988eeec1e89395b059109e2717ba630f19afe996"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/maisons.json"
-hash = "4083fc3ac732bbe55c5ff92b175235576c5abe9ddd103359e20742b6e15d2af3"
+hash = "63f23f8ad4f5c9f36b88e36b9c07bf867d32ca19be2c0ff4c1e9cd6acdbcbe0b"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/manette.json"
@@ -1870,7 +1870,7 @@ hash = "e5e18d7640c4f3dccdda8ea68c35e1c538370216234aadeba66d67472ef00587"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/maisons.json"
-hash = "9b3bfca1433a7706285995aa1faa6d187c2ee62051af880441ae1839641eb270"
+hash = "8d320fdb73b981fc1fb5310c521b02b0bfeea4599a9ee3fcf67e4f03b3cdf08d"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/manette.json"
@@ -1958,7 +1958,7 @@ hash = "834b4aa6fdc2314f7afe2a2d531bfed0f9a43868d7f81f0e8b86a44daa2bff6c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/maisons.json"
-hash = "e3b3cf3eb34a1abb6ec1b1b42d1df3d4a0ae8bb14a8877fb661eccf43dabacd0"
+hash = "7b7de6e5e81ada384dd8caee2a2fb8823985d5f497c870c5556f3f9c58e8247a"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/manette.json"
@@ -2046,7 +2046,7 @@ hash = "d50c5336b8ab8f3a2379fc4d9b5a328a3c016ca34d169028adea1807713faf68"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/maisons.json"
-hash = "d1b7dfddbec3c2e46d92c7ab55968f2d1750ae76b9db134ef3b6dbc36729eebc"
+hash = "30750d4fed981bb3cc0f4c6bf12392435a4cc0528460966e0c8e010b06ebf6d9"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/manette.json"
@@ -2134,7 +2134,7 @@ hash = "44e91ee34479072249ccb688fa5dc13e97196f380608b746a0f86290b477c02f"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/maisons.json"
-hash = "e3cc77ad96aad821a233ca13be89f1b74e94595b8e7889d8947a22c5518adcb5"
+hash = "9b71542db82a5ae0c7f4864b17e3e64257bb5cb4349ac06e0cfd2167193ae4b7"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/manette.json"
@@ -2222,7 +2222,7 @@ hash = "2b08e0b9c6991f32012432c6c06f30dd48c0cff50a8026821a5779bd619254e2"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/maisons.json"
-hash = "2a69e0cffad0d480ffc71a8b6ca46fef7abf82f4d332cfb90e6112a71e3fbdea"
+hash = "67354f1b19586ae851f4118da655c2f421aa478e2f34da8474895d4ed1aa15db"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/manette.json"
@@ -2310,7 +2310,7 @@ hash = "047525a2d1b64c2336283e4bec7f0bdfdff19e06bc37dd7eac6c0bf061f8005a"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/maisons.json"
-hash = "5c97984e12870be33d9eba36ced87a10fea7f819b7bcfd99ecd592335da9d077"
+hash = "9bcb5bc6561589420e2c78df438d35e7e0b7f9c78df27e85b9c06ff113de2bd7"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/manette.json"
@@ -2398,7 +2398,7 @@ hash = "4279c1f5860182e9aeb2d985ed191eda0a88bd463c1c0c0a7b994ef4840828a9"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/maisons.json"
-hash = "02589be7bed5e9f9e6cd1b5fccf268a5a338a96174cd1aaed1ea387ff4512ec6"
+hash = "3ac149d4deb1f12304e52d6df0114fe71e2ba6d3df57164ebb662985ed41d550"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/manette.json"
@@ -2486,7 +2486,7 @@ hash = "7cd5969adcca8b5353b5a1f1ae8ea7da441c81a13cc04fc960823ad5d41fc368"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/maisons.json"
-hash = "794084fe0dca4caae29a79785c37c11399a61e6bc7d1a5cb11264ffb02c8eeb2"
+hash = "083098289d1b412ebdab68463f5f3cd15e35650f114d354eb1ee1834ccef6c3a"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/manette.json"
@@ -19438,11 +19438,11 @@ hash = "6e2002feca5614287203f05d7c713b911ca2f17c728704bb08046cff8e2c6722"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/common/connections.json"
-hash = "779617585689c6cb57c91ee5076a4db21c5f2fb9f6d6c8c102ae42cf9be6a6c6"
+hash = "81cedaabafd776eb946d6d8f338bfc69825659d95de8860998f6b8b6481d902b"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/common/definitions.json"
-hash = "be8d568f0350d0330bd3580763ed39229fc45882d834f1d6966784dc281f3acc"
+hash = "9e045463eee800348a98b0b2e16f5855d0f3c7ac388da029f6367b3e9cc7735c"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/common/experience.json"
@@ -19450,7 +19450,7 @@ hash = "f14234e26eef4215003ffd2b67553c6bff9d46bb46b0be095d21328e82364869"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/common/skills.json"
-hash = "fe7b87292029e0435cc02631496b04d751e3ac576eec09448965f5fd22c9d3f4"
+hash = "887c53ccefcdb89c24bdcb71c52e60a330b30bed7dc62aa0656374dbf126d898"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_atreides/category.json"
@@ -26190,7 +26190,7 @@ hash = "ee692c107f6a33c98cd046ddc98379231d73b17dd73096e0d837d037f65895ae"
 
 [[files]]
 file = "kubejs/server_scripts/dune_common_skills.js"
-hash = "c892386ea8544962766d8aefdb2fb3a0c5337586436f708da59e027a2e5f0768"
+hash = "92d037e9ae42ea53fa4af510798e523fb01713bc1085e89871af88f3f6a3ff61"
 
 [[files]]
 file = "kubejs/server_scripts/dune_company.js"
@@ -26638,11 +26638,11 @@ hash = "eb70383cbcf58e0a4cf9f495bdfdcaa9369496b3ac7523b1c5ad893c74fd0861"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ladder.js"
-hash = "1f7600aa4c967fbc95a4b3997b9338d45e2c160cdb58a65613f6f34092a2de91"
+hash = "87710ef25730d9caf0a86a98979a9f703fc4e794922dcfc3f0e0192d0dd0af5f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ladder_engine.js"
-hash = "5202d5e4a4ffc6a8df891ec12a933e9c4143241733e85371def6d682573814e5"
+hash = "b64b4e7282a4696f96be56d907443c6a14cac5ded41020d761ce2d9599708617"
 
 [[files]]
 file = "kubejs/server_scripts/dune_landing.js"
@@ -26802,7 +26802,7 @@ hash = "35ee0405fcc9522e97f00e553750d3173a77d119d47701d026192483c2cbf544"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lots_engine.js"
-hash = "d197b4dd9a964ce93278dbfee5eacf4e487258ac29c8350b71e16dfc2bad155a"
+hash = "2bdc033fdb42883e5faa47fab1cc69be8b93e084c9858b47cf83af4982340800"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lure.js"
@@ -27154,7 +27154,7 @@ hash = "b8367a9c5e844e7b93e6108da6f748dfba2c417057d4f8eb714b00569d57c13b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_schools.js"
-hash = "5df31ad1b98eb745f14927d383288708bbc32be5adc3ab2bd1d9434b92aeecd1"
+hash = "59fb55cce85368d2a9273db2385aa8e281f14bf50bdaee0d07c9837902e73ee0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sea.js"
@@ -27626,7 +27626,11 @@ hash = "d84b887d1cfacddf9455ec8043e80fc2d526e9f23ac9f2430fa152b6cffb8e8e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voix.js"
-hash = "7a3e6a2c03674688436477499be001c959c5ccd3215ee43ceaf63caa14e91cd6"
+hash = "0d4ec40f5fdf4a3c6652de4f7805bdb69549d50fc62ecb4eb703d449da329000"
+
+[[files]]
+file = "kubejs/server_scripts/dune_voix_school.js"
+hash = "39f82330e9f9d61ff840bb5390c734af742d1f3687f7caa481b0cf76241d5f51"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voyages.js"

@@ -35,6 +35,11 @@
   },
   {
    "type": "patchouli:text",
+   "title": "La Voix",
+   "text": "Elle ne s'achète pas. Une Révérende Mère l'enseigne, un ordre à la fois, à la Maison Bene Gesserit et aux élèves de son école : $(l)accroupi, clic droit$() sur elle, main vide.$(br2)Chacun des cinq ordres demande un niveau plus haut de l'arbre commun, une épreuve d'écoute, puis trois jours de jeu de repos."
+  },
+  {
+   "type": "patchouli:text",
    "title": "Fremen",
    "text": "Difficulté : 4 sur 5, très difficile$(br2)Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis.$(br2)$(l)Au départ$(): Literjon, distille complet, Marteleur"
   }

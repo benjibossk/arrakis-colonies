@@ -9,7 +9,8 @@ const LAD = {
   hall: 3,            // ...counted over the player and the allies of the same House (ladCount)
   more: 1,            // villages a region master may lead above the limit of dune_villages_engine.js. A player owns one colony
                       // at most (MineColonies): alone, it takes 1 + 3 + 1 to reach the five colonies
-  wait: 7,            // game days after which the silence of the head of the House names the heir who asked
+  away: 14,           // real days without the head of the House after which the title goes to the heir
+  closed: 1,          // real days: a server closed for longer than this was closed to everybody, and that time does not count
   envoy: 6,           // missions that are worth the victories of an officer: the way of those who do not fight
   friend: 30,         // standing at which another House is an ally of the throne
   walls: 3,           // sieges won that are worth the audience, for those the Emperor will not receive
@@ -28,7 +29,10 @@ const LAD = {
 LAD.need[7].colonies = LAD.colonies
 const LAD_OWN = 6     // the last step a player climbs alone: 7 is the title of the House, 8 is the recognised claim to the throne
 // posts of a House, one holder each, given by its head. The first free one goes to the loser of a challenge
-const LAD_POSTS = ['warmaster', 'mentat', 'swordmaster', 'assassin', 'governor', 'heir']
+const LAD_POSTS = ['warmaster', 'mentat', 'spicemaster', 'swordmaster', 'heir', 'counsellor']
+// posts of the older saves, no longer given: who holds one keeps it until they receive another
+const LAD_OLD = ['assassin', 'governor']
+const LAD_HELD = LAD_POSTS.concat(LAD_OLD)
 // borne at the end of the name (dune_titles_engine.js reads them as story flags)
 const LAD_FLAGS = { 3: 'lad_chief', 5: 'lad_region', 6: 'lad_heir', 7: 'lad_head' }
 
@@ -83,7 +87,7 @@ function ladOwed(st, n) {
   return ladNum(LAD.pay[n])
 }
 
-// ---------- the Houses: { House: { head: {id, name, day}, posts: {post: {id, name}}, fight: {from, to, day}, throne: {id, name, day} } } ----------
+// ---------- the Houses: { House: { head: {id, name, day, seen}, posts: {post: {id, name}}, fight: {from, to, day}, throne: {id, name, day}, past: {id: {by, post}} } } ----------
 function ladHouse(all, h) {
   const H = all[h] || (all[h] = {})
   if (!H.posts) H.posts = {}
@@ -99,15 +103,52 @@ function ladPurge(H, h, sworn) {
   return n > 0
 }
 const ladIsHead = (H, id) => !!H.head && H.head.id == id
-const ladPostOf = (H, id) => LAD_POSTS.filter(k => H.posts[k] && H.posts[k].id == id)[0] || ''
-function ladLeavePosts(H, id) { LAD_POSTS.forEach(k => { if (H.posts[k] && H.posts[k].id == id) delete H.posts[k] }) }
+const ladPostOf = (H, id) => LAD_HELD.filter(k => H.posts[k] && H.posts[k].id == id)[0] || ''
+function ladLeavePosts(H, id) { LAD_HELD.forEach(k => { if (H.posts[k] && H.posts[k].id == id) delete H.posts[k] }) }
 // the step shown: the title of the House and the claim to the throne are held, not climbed
 const ladStep = (st, H, id) => (!ladIsHead(H, id) ? st.lv : H.throne && H.throne.id == id ? 8 : 7)
 
-// Named heir by the head of the House, or by the House itself when it has no head, or when the head stays silent
-function ladNamed(st, H, id, day) {
+// ---------- the absence of the head, on the real clock: head.seen is the last time they were connected, in ms ----------
+const LAD_DAY = 86400000
+// beat: the last time this ran, 0 the first time. on(id): is this player connected? -> something to save
+// A head without `seen` (a save older than this rule) counts from now: nobody loses a title on the day of the update
+function ladClock(all, now, beat, on) {
+  const shut = beat > 0 && now - beat > LAD.closed * LAD_DAY ? now - beat : 0
+  let n = 0
+  Object.keys(all).forEach(h => {
+    const k = all[h].head
+    if (!k) return
+    const was = ladNum(k.seen), seen = !was || on(k.id) ? now : Math.min(now, was + shut)
+    if (seen == was || (shut == 0 && seen > was && was > 0 && seen - was < 600000)) return   // written every ten minutes at most
+    k.seen = seen
+    n++
+  })
+  return n > 0
+}
+// real days before the heir takes the title, 0 when the time has come
+const ladLeft = (H, now) => (!H.head || !H.head.seen ? LAD.away : Math.max(0, Math.ceil((H.head.seen + LAD.away * LAD_DAY - now) / LAD_DAY)))
+const ladSilent = (H, now) => !!H.head && ladLeft(H, now) == 0
+
+// Named heir by the head of the House, or by the House itself when it has no head, or when the head is gone
+function ladNamed(st, H, id, now) {
   if (H.posts.heir && H.posts.heir.id == id) return true
-  return st.ask > 0 && (!H.head || day + 1 - st.ask >= LAD.wait)
+  return st.ask > 0 && (!H.head || ladSilent(H, now))
+}
+// The head is gone: the heir takes the title, and without an heir the first connected player who asked to be one.
+// The old head takes the first free post and hears of it when they come back (H.past). -> { lost, post }, or null
+function ladSucceed(st, H, who, day, now) {
+  const heir = H.posts.heir
+  if (!ladSilent(H, now) || H.fight || ladIsHead(H, who.id) || (heir ? heir.id != who.id : !(st.ask > 0))) return null
+  const lost = { id: H.head.id, name: H.head.name }
+  delete H.head
+  delete H.throne
+  ladTake(H, who, day)
+  H.head.seen = now
+  const post = LAD_POSTS.filter(k => !H.posts[k])[0] || ''
+  if (post) ladGive(H, post, lost)
+  if (!H.past) H.past = {}
+  H.past[lost.id] = { by: who.name, post: post }
+  return { lost: lost, post: post }
 }
 // the first who meets the conditions takes the title; nobody else can, as long as it is held
 function ladTake(H, who, day) {

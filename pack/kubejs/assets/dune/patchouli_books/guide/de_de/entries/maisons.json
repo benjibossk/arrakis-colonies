@@ -35,6 +35,11 @@
   },
   {
    "type": "patchouli:text",
+   "title": "Die Stimme",
+   "text": "Man kauft sie nicht. Eine Ehrwürdige Mutter lehrt sie Befehl für Befehl, das Haus Bene Gesserit und die Schüler ihrer Schule: $(l)schleichen und Rechtsklick$() mit leerer Hand.$(br2)Jeder der fünf Befehle verlangt eine höhere Stufe im gemeinsamen Baum, eine Hörprüfung und danach drei Spieltage Ruhe."
+  },
+  {
+   "type": "patchouli:text",
    "title": "Fremen",
    "text": "Schwierigkeit: 4 von 5, sehr schwer$(br2)Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird.$(br2)$(l)Zum Start$(): Literjon, kompletter Destillanzug, Thumper"
   }
