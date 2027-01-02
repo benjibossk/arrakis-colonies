@@ -294,7 +294,7 @@ function gbUnseat(s, st, who) {
 // ---------- the clock ----------
 function gbMinute(s) {
   const st = gbLoad(s), day = gbToday(s), ends = []
-  let put = gbPurge(st, ladSworn(s)) > 0
+  let put = gbPurge(st, ladSworn(s)) + gbClock(st, day) > 0
   st.list.forEach(b => {
     const r = gbDay(b, day)
     if (r == 'expired') return ends.push([b.id, '', 'void'])
@@ -627,6 +627,7 @@ ServerEvents.commandRegistry(e => {
     // one game day passes for every battle and every rest, without moving the sun of the other systems
     .then(C.literal('day').executes(c => {
       const s = c.source.server, st = gbLoad(s)
+      if (st.list.some(b => b.seen == 0)) return say(c, 'great battle: the world is on its first day, use /time add 1d')   // under 0 means unread
       st.list.forEach(b => { b.day--; if (b.seen >= 0) b.seen-- })
       Object.keys(st.rest).forEach(k => { st.rest[k]-- })
       gbSave(s, st)

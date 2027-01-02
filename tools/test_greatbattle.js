@@ -21,6 +21,15 @@ const RULES = {
     assert.equal(g.gbDay(b, 13), 'call'); assert.ok(g.gbReady(b, 'a'))
     assert.equal(g.gbDay(b, 19), ''); assert.equal(g.gbDay(b, 20), 'expired')
   },
+  'a clock set back never blocks a battle or a rest'(g) {
+    const st = g.gbRead(''), b = g.gbDeclare(st, { kind: 'title', key: 'title:atreides', h: 'atreides', a: A, b: B }, 100)
+    g.gbSeen(b, 'ub', 100); st.rest.x = 107; st.short.atreides = 100
+    assert.equal(g.gbClock(st, 100), 0)
+    assert.equal(g.gbClock(st, 3), 4)
+    assert.equal(b.day, 3); assert.equal(g.gbDay(b, 4), 'call'); assert.equal(st.rest.x, 10); assert.equal(st.short.atreides, 3)
+    const c = g.gbDeclare(st, { kind: 'title', key: 'title:corrino', h: 'corrino', a: { id: 'uc' }, b: { id: 'ud' } }, 3)
+    g.gbClock(st, 3); assert.equal(c.seen, -1)
+  },
   'both leaders accept and both are there'(g) {
     const b = called(g)
     g.gbReady(b, 'a')
@@ -188,6 +197,7 @@ Object.keys(RULES).forEach(k => RULES[k](good))
 // every rule broken on purpose: [what is replaced, by what]
 const BREAK = [
   ['notice: 1,', 'notice: 0,'], ['rest: 7,', 'rest: 6,'], ['expire: 7,', 'expire: 70,'], ['absent: 1200,', 'absent: 1000,'], ['flee: 60,', 'flee: 50,'],
+  ['if (b.day > day)', 'if (false)'], ['if (b.seen > day)', 'if (false)'], ['if (st.rest[k] > day + GB.rest)', 'if (false)'], ['if (st.short[h] > day)', 'if (false)'],
   ['banner: 20,', 'banner: 30,'], ['share: 4,', 'share: 2,'], ['shown: 24,', 'shown: 99,'], ['if (b.seen >= 0 || b.b.id != id)', 'if (b.seen >= 0)'],
   ['if (b.state != \'call\') return false', ''], ['on.a && (on.b || !b.b.id) ? \'start\'', 'on.a ? \'start\''], ['a != c && on.a && on.b &&', 'a != c &&'],
   ['if (b.paused) return null', ''], ['r.foe > r.own', 'r.foe >= r.own'], ['side.out = f.away[k] ? side.out + 1 : 0', 'side.out += f.away[k] ? 1 : 0'],

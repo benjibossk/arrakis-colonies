@@ -70,6 +70,17 @@ function gbSeen(b, id, day) {
   b.seen = day
   return true
 }
+// a clock set back frees everybody: no date of a battle or of a rest stays ahead of its time. -> how many were put right
+function gbClock(st, day) {
+  let n = 0
+  st.list.forEach(b => {
+    if (b.day > day) { b.day = day; n++ }
+    if (b.seen > day) { b.seen = day; n++ }
+  })
+  Object.keys(st.rest).forEach(k => { if (st.rest[k] > day + GB.rest) { st.rest[k] = day + GB.rest; n++ } })
+  Object.keys(st.short).forEach(h => { if (st.short[h] > day) { st.short[h] = day; n++ } })
+  return n
+}
 // once a look: notice -> call -> expired. -> what changed
 function gbDay(b, day) {
   if (b.seen < 0) return day - b.day >= GB.notice + GB.expire ? 'expired' : ''
