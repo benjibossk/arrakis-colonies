@@ -54,6 +54,7 @@ function liverySell(p) {
   data.putInt('livery_sold', data.getInt('livery_sold') + 1)
   dvTake(p, 'dune:imperial_disc', 1)
   p.give(Item.of('dune:solari', LIVERY.pay))
+  ledNote(p, 'livery', LIVERY.pay)
   liverySays(p, TR('livery.sold', String(LIVERY.pay)))
   // the Landsraad thanks whoever exposes the Emperor; his own people are only paid to forget
   const f = getFaction(p)

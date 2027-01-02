@@ -247,7 +247,7 @@ function sgwAccuse(s, p, n) {
   let right = n == sgwTraitor(st) && !st.caught
   if (right) st.caught = true
   sgePut(s)
-  if (right && !st.fought) fieldGive(s, st.owner, 'dune:solari', SGE_HIRE)
+  if (right && !st.fought) fieldGive(s, st.owner, 'dune:solari', SGE_HIRE, 'back.siege_wiles')
   p.tell(TR(right ? 'sgf.accuse.right' : 'sgf.accuse.wrong', n).color(right ? 'green' : 'red'))
   return true
 }

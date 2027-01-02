@@ -325,6 +325,7 @@ function digBrush(s, p, data, sq, probe) {
   if (r.grave) {
     addRep(p, -5, 'dig_grave', 'fremen')
     p.give(Item.of('dune:solari', 40))
+    ledNote(p, 'dig', 40)
     p.tell(TR('dig.grave').color('red'))
   }
   if (digOver(run)) digFinish(s, data)
@@ -363,7 +364,7 @@ function digRoom(s, p, id) {
   run.room = id
   run.phase = 'restore'
   digSave(s)
-  if (id == 'stores') digGoods(DIGS[run.site], run).forEach(g => p.give(Item.of(g[0], g[1])))
+  if (id == 'stores') digGoods(DIGS[run.site], run).forEach(g => { p.give(Item.of(g[0], g[1])); ledItem(p, g[0], g[1], 'dig') })
   else digPay(s, run.who, { rep: { fremen: 3 }, solari: 0 }, 'dig_writings')
   digTell(s, run, TR('dig.room.done.' + id, String(p.username)).color('yellow'))
   digTell(s, run, TR('dig.clean.how').color('gray'))
@@ -421,7 +422,7 @@ function digPick(s, p, n) {
       p.tell(TR('dig.bench.missing').color('red'))
       digGoodsTell(p, run)
     } else {
-      goods.forEach(g => dvTake(p, g[0], g[1]))
+      goods.forEach(g => dvTake(p, g[0], g[1], 'dig'))
       let layer = run.pieces.find(q => q.obj == r.obj).layer
       digJoin(run, r.obj, layer)
       digAdvance(s, run, 'choose')
@@ -467,7 +468,7 @@ function digCollect(s, p) {
   digSave(s)
   list.forEach(o => {
     Object.keys(o.rep).forEach(f => addRep(p, o.rep[f], o.why, f))
-    if (o.solari) routesPay(p, o.solari)
+    if (o.solari) routesPay(p, o.solari, 'dig')
   })
 }
 function digChoose(s, p, choice) {

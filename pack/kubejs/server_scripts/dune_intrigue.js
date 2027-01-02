@@ -129,7 +129,7 @@ function itgSupply(s, p) {
   const st = itgNow(s, p, false), q = st ? itgMine(s, st, p, 'supply') : null
   if (!q) return
   if (ITG.supply.some(g => dvCount(p, g[0]) < g[1])) return itgNo(p, 'goods', ITG.supply[0][1], ITG.supply[1][1])
-  ITG.supply.forEach(g => dvTake(p, g[0], g[1]))
+  ITG.supply.forEach(g => dvTake(p, g[0], g[1], 'intrigue'))
   itgReward(s, st, p, q, true)
 }
 function itgSay(s, p, word) {
@@ -137,7 +137,7 @@ function itgSay(s, p, word) {
   if (!q || ITG_WORDS.indexOf(word) < 0) return
   if (word == 'gold') {
     if (dvCount(p, 'dune:solari') < ITG.gift) return itgNo(p, 'gold', ITG.gift)
-    dvTake(p, 'dune:solari', ITG.gift)
+    dvTake(p, 'dune:solari', ITG.gift, 'intrigue')
   }
   const right = ITG_ENVOYS[q.envoy] == word
   p.tell(TR(right ? 'itg.right' : 'itg.wrong').color(right ? 'green' : 'yellow'))
