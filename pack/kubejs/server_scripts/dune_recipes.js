@@ -74,7 +74,13 @@ ServerEvents.recipes(e => {
       { M: 'dune:harvester_engine', P: 'dune:plasteel_sheet', B: 'minecraft:iron_block', I: 'dune:schematic_harvester' }).keepIngredient('dune:schematic_harvester').id('dune:ship_kit_' + ship + '_old')
     oldKit('harvester', ['PPP', 'BMB', 'BIB'])
     oldKit('crawler', ['PMP', 'BIB'])
-    shipKit('shuttle', 'dune:schematic_guild', ['PHP', 'EOE', 'PIP'])
+    // the early shuttle: its own plan (dune_shuttle.js), and no ornithopter. The Guild's plan, sold before it, still builds one
+    shipKit('shuttle', 'dune:schematic_shuttle', ['PHP', 'E E', 'PIP'])
+    let shuttleKit = 'dune_ships:ship_kit[dune_ships:ship="dune_ships:shuttle"]'
+    e.shaped(Item.of(shuttleKit), ['PHP', 'E E', 'PIP'], { P: shipParts.P, H: shipParts.H, E: shipParts.E, I: 'dune:schematic_guild' })
+      .keepIngredient('dune:schematic_guild').id('dune:ship_kit_shuttle_guild')
+    // a shuttle still in its kit gives its plan back: paper beside the kit, which stays
+    e.shapeless('dune:schematic_shuttle', [shuttleKit, 'minecraft:paper']).keepIngredient(shuttleKit).id('dune:schematic_shuttle_copy')
     shipParts.Q = 'dunemm:plasteel_block'
     shipKit('escape_pod', 'dune:schematic_guild', ['P P', 'PEP', 'HIP'])
     shipKit('manta', 'dune:schematic_manta', ['QHQ', 'OEO', 'BIB'])

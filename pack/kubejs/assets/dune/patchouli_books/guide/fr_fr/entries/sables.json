@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)Le réseau de Kynes$()$(br2)Kynes a laissé des stations sur Arrakis, toutes en panne. Votre conseiller donne le cap : 0 au nord, 90 à l'est.$(br2)Lisez le journal et les instruments, posez la pièce qui manque, puis essayez à la table de forgeron : $(l)2$() lingots de cuivre et $(l)1$() redstone à chaque fois.$(br2)Une station réparée paie $(l)24$() solaris et complète la carte commune. Après $(l)3$(), choisissez : terre plus verte ou plus d'épice."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)La navette$()$(br2)À $(l)25$() de réputation, le chef des contrebandiers, au spatioport d'Arrakis, vend son plan : $(l)700$() solaris seul, $(l)1033$() à deux, $(l)1367$() à trois, $(l)1700$() à quatre ou plus.$(br2)Payez en plusieurs fois. Le prix est fixé au premier versement, et vous pouvez reprendre vos pièces tant que le plan n'est pas payé.$(br2)Le kit se passe d'ornithoptère, et le moteur accepte l'huile de graines."
   }
  ]
 }

@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)La rete di Kynes$()$(br2)Kynes lasciò stazioni su Arrakis, tutte guaste. Il tuo consigliere dà la rotta: 0 è nord, 90 è est.$(br2)Leggi il diario e gli strumenti, metti il pezzo mancante e provalo al banco da fabbro: $(l)2$() lingotti di rame e $(l)1$() redstone ogni volta.$(br2)Una stazione riparata paga $(l)24$() solari e completa la mappa comune. Dopo $(l)3$() scegliete: terra più verde o più spezia."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)La navetta$()$(br2)Con reputazione $(l)25$(), il capo dei contrabbandieri, allo spazioporto di Arrakis, vende il suo schema: $(l)700$() solari da soli, $(l)1033$() in due, $(l)1367$() in tre, $(l)1700$() in quattro o più.$(br2)Si paga in più volte. Il prezzo è fissato dal primo versamento, e potete riprendere le monete finché non è saldato.$(br2)Il kit non chiede ornitotteri, e il motore accetta olio di semi."
   }
  ]
 }

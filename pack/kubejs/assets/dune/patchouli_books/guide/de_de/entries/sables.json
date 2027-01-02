@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)Das Netz von Kynes$()$(br2)Kynes hinterließ auf Arrakis Stationen, alle defekt. Dein Berater nennt den Kurs: 0 ist Norden, 90 Osten.$(br2)Lies Logbuch und Instrumente, setze das fehlende Teil und prüfe es am Schmiedetisch: je $(l)2$() Kupferbarren und $(l)1$() Redstone.$(br2)Eine reparierte Station zahlt $(l)24$() Solari und ergänzt die gemeinsame Karte. Nach $(l)3$() wählt ihr: grüneres Land oder mehr Spice."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)Die Fähre$()$(br2)Ab Ruf $(l)25$() verkauft der Schmugglerchef am Raumhafen von Arrakis ihren Bauplan: $(l)700$() Solari allein, $(l)1033$() zu zweit, $(l)1367$() zu dritt, $(l)1700$() ab vier Spielern.$(br2)Zahlen Sie in Raten. Der Preis steht ab der ersten Zahlung fest, und bis zuletzt können Sie Ihre Münzen zurücknehmen.$(br2)Der Bausatz braucht keinen Ornithopter, der Motor läuft mit Samenöl."
   }
  ]
 }
