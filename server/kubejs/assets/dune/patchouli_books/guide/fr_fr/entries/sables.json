@@ -31,12 +31,17 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)Le scarabée à suspenseurs$()$(br2)Une voiture fermée des Maisons nobles, portée par des suspenseurs. À $(l)35$() de réputation chez les contrebandiers, la caravane qu'ils vous envoient vend son schéma $(l)160$() solaris.$(br2)$(l)4$() places, $(l)18$() cases de coffre, plus rapide sur roche et route que sur sable. Elle brûle plus qu'une voiture de sol, s'arrête devant l'eau profonde, et le ver l'entend."
+   "text": "$(l)Le scarabée à suspenseurs$()$(br2)Une voiture fermée des Maisons nobles, portée par des suspenseurs. À $(l)35$() de réputation chez les contrebandiers, la caravane qu'ils vous envoient vend son schéma $(l)160$() solaris.$(br2)$(l)4$() places, $(l)18$() cases de coffre, plus rapide sur roche et route que sur sable. Elle brûle plus qu'un fourgon à suspenseurs, s'arrête devant l'eau profonde, et le ver l'entend."
   },
   {
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)Le réseau de Kynes$()$(br2)Kynes a laissé des stations sur Arrakis, toutes en panne. Votre conseiller donne le cap : 0 au nord, 90 à l'est.$(br2)Lisez le journal et les instruments, posez la pièce qui manque, puis essayez à la table de forgeron : $(l)2$() lingots de cuivre et $(l)1$() redstone à chaque fois.$(br2)Une station réparée paie $(l)24$() solaris et complète la carte commune. Après $(l)3$(), choisissez : terre plus verte ou plus d'épice."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "floaters",
+   "text": "$(l)Les engins à suspenseurs$()$(br2)La caravane des contrebandiers vend leurs schémas à ceux qu'elle estime.$(br)Fourgon: $(l)4$() places, $(l)9$() cases, réputation $(l)25$(), $(l)64$() solaris.$(br)Éclaireur: $(l)1$() place, sans coffre, réputation $(l)28$(), $(l)80$() solaris.$(br)Navette: $(l)8$() places, $(l)27$() cases, réputation $(l)40$(), $(l)128$() solaris.$(br2)Ils passent les gués, s'arrêtent devant l'eau profonde, et le ver les entend. La navette tourne au large : son nez et sa queue butent aux murs."
   }
  ]
 }
