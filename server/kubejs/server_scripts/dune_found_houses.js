@@ -550,3 +550,88 @@ FND_MISSIONS.corrino = {
   }
 }
 
+// ---------- the Bene Gesserit: the one who lies ----------
+// Three sisters say the truth. Two were together, one was alone elsewhere; the liar puts herself where the two were, and
+// they do not know of her. q[i]: [room, the one she was with or -1].
+function fnhWitness() {
+  const mix = n => { let l = [], out = []; for (let i = 0; i < n; i++) l.push(i); while (l.length) out.push(l.splice(Math.floor(Math.random() * l.length), 1)[0]); return out }
+  const who = mix(4), room = mix(4), q = []
+  q[who[0]] = [room[0], who[1]]
+  q[who[1]] = [room[0], who[0]]
+  q[who[2]] = [room[1], -1]
+  q[who[3]] = [room[0], Math.random() < 0.5 ? who[0] : -1]
+  return { q: q, liar: who[3], h: [0, 0, 0, 0] }
+}
+const fnhSister = i => TR('found.ben.sis_' + i)
+const fnhSaid = (x, i) => x.q[i][1] < 0 ? TR('found.ben.alone', fnhSister(i), TR('found.ben.room_' + x.q[i][0])) : TR('found.ben.with', fnhSister(i), TR('found.ben.room_' + x.q[i][0]), fnhSister(x.q[i][1]))
+FND_MISSIONS.bene_gesserit = {
+  start: (s, st, home) => Object.assign({ s: [0, 1, 2, 3].map(i => fnhDraw(s, st, home, 45, 80, i / 4, 0.18)), l: 0, e: 0, w: {} }, fnhWitness()),
+  card: (s, p, key, st) => {
+    const x = st.x, buttons = []
+    if (x.c) {
+      p.tell(TR('found.ben.card_meet').color('gold'))
+      fnhAt([p], TR('found.ben.meet_at'), x.c)
+      return []
+    }
+    p.tell(TR('found.ben.card_ask').color('gold'))
+    x.h.forEach((heard, i) => { if (heard) p.tell(fnhSaid(x, i).color('white')); else fnhAt([p], fnhSister(i), x.s[i]) })
+    if (x.h.every(h => !!h)) {
+      p.tell(TR('found.ben.card_name').color('gold'))
+      x.h.forEach((h, i) => { buttons.push('  '); buttons.push(dvButton('found.ben.btn_name', 'light_purple', '/dune_found name ' + i, TO('found.ben.sis_' + i))) })
+    }
+    return buttons
+  },
+  talk: (s, p, key, st, en, what) => {
+    const x = st.x, i = Number(what.substring(1)), team = fndTeam(s, key)
+    if (what[0] != 's' || x.c) return
+    p.tell(fnhSaid(x, i).color('white'))
+    if (x.h[i]) return
+    x.h[i] = 1
+    fndTell(team, TR('found.ben.heard', String(x.h.filter(h => !!h).length), '4').color('yellow'))
+    if (x.h.every(h => !!h)) fnhSay(team, st, 'all_heard', 'green')
+  },
+  act: (s, p, key, st, what) => {
+    const x = st.x, m = /^name([0-3])$/.exec(what), team = fndTeam(s, key)
+    if (!m || x.c || !x.h.every(h => !!h)) return
+    if (!fndAtOfficer(p)) { p.tell(TR('found.g.officer_far', fndWho(st.f)).color('red')); return }
+    if (Number(m[1]) != x.liar) {
+      Object.assign(x, fnhWitness())
+      fnhSay(team, st, 'wrong', 'red')
+      return
+    }
+    st.n = 1
+    x.c = fnhDraw(s, st, x.home, 190, 240)
+    fndTell(team, TR('found.ben.right', fnhSister(x.liar)).color('green'))
+    fnhAt(team, TR('found.ben.meet_at'), x.c)
+  },
+  second: (s, key, st, team, live) => {
+    const x = st.x
+    if (!x.c) {
+      x.s.forEach((at, i) => {
+        if (fnhSettle(s, st, at, team, fnhSister(i))) fnhFolk(s, key, st, team, live, at, 's' + i, [['found.ben.sis_' + i, 'benegesserit/citizen', 0, 0, i * 90]])
+      })
+      return
+    }
+    x.s.forEach((at, i) => { if (!fnhNear(team, st, at, 20).length) fnhDrop(live, fnhTag(key, st, 's' + i)) })
+    if (!fnhSettle(s, st, x.c, team, TR('found.ben.meet_at'))) return
+    const tag = fnhTag(key, st, 'm'), band = fnhTag(key, st, 'c')
+    if (!x.seen && x.l < FNH.listen) {
+      if (!fnhFolk(s, key, st, team, live, x.c, 'm', [['found.ben.envoy', 'harkonnen/noble', 0, 0, 180], ['found.ben.envoy', 'harkonnen/knight', 2, 2, 135], ['found.ben.envoy', 'harkonnen/knight', -2, 2, 225]])) return
+      let ears = fnhNear(team, st, x.c, FNH.ear)
+      let loud = ears.filter(p => !p.isCrouching() || fnhFar(p, x.c) < FNH.close)
+      x.e = loud.length ? x.e + 1 : 0
+      if (x.e >= 2) { x.seen = 1; fnhSay(team, st, 'seen', 'red') }
+      else if (loud.length) loud.forEach(p => fnhBar(s, p, 'found.ben.hush', 'red'))
+      else if (ears.length) {
+        x.l++
+        ears.forEach(p => fnhBar(s, p, 'found.ben.listen', 'light_purple', String(x.l), String(FNH.listen)))
+        if (x.l >= FNH.listen) fnhSay(team, st, 'learned', 'green')
+      }
+      return
+    }
+    // heard to the end, fewer of them are left to stop
+    fnhDrop(live, tag)
+    if (fnhFight(s, st, team, live, x.c, x.w, { tag: band, house: 'harkonnen', n: x.seen ? fndGuards(team.length) : 2 + team.length - 1 }) == 'won') fnhDone(s, st, team, 'silenced')
+  }
+}
+
