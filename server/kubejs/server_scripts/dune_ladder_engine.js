@@ -113,9 +113,12 @@ function ladNamed(st, H, id, day) {
 function ladTake(H, who, day) {
   if (H.head) return false
   H.head = { id: who.id, name: who.name, day: day }
+  delete H.lapse
   ladLeavePosts(H, who.id)
   return true
 }
+// H.lapse = { id, day }: the Emperor took the title back from id (dune_tribute.js). May this one, the heir, take it as it is?
+const ladLapse = (H, id) => !H.head && !!H.lapse && !!H.posts.heir && H.posts.heir.id == id
 function ladGive(H, post, who) {
   if (LAD_POSTS.indexOf(post) < 0 || ladIsHead(H, who.id)) return false
   ladLeavePosts(H, who.id)      // one post each

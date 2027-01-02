@@ -657,6 +657,7 @@ function opsClose(s, data, won, counts) {
   if (first && typeof dryWon == 'function') dryWon(s, run) // dune_dry.js
   if (typeof d5xClose == 'function') d5xClose(s, run, won, first) // dune_d5x.js
   if (typeof empClose == 'function') empClose(s, run, won, first) // dune_emperor.js
+  if (won && typeof tbtMission == 'function') tbtMission(s, opsTeam(run)) // dune_tribute.js
   opsForget(data)
   opsBarOff(s)
   opsMem.ready = {}

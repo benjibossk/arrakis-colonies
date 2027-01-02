@@ -93,7 +93,7 @@ function ladFacts(s, p, st, H) {
   const held = ladCount(all.map(c => ({ hall: ladTry('hall', 0, () => ladHall(c)), c: c, holds: id => ladTry('rank', false, () => ladHolds(c, id)) })), ids)
   f.colonies = held.length
   held.forEach(x => { f.army += raidGuards(x.c) })
-  f.foe = empEnemy(p)   // dune_emperor.js
+  f.foe = empEnemy(p) || (typeof tbtRebel == 'function' && tbtRebel(p))   // dune_emperor.js, dune_tribute.js
   f.audience = !!opsLoad(s).done.emp_audience
   f.guild = d.getInt('navigator_count')   // dune_guild.js
   f.spice = dvCount(p, 'dunemm:spice')
@@ -138,7 +138,7 @@ function ladLook(s, p) {
   const st = ladState(p), o = st.h ? ladOpen(s, st.h) : { all: {}, H: { posts: {} } }
   ladUnwear(s, p, st.h, o.H)
   let f = ladFacts(s, p, st, o.H)
-  const up = ladRise(st, f)
+  const up = typeof tbtFrozen == 'function' && tbtFrozen(p) ? [] : ladRise(st, f)   // dune_tribute.js: late with the tribute
   if (up.length) {
     up.forEach(n => ladHonour(s, p, st, n))
     ladKeep(p, st)
@@ -164,6 +164,11 @@ function ladButtons(s, p, rows) {
   rows.forEach(r => { if (parts.length) parts.push('  '); parts.push(dvButton(r[0], r[1], r[2])) })
   dvTellraw(s, p, parts)
 }
+// late with the tribute: no step can be climbed. Barred: lost the title and has not made amends (dune_tribute.js)
+const ladLate = p => typeof tbtFrozen == 'function' && tbtFrozen(p)
+const ladBarred = p => typeof tbtBarred == 'function' && tbtBarred(p)
+// the heir named before the Emperor took the title back claims it without the conditions of step 7
+const ladHeirNow = (p, H) => ladLapse(H, ladId(p)) && !ladBarred(p)
 function ladCard(s, p) {
   const o = ladLook(s, p), st = o.st, H = o.H, f = o.f, n = o.n, rows = []
   p.tell(TR('lad.card', String(n), ladName(s, st.h, n)).color('gold'))
@@ -176,7 +181,9 @@ function ladCard(s, p) {
       if (st.ask) p.tell(TR('lad.asked', String(Math.max(1, LAD.wait - (ladDay(s) + 1 - st.ask)))).color('gray'))
       else rows.push(['lad.go.ask', 'gold', '/dune_ladder ask'])
     }
-    if (n == 6 && !miss.length) {
+    if (ladLate(p)) p.tell(TR('tbt.frozen').color('gold'))
+    if (n < 7 && ladHeirNow(p, H)) rows.push(['lad.go.claim', 'gold', '/dune_ladder claim'])
+    else if (n == 6 && !miss.length && !ladLate(p) && !ladBarred(p)) {
       if (!H.head) rows.push(['lad.go.claim', 'gold', '/dune_ladder claim'])
       else {
         p.tell(TR('lad.held', H.head.name).color('yellow'))
@@ -236,7 +243,8 @@ function ladAsk(s, p) {
 }
 function ladClaim(s, p) {
   const o = ladLook(s, p)
-  if (o.n != 6 || !ladReady(7, o.f) || !ladTake(o.H, ladWho(p), ladDay(s))) return ladCard(s, p)
+  const open = o.n == 6 && ladReady(7, o.f) && !ladLate(p) && !ladBarred(p)
+  if (!(open || o.n < 7 && ladHeirNow(p, o.H)) || !ladTake(o.H, ladWho(p), ladDay(s))) return ladCard(s, p)
   ladSave(s, o.all)
   ladHonour(s, p, o.st, 7)
   ladKeep(p, o.st)
@@ -266,6 +274,7 @@ function ladThrone(s, p) {
   dvTake(p, 'dunemm:spice', LAD.need[8].spice)
   o.H.throne = Object.assign(ladWho(p), { day: ladDay(s) })
   ladSave(s, o.all)
+  if (typeof tbtThrone == 'function') tbtThrone(s, p)   // dune_tribute.js: the rebel becomes the one who is owed
   ladHonour(s, p, o.st, 8)
   ladKeep(p, o.st)
   ladCard(s, p)

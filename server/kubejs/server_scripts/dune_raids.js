@@ -26,6 +26,8 @@ const raidMaison = colonie => {
   return m == 'contrebande' ? 'smugglers' : WAR_HOUSES[m] ? m : ''
 }
 const raidFriendOfThrone = m => m == 'corrino' || m == 'harkonnen'
+// the throne punishes its own friends too, when the tribute is late (dune_tribute.js)
+const raidPunished = (server, colonie) => typeof tbtPunished == 'function' && tbtPunished(server, colonie)
 const raidKey = colonie => 'dune_raid_by_' + String(colonie.getDimension().location()) + '_' + colonie.getID()
 
 // Draws the attacker, remembers it, returns the band MineColonies has to send
@@ -125,7 +127,7 @@ ServerEvents.tick(event => {
       raidAlert(server, colonie, guards)
       raidsPrevus[id] = maison
     }
-    if (raidFriendOfThrone(maison)) raidRappeler(server, raids, colonie, maison)
+    if (raidFriendOfThrone(maison) && !raidPunished(server, colonie)) raidRappeler(server, raids, colonie, maison)
     raidAnnoncer(server, colonie, maison)
   })
 
@@ -138,7 +140,7 @@ ServerEvents.tick(event => {
     const colonie = ent.getColony()
     if (!colonie) return
     const maison = raidMaison(colonie)
-    if (!barbare) { if (raidFriendOfThrone(maison)) partants.push(ent); return }
+    if (!barbare) { if (raidFriendOfThrone(maison) && !raidPunished(server, colonie)) partants.push(ent); return }
     if (pillardMaison(ent)) return
     const by = raidCurrent(server, colonie, maison)
     if (PILLARDS_MAISONS[by]) ent.addTag(by)
