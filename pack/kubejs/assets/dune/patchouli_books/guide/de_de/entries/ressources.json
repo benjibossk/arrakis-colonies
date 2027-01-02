@@ -63,6 +63,21 @@
    "type": "patchouli:text",
    "anchor": "giedi",
    "text": "$(l)Giedi Prime, neu gemacht$()$(br2)Auf Giedi Prime, auf freiem ebenem Boden, lässt dein Berater eines von $(l)5$() Vierteln erkunden. Lies Pult und Lagerfeuer, benenne dann drei Pfosten.$(br2)Besiege die Wachen, halte die Maschine an, brich ihr Kupfer, räum das Öl, pflanze, gieße Wasser. Funken zeigen den Rest.$(br2)Nimm ein oder zwei Gruppen auf. Jedes Viertel zahlt einmal $(l)150$() Solari, dann wächst sein Wald."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "kits",
+   "text": "$(l)Fahrzeug-Kits$()$(br2)Rechtsklick mit einem Kit auf Sandbike oder Buggy baut es sichtbar an. Geduckt nimmt der Create-Schlüssel das letzte wieder ab.$(br2)Satteltaschen: $(l)9$() Fächer mehr. Tank: ein Drittel mehr Treibstoff. Panzerung, nur Buggy: $(l)55$() Leben. Motor, nur Sandbike: mehr Tempo.$(br2)Panzerung und Motor brauchen mehr Treibstoff, und der Wurm hört sie besser."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "fuels",
+   "text": "$(l)Zwei Treibstoffe$()$(br2)$(l)Samenöl$() ist der Treibstoff der ersten Stunden. Presse Samen mit Create, dann füllt ein Ausguss den leeren Kanister. Für Sandbike, Buggy, Bodenwagen und Fähre.$(br2)$(l)Spice-Treibstoff$() passt in jeden Motor und hält länger. Ornithopter nehmen kein Samenöl, die anderen Schiffe nur Spice-Treibstoff.$(br2)Rechtsklick auf das Fahrzeug oder auf das Steuer des Schiffs."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "wings",
+   "text": "$(l)Ornithopter fliegen$()$(br2)Am Boden liegen die Flügel am Heck an. Steige: Sie öffnen sich, schlagen, und er hebt ab.$(br2)$(l)Gleiten$(): Lass im schnellen Flug alle Tasten los. Er sinkt langsam und braucht kaum Treibstoff. Mit leerem Tank gleitet er von selbst.$(br2)$(l)Sturzflug$(): Halte in der Höhe Vorwärts und Sinken. Die Flügel klappen ein. Lass los zum Abfangen; nahe am Boden fängt er sich selbst.$(br2)Rückwärts bremst. Nur Sinken landet."
   }
  ]
 }

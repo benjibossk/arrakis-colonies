@@ -93,7 +93,7 @@ function landsErgDrop(s, p) {
   const op = landsMine(s, p)
   if (!op || op.land != 'southern_ergs' || op.state != 'work' || !op.plan) return landsNo(p, 'none')
   if (op.erg.dropped) return landsNo(p, 'none')
-  const ride = p.vehicle ? String(p.vehicle.type) : '', free = ride == 'dune_vehicles:ornithopter' || ride.indexOf('dune_worms:') == 0
+  const ride = p.vehicle ? String(p.vehicle.type) : '', free = ride == 'dune_vehicles:ornithopter' || ride.indexOf('dune_worms:') == 0 || wkpAboard(p) != null
   if (!free) {
     if (dvCount(p, 'dune:solari') < ERG_DROP) { p.tell(TR('lnd.no.short', ERG_DROP, TR('lnd.need.solari')).color('red')); return false }
     dvTake(p, 'dune:solari', ERG_DROP)

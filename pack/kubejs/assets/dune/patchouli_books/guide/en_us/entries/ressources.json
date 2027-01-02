@@ -63,6 +63,21 @@
    "type": "patchouli:text",
    "anchor": "giedi",
    "text": "$(l)Giedi Prime made again$()$(br2)On Giedi Prime, on open level ground, your counsel lets you survey one of $(l)5$() districts. Read the lectern and the campfire, then name three posts.$(br2)Beat the guards, stop the machine, break its copper, clean the oil, plant and pour water. Sparks show what is left.$(br2)House one or two groups. Each district pays $(l)150$() solari once, then its forest grows day after day."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "kits",
+   "text": "$(l)Vehicle kits$()$(br2)Right-click a sandbike or a buggy with a kit to fit it, and it shows on the machine. Crouch and use the Create wrench to take the last one off.$(br2)Saddlebags: $(l)9$() more slots. Tank: a third more fuel. Armour, buggy only: $(l)55$() health. Engine, sandbike only: more speed.$(br2)Armour and engine burn more fuel, and the worm hears them better."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "fuels",
+   "text": "$(l)Two fuels$()$(br2)$(l)Seed oil$() is the fuel of the first hours. Press seeds into oil with Create, then let a spout fill an empty can. It feeds the sandbike, the buggy, the groundcar and the shuttle.$(br2)$(l)Spice fuel$() feeds every engine and lasts longer. Ornithopters refuse seed oil, and the other ships take only spice fuel.$(br2)Right-click the vehicle, or the helm of a ship, with the fuel."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "wings",
+   "text": "$(l)Flying an ornithopter$()$(br2)On the ground its blades lie along the tail. Ask for height: they open, beat, and it lifts.$(br2)$(l)Glide$(): in fast flight, let go of every key. It sinks slowly and burns almost nothing. With a dry tank it glides down by itself.$(br2)$(l)Dive$(): high up, hold forward and down. The blades fold and it drops nose first. Let go to pull out. Near the ground it pulls out by itself.$(br2)Back brakes. Down alone lands."
   }
  ]
 }
