@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Filtros de destiltraje",
-  "Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de especia."
+  "Fabrícalos con fibras plásticas y carbón vegetal y úsalos con el destiltraje completo. Un naib que confíe en ti puede ajustarte el traje a cambio de solari."
  ],
  "c01/desertplants": [
   "Sujetar la arena",
@@ -229,7 +229,7 @@
  "c045": "El tributo del Emperador",
  "c045/decree": [
   "El decreto imperial",
-  "El Emperador exige la especia de Arrakis. Cada entrega de tributo reinicia el impuesto imperial a cero: si tardáis demasiado, los Sardaukar desembarcan. Vuestra Casa decide el precio: el Gremio devuelve lo que sobra o reclama el resto. Entregadlo al Gremio Espacial: a cambio, os vende sus esquemas. Sin esquema, no hay tecnología avanzada. La especia entregada se consume."
+  "El Emperador exige la especia de Arrakis. Cada entrega de tributo reinicia el impuesto imperial a cero: si tardáis demasiado, los Sardaukar desembarcan. Vuestra Casa decide el precio: el Gremio devuelve lo que sobra o reclama el resto. Entregadlo al Gremio Espacial: a cambio del tributo, os entrega sus esquemas. Sin esquema, no hay tecnología avanzada. La especia entregada se consume."
  ],
  "c045/s_orni": [
   "Esquema: ornitóptero",
@@ -473,7 +473,7 @@
  ],
  "cf_smugglers/guild": [
   "El soborno a la Cofradía",
-  "Pactad con la Cofradía: pagad en especia y ningún satélite os verá. Elegid este camino o el otro."
+  "Pactad con la Cofradía: entregad la especia que codicia y ningún satélite os verá. Elegid este camino o el otro."
  ],
  "cf_smugglers/hoard": [
   "El botín escondido",
@@ -888,7 +888,7 @@
  "cf_corrino/last": [
   "El precio del silencio",
   [
-   "Último acto. Las Grandes Casas sospechan que los Sardaukar destruyeron a los Atreides. Cuando la Casa Corrino alcance 60 puntos de influencia en la guerra, el conde Fenring comprará sus votos en el Landsraad, una Casa tras otra. Llévale especia o solari: cinco votos, cada uno más caro que el anterior, y toda la Casa puede pagar.",
+   "Último acto. Las Grandes Casas sospechan que los Sardaukar destruyeron a los Atreides. Cuando la Casa Corrino alcance 60 puntos de influencia en la guerra, el conde Fenring comprará sus votos en el Landsraad, una Casa tras otra. Llévale solari: cinco votos, cada uno más caro que el anterior, y toda la Casa puede pagar.",
    "El último acto se abre cuando la ciudad, la fuerza y las máquinas del acto III están listas."
   ]
  ],

@@ -120,7 +120,7 @@
  ],
  "c01/suitfilters": [
   "Destillanzug-Filter",
-  "Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Gewürz an."
+  "Stelle sie aus Plastikfasern und Holzkohle her und benutze sie mit vollem Destillanzug. Ein Naib, der dir vertraut, passt dir den Anzug gegen Solari an."
  ],
  "c01/desertplants": [
   "Den Sand halten",
@@ -229,7 +229,7 @@
  "c045": "Der Tribut des Imperators",
  "c045/decree": [
   "Das imperiale Dekret",
-  "Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Wartest du zu lange, landen die Sardaukar. Dein Haus bestimmt den Preis: Die Gilde gibt zu viel Gezahltes zurück oder fordert den Rest. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."
+  "Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Wartest du zu lange, landen die Sardaukar. Dein Haus bestimmt den Preis: Die Gilde gibt zu viel Gezahltes zurück oder fordert den Rest. Liefere ihn an die Raumgilde: Für den Tribut gibt sie ihre Baupläne heraus. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."
  ],
  "c045/s_orni": [
   "Bauplan: Ornithopter",
@@ -473,7 +473,7 @@
  ],
  "cf_smugglers/guild": [
   "Bestechung der Gilde",
-  "Einigt euch mit der Gilde: Zahlt in Gewürz, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."
+  "Einigt euch mit der Gilde: Liefert das Gewürz, das sie begehrt, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."
  ],
  "cf_smugglers/hoard": [
   "Der verborgene Schatz",
@@ -888,7 +888,7 @@
  "cf_corrino/last": [
   "Der Preis des Schweigens",
   [
-   "Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.",
+   "Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen.",
    "Der letzte Akt öffnet sich, sobald Stadt, Streitmacht und Maschinen von Akt III bereit sind."
   ]
  ],

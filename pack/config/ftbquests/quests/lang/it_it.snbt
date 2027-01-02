@@ -53,7 +53,7 @@
 	quest.080B47911098D412.title: "Una notte nel bunker"
 	quest.09541184933BFCC5.quest_desc: ["Fabbrica una capanna del muratore e posala vicino al municipio. Apri il blocco e ordina la costruzione: il muratore innalza prima la propria capanna. Porta ciò che chiede."]
 	quest.09541184933BFCC5.title: "Il primo costruttore"
-	quest.0A33B79BB36F2325.quest_desc: ["Ultimo atto. Le Grandi Case sospettano che siano stati i Sardaukar a distruggere gli Atreides. Quando Casa Corrino raggiungerà 60 punti di influenza nella guerra, il conte Fenring ne comprerà i voti nel Landsraad, una Casa dopo l'altra. Portagli spezia o solari: cinque voti, ognuno più caro del precedente, e tutta la Casa può pagare.", "L'ultimo atto si apre quando la città, la forza e le macchine dell'atto III sono pronte."]
+	quest.0A33B79BB36F2325.quest_desc: ["Ultimo atto. Le Grandi Case sospettano che siano stati i Sardaukar a distruggere gli Atreides. Quando Casa Corrino raggiungerà 60 punti di influenza nella guerra, il conte Fenring ne comprerà i voti nel Landsraad, una Casa dopo l'altra. Portagli solari: cinque voti, ognuno più caro del precedente, e tutta la Casa può pagare.", "L'ultimo atto si apre quando la città, la forza e le macchine dell'atto III sono pronte."]
 	quest.0A33B79BB36F2325.title: "Il prezzo del silenzio"
 	quest.0A71892E3C4E6F25.quest_desc: ["Parla con l'ufficiale Atreides, dietro il banco della Gilda nello spazioporto di Caladan. Prima di una colonia, la città deve fidarsi di te: aiuta la sua gente."]
 	quest.0A71892E3C4E6F25.title: "Ordini da Caladan"
@@ -67,7 +67,7 @@
 	quest.0B5E556A5D121624.title: "Armatura di plasteel"
 	quest.0C4BD52FE631BF91.quest_desc: ["Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."]
 	quest.0C4BD52FE631BF91.title: "La fiducia delle Sorelle"
-	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Accordatevi con la Gilda: pagate in spezia e nessun satellite vi vedrà. Scegliete questa strada o l'altra."]
+	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Accordatevi con la Gilda: consegnate la spezia che brama e nessun satellite vi vedrà. Scegliete questa strada o l'altra."]
 	quest.0C5ED7D4DEDEDB8E.title: "La mazzetta alla Gilda"
 	quest.0D2DD25D966F7080.quest_desc: ["Consegnate un tesoro di spezia. Chi ha la spezia si fa ascoltare perfino da un Imperatore."]
 	quest.0D2DD25D966F7080.title: "Il trono del Leone d'oro"
@@ -297,7 +297,7 @@
 	quest.4758DDA3355E1CB9.title: "Il primo lavoro"
 	quest.47F96D67C5410738.quest_desc: ["In una colonia, e da tutta la squadra: Guardie: 5; Caserma (livello 1); Squadre reclutate in caserma: 1."]
 	quest.47F96D67C5410738.title: "Una truppa di Fedaykin"
-	quest.480D0AA4B438102E.quest_desc: ["Costruiscili con fibre plastiche e carbonella, poi usali indossando la tuta completa. Un naib che si fida di te può adattarti la tuta in cambio di spezia."]
+	quest.480D0AA4B438102E.quest_desc: ["Costruiscili con fibre plastiche e carbonella, poi usali indossando la tuta completa. Un naib che si fida di te può adattarti la tuta in cambio di solari."]
 	quest.480D0AA4B438102E.title: "Filtri per tuta distillante"
 	quest.4AA5E6285201C4B0.quest_desc: ["Ultimo atto. Quando Casa Harkonnen raggiungerà 60 punti di influenza nella guerra, il Barone aprirà l'arena in tuo onore. Il gladiatore è un soldato degli Atreides, e stavolta nessuno l'ha drogato. Vinci davanti alla folla: solo lame, niente scudo.", "L'ultimo atto si apre quando la città, la forza e le macchine dell'atto III sono pronte."]
 	quest.4AA5E6285201C4B0.title: "L'arena di Giedi Prime"
@@ -307,7 +307,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Sopravvissuti"
 	quest.4BE9131DD01C3873.quest_desc: ["Prima il controllo del corpo, poi l'arte della lama. La lama però portatela."]
 	quest.4BE9131DD01C3873.title: "La via misteriosa"
-	quest.4BEA34C5B4157D43.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: se aspetti troppo, i Sardaukar sbarcano. La tua Casa decide il prezzo: la Gilda rende ciò che avanza o chiede il resto. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."]
+	quest.4BEA34C5B4157D43.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: se aspetti troppo, i Sardaukar sbarcano. La tua Casa decide il prezzo: la Gilda rende ciò che avanza o chiede il resto. Consegnala alla Gilda Spaziale: in cambio del tributo, ti consegna i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."]
 	quest.4BEA34C5B4157D43.title: "Il decreto imperiale"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Quando arriva il verme, il carryall solleva la mietitrebbia. Servono due giocatori: uno raccoglie, uno nel cielo."]
 	quest.4C0B0D9C67D8E9F0.title: "Il carryall"
