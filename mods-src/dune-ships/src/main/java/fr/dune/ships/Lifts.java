@@ -15,6 +15,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -50,6 +51,9 @@ public final class Lifts {
     /** A cargo let go is a wreck once it lies still, or after thirty seconds. */
     private static final int WRECK_AFTER = 100;
     private static final int WRECK_AT_LAST = 600;
+    /** Name of a craft set down whole, and for how long it has been standing. Left alone for long it is a wreck too. */
+    private static final String STANDING = "dune_cargo_standing";
+    static final int LEFT_MINUTES = 20;
 
     private static final Map<String, Offer> OFFERS = new HashMap<>();
     private static final Set<HelmBlockEntity> CARRIERS = new HashSet<>();
@@ -216,7 +220,48 @@ public final class Lifts {
         return ship.boundingBox().minY() - offer.roof - 1;
     }
 
+    /** A craft set down earlier that is now in reach under the ship. */
+    @Nullable
+    private static ServerSubLevel standing(ServerSubLevel ship) {
+        ServerSubLevelContainer container = SubLevelContainer.getContainer(ship.getLevel());
+        if (container == null) {
+            return null;
+        }
+        Vector3dc at = ship.logicalPose().position();
+        for (ServerSubLevel craft : container.getAllSubLevels()) {
+            if (craft != ship && !craft.isRemoved() && STANDING.equals(craft.getName())) {
+                BoundingBox3dc box = craft.boundingBox();
+                double above = ship.boundingBox().minY() - box.maxY();
+                if (above >= 0 && above <= HEIGHT && Math.hypot(at.x() - (box.minX() + box.maxX()) / 2,
+                        at.z() - (box.minZ() + box.maxZ()) / 2) <= REACH) {
+                    return craft;
+                }
+            }
+        }
+        return null;
+    }
+
+    static void setDown(ServerSubLevel load) {
+        CompoundTag mark = load.getUserDataTag() == null ? new CompoundTag() : load.getUserDataTag();
+        mark.putInt(STANDING, 0);
+        load.setUserDataTag(mark);
+        load.setName(STANDING);
+        ADRIFT.remove(load.getUniqueId());
+    }
+
+    /** True once nobody came back for it. */
+    private static boolean leftAlone(ServerSubLevel craft) {
+        CompoundTag mark = craft.getUserDataTag() == null ? new CompoundTag() : craft.getUserDataTag();
+        int age = mark.getInt(STANDING) + SWEEP;
+        mark.putInt(STANDING, age);
+        craft.setUserDataTag(mark);
+        return age >= LEFT_MINUTES * 1200;
+    }
+
     static boolean ready(ServerSubLevel ship) {
+        if (standing(ship) != null) {
+            return true;
+        }
         Map.Entry<String, Offer> entry = nearest(ship);
         return entry != null && inReach(ship, entry.getValue());
     }
@@ -226,8 +271,22 @@ public final class Lifts {
         return offer.off(ship.logicalPose().position()) <= REACH && above >= 0 && above <= HEIGHT;
     }
 
+    /** Winches up what was set down whole under the ship, if anything was. */
+    static boolean again(HelmBlockEntity helm, ServerSubLevel ship) {
+        ServerSubLevel load = standing(ship);
+        if (load == null) {
+            return false;
+        }
+        helm.winch(ship, load, load.getUserDataTag() == null ? "" : load.getUserDataTag().getString(CARGO));
+        return true;
+    }
+
     /** The pilot pressed the hook key with nothing under the ship. */
     static void hook(HelmBlockEntity helm, ServerSubLevel ship, ServerPlayer pilot) {
+        if (again(helm, ship)) {
+            ship.getLevel().playSound(null, pilot.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 3, 0.5F);
+            return;
+        }
         Map.Entry<String, Offer> entry = nearest(ship);
         if (entry == null) {
             say(pilot, "nothing_to_lift");
@@ -287,6 +346,12 @@ public final class Lifts {
                 continue;
             }
             for (ServerSubLevel craft : List.copyOf(container.getAllSubLevels())) {
+                if (!craft.isRemoved() && STANDING.equals(craft.getName())) {
+                    if (leftAlone(craft)) {
+                        wreck(craft);
+                    }
+                    continue;
+                }
                 if (craft.isRemoved() || !CARGO.equals(craft.getName())) {
                     continue;
                 }

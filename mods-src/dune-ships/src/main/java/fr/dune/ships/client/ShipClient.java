@@ -187,7 +187,8 @@ public final class ShipClient {
         } else if ((status.flags() & Status.HOOK) != 0) {
             hint = Component.translatable("hud.dune_ships.hook", HOOK.getTranslatedKeyMessage());
         } else if ((status.flags() & Status.LADEN) != 0) {
-            hint = Component.translatable("hud.dune_ships.laden", HOOK.getTranslatedKeyMessage());
+            hint = Component.translatable("hud.dune_ships.laden", DESCEND.getTranslatedKeyMessage(),
+                    HOOK.getTranslatedKeyMessage());
         }
         if (hint != null) {
             graphics.drawString(minecraft.font, hint, 8, 54, 0xFFE8C070);

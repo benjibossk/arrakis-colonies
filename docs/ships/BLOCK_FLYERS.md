@@ -12,10 +12,10 @@ The ships are unfolded, flown, landed and folded with the `dune-ships` mod. The 
 |---|---|---|---|---|---|
 | `block_thopter_scout` | 13 x 10 x 31, 53 across the blades | 719 | 594 | 1 | 2 |
 | `block_thopter_assault` | 17 x 11 x 42, 67 across the blades | 1198 | 1012 | 3 | 4 |
-| `block_thopter_transport` | 19 x 12 x 47, 77 across the blades | 1720 | 1470 | 4 | 8 |
+| `block_thopter_transport` | 19 x 12 x 48, 77 across the blades | 2286 | 2004 | 4 | 8 |
 | `block_carryall` | 29 x 16 x 32, 86 high with full balloons | 3700 | 3156 | 14 | 6 |
-| `block_harvester` | 27 x 20 x 54 | 7328 | 6593 | 22 | 5 |
-| `block_crawler` | 17 x 11 x 22 | 878 | 775 | 4 | 4 |
+| `block_harvester` | 27 x 18 x 54 | 7627 | 7124 | 22 | 5 |
+| `block_crawler` | 19 x 15 x 30 | 2008 | 1782 | 4 | 4 |
 
 ## Conventions
 
@@ -76,10 +76,11 @@ Crew: pilot (8, 4, 7), gunner (6, 4, 10), passengers (6, 4, 15) and (10, 4, 15).
 
 ## block_thopter_transport
 
-Crew: pilot (8, 4, 6), copilot (10, 4, 6), six passengers at x = 6 and 12, z = 10, 13 and 16 (y = 4). Controls: steering wheel (8, 4, 5), throttle levers (10, 4, 5). Mounts: front and rear of each side pod (2 and 16, 5, 9 and 19).
+Crew: pilot (8, 4, 7), copilot (10, 4, 7), six passengers at x = 6 and 12, z = 11, 14 and 17 (y = 4). Controls: steering wheel (8, 4, 6), throttle levers (10, 4, 6). Mounts: front and rear of each side pod (2 and 16, 5, 9 and 19).
 
 - One cabin, 4 blocks of headroom, cockpit open to the aisle.
-- Blades 32 long.
+- Blades 32 long. A long beam on each side of the cabin, a claw with four arms under the belly.
+- `block_thopter_transport_v1` and `_v2` are the former hulls, kept so that ships already built are still known.
 
 ## block_carryall
 
@@ -89,6 +90,7 @@ Mounts: engines at x = 1 and 27, y = 8 and 9, z = 9 and 23; well winch (14, 10, 
 
 - Squat faceted bowl under a wide jagged rim, as in the films. One deck, 3 blocks of headroom, around the open belly well; ramp at the rear.
 - Four cells in the roof hold the folded balloons. These are drawn by the clients (`Balloons.java`, `balloons` in `carryall.json`), not blocks: no collision, no mass. They fill in 4 s when a load is hooked, stay full while it hangs, and empty in 6 s once it is down. Full, they stand 74 blocks over the roof.
+- **Setting a load down**: hover over the place and hold the descend key. Under 3 blocks of clearance the load comes down at 0.8 blocks/s, and the hooks open by themselves when it touches the ground. It stays whole and can be hooked again from above with the hook key; after 20 minutes alone it becomes a wreck.
 - `cable` in the same file: 6 blocks of cable stay between the hull and the load.
 - `block_carryall_v1` is the former hull (41 x 13 x 35), kept so that ships already built are still known.
 - Preview and checks: `tools/rig_preview.py` (functions `balloons`, `cloth`), `tools/test_rig.py`. Canvas: `tools/gen_rig_canvas.py`.
@@ -107,11 +109,12 @@ Crew: driver (13, 9, 6), chief (9, 9, 10), spotter (13, 14, 12), intake worker (
 
 ## block_crawler
 
-Crew: driver (7, 3, 9), spotter (9, 3, 9), workers (6, 3, 13) and (10, 3, 13). Controls: steering wheel (7, 3, 8), signal lever (9, 3, 8), scoop lever (6, 3, 12). Mount: engine (6, 3, 17).
+Crew: driver (8, 3, 10), spotter (10, 3, 10), workers (7, 3, 15) and (11, 3, 15). Controls: steering wheel (8, 3, 9), signal lever (10, 3, 9), scoop lever (7, 3, 14). Mount: engine (7, 3, 23).
 
-- One room, 3 blocks of headroom: cabin in front, hold inside the ribbed tank, steps at the rear.
+- One room, 3 blocks of headroom: small glazed cabin in front, hold in the low frame under the tank, steps at the rear between the tracks.
+- Hull: one long smooth drum on a low frame, dark ribs at its neck, copper on its back; two long bevelled track casings with a copper band.
 - Parts: two track pods, intake scoop.
-- Size: 22 long instead of 15. The scoop takes 7 blocks in front and the steps 3 behind; cabin and tank are 12.
+- Size: 30 long. The scoop takes 7 blocks in front and the steps 3 behind; cabin and tank are 20.
 
 ## What the wiki says / how it is used here
 

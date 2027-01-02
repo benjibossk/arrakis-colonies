@@ -1,5 +1,5 @@
 """The drawn blades, and the balloons of the carryall, against the hull they belong to: every root touches a block, no blade goes through the hull in any position.
-Also runs the Java test of the flight. Needs a JDK (JAVA_HOME); without one it says so and stops.
+Also runs the Java tests of the flight and of the load set down. Needs a JDK (JAVA_HOME); without one it says so and stops.
 
     python -X utf8 tools/test_rig.py"""
 import glob, os, shutil, subprocess, sys
@@ -71,8 +71,9 @@ def main():
         print(f'{name}: inside the hull ' + ', '.join(f'{k.lower()} {v:.1%}' for k, v in worst.items()) + f'; faces {still} still, {near} beating')
         err += [f'{name}: {v:.1%} of the blades inside the hull, {k}' for k, v in worst.items() if v > .01]
     src = MOD + '/src/main/java/fr/dune/ships/'
-    subprocess.run([java('javac'), '-encoding', 'utf8', '-cp', MOD + '/build/tests', '-d', MOD + '/build/tests', MOD + '/tests/WingFlightTest.java'], check=True)
-    err += [] if subprocess.run([java('java'), '-cp', MOD + '/build/tests', 'fr.dune.ships.WingFlightTest']).returncode == 0 else ['WingFlightTest failed']
+    for name in ('WingFlightTest', 'SetDownTest'):
+        subprocess.run([java('javac'), '-encoding', 'utf8', '-cp', MOD + '/build/tests', '-sourcepath', src[:-len('fr/dune/ships/')], '-d', MOD + '/build/tests', f'{MOD}/tests/{name}.java'], check=True)
+        if subprocess.run([java('java'), '-cp', MOD + '/build/tests', 'fr.dune.ships.' + name]).returncode: err.append(name + ' failed')
     for e in err: print('FAIL', e)
     sys.exit(bool(err))
 

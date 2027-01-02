@@ -91,6 +91,8 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private int unmanned = HOVER_TICKS;
     /** Built with the hull whose blades the clients draw; an older one keeps its blades of blocks and its old flight. */
     private boolean winged;
+    /** Built with the hull the lift balloons belong to: on an older one they would hang beside it. */
+    private boolean ballooned;
 
     // not saved
     @Nullable
@@ -118,6 +120,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private FixedConstraintHandle anchor;
     @Nullable
     private Cargo cargo;
+    private final SetDown setDown = new SetDown();
     private int snagged;
     private int missing;
     private int restGround = Integer.MIN_VALUE;
@@ -136,6 +139,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         fuel = fuelUnits;
         ShipDefinition def = definition();
         winged = def != null && def.wings().isPresent();
+        ballooned = def != null && def.balloons().isPresent();
         setChanged();
     }
 
@@ -193,7 +197,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     void winch(ServerSubLevel craft, ServerSubLevel load, String key) {
         unhook();
         ShipDefinition def = definition();
-        double cable = def == null ? 0 : def.balloons().map(ShipDefinition.Lift::cable).orElse(0.0);
+        double cable = def == null || !ballooned ? 0 : def.balloons().map(ShipDefinition.Lift::cable).orElse(0.0);
         take(Cargo.winch(craft, load, getBlockState().getValue(HelmBlock.FACING), cable, key), load);
     }
 
@@ -231,6 +235,19 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
             cargo.release();
             cargo = null;
             setChanged();
+        }
+    }
+
+    /** The load stays whole where it stands, and can be hooked again. */
+    private void setDown(ServerSubLevel craft) {
+        ServerSubLevel load = load(craft);
+        unhook();
+        if (load != null) {
+            Lifts.setDown(load);
+            if (pilot != null) {
+                pilot.displayClientMessage(Component.translatable("message.dune_ships.set_down",
+                        Component.keybind("key.dune_ships.hook"), Lifts.LEFT_MINUTES), true);
+            }
         }
     }
 
@@ -470,7 +487,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
 
     /** What the clients must know to draw the moving parts. */
     private void rig(ServerSubLevel craft, ShipDefinition def) {
-        if (!winged && def.balloons().isEmpty() || ship == null) {
+        if (!winged && !ballooned || ship == null) {
             return;
         }
         WingFlight.Phase phase = landed && wings.phase() != WingFlight.Phase.UNFOLDING ? WingFlight.Phase.FOLDED : wings.phase();
@@ -506,6 +523,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
                       double moved) {
         BoundingBox3dc box = box(craft);
         boolean powered = fuel > 0;
+        double up = setDown.order(this.up);
         boolean hover = def.mode() == ShipDefinition.Mode.HOVER;
 
         // heading, flat
@@ -598,7 +616,17 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (climb < 0 && !overVoid) {
             climb = Math.max(climb, -Math.max(TOUCHDOWN, clearance * 0.7));
         }
-        if (laden && powered && !cargo.winching() && !overVoid) {
+        boolean lowering = laden && powered && manned && up < 0 && speed == 0 && Math.abs(running) < 1
+                && !cargo.winching() && !overVoid;
+        if (lowering) {
+            if (clearance < LADEN_CLEAR) {
+                climb = -TOUCHDOWN;
+            }
+            if (setDown.lower(clearance < LADEN_CLEAR, clearance, moved, TOUCHDOWN / 20)) {
+                setDown(craft);
+                climb = 0;
+            }
+        } else if (laden && powered && !cargo.winching() && !overVoid) {
             climb = Math.max(climb, Math.min(1.5, (LADEN_CLEAR - clearance) * 0.7));
         }
         if (climb > 0 && box.maxY() > world.getMaxBuildHeight() - 3) {
@@ -610,7 +638,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         }
 
         // down is asked for and nothing gives way: the ship stands on something
-        boolean landing = !(laden && powered) && (leaving || !hover && manned && up < 0) && climb <= -0.5 && speed == 0;
+        boolean landing = !setDown.held() && !(laden && powered) && (leaving || !hover && manned && up < 0) && climb <= -0.5 && speed == 0;
         touchTicks = landing && moved > climb / 20 * 0.5 ? touchTicks + 1 : 0;
         landingTicks = touchTicks > 0 ? landingTicks + 1 : Math.max(0, landingTicks - 1);
         if (landing && settled(y) && (top(craft).y > LEVEL || landingTicks > GIVE_UP_TICKS)) {
@@ -810,6 +838,9 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (winged) {
             tag.putBoolean("Winged", true);
         }
+        if (ballooned) {
+            tag.putBoolean("Ballooned", true);
+        }
         if (cargo != null) {
             tag.put("Cargo", cargo.save());
         }
@@ -825,6 +856,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         landed = tag.getBoolean("Landed");
         unmanned = tag.contains("Unmanned") ? tag.getInt("Unmanned") : HOVER_TICKS;
         winged = tag.getBoolean("Winged");
+        ballooned = tag.getBoolean("Ballooned");
         if (!landed) {
             wings.fall();
         }
