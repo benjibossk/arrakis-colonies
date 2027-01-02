@@ -1,7 +1,8 @@
 """Item models, recipes, tags and language files of the dune_vehicles mod."""
 import os
 
-NAMES = ('sandbike', 'buggy', 'ornithopter', 'groundcar', 'suspensor_sled', 'suspensor_scarab')
+NAMES = ('sandbike', 'buggy', 'ornithopter', 'groundcar', 'suspensor_sled', 'suspensor_scarab',
+         'suspensor_shuttle', 'suspensor_spotter')
 KEYS = ['item.dune_vehicles.sandbike', 'item.dune_vehicles.buggy', 'item.dune_vehicles.ornithopter',
         'entity.dune_vehicles.sandbike', 'entity.dune_vehicles.buggy', 'entity.dune_vehicles.ornithopter',
         'itemGroup.dune_vehicles', 'hud.dune_vehicles.fuel', 'hud.dune_vehicles.speed',
@@ -47,14 +48,16 @@ LANG = {
               '对地面使用即可部署。打掉即可回收。', '中立', '哈克南', '厄崔迪', '走私者'],
 }
 
-# names added later, apart from the table above: (Groundcar, Royal Cart). The cart belongs to the story: no item.
+# names added later, apart from the table above: in the order of NEW_IDS. The cart belongs to the story: no item.
+# The id groundcar is the van since 1.6.0: the vehicles and items players own keep working.
+NEW_IDS = ('groundcar', 'royal_cart', 'suspensor_sled', 'suspensor_scarab', 'suspensor_shuttle', 'suspensor_spotter')
 NEW_NAMES = {
-    'en_us': ('Groundcar', 'Royal Cart', 'Suspensor Sled', 'Suspensor Scarab'), 'fr_fr': ('Voiture de sol', 'Chariot royal', 'Traîneau à suspenseurs', 'Scarabée à suspenseurs'),
-    'de_de': ('Bodenwagen', 'Königlicher Wagen', 'Suspensorschlitten', 'Suspensorkäfer'), 'es_es': ('Coche terrestre', 'Carro real', 'Trineo de suspensores', 'Escarabajo de suspensores'),
-    'it_it': ('Auto di superficie', 'Carro reale', 'Slitta a sospensori', 'Scarabeo a sospensori'), 'pt_br': ('Carro terrestre', 'Carro real', 'Trenó de suspensores', 'Escaravelho de suspensores'),
-    'pl_pl': ('Wóz naziemny', 'Królewski wóz', 'Sanie na dryfach', 'Skarabeusz na dryfach'), 'ru_ru': ('Наземный автомобиль', 'Королевская повозка', 'Суспензорные сани', 'Суспензорный скарабей'),
-    'ja_jp': ('地上車', '王の車', 'サスペンサー橇', 'サスペンサー・スカラベ'), 'ko_kr': ('지상차', '왕의 수레', '서스펜서 썰매', '서스펜서 스카라베'),
-    'zh_cn': ('地面车', '皇家御车', '悬浮器滑橇', '悬浮器圣甲虫'),
+    'en_us': ('Suspensor Van', 'Royal Cart', 'Suspensor Sled', 'Suspensor Scarab', 'Suspensor Shuttle', 'Suspensor Spotter'), 'fr_fr': ('Fourgon à suspenseurs', 'Chariot royal', 'Traîneau à suspenseurs', 'Scarabée à suspenseurs', 'Navette à suspenseurs', 'Éclaireur à suspenseurs'),
+    'de_de': ('Suspensor-Transporter', 'Königlicher Wagen', 'Suspensorschlitten', 'Suspensorkäfer', 'Suspensorfähre', 'Suspensorspäher'), 'es_es': ('Furgoneta de suspensores', 'Carro real', 'Trineo de suspensores', 'Escarabajo de suspensores', 'Lanzadera de suspensores', 'Explorador de suspensores'),
+    'it_it': ('Furgone a sospensori', 'Carro reale', 'Slitta a sospensori', 'Scarabeo a sospensori', 'Navetta a sospensori', 'Ricognitore a sospensori'), 'pt_br': ('Furgão de suspensores', 'Carro real', 'Trenó de suspensores', 'Escaravelho de suspensores', 'Transporte de suspensores', 'Batedor de suspensores'),
+    'pl_pl': ('Furgon na dryfach', 'Królewski wóz', 'Sanie na dryfach', 'Skarabeusz na dryfach', 'Prom na dryfach', 'Zwiadowca na dryfach'), 'ru_ru': ('Суспензорный фургон', 'Королевская повозка', 'Суспензорные сани', 'Суспензорный скарабей', 'Суспензорный челнок', 'Суспензорный разведчик'),
+    'ja_jp': ('サスペンサー・バン', '王の車', 'サスペンサー橇', 'サスペンサー・スカラベ', 'サスペンサー・シャトル', 'サスペンサー偵察機'), 'ko_kr': ('서스펜서 밴', '왕의 수레', '서스펜서 썰매', '서스펜서 스카라베', '서스펜서 셔틀', '서스펜서 정찰기'),
+    'zh_cn': ('悬浮器厢车', '皇家御车', '悬浮器滑橇', '悬浮器圣甲虫', '悬浮器穿梭机', '悬浮器侦察机'),
 }
 
 # fuel and kit texts, in the order of the LANG keys of the table
@@ -68,7 +71,8 @@ EXTRA = {
     'item.dune_vehicles.fuel_can': ['Fuel Can', 'Bidon vide', 'Kanister', 'Bidón vacío', 'Tanica vuota', 'Galão vazio', 'Pusty kanister', 'Пустая канистра', '空の燃料缶', '빈 연료통', '空油罐'],
     'item.dune_vehicles.seed_oil_can': ['Seed Oil Can', 'Bidon d’huile de graines', 'Samenöl-Kanister', 'Bidón de aceite de semillas', 'Tanica di olio di semi', 'Galão de óleo de sementes', 'Kanister oleju z nasion', 'Канистра семенного масла', '種油缶', '씨앗 기름통', '籽油罐'],
     'tooltip.dune_vehicles.fuel_can': ['Fill it with seed oil under a Create spout.', 'Remplissez-le d’huile de graines sous un bec verseur Create.', 'Unter einem Create-Ausguss mit Samenöl füllen.', 'Llénalo de aceite de semillas bajo un surtidor de Create.', 'Riempila di olio di semi sotto un erogatore di Create.', 'Encha com óleo de sementes sob um bico de Create.', 'Napełnij olejem z nasion pod wylewką z Create.', 'Наполните семенным маслом под разливочным краном Create.', 'Createの注ぎ口で種油を詰める。', 'Create 주둥이 아래에서 씨앗 기름을 채웁니다.', '在机械动力的注液器下装入籽油。'],
-    'tooltip.dune_vehicles.seed_oil_can': ['Fuel for sandbike, buggy, groundcar and shuttle.', 'Carburant de la moto, du buggy, de la voiture de sol et de la navette.', 'Treibstoff für Sandbike, Buggy, Bodenwagen und Fähre.', 'Combustible para la moto, el buggy, el coche terrestre y la lanzadera.', 'Carburante per moto, buggy, auto di superficie e navetta.', 'Combustível para moto, buggy, carro terrestre e ônibus espacial.', 'Paliwo do motocykla, łazika, wozu naziemnego i promu.', 'Топливо для мотоцикла, багги, наземного автомобиля и челнока.', 'サンドバイク・バギー・地上車・シャトルの燃料。', '모래 바이크, 버기, 지상차, 셔틀의 연료입니다.', '沙地摩托、越野车、地面车和穿梭机的燃料。'],
+    'tooltip.dune_vehicles.seed_oil_can': ['Fuel for the sandbike, the buggy, the suspensor van and the Shuttle ship.', 'Carburant de la moto, du buggy, du fourgon à suspenseurs et du vaisseau Navette.', 'Treibstoff für Sandbike, Buggy, Suspensor-Transporter und das Raumschiff Fähre.', 'Combustible para la moto, el buggy, la furgoneta de suspensores y la nave Lanzadera.', 'Carburante per moto, buggy, furgone a sospensori e per l’astronave Navetta.', 'Combustível para moto, buggy, furgão de suspensores e para a nave Ônibus espacial.', 'Paliwo do motocykla, łazika, furgonu na dryfach i statku Prom.', 'Топливо для мотоцикла, багги, суспензорного фургона и корабля «Челнок».', 'サンドバイク・バギー・サスペンサー・バン・宇宙船シャトルの燃料。', '모래 바이크, 버기, 서스펜서 밴, 우주선 셔틀의 연료입니다.', '沙地摩托、越野车、悬浮器厢车和穿梭机飞船的燃料。'],
+    'hud.dune_vehicles.no_room': ['Not enough room here for the nose and the tail.', 'Pas assez de place ici pour le nez et la queue.', 'Hier ist nicht genug Platz für Bug und Heck.', 'No hay sitio aquí para el morro y la cola.', 'Qui non c’è spazio per il muso e la coda.', 'Não há espaço aqui para o nariz e a cauda.', 'Za mało miejsca na dziób i ogon.', 'Здесь не хватает места для носа и хвоста.', '機首と尾部が入る広さがありません。', '기수와 꼬리가 들어갈 공간이 부족합니다.', '这里放不下机头和机尾。'],
     'message.dune_vehicles.refined_only': ['This engine does not run on seed oil', 'Ce moteur ne tourne pas à l’huile de graines', 'Dieser Motor läuft nicht mit Samenöl', 'Este motor no funciona con aceite de semillas', 'Questo motore non va a olio di semi', 'Este motor não funciona com óleo de sementes', 'Ten silnik nie pracuje na oleju z nasion', 'Этот двигатель не работает на семенном масле', 'このエンジンは種油では動かない', '이 엔진은 씨앗 기름으로 작동하지 않습니다', '这台引擎不能用籽油'],
     'item.dune_vehicles.kit_bag': ['Saddlebag Kit', 'Kit de sacoches', 'Satteltaschen-Kit', 'Kit de alforjas', 'Kit di borse laterali', 'Kit de alforjes', 'Zestaw sakw', 'Комплект сумок', 'サドルバッグキット', '안장 가방 키트', '鞍包套件'],
     'item.dune_vehicles.kit_tank': ['Extra Tank Kit', 'Kit de réservoir', 'Zusatztank-Kit', 'Kit de depósito extra', 'Kit serbatoio extra', 'Kit de tanque extra', 'Zestaw dodatkowego baku', 'Комплект доп. бака', '増槽キット', '보조 연료통 키트', '副油箱套件'],
@@ -147,11 +151,10 @@ def write_data(res, save, variants, houses):
         assert len(row) == len(KEYS) - 3, lang
         values = row[:3] + row[:3] + row[3:]
         names = dict(zip(KEYS, values))
-        car, cart, sled, scarab = NEW_NAMES[lang]
-        names.update({'item.dune_vehicles.groundcar': car, 'entity.dune_vehicles.groundcar': car,
-                      'entity.dune_vehicles.royal_cart': cart,
-                      'item.dune_vehicles.suspensor_sled': sled, 'entity.dune_vehicles.suspensor_sled': sled,
-                      'item.dune_vehicles.suspensor_scarab': scarab, 'entity.dune_vehicles.suspensor_scarab': scarab})
+        for name, text in zip(NEW_IDS, NEW_NAMES[lang], strict=True):
+            names['entity.dune_vehicles.' + name] = text
+            if name in NAMES:
+                names['item.dune_vehicles.' + name] = text
         names.update({key: values[LOCALES.index(lang)] for key, values in EXTRA.items()})
         save(os.path.join(assets, 'lang', lang + '.json'), names)
     for name in NAMES:

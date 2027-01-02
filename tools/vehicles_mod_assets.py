@@ -8,10 +8,13 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vehicles_mod_floaters as floaters
 import vehicles_mod_models as vm
+import vehicles_mod_voxel as voxel
 from vehicles_mod_buggies import BUGGIES, EMBLEMS, HOUSES, PALETTES
 from vehicles_mod_data import write_data
 from vehicles_mod_icons import write_icons
+from vehicles_mod_uv import faces_uv, pack_uv, size_px
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mods-src', 'dune-vehicles')
 RES = os.path.join(ROOT, 'src', 'main', 'resources')
@@ -29,7 +32,6 @@ BASE = {
     'buggy': {'pattern': 'comb', 'ground': (38, 60, 50), 'sign': (202, 198, 172), 'sign2': (150, 146, 104), 'coat': (76, 101, 88), 'gold': (150, 146, 104), 'trim': (98, 84, 66), 'iron': (44, 46, 46), 'plate': (50, 54, 52), 'kit': (146, 150, 138), 'kit2': (158, 128, 72),
               'pale': (150, 152, 140), 'tire': (34, 34, 35), 'lug': (46, 46, 47), 'metal': (100, 104, 104), 'eye': (206, 74, 40),
               'glass': (196, 208, 206), 'seat': (70, 56, 44), 'cloth': (136, 122, 92)},
-    'groundcar': {'hull': (150, 128, 98), 'accent': (92, 70, 50)},
     'royal_cart': {'hull': (120, 96, 68), 'accent': (190, 152, 78)},
     'suspensor_sled': {'bronze': (72, 55, 44), 'accent': (108, 86, 62), 'seat': (90, 58, 36), 'deck': (68, 60, 54),
                        'blue': (34, 50, 92), 'gold': (188, 154, 78), 'screen': (18, 22, 30), 'glow': (250, 214, 140)},
@@ -40,36 +42,6 @@ PLATES = ('coat', 'plate', 'pale', 'trim', 'iron', 'band', 'kit', 'kit2', 'steel
 FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
          'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
          'glass': (150, 200, 214), 'smoke': (70, 54, 46), 'glow': (120, 214, 228)}
-
-
-def size_px(cube):
-    # box UV uses the floored integer size, like the game
-    return [int(math.floor(s)) for s in cube['size']]
-
-
-def pack_uv(model, width=256):
-    cubes = [c for b in model.bones for c in b['cubes']]
-    x = y = row = 0
-    for c in sorted(cubes, key=lambda c: -(size_px(c)[1] + size_px(c)[2])):
-        dx, dy, dz = size_px(c)
-        w, h = 2 * dz + 2 * dx + 1, dz + dy + 1
-        if x + w > width:
-            x, y, row = 0, y + row, 0
-        c['uv'] = [x, y]
-        x, row = x + w, max(row, h)
-    height = 64
-    while height < y + row:
-        height *= 2
-    return width, height
-
-
-def faces_uv(c):
-    """Texture rectangles (u, v, w, h) of the six faces, named in friendly directions."""
-    u, v = c['uv']
-    dx, dy, dz = size_px(c)
-    return {'top': (u + dz, v, dx, dz), 'bottom': (u + dz + dx, v, dx, dz),
-            'right': (u, v + dz, dz, dy), 'front': (u + dz, v + dz, dx, dy),
-            'left': (u + dz + dx, v + dz, dz, dy), 'back': (u + 2 * dz + dx, v + dz, dx, dy)}
 
 
 def noise(rng, h, w, amp):
@@ -353,9 +325,9 @@ def render(qs, tex, yaw, pitch, size=600, scale=None, bg=(214, 188, 140, 255), p
 
 
 def icon(model, name, tex):
-    rots = vm.pose(name, name == 'ornithopter', 1.2)
+    rots = floaters.LANDED if name == 'suspensor_spotter' else vm.pose(name, name == 'ornithopter', 1.2)
     yaw, pitch = ICON_VIEW.get(name, (140 if name == 'ornithopter' else 125, 28))
-    big = render(quads(model, rots), tex, yaw, pitch, size=256, bg=(0, 0, 0, 0), panes_last=name == 'buggy')
+    big = render(quads(model, rots), tex, yaw, pitch, size=256, bg=(0, 0, 0, 0), panes_last=name == 'buggy' or name in floaters.MODELS)
     small = np.array(big.resize((30, 30), Image.LANCZOS))
     out = np.zeros((32, 32, 4), np.uint8)
     out[1:31, 1:31] = small
@@ -369,7 +341,10 @@ def icon(model, name, tex):
 
 
 # A dark body with dark glass reads as a loaf at 32 pixels: its icon alone gets clearer panes and light.
-ICON_TINT = {'suspensor_scarab': {'smoke': (132, 160, 168, 255), 'glow': (255, 206, 122, 255), 'lamp': (255, 232, 170, 255)}}
+ICON_TINT = {'groundcar': {'smoke': (64, 84, 98, 255)},
+             'suspensor_shuttle': {'smoke': (150, 176, 186, 255)},
+             'suspensor_spotter': {'glass': (176, 190, 182, 255)},
+             'suspensor_scarab': {'smoke': (132, 160, 168, 255), 'glow': (255, 206, 122, 255), 'lamp': (255, 232, 170, 255)}}
 
 
 def icon_texture(model, name, tex):
@@ -387,13 +362,14 @@ def icon_texture(model, name, tex):
 
 
 # Icons seen from another angle than the usual one: (yaw, pitch).
-ICON_VIEW = {'buggy': (48, 24), 'suspensor_scarab': (32, 18)}
+ICON_VIEW = {'buggy': (48, 24), 'suspensor_scarab': (32, 18), 'groundcar': (42, 20), 'suspensor_shuttle': (52, 24),
+             'suspensor_spotter': (34, 12)}
 
 
 def icon_for(model, name, pal, size, tex):
     """The icon of a model; the scarab's is drawn with thicker headlights and intake blades, or they vanish at 32 px."""
-    if name not in ICON_TINT:
-        return icon(model, name, tex)
+    if name != 'suspensor_scarab':
+        return icon(model, name, icon_texture(model, name, tex))
     bold = copy.deepcopy(model)
     for bone in bold.bones:
         for c in bone['cubes']:
@@ -438,20 +414,21 @@ def main():
     preview = sys.argv[1] if len(sys.argv) > 1 else None
     for d in ('textures/entity', 'textures/item'):
         os.makedirs(os.path.join(ASSETS, d), exist_ok=True)
-    for name, build in vm.MODELS.items():
+    for name, build in {**vm.MODELS, **floaters.MODELS}.items():
         model = build()
-        size = pack_uv(model)
+        drift = name in floaters.MODELS
+        size = pack_uv(model, 512) if drift else pack_uv(model)
         save_json(os.path.join(ASSETS, 'vehicle_models', name + '.json'),
                   {'texture': size, 'bones': model.bones})
         variants = list(VARIANTS) if name == 'ornithopter' else ['']
         for i, variant in enumerate(variants):
-            pal = VARIANTS[variant] if variant else dict(VARIANTS['neutral'], **BASE[name])
+            pal = floaters.PALETTES[name] if drift else VARIANTS[variant] if variant else dict(VARIANTS['neutral'], **BASE[name])
             if name == 'buggy':
                 pal['bitmap'] = EMBLEMS['atreides']
-            tex = paint(model, size, pal, 7)
+            tex = voxel.paint(model, size, pal) if drift else paint(model, size, pal, 7)
             suffix = '_' + variant if i else ''
             tex.save(os.path.join(ASSETS, 'textures', 'entity', name + suffix + '.png'))
-            if name in ('suspensor_sled', 'suspensor_scarab'):   # lit texels, drawn again at full brightness by the renderer
+            if drift or name in ('suspensor_sled', 'suspensor_scarab'):   # lit texels, drawn again at full brightness by the renderer
                 lit = Image.new('RGBA', tex.size)
                 for bone in model.bones:
                     for c in bone['cubes']:
