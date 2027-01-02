@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Pictures of the nine CurseForge pages (the modpack and our eight mods), in the style of the
+"""Pictures of the ten CurseForge pages (the modpack and our nine mods), in the style of the
 in-game interface (tools/visuals/ui_style.py).
 
     set MINECRAFT_JAR=<game folder>/versions/1.21.1/1.21.1.jar
@@ -342,6 +342,14 @@ def ships():
           [(show('house-frigates-4'), 'Corrino'), (show('house-frigates-5'), 'Smugglers')]])
 
 
+def defenses():
+    header('dune-defenses', crop(own('turret_houses'), (0.135, 0.245, 0.855, 0.73)), 'DUNE', 'DEFENSES',
+           'A turret that hides underground', 0)
+    one('dune-defenses_1', crop(own('turret_plan'), (0.12, 0.3, 0.88, 1)), 'The plan: pale blocks are still to be placed')
+    one('dune-defenses_2', crop(own('turret_firing'), (0.02, 0, 0.88, 0.97)), 'The Atreides turret fires at a phantom')
+    one('dune-defenses_3', crop(own('turret_doors'), (0.1, 0.24, 0.9, 0.9)), 'The doors open and the head comes up')
+
+
 def interface():
     header('dune-ui', show('atomics-1'), 'DUNE', 'INTERFACE', 'House choice, dialogues and journal', 0.35)
     one('dune-ui_1', own('choose_house'), 'The House choice screen (English client)')
@@ -350,7 +358,7 @@ def interface():
 
 ALL = {'modpack': modpack, 'dune-guide': guide, 'dune-world': world, 'dune-pillards': pillards,
        'dune-creatures': creatures, 'dune-vehicles': vehicles, 'dune-worms': worms, 'dune-ships': ships,
-       'dune-ui': interface}
+       'dune-defenses': defenses, 'dune-ui': interface}
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or ALL:
