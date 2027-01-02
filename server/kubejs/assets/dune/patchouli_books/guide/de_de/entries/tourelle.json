@@ -7,7 +7,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Ein Flugabwehrturm, der aus dem Dach fährt. Setzen Sie die Turmsteuerung auf eine Welle mit mindestens 16 U/min und klicken Sie: Der Bauplan erscheint Schicht für Schicht, eine Nachricht nennt den nächsten Block.$(br2)Schleichen und klicken wechselt den Plan: Atreides oder Harkonnen."
+   "text": "Ein Flugabwehrturm, der aus dem Dach fährt. Setzen Sie die Turmsteuerung zwei Blöcke über den Boden und klicken Sie: Der Bauplan erscheint Schicht für Schicht, eine Nachricht nennt den nächsten Block. Mindestens 16 U/min kommen durch die untere Welle auf Ihrer Seite.$(br2)Schleichen und klicken wechselt den Plan."
   },
   {
    "type": "patchouli:text",

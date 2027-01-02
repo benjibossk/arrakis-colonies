@@ -7,7 +7,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Una torretta antiaerea che esce dal tetto. Mettete il comando della torretta su un albero a 16 giri/min o più e cliccate: il progetto appare strato per strato e un messaggio indica il blocco successivo.$(br2)Accovacciati, un clic cambia il progetto: Atreides o Harkonnen."
+   "text": "Una torretta antiaerea che esce dal tetto. Mettete il comando due blocchi sopra il suolo e cliccate: il progetto appare strato per strato, un messaggio indica il blocco successivo. La rotazione, 16 giri/min o più, entra dall'albero in basso, dal vostro lato.$(br2)Accovacciati, un clic cambia il progetto: Atreides o Harkonnen."
   },
   {
    "type": "patchouli:text",

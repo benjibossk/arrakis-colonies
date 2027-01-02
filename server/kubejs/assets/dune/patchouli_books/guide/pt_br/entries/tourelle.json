@@ -7,7 +7,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Uma torre antiaérea que sai do telhado. Coloque o controle da torre sobre um eixo a 16 RPM ou mais e clique: a planta aparece camada por camada e uma mensagem diz o próximo bloco.$(br2)Agachado, um clique troca a planta: Atreides ou Harkonnen."
+   "text": "Uma torre antiaérea que sai do telhado. Coloque o controle da torre dois blocos acima do chão e clique: a planta aparece camada por camada e uma mensagem diz o próximo bloco. A rotação, 16 RPM ou mais, entra pelo eixo de baixo, do lado em que você estava.$(br2)Agachado, um clique troca a planta: Atreides ou Harkonnen."
   },
   {
    "type": "patchouli:text",

@@ -83,6 +83,6 @@ public final class EnemyShips extends SavedData {
         }
         BoundingBox3dc b = body.boundingBox();
         AABB box = new AABB(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ());
-        return level.getEntitiesOfClass(Player.class, box.inflate(1)).isEmpty() ? box : null;
+        return level.players().stream().anyMatch(player -> box.inflate(1).intersects(player.getBoundingBox())) ? null : box;
     }
 }

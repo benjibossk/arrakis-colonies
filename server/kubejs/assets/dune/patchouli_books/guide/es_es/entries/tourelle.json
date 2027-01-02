@@ -7,7 +7,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Una torreta antiaérea que sale del tejado. Ponga el control de torreta sobre un eje a 16 RPM o más y haga clic: el plano aparece capa por capa y un mensaje nombra el siguiente bloque.$(br2)Agachado, un clic cambia el plano: Atreides o Harkonnen."
+   "text": "Una torreta antiaérea que sale del tejado. Ponga el control de torreta dos bloques sobre el suelo y haga clic: el plano aparece capa por capa y un mensaje nombra el siguiente bloque. La rotación, 16 RPM o más, entra por el eje de abajo, del lado donde estaba usted.$(br2)Agachado, un clic cambia el plano: Atreides o Harkonnen."
   },
   {
    "type": "patchouli:text",

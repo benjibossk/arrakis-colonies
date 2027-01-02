@@ -7,7 +7,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "An anti-air turret that rises out of a roof. Set the turret control on a shaft turning at 16 RPM or more, then click it: the plan appears, layer by layer, and a message names the next block.$(br2)Sneak and click to change the plan: Atreides or Harkonnen."
+   "text": "An anti-air turret that rises out of a roof. Set the turret control two blocks above the floor, then click it: the plan appears layer by layer, and a message names the next block. Rotation, 16 RPM or more, comes in by the low shaft, on the side you placed it from.$(br2)Sneak and click to change the plan: Atreides or Harkonnen."
   },
   {
    "type": "patchouli:text",

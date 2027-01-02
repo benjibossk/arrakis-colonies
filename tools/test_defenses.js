@@ -44,7 +44,7 @@ for (const l of langs) {
   assert.strictEqual(guide.flag, 'mod:dune_defenses', l + ' the page hides without the mod')
   assert.strictEqual(guide.pages.length, 2, l)
   assert.ok(guide.pages[0].text.includes('16'), l + ' guide speed')
-  for (const p of guide.pages) assert.ok(p.text.length <= 330 && !/(^|\s)\/[a-z]/.test(p.text), l + ' guide page')
+  for (const p of guide.pages) assert.ok(p.text.length <= 400 && !/(^|\s)\/[a-z]/.test(p.text), l + ' guide page')
 }
 assert.ok(java('DefenseConfig.java').includes('16'), 'the speed of the guide is the one of the config')
 

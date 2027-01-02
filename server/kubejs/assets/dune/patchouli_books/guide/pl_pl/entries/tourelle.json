@@ -7,7 +7,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Wieżyczka przeciwlotnicza wysuwana z dachu. Postaw sterownik na wale o prędkości co najmniej 16 obr./min i kliknij: plan pojawia się warstwa po warstwie, a komunikat podaje następny blok.$(br2)Kliknięcie w kucki zmienia plan: Atrydzi lub Harkonnenowie."
+   "text": "Wieżyczka przeciwlotnicza wysuwana z dachu. Postaw sterownik dwa bloki nad podłogą i kliknij: plan pojawia się warstwa po warstwie, a komunikat podaje następny blok. Obroty, co najmniej 16 obr./min, wchodzą dolnym wałem od strony, z której go postawiono.$(br2)Kliknięcie w kucki zmienia plan: Atrydzi lub Harkonnenowie."
   },
   {
    "type": "patchouli:text",
