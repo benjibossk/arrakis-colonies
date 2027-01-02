@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Found the Colony",
-  "Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you."
+  "Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you. House Atreides: the title comes first, see the Duke's officer on Caladan."
  ],
  "c025/builder": [
   "The First Builder",
@@ -625,7 +625,7 @@
  ],
  "c11/sandbike": [
   "The Sandbike",
-  "Fast, light, one seat. Feed it coal with a right-click. Sand still carries the noise of an engine: keep moving, and stop on rock."
+  "Fast, light, one seat. Fill a can with seed oil, then right-click to refuel. Sand still carries the noise of an engine: keep moving, and stop on rock."
  ],
  "c11/buggy": [
   "The Dune Buggy",
@@ -648,11 +648,11 @@
  "c00h": "The Home World",
  "c00h/atreides_meet": [
   "Orders from Caladan",
-  "Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport."
+  "Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport. Before a colony, the town must trust you: help its people."
  ],
  "c00h/atreides_ship": [
   "The Ship to Arrakis",
-  "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+  "Buy your passage to Arrakis at the Guild counter: 30 solari. Short of money? Your officer pays for cobblestone or logs, three times a day."
  ],
  "c00h/harkonnen_meet": [
   "Orders from Giedi Prime",
@@ -660,7 +660,7 @@
  ],
  "c00h/harkonnen_ship": [
   "The Ship to Arrakis",
-  "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+  "Buy your passage to Arrakis at the Guild counter: 30 solari. Short of money? Your officer pays for cobblestone or logs, three times a day."
  ],
  "c00h/corrino_meet": [
   "The Will of the Emperor",
@@ -668,7 +668,7 @@
  ],
  "c00h/corrino_ship": [
   "The Ship to Arrakis",
-  "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+  "Buy your passage to Arrakis at the Guild counter: 30 solari. Short of money? Your officer pays for cobblestone or logs, three times a day."
  ],
  "c00h/bene_gesserit_meet": [
   "The Word of the Sisterhood",
@@ -676,7 +676,7 @@
  ],
  "c00h/bene_gesserit_ship": [
   "The Ship to Arrakis",
-  "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+  "Buy your passage to Arrakis at the Guild counter: 30 solari. Short of money? Your officer pays for cobblestone or logs, three times a day."
  ],
  "cf_atreides/home": [
   "Green Hills of Caladan",

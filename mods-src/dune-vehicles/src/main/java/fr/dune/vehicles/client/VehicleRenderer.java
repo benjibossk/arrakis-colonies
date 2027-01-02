@@ -3,6 +3,7 @@ package fr.dune.vehicles.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import fr.dune.vehicles.Kit;
 import fr.dune.vehicles.DuneVehicles;
 import fr.dune.vehicles.VehicleEntity;
 import fr.dune.vehicles.VehicleKind;
@@ -44,6 +45,13 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
     public void render(VehicleEntity entity, float yaw, float partialTick, PoseStack poseStack,
             MultiBufferSource buffers, int light) {
         animate(entity, partialTick);
+        // one model serves every vehicle of the kind: set on each render
+        for (Kit kit : Kit.values()) {
+            ModelPart part = model.bones.get("kit_" + kit.id);
+            if (part != null) {
+                part.visible = kit.in(entity.kitMask());
+            }
+        }
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - yaw));
         poseStack.scale(-1.0F, -1.0F, 1.0F);

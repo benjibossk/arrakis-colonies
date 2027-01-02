@@ -3,6 +3,9 @@ package fr.dune.vehicles;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -53,8 +56,18 @@ public final class VehicleItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-        int fuel = data.copyTag().getInt("Fuel");
-        lines.add(Component.translatable("tooltip.dune_vehicles.fuel", fuel * 100 / VehicleEntity.MAX_FUEL)
+        CompoundTag tag = data.copyTag();
+        int fuel = tag.getInt("Fuel");
+        int mask = 0;
+        ListTag kits = tag.getList("Kits", Tag.TAG_STRING);
+        for (int i = 0; i < kits.size(); i++) {
+            Kit kit = Kit.of(kits.getString(i));
+            if (kit != null) {
+                mask |= kit.bit();
+                lines.add(Component.translatable("item.dune_vehicles.kit_" + kit.id).withStyle(ChatFormatting.BLUE));
+            }
+        }
+        lines.add(Component.translatable("tooltip.dune_vehicles.fuel", fuel * 100 / KitRules.maxFuel(mask))
                 .withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("tooltip.dune_vehicles.use").withStyle(ChatFormatting.GRAY));
         if (kind.flies()) {

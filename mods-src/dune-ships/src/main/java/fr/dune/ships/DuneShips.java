@@ -6,7 +6,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +17,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -33,10 +33,6 @@ import org.slf4j.LoggerFactory;
 public final class DuneShips {
     public static final String MODID = "dune_ships";
     public static final Logger LOGGER = LoggerFactory.getLogger("Dune Ships");
-
-    /** Same fuels as the vehicles of dune_vehicles. */
-    public static final TagKey<Item> FUEL =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("dune_vehicles", "fuel"));
 
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
@@ -90,6 +86,7 @@ public final class DuneShips {
         COMPONENTS.register(modBus);
         TABS.register(modBus);
         modBus.addListener(ShipNetwork::register);
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(new Fuels()));
         modBus.addListener((DataPackRegistryEvent.NewRegistry event) -> event.dataPackRegistry(
                 ShipDefinition.REGISTRY, ShipDefinition.CODEC, ShipDefinition.CODEC));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> ShipCommands.register(event.getDispatcher()));

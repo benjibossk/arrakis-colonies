@@ -74,6 +74,8 @@ function duneFonderColonie(ctx, pos, pack, nom) {
     hut.setStructurePack(Packs.getStructurePack(pack))
     let colonie = Manager.createColony(level, pos, joueur, nom, pack)
     colonie.getServerBuildingManager().addNewBuilding(hut, level)
+    // founded by an operator: never given up for want of the title (dune_found.js)
+    if (fndDue(joueur)) fndFree(src.server, joueur)
     let maison = duneMaison(String(pack).toLowerCase())
     if (DUNE_DRAPEAUX[maison]) {
       duneDrapeau(ctx, pos, maison)

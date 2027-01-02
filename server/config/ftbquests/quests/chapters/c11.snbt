@@ -25,7 +25,7 @@
 			dependencies: ["42BE5D6AA8624856"]
 			id: "0AEDCF96C0EEF774"
 			rewards: [
-				{ count: 16, id: "34EC0EB6B17AA741", item: { count: 1, id: "minecraft:coal" }, type: "item" }
+				{ count: 2, id: "34EC0EB6B17AA741", item: { count: 1, id: "dune_vehicles:seed_oil_can" }, type: "item" }
 				{ count: 8, id: "2C74027A7137DEBD", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
 			]
 			tasks: [
@@ -38,7 +38,7 @@
 			dependencies: ["0AEDCF96C0EEF774"]
 			id: "725A56BBAD98EFCF"
 			rewards: [
-				{ count: 32, id: "230AD722DDB9A751", item: { count: 1, id: "minecraft:coal" }, type: "item" }
+				{ count: 4, id: "230AD722DDB9A751", item: { count: 1, id: "dune_vehicles:seed_oil_can" }, type: "item" }
 				{ count: 2, id: "50D658D8AA2AC583", item: { count: 1, id: "dune:literjon" }, type: "item" }
 			]
 			tasks: [
@@ -65,7 +65,7 @@
 			id: "51A2472A4034B7E4"
 			rewards: [
 				{ count: 16, id: "6084E624ADEC3200", item: { count: 1, id: "dunemm:spice" }, team_reward: true, type: "item" }
-				{ count: 32, id: "4ABBA236B71DCCFD", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "4ABBA236B71DCCFD", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "3EF29201B1FA9310", item: { count: 1, id: "dune_vehicles:ornithopter" }, type: "item" }
