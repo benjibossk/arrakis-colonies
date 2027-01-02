@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Fondare la colonia",
-  "Posa il municipio con lo strumento di costruzione, nello stile della tua Casata, poi usa il blocco per fondare la colonia. I primi quattro coloni arrivano da soli. Il terreno intorno ora è tuo."
+  "Posa il municipio con lo strumento di costruzione, nello stile della tua Casata, poi usa il blocco per fondare la colonia. I primi quattro coloni arrivano da soli. Il terreno intorno ora è tuo. Casa Atreides: prima serve il titolo; parla con l'ufficiale del duca su Caladan."
  ],
  "c025/builder": [
   "Il primo costruttore",
@@ -648,11 +648,11 @@
  "c00h": "Il mondo natale",
  "c00h/atreides_meet": [
   "Ordini da Caladan",
-  "Parla con l'ufficiale Atreides, dietro il banco della Gilda nello spazioporto di Caladan."
+  "Parla con l'ufficiale Atreides, dietro il banco della Gilda nello spazioporto di Caladan. Prima di una colonia, la città deve fidarsi di te: aiuta la sua gente."
  ],
  "c00h/atreides_ship": [
   "La nave per Arrakis",
-  "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+  "Compra il passaggio per Arrakis al banco della Gilda: 30 solari. A corto di soldi? Il tuo ufficiale paga pietrisco o tronchi, tre volte al giorno."
  ],
  "c00h/harkonnen_meet": [
   "Ordini da Giedi Primo",
@@ -660,7 +660,7 @@
  ],
  "c00h/harkonnen_ship": [
   "La nave per Arrakis",
-  "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+  "Compra il passaggio per Arrakis al banco della Gilda: 30 solari. A corto di soldi? Il tuo ufficiale paga pietrisco o tronchi, tre volte al giorno."
  ],
  "c00h/corrino_meet": [
   "La volontà dell'Imperatore",
@@ -668,7 +668,7 @@
  ],
  "c00h/corrino_ship": [
   "La nave per Arrakis",
-  "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+  "Compra il passaggio per Arrakis al banco della Gilda: 30 solari. A corto di soldi? Il tuo ufficiale paga pietrisco o tronchi, tre volte al giorno."
  ],
  "c00h/bene_gesserit_meet": [
   "La parola della Sorellanza",
@@ -676,7 +676,7 @@
  ],
  "c00h/bene_gesserit_ship": [
   "La nave per Arrakis",
-  "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+  "Compra il passaggio per Arrakis al banco della Gilda: 30 solari. A corto di soldi? Il tuo ufficiale paga pietrisco o tronchi, tre volte al giorno."
  ],
  "cf_atreides/home": [
   "Le verdi colline di Caladan",

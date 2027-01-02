@@ -90,7 +90,7 @@
 			dependencies: ["635D114EB0A9F0AD", "796F10C802B821CE"]
 			id: "3B6AEAD8FE7BCD38"
 			rewards: [
-				{ count: 32, id: "0B334A01CFBF2363", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "0B334A01CFBF2363", permission_level: 2, silent: true, type: "command" }
 				{ count: 16, id: "366A2DC4ED344547", item: { count: 1, id: "minecraft:iron_ingot" }, type: "item" }
 			]
 			size: 1.5d

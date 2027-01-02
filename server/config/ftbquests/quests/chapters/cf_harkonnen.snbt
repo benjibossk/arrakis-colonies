@@ -73,7 +73,7 @@
 			dependencies: ["20EDC41CD8F85DAF"]
 			id: "348B242C56F9003D"
 			rewards: [
-				{ count: 32, id: "0B707D4689D375C9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "0B707D4689D375C9", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "0720703CD4DB81B6", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -112,7 +112,7 @@
 			dependencies: ["5A6784D946DCEEBC"]
 			id: "68FBCADA972C3C58"
 			rewards: [
-				{ count: 96, id: "43243CABD7AB500C", item: { count: 1, id: "dune:solari" }, team_reward: true, type: "item" }
+				{ command: "/dune_pot_team {p} 96", icon: { count: 1, id: "dune:solari" }, id: "43243CABD7AB500C", permission_level: 2, silent: true, team_reward: true, type: "command" }
 				{ command: "/dune_rep {p} 3 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "1233FCD648E4BF74", permission_level: 2, silent: true, type: "command" }
 			]
 			repeat_cooldown: 1200
@@ -127,7 +127,7 @@
 			icon: { count: 1, id: "dune:fanion_harkonnen" }
 			id: "7F24C1E83A6D0B95"
 			rewards: [
-				{ count: 64, id: "1A95D3B7604EF82C", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "1A95D3B7604EF82C", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 10 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "2C60E8F4915BA7D3", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -141,7 +141,7 @@
 			icon: { count: 1, id: "minecraft:coal" }
 			id: "705CC09B61AC2615"
 			rewards: [
-				{ count: 32, id: "069178E4A51C835E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "069178E4A51C835E", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "23B44C95A2F40E36", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -155,7 +155,7 @@
 			icon: { count: 1, id: "dunemm:spice" }
 			id: "052E6DA19AC80268"
 			rewards: [
-				{ count: 48, id: "11B32CF6D87F311C", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 48", icon: { count: 1, id: "dune:solari" }, id: "11B32CF6D87F311C", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "0A90F1B9E46A2A7A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -169,7 +169,7 @@
 			icon: { count: 1, id: "dune:windtrap" }
 			id: "080B47911098D412"
 			rewards: [
-				{ count: 16, id: "1385AED72B2916F9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "1385AED72B2916F9", permission_level: 2, silent: true, type: "command" }
 				{ count: 2, id: "2F5617F032F72FF5", item: { count: 1, id: "dune:literjon" }, type: "item" }
 			]
 			tasks: [
@@ -183,7 +183,7 @@
 			icon: { count: 1, id: "dune:mat_harkonnen" }
 			id: "1C55C24A2FE8EA76"
 			rewards: [
-				{ count: 32, id: "0D5BD457BF59FB83", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "0D5BD457BF59FB83", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "31B33243A99BF972", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -197,7 +197,7 @@
 			icon: { count: 1, id: "dune:fanion_harkonnen" }
 			id: "1233C43CDA124143"
 			rewards: [
-				{ count: 16, id: "3ECD22014FF0B08C", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "3ECD22014FF0B08C", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "71C8F667288E02CB", type: "custom" }
@@ -210,7 +210,7 @@
 			icon: { count: 1, id: "dune:mat_harkonnen" }
 			id: "513D5FDD9760D000"
 			rewards: [
-				{ count: 48, id: "38C0F67B8E36B6C9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 48", icon: { count: 1, id: "dune:solari" }, id: "38C0F67B8E36B6C9", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 10 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "5CB1B4BEC114C578", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -224,7 +224,7 @@
 			icon: { count: 1, id: "dunemm:plasteel_sword" }
 			id: "4AA5E6285201C4B0"
 			rewards: [
-				{ count: 64, id: "0655507647AC7770", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "0655507647AC7770", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "577CD7A299C9534D", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
 				{ command: "/dune_rep {p} 10 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "58BF5768701F39AC", permission_level: 2, silent: true, type: "command" }
 			]
@@ -240,7 +240,7 @@
 			icon: { count: 1, id: "dune:etendard_harkonnen" }
 			id: "4C803F6E0D511780"
 			rewards: [
-				{ count: 128, id: "4383ED70BC16CA63", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 128", icon: { count: 1, id: "dune:solari" }, id: "4383ED70BC16CA63", permission_level: 2, silent: true, type: "command" }
 				{ count: 8, id: "7E406FFBE78E3B17", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
 			]
 			size: 1.5d
@@ -255,7 +255,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutminer" }
 			id: "37AEBB2201AB31BC"
 			rewards: [
-				{ count: 16, id: "37694B8D47501C7B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "37694B8D47501C7B", permission_level: 2, silent: true, type: "command" }
 				{ count: 16, id: "52D7A228D35D620F", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -269,7 +269,7 @@
 			icon: { count: 1, id: "dune:muster_harkonnen" }
 			id: "149F87D237EAD028"
 			rewards: [
-				{ count: 16, id: "6B2DAC8C83B9DDA9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "6B2DAC8C83B9DDA9", permission_level: 2, silent: true, type: "command" }
 				{ count: 2, id: "5539A74096CE1C9E", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -283,7 +283,7 @@
 			icon: { count: 1, id: "create:mechanical_press" }
 			id: "648355819D967DC6"
 			rewards: [
-				{ count: 16, id: "4BB903F564154588", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "4BB903F564154588", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "6CB0F944E7822F11", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -297,7 +297,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutsmeltery" }
 			id: "3EFD0290640E0324"
 			rewards: [
-				{ count: 24, id: "72D514E5D6141CE1", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "72D514E5D6141CE1", permission_level: 2, silent: true, type: "command" }
 				{ count: 32, id: "7B09407D9A86C317", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -311,7 +311,7 @@
 			icon: { count: 1, id: "dune:muster_harkonnen" }
 			id: "37F73C0B6E992769"
 			rewards: [
-				{ count: 24, id: "10DB679B8E36CE83", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "10DB679B8E36CE83", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "2E904F2935FC4F84", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -325,7 +325,7 @@
 			icon: { count: 1, id: "create:crushing_wheel" }
 			id: "641C9C6F8CDA246B"
 			rewards: [
-				{ count: 24, id: "31E8CB7A0C9F9DFE", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "31E8CB7A0C9F9DFE", permission_level: 2, silent: true, type: "command" }
 				{ count: 8, id: "5BC23CDF7B8E821D", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -339,7 +339,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutblacksmith" }
 			id: "53526C52FC5FDC11"
 			rewards: [
-				{ count: 32, id: "70ED1C6A340D820D", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "70ED1C6A340D820D", permission_level: 2, silent: true, type: "command" }
 				{ count: 48, id: "25609D04525BBAB6", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -353,7 +353,7 @@
 			icon: { count: 1, id: "dune:muster_harkonnen" }
 			id: "61774874DDD48DAF"
 			rewards: [
-				{ count: 32, id: "69D2DCC26FBB6923", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "69D2DCC26FBB6923", permission_level: 2, silent: true, type: "command" }
 				{ count: 6, id: "260BA4006F0A52E8", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -367,7 +367,7 @@
 			icon: { count: 1, id: "create:mechanical_drill" }
 			id: "154D1DF25F235E63"
 			rewards: [
-				{ count: 32, id: "3FCAD4085AAB7516", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "3FCAD4085AAB7516", permission_level: 2, silent: true, type: "command" }
 				{ count: 12, id: "2110DF2C843B1C36", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [

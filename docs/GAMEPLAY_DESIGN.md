@@ -202,13 +202,13 @@ Why before and not after 20 minutes: the choice now decides the place, the kit a
 
 | House | Starts on | Then |
 | --- | --- | --- |
-| Atreides | Caladan | free passage to the crash site |
-| Harkonnen | Giedi Prime | free passage to the bunker |
-| Corrino | Kaitain | free passage to their site |
-| Bene Gesserit | Wallach IX | free passage to their site |
+| Atreides | Caladan | paid passage, then the crash site |
+| Harkonnen | Giedi Prime | paid passage, then the bunker |
+| Corrino | Kaitain | paid passage, then their site |
+| Bene Gesserit | Wallach IX | paid passage, then their site |
 | Fremen, Smugglers | Arrakis | they start at their site |
 
-The home world is a short prologue (15 to 20 min, E): meet the House, receive the kit and the mission, take the ship. It cannot be longer yet: these worlds have no spice, no worm and no water problem, and friends of different Houses would stay apart. The passage is free, always available, and a friend's site can be chosen on arrival (5.5). The rest of this section describes the arrival on Arrakis.
+The home world is a short prologue (15 to 20 min, E): meet the House, receive the kit and the mission, earn the passage. **Owner's decision, 2027-01-01: the passage to Arrakis is paid from the start** (30 solari at the Guild counter, `DV_PLANETS`), with no free ship and no reminder pushing to leave; a player may pay early to go and harvest spice. Nobody can be stuck: the officer of the House pays 10 solari for 32 cobblestone or 16 logs, three times a game day (`HOME_DUTY`, `dune_homeworld.js`), and the emergency passage is closed to a player still in the prologue. The small requests and the home-world quests also pay. A friend's site can be chosen on arrival (5.5). The rest of this section describes the arrival on Arrakis.
 
 On Arrakis, each House lands at its own site, inside the zone that `duneOriginFits` already checks (-240..+320 by -240..+240). Largest distance between two sites: about 410 blocks, Fremen to Smugglers, less than 2 minutes of walking (E), more when walking without rhythm. Friends can meet in the first quarter of an hour whatever they choose.
 

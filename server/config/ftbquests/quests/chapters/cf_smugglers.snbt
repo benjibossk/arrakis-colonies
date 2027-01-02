@@ -13,7 +13,7 @@
 			dependencies: ["771A6DE31AE81305"]
 			id: "713ABFDFE87F8EA6"
 			rewards: [
-				{ count: 16, id: "46E3386A810E4A9A", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "46E3386A810E4A9A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ count: 4L, id: "25EA0BCB50F25B79", item: { count: 1, id: "minecraft:barrel" }, type: "item" }
@@ -25,7 +25,7 @@
 			dependencies: ["713ABFDFE87F8EA6"]
 			id: "3E2678E1AD8799E1"
 			rewards: [
-				{ count: 24, id: "3DEA03BCE10004F4", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "3DEA03BCE10004F4", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "4A06749854EAC139", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -63,7 +63,7 @@
 			dependencies: ["2B3718F6F2A6603F", "667B754B2A705B5C"]
 			id: "157E8D33770C66A9"
 			rewards: [
-				{ count: 32, id: "0B3839FFF5184585", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "0B3839FFF5184585", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "189CF1B2710D8ED1", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -89,7 +89,7 @@
 			dependencies: ["157E8D33770C66A9"]
 			id: "0C5ED7D4DEDEDB8E"
 			rewards: [
-				{ count: 64, id: "09EE6CCF59B7ED3D", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "09EE6CCF59B7ED3D", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 128L, id: "715784A669283CB1", item: { count: 1, id: "dunemm:spice" }, type: "item" }
@@ -116,7 +116,7 @@
 			dependencies: ["522E67C6FC49A3AF"]
 			id: "6BE17DC831B78417"
 			rewards: [
-				{ count: 112, id: "3C49A569BB7AE6C9", item: { count: 1, id: "dune:solari" }, team_reward: true, type: "item" }
+				{ command: "/dune_pot_team {p} 112", icon: { count: 1, id: "dune:solari" }, id: "3C49A569BB7AE6C9", permission_level: 2, silent: true, team_reward: true, type: "command" }
 				{ command: "/dune_rep {p} 3 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "17EA24E4FAB324CE", permission_level: 2, silent: true, type: "command" }
 			]
 			repeat_cooldown: 1200
@@ -131,7 +131,7 @@
 			icon: { count: 1, id: "dune:contraband_crate" }
 			id: "4E7A19C5D2083B6F"
 			rewards: [
-				{ count: 64, id: "1C93E5B7A0D4F26B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "1C93E5B7A0D4F26B", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 10 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "2F60B8D3C71E954A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -145,7 +145,7 @@
 			icon: { count: 1, id: "dune:contraband_crate" }
 			id: "2CC47B99B3057B67"
 			rewards: [
-				{ count: 32, id: "7CC697F0DA78859E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "7CC697F0DA78859E", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "07137289F8BCAF9B", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -159,7 +159,7 @@
 			icon: { count: 1, id: "dune:contraband_crate" }
 			id: "2EFA72FEB16B99FE"
 			rewards: [
-				{ count: 64, id: "029DC130878BB2CB", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "029DC130878BB2CB", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "37CF3BAB5DA48912", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -173,7 +173,7 @@
 			icon: { count: 1, id: "dunemm:spice" }
 			id: "78DC9B6156FDF7CD"
 			rewards: [
-				{ count: 48, id: "3F3A87070A30A663", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 48", icon: { count: 1, id: "dune:solari" }, id: "3F3A87070A30A663", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "4DF4218637368BE0", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -187,7 +187,7 @@
 			icon: { count: 1, id: "minecraft:barrel" }
 			id: "4FA8172765CB0AA0"
 			rewards: [
-				{ count: 64, id: "3654263D95120378", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "3654263D95120378", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "4CF174526DE8D3B7", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -201,7 +201,7 @@
 			icon: { count: 1, id: "dune:fanion_contrebande" }
 			id: "66979308700560C5"
 			rewards: [
-				{ count: 32, id: "147919AE20A0DB9B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "147919AE20A0DB9B", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "31C4E5899407710B", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -215,7 +215,7 @@
 			icon: { count: 1, id: "dune:fanion_contrebande" }
 			id: "4758DDA3355E1CB9"
 			rewards: [
-				{ count: 16, id: "5C0C23038DD52977", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "5C0C23038DD52977", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dune:fanion_contrebande" }, id: "20FAEAFCE8578E7D", type: "custom" }
@@ -228,7 +228,7 @@
 			icon: { count: 1, id: "dune:mat_contrebande" }
 			id: "368A167CC8FAEC64"
 			rewards: [
-				{ count: 48, id: "19B145B007A4D1DB", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 48", icon: { count: 1, id: "dune:solari" }, id: "19B145B007A4D1DB", permission_level: 2, silent: true, type: "command" }
 				{ command: "/dune_rep {p} 10 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "3BE716B016F22668", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -242,7 +242,7 @@
 			icon: { count: 1, id: "dune:contraband_crate" }
 			id: "33DB1A10198DB701"
 			rewards: [
-				{ count: 64, id: "4C1FF5DEC635D286", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 64", icon: { count: 1, id: "dune:solari" }, id: "4C1FF5DEC635D286", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "51A2DEE568FC31C2", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
 				{ command: "/dune_rep {p} 10 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "434DCB0F930E02F3", permission_level: 2, silent: true, type: "command" }
 			]
@@ -258,7 +258,7 @@
 			icon: { count: 1, id: "dune:etendard_contrebande" }
 			id: "22318B66A6B61D20"
 			rewards: [
-				{ count: 128, id: "65F5DDB7D7568C36", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 128", icon: { count: 1, id: "dune:solari" }, id: "65F5DDB7D7568C36", permission_level: 2, silent: true, type: "command" }
 				{ count: 8, id: "7625DE78F003FC97", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
 			]
 			size: 1.5d
@@ -273,7 +273,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutwarehouse" }
 			id: "5711D4600DDF6CDF"
 			rewards: [
-				{ count: 16, id: "483F9A076F24CE02", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "483F9A076F24CE02", permission_level: 2, silent: true, type: "command" }
 				{ count: 16, id: "4955BFCDB2BFA5C3", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -287,7 +287,7 @@
 			icon: { count: 1, id: "dune:muster_smugglers" }
 			id: "35DA3CA7BD00D9F0"
 			rewards: [
-				{ count: 16, id: "144E76437A60435B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "144E76437A60435B", permission_level: 2, silent: true, type: "command" }
 				{ count: 2, id: "58D2E2320EAC8186", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -301,7 +301,7 @@
 			icon: { count: 1, id: "create:mechanical_mixer" }
 			id: "698D927CAE708D8E"
 			rewards: [
-				{ count: 16, id: "2285AA87C8A6409F", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "2285AA87C8A6409F", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "3E9C3847EC70CF98", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -315,7 +315,7 @@
 			icon: { count: 1, id: "minecolonies:blockhuttavern" }
 			id: "6C1675322F36F740"
 			rewards: [
-				{ count: 24, id: "201C770708D0F867", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "201C770708D0F867", permission_level: 2, silent: true, type: "command" }
 				{ count: 32, id: "6CB13D7AEFA4E6C6", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -329,7 +329,7 @@
 			icon: { count: 1, id: "dune:muster_smugglers" }
 			id: "7C89DF95B13623AB"
 			rewards: [
-				{ count: 24, id: "21059FDA5CAB6820", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "21059FDA5CAB6820", permission_level: 2, silent: true, type: "command" }
 				{ count: 4, id: "495FC0CC49ECF601", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -343,7 +343,7 @@
 			icon: { count: 1, id: "create:weighted_ejector" }
 			id: "61359A2C8CC9C9B1"
 			rewards: [
-				{ count: 24, id: "4712520FADC9FDBB", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 24", icon: { count: 1, id: "dune:solari" }, id: "4712520FADC9FDBB", permission_level: 2, silent: true, type: "command" }
 				{ count: 8, id: "77FB2009F19EE2BF", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -357,7 +357,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutwarehouse" }
 			id: "0EA920B66DBB4539"
 			rewards: [
-				{ count: 32, id: "660FBC3FF31D6402", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "660FBC3FF31D6402", permission_level: 2, silent: true, type: "command" }
 				{ count: 48, id: "229EEACEE8E359CD", item: { count: 1, id: "create:andesite_alloy" }, type: "item" }
 			]
 			tasks: [
@@ -371,7 +371,7 @@
 			icon: { count: 1, id: "dune:muster_smugglers" }
 			id: "014A5EF14E03EF29"
 			rewards: [
-				{ count: 32, id: "26FD8880187D8F89", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "26FD8880187D8F89", permission_level: 2, silent: true, type: "command" }
 				{ count: 6, id: "4121404943814FB4", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
@@ -385,7 +385,7 @@
 			icon: { count: 1, id: "create:track_station" }
 			id: "20A8D898D6F937AA"
 			rewards: [
-				{ count: 32, id: "3BDC91FFE6F3AF62", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 32", icon: { count: 1, id: "dune:solari" }, id: "3BDC91FFE6F3AF62", permission_level: 2, silent: true, type: "command" }
 				{ count: 12, id: "52AEABDC07EF65DB", item: { count: 1, id: "create:brass_ingot" }, type: "item" }
 			]
 			tasks: [

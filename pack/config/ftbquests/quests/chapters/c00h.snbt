@@ -25,7 +25,7 @@
 			dependencies: ["35335908BEAF13D9"]
 			id: "463F8001169ACF83"
 			rewards: [
-				{ count: 10, id: "66B1D5086AFEAC2F", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 10", icon: { count: 1, id: "dune:solari" }, id: "66B1D5086AFEAC2F", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dunemm:arrakis_sandstone" }, id: "41484B9AE868572F", type: "custom" }
@@ -49,7 +49,7 @@
 			dependencies: ["63857FF6B1E52720"]
 			id: "534BE495F6FD660B"
 			rewards: [
-				{ count: 10, id: "20E05267A8D531A2", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 10", icon: { count: 1, id: "dune:solari" }, id: "20E05267A8D531A2", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dunemm:arrakis_sandstone" }, id: "2B7BCE2415666D95", type: "custom" }
@@ -73,7 +73,7 @@
 			dependencies: ["46C23584AD4D3127"]
 			id: "4E713A32DE4618B1"
 			rewards: [
-				{ count: 10, id: "4F16413188AD5789", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 10", icon: { count: 1, id: "dune:solari" }, id: "4F16413188AD5789", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dunemm:arrakis_sandstone" }, id: "4117FC9C366E102C", type: "custom" }
@@ -97,7 +97,7 @@
 			dependencies: ["11BB28ACE300213D"]
 			id: "55E77C75731F3640"
 			rewards: [
-				{ count: 10, id: "30BBD7937E0C207A", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 10", icon: { count: 1, id: "dune:solari" }, id: "30BBD7937E0C207A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dunemm:arrakis_sandstone" }, id: "6A73059256EE84F2", type: "custom" }

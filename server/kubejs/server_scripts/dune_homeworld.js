@@ -1,7 +1,7 @@
 // Home world prologue: an oath sworn in the hold of the Heighliner (or near the wreck, in older worlds) starts the game on the planet of the House
-// (docs/GAMEPLAY_DESIGN.md, 5.2). An officer gives the mission, then a free ship leaves for the site on Arrakis.
-// Nobody can be stuck: the button comes back at login and every five minutes, the Guild terminal has it too,
-// and arriving on Arrakis by any other way ends the prologue the same way.
+// (docs/GAMEPLAY_DESIGN.md, 5.2). An officer gives the mission; the passage to Arrakis is bought at the Guild counter.
+// Nobody can be stuck: whoever has no money earns it from the officer (a day's duty, HOME_DUTY), on every home world.
+// Arriving on Arrakis by any way ends the prologue the same way.
 // Player data: dune_prologue is the planet, dune_prologue_there is true once the player has arrived.
 // meet and ship: custom tasks of chapter c00h (tools/build_quests.py)
 const HOME_PEOPLE = {
@@ -10,7 +10,10 @@ const HOME_PEOPLE = {
   corrino: { officer: 'sardaukar_bashar', meet: '4D924EE72EB7221B', ship: '4117FC9C366E102C' },
   bene_gesserit: { officer: 'reverend_mother', meet: '00628299ACFB1429', ship: '6A73059256EE84F2' }
 }
-const HOME_REMIND = 6000 // ticks between two reminders of the free ship
+// What the officer pays for while the player waits for a passage: any of these, three times a game day.
+// Stone is under every home world; three duties pay one passage.
+const HOME_DUTY = { pay: 10, perDay: 3, goods: [['minecraft:cobblestone', 32], ['minecraft:cobbled_deepslate', 32],
+  ['minecraft:oak_log', 16], ['minecraft:spruce_log', 16], ['minecraft:birch_log', 16], ['minecraft:dark_oak_log', 16]] }
 const homeWork = {}      // planet -> players (uuid) waiting for its spaceport
 
 function homePlanet(p) { return String(p.persistentData.getString('dune_prologue')) }
@@ -18,7 +21,26 @@ function homeTask(p, step) {
   const h = HOME_PEOPLE[getFaction(p)]
   if (h) p.server.runCommandSilent(`ftbquests change_progress ${p.username} complete ${h[step]}`)
 }
-function homeButton(server, p) { dvTellraw(server, p, [dvButton('home.leave', 'aqua', '/dune_landing go')]) }
+// what the passage costs and how to pay it; never a free ship
+function homeMoney(server, p) {
+  p.tell(TR('home.passage', String(DV_PLANETS.arrakis.solari)).color('gray'))
+  dvTellraw(server, p, [dvButton('home.duty_button', 'aqua', '/dune_prologue duty')])
+}
+function homeDuty(server, p) {
+  const key = homePlanet(p)
+  if (key === '' || !p.persistentData.getBoolean('dune_prologue_there')) { p.tell(TR('home.known').color('gray')); return }
+  if (dvAtTerminal(server, p, 32) !== key) { p.tell(TR('home.duty_far').color('red')); return }
+  const day = Math.floor(Number(server.overworld().time) / 24000), data = p.persistentData
+  const done = data.getInt('dune_duty_day') === day ? data.getInt('dune_duty_n') : 0
+  if (done >= HOME_DUTY.perDay) { p.tell(TR('home.duty_done').color('gold')); return }
+  const g = HOME_DUTY.goods.find(x => dvCount(p, x[0]) >= x[1])
+  if (!g) { p.tell(TR('home.duty_none').color('red')); return }
+  dvTake(p, g[0], g[1])
+  dvGive(server, p, 'dune:solari', HOME_DUTY.pay)
+  data.putInt('dune_duty_day', day)
+  data.putInt('dune_duty_n', done + 1)
+  p.tell(TR('home.duty_paid', String(HOME_DUTY.pay), String(done + 1), String(HOME_DUTY.perDay)).color('green'))
+}
 
 // Called one tick after the oath, and at login when the departure was cut short.
 function homeStart(server, p, key) {
@@ -70,8 +92,7 @@ function homeArrive(server, p, key) {
   server.runCommandSilent(`execute in ${DV_PLANETS[key].dim} run spawnpoint ${p.username} ${port.x} ${port.y + 1} ${port.z}`)
   graceful(server, p)
   p.tell(TR('home.arrived', dvName(key), Text.translate('entity.dune.npc_' + HOME_PEOPLE[getFaction(p)].officer)).color('gold'))
-  homeButton(server, p)
-  landTellFriends(server, p)
+  homeMoney(server, p)
 }
 
 // ---------- the officer ----------
@@ -89,8 +110,7 @@ ItemEvents.entityInteracted(e => {
   }
   sietchSays(p, HOME_PEOPLE[f].officer, TR('home.brief_' + f))
   homeTask(p, 'meet')
-  homeButton(e.server, p)
-  landTellFriends(e.server, p)
+  homeMoney(e.server, p)
 })
 
 // ---------- never stuck ----------
@@ -100,8 +120,10 @@ ServerEvents.tick(e => {
   server.players.forEach(p => {
     if (homePlanet(p) === '' || !p.isAlive() || !p.persistentData.getBoolean('dune_prologue_there')) return
     if (p.persistentData.getBoolean('dune_site_wait')) return
-    if (String(p.level.dimension) === LAND_DIM) landGo(server, p) // came by a paid passage or the rescue
-    else if (t >= HOME_REMIND && t % HOME_REMIND < 40) { p.tell(TR('home.remind').color('gray')); homeButton(server, p) }
+    if (String(p.level.dimension) !== LAND_DIM) return
+    landGo(server, p) // came by a paid passage
+    landOffer[dvId(p)] = t + LAND_OFFER
+    landTellFriends(server, p)
   })
 })
 PlayerEvents.loggedIn(e => {
@@ -112,7 +134,16 @@ PlayerEvents.loggedIn(e => {
     const p = dvPlayer(server, id)
     if (!p || homePlanet(p) !== key) return
     if (!p.persistentData.getBoolean('dune_prologue_there')) { homeStart(server, p, key); return }
-    p.tell(TR('home.remind').color('gray'))
-    homeButton(server, p)
+    homeMoney(server, p)
   })
+})
+
+ServerEvents.commandRegistry(e => {
+  const C = e.commands
+  e.register(C.literal('dune_prologue').then(C.literal('duty').executes(c => {
+    const p = c.source.player
+    if (!p) return 0
+    homeDuty(p.server, p)
+    return 1
+  })))
 })
