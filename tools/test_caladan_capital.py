@@ -98,7 +98,7 @@ def main():
         ok(not lost, 'the pieces give the whole town back', len(lost), lost[:4])
         big = [f for f in glob.glob(out + '/structure/**/t*.nbt', recursive=True) if max(read(f)[0][::2]) > 48]; ok(not big, 'no tile over 48', len(big))
         cx = (min(b[0][0] for b in put.values()) + max(b[0][1] for b in put.values())) / 2; st = put['dune:caladan_capital/start']
-        far = max(abs(e - (st[i][0] + 1.5)) for b in put.values() for i in (0, 2) for e in b[i]); ok(far <= 116, 'farthest edge from the start', far)
+        far = max(abs(e - (st[i][0] + 1.5)) for b in put.values() for i in (0, 2) for e in b[i]); ok(far <= 120, 'farthest edge from the start (the game drops what is past 128)', far)
     sys.exit(f'{len(FAILS)} failed' if FAILS else None)
 
 

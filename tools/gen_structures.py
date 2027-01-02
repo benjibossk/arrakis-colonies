@@ -87,7 +87,8 @@ SEATS['caladan_keep'] = (8, 51007, {}, None)
 TOWN_AT = 110
 AROUND = {'caladan_keep': (400, 600, (-TOWN_AT, -TOWN_AT, 223 - TOWN_AT, 223 - TOWN_AT), (82 - TOWN_AT, 43 - TOWN_AT))}
 # name: (depth of the tiles, blocks of slope around the town, where a road leaves by a gate: x1, z1, x2, z2 in the plan)
-TOWNS = {'caladan_keep': (8, 14, ((84, 224, 92, 237), (-14, 101, -1, 104), (224, 138, 237, 142)))}
+TOWNS = {'caladan_keep': (8, 14, ((84, 224, 92, 237), (-14, 101, -1, 104), (224, 138, 237, 142)),
+    ((78, 224, 98, 240), (-17, 95, -1, 110), (224, 132, 240, 148), (88, -9, 122, -1)))}                          # before the three gates, a crown clear of the verge, and round the rock of the secret way
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, 'oath_field': 8, 'imperial_hutment': 8}
 SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_ruins': 7, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
@@ -169,12 +170,12 @@ def spread(sp, sep, salt, clear, ground, foot=None):
 QUIET = {'oath_field', 'imperial_hutment'}
 for name, tpl, biomes, adapt in S:
     if name in TOWNS:                                                                                     # its pools and tiles come from tools/gen_caladan_capital.py --out
-        depth, margin, roads = TOWNS[name]
+        depth, margin, roads, clear = TOWNS[name]
         w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})
         w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
         w(f'worldgen/structure/{name}.json', {'type': 'dune_creatures:town', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures',
             'spawn_overrides': {'monster': {'bounding_box': 'full', 'spawns': []}}, 'terrain_adaptation': 'none', 'start_pool': 'dune:caladan_capital/start', 'size': depth,
-            'max_distance_from_center': 128, 'area': list(AROUND[name][2]), 'margin': margin, 'roads': [[q - TOWN_AT for q in r] for r in roads]})
+            'max_distance_from_center': 128, 'area': list(AROUND[name][2]), 'margin': margin, 'roads': [[q - TOWN_AT for q in r] for r in roads], 'clear': [[q - TOWN_AT for q in r] for r in clear]})
         continue
     if name in RING or name in SOUGHT or name in CHIEFS or name == 'giedi_factory': w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})

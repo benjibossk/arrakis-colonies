@@ -10,7 +10,7 @@ Usage: python -X utf8 tools/gen_caladan_capital.py            checks only, write
        python -X utf8 tools/gen_caladan_capital.py --out DIR  also writes DIR/structure/caladan_capital/*.nbt and DIR/worldgen/...; --huts FILE: where every hut stands
        ... --views DIR                                        also draws it (needs DUNE_CLIENT_DIR, see render_build.py)
 The game takes it from server/kubejs/data/dune (--out server/kubejs/data/dune, then gen_structures.py for the structure, keep_apart.py last)."""
-import collections, functools, gzip, itertools, json, os, re, sys, zlib
+import collections, functools, gzip, itertools, json, math, os, re, sys, zlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import nbtrw
 import gen_capital_defenses as D
@@ -43,6 +43,7 @@ ROWS = [(16, 119, 13, 13), (150, 105, 12, 13), (136, 119, 12, 13)] + [(x, 143, 9
     + [(44, 190, 9, 13), (71, 190, 12, 13), (94, 190, 12, 13)] + [(x, 190, 9, 13) for x in range(106, 151, 9)]
 FRONTS = {(75, 129, 9, 8): 'east', (93, 129, 9, 8): 'west', (70, 168, 13, 13): 'east', (94, 168, 12, 13): 'west', (71, 190, 12, 13): 'east', (94, 190, 12, 13): 'west'}   # the corner houses look at the main street
 WALLS = [(3, 11, 5, 41), (3, 61, 5, 33), (3, 113, 5, 37), (3, 159, 5, 51), (216, 11, 5, 41), (216, 61, 5, 70), (216, 150, 5, 60), (14, 212, 65, 5), (98, 212, 112, 5), (14, 0, 22, 5), (45, 0, 95, 5), (149, 0, 61, 5)]
+BEFORE = {'south': (80, 219, 17, 5), 'west': (0, 97, 5, 12), 'east': (219, 134, 5, 13)}                   # the trodden ground out of each gate, as wide as the verges of TownGround.java
 ROADS = [(84, 78, 9, 146), (0, 101, 162, 4), (12, 138, 212, 5), (30, 101, 6, 42), (131, 101, 4, 42), (12, 11, 4, 199), (163, 108, 5, 102), (12, 159, 200, 5), (157, 10, 5, 95), (39, 183, 129, 5), (12, 206, 198, 4)]
 MARKET, FOUNTAIN = (65, 105, 46, 24), (84, 112, 9, 9)
 STALLS = [(67 + i * 6 + (3 if i > 2 else 0), z, 4, 3) for z in (108, 123) for i in range(7) if i != 3]                          # none on the line from the south gate to the keep
@@ -258,6 +259,45 @@ class City:
             e = min(x - MARKET[0], MARKET[0] + MARKET[2] - 1 - x, z - MARKET[1], MARKET[1] + MARKET[3] - 1 - z); s.surface[x, z] = 'market'
             s.b[x, STREET, z] = M + ('polished_andesite' if e == 0 or (x - 88) % 6 == 0 or (z - 116) % 6 == 0 else 'stone_bricks' if noise(x, z) < .6 else 'andesite' if noise(x, z) < .9 else 'mossy_stone_bricks')
 
+        for g, r in BEFORE.items():
+            for x, z in cells(r):
+                if (x, z) in s.full or (x, z) in s.surface: continue
+                q = noise(x, z, 'verge'); s.surface[x, z] = 'paved'; s.b[x, STREET, z] = M + ('gravel' if q < .45 else 'cobblestone' if q < .6 else 'dirt_path' if q < .85 else 'andesite')
+
+    def post(s, x, z):
+        s.put(x, STREET, z, M + 'polished_andesite'); s.put(x, 2, z, M + 'mossy_cobblestone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]')
+        for y in (3, 4): s.put(x, y, z, M + 'spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]')
+        s.put(x, 5, z, M + 'lantern[hanging=false,waterlogged=false]')
+
+    def glow(s):
+        """Posts on the lawns that the streets and the houses leave in the dark. The light goes as in the game: one less for every block, round what is full."""
+        shut = re.compile(r'(stone|bricks|planks|dirt|grass_block|andesite|tuff|granite|cobblestone|deepslate|tiles|terracotta|wool|concrete|_log|_wood|gravel|copper|sand|moss_block|farmland|hay_block|dirt_path)$')
+        lit = re.compile('lantern|campfire.*lit=true|glowstone|froglight|industrial_iron_lamp'); w = {**s.b, **s.keep}; wall = {p for p, st in w.items() if shut.search(name(st))}
+        light = {}
+        def shine(at):
+            line = collections.deque([(at, 14)])
+            while line:
+                p, v = line.popleft()
+                if light.get(p, 0) >= v: continue
+                light[p] = v
+                if v > 1: line.extend((q, v - 1) for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)) for q in [(p[0] + i, p[1] + j, p[2] + k)] if q not in wall and 1 < q[1] < 40)
+        for p, st in w.items():
+            if lit.search(st) and 1 < p[1] < 40: shine(p)
+        doors = {(a[0] + i, a[1] + k) for _, a, _ in s.doors for i in range(-2, 3) for k in range(-2, 3)}
+        lots = {c for k, r in s.boxes if k in ('fountain', 'stall', 'pad', 'parade', 'shield') for c in cells(r)}
+        open_ = [(x, z) for x, z in cells((8, 5, 208, 207)) if (x, z) not in s.full and (x, z) not in lots and (x, 2, z) not in wall]
+        free = [c for c in open_ if c not in s.surface and c not in doors and s.b.get((c[0], STREET, c[1])) == GROUND and not any(re.search('.', name(s.b.get((c[0], y, c[1]), ''))) and not re.search('grass|fern|dandelion|poppy|cornflower|daisy|bluet', s.b[c[0], y, c[1]]) for y in range(2, 7))]
+        s.nglow = 0
+        while True:
+            dark = {c for c in open_ if light.get((c[0], 2, c[1]), 0) < 2}; best = None
+            if free and dark:
+                got = lambda c: sum((c[0] + i, c[1] + k) in dark for i in range(-9, 10) for k in range(-9 + abs(i), 10 - abs(i)))
+                best = max(free, key=lambda c: (got(c), c))
+            if best is None or got(best) < 12: break
+            s.post(*best); s.nglow += 1; free = [c for c in free if abs(c[0] - best[0]) + abs(c[1] - best[1]) > 6]
+            shine((best[0], 5, best[1]))
+        s.dark = dark
+
     def lamps(s):
         """Posts along the kerbs, never in front of a door nor where two streets meet."""
         ways = collections.Counter(c for r in ROADS for c in cells(r)); near = {(a[0] + i, a[1] + k) for _, a, _ in s.doors for i in range(-2, 3) for k in range(-2, 3)}; n = 0
@@ -268,9 +308,9 @@ class City:
                 for sd in ((0, 1) if not j else (side,)):
                     c = (x + (w - 1 if sd else 0), z + i) if d > w else (x + i, z + (d - 1 if sd else 0))
                     if c in near or c in s.full or ways[c] > 1 or s.surface.get(c) not in ('road', 'main') or (c[0], FEET, c[1]) in s.b: continue
-                    s.put(c[0], STREET, c[1], M + 'polished_andesite'); s.put(c[0], 2, c[1], M + 'mossy_cobblestone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]')
-                    for y in (3, 4): s.put(c[0], y, c[1], M + 'spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]')
-                    s.put(c[0], 5, c[1], M + 'lantern[hanging=false,waterlogged=false]'); n += 1
+                    s.post(*c); n += 1
+        for x, z, w, d in BEFORE.values():                                                               # and one at each side of a gate, outside
+            for c in ((x, z + d - 1), (x + w - 1, z + d - 1)) if w > d else ((x if x < N / 2 else x + w - 1, z), (x if x < N / 2 else x + w - 1, z + d - 1)): s.post(*c); n += 1
         return n
 
     # ------------------------------------------------------------ what we draw ourselves
@@ -501,6 +541,38 @@ class City:
                 if y < low: s.put(x - i, y, z - k, stone(x, y, z))
                 if y < 4 and (x + i, y, z + k) in s.b: s.put(x + i, y, z + k, AIR)                       # a narrow way in through the thick foot
 
+    def mound(s, x0, z0, far, high):
+        """A low heap of rock that leans on the foot of the north wall, with two stones fallen off it. It goes three blocks into the earth: the land falls away there."""
+        out = set()
+        for x, z in cells((x0 - far - 3, -7, 2 * far + 7, 7)):
+            d = math.hypot((x - x0) / far, (z - z0) / 4.6) + .34 * (noise(x // 2, z // 2, x0, 'edge') - .5); top = STREET + round(high * (1 - d ** 2.2) + 1.5 * (noise(x // 2, z // 2, x0, 'top') - .5)) if d < 1 else 0
+            if top > STREET: out |= {(x, y, z) for y in range(-3, top + 1)}
+        for x, z, h in ((x0 - far - 2, -3, 2), (x0 - far - 2, -4, 2), (x0 - far - 1, -3, 2), (x0 + far + 2, -4, 2), (x0 + far + 2, -5, 3), (x0 + far + 1, -5, 2)): out |= {(x, y, z) for y in range(-3, h + 1)}
+        return out
+
+    def stones(s, rock, x0, put):
+        """Stone, andesite and tuff by patches, moss on the flat tops, leaves and ferns on the lowest ones and round the foot."""
+        def kind(x, y, z):
+            q = noise(x // 3, (y + x // 3) // 2, z // 2, 'patch') * .8 + noise(x, y, z, 'grain') * .2
+            return 'stone' if q < .42 else 'andesite' if q < .64 else 'tuff' if q < .78 else 'mossy_cobblestone'
+        top = {}
+        for x, y, z in rock: top[x, z] = max(y, top.get((x, z), y))
+        green = {}
+        for (x, z), y in top.items():
+            q = noise(x, z, 'green')
+            if y < 2 or (x, y + 1, z) in rock: continue
+            if noise(x // 3, z // 2, 'moss') < .3: green[x, y, z] = 'moss_block'
+            if q < .14 and y <= 4: green[x, y + 1, z] = ('azalea', 'oak')[q < .07] + '_leaves[distance=7,persistent=true,waterlogged=false]'
+            elif q < .22 and (x, y, z) in green: green[x, y + 1, z] = 'fern'
+            elif q < .4: green[x, y + 1, z] = 'moss_carpet'
+        foot = {(x + i, z + k) for x, z in top for i, k in K.DIR.values()} - set(top)
+        for x, z in foot:                                                                                 # a bush has its foot one block in the earth: the land is not quite level there
+            if z > -1 or z < -7 or x0 + 2 < x < x0 + 6 or noise(x // 2, z // 2, 'bush') > .42: continue
+            for y in (STREET, 2) + ((3,) if noise(x, z, 'tall') < .3 else ()): green[x, y, z] = ('spruce', 'oak', 'azalea')[int(noise(x // 2, z // 2, 'leaf') * 3)] + '_leaves[distance=7,persistent=true,waterlogged=false]'
+        s.deep |= {p for p in rock | set(green) if p[1] < 0 or p[2] < 0}
+        for p in sorted(rock): put(p, M + kind(*p))
+        for p, st in green.items(): put(p, M + st)
+
     def secret(s):
         """The passage is lined with stone wherever it leaves the rock. The two leaves are blocks that server_scripts/dune_secret_door.js takes away for a moment."""
         x0, z0 = SHAFT; top = 19 + STREET + LIFT; head = top - 3                                         # three steps down, then the ladder
@@ -508,16 +580,17 @@ class City:
         hole |= {(102 + i, y, z0) for i in range(3) for y in range(top - i, top + 2 - max(0, i - 1))} | {(x0, y, WAY_OUT) for y in range(LOW, 4)} | {(x0 + 1, y, WAY_OUT) for y in (2, 3)}
         leaf = {(x0 + 2, y, WAY_OUT) for y in (2, 3)}; mouth = {(x0 + 3, y, WAY_OUT) for y in (2, 3)}; books = {(101, y, z0 + 2) for y in (top, top + 1)}
         def stone(*p): return M + ('mossy_cobblestone' if (q := noise(*p)) < .25 else 'andesite' if q < .5 else 'stone')
-        rock = {(x0 + i, y, WAY_OUT + k) for i in range(-3, 4) for k in (-2, -1, 0, 1) for y in range(-2, 8) if y < 7.4 - .9 * abs(i + .6) - 1.1 * max(0, -k) + 1.6 * noise(i, k, 'rock')} | leaf | {(x0 + 2, 4, WAY_OUT)}
-        rock -= mouth | {(x0 + 3, y, WAY_OUT + k) for y in range(4, 8) for k in (-2, -1, 0, 1)}
+        rock = s.mound(x0, WAY_OUT, 10, 5.2); nook = {(x0 + i, y, z) for i in (3, 4, 5) for z in range(-7, WAY_OUT + 1) for y in range(2, 9)}   # a fold of the rock hides the leaf: it opens on the fields, not along the wall
+        rock |= {(x0 + i, y, WAY_OUT + k) for i in range(-1, 3) for k in (-1, 0, 1) for y in range(-3, 5)}; rock -= nook
+        rock |= leaf | {(x0 + i, 1, z) for i in (3, 4, 5) for z in range(-5, WAY_OUT + 1)}
         world = lambda p: s.keep if p in s.keep else s.b
         skin = {(x + i, y + j, z + k) for x, y, z in hole for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))} - hole - leaf - books
-        s.deep |= {p for p in hole | skin | rock | mouth if p[1] < 0 or p[2] < 0}; s.dug = {}
+        s.deep |= {p for p in hole | skin | mouth if p[1] < 0 or p[2] < 0}; s.dug = {}
         def put(p, st):
             if p in s.keep: s.keep[p] = s.dug[p] = st
             elif KEEP[0] <= p[0] < KEEP[0] + KEEP[2] and KEEP[1] <= p[2] < KEEP[1] + KEEP[3] and p[1] >= STREET + LIFT: s.faults.append(('the passage comes out of the keep', p))
             else: s.put(*p, st)
-        for p in sorted(rock): put(p, stone(*p))
+        s.stones(rock, x0, put)
         for p in sorted(skin):
             if re.search('air$' if p[1] > top else 'stairs|slab|air$|dirt|grass', name(world(p).get(p, AIR))): put(p, stone(*p) if p[2] < 0 else M + 'stone_bricks')
         for p in hole: put(p, AIR)
@@ -528,6 +601,7 @@ class City:
         put((101, top - 1, z0 + 2), MARK)
         for p in sorted(leaf): put(p, M + 'andesite')
         put((x0 + 2, 1, WAY_OUT), MARK); put((x0 + 1, 1, WAY_OUT), SILL)
+        for x, far, high in ((70, 6, 3.4), (143, 7, 3.9)): s.stones(s.mound(x, -2, far, high), x, put)          # two more like it: one rock alone gives the way out away
         s.ways = {'books': (101, top, z0 + 2), 'rock': (x0 + 2, 2, WAY_OUT), 'hole': hole}
 
     def parade(s, r):
@@ -600,7 +674,7 @@ def build(armed=True, guns=False):
     for i, r in enumerate(STALLS): c.stall(r, i)
     c.nlamps = c.lamps(); c.live()
     if armed: arm(c, guns)
-    c.secret()
+    c.secret(); c.glow()
     return c
 
 
@@ -749,7 +823,7 @@ def check(c, tiles=None):
     if any(n < 5 for n in beds.values()): bad.append(('a home with fewer than five beds', beds))
     for r in ROWS + WATCH:
         if any(re.search('minecolonies:|_bed', c.b.get((x, y, z), '')) for x, z in cells(r) for y in range(2, 40)): bad.append(('a colony block in a house of the rows', r))
-    fig.update(things=sum(c.things.values()), huts=len(c.huts), rows=len(ROWS), beds=sum(beds.values()), doors=len(c.doors), lamps=c.nlamps, blocks=len(c.b), walked=len(reached['south']))
+    fig.update(things=sum(c.things.values()), huts=len(c.huts), rows=len(ROWS), beds=sum(beds.values()), doors=len(c.doors), lamps=c.nlamps, posts=c.nglow, dark=len(c.dark), blocks=len(c.b), walked=len(reached['south']))
     if tiles: bad += check_tiles(c, tiles)
     return bad, fig
 
