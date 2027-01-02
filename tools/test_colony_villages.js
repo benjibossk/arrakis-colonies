@@ -17,6 +17,22 @@ function boot(code) {
   return Object.assign(w, vm.runInContext('({ VCO, VCO_PEOPLES, VCO_KINDS, vcoRead, vcoNumber, vcoGrows, vcoRoom, vcoIs, vcoRanks, vcoCol, vcoLoad, vcoQueue, vcoLearn })', ctx), { ctx, code })
 }
 const tests = []
+// A world begun before the capital has the old castle, in one piece: it is passed over. The town, in several pieces, is queued
+function oldCastle(code) {
+  const look = pieces => {
+    const w = boot(code), box = { minX: () => 0, minZ: () => 0, maxX: () => 40, maxZ: () => 40, minY: () => 70 }
+    const start = { getChunkPos: () => ({ x: 0, z: 0 }), getBoundingBox: () => box, getPieces: () => ({ size: () => pieces, get: i => { if (i >= pieces) throw Error('no piece ' + i); return { getBoundingBox: () => box } } }) }
+    w.ctx.P = { x: 8, z: 8, level: { dimension: 'dune:caladan', getChunkSource: () => ({ getChunkNow: (x, z) => x || z ? null : { getPos: () => 0, getAllReferences: () => ({ isEmpty: () => false, forEach: f => f('K', { isEmpty: () => false }) }) } }),
+      structureManager: () => ({ 'startsForStructure(net.minecraft.world.level.ChunkPos,java.util.function.Predicate)': () => ({ isEmpty: () => false, get: () => start }) }),
+      registryAccess: () => ({ registryOrThrow: () => ({ getKey: () => 'dune:caladan_keep' }) }) } }
+    w.ctx.ArkRegistries = {}; w.ctx.S = w.s
+    vm.runInContext('vcoFind(S, P)', w.ctx)
+    return w.vcoQueue.length
+  }
+  assert.strictEqual(look(1), 0); assert.strictEqual(look(46), 1)
+}
+oldCastle(CODE)
+assert.throws(() => oldCastle(CODE.replace(/^.*getPieces\(\)\.size\(\).*$/m, '')), 'the test does not see the old castle')
 const test = (name, f) => tests.push([name, f])
 
 test('a broken store is an empty one', t => ['', null, '{', '[]', '3', 'null'].forEach(raw => assert.strictEqual(Object.keys(t.vcoRead(raw)).length, 0)))
