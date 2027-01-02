@@ -635,6 +635,10 @@
   "The Ornithopter",
   "Leather and string make a wing membrane. Craft the scout kit with the ornithopter schematic, which stays yours, then unfold it on flat, open ground. A crafting table swaps an old small ornithopter for it."
  ],
+ "c11/shuttle": [
+  "The Shuttle",
+  "The chief of the smugglers sells its plan from 25 standing, in several payments. Its kit needs no ornithopter: plasteel, one Holtzman shield, two precision mechanisms. It flies on seed oil."
+ ],
  "c11/kulon": [
   "The Kulon",
   "Once a day, the smuggler chief or contact offers a kulon for 150 solari. It carries your load and follows on a lead. Give it a literjon when it slows."
