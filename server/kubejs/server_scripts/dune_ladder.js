@@ -97,6 +97,7 @@ function ladFacts(s, p, st, H) {
   f.aim = h && storyWon(p, 'war_aim') ? 1 : 0
   f.last = h && storyWon(p, 'last') ? 1 : 0
   f.named = ladNamed(st, H, me, ladNow()) ? 1 : 0
+  f.day = ladDay(s)
   if (st.lv < LAD_OWN - 1) return f   // the rest is only asked at the top
   const ids = ladTry('allies', [me], () => ladAllies(s, p, all))
   const held = ladCount(all.map(c => ({ hall: ladTry('hall', 0, () => ladHall(c)), c: c, holds: id => ladTry('rank', false, () => ladHolds(c, id)) })), ids)
@@ -225,7 +226,9 @@ function ladCard(s, p) {
       else rows.push(['lad.go.ask', 'gold', '/dune_ladder ask'])
     }
     if (H.head && H.posts.heir && H.posts.heir.id == ladId(p)) p.tell(TR('lad.heir', H.head.name, String(ladLeft(H, ladNow()))).color('yellow'))
-    if (n == 6 && !miss.length) {
+    const rival = n == 5 && H.head && ladContender(st, f)
+    if (rival) ladRival(f).forEach(x => p.tell(TR.apply(null, ['lad.need.' + x.id].concat(x.a.map(String))).color('gray')))
+    if (n == 6 && !miss.length || rival && !ladRival(f).length) {
       if (!H.head) rows.push(['lad.go.claim', 'gold', '/dune_ladder claim'])
       else {
         p.tell(TR('lad.held', H.head.name).color('yellow'))

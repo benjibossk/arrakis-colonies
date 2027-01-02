@@ -346,8 +346,13 @@ const T = {
     const a = grown(g, 'Ana', 'atreides', 10)
     g.press(a, 'dune_ladder'); g.press(a, 'dune_ladder ask'); g.press(a, 'dune_ladder claim')
     const b = grown(g, 'Bor', 'atreides', 20)
-    g.press(b, 'dune_ladder'); g.press(b, 'dune_ladder ask'); g.w.time += 24000 * 8
-    g.w.city = true; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 6)
+    g.press(b, 'dune_ladder'); g.press(b, 'dune_ladder ask')
+    g.w.city = true; g.w.towns = { [b.uuid]: 3 }
+    g.ladBattle.start = () => {}
+    // the head is here: nobody is named, and a rival may challenge seven game days after asking
+    g.w.time += 24000 * 6; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 5); assert(!has(b, 'dune_ladder challenge'), 'six days')
+    g.w.time += 24000; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 5); assert(has(b, 'dune_ladder challenge'), 'seven days')
+    g.w.towns = {}
     let open = true, word = null, started = 0
     g.ladBattle.start = () => { started++ }; g.ladBattle.open = () => open; g.ladBattle.word = () => word
     g.press(b, 'dune_ladder'); assert(!has(b, 'dune_ladder challenge'), 'the towns are missing')
