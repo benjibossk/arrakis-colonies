@@ -5,7 +5,8 @@ const LAD_KEY = 'dune_ladder'
 const ladMem = { turn: 0, err: '' }
 
 // The large battle for the title of a House plugs in here: see ladChallenge. null: nobody can challenge yet, no button is shown
-const ladBattle = { start: null }
+const ladBattle = { start: null, open: null, word: null }
+const ladCanFight = s => !!ladBattle.start && (!ladBattle.open || ladBattle.open(s))
 
 const ladId = p => String(p.uuid)
 const ladDay = s => Math.floor(Number(s.overworld().time) / 24000)
@@ -93,6 +94,11 @@ function ladFacts(s, p, st, H) {
   const held = ladCount(all.map(c => ({ hall: ladTry('hall', 0, () => ladHall(c)), c: c, holds: id => ladTry('rank', false, () => ladHolds(c, id)) })), ids)
   f.colonies = held.length
   held.forEach(x => { f.army += raidGuards(x.c) })
+  f.city = typeof gbOn == 'function' && gbOn(s)   // dune_greatbattle.js
+  if (f.city) {
+    f.capital = ladTry('capital', 0, () => gbHolds(s, me))
+    f.towns = ladTry('towns', 0, () => spcCount(s, p, all, ids))   // dune_townspec.js
+  }
   f.foe = empEnemy(p)   // dune_emperor.js
   f.audience = !!opsLoad(s).done.emp_audience
   f.guild = d.getInt('navigator_count')   // dune_guild.js
@@ -171,6 +177,7 @@ function ladCard(s, p) {
   else {
     let list = ladNeeds(n + 1, f), miss = list.filter(x => !x.ok)
     p.tell(TR('lad.next', ladName(s, st.h, n + 1), String(list.length - miss.length), String(list.length)).color('yellow'))
+    if (n == 6 && H.head) miss = miss.filter(x => x.id != 'capital')   // the head holds it: it is won with the title
     miss.forEach(x => p.tell(TR.apply(null, ['lad.need.' + x.id].concat(x.a.map(String))).color('gray')))
     if (n == 5 && f.aim && !f.named) {
       if (st.ask) p.tell(TR('lad.asked', String(Math.max(1, LAD.wait - (ladDay(s) + 1 - st.ask)))).color('gray'))
@@ -180,7 +187,14 @@ function ladCard(s, p) {
       if (!H.head) rows.push(['lad.go.claim', 'gold', '/dune_ladder claim'])
       else {
         p.tell(TR('lad.held', H.head.name).color('yellow'))
-        if (ladBattle.start && !ladNoFight(H, ladId(p), st, f)) rows.push(['lad.go.challenge', 'red', '/dune_ladder challenge'])
+        if (ladCanFight(s) && !ladNoFight(H, ladId(p), st, f)) {
+          let wait = ladBattle.word ? ladBattle.word(s, st.h, [ladId(p), H.head.id]) : null
+          if (wait) p.tell(wait.color('gray'))
+          else {
+            p.tell(TR('gb.stakes').color('yellow'))
+            rows.push(['lad.go.challenge', 'red', '/dune_ladder challenge'])
+          }
+        }
       }
     }
     if (n == 7 && !miss.length) {
@@ -199,7 +213,8 @@ function ladSteps(s, p) {
   ;[1, 2, 3, 4, 5, 6, 7, 8].forEach(n => {
     const w = LAD.need[n], a = Object.keys(w).filter(k => k != 'oath' && k != 'village' && k != 'aim' && k != 'named' && k != 'last' && k != 'audience').map(k => String(w[k]))
     if (n == 7) a.push(String(LAD.hall))
-    p.tell(TR('lad.line', String(n), ladName(s, o.st.h, n), TR.apply(null, ['lad.ask.' + n].concat(a))).color(n < o.n ? 'green' : n == o.n ? 'gold' : 'gray'))
+    const city = n == 7 && o.f.city ? ['lad.ask.7b', String(LAD.city.towns)] : null
+    p.tell(TR('lad.line', String(n), ladName(s, o.st.h, n), TR.apply(null, city || ['lad.ask.' + n].concat(a))).color(n < o.n ? 'green' : n == o.n ? 'gold' : 'gray'))
   })
   ladButtons(s, p, [['lad.go.card', 'aqua', '/dune_ladder'], ladBack])
 }
@@ -277,7 +292,7 @@ function ladThrone(s, p) {
 // in, its script sets ladBattle.start; the button of the card shows by itself. start returns false when it cannot be fought.
 function ladChallenge(s, p) {
   const o = ladLook(s, p)
-  if (!ladBattle.start || ladNoFight(o.H, ladId(p), o.st, o.f)) return false
+  if (!ladCanFight(s) || ladNoFight(o.H, ladId(p), o.st, o.f)) return false
   const fight = ladOpenFight(o.H, ladWho(p), ladDay(s))
   ladSave(s, o.all)
   if (ladBattle.start(s, o.st.h, fight) !== false) return true

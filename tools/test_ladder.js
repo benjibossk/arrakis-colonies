@@ -33,6 +33,7 @@ function boot(edit) {
     dvGive: (_, p, id, n) => { p.bag[id] = (p.bag[id] || 0) + n }, dvCount: (p, id) => p.bag[id] || 0, dvTake: (p, id, n) => { p.bag[id] -= n },
     musicMoment() {}, playNote() {}, planTeam: p => p.team, councilAll: () => w.colonies, councilFacts: c => ({ buildings: [{ type: 'townhall', level: c.hall }, { type: 'house', level: 5 }] }),
     raidGuards: c => c.guards, storyWon: (p, q) => p.won.includes(q), rnkRead: p => ({ deeds: p.deeds }), vilLoad: () => ({}), vilEra: () => 1, vilLed: (_, team) => team.reduce((n, id) => n + (w.led[id] || 0), 0),
+    gbOn: () => !!w.city, gbHolds: (_, id) => (w.caps || {})[id] || 0, spcCount: (_, p) => (w.towns || {})[p.uuid] || 0,
     opsLoad: () => ({ done: { emp_audience: !!w.audience } }), empEnemy: p => !!p.foe,
     ttlGet: p => p.titles, ttlPut() {}, ttlShow() {}, ttlLook() {}, ttlFlag: p => f => p.persistentData.getBoolean('story_' + p.house + '_' + f)
   })
@@ -255,6 +256,44 @@ const T = {
   'the commands of the operators are closed to the others': g => {
     Object.keys(g.w.commands).filter(k => k.includes(' admin ')).forEach(k => assert(g.w.commands[k].op && !g.w.commands[k].op({ hasPermission: () => false }), k))
     assert.equal(Object.keys(g.w.commands).filter(k => k.includes(' admin ')).length, 3)
+  },
+  'the title with the great battle open: a capital and three towns, no longer five colonies': g => {
+    g.w.city = true
+    const p = grown(g, 'Ana', 'atreides', 10)
+    p.won.push('last')
+    g.press(p, 'dune_ladder'); g.press(p, 'dune_ladder ask'); assert.equal(g.step(p), 6)
+    const miss = g.press(p, 'dune_ladder')
+    assert(miss.includes('lad.need.capital') && miss.includes('lad.need.towns') && !miss.includes('lad.need.colonies'))
+    g.press(p, 'dune_ladder claim'); assert(!g.ladHead(p), 'five colonies are no longer enough')
+    g.w.caps = { [p.uuid]: 1 }; g.w.towns = { [p.uuid]: 2 }
+    g.press(p, 'dune_ladder claim'); assert(!g.ladHead(p), 'two towns are not enough')
+    g.w.towns[p.uuid] = 3
+    g.w.colonies.length = 0
+    g.press(p, 'dune_ladder'); g.press(p, 'dune_ladder claim'); assert(g.ladHead(p), 'possible alone')
+    g.press(p, 'dune_ladder steps'); assert(p.said.some(m => m.key == 'lad.line' && m.a[2].key == 'lad.ask.7b'))
+  },
+  'a duke of an older save stays duke when the condition changes': g => {
+    const p = grown(g, 'Ana', 'atreides', 10)
+    g.press(p, 'dune_ladder'); g.press(p, 'dune_ladder ask'); g.press(p, 'dune_ladder claim'); assert(g.ladHead(p))
+    g.w.city = true
+    g.press(p, 'dune_ladder'); assert(g.ladHead(p))
+  },
+  'a rival needs the towns, not the capital; no button while a battle waits or the great battle is closed': g => {
+    const a = grown(g, 'Ana', 'atreides', 10)
+    g.press(a, 'dune_ladder'); g.press(a, 'dune_ladder ask'); g.press(a, 'dune_ladder claim')
+    const b = grown(g, 'Bor', 'atreides', 20)
+    g.press(b, 'dune_ladder'); g.press(b, 'dune_ladder ask'); g.w.time += 24000 * 8
+    g.w.city = true; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 6)
+    let open = true, word = null, started = 0
+    g.ladBattle.start = () => { started++ }; g.ladBattle.open = () => open; g.ladBattle.word = () => word
+    g.press(b, 'dune_ladder'); assert(!has(b, 'dune_ladder challenge'), 'the towns are missing')
+    g.w.towns = { [b.uuid]: 3 }
+    const k = g.press(b, 'dune_ladder')
+    assert(has(b, 'dune_ladder challenge')); assert(k.includes('gb.stakes')); assert(!k.includes('lad.need.capital'))
+    word = g.ctx.TR('gb.rest', '3'); g.press(b, 'dune_ladder'); assert(!has(b, 'dune_ladder challenge')); assert(said(b, 'gb.rest'))
+    word = null; open = false; g.press(b, 'dune_ladder'); assert(!has(b, 'dune_ladder challenge'))
+    g.press(b, 'dune_ladder challenge'); assert.equal(started, 0)
+    open = true; g.press(b, 'dune_ladder challenge'); assert.equal(started, 1)
   }
 }
 
@@ -265,6 +304,7 @@ function texts() {
   Object.keys(g.LAD_TITLES).forEach(h => g.LAD_TITLES[h].forEach(t => keys.add('lad.title.' + t)))
   ;['newcomer', 'champion'].forEach(t => keys.add('lad.title.' + t))
   Object.keys(g.LAD.need).forEach(n => { keys.add('lad.ask.' + n); Object.keys(g.LAD.need[n]).forEach(k => keys.add('lad.need.' + k)) })
+  Object.keys(g.LAD.city).forEach(k => keys.add('lad.need.' + k))
   keys.add('lad.need.walls'); keys.add('atomic.head')
   g.LAD_POSTS.forEach(k => keys.add('lad.post.' + k))
   assert(keys.size > 80)
@@ -296,6 +336,12 @@ const DEFECTS = [
   swap(GAME, "if (!ladThroneOk(p, o)) return", ''),
   swap(GAME, 'if (!ladIsHead(o.H, ladId(p)) || !ladGive', 'if (!ladGive'),
   swap(GAME, 'ladUnwear(s, q, h, o.H)', ''),
+  swap(ENGINE, 'n == 7 && f.city ? LAD.city', 'false ? LAD.city'),
+  swap(ENGINE, 'capital: 1, towns: 3', 'capital: 0, towns: 3'),
+  swap(ENGINE, 'towns: 3 }', 'towns: 2 }'),
+  swap(ENGINE, "filter(x => x.id != 'capital')", 'filter(x => true)'),
+  swap(GAME, '(!ladBattle.open || ladBattle.open(s))', 'true'),
+  swap(GAME, 'if (wait) p.tell', 'if (false) p.tell'),
   swap(ATOMICS, '&& ladHead(p)', '')
 ]
 DEFECTS.forEach(d => {
