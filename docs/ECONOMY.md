@@ -71,7 +71,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | champions | dune_champions.js | 1 |  |  |
 | charter | dune_charter.js | 1 | 4 |  |
 | charter, green | dune_charter.js | 1 |  |  |
-| choam | dune_choam.js |  | 2 | 2 |
+| choam | dune_choam.js | 1 | 3 | 2 |
 | chz | dune_chz.js |  |  | 1 |
 | chz_vine | dune_chz.js |  | 1 |  |
 | colonywar | dune_colonywar.js | 1 |  |  |
