@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "assembled=false": {
+   "model": "dune_defenses:block/turret_control"
+  },
+  "assembled=true": {
+   "model": "dune_defenses:block/turret_control_on"
+  }
+ }
+}
