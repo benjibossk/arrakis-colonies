@@ -232,7 +232,7 @@ const play = (run, o, until, hands) => {
   const line = () => { const o = { color: () => o }; return o }
   const c2 = vm.createContext({
     console, TR: line, TO: () => ({}), frontId: p => p.id, frontOnline: () => undefined,
-    fieldGive: (s, id, item, n) => given.push([id, item, n]), DV_MONEY: { solari: 'solari', spice: 'spice' },
+    fieldGive: (s, id, item, n) => given.push([id, item, n]), DV_MONEY: { solari: 'solari' },
     stormPlayers: () => [{ id: 'stranger', x: 0, z: 0, tell: t => told.push(t) }], DEEP_MARGIN: 12, DEEP_STEPS: { seek: () => false },
     deepForce: none, stormLevel: () => ({}), campNow: () => 0, wakeDrop: none, Java: { loadClass: () => null },
     EntityEvents: { death: none }, BlockEvents: { broken: none, placed: none, rightClicked: none }, ServerEvents: { tick: none, commandRegistry: none }
@@ -256,7 +256,7 @@ const play = (run, o, until, hands) => {
   run.phase = 'done'; run.result = 'saved'; run.spice = 80
   j.sprFinish(s, run, j.sprSite(s))
   j.sprFinish(s, run, j.sprSite(s))
-  assert.deepStrictEqual(plain(given), [['a', 'spice', 80]])
+  assert.deepStrictEqual(plain(given), [['a', 'dunemm:spice', 80]])
   given.length = 0
   // the same for the lease paid back
   run = start()
@@ -278,7 +278,7 @@ const play = (run, o, until, hands) => {
   j.sprMem.run = undefined
   j.sprTick(s)
   j.sprTick(s)
-  assert.deepStrictEqual(plain(given), [['a', 'spice', 6]])
+  assert.deepStrictEqual(plain(given), [['a', 'dunemm:spice', 6]])
 }
 
 // ---------- who gives the orders, and the hired carryall in sight ----------
@@ -350,7 +350,7 @@ function world(opt) {
     planParty: id => w.opt.noTeams ? null : w.teams[id], getFaction: p => p.house,
     dvPick: (s, p, choices) => p.said.push({ k: 'pick', a: [], buttons: choices.map(c => c[1]) }), dvTellraw: (s, p, line) => p.said.push({ k: line[0].k, a: line[0].a, buttons: line.filter(x => x.clickEvent).map(x => x.clickEvent.value) }),
     dvButton: (key, color, cmd) => ({ k: key, clickEvent: { value: cmd } }), dvCount: () => 1000, dvTake: none,
-    DV_MONEY: { solari: 'solari', spice: 'spice' }, fieldGive: (s, id, item, n) => w.stored.paid = (w.stored.paid || []).concat([[id, item, n]]),
+    DV_MONEY: { solari: 'solari' }, fieldGive: (s, id, item, n) => w.stored.paid = (w.stored.paid || []).concat([[id, item, n]]),
     DEEP_MARGIN: 12, DEEP_STEPS: { seek: () => false }, deepBox: () => ({ w: 50, l: 76, h: 30 }), deepForce: none,
     deepLoaded: () => true, deepOwned: () => false, deepRun: (s, c) => w.run.push(c), frontHigh: () => 65, frontLevel: () => ({}),
     stormLevel: () => ({ getChunkSource: () => ({ getChunkNow: () => ({}) }) }), campNow: () => 0, wakeDrop: none, soundAt: none,
