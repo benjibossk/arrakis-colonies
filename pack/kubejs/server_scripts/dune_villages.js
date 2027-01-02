@@ -167,7 +167,7 @@ function vilDeliver(s, p) {
   if (clParcel(p.mainHandItem)) return vilParcel(s, p, h, need)
   const have = dvCount(p, need[0])
   if (have < need[1]) return vilNo(p, 'short', have, need[1])
-  dvTake(p, need[0], need[1])
+  dvTake(p, need[0], need[1], 'villages')
   vilGive(h.v, id, day)
   vilSave(s, h.st)
   p.tell(vilSay(h.v, 'thanks', vilOwn(h.v, id), vilTeam(h.v, planTeam(p))).color('green'))
@@ -211,6 +211,7 @@ function vilCrown(s, p, k, lives, how, over) {
   if (due) {
     let gift = vilLaw(v).prize || ['dune:literjon', VIL.prize.water]
     p.give(Item.of(gift[0], gift[1]))
+    ledItem(p, gift[0], gift[1], 'villages')
     addRep(p, VIL.prize.rep, 'village', vilLaw(v).rep)
   }
   joueurs(s).forEach(q => q.tell(vilSay(v, 'news', String(p.username), vilSietch(v)).color('gold')))
@@ -295,7 +296,7 @@ function vilTakeShare(s, p) {
   const goods = vilLaw(h.v).share
   if (goods) {
     let big = Math.max(1, vilSize(h.v))   // a town gives twice the share of a village, a capital three times
-    goods.forEach(g => p.give(Item.of(g[0], g[1] * big)))
+    goods.forEach(g => { p.give(Item.of(g[0], g[1] * big)); ledItem(p, g[0], g[1] * big, 'villages') })
     p.tell(vilSay(h.v, 'share', goods[0][1] * big, vilThing(goods[0][0]), goods[1][1] * big, vilThing(goods[1][0])).color('green'))
     return
   }

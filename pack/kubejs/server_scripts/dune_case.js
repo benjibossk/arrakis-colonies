@@ -298,7 +298,7 @@ function cseReward(s, st, players, key, solari) {
     if (done[key]) { q.tell(TR('case.unpaid').color('gray')); return }
     done[key] = 1
     paid = true
-    if (solari > 0) dvGive(s, q, 'dune:solari', solari)
+    if (solari > 0) dvGive(s, q, 'dune:solari', solari, 'case')
     q.tell(TR('case.pay', String(solari)).color('gold'))
   })
   return paid

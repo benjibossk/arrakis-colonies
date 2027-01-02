@@ -94,7 +94,7 @@ function jnSupply(s, p) {
     if (!(need[k] > 0)) return
     const take = jnTakes(stock, need, k, dvCount(p, goods[k]))
     if (!take) return
-    dvTake(p, goods[k], take)
+    dvTake(p, goods[k], take, 'junction')
     stock[k] = (stock[k] || 0) + take
     any = true
   })
@@ -327,7 +327,7 @@ function jnOver(s, x, share) {
   s.tell(TR('e6_jn.end.' + x.last, String(Math.round(share * 100))).color(x.last == 'lost' ? 'red' : 'gold'))
   s.tell(TR('battle.toll', String(b.lost), String(b.killed)).color('gray'))
   if (!pay) return
-  due.forEach(p => frontGive(s, p, pay))
+  due.forEach(p => frontGive(s, p, pay, 'junction'))
   eraDeed(s, 'battle_junction')
 }
 function jnSecond(s) {

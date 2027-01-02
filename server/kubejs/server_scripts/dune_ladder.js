@@ -108,7 +108,7 @@ function ladHonour(s, p, st, n) {
   s.runCommandSilent(`title ${p.username} subtitle ${TJ('lad.step', 'yellow', String(n))}`)
   s.runCommandSilent(`title ${p.username} title ${TJ('lad.title.' + title, 'gold')}`)
   p.tell(TR('lad.up', String(n), TR('lad.title.' + title)).color('gold'))
-  if (pay) { dvGive(s, p, 'dune:solari', pay); p.tell(TR('lad.pay', String(pay)).color('yellow')) }
+  if (pay) { dvGive(s, p, 'dune:solari', pay, 'ladder'); p.tell(TR('lad.pay', String(pay)).color('yellow')) }
   musicMoment(p, 'victory')
   if (LAD_FLAGS[n]) ladTry('title', null, () => ladWear(s, p, st.h, LAD_FLAGS[n]))
   if (n >= 5) s.tell(TR('lad.news', p.username, TR('lad.title.' + title), TR('house.' + st.h)).color('gold'))

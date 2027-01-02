@@ -5,6 +5,12 @@
 const CHOAM = { price: 100, resale: 70, max: 10, fee: 10, days: 3, dearer: 1.25, sanction: 8,
   types: ['embargo', 'sanction'], houses: ['atreides', 'harkonnen', 'corrino', 'fremen', 'smugglers'] }
 
+// The buggy in the colours of CHOAM, sold to whoever holds every share. Made by hand a buggy costs about 80 solari of parts
+// (five plasteel sheets at 20 for three, a precision mechanism at 43 in a contract, chest and iron): twice that here,
+// since it skips the workshop. The number is the CHOAM look (Houses.java of dune_vehicles); without the mark of the
+// recipe the buggy never takes the House of its owner.
+const CHOAM_BUGGY = { item: 'dune_vehicles:buggy[minecraft:custom_model_data=6]', price: 160 }
+
 const choamDay = s => Math.floor(Number(s.overworld().time) / 24000) + 1
 const choamRead = s => JSON.parse(String(s.persistentData.getString('dune_choam') || '') || '{"day":0,"votes":{}}')
 const choamWrite = (s, st) => s.persistentData.putString('dune_choam', JSON.stringify(st))
@@ -70,6 +76,7 @@ ServerEvents.tick(event => {
     const gain = choamDividend(s, p)
     if (gain < 1) return
     p.give(Item.of('dune:solari', gain))
+    ledNote(p, 'choam', gain)
     p.tell(TR('choam.dividend', String(gain)).color('green'))
   })
 })
@@ -87,6 +94,7 @@ function choamMenu(s, p) {
   dvTellraw(s, p, [warBoardButton()])
   dvTellraw(s, p, [dvButton('choam.buy', 'green', '/dune_choam buy', String(CHOAM.price)), ' ', dvButton('choam.sell', 'yellow', '/dune_choam sell', String(CHOAM.resale))]
     .concat(choamCanVote(st, p) ? [' ', dvButton('choam.vote', 'aqua', '/dune_choam ballot')] : []))
+  dvTellraw(s, p, [dvButton('choam.buggy', 'gold', '/dune_choam buggy', String(CHOAM_BUGGY.price), String(CHOAM.max))])
   if (typeof tenderCounter == 'function') tenderCounter(s, p) // dune_tender.js
   if (typeof cmsCounter == 'function') cmsCounter(s, p) // dune_commission.js
   if (typeof flyCounter == 'function') flyCounter(s, p) // dune_trials.js
@@ -125,7 +133,7 @@ function choamBuy(s, p) {
   const data = p.persistentData, n = data.getInt('choam_shares')
   if (n >= CHOAM.max) { choamSays(p, TR('choam.full')); return }
   if (dvCount(p, 'dune:solari') < CHOAM.price) { choamSays(p, TR('choam.poor', String(CHOAM.price))); return }
-  dvTake(p, 'dune:solari', CHOAM.price)
+  dvTake(p, 'dune:solari', CHOAM.price, 'choam')
   if (n == 0) data.putInt('choam_paid', choamDay(s))   // first dividend at the next dawn
   data.putInt('choam_shares', n + 1)
   choamSays(p, TR('choam.bought', String(n + 1)))
@@ -136,7 +144,17 @@ function choamSell(s, p) {
   if (n < 1) { choamSays(p, TR('choam.none')); return }
   data.putInt('choam_shares', n - 1)
   p.give(Item.of('dune:solari', CHOAM.resale))
+  ledNote(p, 'choam', CHOAM.resale)
   choamSays(p, TR('choam.sold', String(n - 1)))
+}
+
+function choamBuggy(s, p) {
+  if (p.persistentData.getInt('choam_shares') < CHOAM.max) { choamSays(p, TR('choam.buggy_shares', String(CHOAM.max))); return }
+  if (dvCount(p, 'dune:solari') < CHOAM_BUGGY.price) { choamSays(p, TR('choam.poor', String(CHOAM_BUGGY.price))); return }
+  if (p.inventory.getFreeSlot() < 0) { choamSays(p, TR('choam.buggy_room')); return }   // asked before the money is taken
+  dvTake(p, 'dune:solari', CHOAM_BUGGY.price)
+  dvGive(s, p, CHOAM_BUGGY.item, 1)
+  choamSays(p, TR('choam.buggy_sold'))
 }
 
 function choamVote(s, p, type, house) {
@@ -148,7 +166,7 @@ function choamVote(s, p, type, house) {
   const free = p.persistentData.getInt('cld_vote') > 0
   if (!free && dvCount(p, 'dune:solari') < CHOAM.fee) { choamSays(p, TR('choam.poor', String(CHOAM.fee))); return }
   if (free) p.persistentData.putInt('cld_vote', 0)
-  else dvTake(p, 'dune:solari', CHOAM.fee)
+  else dvTake(p, 'dune:solari', CHOAM.fee, 'choam')
   st.votes[id] = type + ':' + house
   choamWrite(s, st)
   choamSays(p, TR('choam.cast_' + type, warHouse(house)))
@@ -176,6 +194,7 @@ ServerEvents.commandRegistry(e => {
   const cmd = C.literal('dune_choam')
   cmd.then(C.literal('buy').executes(act((s, p) => choamBuy(s, p))))
   cmd.then(C.literal('sell').executes(act((s, p) => choamSell(s, p))))
+  cmd.then(C.literal('buggy').executes(act((s, p) => choamBuggy(s, p))))
   cmd.then(C.literal('ballot').executes(act((s, p) => choamBallot(s, p))))
   cmd.then(C.literal('vote').then(C.argument('type', A.STRING.create(e)).then(C.argument('house', A.STRING.create(e))
     .executes(act((s, p, c) => choamVote(s, p, String(A.STRING.getResult(c, 'type')), String(A.STRING.getResult(c, 'house'))))))))

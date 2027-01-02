@@ -249,7 +249,7 @@ function gdiFinish(s, st, D) {
     let key = String(q.uuid) + ' ' + D.key
     if (st.paid[key]) return
     st.paid[key] = 1
-    routesPay(q, GDI.pay)
+    routesPay(q, GDI.pay, 'giedi')
     q.tell(TR('gdi.paid', String(GDI.pay)).color('gold'))
   })
 }

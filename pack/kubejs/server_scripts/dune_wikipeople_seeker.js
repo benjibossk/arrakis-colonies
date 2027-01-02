@@ -99,6 +99,7 @@ function wkpOperatorDown(en) {
   near.forEach(p => {
     const pay = Math.ceil(WKP_SEEK.pay / near.length)
     p.give(Item.of('dune:solari', pay))
+    ledNote(p, 'wikipeople_seeker', pay)
     addRep(p, 3, 'wkp_seek', 'atreides')
     addRep(p, -3, 'wkp_seek', 'harkonnen')
     p.tell(TR('wkp.seek.done', String(pay)).color('green'))

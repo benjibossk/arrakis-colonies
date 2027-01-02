@@ -137,16 +137,16 @@ function cityDrop(server, p) {
   })
 }
 function cityPay(server, p, c, o) {
-  if (o.item) dvTake(p, o.item, o.n)
+  if (o.item) dvTake(p, o.item, o.n, 'arrakeen')
   const d = p.persistentData
   const done = d.getInt(c.k + '_done') + 1
   d.putInt(c.k + '_done', done)
   cityClose(p, c, SMUG_DAY)
-  dvGive(server, p, DV_MONEY.solari, o.pay)
+  dvGive(server, p, DV_MONEY.solari, o.pay, 'arrakeen')
   addRep(p, CITY_REP, c.why, c.side)
   sietchSays(p, c.officer, TR(c.k + '.paid', o.pay))
   if (done === CITY_TOUR) {
-    dvGive(server, p, c.reward, 1)
+    dvGive(server, p, c.reward, 1, 'arrakeen')
     server.runCommandSilent(`ftbquests change_progress ${p.username} complete ${c.task}`)
     sietchSays(p, c.officer, TR(c.k + '.reward'))
   } else if (done < CITY_TOUR) p.tell(TR(c.k + '.count', done, CITY_TOUR).color('gray'))

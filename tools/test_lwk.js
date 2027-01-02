@@ -35,7 +35,7 @@ function world(defect, keep) {
       if (/tag=osc_who_master.*run kill @s/.test(cmd) && w.master == 'standing') w.master = 'killed without a marker'
     }
   }
-  const ctx = vm.createContext({
+  const ctx = vm.createContext({ ...require('./fake_ledger.js'),
     console, Math, JSON, Object, String, Number,
     ServerEvents: group('ServerEvents'), EntityEvents: group('EntityEvents'), PlayerEvents: group('PlayerEvents'), ItemEvents: group('ItemEvents'), BlockEvents: group('BlockEvents'),
     TR: text, TO: text, Item: { of: (id, n) => ({ id, n }) }, BOUCLIER: { isOn: p => !!p.shield }, attribut: () => '', soundAt() {}, musicTell() {}, musicMoment() {},

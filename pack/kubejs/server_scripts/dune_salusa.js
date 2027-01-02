@@ -339,7 +339,7 @@ function slsWin(s, st, run) {
       if (run.pact) book.pact = run.pact
     }
     q.tell(TR('salusa.won', TR('salusa.mark.' + run.guardian), String(pay)).color('gold'))
-    if (pay) { routesPay(q, pay); paid = true }
+    if (pay) { routesPay(q, pay, 'salusa'); paid = true }
     suit.forEach(piece => q.give(Item.of('dune:salusa_' + piece)))
     if (suit.length) q.tell(TR('salusa.suit.' + suit[suit.length - 1]).color('gold'))
   })

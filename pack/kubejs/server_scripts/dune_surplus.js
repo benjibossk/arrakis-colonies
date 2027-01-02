@@ -50,6 +50,7 @@ function surTake(s, p, k) {
   if (!row) return p.tell(TR('sur.poor').color('red'))
   surSave(s, book)
   p.give(Item.of(row.id, row.n))
+  ledItem(p, row.id, row.n, 'surplus')
   p.tell(TR('sur.bought', String(row.n), TR('sur.shop.' + row.key), String(surPurse(r))).color('green'))
 }
 // The first desk is lent, the others are paid
@@ -60,7 +61,7 @@ function surDesk(s, p) {
   if (r.sc.length >= SUR.scales) return p.tell(TR('sur.many', String(SUR.scales)).color('red'))
   if (r.given) {
     if (dvCount(p, 'dune:solari') < SUR.price) return p.tell(TR('sur.no.solari', String(SUR.price)).color('red'))
-    dvTake(p, 'dune:solari', SUR.price)
+    dvTake(p, 'dune:solari', SUR.price, 'surplus')
   } else {
     r.given = true
     surSave(s, book)

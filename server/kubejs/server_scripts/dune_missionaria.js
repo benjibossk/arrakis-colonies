@@ -232,7 +232,7 @@ function mprSpeakUp(s, p) {
   addRep(p, MPR.reps[level], 'legend')
   if (tale == 'water') {
     hydrate(p, 20)   // dune_survival.js
-    fieldGive(s, mprId(p), MPR_WATER, MPR.water[level])   // dune_field.js
+    fieldGive(s, mprId(p), MPR_WATER, MPR.water[level], 'missionaria')   // dune_field.js
     p.tell(TR('mpr.got.water', String(MPR.water[level])).color('aqua'))
   } else if (tale == 'guide') p.tell(TR('mpr.got.guide', String(MPR.men[level]), String(MPR.minutes[level])).color('aqua'))
   else joueurs(s).filter(q => q.isAlive() && team.indexOf(mprId(q)) >= 0 && String(q.level.dimension) == OPS_ARRAKIS && Math.hypot(q.x - p.x, q.z - p.z) <= MPR_SEE).forEach(q => {

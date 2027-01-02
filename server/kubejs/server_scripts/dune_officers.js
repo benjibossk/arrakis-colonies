@@ -92,7 +92,7 @@ function officerDecide(server, p, choice) {
   v.discard()
   if (choice == 'ransom') {
     let n = killAllowed(p, 'solari', OFFICER.ransom, KILL_CAP.solari)
-    if (n > 0) p.give(Item.of('dune:solari', n))
+    if (n > 0) { p.give(Item.of('dune:solari', n)); ledNote(p, 'officers', n) }
     addRep(p, 2, 'ransom', f)
     p.tell(TR('officer.ransomed', String(n)).color('gold'))
     return

@@ -230,7 +230,7 @@ function hlFine(server, p) {
   if (p.persistentData.getBoolean('dune_hold_fined')) return
   p.persistentData.putBoolean('dune_hold_fined', true)
   const paid = Math.min(HL_FINE, dvCount(p, DV_MONEY.solari))
-  if (paid > 0) { dvTake(p, DV_MONEY.solari, paid); p.tell(TR('heighliner.fine', paid).color('red')) }
+  if (paid > 0) { dvTake(p, DV_MONEY.solari, paid, 'heighliner'); p.tell(TR('heighliner.fine', paid).color('red')) }
   else p.tell(TR('heighliner.fine_broke').color('red'))
 }
 
@@ -303,6 +303,7 @@ function hlDeal(server, p, house, what) {
   if (d.getInt('dune_hold_deal') === hlDay(server)) { p.tell(TR('heighliner.deal_used').color('gray')); return }
   if (what === 'trade') {
     p.give(Item.of(DV_MONEY.solari, HL_TRADE))
+    ledNote(p, 'heighliner', HL_TRADE)
     p.tell(TR('heighliner.trade_done').color('gold'))
     addRep(p, 10, 'traded_secrets', house)
     if (mine) server.scheduleInTicks(40, () => addRep(p, -5, 'traded_secrets', mine))
@@ -320,7 +321,7 @@ function hlOffer(server, p) {
   const d = p.persistentData
   if (d.getInt('dune_hold_nav') === hlDay(server)) { p.tell(TR('heighliner.nav.used').color('gray')); return }
   if (dvCount(p, DV_MONEY.spice) < HL_SPICE) { p.tell(TR('heighliner.nav.no_spice', HL_SPICE).color('red')); return }
-  dvTake(p, DV_MONEY.spice, HL_SPICE)
+  dvTake(p, DV_MONEY.spice, HL_SPICE, 'heighliner')
   d.putInt('dune_hold_nav', hlDay(server))
   d.putBoolean('dune_hold_vision', true)
   p.tell(TR('heighliner.nav.done').color('light_purple'))

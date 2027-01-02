@@ -96,7 +96,7 @@ function landsErgDrop(s, p) {
   const ride = p.vehicle ? String(p.vehicle.type) : '', free = ride == 'dune_vehicles:ornithopter' || ride.indexOf('dune_worms:') == 0 || wkpAboard(p) != null
   if (!free) {
     if (dvCount(p, 'dune:solari') < ERG_DROP) { p.tell(TR('lnd.no.short', ERG_DROP, TR('lnd.need.solari')).color('red')); return false }
-    dvTake(p, 'dune:solari', ERG_DROP)
+    dvTake(p, 'dune:solari', ERG_DROP, 'lands_land_ergs')
     landsSpent(op, p, ERG_DROP)
   }
   op.erg.dropped = true

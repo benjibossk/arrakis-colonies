@@ -150,7 +150,7 @@ function world() {
   }
   w.server = server
   const text = k => ({ key: k, color() { return this } })
-  const g = vm.createContext({
+  const g = vm.createContext({ ...require('./fake_ledger.js'),
     Math, Object, JSON, Number, String, Array,
     TR: k => text(k), TO: k => ({ translate: k }), Item: { of: (id, c) => ({ id: id, n: c }) },
     ServerEvents: { tick: () => {}, commandRegistry: () => {} }, EntityEvents: { spawned: (type, f) => { w.spawned[type] = f } },

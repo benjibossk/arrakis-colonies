@@ -40,6 +40,7 @@ function lwkWon(s, p) {
   if (s.persistentData.getInt(key) > 0) return p.tell(TR('lwk.master.well').color('green'))
   s.persistentData.putInt(key, 1)
   p.give(Item.of('dune:solari', LWK_PAY))
+  ledNote(p, 'lwk', LWK_PAY)
   p.give(Item.of('dune:lame_atreides', 1))
   p.tell(TR('lwk.master.won', String(LWK_PAY)).color('gold'))
 }
@@ -103,7 +104,7 @@ function lwkJump(s, p, key) {
   const why = dvRefusal(s, p, key, 'spice')
   if (why) return p.tell(why.color('red'))
   if (!dvSend(s, p, key)) return
-  dvTake(p, DV_MONEY.spice, price)
+  dvTake(p, DV_MONEY.spice, price, 'lwk')
   delete lwkAt[String(p.uuid)]
   p.tell(TR('voyage.paid', price, TR('voyage.money.spice')).color('gray'))
 }

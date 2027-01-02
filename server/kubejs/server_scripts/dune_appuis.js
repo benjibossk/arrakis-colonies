@@ -295,7 +295,7 @@ function apuGive(s, p, kind, stack) {
   const st = apuState(s), room = apuRoom(st, kind), n = Math.min(room, stack ? stack.getCount() : dvCount(p, APU[kind].item))
   if (n <= 0) { p.tell(TR(room > 0 ? 'apu.carry' : 'apu.full', Text.translate(ctItem(APU[kind].item).translate)).color('gray')); return }
   if (stack) stack.shrink(n)
-  else dvTake(p, APU[kind].item, n)
+  else dvTake(p, APU[kind].item, n, 'appuis')
   apuStore(st, kind, n)
   apuSave(s)
   p.tell(TR('apu.thanks', String(n), Text.translate(ctItem(APU[kind].item).translate), apuName(kind), String(apuShots(st, kind)), String(APU[kind].max)).color('green'))

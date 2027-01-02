@@ -100,10 +100,12 @@ function wkdOpenCache(server, p, cache, found) {
   found[cache.key] = day
   server.persistentData.putString('wkd_found', JSON.stringify(found))
   p.give(Item.of('dune:solari', 4 + Math.floor(Math.random() * 7)))
+  ledNote(p, 'wikidesert', 4 + Math.floor(Math.random() * 7))
   p.give(Item.of('dune:literjon', 1 + Math.floor(Math.random() * 2)))
   const more = [['dune:wkd_filter', 2], ['dune:wkd_grass', 4], ['dune:wkd_creosote', 2], ['dune:wkd_shoot', 1], ['dune:plasteel_sheet', 1]]
   const one = more[Math.floor(Math.random() * more.length)]
   p.give(Item.of(one[0], one[1]))
+  ledItem(p, one[0], one[1], 'wikidesert')
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.brush.brushing.sand.complete', 'player', 1, 1)
   p.tell(TR('wkd.compass.found').color('gold'))
 }

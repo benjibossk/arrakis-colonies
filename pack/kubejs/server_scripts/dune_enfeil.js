@@ -679,13 +679,13 @@ function enfReward(s, p, day) {
   const d = p.persistentData
   if (!d.getBoolean('enf_won')) {
     d.putBoolean('enf_won', true)
-    dvGive(s, p, 'dune:solari', 64)
+    dvGive(s, p, 'dune:solari', 64, 'enfeil')
     dvGive(s, p, 'dunemm:spice', 32)
     dvGive(s, p, 'dune:lame_synoche', 1)
-    dvGive(s, p, 'white_banner[banner_patterns=[{pattern:"dune:maison_synoche_toile",color:"white"}]]', 1)
+    dvGive(s, p, 'white_banner[banner_patterns=[{pattern:"dune:maison_synoche_toile",color:"white"}]]', 1, 'enfeil')
     p.tell(TR('enfeil.reward').color('gold'))
   } else if (d.getInt('enf_day') != day) {
-    dvGive(s, p, 'dune:solari', 16)
+    dvGive(s, p, 'dune:solari', 16, 'enfeil')
     s.runCommandSilent(`loot give ${p.username} loot dune:chests/enfeil`)
     p.tell(TR('enfeil.reward.again').color('gold'))
   } else p.tell(TR('enfeil.reward.day').color('gray'))

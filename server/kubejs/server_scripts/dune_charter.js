@@ -194,7 +194,7 @@ function chrLeave(s, p, credit) {
   if (!dvPort(s, t.to)) { p.tell(TR('voyage.port.failed').color('red')); return }
   const h = CHR_PORTS[t.to].house
   chrGo(d, t, credit, chrNews(warGet(s), choamEmbargoed(s, h) ? h : ''), choamDay(s), tradeNow(s))
-  if (!t.credit && t.cost > 0) dvTake(p, 'dune:solari', t.cost)
+  if (!t.credit && t.cost > 0) dvTake(p, 'dune:solari', t.cost, 'charter')
   chrPut(s)
   chrTell(s, t, TR(t.credit ? 'chr.gone.credit' : 'chr.gone', String(chrCrates(t)), String(t.cost)).color('green'))
   chrTeam(s, t).forEach(q => chrSail(s, q, t.to))
@@ -211,7 +211,7 @@ function chrReturn(s, p) {
 function chrGiveBack(s, t, sum) {
   const o = chrPerson(chrGet(s), t.owner), r = chrRepay(o, sum, t.credit)
   chrPut(s)
-  fieldGive(s, t.owner, 'dune:solari', r.kept)
+  fieldGive(s, t.owner, 'dune:solari', r.kept, 'back.charter')
   return r
 }
 function chrDrop(s, p) {
@@ -239,10 +239,10 @@ function chrAnswerIn(s, p, a) {
   if (!t) return
   const had = chrCrates(t), r = chrAnswer(d, t, a, dvCount(p, 'dune:solari'), dvCount(p, CHR.water))
   if (r.why) { chrNo(p, r.why); return }
-  if (r.solari > 0) dvTake(p, 'dune:solari', r.solari)
-  if (r.water) dvTake(p, CHR.water, r.water)
+  if (r.solari > 0) dvTake(p, 'dune:solari', r.solari, 'charter')
+  if (r.water) dvTake(p, CHR.water, r.water, 'charter')
   chrTouch(s, t)
-  if (r.solari < 0) fieldGive(s, t.owner, 'dune:solari', -r.solari)
+  if (r.solari < 0) fieldGive(s, t.owner, 'dune:solari', -r.solari, 'back.charter')
   chrTell(s, t, TR('chr.r.' + t.incident + '.' + a).color('gray'))
   if (chrCrates(t) < had && t.incident != 'weight') chrTell(s, t, TR('chr.quay').color('yellow'))
 }
@@ -259,7 +259,7 @@ function chrPass(s, p, how, under) {
   if (dvAtTerminal(s, p, 40) != t.to) { chrNo(p, 'port'); return }
   const r = chrCustoms(d, t, how, under, dvCount(p, 'dune:solari'))
   if (r.why) { chrNo(p, r.why); return }
-  if (r.solari > 0) dvTake(p, 'dune:solari', r.solari)
+  if (r.solari > 0) dvTake(p, 'dune:solari', r.solari, 'charter')
   chrTouch(s, t)
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.book.page_turn', 'player', 1, 0.8)
   if (r.took.length) chrTell(s, t, TR('chr.seized').color('red'))
@@ -304,9 +304,9 @@ function chrDeal(s, p, how) {
   // the crew shares what was earned, once the captain has their outlay back
   const crew = t.crew.filter(id => { let q = frontOnline(s, id); return !!q && chrClose(s, q, t) })
   const part = Math.max(0, Math.floor((paid.kept - (t.credit ? 0 : t.cost)) / (crew.length + 1)))
-  crew.forEach(id => { fieldGive(s, id, 'dune:solari', part); frontOnline(s, id).tell(TR('chr.share', String(part)).color('green')) })
+  crew.forEach(id => { fieldGive(s, id, 'dune:solari', part, 'charter'); frontOnline(s, id).tell(TR('chr.share', String(part)).color('green')) })
   const dock = typeof ctLevy == 'function' ? ctLevy(p, Math.max(0, part - levy)) : 0   // dune_contracts.js
-  routesPay(p, paid.kept - part * crew.length - dock)   // dune_plans.js
+  routesPay(p, paid.kept - part * crew.length - dock, 'charter')   // dune_plans.js
   p.tell(TR('chr.paid', String(r.income), String(t.cost)).color('green'))
   if (levy > 0) p.tell(TR('e4_quota.levy', String(levy)).color('gray'))
   if (paid.cleared > 0) p.tell(TR('chr.cleared', String(paid.cleared), String(o.debt)).color('gray'))

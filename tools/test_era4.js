@@ -244,7 +244,7 @@ test('quota: neutral in every other era, whatever is left in its state, and a ne
 // The game side, with a small server: money, spice and messages
 test('the command: pays, hides, refuses, takes back; a count left alone never blocks the next mission', () => {
   const code = src('dune_quota.js'), told = [], bag = { spice: 100, solari: 0 }, store = {}
-  const Y = vm.createContext({ Math, Object, JSON, console, era: 4, opsLoad: () => ({ run: Y.run }) })
+  const Y = vm.createContext({ ...require('./fake_ledger.js'), Math, Object, JSON, console, era: 4, opsLoad: () => ({ run: Y.run }) })
   const text = key => ({ key, color() { return this } })
   Object.assign(Y, {
     ServerEvents: { commandRegistry() {} }, TR: text, TO: key => ({ translate: key }), dvTellraw() {}, dvQuietly: fn => fn(), frontPlayerCount: () => 1,

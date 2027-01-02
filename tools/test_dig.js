@@ -171,7 +171,7 @@ function world() {
     planGift: p => { sandbox.plans++; return true }, eraDeed: (s, id) => sandbox.deeds.push(id), plans: 0, deeds: [],
     playerNamed: (s, name) => s.players.find(p => p.username == name) || null
   }
-  const c = vm.createContext(sandbox)
+  const c = vm.createContext(Object.assign(sandbox, require('./fake_ledger.js')))
   const load = () => vm.runInContext((engine + read('server_scripts/dune_dig.js') + '\n' + read('server_scripts/dune_dig_fields.js'))
     .replace(/^(const|let) /gm, 'var '), c)
   const start = () => { Object.keys(handlers).forEach(k => delete handlers[k]); load() }

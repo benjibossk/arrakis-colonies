@@ -55,10 +55,10 @@ function quotaDo(s, p, how) {
   if (!quotaIn(quotaEra(s)) || !q.counts) { p.tell(TR('e4_quota.no_count').color('gray')); return }
   const n = frontPlayerCount(s), ask = quotaAnswer(q, how, n)
   if (dvCount(p, QUOTA_SPICE) < ask.spice) { p.tell(TR('e4_quota.short', String(ask.spice)).color('red')); return }
-  if (ask.spice) dvTake(p, QUOTA_SPICE, ask.spice)
+  if (ask.spice) dvTake(p, QUOTA_SPICE, ask.spice, 'quota')
   const out = quotaSettle(q, how, n)
   quotaSave(s, q)
-  if (out.solari) p.give(Item.of('dune:solari', out.solari))
+  if (out.solari) { p.give(Item.of('dune:solari', out.solari)); ledNote(p, 'quota', out.solari) }
   s.tell(TR('e4_quota.done.' + how, p.username).color('gold'))
   if (out.found) s.tell(TR('e4_quota.found', String(out.found)).color('red'))
 }

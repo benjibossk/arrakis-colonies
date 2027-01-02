@@ -20,7 +20,7 @@ function wkpSukHire(s, p) {
   if (all[id]) { p.tell(TR('wkp.suk.already').color('gray')); return }
   if (!wkpBedNear(p)) { p.tell(TR('wkp.suk.no_bed').color('red')); return }
   if (dvCount(p, 'dune:solari') < WKP_SUK.fee) { p.tell(TR('wkp.suk.poor', String(WKP_SUK.fee)).color('red')); return }
-  dvTake(p, 'dune:solari', WKP_SUK.fee)
+  dvTake(p, 'dune:solari', WKP_SUK.fee, 'wikipeople_suk')
   const gen = wkpNow(s)
   all[id] = { state: 'ok', next: gen + WKP_SUK.first, until: 0, gen: gen }
   wkpKeep(s, 'wkp_suk', all)
@@ -45,7 +45,7 @@ function wkpSukHelp(s, p) {
   if (!d || d.state !== 'threat') { p.tell(TR('wkp.suk.no_need').color('gray')); return }
   if (wkpNow(s) > d.until) { p.tell(TR('wkp.suk.too_late').color('red')); return }
   if (dvCount(p, 'dune:solari') < WKP_SUK.ransom) { p.tell(TR('wkp.suk.poor', String(WKP_SUK.ransom)).color('red')); return }
-  dvTake(p, 'dune:solari', WKP_SUK.ransom)
+  dvTake(p, 'dune:solari', WKP_SUK.ransom, 'wikipeople_suk')
   d.state = 'ok'
   d.next = wkpNow(s) + WKP_SUK.first
   wkpKeep(s, 'wkp_suk', all)

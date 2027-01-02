@@ -17,7 +17,7 @@ function banquetServe(p) {
   })
   if (poisonBowlCaught(p.server, guests)) return   // dune_poison.js
   guests.forEach(q => q.persistentData.putInt('banquet_day', day))   // first, so that two quick clicks pay for one meal
-  dvTake(p, 'dune:solari', BANQUET.price)
+  dvTake(p, 'dune:solari', BANQUET.price, 'banquet')
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.bell.use', 'player', 0.6, 0.7)
   const minutes = BANQUET.minutes * Math.min(guests.length, BANQUET.most)
   guests.forEach(q => {

@@ -326,7 +326,7 @@ function ambEnd(s, a, won, why) {
   if (!won && a.taken != 'burn' && !a.test) ambGiveBack(mem, a)
   ambMemPut(s, mem)
   if (won) {
-    ambResult(a).items.forEach(q => fieldGive(s, frontId(playerNamed(s, a.carrier)), q[0], q[1]))
+    ambResult(a).items.forEach(q => fieldGive(s, frontId(playerNamed(s, a.carrier)), q[0], q[1], 'ambush'))
     if (a.taken == 'take') ambDeny(s, a)
     ambTell(s, a, TR(a.taken == 'take' ? 'gue.won.take' : 'gue.won.burn'), 'green')
   } else ambTell(s, a, TR('gue.lost.' + why), 'red')

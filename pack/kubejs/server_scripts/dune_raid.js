@@ -365,7 +365,7 @@ function drdCollect(s, p) {
   if (!(n > 0)) return
   delete data.owed[name]
   drdSave(s)
-  frontGive(s, p, n)   // dune_front.js
+  frontGive(s, p, n, 'raid')   // dune_front.js
 }
 // Closes the step in hand
 function drdAdvance(s, data, skipped) {

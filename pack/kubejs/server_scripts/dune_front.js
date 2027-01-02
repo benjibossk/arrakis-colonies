@@ -304,7 +304,7 @@ function frontLevy(s, p) {
 }
 function frontBuy(s, p, price, item, said) {
   if (dvCount(p, 'dune:solari') < price) { p.tell(TR('front.poor', price).color('red')); return }
-  dvTake(p, 'dune:solari', price)
+  dvTake(p, 'dune:solari', price, 'front')
   p.give(item)
   p.tell(TR(said).color('green'))
 }
@@ -523,8 +523,8 @@ function frontFightSecond(s, st) {
 }
 
 // ---------- the end ----------
-function frontGive(s, p, n) {
-  dvGive(s, p, 'dune:solari', n)
+function frontGive(s, p, n, src) {
+  dvGive(s, p, 'dune:solari', n, src)
   p.tell(TR('front.paid', n).color('yellow'))
 }
 function frontSettle(s, st, result) {
@@ -540,7 +540,7 @@ function frontSettle(s, st, result) {
   warPut(s, st)
   paid.forEach(id => {
     let p = frontOnline(s, id)
-    if (p) frontGive(s, p, pay[id])
+    if (p) frontGive(s, p, pay[id], 'front')
   })
   if (result == 'won') joueurs(s).filter(p => by[frontId(p)] || fighters.indexOf(frontId(p)) >= 0).forEach(p => {
     addRep(p, 3, 'front', f.house)
@@ -717,7 +717,7 @@ PlayerEvents.loggedIn(e => {
     if (n <= 0) return
     delete owed[frontId(q)]
     frontKeep(s, 'dune_front_pay', owed)
-    frontGive(s, q, n)
+    frontGive(s, q, n, 'front')
   })
 })
 

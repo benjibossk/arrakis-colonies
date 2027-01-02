@@ -73,9 +73,9 @@ function wktCut(p, level, block, face, polish) {
     n++
   })
   if (n == 0) { p.setStatusMessage(TR('wkt.ray.guarded').color('red')); return true }
-  if (charge <= 0) { dvTake(p, WKT_RAY.cell, 1); charge = WKT_RAY.charge }
+  if (charge <= 0) { dvTake(p, WKT_RAY.cell, 1, 'wikitools'); charge = WKT_RAY.charge }
   d.putInt('wkt_ray', charge - 1)
-  Object.keys(got).forEach(id => p.give(Item.of(id, got[id]))) // whole blocks, ready to build with
+  Object.keys(got).forEach(id => { p.give(Item.of(id, got[id])); ledItem(p, id, got[id], 'wikitools') }) // whole blocks, ready to build with
   p.setStatusMessage(TR('wkt.ray.charge', String(charge - 1), String(dvCount(p, WKT_RAY.cell))).color('aqua'))
   soundAt(level, block.x, block.y, block.z, 'minecraft:block.beacon.power_select', 'block', 2, 1.8)
   // in the open sand, the worm hears it like any drill (dune_noise.js)
@@ -107,7 +107,7 @@ function wktProject(p, block, harvester) {
   p.persistentData.putDouble('wkt_img_next', wktNow(s) + 40)
   if (dvCount(p, WKT_RAY.cell) < 1) { p.setStatusMessage(TR('wkt.img.empty').color('red')); return }
   wktDrop(s, key)
-  dvTake(p, WKT_RAY.cell, 1)
+  dvTake(p, WKT_RAY.cell, 1, 'wikitools')
   const img = { dim: String(p.level.dimension), x: Number(block.x) + 0.5, y: Number(block.y) + 1, z: Number(block.z) + 0.5,
     until: wktNow(s) + WKT_IMG.seconds * 20, tag: 'wkto' + key.substring(0, 8) }
   wktImages[key] = img
@@ -160,7 +160,7 @@ function wktSwitch(p) {
   if (wktDamped(p)) { d.putBoolean('wkt_damp', false); p.tell(TR('wkt.damp.off').color('gray')); return }
   if (now >= d.getDouble('wkt_damp_until')) {
     if (dvCount(p, WKT_RAY.cell) < 1) { p.tell(TR('wkt.damp.empty').color('red')); return }
-    dvTake(p, WKT_RAY.cell, 1)
+    dvTake(p, WKT_RAY.cell, 1, 'wikitools')
     d.putDouble('wkt_damp_until', now + WKT_DAMP.ticks)
   }
   d.putBoolean('wkt_damp', true)
@@ -182,7 +182,7 @@ function wktSpy(s, p, host) {
   if (!mine || mine == host) { p.tell(TR('wkt.spy.own').color('gray')); return }
   if (d.getInt(mark) == day) { p.tell(TR('wkt.spy.done').color('gray')); return }
   if (dvCount(p, WKT_RAY.cell) < 1) { p.tell(TR('wkt.damp.empty').color('red')); return }
-  dvTake(p, WKT_RAY.cell, 1)
+  dvTake(p, WKT_RAY.cell, 1, 'wikitools')
   d.putInt(mark, day)
   if (Math.random() < WKT_DAMP.caught) { p.tell(TR('wkt.spy.caught', TR('faction.' + host)).color('red')); addRep(p, -WKT_DAMP.cost, 'wkt_spy', host); return }
   if (host == 'smugglers') { // which of today's offers are honest
@@ -218,9 +218,10 @@ function wktSell(s, p, drink) {
   if (d.getInt('wkt_sold_day') != day) { d.putInt('wkt_sold_day', day); d.putInt('wkt_sold', 0) }
   const n = Math.min(dvCount(p, drink), WKT_BAR.cups - d.getInt('wkt_sold'))
   if (n <= 0) { p.tell(TR('wkt.bar.full').color('gray')); return }
-  dvTake(p, drink, n)
+  dvTake(p, drink, n, 'wikitools')
   d.putInt('wkt_sold', d.getInt('wkt_sold') + n)
   p.give(Item.of('dune:solari', n * WKT_BAR.price[drink]))
+  ledNote(p, 'wikitools', n * WKT_BAR.price[drink])
   p.tell(TR('wkt.bar.sold', String(n), String(n * WKT_BAR.price[drink])).color('gold'))
 }
 
