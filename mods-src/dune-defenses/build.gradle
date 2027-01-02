@@ -1,0 +1,76 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '0.1.0'
+group = 'fr.dune.defenses'
+
+base {
+    archivesName = 'dune-defenses'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations {
+    nested
+}
+
+neoForge {
+    version = '21.1.268'
+
+    mods {
+        dune_defenses {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Create and Sable keep their libraries in nested jars: take them out to compile against them
+def nestedJars = tasks.register('nestedJars', Copy) {
+    from({ configurations.nested.files.collect { zipTree(it) } }) {
+        include 'META-INF/jarjar/*.jar'
+        eachFile { path = name }
+    }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('nested')
+}
+
+// the jars of the pack when this computer has them (DUNE_MODS, the folder above mods), Modrinth otherwise
+def packCreate = new File("${System.getenv('DUNE_MODS') ?: '.'}/mods/create-1.21.1-6.0.10.jar")
+def create = packCreate.exists() ? files(packCreate) : 'maven.modrinth:LNytGWDc:UjX6dr61'
+def sable = 'maven.modrinth:T9PomCSv:fg9dTRz9'
+
+dependencies {
+    // Create 6.0.10 and Sable 2.0.6, the versions of the pack; libraries here, never shipped in our jar
+    nested create
+    nested sable
+    compileOnly create
+    compileOnly sable
+    compileOnly fileTree(layout.buildDirectory.dir('nested')) {
+        include '*.jar'
+        builtBy nestedJars
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// ship the licence texts inside the jar
+tasks.named('jar') {
+    from('../../LICENSE')
+    from('../../LICENSE-ASSETS')
+}
