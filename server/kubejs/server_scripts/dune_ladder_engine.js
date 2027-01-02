@@ -29,7 +29,10 @@ const LAD = {
 LAD.need[7].colonies = LAD.colonies
 const LAD_OWN = 6     // the last step a player climbs alone: 7 is the title of the House, 8 is the recognised claim to the throne
 // posts of a House, one holder each, given by its head. The first free one goes to the loser of a challenge
-const LAD_POSTS = ['warmaster', 'mentat', 'swordmaster', 'assassin', 'governor', 'heir']
+const LAD_POSTS = ['warmaster', 'mentat', 'spicemaster', 'swordmaster', 'heir', 'counsellor']
+// posts of the older saves, no longer given: who holds one keeps it until they receive another
+const LAD_OLD = ['assassin', 'governor']
+const LAD_HELD = LAD_POSTS.concat(LAD_OLD)
 // borne at the end of the name (dune_titles_engine.js reads them as story flags)
 const LAD_FLAGS = { 3: 'lad_chief', 5: 'lad_region', 6: 'lad_heir', 7: 'lad_head' }
 
@@ -100,8 +103,8 @@ function ladPurge(H, h, sworn) {
   return n > 0
 }
 const ladIsHead = (H, id) => !!H.head && H.head.id == id
-const ladPostOf = (H, id) => LAD_POSTS.filter(k => H.posts[k] && H.posts[k].id == id)[0] || ''
-function ladLeavePosts(H, id) { LAD_POSTS.forEach(k => { if (H.posts[k] && H.posts[k].id == id) delete H.posts[k] }) }
+const ladPostOf = (H, id) => LAD_HELD.filter(k => H.posts[k] && H.posts[k].id == id)[0] || ''
+function ladLeavePosts(H, id) { LAD_HELD.forEach(k => { if (H.posts[k] && H.posts[k].id == id) delete H.posts[k] }) }
 // the step shown: the title of the House and the claim to the throne are held, not climbed
 const ladStep = (st, H, id) => (!ladIsHead(H, id) ? st.lv : H.throne && H.throne.id == id ? 8 : 7)
 

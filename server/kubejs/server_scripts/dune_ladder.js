@@ -250,7 +250,8 @@ function ladHousePage(s, p) {
   const o = ladLook(s, p), h = o.st.h, H = o.H
   if (!h) return ladCard(s, p)
   p.tell(TR('lad.house', TR('house.' + h), H.head ? H.head.name : TR('lad.nobody')).color('gold'))
-  LAD_POSTS.forEach(k => { if (H.posts[k]) p.tell(TR('lad.post', TR('lad.post.' + k), H.posts[k].name).color('yellow')) })
+  LAD_HELD.forEach(k => { if (H.posts[k]) p.tell(TR('lad.post', TR('lad.post.' + k), H.posts[k].name).color('yellow')) })
+  if (LAD_OLD.some(k => H.posts[k])) p.tell(TR('lad.old').color('gray'))
   if (ladIsHead(H, ladId(p))) {
     p.tell(TR('lad.give').color('gray'))
     dvPick(s, p, LAD_POSTS.map(k => ['lad.post.' + k, '/dune_ladder post ' + k]), 'gold')

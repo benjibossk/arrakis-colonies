@@ -5,7 +5,7 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts')
 const LANGS = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8')
 const ENGINE = 'dune_ladder_engine.js', GAME = 'dune_ladder.js', ATOMICS = 'dune_atomics.js', TITLES = 'dune_titles_engine.js'
-const NAMES = 'LAD, LAD_TITLES, LAD_POSTS, LAD_FLAGS, ladTitle, ladNeeds, ladMissing, ladReady, ladRead, ladHolds, ladHead, ladMore, ladFacts, ladAll, ladState, ladBattle, ladChallenge, ladChallengeEnd, ladCourt, ladCard, atomicHead'
+const NAMES = 'LAD, LAD_TITLES, LAD_POSTS, LAD_HELD, LAD_FLAGS, ladTitle, ladNeeds, ladMissing, ladReady, ladRead, ladHolds, ladHead, ladMore, ladFacts, ladAll, ladState, ladBattle, ladChallenge, ladChallengeEnd, ladCourt, ladCard, atomicHead'
 
 function boot(edit) {
   const w = { real: 1.9e12, time: 24000 * 10, players: [], colonies: [], ticks: [], commands: {}, led: {}, notes: [], errors: [] }
@@ -206,6 +206,19 @@ const T = {
     g.press(b, 'dune_ladder name mentat <player>', { player: a }); g.press(b, 'dune_ladder name mentat <player>', { player: g.player('Dio', 'atreides') }); g.press(a, 'dune_ladder name mentat <player>', { player: c }); g.press(a, 'dune_ladder name mentat <player>', { player: a })
     assert.deepEqual(Object.keys(g.ladAll(g.s).atreides.posts), ['heir'])
   },
+  'the posts asked for, and the two old ones kept by who holds them': g => {
+    assert.deepEqual([...g.LAD_POSTS].sort(), ['counsellor', 'heir', 'mentat', 'spicemaster', 'swordmaster', 'warmaster'])
+    const [a, b] = court(g), d = g.player('Dio', 'atreides'), all = g.ladAll(g.s)
+    Object.assign(all.atreides.posts, { governor: { id: d.uuid, name: 'Dio' }, assassin: { id: 'u-gone', name: 'Eve' } })
+    g.s.persistentData.putString('dune_ladder', JSON.stringify(all))
+    g.press(a, 'dune_ladder house')
+    assert.deepEqual(a.said.filter(m => m.key == 'lad.post').map(m => m.a[1]), ['Bor', 'Eve', 'Dio']); assert(said(a, 'lad.old'))
+    assert(!a.buttons.some(x => /post (governor|assassin)/.test(x))); assert(!g.w.commands['dune_ladder post governor'])
+    assert.equal(a.buttons.filter(x => x.includes(' post ')).length, 6)
+    g.press(a, 'dune_ladder name spicemaster <player>', { player: d })
+    const P = g.ladAll(g.s).atreides.posts
+    assert.deepEqual(Object.keys(P).sort(), ['assassin', 'heir', 'spicemaster'], 'one post each, and the old post of another stays')
+  },
   'one head for a House: the first who claims': g => {
     const a = grown(g, 'Ana', 'atreides', 10), b = grown(g, 'Bor', 'atreides', 20), c = grown(g, 'Cid', 'harkonnen', 30)
     ;[a, b, c].forEach(p => { g.press(p, 'dune_ladder'); g.press(p, 'dune_ladder ask') })
@@ -317,7 +330,7 @@ function texts() {
   ;['newcomer', 'champion'].forEach(t => keys.add('lad.title.' + t))
   Object.keys(g.LAD.need).forEach(n => { keys.add('lad.ask.' + n); Object.keys(g.LAD.need[n]).forEach(k => keys.add('lad.need.' + k)) })
   keys.add('lad.need.walls'); keys.add('atomic.head')
-  g.LAD_POSTS.forEach(k => keys.add('lad.post.' + k))
+  g.LAD_HELD.forEach(k => keys.add('lad.post.' + k))
   assert(keys.size > 80)
   const files = fs.readdirSync(LANGS).filter(f => f.endsWith('.json'))
   assert.equal(files.length, 11)
@@ -339,6 +352,8 @@ const DEFECTS = [
   swap(ENGINE, 'c.hall >= LAD.hall && ', ''),
   swap(ENGINE, 'if (n <= st.paid) return 0', ''),
   swap(ENGINE, '|| ladNum(f.missions) >= LAD.envoy', ''),
+  swap(ENGINE, '= LAD_POSTS.concat(LAD_OLD)', '= LAD_POSTS'),
+  swap(ENGINE, '{ LAD_HELD.forEach', '{ LAD_POSTS.forEach'),
   swap(ENGINE, 'away: 14', 'away: 7'),
   swap(ENGINE, '!was || on(k.id) ? now', '!was ? now'),
   swap(ENGINE, '!was || on(k.id) ? now', 'on(k.id) ? now'),
