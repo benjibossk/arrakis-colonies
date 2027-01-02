@@ -101,13 +101,14 @@ const entity = java('VehicleEntity.java')
 test('a ground vehicle: it neither flies nor floats, and is lit', () => {
   assert.ok(/return this == ORNITHOPTER;|return this == ORNITHOPTER\b/.test(kind.slice(kind.indexOf('boolean flies()'))))
   assert.ok(!/boolean floats\(\)[^}]*SCARAB/.test(kind))
-  assert.ok(/boolean lit\(\)[^}]*SUSPENSOR_SCARAB/.test(kind))
+  assert.ok(/boolean lit\(\)[^}]*glides\(\)/.test(kind) && /boolean glides\(\)[^}]*SUSPENSOR_SCARAB/.test(kind))
   assert.ok(java('client/VehicleRenderer.java').includes('entityTranslucent'), 'smoked glass needs a translucent layer')
 })
 test('trunk, fuel and deep water', () => {
   assert.ok(entity.includes('KitRules.trunkSlots(kind.id, kitMask()) / 9'))   // the rows: KitRulesTest
   assert.ok(entity.includes('ScarabRules.burn(tickCount)'))
-  assert.ok(/deepWaterAhead\(Math\.signum\(target\)\)\) \{\s*target = ScarabRules\.throttle\(target, true\);\s*speed = 0;/.test(entity))
+  assert.ok(/DriftRules\.stopsAt\(deepWaterAhead\(Math\.signum\(target\)\), here\)\) \{\s*target = ScarabRules\.throttle\(target, true\);\s*speed = 0;/.test(entity))
+  assert.ok(entity.includes('boolean here = kind != VehicleKind.SUSPENSOR_SCARAB && '), 'the rule of the scarab is the old one')
 })
 test('no pane hides the passengers: drawn apart, without its depth', () => {
   const layer = java('client/GlassLayer.java'), render = java('client/VehicleRenderer.java'), model = java('client/VehicleModel.java')
@@ -119,13 +120,13 @@ test('no pane hides the passengers: drawn apart, without its depth', () => {
   fs.readdirSync(dir).filter(f => f.endsWith('.json')).forEach(f => {
     const bones = JSON.parse(read(path.join(dir, f))).bones
     bones.filter(b => b.cubes.some(c => c.mat === 'glass' || c.mat === 'smoke')).forEach(b => {
-      for (let up = b; up; up = bones.find(o => o.name === up.parent)) assert.ok(!/^(wheel|wing)/.test(up.name), f + ' ' + b.name)
+      for (let up = b; up; up = bones.find(o => o.name === up.parent)) assert.ok(!/^(wheel|wing|turbine|spin|leg|foot)/.test(up.name), f + ' ' + b.name)
     })
   })
 })
-test('version 1.5.0 in both places', () => {
-  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.5.0'"))
-  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.5.0"'))
+test('version 1.6.0 in both places', () => {
+  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.6.0'"))
+  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.6.0"'))
 })
 
 test('the page of the guide says the numbers of the game', () => {

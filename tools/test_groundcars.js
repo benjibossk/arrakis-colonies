@@ -1,4 +1,4 @@
-// The groundcar (dune_vehicles, dune_groundcars.js) and the Royal Cart of the story (dune_ops_cart.js): node tools/test_groundcars.js
+// The suspensor van, id groundcar (dune_vehicles, dune_groundcars.js) and the Royal Cart of the story (dune_ops_cart.js): node tools/test_groundcars.js
 // Sizes are read from VehicleKind.java and the models the game loads; the cart is driven through real missions on a world that
 // loses, loads and keeps its entities like the game. No Minecraft: what only the game shows is on the test sheet.
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
@@ -77,29 +77,29 @@ function cabin(car, model, ahead = 96) {
     assert.ok(pointsOf(head, [1]).every(p => model.some(c => crosses(c, p, [p[0], p[1] + 16, p[2]]))), 'seat ' + i + ': no roof overhead')
   })
   const eye = eyeOf(car.seats[0]), solid = model.filter(c => !GLASS.includes(c.mat))
-  // first person: the road ahead of the eye (6 blocks, or 12 over the long nose of the buggy), and the horizon, are seen
+  // first person: the road ahead of the eye (6 blocks, 12 over the long nose of the buggy, 14 over that of the van), and the horizon, are seen
   ;[[eye[0], 0, eye[2] + ahead], [eye[0], eye[1], eye[2] + 96]].forEach(to => assert.ok(!solid.some(c => crosses(c, eye, to)), 'the driver does not see ' + to))
   assert.ok(model.some(c => GLASS.includes(c.mat) && crosses(c, eye, [eye[0], eye[1], eye[2] + 96])), 'no windscreen before the driver')
 }
 const car = kind('GROUNDCAR'), royal = kind('ROYAL_CART'), body = cubes('groundcar'), litter = cubes('royal_cart')
 
-test('the groundcar: four seats, quick on rock, slow in sand, heard by the worm', () => {
+test('the van: four seats, quick on rock, slow in sand, heard by the worm', () => {
   assert.strictEqual(car.seats.length, 4)
   assert.ok(car.rock > car.sand * 1.5, 'quick off the sand')
   assert.ok(car.sand < kind('BUGGY').sand && car.rock > kind('BUGGY').rock)
   assert.ok(car.worm > 0 && car.health > 0)
-  // the worm rule is that of every ground vehicle: a player at the wheel on heard sand, rolling or not
+  // the worm rule is that of every ground vehicle: a player at the wheel on heard sand, moving or not
   assert.ok(read(path.join(mod, 'java/fr/dune/vehicles/VehicleEntity.java')).includes('if (rolling > 0 && !kind.flies() &&'))
   assert.ok(/startsWith\('dune_vehicles:'\)|dune_vehicles:/.test(src('dune_noise.js')), 'engine idle noise')
 })
-// The hitbox is square: a long hull runs past it at both ends, like the suspensor sled (2.25) and the scarab (1.77) do.
+// The hitbox is square: a long hull runs past it at both ends: the van (2.23) like the suspensor sled (2.25) and the scarab (1.77).
 test('lengths: close to the box, and through a street of 4 blocks', () => {
-  ;[[car, body, 1.3], [royal, litter, 1.6]].forEach(([k, m, over]) => {
+  ;[[car, body, 2.25], [royal, litter, 1.6]].forEach(([k, m, over]) => {
     assert.ok(length(m) <= k.width * 16 * over, length(m) + ' px for a box of ' + k.width)
     assert.ok(k.width < 4 && width(m) < 4 * 16)
   })
 })
-test('the driver: no head through the roof, the road and the horizon through the windscreen', () => cabin(car, body))
+test('the driver: no head through the roof, the road and the horizon through the windscreen', () => cabin(car, body, 224))
 test('the buggy: the same for its closed cabin; behind, two heads under the gun ring', () => {
   const buggy = kind('BUGGY')
   assert.strictEqual(buggy.seats.length, 4)
@@ -112,11 +112,11 @@ test('the buggy: the same for its closed cabin; behind, two heads under the gun 
 test('the check of the cabin catches a low roof, a tall seat and a closed front', () => {
   const down = c => c && Object.assign({}, c, { min: [c.min[0], c.min[1] - 4, c.min[2]], max: [c.max[0], c.max[1] - 4, c.max[2]], own: down(c.own) },
     c.own ? { bone: Object.assign({}, c.bone, { pivot: [c.bone.pivot[0], c.bone.pivot[1] - 4, c.bone.pivot[2]] }) } : {})
-  const low = body.map(c => c.min[1] >= 31 ? down(c) : c)
-  assert.throws(() => cabin(car, low), /head goes through/)
-  assert.throws(() => cabin({ seats: car.seats.map(s => [s[0], s[1] + 0.3, s[2]]) }, body), /head/)
-  assert.throws(() => cabin(car, body.concat({ min: [-12, 20, 16], max: [12, 31, 17], mat: 'hull' })), /does not see/)
-  assert.throws(() => cabin(car, body.map(c => GLASS.includes(c.mat) ? Object.assign({}, c, { mat: 'hull' }) : c)), /does not see/)
+  const low = body.map(c => c.min[1] >= 42 ? down(c) : c)
+  assert.throws(() => cabin(car, low, 224), /head goes through/)
+  assert.throws(() => cabin({ seats: car.seats.map(s => [s[0], s[1] + 0.3, s[2]]) }, body, 224), /head/)
+  assert.throws(() => cabin(car, body.concat({ min: [-12, 25, 16], max: [12, 37, 17], mat: 'hull' }), 224), /does not see/)
+  assert.throws(() => cabin(car, body.map(c => GLASS.includes(c.mat) ? Object.assign({}, c, { mat: 'hull' }) : c), 224), /does not see/)
 })
 test('the front wheels steer: they hang under a steer bone that the renderer turns', () => {
   ;['sandbike', ...BUGGIES].forEach(name => {
@@ -147,7 +147,7 @@ test('names in the eleven languages, the same version twice', () => {
     ;['item.dune.schematic_groundcar', 'dune.groundcar.on', 'dune.groundcar.off'].forEach(k => assert.ok(all[k], f + ' ' + k))
   })
   const fr = json(path.join(dir, 'fr_fr.json'))
-  assert.strictEqual(fr['item.dune_vehicles.groundcar'], 'Voiture de sol')
+  assert.strictEqual(fr['item.dune_vehicles.groundcar'], 'Fourgon à suspenseurs')
   assert.strictEqual(fr['entity.dune_vehicles.royal_cart'], 'Chariot royal')
   const version = read(path.join(root, 'mods-src/dune-vehicles/build.gradle')).match(/^version = '(.*)'/m)[1]
   assert.ok(read(path.join(mod, 'resources/META-INF/neoforge.mods.toml')).includes(`version = "${version}"`))
