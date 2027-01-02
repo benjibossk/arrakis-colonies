@@ -38,8 +38,10 @@ function schoolOffer(s, p, id) {
   if (mine == id) {
     p.tell(TR('school.already', schoolName(id)).color('gray'))
     if (id != 'swordmaster') dvTellraw(s, p, [schoolUseButton()])
+    if (id == 'bene_gesserit') voixOffer(s, p)   // dune_voix_school.js
     return
   }
+  if (id == 'bene_gesserit') voixOffer(s, p)
   p.tell(TR('school.fee', String(SCHOOL_FEE.solari), String(SCHOOL_FEE.spice)).color('gold'))
   if (mine != '') p.tell(TR('school.leave', schoolName(mine)).color('yellow')) // not red: dune-ui would keep a red line out of the teacher's window
   dvTellraw(s, p, [dvButton('school.button.join', 'gold', `/dune_school join ${id}`)])

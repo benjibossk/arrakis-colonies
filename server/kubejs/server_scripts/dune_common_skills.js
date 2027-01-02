@@ -24,7 +24,7 @@ const COMMON_TAGS = ['anvil', 'care', 'care2', 'water', 'price', 'price2', 'erra
 // Price of the skills of the five old schools; those not named here cost 1
 const COMMON_OLD = ['bene_gesserit', 'ginaz', 'mentat', 'planetologue', 'troupier']
 const COMMON_OLD_COST = { voix: 2, kwisatz: 3, idaho: 3, maitre_assassin: 3, kynes: 3, sardaukar: 3 }
-const COMMON_OLD_TAGS = ['dune_voix', 'dune_still', 'dune_sidestep']
+const COMMON_OLD_TAGS = ['dune_still', 'dune_sidestep']   // not dune_voix: who had the Voice keeps it (dune_voix_school.js)
 
 function commonSkill(p, tag) { return p.tags.contains('dune_cs_' + tag) }
 // A pay raised by a skill, never by less than 1

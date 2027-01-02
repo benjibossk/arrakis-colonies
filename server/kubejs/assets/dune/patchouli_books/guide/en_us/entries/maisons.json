@@ -35,6 +35,11 @@
   },
   {
    "type": "patchouli:text",
+   "title": "The Voice",
+   "text": "It is not bought. A Reverend Mother teaches it, one order at a time, to House Bene Gesserit and to the pupils of her school: $(l)sneak and right-click$() her with an empty hand.$(br2)Each of the five orders asks for a higher level of the common skill tree, a trial of listening, then three game days of rest."
+  },
+  {
+   "type": "patchouli:text",
    "title": "Fremen",
    "text": "Difficulty: 4 of 5, very hard$(br2)The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis.$(br2)$(l)You start with$(): Literjon, full stillsuit, Thumper"
   }
