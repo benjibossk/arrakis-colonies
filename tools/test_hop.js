@@ -22,7 +22,7 @@ function world(defect) {
   }
   const text = () => ({ color: () => text(), append: () => text() })
   const facts = { combat: false, prisoner: null }
-  const c = vm.createContext({
+  const c = vm.createContext({ ...require('./fake_ledger.js'),
     hlWaiting: p => p.persistentData.getBoolean('dune_hold_oath'),
     console,
     ServerEvents: { tick: f => { handlers.tick = f }, commandRegistry: f => { handlers.commands = f } },
@@ -159,7 +159,7 @@ const DEFECTS = {
   'unknown halts offered': swap('known.indexOf(id) >= 0 && ', ''),
   'near halts offered': swap('.filter(c => !c.near)', ''),
   'halt renumbered': swap('n: old ? old.n : st.next++', 'n: st.next++'),
-  'fare never taken': swap("dvTake(p, 'dune:solari', go.price)", ''),
+  'fare never taken': swap("dvTake(p, 'dune:solari', go.price, 'hop')", ''),
   'flight kept after landing': swap("p.persistentData.remove('hop_flight')\n  if", 'if'),
   'no rest': swap("p.persistentData.putDouble('hop_rest', hopNow(server) + HOP.rest)", ''),
   'closed lot sells': swap("if (!hopOn(server)) { hopPilotSays(p, TR('hop.closed')); return null }", ''),

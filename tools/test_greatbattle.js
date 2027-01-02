@@ -232,7 +232,7 @@ class Tag {
   remove(k) { delete this.m[k] }
   getAllKeys() { return Object.keys(this.m) }
 }
-const thing = (id, n) => ({ id: id, n: n, isEmpty() { return !(this.n > 0) }, save() { const g = new Tag(); g.id = this.id; g.n = this.n; return g } })
+const thing = (id, n) => ({ id: id, n: n, get count() { return this.n }, isEmpty() { return !(this.n > 0) }, save() { const g = new Tag(); g.id = this.id; g.n = this.n; return g } })
 function bag(size, list) {
   const slots = Array.from({ length: size }, (_, i) => list[i] || thing('', 0))
   return {
@@ -242,7 +242,7 @@ function bag(size, list) {
 }
 function gearTest(src) {
   Tag.fail = false
-  const words = [], g = vm.runInNewContext(`${src};({ gbStrip, gbCollect, gbSpoils })`, { GbTag: Tag, GB_SPOILS: 'sp', GbStack: { parseOptional: (r, tag) => thing(tag.id, tag.id == 'gone' ? 0 : tag.n) }, TR: k => ({ color: () => k }), console: console, String: String, Error: Error })
+  const words = [], book = [], g = vm.runInNewContext(`${src};({ gbStrip, gbCollect, gbSpoils })`, { GbTag: Tag, GB_SPOILS: 'sp', GbStack: { parseOptional: (r, tag) => thing(tag.id, tag.id == 'gone' ? 0 : tag.n) }, TR: k => ({ color: () => k }), ledNote: (p, src, n) => book.push(p.uuid + n), console: console, String: String, Error: Error })
   const s = { persistentData: new Tag(), registryAccess: () => null }, who = (id, b) => ({ uuid: id, closeMenu() {}, getInventory: () => b, inventoryMenu: { broadcastChanges() {} }, tell: x => words.push(x) })
   const lost = bag(41, [thing('sword', 1), thing('bread', 8), thing('gone', 2)]), won = bag(2, [thing('dirt', 1)]), loser = who('l', lost), winner = who('w', won)
   // the save fails: the bag stays as it was
@@ -273,10 +273,14 @@ function gearTest(src) {
   g.gbCollect(s, last)
   assert.equal(last.getInventory().all(), 'bow1')
   assert.equal(g.gbSpoils(s, 'z'), 0)
+  // the coins taken and given are written in the ledger
+  g.gbStrip(s, who('o', bag(41, [thing('dune:solari', 40)])), 'z')
+  g.gbCollect(s, who('z', bag(5, [])))
+  assert.equal(book.join(), 'o-40,z40')
 }
 gearTest(GEAR)
 ;[["  gbSpoilKeep(s, to, tags)\n", "  inv.clearContent()\n  gbSpoilKeep(s, to, tags)\n"], ['  inv.clearContent()\n', ''], ['if (item.isEmpty()) { left.push(box); return }', 'if (item.isEmpty()) return'],
-  ['  left.push(rest)\n', ''].map(x => x.replace('  left', '    left')), ['else all.remove(id)', ''], ['tags = gbSpoilTags(s, to)', 'tags = []'], ['gbSpoilKeep(s, id, left)', '']].forEach(([a, b]) => {
+  ['  left.push(rest)\n', ''].map(x => x.replace('  left', '    left')), ['else all.remove(id)', ''], ['tags = gbSpoilTags(s, to)', 'tags = []'], ['ledNote(p, \'greatbattle\', -coins)', ''], ['ledNote(p, \'greatbattle\', coins)', ''], ['gbSpoilKeep(s, id, left)', '']].forEach(([a, b]) => {
   assert.ok(GEAR.includes(a), 'the code to break is gone: ' + a)
   assert.throws(() => gearTest(GEAR.replace(a, () => b)), undefined, 'a fault with the gear is not seen: ' + a)
 })

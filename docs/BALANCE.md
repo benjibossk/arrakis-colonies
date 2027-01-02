@@ -199,3 +199,14 @@ Wares and prices: `config/dune-caravans.json`; rules checked by `tools/test_cara
 A player buys at x0.49 of the price at best and sells at x2.35 at best, with every skill and the best market. Even then,
 no caravan ware can be sold at a profit to a House, and goods of Caladan stay cheaper on Caladan. The wants of one visit
 bring 54 solari before bonuses at most: less than one contract of 64 spice.
+
+## Big purchases and the ledger
+
+`python tools/balance_model.py` ends with "hours of play to afford a big item": one player and four, and the
+price that would put each item at its hour. It is calculated from the `ASSUME` values, not measured. Today
+every big item is paid for in under 3 hours of income: what holds it back is reputation and quests, not
+its price. Prices above 2,304 solari do not fit in one inventory, and a merchant offer takes 128 coins at
+most, so a much higher price needs another way to pay first. No price has been changed.
+
+The real numbers come from the ledger (`docs/ECONOMY.md`, `/dune_ledger`): active hours of each player and
+the hour each big item was first bought.

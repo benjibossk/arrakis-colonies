@@ -50,7 +50,7 @@ function ltwHandIn(s, p, item) {
   if (!held) { p.tell(TR('ltw.stones.none', String(deal[0]), ltwName(item)).color('gray')); return }
   const lots = ltwSell(b, id, state, item, 1, day)
   if (!lots) { p.tell(TR('ltw.stones.full').color('yellow')); return }
-  dvTake(p, item, lots * deal[0])
+  dvTake(p, item, lots * deal[0], 'latewar')
   ltwWrite(s, b)
   p.tell(TR('ltw.stones.sold', String(lots * deal[1]), String(ltwPurse(b, id))).color('green'))
 }
@@ -63,6 +63,7 @@ function ltwTake(s, p, item) {
   if (!ltwBuy(b, id, state, item)) { p.tell(TR('ltw.stones.poor', String(deal[1]), String(ltwPurse(b, id))).color('yellow')); return }
   ltwWrite(s, b)
   p.give(Item.of(item, deal[0]))
+  ledItem(p, item, deal[0], 'latewar')
   p.tell(TR('ltw.stones.bought', String(deal[0]), ltwName(item), String(ltwPurse(b, id))).color('green'))
 }
 

@@ -353,7 +353,7 @@ function dstSettle(s, st) {
   if (!pay.length) return
   dstSave(s)
   pay.forEach(x => {
-    routesPay(x[0], x[1])   // dune_plans.js
+    routesPay(x[0], x[1], 'distrans')   // dune_plans.js
     x[0].tell(TR('dst.paid', String(x[1])).color('gold'))
   })
 }

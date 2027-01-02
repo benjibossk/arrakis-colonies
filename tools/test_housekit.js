@@ -21,7 +21,7 @@ const ctx = {
   getFaction: p => p.house, Item: { of: item }, TR: () => ({ color: () => '' }),
   PlayerEvents: { loggedIn: on, respawned: on }, ServerEvents: { tick: on }
 }
-vm.createContext(ctx)
+vm.createContext(Object.assign(ctx, require('./fake_ledger.js')))
 vm.runInContext(src + '\n;globalThis.houseKit = houseKit; globalThis.houseOwed = houseOwed; globalThis.KITS = HOUSE_KITS', ctx)
 
 const LADDER = ['atreides', 'harkonnen', 'corrino', 'smugglers', 'bene_gesserit']

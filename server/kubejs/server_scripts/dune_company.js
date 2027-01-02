@@ -50,7 +50,7 @@ function companyLevy(s, p) {
   if (freed) slsFreedTake(s, p, day)
   else companyRaise(d, c.id, c.level, day)
   companyPut(s, d) // counted before it is given
-  Object.keys(COMPANY_FOOD).forEach(k => dvTake(p, FRONT_NEEDS[k].item, COMPANY_FOOD[k]))
+  Object.keys(COMPANY_FOOD).forEach(k => dvTake(p, FRONT_NEEDS[k].item, COMPANY_FOOD[k], 'company'))
   if (!FRONT_SQUADS[house]) house = 'mercenary' // the Sisterhood has no soldiers
   p.give(Item.of('dune:muster_' + house, 1))
   if (typeof pathNote == 'function') pathNote(s, p.uuid, 'squads', 1) // dune_paths.js

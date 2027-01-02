@@ -9,6 +9,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +33,7 @@ public final class VehicleItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        Houses.settle(stack, player);
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
         if (hit.getType() != HitResult.Type.BLOCK) {
             return InteractionResultHolder.pass(stack);
@@ -54,6 +56,20 @@ public final class VehicleItem extends Item {
     }
 
     @Override
+    public void onCraftedBy(ItemStack stack, Level level, Player player) {
+        super.onCraftedBy(stack, level, player);
+        Houses.settle(stack, player);
+    }
+
+    /** A buggy made by a machine or a colonist takes its House from the first player who carries it. */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
+        if (holder instanceof Player player) {
+            Houses.settle(stack, player);
+        }
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag tag = data.copyTag();
@@ -70,8 +86,10 @@ public final class VehicleItem extends Item {
         lines.add(Component.translatable("tooltip.dune_vehicles.fuel", fuel * 100 / KitRules.maxFuel(mask))
                 .withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("tooltip.dune_vehicles.use").withStyle(ChatFormatting.GRAY));
-        if (kind.flies()) {
-            lines.add(Component.translatable("variant.dune_vehicles." + VehicleEntity.VARIANTS[VehicleEntity.variantOf(stack)])
+        String[] looks = VehicleEntity.variants(kind);
+        if (looks.length > 1) {
+            lines.add(Component.translatable(Houses.unsettled(stack) ? "tooltip.dune_vehicles.your_house"
+                            : "variant.dune_vehicles." + looks[VehicleEntity.variantOf(kind, stack)])
                     .withStyle(ChatFormatting.DARK_AQUA));
         }
     }

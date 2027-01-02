@@ -225,7 +225,7 @@ function arbTruth(s, p, i) {
   if (!free && dvCount(p, DV_MONEY.solari) < ARB.fee) { p.tell(TR('arb.no.fee', String(ARB.fee)).color('red')); return }
   run.asked = 1
   arbSave(s, st)
-  if (!free) dvTake(p, DV_MONEY.solari, ARB.fee)
+  if (!free) dvTake(p, DV_MONEY.solari, ARB.fee, 'arbiter')
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.amethyst_block.chime', 'player', 1, 0.7)
   arbSay(s, run, TR(arbDrawOf(run).z.l == i ? 'arb.truth.false' : 'arb.truth.true', TR('arb.npc.w' + i)).color('light_purple'))
 }
@@ -278,7 +278,7 @@ function arbSettle(s, st) {
   if (!pay.length) return
   arbSave(s, st)
   pay.forEach(x => {
-    routesPay(x[0], x[1].solari)   // dune_plans.js
+    routesPay(x[0], x[1].solari, 'arbiter')   // dune_plans.js
     x[0].tell(TR('arb.paid', String(x[1].solari)).color('green'))
     Object.keys(x[1].reps).forEach(h => addRep(x[0], x[1].reps[h], 'arbiter', h))
   })

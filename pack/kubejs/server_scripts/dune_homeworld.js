@@ -35,8 +35,8 @@ function homeDuty(server, p) {
   if (done >= HOME_DUTY.perDay) { p.tell(TR('home.duty_done').color('gold')); return }
   const g = HOME_DUTY.goods.find(x => dvCount(p, x[0]) >= x[1])
   if (!g) { p.tell(TR('home.duty_none').color('red')); return }
-  dvTake(p, g[0], g[1])
-  dvGive(server, p, 'dune:solari', HOME_DUTY.pay)
+  dvTake(p, g[0], g[1], 'homeworld')
+  dvGive(server, p, 'dune:solari', HOME_DUTY.pay, 'homeworld')
   data.putInt('dune_duty_day', day)
   data.putInt('dune_duty_n', done + 1)
   p.tell(TR('home.duty_paid', String(HOME_DUTY.pay), String(done + 1), String(HOME_DUTY.perDay)).color('green'))

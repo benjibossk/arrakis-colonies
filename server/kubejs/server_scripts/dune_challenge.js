@@ -30,12 +30,13 @@ function boutPay(p, times) {
   if (n <= 0) return 0
   p.persistentData.putInt('duel_hold', 0)
   p.give(Item.of('dune:solari', n * times))
+  ledNote(p, 'xfer.challenge', n * times)
   return n * times
 }
 function boutHold(p, n) {
   if (n <= 0) return
   p.persistentData.putInt('duel_hold', n)
-  dvTake(p, 'dune:solari', n)
+  dvTake(p, 'dune:solari', n, 'xfer.challenge')
 }
 
 // ---------- champions ----------

@@ -87,13 +87,16 @@ const fieldNear = (s, at, far) => joueurs(s).filter(p => p.isAlive() && frontFar
 const fieldBar = (s, list, json) => list.forEach(p => s.runCommandSilent(`title ${p.username} actionbar ${json}`))
 
 // Items due to a player: given at once, or when they are back and alive
-function fieldGive(s, id, item, n) {
+function fieldGive(s, id, item, n, src) {
   if (n <= 0) return
   const p = frontOnline(s, id)
   if (p && p.isAlive()) {
     for (let left = n; left > 0; left -= 16) p.give(Item.of(item, Math.min(16, left)))
+    ledItem(p, item, n, src) // dune_ledger.js
     return
   }
+  // src null: handed over from what was owed, which ledAway booked aside
+  if (item === 'dune:solari' && src !== null) ledAway(s, id, src, n)
   const all = frontJson(s, 'dune_field_owed', {})
   all[id] = all[id] || {}
   all[id][item] = (all[id][item] || 0) + n
@@ -109,7 +112,10 @@ function fieldPay(s) {
   here.forEach(id => { delete all[id] })
   frontKeep(s, 'dune_field_owed', all) // struck before it is given: never twice
   due.forEach(d => {
-    Object.keys(d[1]).forEach(item => fieldGive(s, d[0], item, d[1][item]))
+    Object.keys(d[1]).forEach(item => {
+      fieldGive(s, d[0], item, d[1][item], null)
+      if (item === 'dune:solari') ledPaid(frontOnline(s, d[0]), d[1][item], 'field.owed')
+    })
     frontOnline(s, d[0]).tell(TR('field.owed').color('green'))
   })
 }

@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vehicles_mod_models as vm
+from vehicles_mod_buggies import BUGGIES, EMBLEMS, HOUSES, PALETTES
 from vehicles_mod_data import write_data
 from vehicles_mod_icons import write_icons
 
@@ -24,8 +25,10 @@ VARIANTS = {
     'smugglers': {'hull': (170, 112, 62), 'accent': (54, 108, 112), 'membrane': (206, 178, 140)},
 }
 BASE = {
-    'sandbike': {'hull': (176, 130, 72), 'accent': (110, 72, 44)},
-    'buggy': {'hull': (170, 150, 108), 'accent': (130, 82, 48)},
+    'sandbike': {'hull': (160, 126, 80), 'accent': (96, 64, 44)},
+    'buggy': {'pattern': 'comb', 'ground': (38, 60, 50), 'sign': (202, 198, 172), 'sign2': (150, 146, 104), 'coat': (76, 101, 88), 'gold': (150, 146, 104), 'trim': (98, 84, 66), 'iron': (44, 46, 46), 'plate': (50, 54, 52), 'kit': (146, 150, 138), 'kit2': (158, 128, 72),
+              'pale': (150, 152, 140), 'tire': (34, 34, 35), 'lug': (46, 46, 47), 'metal': (100, 104, 104), 'eye': (206, 74, 40),
+              'glass': (196, 208, 206), 'seat': (70, 56, 44), 'cloth': (136, 122, 92)},
     'groundcar': {'hull': (150, 128, 98), 'accent': (92, 70, 50)},
     'royal_cart': {'hull': (120, 96, 68), 'accent': (190, 152, 78)},
     'suspensor_sled': {'bronze': (72, 55, 44), 'accent': (108, 86, 62), 'seat': (90, 58, 36), 'deck': (68, 60, 54),
@@ -33,13 +36,14 @@ BASE = {
     'suspensor_scarab': {'shell': (47, 40, 36), 'oiled': (122, 88, 52), 'sandstone': (178, 146, 98), 'wood': (60, 42, 30), 'joint': (22, 18, 16), 'vent': (14, 11, 10),
                          'leather': (166, 118, 78), 'smoke': (36, 30, 28), 'glow': (255, 196, 112)},
 }
+PLATES = ('coat', 'plate', 'pale', 'trim', 'iron', 'band', 'kit', 'kit2', 'steel', 'patch', 'hazard')
 FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
          'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
-         'glass': (150, 200, 214), 'glow': (120, 214, 228)}
+         'glass': (150, 200, 214), 'smoke': (70, 54, 46), 'glow': (120, 214, 228)}
 
 
 def size_px(cube):
-    # box UV uses the floored integer size, like the game
+    # the texels that are painted; the game itself lays the box UV out with the exact sizes (see bleed)
     return [int(math.floor(s)) for s in cube['size']]
 
 
@@ -47,8 +51,8 @@ def pack_uv(model, width=256):
     cubes = [c for b in model.bones for c in b['cubes']]
     x = y = row = 0
     for c in sorted(cubes, key=lambda c: -(size_px(c)[1] + size_px(c)[2])):
-        dx, dy, dz = size_px(c)
-        w, h = 2 * dz + 2 * dx + 1, dz + dy + 1
+        dx, dy, dz = c['size']
+        w, h = math.ceil(2 * dz + 2 * dx - 1e-6) + 1, math.ceil(dz + dy - 1e-6) + 1
         if x + w > width:
             x, y, row = 0, y + row, 0
         c['uv'] = [x, y]
@@ -73,7 +77,9 @@ def noise(rng, h, w, amp):
 
 
 def paint_face(rng, mat, face, w, h, pal):
-    color = np.array(pal.get(mat, FIXED.get(mat, (255, 0, 255))), float)
+    if mat not in pal and mat not in FIXED and mat != 'emblem':          # painted magenta before, in the texture of the game too
+        raise KeyError('no colour for the material ' + mat)
+    color = np.array(pal['ground'] if mat == 'emblem' else pal.get(mat, FIXED.get(mat)), float)
     img = np.zeros((h, w, 4))
     img[..., :3] = color
     img[..., 3] = 255
@@ -99,6 +105,42 @@ def paint_face(rng, mat, face, w, h, pal):
             img[..., :3][m] = img[..., :3][m] * 0.6 + np.array((196, 164, 108)) * 0.4
     elif mat == 'vent':                     # thin upright blades over a dark intake
         img[..., :3][:, 1::2] = np.array(pal['oiled'], float) * 0.85
+    elif mat == 'emblem':                   # the sign of the House, centred on each face that has room for it
+        img[..., :3] = np.array(pal['ground'], float) * shade + noise(rng, h, w, 4)
+        sign = pal['bitmap']
+        if min(w, h) >= len(sign):
+            top, left = (h - len(sign)) // 2, (w - len(sign[0])) // 2
+            for y, line in enumerate(sign):
+                for x, dot in enumerate(line):
+                    if dot != '.':
+                        img[top + y, left + x, :3] = np.array(pal['sign' if dot == '#' else 'sign2'], float) * shade
+    elif mat in PLATES:                     # weathered plates of the buggies
+        if min(w, h) >= 3:
+            img[..., :3][edge] *= 0.84
+            img[0, 1:w - 1, :3] *= 1.3
+        if mat == 'coat' and pal['pattern'] == 'comb' and min(w, h) >= 5:    # the honeycomb of fine lines of the Atreides paint
+            row = yy // 6
+            line = ((xx + 5 * (row % 2)) % 10 == 2) & (yy % 6 > 0) | (yy % 6 == 0) & ((xx + 5 * (row % 2)) % 10 < 5)
+            line &= rng.random((h, w)) < 0.75
+            img[..., :3][line] = img[..., :3][line] * 0.84 + np.array(pal['gold'], float) * 0.16
+        elif mat == 'coat' and pal['pattern'] == 'ribs' and min(w, h) >= 5:     # black lacquer: upright ribs that shine
+            img[..., :3][xx % 4 == 1] *= 1.35
+            img[..., :3][xx % 4 == 2] *= 0.8
+        elif mat == 'coat' and pal['pattern'] == 'patch' and min(w, h) >= 7:    # mended with other plates
+            for _ in range(w * h // 110 + 1):
+                x, y, a, b = rng.integers(1, w - 5), rng.integers(1, h - 4), rng.integers(4, 9), rng.integers(3, 6)
+                box = img[y:min(y + b, h - 1), x:min(x + a, w - 1), :3]
+                box[:] = box * 0.35 + np.array(pal[('patch', 'trim', 'pale')[rng.integers(3)]], float) * 0.65 * shade
+                box[0] *= 1.2
+        elif mat == 'coat' and pal['pattern'] == 'dust' and h >= 5:  # sand settled in lines
+            img[..., :3][(yy % 5 == 3) & (rng.random((h, w)) < 0.8)] *= 0.88
+        elif mat == 'hazard' and min(w, h) >= 3:
+            img[..., :3][(xx + yy) // 3 % 2 == 0] *= 0.36
+        rate = {'comb': 0.16, 'patch': 0.2, 'dust': 0.1}.get(pal['pattern'], 0.03) if mat == 'coat' else 0.03
+        chip = edge & (rng.random((h, w)) < rate) if min(w, h) >= 3 else np.zeros((h, w), bool)
+        img[..., :3][chip] = img[..., :3][chip] * 0.55 + np.array((150, 146, 132)) * 0.45
+    elif mat == 'lug':
+        img[..., :3][edge] *= 1.25
     elif mat == 'metal':
         img[..., :3][edge] *= 0.75
         img[..., :3][(yy == 1) & ~edge] *= 1.3
@@ -131,7 +173,7 @@ def paint_face(rng, mat, face, w, h, pal):
         img[..., :3] = color * shade + (img[..., :3] - color * shade) * 0.5    # half the grain of the others
         # one calm surface: no rivets or frame, only a thin catch of light where a step begins
         if face not in ('top', 'bottom') and h > 1:
-            img[0, :, :3] *= 1.22 if mat == 'shell' else 1.12
+            img[0, :, :3] *= 1.1
         elif mat == 'shell' and face == 'top':
             img[..., :3][edge] *= 1.08
     elif mat == 'leather':
@@ -182,6 +224,25 @@ def paint_membrane(mat, w, h, pal):
     return img
 
 
+def bleed(tex, c):
+    """The game reads a box with its exact sizes, so a size with a fraction reaches past the painted texels and
+    shows a see-through slit. Each of those texels takes the colour of the nearest painted one of the same box."""
+    u, v = c['uv']
+    dx, dy, dz = c['size']
+    own = np.zeros(tex.shape[:2], bool)
+    for fu, fv, w, h in faces_uv(c).values():
+        own[fv:fv + h, fu:fu + w] = True
+    painted = np.argwhere(own)
+    if not len(painted):
+        return
+    for x0, x1, y0, y1 in ((dz, dz + 2 * dx, 0, dz), (0, 2 * dz + 2 * dx, dz, dz + dy)):
+        for y in range(v + int(y0), v + math.ceil(y1 - 1e-6)):
+            for x in range(u + int(x0), u + math.ceil(x1 - 1e-6)):
+                if not own[y, x]:
+                    near = painted[np.abs(painted - (y, x)).sum(axis=1).argmin()]
+                    tex[y, x] = tex[near[0], near[1]]
+
+
 def paint(model, size, pal, seed):
     tw, th = size
     tex = np.zeros((th, tw, 4))
@@ -209,6 +270,8 @@ def paint(model, size, pal, seed):
                 else:
                     img = paint_face(rng, mat, face, w, h, pal)
                 tex[v:v + h, u:u + w] = img
+            if mat not in ('wing_r', 'wing_l', 'tip_r', 'tip_l', 'fin', 'fan'):
+                bleed(tex, c)
     return Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8), 'RGBA')
 
 
@@ -255,7 +318,7 @@ def quads(model, rots):
     return out
 
 
-def render(qs, tex, yaw, pitch, size=600, scale=None, bg=(214, 188, 140, 255)):
+def render(qs, tex, yaw, pitch, size=600, scale=None, bg=(214, 188, 140, 255), panes_last=False):
     t = np.asarray(tex, float)
     cam = rot_matrix(math.radians(pitch), 0, 0) @ rot_matrix(0, math.radians(yaw), 0)
     pts = [(p @ cam.T, uv) for p, uv in qs]
@@ -272,7 +335,11 @@ def render(qs, tex, yaw, pitch, size=600, scale=None, bg=(214, 188, 140, 255)):
         # camera looks along -z of camera space (larger z = closer)
         s = np.stack([(p[:, 0] - mid[0]) * scale + size / 2, size / 2 - (p[:, 1] - mid[1]) * scale, p[:, 2]], 1)
         faces.append((s, uv))
-    faces.sort(key=lambda f: f[0][:, 2].mean())
+    # panes_last, like the game: what stands behind a glass is never drawn over it
+    def clear(uv):
+        u, v, tw, th = (int(k) for k in uv)
+        return t[v + th // 2, u + tw // 2, 3] <= 200
+    faces.sort(key=lambda f: (panes_last and clear(f[1]), f[0][:, 2].mean()))
     for s, (u, v, tw, th) in faces:
         st = np.array([(0, 0), (tw, 0), (tw, th), (0, th)], float)
         for tri in ((0, 1, 2), (0, 2, 3)):
@@ -309,7 +376,7 @@ def render(qs, tex, yaw, pitch, size=600, scale=None, bg=(214, 188, 140, 255)):
 def icon(model, name, tex):
     rots = vm.pose(name, name == 'ornithopter', 1.2)
     yaw, pitch = ICON_VIEW.get(name, (140 if name == 'ornithopter' else 125, 28))
-    big = render(quads(model, rots), tex, yaw, pitch, size=256, bg=(0, 0, 0, 0))
+    big = render(quads(model, rots), tex, yaw, pitch, size=256, bg=(0, 0, 0, 0), panes_last=name == 'buggy')
     small = np.array(big.resize((30, 30), Image.LANCZOS))
     out = np.zeros((32, 32, 4), np.uint8)
     out[1:31, 1:31] = small
@@ -341,7 +408,7 @@ def icon_texture(model, name, tex):
 
 
 # Icons seen from another angle than the usual one: (yaw, pitch).
-ICON_VIEW = {'suspensor_scarab': (32, 18)}
+ICON_VIEW = {'buggy': (48, 24), 'suspensor_scarab': (32, 18)}
 
 
 def icon_for(model, name, pal, size, tex):
@@ -370,8 +437,22 @@ def save_json(path, data):
 def bare(model):
     """The vehicle as it leaves the workshop: without the bones of its kits."""
     out = copy.copy(model)
-    out.bones = [b for b in model.bones if not b['name'].startswith('kit_')]
+    out.bones = [b for b in model.bones if not (b['name'] + ' ' + (b.get('parent') or '')).count('kit_')]
     return out
+
+
+def write_buggies():
+    """The buggy of every House but the first, which is the plain 'buggy': its own model, texture and icon."""
+    for house in HOUSES[1:]:
+        model, name = BUGGIES[house](), 'buggy_' + house
+        size = pack_uv(model)
+        pal = dict(VARIANTS['neutral'], **PALETTES[house])
+        pal['bitmap'] = EMBLEMS[house]
+        tex = paint(model, size, pal, 7)
+        save_json(os.path.join(ASSETS, 'vehicle_models', name + '.json'), {'texture': size, 'bones': model.bones})
+        tex.save(os.path.join(ASSETS, 'textures', 'entity', name + '.png'))
+        icon_for(bare(model), 'buggy', pal, size, tex).save(os.path.join(ASSETS, 'textures', 'item', name + '.png'))
+        print(name, 'texture', size, 'cubes', sum(len(b['cubes']) for b in model.bones))
 
 
 def main():
@@ -386,6 +467,8 @@ def main():
         variants = list(VARIANTS) if name == 'ornithopter' else ['']
         for i, variant in enumerate(variants):
             pal = VARIANTS[variant] if variant else dict(VARIANTS['neutral'], **BASE[name])
+            if name == 'buggy':
+                pal['bitmap'] = EMBLEMS['atreides']
             tex = paint(model, size, pal, 7)
             suffix = '_' + variant if i else ''
             tex.save(os.path.join(ASSETS, 'textures', 'entity', name + suffix + '.png'))
@@ -423,7 +506,8 @@ def main():
                                     (600 * k, 0))
                     plain.save(os.path.join(preview, name + '_bare.png'))
         print(name, 'texture', size, 'cubes', sum(len(b['cubes']) for b in model.bones))
-    write_data(RES, save_json, list(VARIANTS))
+    write_buggies()
+    write_data(RES, save_json, list(VARIANTS), HOUSES)
     write_icons(ASSETS)
 
 

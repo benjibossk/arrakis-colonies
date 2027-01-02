@@ -83,7 +83,7 @@ function landsPick(s, op, p) {
 function landsMove(s, op, near) {
   op.moves = (op.moves || 0) + 1
   if (op.moves > LANDS_MOVES) {
-    Object.keys(op.spent || {}).forEach(id => fieldGive(s, id, 'dune:solari', op.spent[id]))
+    Object.keys(op.spent || {}).forEach(id => fieldGive(s, id, 'dune:solari', op.spent[id], 'back.lands'))
     landsDrop(s, op, 'lnd.no.ground')
     return
   }
@@ -304,7 +304,7 @@ function landsTakes(s, p, price) {
   const orders = landsOrders(p, getFaction(p), price.order || 0), keys = Object.keys(price).filter(k => k != 'order')
   const short = !orders ? 'order' : keys.filter(k => dvCount(p, landsItem(k)) < price[k])[0]
   if (short) { p.tell(TR('lnd.no.short', price[short], landsThing(short)).color('red')); return null }
-  keys.forEach(k => dvTake(p, landsItem(k), price[k]))
+  keys.forEach(k => dvTake(p, landsItem(k), price[k], 'lands'))
   orders.forEach(k => dvTake(p, 'dune:muster_' + k, 1))
   return orders
 }
@@ -315,7 +315,7 @@ function landsRepay(s, op) {
   if (!id) return
   if (Object.keys(back).length) playNote(s, 'lands|given_back|' + op.land) // dune_playlog.js
   Object.keys(back).forEach(k => {
-    if (k != 'order') { fieldGive(s, id, landsItem(k), back[k]); return }
+    if (k != 'order') { fieldGive(s, id, landsItem(k), back[k], 'back.lands'); return }
     const kinds = op.orderKinds || []
     for (let i = 0; i < back[k]; i++) fieldGive(s, id, 'dune:muster_' + (kinds[i] || 'mercenary'), 1)
   })
@@ -471,7 +471,7 @@ function landsDeal(s, p, what) {
   if (op.state != 'work' || op.plan != (what == 'pay' ? 'pay' : 'turn')) return landsNo(p, op.state == 'fight' ? 'fight' : 'plan')
   const o = op.posts[i], need = landsWants(op, i), item = FRONT_NEEDS[o.want].item
   const got = what == 'pay' ? landsBuy(op, i) : landsTurn(op, i, dvCount(p, item))
-  if (got == 'turned') dvTake(p, item, need)
+  if (got == 'turned') dvTake(p, item, need, 'lands')
   op.hands[frontId(p)] = 1
   op.day = warGet(s).day
   landsPut(s)
@@ -513,7 +513,7 @@ function landsWon(s, op) {
   landsTell(s, op.house, TR(busy ? 'lnd.end.busy' : 'lnd.end.' + prize, Math.round(st.men[op.land])).color('green'))
   Object.keys(op.hands).forEach(id => {
     let p = frontOnline(s, id)
-    fieldGive(s, id, 'dune:solari', LANDS_SHARE + more)
+    fieldGive(s, id, 'dune:solari', LANDS_SHARE + more, 'lands')
     if (p) { p.tell(TR('front.paid', LANDS_SHARE + more).color('yellow')); addRep(p, 4, 'front', op.house) }
     if (p && typeof rnkDeed == 'function') rnkDeed(p, op.house) // dune_ranks.js
   })
@@ -545,7 +545,7 @@ function landsAnswer(s, p, land) {
   const solari = landsAccept(d, st, a)
   landsPut(s)
   warPut(s, st)
-  if (solari > 0) fieldGive(s, frontId(p), 'dune:solari', solari)
+  if (solari > 0) fieldGive(s, frontId(p), 'dune:solari', solari, 'lands')
   landsTell(s, a.house, TR('lnd.done.' + a.kind, landsName(a.land)).color('green'))
   return true
 }

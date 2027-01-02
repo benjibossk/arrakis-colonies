@@ -87,7 +87,7 @@ function ixnSettle(s, p, how) {
   if ((how == 'take') != (d == 'clerk')) return ixnNo(p, 'terms')
   let price = IXN_DEBT_PRICE[d], col = how == 'half' ? 1 : 0
   if (Object.keys(price).some(id => dvCount(p, id) < price[id][col])) return ixnNo(p, 'price')
-  Object.keys(price).forEach(id => s.runCommandSilent(`clear ${p.username} ${id} ${price[id][col]}`))
+  Object.keys(price).forEach(id => { ledTakes(p, id, price[id][col], 'ixian_sources'); s.runCommandSilent(`clear ${p.username} ${id} ${price[id][col]}`) })
   let at = ixnFar(ixnSeed(st), ixnId(p) + d, p.x, p.z)
   o.debts = o.debts || {}
   o.debts[d] = how
@@ -154,7 +154,7 @@ function ixnAnswer(s, p, how) {
     w.quiet = day
     p.tell(TR('ixn.worker.wait').color('gray'))
   } else {
-    if (how == 'pay') { s.runCommandSilent(`clear ${p.username} dune:solari 20`); s.runCommandSilent(`clear ${p.username} dune:literjon 2`) }
+    if (how == 'pay') { ledTakes(p, 'dune:solari', 20, 'ixian_sources'); s.runCommandSilent(`clear ${p.username} dune:solari 20`); s.runCommandSilent(`clear ${p.username} dune:literjon 2`) }
     if (how == 'show') s.runCommandSilent(`clear ${p.username} create:shaft 1`)
     p.tell(TR('ixn.worker.good').color('green'))
     ixnCaseEnd(o, true, day)

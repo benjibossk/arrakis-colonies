@@ -165,7 +165,7 @@ function ixnBuy(s, p, k, own) {
   let c = own ? ixnOwnCost(k, ixnKnown(o), id => dvCount(p, id)) : ixnCost(k, ixnKnown(o))
   if (!c) { p.tell(TR('lse.ixn.none').color('red')); return false }
   if (Object.keys(c).some(id => dvCount(p, id) < c[id])) return ixnNo(p, 'price')
-  Object.keys(c).forEach(id => s.runCommandSilent(`clear ${p.username} ${id} ${c[id]}`))
+  Object.keys(c).forEach(id => { ledTakes(p, id, c[id], 'ixian'); s.runCommandSilent(`clear ${p.username} ${id} ${c[id]}`) })
   o.parts[k] = 1
   o.mount = k
   ixnSave(s, st)
@@ -240,7 +240,7 @@ function ixnCarts(s, p, m) {
   let place = convoyPlace(s, c), n = 0, left = ixnCarry(m)
   if (place) Object.keys(FRONT_NEEDS).forEach(k => {
     let take = convoyLoad(c, place.room, frontId(p), k, Math.min(left, dvCount(p, FRONT_NEEDS[k].item)))
-    if (take) { dvTake(p, FRONT_NEEDS[k].item, take); n += take; left -= take }
+    if (take) { dvTake(p, FRONT_NEEDS[k].item, take, 'ixian'); n += take; left -= take }
   })
   if (n) convoyPut(s, c)
   p.tell(TR(n ? 'convoy.loaded' : 'convoy.no_goods', n).color(n ? 'green' : 'red'))
@@ -314,6 +314,7 @@ function ixnDeclareCmd(s, p, k) {
   if (o.machines[k].declared) return ixnNo(p, 'twice')
   if (dvCount(p, 'dune:solari') < fine) return ixnNo(p, 'price')
   ixnDeclare(o, k)
+  ledTakes(p, 'dune:solari', fine, 'ixian')
   s.runCommandSilent(`clear ${p.username} dune:solari ${fine}`)
   if (due && !o.due) eraDeed(s, 'inspection')
   ixnSave(s, st)
@@ -328,6 +329,7 @@ function ixnPayCmd(s, p) {
   if (dvCount(p, 'dune:solari') < price) return ixnNo(p, 'price')
   let why = ixnPay(o, ixnEra(s))
   if (why) return ixnNo(p, why)
+  ledTakes(p, 'dune:solari', price, 'ixian')
   s.runCommandSilent(`clear ${p.username} dune:solari ${price}`)
   ixnSave(s, st)
   p.tell(TR('ixn.paid', String(price)).color('green'))
@@ -516,8 +518,8 @@ function ixnTest(s, p, k) {
   if (k == 'inspect') { o.heat = IXN_ANNOUNCE; o.due = ixnDayNow(s); ixnSave(s, st); p.tell(TR('ixn.tomorrow').color('red')); return true }
   if (!o.machines[k]) { o.parts[k] = 1; o.mount = k }
   ixnSave(s, st)
-  dvGive(s, p, IXN_CASING, 1)
-  IXN_INPUTS.forEach(i => dvGive(s, p, IXN_FEED[i], 4))
+  dvGive(s, p, IXN_CASING, 1, 'ixian')
+  IXN_INPUTS.forEach(i => dvGive(s, p, IXN_FEED[i], 4, 'ixian'))
   p.tell(TR('ixn.mount', ixnName(k)).color('yellow'))
   return true
 }

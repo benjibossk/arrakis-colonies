@@ -73,7 +73,7 @@ function boot(w, files, names) {
     const n = { name, kids: {}, req: null, run: null, requires(f) { n.req = f; return n }, executes(f) { n.run = f; return n }, then(k) { n.kids[k.name] = k; return n } }
     return n
   }
-  const ctx = vm.createContext({
+  const ctx = vm.createContext({ ...require('./fake_ledger.js'),
     console: { warn: t => w.bad.push(String(t)), error: t => w.bad.push(String(t)), info() {}, log() {} },
     ServerEvents: group('ServerEvents'), EntityEvents: group('EntityEvents'), PlayerEvents: group('PlayerEvents'), ItemEvents: group('ItemEvents'), BlockEvents: group('BlockEvents'),
     Item: { of: (id, n) => { if (n > 64) w.bad.push('a pile of ' + n + ' ' + id); return { id, n: n || 1, getDescriptionId: () => 'item.' + id } } }, Text: { translate: text, of: text }, TR, TO,

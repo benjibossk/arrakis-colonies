@@ -170,7 +170,7 @@ function gbPurse(s, id) {
 }
 function gbPay(s, from, to, n) {
   const got = n > 0 ? ladTry('purse', 0, () => cwTake(gbChests(s, from), 'dune:solari', n)) : 0
-  if (got > 0 && to) fieldGive(s, to, 'dune:solari', got)   // dune_field.js: kept when they are away
+  if (got > 0 && to) fieldGive(s, to, 'dune:solari', got, 'greatbattle')   // dune_field.js: kept when they are away
   return got
 }
 
@@ -193,33 +193,40 @@ function gbSpoilKeep(s, id, tags) {
 function gbStrip(s, p, to) {
   try { p.closeMenu() } catch (err) { console.warn('[dune] great battle, a window stayed open: ' + err) }
   const inv = p.getInventory(), size = inv.getContainerSize(), tags = gbSpoilTags(s, to), had = tags.length
+  let coins = 0
   for (let i = 0; i < size; i++) {
     let item = inv.getItem(i)
     if (item.isEmpty()) continue
     let box = new GbTag()
     box.put('o', item.save(s.registryAccess()))
     tags.push(box)
+    if (String(item.id) == 'dune:solari') coins += Number(item.count)
   }
   if (tags.length == had) return 0
   gbSpoilKeep(s, to, tags)
   if (gbSpoils(s, to) != tags.length) throw new Error('the gear was not written down')
   inv.clearContent()
   p.inventoryMenu.broadcastChanges()
+  if (coins) ledNote(p, 'greatbattle', -coins)          // dune_ledger.js
   return tags.length - had
 }
 const gbSpoils = (s, id) => gbSpoilTags(s, id).length
 function gbCollect(s, p) {
   const id = String(p.uuid), left = [], inv = p.getInventory()
+  let coins = 0
   gbSpoilTags(s, id).forEach(box => {
     const item = GbStack.parseOptional(s.registryAccess(), box.getCompound('o'))
     if (item.isEmpty()) { left.push(box); return }          // an item nobody reads any more is kept, never thrown away
+    const coin = String(item.id) == 'dune:solari', n = Number(item.count)
     if (inv.getFreeSlot() >= 0) inv.add(item)
+    if (coin) coins += item.isEmpty() ? n : n - Number(item.count)
     if (item.isEmpty()) return
     const rest = new GbTag()
     rest.put('o', item.save(s.registryAccess()))
     left.push(rest)
   })
   gbSpoilKeep(s, id, left)
+  if (coins) ledNote(p, 'greatbattle', coins)
   p.tell(TR(left.length ? 'gb.spoils.left' : 'gb.spoils.all', String(left.length)).color('yellow'))
 }
 
@@ -565,7 +572,7 @@ function gbEnlistAll(s, p, kind) {
     const id = 'dune:muster_' + kind, n = dvCount(p, id)
     if (kind != 'mercenary' && kind != b[k].house) { p.tell(TR('front.wrong_order', TR('house.' + kind)).color('red')); return false }
     if (!gbEnlist(b, k, kind, n)) return false
-    dvTake(p, id, n)
+    dvTake(p, id, n, 'greatbattle')
   })
 }
 function gbSetReady(s, p) {

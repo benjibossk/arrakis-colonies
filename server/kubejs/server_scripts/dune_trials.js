@@ -217,7 +217,7 @@ function flyAccepted(s, st, team) {
   team.t = null
   flySave(s, st)
   here.forEach(q => {
-    routesPay(q, share)   // dune_plans.js
+    routesPay(q, share, 'trials')   // dune_plans.js
     q.tell(flyVoice(TR('fly.won', TR('fly.n.' + t.id))))
     q.tell(TR('cms.paid', String(share)).color('green'))
     soundAt(q.level, q.x, q.y, q.z, 'minecraft:ui.toast.challenge_complete', 'player', 1, 1)

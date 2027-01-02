@@ -441,7 +441,7 @@ function hntSettle(s, st) {
   if (!pay.length) return
   hntSave(s, st)
   pay.forEach(x => {
-    routesPay(x[0], x[1])   // dune_plans.js
+    routesPay(x[0], x[1], 'hunt')   // dune_plans.js
     x[0].tell(TR('hnt.paid', String(x[1])).color('gold'))
   })
 }
@@ -654,7 +654,7 @@ function hntSet(s, p, what) {
   if (!run.from) { run.from = run.sec; run.log.push({ step: 'track', sec: Math.round(run.sec) }) }
   // the save first: the item is taken for a trap that is noted
   hntSave(s, st)
-  if (cost && !p.isCreative()) dvTake(p, set[0], cost)   // dune_voyages.js
+  if (cost && !p.isCreative()) dvTake(p, set[0], cost, 'hunt')   // dune_voyages.js
   hntSay(s, run, TR('hnt.is_set', String(p.username), TR('hnt.set.' + what)).color('green'))
   p.tell(TR('hnt.how.' + run.id).color('gray'))
 }

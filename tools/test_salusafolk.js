@@ -33,7 +33,7 @@ test('no loop pays: vine under its cost by order, thread sold nowhere for as muc
   // the alarm wire and the Ixian dealer only take reels as a price, never against solari; a snare is made of one, and nobody buys a snare
   assert.deepStrictEqual(sellers.sort(), ['dune_assassins.js', 'dune_handarms_recipes.js', 'dune_ixian_engine.js'], 'thread is named elsewhere: look whether it is bought back')
   sellers.forEach(f => assert.strictEqual((script(f).match(/ind_(thread|reel)\b/g) || []).length, 1, f))
-  assert(/dvTake\(p, ASN_REEL, ASN_REELS\)/.test(script('dune_assassins.js')) && !/(give|Item\.of)\([^)]*ASN_REEL/.test(script('dune_assassins.js')))
+  assert(/dvTake\(p, ASN_REEL, ASN_REELS, 'assassins'\)/.test(script('dune_assassins.js')) && !/(give|Item\.of)\([^)]*ASN_REEL/.test(script('dune_assassins.js')))
   assert(/shapeless\('4x dune:shigawire_snare', \['dune:ind_reel'/.test(script('dune_handarms_recipes.js')))
   const I = new Function(script('dune_ixian_engine.js') + ';return { IXN_VALUE, ixnCost, ixnOwnCost }')()
   Object.keys(I.IXN_VALUE).forEach(k => {
@@ -91,7 +91,7 @@ function world(open) {
     const ev = o => new Proxy({}, { get: (_, n) => fn => { (w.on[o + '.' + n] = w.on[o + '.' + n] || []).push(fn) } })
     const comp = k => { const t = { key: k, color: () => t }; return t }
     const TO = function (k) { const a = Array.prototype.slice.call(arguments, 1); text(k, a); if (a.some(x => typeof x != 'string')) throw new Error('not a text in TO ' + k); return { translate: 'dune.' + k, with: a } }
-    const ctx = vm.createContext({ Math, Object, Array, Number, String, JSON, Array, console: { error: m => w.bad.push(m), warn: m => w.bad.push(m), log() {} },
+    const ctx = vm.createContext({ ...require('./fake_ledger.js'), Math, Object, Array, Number, String, JSON, Array, console: { error: m => w.bad.push(m), warn: m => w.bad.push(m), log() {} },
       TR: function (k) { const a = Array.prototype.slice.call(arguments, 1); text(k, a.filter(x => x !== '')); const t = comp(k); t.args = a; return t }, TO,
       ServerEvents: ev('S'), ItemEvents: ev('I'), DV_MONEY: { solari: SOLARI }, OPS_ARRAKIS: 'dune:arrakis', OPS_GIEDI: 'dune:giedi', opsPlanet: () => 'salusa', opsFar: (p, at) => Math.hypot(at.x - p.x, at.z - p.z),
       opsFind: (q, n, x, z, dim) => { w.searches++; assert.strictEqual(dim, SALUSA); const at = w.place[n]; return at ? { dim, x: at[0], z: at[1] } : null },

@@ -52,8 +52,8 @@ function smbShare(server, p) {
   if (no) { smbNo(p, no); return }
   const due = smbCollect(st, done)
   smbSave(p, st)   // written before the payment: a second click finds nothing owed
-  if (due.pay > 0) dvGive(server, p, DV_MONEY.solari, due.pay)
-  due.gifts.forEach(g => dvGive(server, p, g[1], g[2]))
+  if (due.pay > 0) dvGive(server, p, DV_MONEY.solari, due.pay, 'smugbase')
+  due.gifts.forEach(g => dvGive(server, p, g[1], g[2], 'smugbase'))
   sietchSays(p, 'smuggler_boss', TR(due.gifts.length ? 'smb.share_gift' : 'smb.share_paid', due.pay))
 }
 
@@ -64,7 +64,7 @@ function smbBuyPapers(server, p) {
   c.held = p.persistentData.getBoolean('dune_smb_papers')
   const no = smbPapersNo(c)
   if (no) { smbNo(p, no); return }
-  dvTake(p, DV_MONEY.solari, SMB.papers)
+  dvTake(p, DV_MONEY.solari, SMB.papers, 'smugbase')
   p.persistentData.putBoolean('dune_smb_papers', true)
   sietchSays(p, 'smuggler_boss', TR('smb.papers_sold'))
 }
@@ -77,7 +77,7 @@ function smbBuyChart(server, p) {
   const no = smbChartNo(c)
   if (no) { smbNo(p, no); return }
   if (dvKeyOfDim(p.level.dimension) != 'arrakis') { smbNo(p, 'world'); return }   // the chart is drawn of the ground under one's feet
-  dvTake(p, DV_MONEY.solari, SMB.chart)
+  dvTake(p, DV_MONEY.solari, SMB.chart, 'smugbase')
   smbGiveChart(server, p)
   sietchSays(p, 'smuggler_boss', TR('smb.chart_sold'))
 }
