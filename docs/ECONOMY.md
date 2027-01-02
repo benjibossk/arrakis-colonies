@@ -56,6 +56,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | back.siege_hold | dune_siege_hold.js | 2 |  |  |
 | back.siege_wiles | dune_siege_wiles.js | 1 |  |  |
 | back.smugglers | dune_smugglers.js |  |  | 1 |
+| back.smugglers.shuttle | dune_shuttle.js | 1 |  |  |
 | back.spr | dune_spr.js | 1 |  |  |
 | banners | dune_banners.js |  | 1 |  |
 | banquet | dune_banquet.js |  | 1 |  |
@@ -158,6 +159,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | smugbase | dune_smugbase.js | 2 | 2 |  |
 | smugglers | dune_smugglers.js |  | 6 | 1 |
 | smugglers.deposit | dune_smugglers.js |  | 1 |  |
+| smugglers.shuttle | dune_shuttle.js |  | 1 |  |
 | sortie | dune_sortie.js | 1 |  |  |
 | spr | dune_spr.js |  | 2 |  |
 | standard | dune_standard.js | 1 |  |  |
