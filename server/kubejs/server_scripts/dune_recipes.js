@@ -42,16 +42,21 @@ ServerEvents.recipes(e => {
     { G: '#createbigcannons:gunpowder', C: 'create:andesite_casing', P: 'create:piston_extension_pole' })
   planned('createbigcannons:proximity_fuze', '4x createbigcannons:proximity_fuze', 'fuze', [' A ', 'RCR', ' IZ'],
     { A: 'minecraft:iron_bars', R: '#createbigcannons:dusts_redstone', C: '#createbigcannons:gems_quartz', I: '#c:ingots/iron' })
-  // the groundcar: its plan, sold once the operator opens it (dune_groundcars.js), stays in the grid
+  // the suspensor van, whose id is still groundcar: its plan, sold once the operator opens it (dune_groundcars.js), stays in the grid
   if (Platform.isLoaded('dune_vehicles')) {
     planned('dune:groundcar_vehicle', 'dune_vehicles:groundcar', 'groundcar', ['PGP', 'CZE', 'WPW'],
-      { P: 'dune:plasteel_sheet', G: 'minecraft:glass', C: 'minecraft:chest', E: 'create:precision_mechanism', W: 'create:cogwheel' })
+      { P: 'dune:plasteel_sheet', G: 'minecraft:glass', C: 'minecraft:chest', E: 'create:precision_mechanism', W: 'dune:glowglobe' })
     // the suspensor sled, held up by a Holtzman field: its plan (dune_sled.js) stays in the grid
     planned('dune:suspensor_sled_vehicle', 'dune_vehicles:suspensor_sled', 'suspsled', ['PGP', 'HZH', 'CEC'],
       { P: 'dune:plasteel_sheet', G: 'dune:glowglobe', H: 'dune:holtzman_shield', E: 'create:precision_mechanism', C: 'create:cogwheel' })
     // the suspensor scarab, the noble House's closed car: its plan (dune_scarab.js) stays in the grid
     planned('dune:suspensor_scarab_vehicle', 'dune_vehicles:suspensor_scarab', 'suspscarab', ['PGP', 'AHA', 'LZE'],
       { P: 'dune:plasteel_sheet', G: 'minecraft:glass', A: 'minecraft:gold_ingot', H: 'dune:holtzman_shield', L: 'dune:glowglobe', E: 'create:precision_mechanism' })
+    // the shuttle of eight and the one-seat spotter: their plans (dune_floaters.js) stay in the grid
+    planned('dune:suspensor_shuttle_vehicle', 'dune_vehicles:suspensor_shuttle', 'suspshuttle', ['PGP', 'CZE', 'HLH'],
+      { P: 'dune:plasteel_sheet', G: 'minecraft:glass', C: 'minecraft:chest', E: 'create:precision_mechanism', H: 'dune:holtzman_shield', L: 'dune:glowglobe' })
+    planned('dune:suspensor_spotter_vehicle', 'dune_vehicles:suspensor_spotter', 'suspspotter', ['PGP', 'RZE', 'LHL'],
+      { P: 'dune:plasteel_sheet', G: 'minecraft:glass', R: 'create:propeller', E: 'create:precision_mechanism', L: 'dune:glowglobe', H: 'dune:holtzman_shield' })
   }
   // block-built ships (mods-src/dune-ships): a kit unfolds into the ship; the shield is its Holtzman lift
   if (Platform.isLoaded('dune_ships')) {

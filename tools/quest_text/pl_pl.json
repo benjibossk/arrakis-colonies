@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Założenie kolonii",
-  "Postaw ratusz narzędziem budowlanym w stylu swojego Rodu, a potem użyj bloku, by założyć kolonię. Pierwszych czterech osadników przybędzie samo. Ziemia wokół należy teraz do ciebie. Ród Atrydów: najpierw tytuł, idź do oficera księcia na Kaladanie."
+  "Postaw ratusz narzędziem budowlanym w stylu swojego Rodu, a potem użyj bloku, by założyć kolonię. Pierwszych czterech osadników przybędzie samo. Ziemia wokół należy teraz do ciebie. Jeśli twój Ród żąda najpierw tytułu, doradca powie, gdzie go zdobyć."
  ],
  "c025/builder": [
   "Pierwszy budowniczy",
@@ -660,7 +660,7 @@
  ],
  "c00h/harkonnen_meet": [
   "Rozkazy z Giedi Prime",
-  "Porozmawiaj z oficerem Harkonnenów za ladą Gildii w porcie kosmicznym na Giedi Prime."
+  "Porozmawiaj z oficerem Harkonnenów za ladą Gildii w porcie kosmicznym na Giedi Prime. Przed kolonią miasto musi ci zaufać: pomagaj mieszkańcom."
  ],
  "c00h/harkonnen_ship": [
   "Statek na Arrakis",
@@ -668,7 +668,7 @@
  ],
  "c00h/corrino_meet": [
   "Wola Imperatora",
-  "Porozmawiaj z baszarem Sardaukarów za ladą Gildii w porcie kosmicznym na Kaitain."
+  "Porozmawiaj z baszarem Sardaukarów za ladą Gildii w porcie kosmicznym na Kaitain. Przed kolonią miasto musi ci zaufać: pomagaj mieszkańcom."
  ],
  "c00h/corrino_ship": [
   "Statek na Arrakis",
@@ -676,7 +676,7 @@
  ],
  "c00h/bene_gesserit_meet": [
   "Słowo Zgromadzenia",
-  "Porozmawiaj z Matką Wielebną za ladą Gildii w porcie kosmicznym na Wallach IX."
+  "Porozmawiaj z Matką Wielebną za ladą Gildii w porcie kosmicznym na Wallach IX. Przed kolonią miasto musi ci zaufać: pomagaj mieszkańcom."
  ],
  "c00h/bene_gesserit_ship": [
   "Statek na Arrakis",

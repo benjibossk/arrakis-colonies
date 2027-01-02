@@ -31,7 +31,7 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)Skarabeusz na dryfach$()$(br2)Zamknięty wóz szlachetnych Rodów, unoszony przez dryfy. Przy $(l)35$() reputacji u przemytników ich karawana sprzeda ci schemat za $(l)160$() solari.$(br2)$(l)4$() miejsca, $(l)18$() pól bagażnika, szybszy na skale i drodze niż na piasku. Pali więcej niż wóz naziemny, staje przed głęboką wodą, a czerw go słyszy."
+   "text": "$(l)Skarabeusz na dryfach$()$(br2)Zamknięty wóz szlachetnych Rodów, unoszony przez dryfy. Przy $(l)35$() reputacji u przemytników ich karawana sprzeda ci schemat za $(l)128$() solari.$(br2)$(l)4$() miejsca, $(l)18$() pól bagażnika, szybszy na skale i drodze niż na piasku. Pali więcej niż furgon na dryfach, staje przed głęboką wodą, a czerw go słyszy."
   },
   {
    "type": "patchouli:text",
@@ -42,6 +42,11 @@
    "type": "patchouli:text",
    "anchor": "shuttle",
    "text": "$(l)Prom$()$(br2)Przy reputacji $(l)25$() szef przemytników w porcie kosmicznym Arrakis sprzedaje jego schemat: $(l)700$() solari dla jednej osoby, $(l)1033$() dla dwóch, $(l)1367$() dla trzech, $(l)1700$() dla czterech i więcej.$(br2)Można płacić w ratach. Cena jest stała od pierwszej wpłaty, a monety można odebrać, dopóki schemat nie jest opłacony.$(br2)Zestaw nie wymaga ornitoptera, a silnik działa na olej z nasion."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "floaters",
+   "text": "$(l)Pojazdy na dryfach$()$(br2)Karawana przemytników sprzedaje schematy tym, których ceni.$(br)Furgon: miejsca: $(l)4$(), pola: $(l)9$(), reputacja $(l)25$(), $(l)64$() solari.$(br)Zwiadowca: miejsce: $(l)1$(), bez bagażnika, reputacja $(l)28$(), $(l)80$() solari.$(br)Prom: miejsca: $(l)8$(), pola: $(l)27$(), reputacja $(l)40$(), $(l)128$() solari.$(br2)Przechodzą brody, stają przed głęboką wodą, a czerw je słyszy. Prom potrzebuje miejsca na zakręt: dziób i ogon zatrzymują się na ścianach."
   }
  ]
 }

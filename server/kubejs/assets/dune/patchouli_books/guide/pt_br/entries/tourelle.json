@@ -1,0 +1,21 @@
+{
+ "name": "Torre de telhado",
+ "icon": "dune_defenses:turret_control",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "flag": "mod:dune_defenses",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Uma torre antiaérea que sai do telhado. Coloque o controle da torre dois blocos acima do chão e clique: a planta aparece camada por camada e uma mensagem diz o próximo bloco. A rotação, 16 RPM ou mais, entra pelo eixo de baixo, do lado em que você estava.$(br2)Agachado, um clique troca a planta: Atreides ou Harkonnen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Planta completa: clique para montar. Coloque mísseis nos dois barris da base. Ela atira sozinha nos inimigos voadores, nunca em um jogador nem em sua nave.$(br2)Um sinal de redstone a mantém erguida. Agachado, um clique a recolhe e devolve todos os blocos."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Mantenha-a erguida quando o perigo estiver perto. Uma torre mantida erguida por redstone está pronta para atirar. Recolhida, ela precisa primeiro sair e depois mirar: contra um caçador-buscador, rápido, pode atirar tarde demais.$(br2)Basta uma alavanca ou qualquer sinal de redstone contínuo no controle."
+  }
+ ]
+}

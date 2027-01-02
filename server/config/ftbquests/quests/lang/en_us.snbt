@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "The Sisterhood's Interest"
 	quest.2837C0A74761E1D4.quest_desc: ["Come home and fill the holds. Arrakis is the only world that matters to the Imperium."]
 	quest.2837C0A74761E1D4.title: "Return to Dune"
-	quest.2947441EF989F3A0.quest_desc: ["Speak to the Sardaukar Bashar, behind the Guild counter of the Kaitain spaceport."]
+	quest.2947441EF989F3A0.quest_desc: ["Speak to the Sardaukar Bashar, behind the Guild counter of the Kaitain spaceport. Before a colony, the town must trust you: help its people."]
 	quest.2947441EF989F3A0.title: "The Will of the Emperor"
 	quest.296C38709A740A2A.quest_desc: ["Turning at the same time in your colony, with you nearby: Hose Pulley × 1; Mechanical Pump × 4."]
 	quest.296C38709A740A2A.title: "The Basins Fill"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "Kynes' Dream"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Close an envelope above the burner and wire the throttle lever to it. Smart propellers only push upwards: to move forward, use andesite propellers turned by an engine.", "Glue everything with super glue: whatever is not glued stays on the ground. Stand on the deck, then pull the assembler lever.", "Raise the throttle gently and watch out for the mesas. To land, lower it step by step: cutting it at once drops the ship."]
 	quest.5A3C71E94D0B8F26.title: "First Flight"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport. Before a colony, the town must trust you: help its people."]
 	quest.5A3F4508B22A5FD9.title: "The Word of the Sisterhood"
 	quest.5A4591F8A987D04A.quest_desc: ["The Harkonnen hunt the Fremen like game. Find their war camp and strike its troopers at night."]
 	quest.5A4591F8A987D04A.title: "Raid on the Harkonnen"
@@ -459,7 +459,7 @@
 	quest.6D511415EE25B728.title: "The Sietch Deal"
 	quest.6F000C37F61500FB.quest_desc: ["The chief of the smugglers sells its plan from 25 standing, in several payments. Its kit needs no ornithopter: plasteel, one Holtzman shield, two precision mechanisms. It flies on seed oil."]
 	quest.6F000C37F61500FB.title: "The Shuttle"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you. House Atreides: the title comes first, see the Duke's officer on Caladan."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you. If your House asks for a title first, your counsellor says where to earn it."]
 	quest.6F46A2B2E7F60FA1.title: "Found the Colony"
 	quest.6F75A7446E12D4BD.quest_desc: ["The Emperor's prison planet, where the Sardaukar are made. The Guild terminal there points to the nearest place: a parade ground or a prison. Go in armed, nobody will welcome you."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -533,7 +533,7 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Unlocks the adjustable burner and the winch (deployer on a blaze burner or a rope pulley)."]
 	quest.7EEEF101901E719A.title: "Schematic: Carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Speak to the Harkonnen Officer, behind the Guild counter of the Giedi Prime spaceport."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Speak to the Harkonnen Officer, behind the Guild counter of the Giedi Prime spaceport. Before a colony, the town must trust you: help its people."]
 	quest.7F0349AA996F6BAF.title: "Orders from Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Find Carthag: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the citadel, one per day at most. The fourth earns a Harkonnen rifle."]
 	quest.7F24C1E83A6D0B95.title: "Orders from Carthag"

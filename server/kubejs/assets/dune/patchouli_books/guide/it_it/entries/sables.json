@@ -31,7 +31,7 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)Lo scarabeo a sospensori$()$(br2)Un'auto chiusa delle Case nobili, retta da sospensori. Con $(l)35$() di reputazione presso i contrabbandieri, la carovana che ti mandano ne vende lo schema per $(l)160$() solari.$(br2)$(l)4$() posti, $(l)18$() caselle, più veloce su roccia e strada che sulla sabbia. Consuma più di un'auto di terra, si ferma davanti all'acqua profonda e il verme la sente."
+   "text": "$(l)Lo scarabeo a sospensori$()$(br2)Un'auto chiusa delle Case nobili, retta da sospensori. Con $(l)35$() di reputazione presso i contrabbandieri, la carovana che ti mandano ne vende lo schema per $(l)128$() solari.$(br2)$(l)4$() posti, $(l)18$() caselle, più veloce su roccia e strada che sulla sabbia. Consuma più di un furgone a sospensori, si ferma davanti all'acqua profonda e il verme la sente."
   },
   {
    "type": "patchouli:text",
@@ -42,6 +42,11 @@
    "type": "patchouli:text",
    "anchor": "shuttle",
    "text": "$(l)La navetta$()$(br2)Con reputazione $(l)25$(), il capo dei contrabbandieri, allo spazioporto di Arrakis, vende il suo schema: $(l)700$() solari da soli, $(l)1033$() in due, $(l)1367$() in tre, $(l)1700$() in quattro o più.$(br2)Si paga in più volte. Il prezzo è fissato dal primo versamento, e potete riprendere le monete finché non è saldato.$(br2)Il kit non chiede ornitotteri, e il motore accetta olio di semi."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "floaters",
+   "text": "$(l)I mezzi a sospensori$()$(br2)La carovana dei contrabbandieri vende gli schemi a chi stima.$(br)Furgone: $(l)4$() posti, $(l)9$() caselle, reputazione $(l)25$(), $(l)64$() solari.$(br)Ricognitore: $(l)1$() posto, senza bagagliaio, reputazione $(l)28$(), $(l)80$() solari.$(br)Navetta: $(l)8$() posti, $(l)27$() caselle, reputazione $(l)40$(), $(l)128$() solari.$(br2)Passano i guadi, si fermano davanti all'acqua profonda e il verme li sente. La navetta ha bisogno di spazio per girare: muso e coda urtano i muri."
   }
  ]
 }

@@ -1,15 +1,17 @@
 ![Dune - Vehicles](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-vehicles.jpg)
 
-**Cross the desert by sandbike, dune buggy or an ornithopter that flies with flapping wings. Six vehicles, no other mod required.**
+**Cross the desert by sandbike, dune buggy or an ornithopter that flies with flapping wings. Eight vehicles, no other mod required.**
 
 ![The buggy on a spice field](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/dune-vehicles_2.jpg)
 
-## The six vehicles
+## The eight vehicles
 
 - **Sandbike:** one seat.
 - **Dune buggy:** four seats, for the whole crew.
 - **Ornithopter:** two seats and flapping wings. Jump to climb, sprint to descend.
-- **Groundcar:** a closed four-seater, quick on rock and road, slow in the sand.
+- **Suspensor van:** a closed four-seater with a trunk, quick on rock and road, slow in the sand.
+- **Suspensor shuttle:** a long closed transport for eight, with a large trunk. It needs room to turn.
+- **Suspensor spotter:** one seat in a glass ball over a turbine. Quick and frail, it stands on three legs when it stops.
 - **Suspensor scarab:** the closed car of a noble House, four seats behind smoked glass and a trunk. It crosses fords, not deep water, and does not fly.
 - **Suspensor sled:** an open troop sled held low over the ground, one pilot and six standing soldiers. It crosses water, is slow up slopes and cannot climb a cliff.
 
@@ -25,7 +27,7 @@
 
 ## Outside the modpack
 
-Take the machines from the creative menu or with commands: their recipes need parts that come with the [Arrakis Colonies](https://www.curseforge.com/minecraft/modpacks/arrakis-colonies) modpack, and the groundcar, the scarab and the sled have no recipe in this file.
+Take the machines from the creative menu or with commands: their recipes need parts that come with the [Arrakis Colonies](https://www.curseforge.com/minecraft/modpacks/arrakis-colonies) modpack, and the suspensor craft have no recipe in this file.
 
 ## Requirements
 
@@ -33,7 +35,7 @@ Minecraft 1.21.1, NeoForge. No other mod required. Optional: Dune - Sandworms, D
 
 ## Questions
 
-- **Can I craft them in survival?** Only in the modpack for now. There, the plans of the groundcar, the scarab and the sled stay closed until an operator opens them (`/dune_groundcars on`, `/dune_scarab on`, `/dune_sled on`).
+- **Can I craft them in survival?** Only in the modpack for now. There, the plans of the suspensor craft stay closed until the story or an operator opens them (`/dune_groundcars on`, `/dune_floaters on`, `/dune_scarab on`, `/dune_sled on`).
 - **What is the Royal Cart?** A scenery prop for one story mission of the modpack. It cannot be driven.
 - **Do soldiers ride the sled?** With Dune - Creatures, soldiers under follow orders step aboard. Those orders are given by the modpack.
 - **Does it work with a gamepad?** The controls exist but have never been tried with a real pad. Tell us how it goes.

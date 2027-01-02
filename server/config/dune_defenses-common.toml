@@ -1,0 +1,28 @@
+#Reach of a turret, in blocks.
+# Default: 48
+# Range: 8 ~ 128
+range = 48
+#Ticks between two missiles of the same turret (20 = one second).
+# Default: 30
+# Range: 5 ~ 1200
+cooldown = 30
+#Damage of a missile (2 = one heart).
+# Default: 24.0
+# Range: 0.0 ~ 1000.0
+damage = 24.0
+#Rotation the control block needs, in RPM.
+# Default: 16
+# Range: 0 ~ 256
+minSpeed = 16
+#Stress of a turret, in SU per RPM. Needs a restart.
+# Default: 8.0
+# Range: 0.0 ~ 1024.0
+stress = 8.0
+#Ticks a turret stays out after its last target.
+# Default: 200
+# Range: 20 ~ 6000
+hold = 200
+#Ticks a turret takes to come out. It always stows in 60.
+# Default: 24
+# Range: 10 ~ 200
+rise = 24

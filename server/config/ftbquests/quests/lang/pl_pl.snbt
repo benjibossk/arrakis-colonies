@@ -185,7 +185,7 @@
 	quest.27136BDC7CD1F219.title: "Interes Zgromadzenia"
 	quest.2837C0A74761E1D4.quest_desc: ["Wróćcie do domu i napełnijcie ładownie. Arrakis to jedyny świat, który liczy się dla Imperium."]
 	quest.2837C0A74761E1D4.title: "Powrót na Diunę"
-	quest.2947441EF989F3A0.quest_desc: ["Porozmawiaj z baszarem Sardaukarów za ladą Gildii w porcie kosmicznym na Kaitain."]
+	quest.2947441EF989F3A0.quest_desc: ["Porozmawiaj z baszarem Sardaukarów za ladą Gildii w porcie kosmicznym na Kaitain. Przed kolonią miasto musi ci zaufać: pomagaj mieszkańcom."]
 	quest.2947441EF989F3A0.title: "Wola Imperatora"
 	quest.296C38709A740A2A.quest_desc: ["Pracujące jednocześnie w twojej kolonii, gdy jesteś w pobliżu: Krążek z wężem × 1; Mechaniczna pompa × 4."]
 	quest.296C38709A740A2A.title: "Baseny się napełniają"
@@ -381,7 +381,7 @@
 	quest.5826790906A50705.title: "Sen Kynesa"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Zamknij powłokę nad palnikiem i podłącz do niego dźwignię mocy. Inteligentne śmigła pchają tylko w górę: aby lecieć naprzód, użyj andezytowych śmigieł napędzanych silnikiem.", "Sklej wszystko superklejem: to, co nie jest sklejone, zostaje na ziemi. Stań na pokładzie i pociągnij dźwignię asemblera.", "Zwiększaj moc powoli i uważaj na płaskowyże. Aby wylądować, zmniejszaj ją stopniowo: nagłe odcięcie sprawi, że statek spadnie."]
 	quest.5A3C71E94D0B8F26.title: "Pierwszy lot"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Porozmawiaj z Matką Wielebną za ladą Gildii w porcie kosmicznym na Wallach IX."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Porozmawiaj z Matką Wielebną za ladą Gildii w porcie kosmicznym na Wallach IX. Przed kolonią miasto musi ci zaufać: pomagaj mieszkańcom."]
 	quest.5A3F4508B22A5FD9.title: "Słowo Zgromadzenia"
 	quest.5A4591F8A987D04A.quest_desc: ["Harkonnenowie polują na Fremenów jak na zwierzynę. Znajdźcie ich obóz i uderzcie nocą na żołnierzy."]
 	quest.5A4591F8A987D04A.title: "Wypad na Harkonnenów"
@@ -459,7 +459,7 @@
 	quest.6D511415EE25B728.title: "Układ z siczą"
 	quest.6F000C37F61500FB.quest_desc: ["Szef przemytników sprzedaje schemat od 25 reputacji, także w ratach. Zestaw nie wymaga ornitoptera: plastal, jedna tarcza Holtzmana i dwa precyzyjne mechanizmy. Lata na oleju z nasion."]
 	quest.6F000C37F61500FB.title: "Prom"
-	quest.6F46A2B2E7F60FA1.quest_desc: ["Postaw ratusz narzędziem budowlanym w stylu swojego Rodu, a potem użyj bloku, by założyć kolonię. Pierwszych czterech osadników przybędzie samo. Ziemia wokół należy teraz do ciebie. Ród Atrydów: najpierw tytuł, idź do oficera księcia na Kaladanie."]
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Postaw ratusz narzędziem budowlanym w stylu swojego Rodu, a potem użyj bloku, by założyć kolonię. Pierwszych czterech osadników przybędzie samo. Ziemia wokół należy teraz do ciebie. Jeśli twój Ród żąda najpierw tytułu, doradca powie, gdzie go zdobyć."]
 	quest.6F46A2B2E7F60FA1.title: "Założenie kolonii"
 	quest.6F75A7446E12D4BD.quest_desc: ["Więzienna planeta Imperatora, gdzie kuje się Sardaukarów. Terminal Gildii wskazuje tam najbliższe miejsce: plac apelowy albo więzienie. Idźcie uzbrojeni, nikt was nie powita."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
@@ -533,7 +533,7 @@
 	quest.7ECC0A40F196DB86.title: "Sicz Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Odblokowuje regulowany palnik i wciągarkę (deployer na palniku blaze lub bloczku linowym)."]
 	quest.7EEEF101901E719A.title: "Schemat: carryall"
-	quest.7F0349AA996F6BAF.quest_desc: ["Porozmawiaj z oficerem Harkonnenów za ladą Gildii w porcie kosmicznym na Giedi Prime."]
+	quest.7F0349AA996F6BAF.quest_desc: ["Porozmawiaj z oficerem Harkonnenów za ladą Gildii w porcie kosmicznym na Giedi Prime. Przed kolonią miasto musi ci zaufać: pomagaj mieszkańcom."]
 	quest.7F0349AA996F6BAF.title: "Rozkazy z Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Znajdź Carthag: agent Gildii na Arrakis podaje współrzędne. Wykonaj cztery rozkazy oficera z cytadeli, najwyżej jeden dziennie. Za czwarty otrzymasz karabin Harkonnenów."]
 	quest.7F24C1E83A6D0B95.title: "Rozkazy z Carthag"

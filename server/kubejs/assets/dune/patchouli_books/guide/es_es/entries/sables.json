@@ -31,7 +31,7 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)El escarabajo de suspensores$()$(br2)Un coche cerrado de las Casas nobles, sostenido por suspensores. Con $(l)35$() de reputación entre los contrabandistas, la caravana que te envían vende su esquema por $(l)160$() solaris.$(br2)$(l)4$() plazas, $(l)18$() huecos, más rápido en roca y camino que en arena. Gasta más que un coche de superficie, se detiene ante el agua profunda y el gusano lo oye."
+   "text": "$(l)El escarabajo de suspensores$()$(br2)Un coche cerrado de las Casas nobles, sostenido por suspensores. Con $(l)35$() de reputación entre los contrabandistas, la caravana que te envían vende su esquema por $(l)128$() solaris.$(br2)$(l)4$() plazas, $(l)18$() huecos, más rápido en roca y camino que en arena. Gasta más que una furgoneta de suspensores, se detiene ante el agua profunda y el gusano lo oye."
   },
   {
    "type": "patchouli:text",
@@ -42,6 +42,11 @@
    "type": "patchouli:text",
    "anchor": "shuttle",
    "text": "$(l)La lanzadera$()$(br2)Con $(l)25$() de reputación, el jefe de los contrabandistas, en el espaciopuerto de Arrakis, vende su plano: $(l)700$() solari a solas, $(l)1033$() entre dos, $(l)1367$() entre tres, $(l)1700$() si son cuatro o más.$(br2)Se paga en varias veces. El precio queda fijado con el primer pago, y puede recuperar sus monedas hasta completarlo.$(br2)El kit no pide ornitóptero, y el motor acepta aceite de semillas."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "floaters",
+   "text": "$(l)Los vehículos de suspensores$()$(br2)La caravana de los contrabandistas vende sus esquemas a quien aprecia.$(br)Furgoneta: $(l)4$() plazas, $(l)9$() huecos, reputación $(l)25$(), $(l)64$() solaris.$(br)Explorador: $(l)1$() plaza, sin maletero, reputación $(l)28$(), $(l)80$() solaris.$(br)Lanzadera: $(l)8$() plazas, $(l)27$() huecos, reputación $(l)40$(), $(l)128$() solaris.$(br2)Cruzan vados, se detienen ante el agua profunda y el gusano los oye. La lanzadera gira con espacio: morro y cola chocan con los muros."
   }
  ]
 }

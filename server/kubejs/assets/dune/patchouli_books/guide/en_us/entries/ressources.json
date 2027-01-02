@@ -72,7 +72,7 @@
   {
    "type": "patchouli:text",
    "anchor": "fuels",
-   "text": "$(l)Two fuels$()$(br2)$(l)Seed oil$() is the fuel of the first hours. Press seeds into oil with Create, then let a spout fill an empty can. It feeds the sandbike, the buggy, the groundcar and the shuttle.$(br2)$(l)Spice fuel$() feeds every engine and lasts longer. Ornithopters refuse seed oil, and the other ships take only spice fuel.$(br2)Right-click the vehicle, or the helm of a ship, with the fuel."
+   "text": "$(l)Two fuels$()$(br2)$(l)Seed oil$() is the fuel of the first hours. Press seeds into oil with Create, then let a spout fill an empty can. It feeds the sandbike, the buggy, the suspensor van and the Shuttle ship.$(br2)$(l)Spice fuel$() feeds every engine and lasts longer. Ornithopters refuse seed oil, and the other ships take only spice fuel.$(br2)Right-click the vehicle, or the helm of a ship, with the fuel."
   },
   {
    "type": "patchouli:text",

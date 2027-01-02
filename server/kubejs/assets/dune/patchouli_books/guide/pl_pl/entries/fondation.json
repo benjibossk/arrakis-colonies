@@ -1,0 +1,24 @@
+{
+ "name": "Prawo założenia",
+ "icon": "minecolonies:blockhuttownhall",
+ "category": "dune:depart",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Żaden Ród nie da miasta obcemu. Przed pierwszą kolonią:$(br2)$(li)$(l)4$() drobne prośby mieszkańców.$(li)Jedna misja.$(li)Tytuł, $(l)60$() solarisów. Wraz z nim ratusz i narzędzie budowlane.$(br2)Doradca zawsze powie, dokąd iść: skradaj się i kliknij prawym z tą księgą."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Oficer księcia, na Kaladanie$(): utrzymać zamek, zdobyć skrytkę.$(br2)$(l)Oficer Harkonnenów, w porcie na Giedi Prime$(): trzy zmiany stoją: nakarm je albo złam.$(br2)$(l)Baszar, w porcie na Kaitain$(): pięć sztandarów na czas, potem pojedynek."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Wielebna Matka, w porcie na Wallach IX$(): cztery siostry mówią, jedna kłamie.$(br2)$(l)Mistrz wody, w obozie Fremenów$(): po cichu nabrać wody i donieść, nim wypije ją słońce.$(br2)$(l)Szef przemytników, w porcie na Arrakis$(): skrzynie do zabrania za plecami straży."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Wszystko liczy się dla całej drużyny: każdy robi część, kilku może zapłacić za tytuł, a on uwalnia wszystkich.$(br2)Im więcej przyjaciół, tym więcej wrogów; samemu też się da.$(br2)Przysięga w starszym świecie? Nic nie trzeba robić."
+  }
+ ]
+}
