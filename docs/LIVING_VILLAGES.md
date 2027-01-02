@@ -13,13 +13,13 @@ Three rules that nothing below may break:
 
 1. **What players build is never taken.** Only places made by the world can change hands. A colony founded by a player is never one of them (`LIVING_STORY.md`, section 5).
 2. **Nothing is lost while you are away.** No timer, rent or raid takes a village from a chief who is offline.
-3. **Capitals are not for sale.** They belong to the story. You gain a name there, not the throne.
+3. **Capitals are not for sale: they fall only by war.** Service, coin and marriage never give one. A great battle does (`dune_greatbattle.js`), fought on a field outside the city. The city, its merchants and its quests stay as they are; only who holds it changes. Who holds a capital may become the head of their House.
 
 ## 2. The places
 
 A planet is a fief given by the Emperor. Outside the Fremen, the wiki never describes a village head: every steward, overseer or bailiff here is **[INV]**, shown as someone appointed by the ruler.
 
-| World | Capital (never taken) | Towns that can be taken | Villages and hamlets | Held by |
+| World | Capital (taken only by war) | Towns that can be taken | Villages and hamlets | Held by |
 |---|---|---|---|---|
 | Arrakis, era 1 | Carthag, then Arrakeen | the Harkonnen outpost, the smugglers' hollow | sietches, Fremen villages, Windsack | Harkonnen, Atreides, Harkonnen again; the deep desert is Fremen |
 | Arrakis, eras 2 and 3 | Arrakeen; Sietch Tabr stays its own place | one new town at the edge of the green [INV] | sietches; Jacurutu and Shuloch in era 3 | Paul, then Alia |
@@ -82,7 +82,7 @@ So the cost is not the number of colonies, it is the number of citizens near pla
 |---|---|---|
 | Sietch, hamlet, camp | world structure, a few named NPCs, one line in the village register | many copies exist in an endless desert; one colony each could not be kept |
 | Town that can be taken | real MineColonies colony, no owner, 8 to 12 citizens | few of them; people work, sleep and eat by themselves |
-| Capital | the city we already have, with its crowd scripts | the story needs it still |
+| Capital | the city we already have, with its crowd scripts; the name of its holder is kept apart, no block changes | the story needs it still, whoever holds it |
 
 When a player takes a real colony, they become an **officer**, not the owner. MineColonies looks for "the" colony of a player and returns the first it finds: a second owned colony could hide the player's own base. The team's other members become officers too.
 

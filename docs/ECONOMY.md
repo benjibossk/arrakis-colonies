@@ -101,6 +101,7 @@ A row "passed on by the caller" is a helper that only forwards the name it is gi
 | front | dune_front.js | 2 | 1 |  |
 | giedi | dune_giedi.js | 1 |  |  |
 | gold, eras | dune_eras.js | 1 |  |  |
+| greatbattle | dune_greatbattle.js | 1 | 1 | 2 |
 | handarms | dune_handarms.js |  | 1 |  |
 | heighliner | dune_heighliner.js |  |  | 1 |
 | heighliner, red | dune_heighliner.js |  | 1 |  |
