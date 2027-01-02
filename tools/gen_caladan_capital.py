@@ -174,16 +174,26 @@ SIZES = dict(well=(3, 7, 3), garden=(7, 3, 5), linen=(7, 6, 1), cart=(4, 4, 4), 
 CROWNS = dict(oak=oak_crown, pine=pine_crown)
 
 
+# The wells of the turrets: five by five inside, twelve high, the roof flush with what is round it. Only the hole is ours: the turret is a multiblock of its own.
+PIT_IN_TOWERS, PIT_IN_GROUND, PIT_HIGH = [(3, 52), (210, 52), (36, 2), (3, 150)], (177, 187), 12
+LID = M + 'iron_trapdoor[facing=north,half=top,open=false,powered=false,waterlogged=false]'               # no hand opens it: nobody falls in
+
+
+# The way out of the lord of the castle: behind the books, down the wall of the keep, under the rampart, out of a rock.
+SHAFT, WAY_OUT, LOW = (105, 31), -2, -3                                                                   # the ladder; the row of the rock, outside the wall; the feet in the tunnel
+SHELF, MARK, SILL = M + 'chiseled_bookshelf[facing=south,slot_0_occupied=true,slot_1_occupied=true,slot_2_occupied=true,slot_3_occupied=true,slot_4_occupied=true,slot_5_occupied=true]', M + 'lodestone', M + 'polished_blackstone'
+
+
 class City:
     def __init__(s):
-        s.b, s.te, s.boxes, s.doors, s.huts, s.faults, s.rock = {}, {}, [], [], [], [], set()
+        s.b, s.te, s.boxes, s.doors, s.huts, s.faults, s.rock, s.deep, s.pits = {}, {}, [], [], [], [], set(), set(), {}
         s.surface = {}                                                                                   # (x, z) -> what the ground is for
         for x, z in cells((0, 0, N, N)): s.b[x, 0, z], s.b[x, 1, z] = BASE, GROUND
 
     def claim(s, kind, r): s.boxes.append((kind, tuple(r)))
 
     def put(s, x, y, z, st, te=None):
-        if not (0 <= x < N and 0 <= z < N and y >= 0): s.faults.append(('outside the town', x, y, z, st)); return
+        if not (0 <= x < N and 0 <= z < N and y >= 0 or (x, y, z) in s.deep): s.faults.append(('outside the town', x, y, z, st)); return
         s.b[x, y, z] = st; s.te.pop((x, y, z), None)
         if te: s.te[x, y, z] = te
 
@@ -470,6 +480,56 @@ class City:
             lay(0, y, 0, M + 'chiseled_stone_bricks'); lay(0, y + 1, 0, M + 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]')
             for i, k in ((-4, -4), (4, 4), (-4, 4), (4, -4)): lay(i, y, k, stone(i, y, k)); lay(i, y + 1, k, M + 'lantern[hanging=false,waterlogged=false]')
 
+    def pit(s, nm, cx, cz, roof, side=None):
+        """An empty well, its walls one block thick, under a lid. In a tower the ladder goes up outside, in a groove on the side of the town."""
+        low = roof - PIT_HIGH + 1; s.pits[nm] = (cx, low, cz)
+        def stone(*p): return M + ('cracked_stone_bricks' if (q := noise(*p)) < .09 else 'andesite' if q < .16 else 'tuff_bricks' if q < .26 else 'stone_bricks')
+        if side is None: s.deep |= {(cx + i, y, cz + k) for i in range(-3, 4) for k in range(-3, 4) for y in range(low - 1, 1)}
+        for i, k in itertools.product(range(-3, 4), repeat=2):
+            x, z = cx + i, cz + k; s.put(x, low - 1, z, stone(x, low - 1, z)); wall = max(abs(i), abs(k)) == 3
+            for y in range(low, roof + 1):
+                if not wall: s.put(x, y, z, AIR if y < roof else LID)
+                elif name(s.b.get((x, y, z), AIR)).endswith(('air', 'ladder', 'door', 'slab', 'stairs', 'banner', 'lantern')) or side is None: s.put(x, y, z, M + 'polished_andesite' if y == roof else stone(x, y, z))
+            if side and not wall:
+                for y in range(2, low - 1):
+                    if 'ladder' in s.b.get((x, y, z), ''): s.put(x, y, z, AIR)
+                for y in (roof + 1, roof + 2): s.b.pop((x, y, z), None)
+        if side:
+            i, k = K.DIR[side]; x, z = cx + 4 * i + 2 * abs(k), cz + 4 * k + 2 * abs(i)
+            for y in range(2, roof + 1):
+                s.put(x, y, z, f'{M}ladder[facing={side},waterlogged=false]')
+                if y < low: s.put(x - i, y, z - k, stone(x, y, z))
+                if y < 4 and (x + i, y, z + k) in s.b: s.put(x + i, y, z + k, AIR)                       # a narrow way in through the thick foot
+
+    def secret(s):
+        """The passage is lined with stone wherever it leaves the rock. The two leaves are blocks that server_scripts/dune_secret_door.js takes away for a moment."""
+        x0, z0 = SHAFT; top = 19 + STREET + LIFT; head = top - 3                                         # three steps down, then the ladder
+        hole = {(x0, y, z0) for y in range(LOW, head + 3)} | {(x0, y, z) for z in range(WAY_OUT, z0 + 1) for y in (LOW, LOW + 1)} | {(101, y, z) for z in (z0, z0 + 1) for y in (top, top + 1)}
+        hole |= {(102 + i, y, z0) for i in range(3) for y in range(top - i, top + 2 - max(0, i - 1))} | {(x0, y, WAY_OUT) for y in range(LOW, 4)} | {(x0 + 1, y, WAY_OUT) for y in (2, 3)}
+        leaf = {(x0 + 2, y, WAY_OUT) for y in (2, 3)}; mouth = {(x0 + 3, y, WAY_OUT) for y in (2, 3)}; books = {(101, y, z0 + 2) for y in (top, top + 1)}
+        def stone(*p): return M + ('mossy_cobblestone' if (q := noise(*p)) < .25 else 'andesite' if q < .5 else 'stone')
+        rock = {(x0 + i, y, WAY_OUT + k) for i in range(-3, 4) for k in (-2, -1, 0, 1) for y in range(-2, 8) if y < 7.4 - .9 * abs(i + .6) - 1.1 * max(0, -k) + 1.6 * noise(i, k, 'rock')} | leaf | {(x0 + 2, 4, WAY_OUT)}
+        rock -= mouth | {(x0 + 3, y, WAY_OUT + k) for y in range(4, 8) for k in (-2, -1, 0, 1)}
+        world = lambda p: s.keep if p in s.keep else s.b
+        skin = {(x + i, y + j, z + k) for x, y, z in hole for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))} - hole - leaf - books
+        s.deep |= {p for p in hole | skin | rock | mouth if p[1] < 0 or p[2] < 0}; s.dug = {}
+        def put(p, st):
+            if p in s.keep: s.keep[p] = s.dug[p] = st
+            elif KEEP[0] <= p[0] < KEEP[0] + KEEP[2] and KEEP[1] <= p[2] < KEEP[1] + KEEP[3] and p[1] >= STREET + LIFT: s.faults.append(('the passage comes out of the keep', p))
+            else: s.put(*p, st)
+        for p in sorted(rock): put(p, stone(*p))
+        for p in sorted(skin):
+            if re.search('air$' if p[1] > top else 'stairs|slab|air$|dirt|grass', name(world(p).get(p, AIR))): put(p, stone(*p) if p[2] < 0 else M + 'stone_bricks')
+        for p in hole: put(p, AIR)
+        for y in range(LOW, head): put((x0, y, z0), M + 'ladder[facing=north,waterlogged=false]')
+        for y in range(LOW, 2): put((x0, y, WAY_OUT), M + 'ladder[facing=south,waterlogged=false]')
+        for z in range(z0 - 7, 2, -8): put((x0, LOW + 2, z), M + 'sea_lantern')
+        for p in books: put(p, SHELF)
+        put((101, top - 1, z0 + 2), MARK)
+        for p in sorted(leaf): put(p, M + 'andesite')
+        put((x0 + 2, 1, WAY_OUT), MARK); put((x0 + 1, 1, WAY_OUT), SILL)
+        s.ways = {'books': (101, top, z0 + 2), 'rock': (x0 + 2, 2, WAY_OUT), 'hole': hole}
+
     def parade(s, r):
         x0, z0, w, d = r
         for x, z in cells(r):
@@ -527,6 +587,11 @@ def build(armed=True, guns=False):
     for r in WATCH: b, te, size, door = plan('military/guardtower3'); c.stand('watch', r, (*empty(b, te), size, door))
     for _, *r in TOWERS: c.crown(tuple(r), 23, True)
     for r in WATCH: c.crown(r, 17, False)
+    for nm, r in zip(('A1', 'A2', 'A3', 'A4'), PIT_IN_TOWERS):
+        r = (*r, 9, 9); xs, zs = zip(*((x, z) for x, z in cells(r) if name(c.b.get((x, 14, z), 'minecraft:none')) in (AIR, M + 'ladder')))
+        x, z = next(a for k, a, q in c.doors if q == r); side = next(n for n, (i, k) in K.DIR.items() if (x - i, z - k) in set(cells(r)))
+        c.pit(nm, (min(xs) + max(xs)) // 2, (min(zs) + max(zs)) // 2, 17, side)
+    c.pit('A5', *PIT_IN_GROUND, STREET)
     c.looks = looks(ROWS)
     for r in ROWS:
         k, paint = c.looks[r]; to = FRONTS.get(r); w, d = (r[3], r[2]) if to else r[2:]; b, te, size, door = house(w, d, k)
@@ -535,6 +600,7 @@ def build(armed=True, guns=False):
     for i, r in enumerate(STALLS): c.stall(r, i)
     c.nlamps = c.lamps(); c.live()
     if armed: arm(c, guns)
+    c.secret()
     return c
 
 
@@ -573,7 +639,7 @@ class Walk:
         n = name(st); return n.endswith('ladder') or not OPEN.search(n) and not HIGH.search(n) and not n.endswith(('water', 'lava')) or n.endswith('grass_block')
     def stands(s, p):
         if p not in s.memo:
-            x, y, z = p; s.memo[p] = 0 <= x < N and 0 <= z < N and (x, z) not in s.shut and s.clear(p) and s.clear((x, y + 1, z)) and (s.holds((x, y - 1, z)) or name(s.w.get(p, '')).endswith('ladder'))
+            x, y, z = p; s.memo[p] = 0 <= x < N and -5 <= z < N and (x, z) not in s.shut and s.clear(p) and s.clear((x, y + 1, z)) and (s.holds((x, y - 1, z)) or name(s.w.get(p, '')).endswith('ladder'))
         return s.memo[p]
     def reach(s, starts):
         seen = {p for p in starts if s.stands(p)}; line = collections.deque(seen)
@@ -592,7 +658,7 @@ class Walk:
 
 def floating(c):
     """Groups of blocks that touch nothing that stands on the ground, not even by a corner."""
-    w = {k for d in (c.b, c.keep) for k, v in d.items() if not name(v).endswith(('air', 'structure_void'))}; line = [q for q in w if q[1] == 0]; left = w - set(line); near = [q for q in itertools.product((-1, 0, 1), repeat=3) if any(q)]; out = []
+    w = {k for d in (c.b, c.keep) for k, v in d.items() if not name(v).endswith(('air', 'structure_void'))}; line = [q for q in w if q[1] <= 0]; left = w - set(line); near = [q for q in itertools.product((-1, 0, 1), repeat=3) if any(q)]; out = []
     def spread(line):
         got = list(line)
         while line:
@@ -651,6 +717,20 @@ def check(c, tiles=None):
         x, y, z = h['pos']
         if not any((x + i, y + d, z + k) in seen for seen in reached.values() for i, k in K.DIR.values() for d in (-1, 0, 1)): bad.append(('nobody can reach the hut', h['hut'], h['box'], h['pos']))
     # a gun hangs one block clear of its mount: that gap is the rule of Create Big Cannons, the mount takes the gun up when it is put together
+    for nm, (x, low, z) in c.pits.items():                                                               # the turrets come later: their wells are empty, whole and closed
+        hole = {(x + i, y, z + k) for i in range(-2, 3) for k in range(-2, 3) for y in range(low, low + PIT_HIGH - 1)}
+        n = sum(c.b.get(q) != AIR for q in hole); n += sum(c.b.get((x + i, low + PIT_HIGH - 1, z + k)) != LID for i in range(-2, 3) for k in range(-2, 3))
+        n += sum(name(c.b.get((x + i, y, z + k), AIR)) == AIR for i in range(-3, 4) for k in range(-3, 4) if max(abs(i), abs(k)) == 3 for y in range(low - 1, low + PIT_HIGH))
+        if n: bad.append(('the well of a turret is not free', nm, n))
+        if not any((x + i, low + PIT_HIGH, z + k) in reached['south'] for i in range(-4, 5) for k in range(-4, 5)): bad.append(('nobody gets to the turret', nm))
+    inside, outside = (101, c.ways['books'][1], c.ways['books'][2] + 1), (c.ways["rock"][0] + 2, 2, WAY_OUT); walk = Walk(c, gates)
+    if outside in walk.reach([inside]) or any(q in walk.reach([inside]) for q in c.ways['hole']): bad.append(('the secret door stands open',))
+    for p in c.ways.values():
+        if isinstance(p, tuple): walk.w[p] = walk.w[p[0], p[1] + 1, p[2]] = AIR
+    walk.memo = {}
+    if outside not in walk.reach([inside]) or inside not in walk.reach([outside]): bad.append(('the secret passage is blocked',))
+    bad += [('a hole in the secret passage', p, q) for p in c.ways['hole'] for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)) for q in [(p[0] + i, p[1] + j, p[2] + k)]
+            if q not in c.ways['hole'] and name(walk.w.get(q, AIR)).endswith(('air', 'grass_block', 'dirt')) and q[:1] + q[2:] not in {(a[0], a[2]) for a in c.ways.values() if isinstance(a, tuple)}]
     tubes = {(x + i, y, z + k) for (x, y, z), face in getattr(c, 'guns', ()) for i, _, k in D.gun(face)}
     bad += [('floats', len(g), min(g), name({**c.b, **c.keep}[min(g)])) for g in floating(c) if not set(g) <= tubes]
     lift = [q for q in c.b if q[1] >= STREET + LIFT and KEEP[0] <= q[0] < KEEP[0] + KEEP[2] and KEEP[1] <= q[2] < KEEP[1] + KEEP[3]]
@@ -734,10 +814,13 @@ def check_tiles(c, tiles):
     return bad
 
 
-def lay_keep(out, path, at, nm):
+def lay_keep(out, path, at, nm, dug):
     """The keep as it is, but for one block of its foot that becomes the joint."""
     with gzip.open(os.path.join(HERE, '..', 'server', 'kubejs', 'data', 'dune', 'structure', 'caladan_keep.nbt')) as f: n = nbtrw.load(f.read())
-    pal = n['palette'][1][1]; b = next(b for b in n['blocks'][1][1] if tuple(b['pos'][1][1]) == at); tpl = G.Template(); tpl.jig(at, 'down', nm, 'minecraft:empty', 'minecraft:empty', G.state(pal[b['state'][1]]))
+    pal = n['palette'][1][1]; old = {tuple(b['pos'][1][1]): b for b in n['blocks'][1][1]}
+    for (x, y, z), st in sorted(dug.items()):
+        b = old[x - KEEP[0], y - STREET - LIFT, z - KEEP[1]]; pal.append(G.parse(st)); b['state'] = [3, len(pal) - 1]; b.pop('nbt', None)
+    b = next(b for b in n['blocks'][1][1] if tuple(b['pos'][1][1]) == at); tpl = G.Template(); tpl.jig(at, 'down', nm, 'minecraft:empty', 'minecraft:empty', G.state(pal[b['state'][1]]))
     pal.append(G.parse('minecraft:jigsaw[orientation=down_north]')); b['state'] = [3, len(pal) - 1]; b['nbt'] = [10, tpl.te[at]]
     f = f'{out}/structure/{path}.nbt'; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'wb').write(gzip.compress(nbtrw.dump(n), 9, mtime=0))
 
@@ -747,11 +830,13 @@ def cut(c, tiles, out, huts=None):
     G.DATA = out; links = tree(tiles); name_of = {t: f'caladan_capital/t{i:02d}' for i, t in enumerate(tiles)}; name_of[KEEP] = 'caladan_capital/keep'
     T = {}
     for t in tiles: T[t] = G.Template()
-    owner = {q: t for t in tiles for q in cells(t)}
+    owner = {q: t for t in tiles for q in cells(t)}; owner |= {(x, z): owner[x, 0] for x, y, z in c.deep if z < 0}
+    low = {t: [0, 0] for t in tiles}                                                                     # how far a tile goes under the earth and out of the wall
+    for x, y, z in c.deep: q = low[owner[x, z]]; q[0] = max(q[0], -y); q[1] = max(q[1], -z)
     for (x, y, z), st in c.b.items():
         t = owner.get((x, z))
         if t is None: continue
-        at = (x - t[0], y, z - t[1]); T[t].b[at] = st
+        at = (x - t[0], y + low[t][0], z - t[1] + low[t][1]); T[t].b[at] = st
         if (x, y, z) in c.te: T[t].te[at] = c.te[x, y, z]
     back = {'east': 'west', 'west': 'east', 'north': 'south', 'south': 'north'}
     start = G.Template(); [start.b.__setitem__((x, 0, z), BASE) for x in range(3) for z in range(3)]
@@ -760,17 +845,17 @@ def cut(c, tiles, out, huts=None):
         if way in ('up', 'down'): tpl.b[at] = f'minecraft:jigsaw[orientation={way}_north]'
     joint(start, (1, 0, 1), 'up', 'dune:cap_start', 'dune:cap_0', 'dune:' + name_of[links[0][1]]); start.save('caladan_capital/start', (3, 1, 3))
     for i, (p, t, a, b, way) in enumerate(links):
-        if p: joint(T[p], (a[0] - p[0], STREET + LIFT - 1 if t == KEEP else 0, a[1] - p[1]), way, f'dune:cap_out{i}', f'dune:cap_{i}', 'dune:' + name_of[t])
-        if t != KEEP: joint(T[t], (b[0] - t[0], 0, b[1] - t[1]), back.get(way, 'down'), f'dune:cap_{i}', 'minecraft:empty', 'minecraft:empty')
-        else: lay_keep(out, name_of[t], (b[0] - t[0], 0, b[1] - t[1]), f'dune:cap_{i}')
+        if p: joint(T[p], (a[0] - p[0], low[p][0] + (STREET + LIFT - 1 if t == KEEP else 0), a[1] - p[1] + low[p][1]), way, f'dune:cap_out{i}', f'dune:cap_{i}', 'dune:' + name_of[t])
+        if t != KEEP: joint(T[t], (b[0] - t[0], low[t][0], b[1] - t[1] + low[t][1]), back.get(way, 'down'), f'dune:cap_{i}', 'minecraft:empty', 'minecraft:empty')
+        else: lay_keep(out, name_of[t], (b[0] - t[0], 0, b[1] - t[1]), f'dune:cap_{i}', c.dug)
     sizes = {}
     for t, tpl in T.items():
-        h = max(k[1] for k in tpl.b) + 1; tpl.save(name_of[t], (t[2], h, t[3])); sizes[name_of[t]] = (t[2], h, t[3], os.path.getsize(f'{out}/structure/{name_of[t]}.nbt'))
+        h = max(k[1] for k in tpl.b) + 1; d = t[3] + low[t][1]; tpl.save(name_of[t], (t[2], h, d)); sizes[name_of[t]] = (t[2], h, d, os.path.getsize(f'{out}/structure/{name_of[t]}.nbt'))
     def js(path, o):
         f = f'{out}/worldgen/{path}.json'; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8', newline='\n').write(json.dumps(o, indent=2) + '\n')
     for n in ['caladan_capital/start'] + [name_of[t] for t in tiles] + [name_of[KEEP]]:
         js('template_pool/' + n, {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': 'dune:' + n, 'projection': 'rigid', 'processors': 'minecraft:empty'}}]})
-    json.dump({'size': N, 'layers': {'earth': 0, 'street': 1, 'feet': 2}, 'keep': {'at': [KEEP[0], STREET + LIFT, KEEP[1]]}, 'tiles': {name_of[t]: list(t) for t in tiles}, 'huts': c.huts},
+    json.dump({'size': N, 'layers': {'earth': 0, 'street': 1, 'feet': 2}, 'keep': {'at': [KEEP[0], STREET + LIFT, KEEP[1]]}, 'tiles': {name_of[t]: list(t) for t in tiles}, 'low': {name_of[t]: q for t, q in low.items() if any(q)}, 'wells': {k: list(p) for k, p in c.pits.items()}, 'huts': c.huts},
               open(huts, 'w', encoding='utf-8', newline='\n'), indent=1) if huts else None
     return sizes
 
@@ -793,7 +878,7 @@ def views(c, out, only=()):
                 and not all(q in thick for q in ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y, z + 1), (x, y, z - 1)))}
     os.makedirs(out, exist_ok=True)
     shots = {'top': (None, ('orbit', 0, 89.9), (2000, 2000)), 'south': (None, ('orbit', 0, 35), (2400, 1400)), 'south_east': (None, ('orbit', 320, 35), (2400, 1400)), 'north_west': (None, ('orbit', 140, 35), (2400, 1400)),
-             'keep': ((40, 2, 84, 84), ('orbit', 325, 30), (1900, 1300)), 'market': ((34, 102, 100, 40), ('orbit', 330, 38), (1900, 1200)), 'pads': ((156, 0, 68, 116), ('orbit', 20, 38), (1900, 1300)), 'gate': ((0, 190, 224, 34), ('orbit', 20, 28), (2400, 1100)), 'foot': ((3, 164, 60, 60), ('orbit', 215, 40), (1900, 1200)), 'rows': ((90, 138, 80, 70), ('orbit', 205, 35), (1900, 1200)), 'street': ((40, 0, 100, 224), ('eye', 88.5, 4, 205, 0, 0, 80), (1600, 1000)), 'castle': ((40, 0, 100, 224), ('eye', 88.5, 4, 136, 0, -12, 75), (1600, 1000))}
+             'keep': ((40, 2, 84, 84), ('orbit', 325, 30), (1900, 1300)), 'market': ((34, 102, 100, 40), ('orbit', 330, 38), (1900, 1200)), 'pads': ((156, 0, 68, 116), ('orbit', 20, 38), (1900, 1300)), 'gate': ((0, 190, 224, 34), ('orbit', 20, 28), (2400, 1100)), 'foot': ((3, 164, 60, 60), ('orbit', 215, 40), (1900, 1200)), 'rows': ((90, 138, 80, 70), ('orbit', 205, 35), (1900, 1200)), 'rock': ((92, -8, 30, 12), ('orbit', 150, 25), (1500, 1000)), 'tower': ((204, 46, 20, 20), ('orbit', 60, 30), (1100, 1400)), 'street': ((40, 0, 100, 224), ('eye', 88.5, 4, 205, 0, 0, 80), (1600, 1000)), 'castle': ((40, 0, 100, 224), ('eye', 88.5, 4, 136, 0, -12, 75), (1600, 1000))}
     for k, (r, spec, size) in shots.items():
         if only and k not in only: continue
         R.draw(shown(r), spec, size=size).save(f'{out}/{k}.png'); print('drawn', k, flush=True)
