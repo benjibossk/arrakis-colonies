@@ -27,6 +27,8 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.neoforged.bus.api.IEventBus;
@@ -61,6 +63,12 @@ public final class DuneCreatures {
     /** A template with layers under the ground (see SunkPoolElement). */
     public static final DeferredHolder<StructurePoolElementType<?>, StructurePoolElementType<SunkPoolElement>> SUNK_POOL_ELEMENT =
             POOL_ELEMENTS.register("sunk_pool_element", () -> () -> SunkPoolElement.CODEC);
+    private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, MODID);
+    private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, MODID);
+    /** dune_creatures:town, a whole town on ground made level (see TownStructure). */
+    static final DeferredHolder<StructureType<?>, StructureType<TownStructure>> TOWN = STRUCTURES.register("town", () -> () -> TownStructure.CODEC);
+    static final DeferredHolder<StructurePieceType, StructurePieceType> TOWN_GROUND =
+            PIECES.register("town_ground", () -> (StructurePieceType.ContextlessType) TownGround::new);
 
     private static final Map<Troop, DeferredHolder<EntityType<?>, EntityType<Soldier>>> TROOPS = new EnumMap<>(Troop.class);
     private static final Map<Species, DeferredHolder<EntityType<?>, EntityType<Animal>>> ANIMALS = new EnumMap<>(Species.class);
@@ -115,6 +123,8 @@ public final class DuneCreatures {
         TABS.register(modBus);
         PLACEMENTS.register(modBus);
         POOL_ELEMENTS.register(modBus);
+        STRUCTURES.register(modBus);
+        PIECES.register(modBus);
         FEATURES.register("scenery", SceneryFeature::new);
         FEATURES.register(modBus);
         CONDITIONS.register("slope", () -> SlopeCondition.CODEC);

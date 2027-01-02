@@ -30,7 +30,7 @@ def main(name='caladan_keep', *seeds):
     r = random.Random(20270101)
     seeds = seeds or [str(r.getrandbits(64) - 2 ** 63) for _ in range(24)]
     p = json.loads((DATA / f'structure_set/{name}.json').read_text(encoding='utf8'))['placement']
-    around, ground = p['around'], p['ground']
+    around = p['around']
     jars = [l.strip() for l in Path(os.environ['DUNE_CP']).read_text().splitlines() if l.strip()]
     jars.sort(key=lambda j: 'guava-32' not in j)       # two guavas on that path: the game wants the recent one
     jars += map(str, (MOD / 'build/moddev/artifacts').glob('*-merged.jar'))
@@ -40,17 +40,16 @@ def main(name='caladan_keep', *seeds):
         datapack(Path(tmp, 'pack'), PLANET[name])
         args = Path(tmp, 'cp.args'); args.write_text('-cp\n"%s"\n' % os.pathsep.join(jars + [tmp]).replace('\\', '/'))
         subprocess.run([jdk / 'javac', '-proc:none', '-nowarn', '-sourcepath', tmp, f'@{args}', '-d', tmp, ROOT / 'tools/java/TownSites.java'], check=True)
-        f = ground['footprint']
         run = subprocess.run([jdk / 'java', '-Xmx2G', f'@{args}', 'fr.dune.creatures.TownSites', str(Path(tmp, 'pack')), PLANET[name],
-                              *map(str, (around['from'], around['to'], *around['area'], f['width'], f['depth'], ground['max_rise'], ground['min_y'])), *seeds],
+                              *map(str, (around['from'], around['to'], *around['area'], *around['middle'])), *seeds],
                              cwd=tmp, capture_output=True, text=True)
     rows = [l[2:].split() for l in run.stdout.splitlines() if l.startswith('= ')]
     if len(rows) != len(seeds): raise SystemExit(run.stdout[-3000:] + run.stderr[-3000:])
-    print(f'{"seed":>21} {"corner":>12} {"turn":>20} firm  away street rise 5-95%  dig water%  ms')
+    print(f'{"seed":>21} {"corner":>12} {"turn":>20} {"firm":>5} away street rise 5-95%  dig water%  ms')
     for s, x, z, turn, firm, away, street, rise, most, dig, wet, ms in rows:
         print(f'{s:>21} {x:>6}{z:>6} {turn:>20} {firm:5}{away:>5}{street:>6}{rise:>6}{most:>6}{dig:>6}{wet:>6}{ms:>6}')
     col = lambda i: sorted(float(r[i].replace(',', '.')) for r in rows)
-    print(f'{sum(r[4] == "true" for r in rows)}/{len(rows)} with level ground under the place; away {col(5)[0]:.0f} to {col(5)[-1]:.0f}; rise {col(7)[0]:.0f} to {col(7)[-1]:.0f}; '
+    print(f'{sum(r[4] == "true" for r in rows)}/{len(rows)} with a quiet site; away {col(5)[0]:.0f} to {col(5)[-1]:.0f}; rise {col(7)[0]:.0f} to {col(7)[-1]:.0f}; '
           f'dig {col(9)[0]} to {col(9)[-1]}; water up to {col(10)[-1]} %')
 
 
