@@ -29,4 +29,5 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 | dune-world (online slug: arrakis-colonies-world-data) | Ad Astra planet entries and team names used by the Arrakis Colonies modpack. No terrain included. | Ad Astra | - | - |
 | dune-worms | Giant sandworms that hunt by vibration, with thumpers to call them. A modified fork of Desert Behemoths: Sandworms! | GeckoLib | Sable | Desert Behemoths: Sandworms! |
 | dune-ships | Walk inside flying ornithopters, a carryall, a spice harvester and House frigates. Requires Sable. | Sable | Dune - Vehicles, MineColonies, KubeJS | - |
+| dune-defenses | A multiblock anti-air turret, built from Create blocks, that rises out of a roof. Requires Create, Create Deco and Sable. | Create, Create Deco, Sable | - | - |
 | dune-ui | House choice screen, message cards and journal for the Arrakis Colonies modpack. Does nothing on its own. | - | - | - |
