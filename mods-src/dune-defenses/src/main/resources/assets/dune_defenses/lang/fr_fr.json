@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "toit encombré",
  "status.dune_defenses.empty": "sans missile",
  "status.dune_defenses.firing": "cible en vue",
- "status.dune_defenses.ready": "en veille"
+ "status.dune_defenses.ready": "en veille",
+ "tooltip.dune_defenses.raised": "Tenue sortie par la redstone, elle vous protège.",
+ "tooltip.dune_defenses.stowed": "Rangée, elle peut arriver trop tard."
 }

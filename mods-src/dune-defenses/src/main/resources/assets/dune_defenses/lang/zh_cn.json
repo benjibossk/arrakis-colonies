@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "顶部受阻",
  "status.dune_defenses.empty": "没有导弹",
  "status.dune_defenses.firing": "发现目标",
- "status.dune_defenses.ready": "警戒中"
+ "status.dune_defenses.ready": "警戒中",
+ "tooltip.dune_defenses.raised": "用红石信号保持升起时，它能保护你。",
+ "tooltip.dune_defenses.stowed": "收起时，它可能来不及升起。"
 }

@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "tetto ostruito",
  "status.dune_defenses.empty": "senza missili",
  "status.dune_defenses.firing": "bersaglio in vista",
- "status.dune_defenses.ready": "di guardia"
+ "status.dune_defenses.ready": "di guardia",
+ "tooltip.dune_defenses.raised": "Tenuta fuori dalla redstone, ti protegge.",
+ "tooltip.dune_defenses.stowed": "Riposta, può uscire troppo tardi."
 }

@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "roof blocked",
  "status.dune_defenses.empty": "no missile",
  "status.dune_defenses.firing": "target in sight",
- "status.dune_defenses.ready": "on watch"
+ "status.dune_defenses.ready": "on watch",
+ "tooltip.dune_defenses.raised": "Held raised by redstone, it protects you.",
+ "tooltip.dune_defenses.stowed": "Stowed, it may come out too late."
 }

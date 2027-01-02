@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "지붕이 막힘",
  "status.dune_defenses.empty": "미사일 없음",
  "status.dune_defenses.firing": "목표 포착",
- "status.dune_defenses.ready": "경계 중"
+ "status.dune_defenses.ready": "경계 중",
+ "tooltip.dune_defenses.raised": "레드스톤 신호로 올려 두면 당신을 지켜 줍니다.",
+ "tooltip.dune_defenses.stowed": "내려 두면 너무 늦게 나올 수 있습니다."
 }

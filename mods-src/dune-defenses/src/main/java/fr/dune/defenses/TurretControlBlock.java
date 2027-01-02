@@ -3,11 +3,17 @@ package fr.dune.defenses;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 import dev.ryanhcode.sable.api.block.BlockSubLevelAssemblyListener;
+import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -32,6 +38,13 @@ public final class TurretControlBlock extends KineticBlock implements IBE<Turret
     public TurretControlBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(ASSEMBLED, false).setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        for (String line : List.of("tooltip.dune_defenses.raised", "tooltip.dune_defenses.stowed")) {
+            lines.add(Component.translatable(line).withStyle(ChatFormatting.GRAY));
+        }
     }
 
     @Override

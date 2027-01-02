@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "teto obstruído",
  "status.dune_defenses.empty": "sem mísseis",
  "status.dune_defenses.firing": "alvo à vista",
- "status.dune_defenses.ready": "de vigia"
+ "status.dune_defenses.ready": "de vigia",
+ "tooltip.dune_defenses.raised": "Mantida erguida por redstone, ela protege você.",
+ "tooltip.dune_defenses.stowed": "Recolhida, pode sair tarde demais."
 }

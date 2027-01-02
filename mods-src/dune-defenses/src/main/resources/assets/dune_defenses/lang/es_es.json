@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "techo obstruido",
  "status.dune_defenses.empty": "sin misiles",
  "status.dune_defenses.firing": "objetivo a la vista",
- "status.dune_defenses.ready": "en guardia"
+ "status.dune_defenses.ready": "en guardia",
+ "tooltip.dune_defenses.raised": "Mantenida fuera con redstone, te protege.",
+ "tooltip.dune_defenses.stowed": "Guardada, puede salir demasiado tarde."
 }

@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "крыша перекрыта",
  "status.dune_defenses.empty": "нет ракет",
  "status.dune_defenses.firing": "цель обнаружена",
- "status.dune_defenses.ready": "дежурит"
+ "status.dune_defenses.ready": "дежурит",
+ "tooltip.dune_defenses.raised": "Поднятая сигналом редстоуна, она защищает вас.",
+ "tooltip.dune_defenses.stowed": "Убранная, она может подняться слишком поздно."
 }

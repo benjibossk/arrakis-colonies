@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "Dach versperrt",
  "status.dune_defenses.empty": "keine Rakete",
  "status.dune_defenses.firing": "Ziel in Sicht",
- "status.dune_defenses.ready": "wachsam"
+ "status.dune_defenses.ready": "wachsam",
+ "tooltip.dune_defenses.raised": "Von Redstone oben gehalten, schützt er Sie.",
+ "tooltip.dune_defenses.stowed": "Eingefahren kommt er vielleicht zu spät."
 }

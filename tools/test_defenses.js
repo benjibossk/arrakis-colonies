@@ -42,8 +42,9 @@ for (const l of langs) {
   }
   const guide = json(path.join(root, 'server/kubejs/assets/dune/patchouli_books/guide', l, 'entries/tourelle.json'))
   assert.strictEqual(guide.flag, 'mod:dune_defenses', l + ' the page hides without the mod')
-  assert.strictEqual(guide.pages.length, 2, l)
+  assert.strictEqual(guide.pages.length, 3, l)
   assert.ok(guide.pages[0].text.includes('16'), l + ' guide speed')
+  assert.ok(/redstone|редстоун|レッドストーン|레드스톤|红石/i.test(guide.pages[2].text) && guide.pages[2].text.length > 80, l + ' guide: keep it raised')
   for (const p of guide.pages) assert.ok(p.text.length <= 400 && !/(^|\s)\/[a-z]/.test(p.text), l + ' guide page')
 }
 assert.ok(java('DefenseConfig.java').includes('16'), 'the speed of the guide is the one of the config')
@@ -79,4 +80,10 @@ else {
     assert.ok(String(execFileSync(bin + 'java', ['-cp', out, 'TurretRulesTest'])).includes('turret rules ok'))
   } finally { fs.rmSync(out, { recursive: true, force: true }) }
 }
+// the config ships with the default of the mod, the same on the server and in the pack
+const shipped = ['server', 'pack'].map(d => read(path.join(root, d, 'config/dune_defenses-common.toml')))
+assert.strictEqual(shipped[0], shipped[1], 'same config in the pack')
+const options = [...java('DefenseConfig.java').matchAll(/defineInRange\("(\w+)", ([\d.]+)/g)]
+assert.strictEqual(options.length, 7)
+for (const [, name, value] of options) assert.ok(shipped[0].includes(`\n${name} = ${value}\n`), 'config ' + name)
 console.log('defenses ok')

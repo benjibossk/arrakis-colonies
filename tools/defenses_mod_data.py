@@ -91,10 +91,14 @@ TEXT = {
         'target in sight', 'cible en vue', 'Ziel in Sicht', 'objetivo a la vista', 'bersaglio in vista', 'alvo à vista', 'cel w zasięgu', 'цель обнаружена', '目標を捕捉', '목표 포착', '发现目标'],
     'status.dune_defenses.ready': [
         'on watch', 'en veille', 'wachsam', 'en guardia', 'di guardia', 'de vigia', 'czuwa', 'дежурит', '警戒中', '경계 중', '警戒中'],
+    'tooltip.dune_defenses.raised': [
+        'Held raised by redstone, it protects you.', 'Tenue sortie par la redstone, elle vous protège.', 'Von Redstone oben gehalten, schützt er Sie.', 'Mantenida fuera con redstone, te protege.', 'Tenuta fuori dalla redstone, ti protegge.', 'Mantida erguida por redstone, ela protege você.', 'Wysunięta na stałe sygnałem redstone, chroni cię.', 'Поднятая сигналом редстоуна, она защищает вас.', 'レッドストーン信号で出したままなら、守ってくれる。', '레드스톤 신호로 올려 두면 당신을 지켜 줍니다.', '用红石信号保持升起时，它能保护你。'],
+    'tooltip.dune_defenses.stowed': [
+        'Stowed, it may come out too late.', 'Rangée, elle peut arriver trop tard.', 'Eingefahren kommt er vielleicht zu spät.', 'Guardada, puede salir demasiado tarde.', 'Riposta, può uscire troppo tardi.', 'Recolhida, pode sair tarde demais.', 'Schowana, może wysunąć się za późno.', 'Убранная, она может подняться слишком поздно.', '格納中は、間に合わないことがある。', '내려 두면 너무 늦게 나올 수 있습니다.', '收起时，它可能来不及升起。'],
 }
 TEXT['entity.dune_defenses.turret_missile'] = TEXT['item.dune_defenses.turret_missile']
 
-# name, then the two pages
+# name, then the first two pages
 GUIDE = {
     'en_us': ('Roof Turret',
               'An anti-air turret that rises out of a roof. Set the turret control two blocks above the floor, then click it: the plan appears layer by layer, and a message names the next block. Rotation, 16 RPM or more, comes in by the low shaft, on the side you placed it from.$(br2)Sneak and click to change the plan: Atreides or Harkonnen.',
@@ -131,6 +135,21 @@ GUIDE = {
               '图纸完成后，点击即可组装。把导弹放进底座的两个木桶。炮塔会自动射击飞行的敌人，绝不射击玩家或其飞船。$(br2)红石信号会让它保持升起。潜行点击可收回炮塔，并取回所有方块。'),
 }
 
+# third page: when it protects, and when it may come too late
+RAISED = {
+    'en_us': 'Keep it raised when danger is near. A turret held raised by redstone is ready to fire. A stowed one must first come out, then aim: against a fast hunter-seeker, it may fire too late.$(br2)A lever or any steady redstone signal on the control is enough.',
+    'fr_fr': "Gardez-la sortie quand le danger approche. Une tourelle tenue sortie par la redstone est prête à tirer. Rangée, elle doit d'abord sortir, puis viser : contre un chercheur-tueur, rapide, elle peut tirer trop tard.$(br2)Un levier ou tout signal de redstone continu sur la commande suffit.",
+    'de_de': 'Halten Sie ihn oben, wenn Gefahr naht. Ein von Redstone oben gehaltener Turm ist schussbereit. Eingefahren muss er erst ausfahren und dann zielen: Gegen einen schnellen Jäger-Sucher schießt er vielleicht zu spät.$(br2)Ein Hebel oder ein anderes dauerhaftes Redstone-Signal an der Steuerung genügt.',
+    'es_es': 'Mantenla fuera cuando se acerque el peligro. Una torreta que la redstone mantiene fuera está lista para disparar. Guardada, primero debe salir y luego apuntar: contra un cazador-buscador, rápido, puede disparar demasiado tarde.$(br2)Basta una palanca o cualquier señal de redstone continua en el control.',
+    'it_it': 'Tienila fuori quando il pericolo è vicino. Una torretta tenuta fuori dalla redstone è pronta a sparare. Riposta, deve prima uscire e poi mirare: contro un veloce cercatore-assassino può sparare troppo tardi.$(br2)Basta una leva o un segnale di redstone continuo sul comando.',
+    'pt_br': 'Mantenha-a erguida quando o perigo estiver perto. Uma torre mantida erguida por redstone está pronta para atirar. Recolhida, ela precisa primeiro sair e depois mirar: contra um caçador-buscador, rápido, pode atirar tarde demais.$(br2)Basta uma alavanca ou qualquer sinal de redstone contínuo no controle.',
+    'pl_pl': 'Trzymaj ją wysuniętą, gdy zbliża się zagrożenie. Wieżyczka wysunięta na stałe sygnałem redstone jest gotowa do strzału. Schowana musi najpierw się wysunąć, a potem wycelować: wobec szybkiego łowcy-szukacza może strzelić za późno.$(br2)Wystarczy dźwignia lub inny stały sygnał redstone przy sterowniku.',
+    'ru_ru': 'Держите её поднятой, когда опасность близко. Турель, поднятая сигналом редстоуна, готова стрелять. Убранная должна сначала подняться, затем прицелиться: против быстрого охотника-искателя она может выстрелить слишком поздно.$(br2)Достаточно рычага или любого постоянного сигнала редстоуна на блоке управления.',
+    'ja_jp': '危険が近いときは出したままにしましょう。レッドストーン信号で出したままのタレットは、すぐに撃てます。格納中は、まず出て、それから狙うため、素早いハンター・シーカーには間に合わないことがあります。$(br2)制御ブロックにレバーなどで信号を送り続けるだけで十分です。',
+    'ko_kr': '위험이 가까우면 올려 두세요. 레드스톤 신호로 올려 둔 포탑은 바로 쏠 수 있습니다. 내려 둔 포탑은 먼저 올라온 뒤 조준해야 하므로, 빠른 헌터 시커에게는 너무 늦게 쏠 수 있습니다.$(br2)제어 블록에 레버나 지속적인 레드스톤 신호만 있으면 됩니다.',
+    'zh_cn': '危险临近时，请让它保持升起。用红石信号保持升起的炮塔随时可以开火。收起的炮塔要先升起再瞄准：面对快速的猎杀镖，可能来不及开火。$(br2)在控制方块上接一个拉杆或任何持续的红石信号即可。',
+}
+
 ICON = (  # the missile, upright: thick body and fins, lying down it reads as a sword
     '.......DD.......', '......DRRD......', '.....DRRRRD.....', '.....DRRRRD.....', '.....DSSSSD.....', '.....DLMMOD.....', '.....DLMMOD.....', '.....DLMMOD.....',
     '.....DSSSSD.....', '...DDDLMMODDD...', '..DSSDLMMODSSD..', '..DSTDLMMODSTD..', '..DSTDSSSSDSTD..', '..DTDDDAADDDTD..', '..DD..DYYD..DD..', '......DDDD......')
@@ -152,7 +171,7 @@ def main():
         name, *pages = GUIDE[lang]
         save(os.path.join(BOOK, lang, 'entries', 'tourelle.json'), {
             'name': name, 'icon': 'dune_defenses:turret_control', 'category': 'dune:survie', 'sortnum': 6,
-            'flag': 'mod:dune_defenses', 'pages': [{'type': 'patchouli:text', 'text': text} for text in pages]})
+            'flag': 'mod:dune_defenses', 'pages': [{'type': 'patchouli:text', 'text': text} for text in (*pages, RAISED[lang])]})
 
     assert all(len(row) == 16 for row in ICON) and len(ICON) == 16
     icon = Image.new('RGBA', (16, 16), (0, 0, 0, 0))

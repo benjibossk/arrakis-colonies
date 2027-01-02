@@ -12,6 +12,10 @@
   {
    "type": "patchouli:text",
    "text": "Plan complet : cliquez pour assembler. Mettez des missiles dans les deux tonneaux de la base. La tourelle tire seule sur les ennemis volants, jamais sur un joueur ni son vaisseau.$(br2)Un signal de redstone la garde sortie. Accroupi, un clic la range et vous rend tous les blocs."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Gardez-la sortie quand le danger approche. Une tourelle tenue sortie par la redstone est prête à tirer. Rangée, elle doit d'abord sortir, puis viser : contre un chercheur-tueur, rapide, elle peut tirer trop tard.$(br2)Un levier ou tout signal de redstone continu sur la commande suffit."
   }
  ]
 }

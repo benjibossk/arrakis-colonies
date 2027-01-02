@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "屋根がふさがっています",
  "status.dune_defenses.empty": "ミサイルなし",
  "status.dune_defenses.firing": "目標を捕捉",
- "status.dune_defenses.ready": "警戒中"
+ "status.dune_defenses.ready": "警戒中",
+ "tooltip.dune_defenses.raised": "レッドストーン信号で出したままなら、守ってくれる。",
+ "tooltip.dune_defenses.stowed": "格納中は、間に合わないことがある。"
 }

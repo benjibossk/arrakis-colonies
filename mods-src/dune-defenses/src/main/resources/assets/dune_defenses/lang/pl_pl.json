@@ -21,5 +21,7 @@
  "status.dune_defenses.blocked": "dach zablokowany",
  "status.dune_defenses.empty": "brak pocisków",
  "status.dune_defenses.firing": "cel w zasięgu",
- "status.dune_defenses.ready": "czuwa"
+ "status.dune_defenses.ready": "czuwa",
+ "tooltip.dune_defenses.raised": "Wysunięta na stałe sygnałem redstone, chroni cię.",
+ "tooltip.dune_defenses.stowed": "Schowana, może wysunąć się za późno."
 }
