@@ -11,7 +11,7 @@ function boot(edit) {
   const src = f => (edit && edit.file == f ? edit.to(read(f)) : read(f))
   // `const` names stay inside the engine: they are handed out one by one
   const src2 = f => src(f) + '\n' + (read(f).match(/^const (tbt\w+|lad\w+) =/gm) || []).map(l => 'this.' + l.split(' ')[1] + ' = ' + l.split(' ')[1]).join('\n')
-  const w = { said: [], all: [], rep: {}, day: 10, colonies: [], players: [], spice: {}, squads: 0, buttons: [], raids: 'SUCCESS', loaded: true, war: { lands: {}, news: [], front: null }, lad: {}, friends: 0, near: true, commands: {} }
+  const w = { hurt: [], said: [], all: [], rep: {}, day: 10, colonies: [], players: [], spice: {}, squads: 0, buttons: [], raids: 'SUCCESS', loaded: true, war: { lands: {}, news: [], front: null }, lad: {}, friends: 0, near: true, commands: {} }
   const store = () => {
     const d = {}
     return { d, getString: k => String(d[k] === undefined ? '' : d[k]), putString: (k, v) => { d[k] = String(v) }, getBoolean: k => d[k] === true, putBoolean: (k, v) => { d[k] = v },
@@ -29,13 +29,14 @@ function boot(edit) {
   const node = name => ({ name, kids: [], then(k) { this.kids.push(k); return this }, requires(f) { this.op = f; return this }, executes(f) { this.run = f; return this } })
   const ctx = vm.createContext({
     console: { error: m => { throw new Error(m) }, log() {}, info() {}, warn: m => { throw new Error(m) } }, Text: { of: x => x }, Item: { of: (id, n) => ({ id, n }) },
+    EntityEvents: { beforeHurt: (type, f) => w.hurt.push(f ? [type, f] : ['', type]) },
     ServerEvents: { commandRegistry: f => f({ commands: { literal: node, argument: node }, arguments: { PLAYER: { create: () => 0 } }, register: n => { w.commands[n.name] = n } }) },
     longLoad: (d, k) => d.getString(k), longSave: (d, k, v) => d.putString(k, v), TributeTag: function () { return store() },
     joueurs: () => w.players, difficulty: () => ({ days: 5 }), TR, playNote() {}, musicMoment() {},
     tributeTeam: p => p.team, tributeRead: (_, n, ids) => Math.max(...ids.map(i => (n + i in s.persistentData.d ? s.persistentData.d[n + i] : -1))), tributeWrite: (_, n, ids, v) => ids.forEach(i => { s.persistentData.d[n + i] = v }),
     tributePrice: (_, ids) => 64 + Math.max(0, ctx.tributeRead(s, 'dune_tribute_debt', ids)), TRIBUTE_BOOK: 64, TRIBUTE_ON_TIME: 2,
     councilAll: () => w.colonies, councilKey: c => 'c' + c.id, councilByKey: k => w.colonies.filter(c => 'c' + c.id == k)[0] || null, ladHall: c => c.hall,
-    raidMaison: c => c.house, raidGuards: c => c.guards, raidKey: c => 'dune_raid_by_' + c.id, RaidReglages: function (now, kind) { this.kind = kind }, RAID_SARDAUKAR: 'norsemen', RAID_BARBARES: 'barbarian',
+    raidMaison: c => c.house, raidGuards: c => c.guards, raidKey: c => 'dune_raid_by_' + c.id, RaidReglages: function (now, kind) { this.kind = kind }, RAID_SARDAUKAR_TYPES: ['minecolonies:shieldmaiden'], RAID_BARBARES_TYPES: ['minecolonies:barbarian'], RAID_SARDAUKAR: 'norsemen', RAID_BARBARES: 'barbarian',
     RaidMuet: { rappeler: ev => { ev.mute = true } }, RaidStatut: { DONE: 'DONE' }, sendSardaukar: () => { w.squads++ }, fairPick: l => l[0], FRONT_DIM: 'dune:arrakis', frontLevel: () => ({ isLoaded: () => w.loaded }),
     cwTown: c => ({ c, stores: [{ getContainers: () => [1] }] }), cwRacks: () => w.racks, cwFeel: () => { w.felt = (w.felt || 0) + 1 },
     cwTake: (racks, id, n) => { let left = n; racks.forEach(r => r.items.forEach(x => { if (x.id == id && left > 0) { const k = Math.min(left, x.n); x.n -= k; left -= k } })); return n - left },
@@ -243,6 +244,29 @@ const tests = {
     }
     assert.deepEqual(['clear', 'late1', 'soon', 'raid', 'rebel'].filter(k => !seen[k]), [])
   },
+  // no citizen dies by the hand of the tribute, and the one who should have died does not fight on
+  lives(e) {
+    const w = start(e), s = w.s, other = w.colony(2, 'z', 'atreides', 25, 2)
+    s.tickCount = 100
+    const man = (type, c, tags) => ({ type, server: s, uuid: type, health: 20, tags: { contains: t => (tags || []).indexOf(t) >= 0 }, getColony: () => c, potionEffects: { add() {} } })
+    const citizen = man('minecolonies:citizen', w.c)
+    const blow = (foe, damage, v) => {
+      let stopped = false
+      v = v || citizen
+      w.hurt.forEach(([type, f]) => { if (!type || type == v.type) f({ entity: v, damage, source: { actual: foe }, cancel: () => { stopped = true } }) })
+      return stopped
+    }
+    const sent = man('minecolonies:campnorsemenchief', null, ['dune_decree']), ours = man('minecolonies:shieldmaiden', w.c), paid = man('minecolonies:barbarian', w.c)
+    assert.deepEqual([blow(ours, 30), blow(sent, 5), blow(citizen, 5, sent)], [false, false, false])      // no raid of the lot; a wound; a guard who stands
+    w.until(w.p, a => a.raid && !a.raid.soon)
+    assert.deepEqual([blow(ours, 20), blow(paid, 30), blow(sent, 30)], [true, true, true])
+    assert.deepEqual([blow(man('minecolonies:shieldmaiden', other), 30), blow(man('minecraft:zombie', w.c), 30), blow(null, 30)], [false, false, false])
+    assert.deepEqual([blow(citizen, 5, ours), blow(citizen, 5, man('minecraft:zombie'))], [true, false])
+    s.tickCount += 1200
+    assert.equal(blow(citizen, 5, ours), false)
+    s.persistentData.putBoolean('dune_tbt_on', false)
+    assert.equal(blow(sent, 30), false)
+  },
   // closed, the lot changes nothing
   closed(e) {
     const w = start(e); w.s.persistentData.putBoolean('dune_tbt_on', false)
@@ -273,6 +297,10 @@ const DEFECTS = {
   'the title is kept': [GAME, '    delete H.head\n', ''],
   'the mark of the town stays': [GAME, '  tbtMark(s, R.town, false)\n', ''],
   'no mark: the raid is called off': [GAME, '  tbtMark(s, T.key, true)\n', ''],
+  'a citizen dies in the raid': [GAME, 'e.damage < v.health || ', 'true || '],
+  'every death is stopped': [GAME, ' || !tbtMan(s, foe)) return', ') return'],
+  'a guard who should be dead fights on': [GAME, '  tbtDown[String(v.uuid)] = s.tickCount + TBT_DOWN\n', ''],
+  'down for ever': [GAME, 'who.server.tickCount >= until', 'false'],
   'acts while closed': [GAME, 's.persistentData.getBoolean(TBT_ON) == true', 'true'],
   'the battle outlives the title': [GAME, ' gbMinute(s)', ' void 0'],
   'the heir is not freed': [LADDER, '  delete H.lapse\n', ''],

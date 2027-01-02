@@ -499,7 +499,7 @@ Numbers: `TBT`, `dune_tribute_engine.js`. Game side: `dune_tribute.js`. Tests: `
 - Who owes: the FTB team. The town that counts is the largest colony one of its members owns. No town: the price of the House.
 - The clock is the one of `dune_imperium.js`, in time played: a world already begun keeps its deadline. Nobody is judged while nobody of the team can answer.
 - The raid is a raid of MineColonies (Sardaukar, or the men of a House the Emperor pays). Beaten when all its men are dead. Lost after 20000 ticks. Gone, and counted for nobody, if three nights pass with the team away.
-- Lost: a quarter of each good of the warehouses, once they are loaded. A raid paid by the Emperor takes a land of the map of the war instead, never the last one of a House nor the land of the open front. Never the town nor a building.
+- Lost: a quarter of each good of the warehouses, once they are loaded. A raid paid by the Emperor takes a land of the map of the war instead, never the last one of a House nor the land of the open front. Never the town nor a building. Nobody of the town dies by the hand of the men of the tribute: the killing blow leaves the citizen down for a minute, slowed and unable to strike back. Any other death stays as it is.
 - Throne by war: the sieges of the ladder (`LAD.walls`) and its other conditions, unchanged. Peace: the debt, and two Houses at the trust of the ladder (`LAD.friend`); the tribute is then a quarter cheaper for ten days played.
 - In the fourth era the quota takes the place of the tribute, as before.
 

@@ -161,6 +161,33 @@ function tbtOver(s, R) {
   if (RaidMuet) RaidMuet.rappeler(ev)        // no cry of victory (dune_raids.js)
   ev.setStatus(RaidStatut.DONE)              // MineColonies takes the raiders and their fires away
 }
+// A lost raid costs goods or a land, never a life: the blow that would kill a citizen leaves them down for a minute, slowed and
+// unable to strike back, so a guard who cannot die does not win the fight alone. Only against the men of the tribute: those sent
+// in person (sendSardaukar) and the raiders of a town marked by this lot. Any other death stays as it is.
+const TBT_DOWN = 1200                 // ticks
+const tbtDown = {}                    // { uuid of a citizen: tick when they stand up }
+function tbtMan(s, foe) {
+  if (foe.tags.contains('dune_decree')) return true
+  const type = String(foe.type)
+  if (RAID_SARDAUKAR_TYPES.indexOf(type) < 0 && RAID_BARBARES_TYPES.indexOf(type) < 0) return false
+  const c = foe.getColony()
+  return !!c && tbtPunished(s, c)
+}
+EntityEvents.beforeHurt('minecolonies:citizen', e => {
+  const v = e.entity, s = v.server, foe = e.source.actual
+  if (!s || !foe || e.damage < v.health || !tbtOn(s) || !tbtMan(s, foe)) return
+  tbtDown[String(v.uuid)] = s.tickCount + TBT_DOWN
+  v.potionEffects.add('minecraft:slowness', TBT_DOWN, 2, false, false)
+  e.cancel()
+})
+EntityEvents.beforeHurt(e => {
+  const who = e.source.actual
+  if (!who || String(who.type) != 'minecolonies:citizen' || !who.server) return
+  const until = tbtDown[String(who.uuid)]
+  if (until === undefined) return
+  if (who.server.tickCount >= until) { delete tbtDown[String(who.uuid)]; return }
+  if (tbtOn(who.server) && tbtMan(who.server, e.entity)) e.cancel()
+})
 // Lost: goods or a land of the map of the war, never the town nor a building
 function tbtLost(s, ids, A, R, online, name) {
   online.forEach(p => addRep(p, TBT.lost, 'tribute_late', 'corrino'))
