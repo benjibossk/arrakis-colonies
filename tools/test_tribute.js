@@ -143,9 +143,13 @@ const tests = {
   title(e) {
     const w = start(e)
     w.until(w.p, a => a.raid && !a.raid.soon); w.minutes(w.p, 17)
+    w.lad.atreides.fight = { from: { id: 'r', name: 'Pr' }, to: { id: 'a', name: 'Pa' }, day: 1 }; w.voids = 0
+    // the real one closes a title battle whose challenge is gone from the save
+    w.ctx.gbMinute = () => { if (!w.lad.atreides.fight && w.lad.atreides.lapse) w.voids++ }
     w.until(w.p, a => a.late == 3)
     const H = w.lad.atreides
     assert(!H.head && H.lapse.id == 'a' && w.all.indexOf('tbt.news_fall') >= 0)
+    assert(!H.fight && w.voids == 1, 'the battle for the title goes on')
     assert(w.get('ladLapse')(H, 'h') && !w.get('ladLapse')(H, 'x'))
     assert(w.ctx.tbtBarred(w.p)); assert.equal(w.colonies.length, 1)
     const kept = w.s.persistentData.getString('dune_tbt')
@@ -270,6 +274,7 @@ const DEFECTS = {
   'the mark of the town stays': [GAME, '  tbtMark(s, R.town, false)\n', ''],
   'no mark: the raid is called off': [GAME, '  tbtMark(s, T.key, true)\n', ''],
   'acts while closed': [GAME, 's.persistentData.getBoolean(TBT_ON) == true', 'true'],
+  'the battle outlives the title': [GAME, ' gbMinute(s)', ' void 0'],
   'the heir is not freed': [LADDER, '  delete H.lapse\n', ''],
   'the crown still owes': [ENGINE, '  if (A.crown) return out\n', '']
 }

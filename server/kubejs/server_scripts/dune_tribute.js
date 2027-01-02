@@ -192,7 +192,7 @@ function tbtSack(s, A, online) {
 
 // ---------- the title of the House (dune_ladder.js) ----------
 function tbtFall(s, ids, A, online) {
-  let name = ''
+  let name = '', fought = false
   const all = ladAll(s)
   Object.keys(all).forEach(h => {
     const H = ladHouse(all, h)
@@ -203,12 +203,15 @@ function tbtFall(s, ids, A, online) {
     H.lapse = { id: H.head.id, day: ladDay(s) }
     delete H.head
     delete H.throne
+    fought = fought || !!H.fight
     delete H.fight
     const heir = H.posts.heir ? joueurs(s).filter(q => String(q.uuid) == H.posts.heir.id)[0] : null
     if (heir) heir.tell(TR('tbt.heir').color('gold'))
     s.tell(TR('tbt.news_fall', name, TR('house.' + h)).color('gold'))
   })
   if (name) ladSave(s, all)
+  // the great battle for this title ends here, with no winner: left to its own clock, it could still give the title away
+  if (fought && typeof gbMinute == 'function') gbMinute(s)
   online.forEach(p => { addRep(p, TBT.fall, 'tribute_late', 'corrino'); if (name && getFaction(p)) ladUnwear(s, p, getFaction(p), ladOpen(s, getFaction(p)).H) })
   tbtSay(online, name ? 'tbt.late3_title' : 'tbt.late3', 'gold', name ? [name, String(A.debt)] : [String(A.debt)])
 }

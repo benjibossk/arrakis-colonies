@@ -301,7 +301,7 @@ function ladThrone(s, p) {
 // in, its script sets ladBattle.start; the button of the card shows by itself. start returns false when it cannot be fought.
 function ladChallenge(s, p) {
   const o = ladLook(s, p)
-  if (!ladCanFight(s) || ladNoFight(o.H, ladId(p), o.st, o.f)) return false
+  if (!ladCanFight(s) || ladLate(p) || ladBarred(p) || ladNoFight(o.H, ladId(p), o.st, o.f)) return false
   const fight = ladOpenFight(o.H, ladWho(p), ladDay(s))
   ladSave(s, o.all)
   if (ladBattle.start(s, o.st.h, fight) !== false) return true

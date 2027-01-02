@@ -218,6 +218,8 @@ const T = {
     g.ladBattle.start = (s, h, fight) => { seen = { h, fight } }
     g.press(b, 'dune_ladder'); assert(has(b, 'dune_ladder challenge'))
     assert.equal(g.ladChallenge(g.s, a), false, 'not against oneself')
+    // the Emperor has the last word (dune_tribute.js): late, or stripped of the title and not forgiven, nobody fights for it
+    ;['tbtFrozen', 'tbtBarred'].forEach(k => { g.ctx[k] = p => p == b; assert.equal(g.ladChallenge(g.s, b), false, k); delete g.ctx[k] })
     assert.equal(g.ladChallenge(g.s, b), true)
     assert.deepEqual([seen.h, seen.fight.from.name, seen.fight.to.name], ['atreides', 'Bor', 'Ana'])
     assert.equal(g.ladChallenge(g.s, b), false, 'one fight at a time')
@@ -332,6 +334,8 @@ const DEFECTS = [
   swap(ENGINE, 'delete H.fight\n  if (!winner)', 'if (!winner)'),
   swap(ENGINE, 'ladGive(H, post, lost)', ''),
   swap(GAME, '&& sworn(id) == h', ''),
+  swap(GAME, 'ladLate(p) || ladBarred(p) || ladNoFight', 'ladLate(p) || ladNoFight'),
+  swap(GAME, 'ladLate(p) || ladBarred(p) || ladNoFight', 'ladBarred(p) || ladNoFight'),
   swap(GAME, '|| rank.getId() == perm.getRankOfficer().getId()', ''),
   swap(GAME, "if (!ladThroneOk(p, o)) return", ''),
   swap(GAME, 'if (!ladIsHead(o.H, ladId(p)) || !ladGive', 'if (!ladGive'),
