@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)The network of Kynes$()$(br2)Kynes left a chain of stations on Arrakis, and all are broken. Your counsel gives the bearing: 0 is north, 90 is east.$(br2)Read the log and the instruments, set the missing piece, then try it at the smithing table: $(l)2$() copper ingots and $(l)1$() redstone each time.$(br2)A station that works pays $(l)24$() solari and adds to the common map. After $(l)3$(), choose: greener land or more spice."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)The shuttle$()$(br2)At $(l)25$() standing, the chief of the smugglers, at the spaceport of Arrakis, sells its plan: $(l)700$() solari alone, $(l)1033$() for two, $(l)1367$() for three, $(l)1700$() for four or more.$(br2)Pay in several times. The price holds from the first payment, and you can take your coins back until the plan is paid.$(br2)The kit needs no ornithopter, and the engine takes seed oil."
   }
  ]
 }

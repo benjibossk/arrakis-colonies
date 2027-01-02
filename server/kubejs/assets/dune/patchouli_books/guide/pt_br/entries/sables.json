@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)A rede de Kynes$()$(br2)Kynes deixou estações em Arrakis, todas quebradas. Seu conselheiro dá o rumo: 0 é norte, 90 é leste.$(br2)Leia o diário e os instrumentos, ponha a peça que falta e teste na bancada de ferraria: $(l)2$() barras de cobre e $(l)1$() redstone por vez.$(br2)Uma estação consertada paga $(l)24$() solaris e completa o mapa comum. Depois de $(l)3$(), escolham: terra mais verde ou mais especiaria."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)O ônibus espacial$()$(br2)Com $(l)25$() de reputação, o chefe dos contrabandistas, no espaçoporto de Arrakis, vende o esquema: $(l)700$() solari sozinho, $(l)1033$() em dois, $(l)1367$() em três, $(l)1700$() em quatro ou mais.$(br2)Pague em várias vezes. O preço fica fixo desde o primeiro pagamento, e você pode retomar suas moedas até quitá-lo.$(br2)O kit não pede ornitóptero, e o motor aceita óleo de sementes."
   }
  ]
 }

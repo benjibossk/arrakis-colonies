@@ -37,6 +37,11 @@
    "type": "patchouli:text",
    "anchor": "network",
    "text": "$(l)Sieć Kynesa$()$(br2)Kynes zostawił na Arrakis stacje, wszystkie zepsute. Doradca podaje kurs: 0 to północ, 90 to wschód.$(br2)Przeczytaj dziennik i przyrządy, postaw brakującą część i sprawdź ją przy stole kowalskim: za każdym razem $(l)2$() sztabki miedzi i $(l)1$() redstone.$(br2)Naprawiona stacja płaci $(l)24$() solari i uzupełnia wspólną mapę. Po $(l)3$() wybierzcie: więcej zieleni albo więcej przyprawy."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)Prom$()$(br2)Przy reputacji $(l)25$() szef przemytników w porcie kosmicznym Arrakis sprzedaje jego schemat: $(l)700$() solari dla jednej osoby, $(l)1033$() dla dwóch, $(l)1367$() dla trzech, $(l)1700$() dla czterech i więcej.$(br2)Można płacić w ratach. Cena jest stała od pierwszej wpłaty, a monety można odebrać, dopóki schemat nie jest opłacony.$(br2)Zestaw nie wymaga ornitoptera, a silnik działa na olej z nasion."
   }
  ]
 }
