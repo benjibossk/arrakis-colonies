@@ -27186,7 +27186,7 @@ hash = "eb70383cbcf58e0a4cf9f495bdfdcaa9369496b3ac7523b1c5ad893c74fd0861"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ladder.js"
-hash = "27aee101f2e497d010d888a2bb4a7c85f4c38ea993cf62d5baf5f4b3ce7626b2"
+hash = "eba0300a1204b3409ebcaa33fa8dc9756e08b9b3e9d89ff5648d41c021895370"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ladder_engine.js"
@@ -28110,7 +28110,7 @@ hash = "4e0284f7aeeb73e4f1e7d4c22a05efbac05e8b82a6e5745e20543f98b2da482d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tribute.js"
-hash = "a5c3108749e544df470ea2fbec673cf0ab9bf385a2fd3b85207ac0bf29fe4e15"
+hash = "a1e07e4d2884e7ea86e087850a13c31b6af3921689c697edc8c89a699ed38c73"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tribute_engine.js"
