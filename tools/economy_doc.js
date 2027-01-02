@@ -121,7 +121,8 @@ by \`server_scripts/dune_ledger.js\` (rules in \`dune_ledger_engine.js\`):
 - scripts: every give and take names its source (the file name without \`dune_\`);
 - merchants: the offers used are read when the trading screen closes;
 - mobs: solari in the drops of a mob killed by a player;
-- everything else (chest loot, crafted coins, gifts between players) is not a source: what a player holds
+- a chest filled by a loot table is counted once, when first opened or broken (\`chest.\` and the table; the second half of a double chest is not);
+- everything else (crafted coins, gifts between players) is not a source: what a player holds
   is sampled, and what the ledger cannot explain raises an alert.
 
 A source starting with \`back.\` is money given back, one starting with \`xfer.\` moves between players;
@@ -152,7 +153,7 @@ ${table(['chapter', 'own rewards (count, sum)', 'team rewards (count, sum)', 'sh
 
 ## Loot tables
 
-Not booked when a chest is opened. The last column is the mean number of solari of one opening.
+Booked as \`chest.\` and the table, once per chest. The last column is the mean number of solari of one opening.
 
 ${table(['table', 'entries', 'mean'], loot())}
 
