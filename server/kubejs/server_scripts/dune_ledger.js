@@ -158,7 +158,7 @@ ServerEvents.tick(e => {
   let any = false
   s.players.forEach(p => {
     any = true
-    const id = String(p.uuid), at = [p.x, p.y, p.z, p.yaw, p.pitch].map(v => Math.round(Number(v) * 10)).join()
+    const id = String(p.uuid), at = [p.x, p.y, p.z, yawOf(p)].map(v => Math.round(Number(v) * 10)).join()
     // played, not parked: they moved or looked around since the last look
     if (ledMem.seen[id] && ledMem.seen[id] !== at) ledActive(ledGet(s), id, LED_PERIOD / 20)
     ledMem.seen[id] = at
