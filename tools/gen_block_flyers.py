@@ -13,7 +13,7 @@ import sys, os, gzip, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, structlib
 from voxkit import *
-import ship_check
+import ship_check, pilot_view
 M, D, C = 'minecraft:', 'createdeco:', 'create:'
 TUFF = fam(M + 'polished_tuff'); DEEP = fam(M + 'polished_deepslate'); TILE = fam(M + 'deepslate_tiles'); BLACK = fam(M + 'polished_blackstone')
 CTUFF = fam(C + 'polished_cut_tuff'); OLV = fam(C + 'cut_tuff'); DRIP = fam(C + 'polished_cut_dripstone'); OCH = fam(C + 'polished_cut_ochrum')
@@ -685,7 +685,8 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument('-o', default='server/kubejs/data/dune/structure'); a.add_argument('--sheets'); a.add_argument('names', nargs='*'); a = a.parse_args()
     structlib.OUT = a.o; bad = 0
     for name in a.names or SHIPS:
-        v = SHIPS[name](); v.b = {k: st for k, st in v.b.items() if st != AIR}; connect(v.b)
+        v = SHIPS[name](); v.b = {k: st for k, st in v.b.items() if st != AIR}
+        opened = pilot_view.open_view(v.b, [p for w, *p in v.stations if w in ('pilot', 'copilot', 'driver')], TINT); connect(v.b)
         err, f = ship_check.check(v, v.limit, v.entities)
         for what, x, y, z in v.mounts:
             if 'copper_sheet_metal' not in v.b.get((x, y, z), ''): err.append(f'mount {what}: no copper plate at {(x, y, z)}')
@@ -693,6 +694,7 @@ def main():
         o = f['min']; nbt = lambda p: tuple(int(q - w) for q, w in zip(p, o))
         print(f"{name}: {'x'.join(map(str, f['size']))} (x, y, z), {f['blocks']} blocks, {f['kinds']} kinds, mass {f['mass']:.0f} kpg, {f['entities']} block entities, {f['lamps']} lamps, headroom {f['headroom']}")
         print('  parts ' + ', '.join(f'{n} {q}' for n, q in f['parts'].items()))
+        if opened: print(f'  {len(opened)} blocks in front of the pilot turned into glass')
         for title, l in (('seats', v.stations), ('controls', v.controls), ('mounts', v.mounts)): print(f'  {title} (nbt) ' + ', '.join(f'{w} {nbt(p)}' for w, *p in l))
         if hasattr(v, 'wings'):      # what goes in the definition of the ship, in the axes of the structure
             print(f"  wings axis {.5 - o[0]}, length {v.blade}, vane {v.vane}, spar {v.spar}, roots " + ', '.join(f'{w} [{x + 1.1 - o[0]:.1f}, {y + .5 - o[1]}, {z + .5 - o[2]}]' for x, y, z, w in v.wings))

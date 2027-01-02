@@ -7,7 +7,7 @@ A station is a seat with a free cell in front of it and a brass casing under tha
 Every ship is checked before it is written (see `check`); any fault stops the script with an error.
 Block ids are compared with the jars when DUNE_CLIENT_DIR is set (client folder, only read).
 Usage: python tools/gen_block_frigates.py [output directory] [--only name,name] [--plan F] [--json file]"""
-import sys, os, re, io, json, glob, gzip, zipfile, zlib, collections, structlib
+import sys, os, re, io, json, glob, gzip, zipfile, zlib, collections, structlib, pilot_view
 import numpy as np
 from voxkit import *
 M = 'minecraft:'; C = 'create:'; D = 'createdeco:'
@@ -961,8 +961,9 @@ def main(a):
         v = f()
         if plans:
             for F in plans: plan(v, F)
-        v.seal(); v.glaze(); v.seal(); connect(v.b); r = check(v); reps.append(r)
-        print(n, r['size'], r['blocks'], 'blocks,', r['block_entities'], 'block entities,', r['walkable'], 'walkable cells,', len(r['stations']), 'stations')
+        v.seal(); v.glaze(); v.seal()
+        opened = pilot_view.open_view(v.b, [c for role, c, *_ in v.stations if role in ('Pilot', 'Copilot')], M + 'tinted_glass', recess=True); connect(v.b); r = check(v); reps.append(r)
+        print(n, r['size'], r['blocks'], 'blocks,', r['block_entities'], 'block entities,', r['walkable'], 'walkable cells,', len(r['stations']), 'stations,', len(opened), 'blocks in front of the pilot turned into glass')
         for e in r['errors'][:25]: print('  ERROR', e)
         if len(r['errors']) > 25: print('  ...', len(r['errors']), 'errors')
         bad += len(r['errors'])

@@ -2,6 +2,7 @@
   "structure": "dune:block_shuttle",
   "helm": [6, 4, 4],
   "pilot_seat": [6, 4, 5],
+  "previous": [{"structure": "dune:block_shuttle_v1", "helm": [6, 4, 4]}],
   "speed": 14.0,
   "acceleration": 3.0,
   "climb": 6.0,

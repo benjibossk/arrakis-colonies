@@ -177,3 +177,9 @@ The legs of the three ornithopters are wider and stand on flat pads. The gear un
 - All sizes. The machines are smaller than in the film; the film harvester is about 120 m long.
 - The room layout of every ship, the refinery aboard, the lifting frame between the lugs, and the colours.
 - In the 2021 film the carryall is smaller than the harvester. Here it is shorter (35 against 54) but wider (41 against 27).
+
+## What the pilot sees
+
+`tools/pilot_view.py` looks out of each pilot's seat, 12 degrees to each side and up to 8 degrees up, and turns the blocks in the way into the glass of that cockpit. The flyer and frigate generators call it last. `tools/test_pilot_view.py` checks every ship.
+
+A published hull that changes, even by one block, needs its old `.nbt` kept as `_vN` and listed in `previous`: the mod compares block for block when it folds a ship. `tools/test_published_hulls.py` checks this.
