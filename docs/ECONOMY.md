@@ -190,7 +190,7 @@ A name in the cells is a price computed in the script.
 |---|---|---|
 | server_scripts/dune_camps.js |  | price list in the script |
 | server_scripts/dune_domes.js |  | price list in the script |
-| server_scripts/dune_factions.js | price.sell | Math.min(n, 64), price.buy, 16, ERA_OUTFIT_PRICE[s], 60, 64 + 56, 64, x[1], 64 caravan offers from 5 to 120 |
+| server_scripts/dune_factions.js | sell | Math.min(n, 64), price.buy, 16, ERA_OUTFIT_PRICE[s], 60, 64 + 56, 64, x[1], 64 caravan offers from 5 to 120 |
 | server_scripts/dune_found.js |  | price list in the script |
 | server_scripts/dune_groundcars.js |  | 64 |
 | server_scripts/dune_scarab.js |  | 96 + 64 |

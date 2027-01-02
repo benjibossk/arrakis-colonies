@@ -8,6 +8,7 @@ const KUBE = at('server/kubejs')
 // file: [how many times it takes spice from the player, what it is]
 const TAKES = {
   'dune_imperium.js': [2, 'tribute'],
+  'dune_tribute.js': [2, 'tribute'],
   'dune_quota.js': [1, 'tribute'],
   'dune_ladder.js': [1, 'tribute'],
   'dune_leaders.js': [1, 'tribute'],
@@ -24,7 +25,8 @@ const TAKES = {
 const OFFERS = { 'dune:schematic_guild': 'waits for a decision: 64 solari and 11 spice blocks' }
 // English lines that say "pay", "cost" or "price" next to spice, and are right
 const LINES = {
-  'dune.pay.no_spice': 1, 'dune.war.aim.harkonnen': 1, 'dune.war.crown.harkonnen': 1, 'dune.war.market.normal': 1,
+  'dune.tbt.next.late0': 1, 'dune.tbt.late1': 1, 'dune.tbt.effect.late': 1, 'dune.tbt.effect.trade': 1, 'dune.tbt.part': 1, 'dune.tbt.go.pay': 1,
+  'dune.tbt.go.part': 1, 'dune.tbt.card': 1, 'dune.pay.no_spice': 1, 'dune.war.aim.harkonnen': 1, 'dune.war.crown.harkonnen': 1, 'dune.war.market.normal': 1,
   'dune.war.market.rate': 1, 'dune.school.ability.mentat': 1, 'dune.school.price_tomorrow': 1, 'dune.e4_flag.reserve': 1,
   'dune.e5_ex.saved.tanks': 1, 'dune.e6_event.rain.burn.why': 1, 'dune.lne.intro': 1, 'dune.prv.end.1': 1, 'dune.prv.end.2': 1,
   // a delivery paid in solari, or a remark of the story
