@@ -31,7 +31,7 @@
   {
    "type": "patchouli:text",
    "anchor": "scarab",
-   "text": "$(l)Lo scarabeo a sospensori$()$(br2)Un'auto chiusa delle Case nobili, retta da sospensori. Con $(l)35$() di reputazione presso i contrabbandieri, la carovana che ti mandano ne vende lo schema per $(l)160$() solari.$(br2)$(l)4$() posti, $(l)18$() caselle, più veloce su roccia e strada che sulla sabbia. Consuma più di un furgone a sospensori, si ferma davanti all'acqua profonda e il verme la sente."
+   "text": "$(l)Lo scarabeo a sospensori$()$(br2)Un'auto chiusa delle Case nobili, retta da sospensori. Con $(l)35$() di reputazione presso i contrabbandieri, la carovana che ti mandano ne vende lo schema per $(l)128$() solari.$(br2)$(l)4$() posti, $(l)18$() caselle, più veloce su roccia e strada che sulla sabbia. Consuma più di un furgone a sospensori, si ferma davanti all'acqua profonda e il verme la sente."
   },
   {
    "type": "patchouli:text",
