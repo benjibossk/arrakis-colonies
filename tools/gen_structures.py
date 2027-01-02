@@ -88,7 +88,7 @@ TOWN_AT = 110
 AROUND = {'caladan_keep': (400, 600, (-TOWN_AT, -TOWN_AT, 223 - TOWN_AT, 223 - TOWN_AT), (82 - TOWN_AT, 43 - TOWN_AT))}
 # name: (depth of the tiles, blocks of slope around the town, where a road leaves by a gate: x1, z1, x2, z2 in the plan)
 TOWNS = {'caladan_keep': (8, 14, ((84, 224, 92, 237), (-14, 101, -1, 104), (224, 138, 237, 142)),
-    ((78, 224, 98, 240), (-17, 95, -1, 110), (224, 132, 240, 148), (88, -9, 122, -1)))}                          # before the three gates, a crown clear of the verge, and round the rock of the secret way
+    ((70, 224, 106, 250), (-27, 85, -1, 121), (224, 122, 250, 158), (88, -9, 122, -1)))}                          # before the three gates, a crown clear of the verge, and round the rock of the secret way
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, 'oath_field': 8, 'imperial_hutment': 8}
 SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_ruins': 7, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
