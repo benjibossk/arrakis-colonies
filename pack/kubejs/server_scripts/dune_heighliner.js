@@ -320,8 +320,8 @@ function hlOffer(server, p) {
   if (hlAboard(p) === '' || !hlInHold(p)) { p.tell(TR('heighliner.not_aboard').color('red')); return }
   const d = p.persistentData
   if (d.getInt('dune_hold_nav') === hlDay(server)) { p.tell(TR('heighliner.nav.used').color('gray')); return }
-  if (dvCount(p, DV_MONEY.spice) < HL_SPICE) { p.tell(TR('heighliner.nav.no_spice', HL_SPICE).color('red')); return }
-  dvTake(p, DV_MONEY.spice, HL_SPICE, 'heighliner')
+  if (dvCount(p, 'dunemm:spice') < HL_SPICE) { p.tell(TR('heighliner.nav.no_spice', HL_SPICE).color('red')); return }
+  dvTake(p, 'dunemm:spice', HL_SPICE, 'heighliner')
   d.putInt('dune_hold_nav', hlDay(server))
   d.putBoolean('dune_hold_vision', true)
   p.tell(TR('heighliner.nav.done').color('light_purple'))
