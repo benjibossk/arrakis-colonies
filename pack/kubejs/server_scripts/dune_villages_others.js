@@ -16,7 +16,7 @@ function smgClaim(s, p, h) {
   const v = h.v, who = vilWho(s, p, h.st, v), why = vilRefuse(v, who, 'fight'), price = smgPrice(v), have = dvCount(p, 'dune:solari')
   if (why) return vilSayNo(p, v, why, who)
   if (have < price) return vilNo(p, 'short', have, price)
-  dvTake(p, 'dune:solari', price)
+  dvTake(p, 'dune:solari', price, 'villages_others')
   vilCrown(s, p, v.k, true, v.chief ? 'retrust' : 'trust', v.chief)
   musicMoment(p, 'victory')
 }
@@ -26,5 +26,6 @@ function sisLesson(p, v) {
   const gift = vilLaw(v).gift
   if (!gift) return
   p.give(Item.of(gift[0], gift[1]))
+  ledItem(p, gift[0], gift[1], 'villages_others')
   p.tell(vilSay(v, 'gift', gift[1], vilThing(gift[0])).color('aqua'))
 }

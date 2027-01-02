@@ -2,5 +2,43 @@
  "parent": "minecraft:item/generated",
  "textures": {
   "layer0": "dune_vehicles:item/buggy"
- }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 1
+   },
+   "model": "dune_vehicles:item/buggy_harkonnen"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 2
+   },
+   "model": "dune_vehicles:item/buggy_corrino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3
+   },
+   "model": "dune_vehicles:item/buggy_fremen"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4
+   },
+   "model": "dune_vehicles:item/buggy_bene_gesserit"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 5
+   },
+   "model": "dune_vehicles:item/buggy_smugglers"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6
+   },
+   "model": "dune_vehicles:item/buggy_choam"
+  }
+ ]
 }

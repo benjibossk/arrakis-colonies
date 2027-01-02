@@ -5,6 +5,7 @@ import dev.ryanhcode.sable.mixinhelpers.camera.new_camera_types.SableCameraTypes
 import fr.dune.ships.CableView;
 import fr.dune.ships.DuneShips;
 import fr.dune.ships.PilotView;
+import fr.dune.ships.RigView;
 import fr.dune.ships.ShipNetwork;
 import fr.dune.ships.ShipNetwork.Input;
 import fr.dune.ships.ShipNetwork.Status;
@@ -18,11 +19,15 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.settings.IKeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyModifier;
@@ -59,7 +64,9 @@ public final class ShipClient {
     private static int sentAgo;
     private static boolean shipView;
 
-    public ShipClient(IEventBus modBus) {
+    public ShipClient(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.CLIENT, ShipConfig.SPEC);
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modBus.addListener((RegisterKeyMappingsEvent event) -> {
             event.register(DESCEND);
             event.register(HOOK);
@@ -68,7 +75,12 @@ public final class ShipClient {
                 event.registerAboveAll(DuneShips.id("helm"), ShipClient::render));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> tick());
         NeoForge.EVENT_BUS.addListener(CableRenderer::render);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> CableView.clear());
+        NeoForge.EVENT_BUS.addListener(RigRenderer::render);
+        NeoForge.EVENT_BUS.addListener(RigRenderer::sound);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
+            CableView.clear();
+            RigView.clear();
+        });
     }
 
     /**
@@ -166,12 +178,17 @@ public final class ShipClient {
                     minecraft.options.keyJump.getTranslatedKeyMessage(), DESCEND.getTranslatedKeyMessage());
         } else if ((status.flags() & Status.BLOCKED) != 0) {
             hint = Component.translatable("hud.dune_ships.blocked");
+        } else if ((status.flags() & Status.GLIDING) != 0) {
+            hint = Component.translatable("hud.dune_ships.gliding");
+        } else if ((status.flags() & Status.DIVING) != 0) {
+            hint = Component.translatable("hud.dune_ships.diving");
         } else if ((status.flags() & Status.WINCHING) != 0) {
             hint = Component.translatable("hud.dune_ships.winching");
         } else if ((status.flags() & Status.HOOK) != 0) {
             hint = Component.translatable("hud.dune_ships.hook", HOOK.getTranslatedKeyMessage());
         } else if ((status.flags() & Status.LADEN) != 0) {
-            hint = Component.translatable("hud.dune_ships.laden", HOOK.getTranslatedKeyMessage());
+            hint = Component.translatable("hud.dune_ships.laden", DESCEND.getTranslatedKeyMessage(),
+                    HOOK.getTranslatedKeyMessage());
         }
         if (hint != null) {
             graphics.drawString(minecraft.font, hint, 8, 54, 0xFFE8C070);

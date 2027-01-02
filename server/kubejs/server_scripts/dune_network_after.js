@@ -72,7 +72,7 @@ function netEnvoyTalk(s, p, who) {
     p.tell(TR('net.envoy.glad.' + who).color('yellow'))
     if (a.gift) return
     a.gift = true
-    NET_GIFT[who].forEach(g => dvGive(s, p, g[0], g[1]))
+    NET_GIFT[who].forEach(g => dvGive(s, p, g[0], g[1], 'network_after'))
     netSave(s, st)
     netEnvoysOut(s, who)
     return
@@ -100,6 +100,7 @@ function netAnswer(s, p, how) {
   if (how != 'refuse') {
     let ask = NET_ASK[st.choice][how]
     if (dvCount(p, ask[0]) < ask[1]) return netNo(p, 'short')
+    ledTakes(p, ask[0], ask[1], 'network_after')
     s.runCommandSilent(`clear ${p.username} ${ask[0]} ${ask[1]}`)
     a.state = 'done'
   } else a.state = st.choice == 'green' ? 'raid' : 'done'
@@ -138,6 +139,7 @@ function netToll(s, p, id) {
   if (!rec || !rec.yard || rec.freed || NET_HELD.indexOf(id) < 0 || st.done[id]) return netNo(p, 'settled')
   if (!netInArrakis(p) || netFar(p, rec.yard[0], rec.yard[2]) > 16) return netNo(p, 'far')
   if (dvCount(p, 'dune:solari') < NET_TOLL) return netNo(p, 'money')
+  ledTakes(p, 'dune:solari', NET_TOLL, 'network_after')
   s.runCommandSilent(`clear ${p.username} dune:solari ${NET_TOLL}`)
   delete rec.band
   rec.freed = true
@@ -200,9 +202,10 @@ function netSupply(s, p, id) {
   if (st.supplied[id]) return netNo(p, 'settled')
   let need = NET_SUPPLY[id]
   if (dvCount(p, need[0]) < need[1]) return netNo(p, 'short')
+  ledTakes(p, need[0], need[1], 'network_after')
   s.runCommandSilent(`clear ${p.username} ${need[0]} ${need[1]}`)
   st.supplied[id] = true
-  dvGive(s, p, 'dune:solari', 16)
+  dvGive(s, p, 'dune:solari', 16, 'network_after')
   addRep(p, 2, 'net', 'fremen')
   p.tell(TR('net.since.' + id).color('gold'))
   if (netAllSupplied(st.supplied)) s.tell(TR('net.need.all').color('aqua'))

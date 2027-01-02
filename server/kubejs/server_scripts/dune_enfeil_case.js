@@ -52,7 +52,7 @@ function enfLight(s, run, p, lit) {
   if (!!run.data.lit == lit || !enfHas(p)) return
   run.data.lit = lit
   s.runCommandSilent(`clear ${p.username} dune:stone_burner`)
-  dvGive(s, p, `dune:stone_burner${lit ? '[minecraft:custom_model_data=1]' : ''}`, 1)
+  dvGive(s, p, `dune:stone_burner${lit ? '[minecraft:custom_model_data=1]' : ''}`, 1, 'enfeil_case')
 }
 
 // ---------- the way ----------

@@ -139,7 +139,7 @@ function boot(change) {
     'java.util.UUID': { fromString: u => u }, 'java.util.Collections': { singletonList: o => [o] },
     'net.neoforged.neoforge.items.ItemHandlerHelper': { insertItemStacked(inv, i) { inv.box[i.id] = (inv.box[i.id] || 0) + i.count } }
   }
-  const ctx = vm.createContext({
+  const ctx = vm.createContext({ ...require('./fake_ledger.js'),
     Java: { loadClass: n => mc[n] || assert.fail('no class ' + n) }, BlockPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, duneHabiller: (c, h) => { c.dressed = h },
     DEEP_TICKET: 'deep', $DeepChunk: function (x, z) { this.x = x; this.z = z }, $Hauteur: { WORLD_SURFACE_WG: 'top', OCEAN_FLOOR_WG: 'floor' }, landFree: (l, x, z, own) => { w.scenery = own; return !w.lived(x, z) }, playNote: (sv, words) => w.notes.push(words), opsWhere: (p, at, key, name) => { w.where = at; w.named = name; return new Comp('dune.' + (key || 'op.where'), ['1', '2']) },
     console: { log() {}, info: m => w.info.push(m), warn: m => { throw Error(m) }, error: m => { throw Error(m) } },
@@ -1392,7 +1392,7 @@ const defects = [
   ['dune_duel.js', "if (!d.told) p.tell", 'if (false) p.tell', 'the other duels lost their word'],
   [G, "if (h.v.chief != String(p.uuid)) return vilNo(p, vilWord(h.v, 'not_chief'))", '', 'anyone gives the sietch back'],
   [G, "!!duels[id] && ", '', 'a claimant who left blocks the sietch'],
-  [G, "  dvTake(p, need[0], need[1])\n", '', 'free gifts'],
+  [G, "  dvTake(p, need[0], need[1], 'villages')\n", '', 'free gifts'],
   [G, "requires(src => src.hasPermission(2))", 'requires(src => true)', 'a command for everybody'],
   [M, "|| !DUELS[d.key].mercy ", '', 'every duel spares'],
   [M, "|| landsForced(e.source)", '', 'the command kill is refused'],
@@ -1524,7 +1524,7 @@ const defects = [
   [G, '    vilRanks(s, vilLoad(s))\n', '', 'the gate leaves the rank'],
   [O, "if (rep < PAT_FAVOUR)", 'if (false)', 'a stranger gets the patent'],
   [O, "if (have < price)", 'if (false)', 'shares without money'],
-  [O, "  dvTake(p, 'dune:solari', price)\n", '', 'free shares'],
+  [O, "  dvTake(p, 'dune:solari', price, 'villages_others')\n", '', 'free shares'],
   [O, 'shares[v.chief ? 1 : 0]', 'shares[0]', 'one price for all'],
   [O, "  p.give(Item.of(gift[0], gift[1]))\n", '', 'the Sisters teach nothing'],
   [H, 'eras: [0, 0], never', 'eras: [1, 4], never', 'the Sisterhood can be taken'],

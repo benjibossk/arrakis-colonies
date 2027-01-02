@@ -40,7 +40,7 @@ function drdToolCmd(s, p, id) {
   if (data.tool) { drdSixTell(p, 'yellow', 'rs6.tool.have', TR('rs6.tool.' + data.tool + '.name')); return }
   const cost = DRD_TOOLS[id].cost, short = cost.filter(c => dvCount(p, c[0]) < c[1])
   if (short.length) { drdSixTell(p, 'red', 'rs6.tool.cost.' + id); return }
-  cost.forEach(c => dvTake(p, c[0], c[1]))
+  cost.forEach(c => dvTake(p, c[0], c[1], 'raid_six'))
   data.tool = id
   drdSave(s)
   drdSixTell(p, 'aqua', 'rs6.tool.' + id + '.made')

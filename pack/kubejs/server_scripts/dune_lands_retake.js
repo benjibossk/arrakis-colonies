@@ -65,7 +65,7 @@ function landsOwed(s, op) {
   op.owed = []
   landsPut(s) // struck before it is given: never twice
   due.forEach(q => {
-    fieldGive(s, q.who, 'dune:solari', q.cost)
+    fieldGive(s, q.who, 'dune:solari', q.cost, 'back.lands_retake')
     let p = frontOnline(s, q.who)
     if (p) p.tell(TR('lnd.owed', q.cost).color('green'))
   })

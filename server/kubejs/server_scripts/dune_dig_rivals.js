@@ -99,7 +99,7 @@ function dgrAnswer(s, p, what) {
   }
   const price = dgrShare(f.n)
   if (dvCount(p, 'dune:solari') < price) { p.tell(TR('dgw.rival.need_solari', price).color('gray')); return }
-  dvTake(p, 'dune:solari', price)
+  dvTake(p, 'dune:solari', price, 'dig_rivals')
   addRep(p, 2, 'dig_share', 'smugglers')
   dgrEnd(s, f, 'share', false)
 }

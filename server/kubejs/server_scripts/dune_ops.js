@@ -645,7 +645,7 @@ function opsClose(s, data, won, counts) {
     team.forEach(name => {
       let p = playerNamed(s, name)
       if (!p) { data.owed[name] = (data.owed[name] || 0) + share; return }
-      frontGive(s, p, share) // dune_front.js
+      frontGive(s, p, share, 'ops') // dune_front.js
       addRep(p, OPS[run.id].rep, 'mission', OPS[run.id].house)
       if (typeof ttlDeed == 'function') ttlDeed(p, 'mission') // dune_titles.js
     })
@@ -790,7 +790,7 @@ function opsGiveCmd(s, p) {
   let gave = 0
   opsMissing(run).forEach(i => {
     let n = opsGive(run, i[0], dvCount(p, i[0]))
-    if (n) { dvTake(p, i[0], n); gave += n }
+    if (n) { dvTake(p, i[0], n, 'ops'); gave += n }
   })
   if (!gave) { p.tell(TR('op.empty_handed').color('gray')); opsDetail(p, run); return }
   p.tell(TR('op.taken', String(gave)).color('green'))
@@ -830,7 +830,7 @@ BlockEvents.rightClicked(e => {
   const step = opsNow(data.run), dim = data.run.caches.dim, held = String(p.mainHandItem.id)
   const out = data.run.caches.step != step.id ? 'no' : step.kind == 'carry' ? opsPick(data.run, cache, String(p.username)) : opsUse(data.run, cache, held, p.isCrouching())
   if (out == 'ok' || out == 'empty') {
-    if (step.item) dvTake(p, held, 1)
+    if (step.item) dvTake(p, held, 1, 'ops')
     opsUnmark(data.run, dim, e.block.x, e.block.y, e.block.z)
     opsCmd(s, dim, `setblock ${e.block.x} ${e.block.y} ${e.block.z} minecraft:air`)
     if (step.kind == 'use' && !step.label) {
@@ -857,7 +857,7 @@ ItemEvents.entityInteracted(e => {
   const item = String(p.mainHandItem.id), out = opsCalm(data.run, item)
   if (out == 'ok') {
     let en = e.target
-    dvTake(p, item, 1)
+    dvTake(p, item, 1, 'ops')
     opsCmd(s, String(p.level.dimension), `particle minecraft:happy_villager ${en.x} ${en.y + 1.5} ${en.z} 0.4 0.4 0.4 0 12 force`)
     en.discard()
     p.tell(TR('op.calmed', String(data.run.spawned - data.run.dead - data.run.calm)).color('green'))
@@ -942,7 +942,7 @@ PlayerEvents.loggedIn(e => {
     if (n > 0) {
       delete data.owed[name]
       opsSave(s, data)
-      frontGive(s, q, n)
+      frontGive(s, q, n, 'ops')
     }
     if (opsLive(data)) q.tell(TR('op.resume', opsName(data.run)).color('gold'))
   })

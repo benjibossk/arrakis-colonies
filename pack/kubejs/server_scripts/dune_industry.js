@@ -57,7 +57,7 @@ const indName = id => Text.translate((IND_BLOCKS.indexOf(id) >= 0 ? 'block.' : '
 const IND_BLOCKS = ['dune:ind_stravidium_rock', 'dune:ind_creosote', 'dune:ind_vine']
 
 function indPay(s, p, n) {
-  if (n > 0) dvGive(s, p, 'dune:solari', n)
+  if (n > 0) dvGive(s, p, 'dune:solari', n, 'industry')
   p.tell(TR('ind.pay', String(n)).color('gold'))
 }
 
@@ -166,7 +166,7 @@ function indHarvest(s, p, key) {
   if (src.shears && String(p.mainHandItem.id) != 'minecraft:shears') { opsHandsOff(p, 'ind.no.shears'); return false }
   indSecure(s, st, run)
   run.marks = run.marks.filter(m => indKey(m[0], m[1], m[2], m[3]) != key)
-  dvGive(s, p, src.raw, IND.give)
+  dvGive(s, p, src.raw, IND.give, 'industry')
   if (!run.marks.length) { indStop(s, st, run); p.tell(TR('ind.done').color('green')) }
   indSave(s, st)
   return true
@@ -192,9 +192,9 @@ function indWorkshop(s, p, key) {
   if (!indHut(town, w.hut)) return indNo(p, 'hut.' + key)
   let n = Math.min(IND.rework, dvCount(p, w.from), w.tool ? dvCount(p, w.tool) : IND.rework), to = w.to.replace('{house}', indHouse(p))
   if (n < 1) return p.tell(TR('ind.need.' + key).color('red'))
-  dvTake(p, w.from, n)
-  if (w.tool) dvTake(p, w.tool, n)
-  dvGive(s, p, to, n)
+  dvTake(p, w.from, n, 'industry')
+  if (w.tool) dvTake(p, w.tool, n, 'industry')
+  dvGive(s, p, to, n, 'industry')
   p.tell(TR('ind.worked.' + key, String(n)).color('green'))
 }
 function indSell(s, p, who) {
@@ -205,7 +205,7 @@ function indSell(s, p, who) {
   if (sold[who] === day) return indNo(p, 'tomorrow')
   let short = indShort(b.asks, house, id => dvCount(p, id))
   if (short) return p.tell(TR('ind.short', String(short[1]), indName(short[0])).color('red'))
-  b.asks.forEach(a => dvTake(p, a[0].replace('{house}', house), a[1]))
+  b.asks.forEach(a => dvTake(p, a[0].replace('{house}', house), a[1], 'industry'))
   sold[who] = day
   indSave(s, st)
   indPay(s, p, b.pay)
@@ -217,7 +217,7 @@ function indProve(s, p, chain) {
   if (paid['proof_' + chain]) return indNo(p, 'proven')
   let short = indShort(IND_PROOFS[chain], '', id => dvCount(p, id))
   if (short) return p.tell(TR('ind.short', String(short[1]), indName(short[0])).color('red'))
-  IND_PROOFS[chain].forEach(a => dvTake(p, a[0], a[1]))
+  IND_PROOFS[chain].forEach(a => dvTake(p, a[0], a[1], 'industry'))
   paid['proof_' + chain] = 1
   indSave(s, st)
   p.tell(TR('ind.proven.' + chain).color('gold'))
@@ -230,8 +230,8 @@ function indOrder(s, p, kind) {
   if (!st.open) return indNo(p, 'closed')
   if (!(st.paid[indUid(p)] || {})['site_' + kind]) return indNo(p, 'unknown')
   if (dvCount(p, 'dune:solari') < src.cost) return p.tell(TR('ind.short', String(src.cost), Text.translate('item.dune.solari')).color('red'))
-  dvTake(p, 'dune:solari', src.cost)
-  dvGive(s, p, src.raw, IND.lot)
+  dvTake(p, 'dune:solari', src.cost, 'industry')
+  dvGive(s, p, src.raw, IND.lot, 'industry')
   p.tell(TR('ind.ordered', String(IND.lot), indName(src.raw)).color('green'))
 }
 

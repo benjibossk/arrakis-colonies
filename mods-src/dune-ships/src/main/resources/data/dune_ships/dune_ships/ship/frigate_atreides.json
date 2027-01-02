@@ -1,7 +1,7 @@
 {
   "structure": "dune:block_frigate_atreides",
-  "helm": [10, 13, 11],
-  "pilot_seat": [10, 13, 12],
+  "helm": [14, 25, 9],
+  "pilot_seat": [14, 25, 10],
   "speed": 11.0,
   "acceleration": 2.0,
   "climb": 4.0,
@@ -9,5 +9,11 @@
   "turn": 18.0,
   "tank": 96000,
   "burn": 2.0,
-  "house": "atreides"
+  "house": "atreides",
+  "previous": [
+    {
+      "structure": "dune:block_frigate_atreides_v1",
+      "helm": [10, 13, 11]
+    }
+  ]
 }

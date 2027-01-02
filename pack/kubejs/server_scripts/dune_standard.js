@@ -297,7 +297,7 @@ function bnrDo(s, p, what) {
   if (!done.sum) return bnrTell(s, id, () => TR('bnr.lowered').color('gray'))
   done.shares.forEach(x => {
     let q = here.filter(m => String(m.uuid) == x[0])[0]
-    if (x[1] > 0) routesPay(q, x[1])   // dune_plans.js
+    if (x[1] > 0) routesPay(q, x[1], 'standard')   // dune_plans.js
     q.tell(TR('bnr.paid', String(x[1]), TR('bnr.grade.' + done.grade)).color('gold'))
   })
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.bell.use', 'players', 1, 1)

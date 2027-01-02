@@ -190,7 +190,7 @@ function vesEnd(s, run, how) {
   won.forEach(p => {
     p.tell(TR('vil.escort.won', run.name, pay).color('green'))
     if (v) p.tell(TR('vil.escort.stand', vilSietch(v), vilOwn(v, String(p.uuid))).color('gray'))
-    dvGive(s, p, DV_MONEY.solari, pay)   // dune_voyages.js
+    dvGive(s, p, DV_MONEY.solari, pay, 'villages_escort')   // dune_voyages.js
     musicMoment(p, 'victory')
   })
 }

@@ -78,7 +78,7 @@ function clEnd(s, st, p, o, gift) {
   if (!clFinish(clOf(st, p), o.key)) return
   p.tell(TR('cl.finished', TR('cl.order.' + o.key)).color('green'))
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.player.levelup', 'player', 0.7, 1.2)   // main.js
-  if (gift) Object.keys(o.gift).forEach(id => { dvGive(s, p, id, o.gift[id]) })
+  if (gift) Object.keys(o.gift).forEach(id => { dvGive(s, p, id, o.gift[id], 'createlife') })
 }
 
 function clGive(s, p) {

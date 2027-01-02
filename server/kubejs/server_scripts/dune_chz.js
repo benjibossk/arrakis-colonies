@@ -8,7 +8,7 @@ function chzLoad(server, key) {
   try { return JSON.parse(String(server.persistentData.getString(key)) || '{}') } catch (err) { return {} }
 }
 const chzSave = (server, key, all) => { server.persistentData.putString(key, JSON.stringify(all)) }
-const chzPay = (p, id, n) => { p.server.runCommandSilent(`clear ${p.username} ${id} ${n}`) }
+const chzPay = (p, id, n) => { ledTakes(p, id, n, 'chz_vine'); p.server.runCommandSilent(`clear ${p.username} ${id} ${n}`) }
 
 // ---------- the two people, at the Caladan and Kaitain spaceports: called by dvStaff (dune_voyages.js) ----------
 const CHZ_POSTS = { caladan: ['chz_luthier', 9, -4], kaitain: ['chz_envoy', 9, -4] }
@@ -111,6 +111,7 @@ function chzDeliver(server, p) {
   d.putInt('chz_order', 0)
   d.putInt('chz_done', done + 1)
   p.give(Item.of('dune:solari', chzWage(done)))
+  ledNote(p, 'chz', chzWage(done))
   addRep(p, 1, 'chz', 'atreides')
   chzSay(p, 'chz_luthier', TR('chz.lut.thanks'))
   if (done >= CHZ_ORDERS.length) d.putInt('chz_repeat_day', chzDay(server))

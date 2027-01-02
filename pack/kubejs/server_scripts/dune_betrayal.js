@@ -251,7 +251,7 @@ function btrEnd(s, how) {
   btrPut(s, all)
   const traitor = TR('betr.' + run.h + '.n' + BTR_HOUSES[run.h].guilty)
   run.ids.forEach(id => {
-    if (how == 'won') fieldGive(s, id, 'dune:solari', BTR.solari)
+    if (how == 'won') fieldGive(s, id, 'dune:solari', BTR.solari, 'betrayal')
     const p = frontOnline(s, id)
     if (!p) return
     p.tell(TR('betr.end.' + how).color(how == 'won' ? 'green' : 'red'))
@@ -266,7 +266,7 @@ function btrEnd(s, how) {
     }
     addRep(p, -5, 'betrayal_night', run.h)
     const paid = Math.min(BTR.tribute, dvCount(p, 'dune:solari'))
-    if (paid > 0) { dvTake(p, 'dune:solari', paid); p.tell(TR('betr.end.tribute', paid).color('red')) }
+    if (paid > 0) { dvTake(p, 'dune:solari', paid, 'betrayal'); p.tell(TR('betr.end.tribute', paid).color('red')) }
     if (q) p.tell(TR('betr.end.mend').color('gray'))
   })
 }

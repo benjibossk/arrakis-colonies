@@ -53,7 +53,7 @@ function assemble(name) {
 
 const set = json(path.join(MINE, 'worldgen', 'structure_set', 'rock_arches.json'));
 const ground = set.placement.ground, foot = ground.footprint;
-// [width, height] a way through must have at ground level, from the craft of the repository: the harvester is 27x20, the crawler 17x11
+// [width, height] a way through must have at ground level, from the craft of the repository: the harvester is 27x18, the crawler 19x15 (gate and span)
 const PASSAGE = { rock_arch_gate: [29, 21], rock_arch_window: [19, 15], rock_arch_span: [29, 21] };
 assert.deepStrictEqual(set.structures.map(s => s.structure).sort(), Object.keys(PASSAGE).map(n => 'dune:' + n).sort());
 

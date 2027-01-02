@@ -59,7 +59,7 @@ function kanlyFoul(p, k) {
   d.putInt('kanly_score', 0)
   d.putBoolean('kanly_paid', true)
   const fine = Math.min(KANLY.fine, dvCount(p, 'dune:solari'))
-  if (fine > 0) dvTake(p, 'dune:solari', fine)
+  if (fine > 0) dvTake(p, 'dune:solari', fine, 'kanly')
   addRep(p, -10, 'kanly_foul', 'corrino')
   p.tell(TR('kanly.foul', String(fine)).color('red'))
 }
@@ -76,6 +76,7 @@ function kanlyStrike(p, k, enemy, points) {
   leadNote(war, 'kanly', enemy, getFaction(p))
   warPut(p.server, war)
   p.give(Item.of('dune:solari', KANLY.price))
+  ledNote(p, 'kanly', KANLY.price)
   addRep(p, KANLY.rep, 'kanly', getFaction(p))
   p.server.players.forEach(x => x.tell(TR('kanly.blood', String(p.username), warHouse(enemy)).color('gold')))
   p.tell(TR('kanly.price', String(KANLY.price)).color('green'))
@@ -119,7 +120,7 @@ function kanlyDeclare(s, p, house) {
   if (!p.isCreative() && !smugNear(p, KANLY.officers[mine])) { p.tell(TR('kanly.far').color('red')); return }
   if (kanlyOf(s, mine) || kanlyOf(s, house)) { p.tell(TR('kanly.busy').color('red')); return }
   if (dvCount(p, 'dune:solari') < KANLY.fee) { p.tell(TR('kanly.poor', String(KANLY.fee)).color('red')); return }
-  dvTake(p, 'dune:solari', KANLY.fee)
+  dvTake(p, 'dune:solari', KANLY.fee, 'kanly')
   const list = kanlyRead(s).filter(k => k.until > kanlyDay(s))
   list.push({ from: mine, to: house, until: kanlyDay(s) + KANLY.days })
   kanlyWrite(s, list)

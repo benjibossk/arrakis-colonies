@@ -47,8 +47,8 @@ function prvOver(s, st, end, live) {
 }
 function prvPay(s, st, done) {
   if (done.back) fieldGive(s, st.owner, 'dunemm:spice', done.back)
-  done.shares.forEach(q => fieldGive(s, q[0], 'dune:solari', q[1]))
-  if (done.fine) fieldGive(s, st.owner, done.fine, 1)
+  done.shares.forEach(q => fieldGive(s, q[0], 'dune:solari', q[1], 'siege_stake'))
+  if (done.fine) fieldGive(s, st.owner, done.fine, 1, 'siege_stake')
   prvTell(s, st, () => (done.kept ? TR('prv.end.' + done.kept, String(done.back)) : TR('prv.end.0')).color(done.kept ? 'gold' : 'red'))
   done.shares.forEach(q => { let p = frontOnline(s, q[0]); if (p) p.tell(TR('prv.paid', String(q[1])).color('green')) })
   if (done.fine) { let p = frontOnline(s, st.owner); if (p) p.tell(TR('prv.fine').color('green')) }

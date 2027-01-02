@@ -46,7 +46,7 @@ function smugTruth(server, p) {
   // paid once a day: the same offers are told again for nothing
   if (getFaction(p) != 'bene_gesserit' && d.getInt('smug_heard') != day) {
     if (dvCount(p, DV_MONEY.solari) < SMUG_TRUTH.fee) { p.tell(TR('smug.truth_poor', SMUG_TRUTH.fee).color('red')); return }
-    dvTake(p, DV_MONEY.solari, SMUG_TRUTH.fee)
+    dvTake(p, DV_MONEY.solari, SMUG_TRUTH.fee, 'smugglers')
     d.putInt('smug_heard', day)
     p.tell(TR('smug.truth_intro').color('light_purple'))
   }
@@ -91,8 +91,8 @@ function smugAccept(server, p, dest) {
   // the boss answers by himself when he has nothing to offer
   if (smugDest(p) || now < d.getDouble('smug_next') || getRep(p, 'smugglers') < SMUG_RUNS[dest].rep) { smugBoss(server, p); return }
   if (dvCount(p, DV_MONEY.solari) < SMUG_DEPOSIT) { sietchSays(p, 'smuggler_boss', TR('smug.poor', SMUG_DEPOSIT)); return }
-  dvTake(p, DV_MONEY.solari, SMUG_DEPOSIT)
-  dvTake(p, SMUG_CRATE, 99)   // a crate left over from a lost contract is worth nothing
+  dvTake(p, DV_MONEY.solari, SMUG_DEPOSIT, 'smugglers.deposit')
+  dvTake(p, SMUG_CRATE, 99, 'smugglers')   // a crate left over from a lost contract is worth nothing
   d.putString('smug_fate', smugFate(p, dest))
   if (typeof wktQuiet == 'function') wktQuiet(p)   // dune_wikitools.js: the Ixian damper
   d.putInt('smug_fate_' + dest + '_day', 0)   // the next offer is another one
@@ -107,7 +107,7 @@ function smugAccept(server, p, dest) {
 function smugDrop(server, p) {
   if (!smugDest(p)) return
   smugClose(p, SMUG_DAY)
-  dvTake(p, SMUG_CRATE, 99)
+  dvTake(p, SMUG_CRATE, 99, 'smugglers')
   p.tell(TR('smug.dropped', SMUG_DEPOSIT).color('red'))
   addRep(p, -2, 'contraband_lost', 'smugglers')
 }
@@ -122,7 +122,7 @@ function smugContact(server, p) {
   if (dvCount(p, SMUG_CRATE) < 1) { sietchSays(p, 'smuggler_contact', TR('smug.contact_nocrate')); return }
   if (String(p.persistentData.getString('smug_fate')) == 'false') {
     smugClose(p, SMUG_DAY)
-    dvTake(p, SMUG_CRATE, 99)
+    dvTake(p, SMUG_CRATE, 99, 'smugglers')
     sietchSays(p, 'smuggler_contact', TR('smug.contact_false', SMUG_DEPOSIT))
     return
   }
@@ -131,8 +131,10 @@ function smugContact(server, p) {
   // written before the payment: a second click finds no contract
   smugClose(p, SMUG_DAY)
   p.persistentData.putInt('smug_done', p.persistentData.getInt('smug_done') + 1)
-  dvTake(p, SMUG_CRATE, 1)
-  dvGive(server, p, DV_MONEY.solari, pay + SMUG_DEPOSIT)
+  dvTake(p, SMUG_CRATE, 1, 'smugglers')
+  dvGive(server, p, DV_MONEY.solari, pay + SMUG_DEPOSIT, null)
+  ledNote(p, 'smugglers', pay)
+  ledNote(p, 'back.smugglers', SMUG_DEPOSIT)
   sietchSays(p, 'smuggler_contact', TR('smug.contact_paid', pay, SMUG_DEPOSIT))
   if (typeof commonXp == 'function') commonXp(p, 'deal')
   addRep(p, run.gain, 'contraband', 'smugglers')
@@ -174,7 +176,7 @@ ServerEvents.tick(e => {
     const d = p.persistentData
     if (now > d.getDouble('smug_until')) {
       smugClose(p, 0)
-      dvTake(p, SMUG_CRATE, 99)
+      dvTake(p, SMUG_CRATE, 99, 'smugglers')
       p.tell(TR('smug.expired', SMUG_DEPOSIT).color('red'))
       addRep(p, -3, 'contraband_lost', 'smugglers')
       return
