@@ -45,6 +45,8 @@ public final class Lifts {
     /** How far from the middle of the box, and how high above its roof, a carrier can hook it. */
     private static final double REACH = 6;
     private static final double HEIGHT = 20;
+    /** A carrier resting on the load it has just let go still finds it. */
+    private static final double TOUCH = 1;
     /** From this far a pilot is told how to come closer. */
     private static final double NEAR = 48;
     private static final int SWEEP = 20;
@@ -232,7 +234,7 @@ public final class Lifts {
             if (craft != ship && !craft.isRemoved() && STANDING.equals(craft.getName())) {
                 BoundingBox3dc box = craft.boundingBox();
                 double above = ship.boundingBox().minY() - box.maxY();
-                if (above >= 0 && above <= HEIGHT && Math.hypot(at.x() - (box.minX() + box.maxX()) / 2,
+                if (above >= -TOUCH && above <= HEIGHT && Math.hypot(at.x() - (box.minX() + box.maxX()) / 2,
                         at.z() - (box.minZ() + box.maxZ()) / 2) <= REACH) {
                     return craft;
                 }
