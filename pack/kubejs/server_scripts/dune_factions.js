@@ -81,6 +81,7 @@ EntityEvents.death(e => {
   const p = e.source.player
   if (!p) return
   const ent = e.entity, id = String(ent.type)
+  if (ent.tags.contains('dune_fnd_foe')) return   // of a founding mission (dune_found_houses.js): nobody's reputation moves
   const mine = getFaction(p)
   const camp = duneCampOf(ent)
   const raider = HARKONNEN.includes(id) ? pillardMaison(ent) : null // a raider dressed by dune_raids.js

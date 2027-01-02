@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Fonder la colonie",
-  "Placez l'hôtel de ville avec l'outil de construction, dans le style de votre Maison, puis utilisez le bloc pour fonder la colonie. Les quatre premiers colons arrivent seuls. Le terrain alentour est désormais à vous. Maison Atréides : il faut d'abord le titre, voyez l'officier du duc sur Caladan."
+  "Placez l'hôtel de ville avec l'outil de construction, dans le style de votre Maison, puis utilisez le bloc pour fonder la colonie. Les quatre premiers colons arrivent seuls. Le terrain alentour est désormais à vous. Si votre Maison exige d'abord un titre, votre conseiller dit où le gagner."
  ],
  "c025/builder": [
   "Le premier bâtisseur",
@@ -656,7 +656,7 @@
  ],
  "c00h/harkonnen_meet": [
   "Les ordres de Giedi Prime",
-  "Parlez à l'officier Harkonnen, derrière le comptoir de la Guilde au port spatial de Giedi Prime."
+  "Parlez à l'officier Harkonnen, derrière le comptoir de la Guilde au port spatial de Giedi Prime. Avant toute colonie, la ville doit vous faire confiance : aidez ses habitants."
  ],
  "c00h/harkonnen_ship": [
   "Le vaisseau pour Arrakis",
@@ -664,7 +664,7 @@
  ],
  "c00h/corrino_meet": [
   "La volonté de l'Empereur",
-  "Parlez au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain."
+  "Parlez au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain. Avant toute colonie, la ville doit vous faire confiance : aidez ses habitants."
  ],
  "c00h/corrino_ship": [
   "Le vaisseau pour Arrakis",
@@ -672,7 +672,7 @@
  ],
  "c00h/bene_gesserit_meet": [
   "La parole de l'Ordre",
-  "Parlez à la Révérende Mère, derrière le comptoir de la Guilde au port spatial de Wallach IX."
+  "Parlez à la Révérende Mère, derrière le comptoir de la Guilde au port spatial de Wallach IX. Avant toute colonie, la ville doit vous faire confiance : aidez ses habitants."
  ],
  "c00h/bene_gesserit_ship": [
   "Le vaisseau pour Arrakis",
