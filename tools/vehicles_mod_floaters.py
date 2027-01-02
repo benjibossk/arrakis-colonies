@@ -133,12 +133,13 @@ def shuttle():
         cube(b, -w, w, 10.2, 12, f0, f1, 'frame')
         cube(b, -w + 2, w - 2, 9.8, 11, f0 + 2, f1 - 2, 'glow')
         cube(b, -w + 3, w - 3, 9.4, 10.6, f0 + 3, f1 - 3, 'plate')
-    # cabin: an aisle from the door to the last row
-    for f in (23, 7, -9):
+    # cabin: the pilot alone in front, an aisle between the other rows
+    seat(b, 0, 20, 25, both=False, wide=5)                          # the pilot, in the middle: eyes level with the pane
+    for f in (9, -6, -22):
         seat(b, 12.25, 20, f, wide=5)
-    seat(b, 8.5, 20, -25)
-    pair(b, (7, 17), (18, 26), (34, 36.5), 'joint')
-    pair(b, (8, 17), (26, 28), (34, 36), 'screen')
+    seat(b, 0, 20, -22, both=False, wide=5)
+    cube(b, -10, 10, 18, 26, 37, 39.5, 'joint')
+    cube(b, -9, 9, 26, 28, 37, 39, 'screen')
     cube(b, -14, 14, 14, 40, -33, -31.5, 'joint')
     cube(b, -11, 0, 19, 29, -42, -34, 'crate')
     cube(b, 1, 11, 19, 27, -41, -34, 'crate')
@@ -366,8 +367,8 @@ MODELS = {name: vm.settle(lifted(build, LIFT[name])) for name, build in BUILD.it
 # seats in pixels (right, up, forward): divide by 16 for VehicleKind. width, height: collision box in blocks.
 SPECS = {
     'groundcar': {'seats': [(-8, 16, 8), (8, 16, 8), (-8, 16, -7), (8, 16, -7)], 'width': 2.75, 'height': 2.9},
-    'suspensor_shuttle': {'seats': [(-12.25, 20, 23), (12.25, 20, 23), (-12.25, 20, 7), (12.25, 20, 7), (-12.25, 20, -9), (12.25, 20, -9),
-                                    (-8.5, 20, -25), (8.5, 20, -25)], 'width': 3.25, 'height': 3.65},
+    'suspensor_shuttle': {'seats': [(0, 20, 25), (-12.25, 20, 9), (12.25, 20, 9), (-12.25, 20, -6), (12.25, 20, -6),
+                                    (-12.25, 20, -22), (0, 20, -22), (12.25, 20, -22)], 'width': 3.25, 'height': 3.65},
     'suspensor_spotter': {'seats': [(0, 23, -5)], 'width': 2.5, 'height': 3.2},
 }
 for _name, _spec in SPECS.items():

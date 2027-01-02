@@ -30,10 +30,10 @@ public enum VehicleKind {
             new Vec3(-0.5, 0.75, -0.625), new Vec3(0.5, 0.75, -0.625)),
     /** Closed transport for eight. Its nose and its tail reach far beyond the box: see HullRules. */
     SUSPENSOR_SHUTTLE("suspensor_shuttle", 3.25F, 3.65F, 60F, DriftRules.SHUTTLE_SPEED, DriftRules.SHUTTLE_ROAD_SPEED, 2.5F, 0F, 6,
-            new Vec3(-0.765625, 1.5, 1.4375), new Vec3(0.765625, 1.5, 1.4375),
-            new Vec3(-0.765625, 1.5, 0.4375), new Vec3(0.765625, 1.5, 0.4375),
-            new Vec3(-0.765625, 1.5, -0.5625), new Vec3(0.765625, 1.5, -0.5625),
-            new Vec3(-0.53125, 1.5, -1.5625), new Vec3(0.53125, 1.5, -1.5625)),
+            new Vec3(0, 1.5, 1.5625),
+            new Vec3(-0.765625, 1.5, 0.5625), new Vec3(0.765625, 1.5, 0.5625),
+            new Vec3(-0.765625, 1.5, -0.375), new Vec3(0.765625, 1.5, -0.375),
+            new Vec3(-0.765625, 1.5, -1.375), new Vec3(0, 1.5, -1.375), new Vec3(0.765625, 1.5, -1.375)),
     /** One seat in a glass ball over a turbine: quick, frail, no trunk. It stands on three legs when it stops. */
     SUSPENSOR_SPOTTER("suspensor_spotter", 2.5F, 3.2F, 25F, DriftRules.SPOTTER_SPEED, DriftRules.SPOTTER_SPEED, 4.5F, 0F, 3,
             new Vec3(0, 1.4375, -0.3125)),
