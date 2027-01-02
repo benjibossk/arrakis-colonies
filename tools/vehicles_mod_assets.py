@@ -43,7 +43,7 @@ FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72),
 
 
 def size_px(cube):
-    # box UV uses the floored integer size, like the game
+    # the texels that are painted; the game itself lays the box UV out with the exact sizes (see bleed)
     return [int(math.floor(s)) for s in cube['size']]
 
 
@@ -51,8 +51,8 @@ def pack_uv(model, width=256):
     cubes = [c for b in model.bones for c in b['cubes']]
     x = y = row = 0
     for c in sorted(cubes, key=lambda c: -(size_px(c)[1] + size_px(c)[2])):
-        dx, dy, dz = size_px(c)
-        w, h = 2 * dz + 2 * dx + 1, dz + dy + 1
+        dx, dy, dz = c['size']
+        w, h = math.ceil(2 * dz + 2 * dx - 1e-6) + 1, math.ceil(dz + dy - 1e-6) + 1
         if x + w > width:
             x, y, row = 0, y + row, 0
         c['uv'] = [x, y]
@@ -224,6 +224,25 @@ def paint_membrane(mat, w, h, pal):
     return img
 
 
+def bleed(tex, c):
+    """The game reads a box with its exact sizes, so a size with a fraction reaches past the painted texels and
+    shows a see-through slit. Each of those texels takes the colour of the nearest painted one of the same box."""
+    u, v = c['uv']
+    dx, dy, dz = c['size']
+    own = np.zeros(tex.shape[:2], bool)
+    for fu, fv, w, h in faces_uv(c).values():
+        own[fv:fv + h, fu:fu + w] = True
+    painted = np.argwhere(own)
+    if not len(painted):
+        return
+    for x0, x1, y0, y1 in ((dz, dz + 2 * dx, 0, dz), (0, 2 * dz + 2 * dx, dz, dz + dy)):
+        for y in range(v + int(y0), v + math.ceil(y1 - 1e-6)):
+            for x in range(u + int(x0), u + math.ceil(x1 - 1e-6)):
+                if not own[y, x]:
+                    near = painted[np.abs(painted - (y, x)).sum(axis=1).argmin()]
+                    tex[y, x] = tex[near[0], near[1]]
+
+
 def paint(model, size, pal, seed):
     tw, th = size
     tex = np.zeros((th, tw, 4))
@@ -251,6 +270,8 @@ def paint(model, size, pal, seed):
                 else:
                     img = paint_face(rng, mat, face, w, h, pal)
                 tex[v:v + h, u:u + w] = img
+            if mat not in ('wing_r', 'wing_l', 'tip_r', 'tip_l', 'fin', 'fan'):
+                bleed(tex, c)
     return Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8), 'RGBA')
 
 
