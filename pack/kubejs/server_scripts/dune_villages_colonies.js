@@ -283,6 +283,7 @@ function vcoLook(s, k, e, near) {
     vcoSteps = steps
   }
   if (String(col.getState()) != 'ACTIVE' || col.getServerBuildingManager().getTownHall() == null) return 0
+  if (size == VCO.capital) vcoLearn(col, e)
   const men = col.getCitizenManager(), n = Number(men.getCitizens().size()), room = Number(men.getMaxCitizens()), was = JSON.stringify(e), fresh = e.day != day
   if (vcoGrows(e, size, n, room, fresh, vcoAwake)) {
     for (let i = Math.min(size == VCO.capital ? VCO.many : 1, VCO.people[size] - n, room - n); i > 0; i--) men.spawnOrCreateCivilian(null, level, Java.loadClass('java.util.Collections').singletonList(col.getServerBuildingManager().getTownHall().getID()), true)
@@ -290,6 +291,20 @@ function vcoLook(s, k, e, near) {
   if (fresh) { townStock(col); e.day = day }
   if (JSON.stringify(e) != was) vcoSave(s)
   return n
+}
+// A colony holds 25 citizens at most until it has done its research: the one of a capital is done from the start.
+const VCO_LEARNED = ['minecolonies:civilian/keen', 'minecolonies:civilian/outpost']   // the second one brings the limit to 50
+function vcoLearn(col, e) {
+  const known = col.getResearchManager(), tree = known.getResearchTree(), all = Java.loadClass('com.minecolonies.api.MinecoloniesAPIProxy').getInstance().getGlobalResearchTree()
+  VCO_LEARNED.forEach(name => {
+    let id = ArkRL.parse(name), law = all.getResearch(id)
+    if (law == null || tree.hasCompletedResearch(id) == true) return
+    let done = new (Java.loadClass('com.minecolonies.core.research.LocalResearch'))(id, law.getBranch(), law.getDepth())
+    done.setState(Java.loadClass('com.minecolonies.api.research.util.ResearchState').FINISHED)
+    tree.addResearch(law.getBranch(), done)
+    law.getEffects().forEach(gift => known.getResearchEffects().applyEffect(gift))
+    delete e.full
+  })
 }
 // the chief is put back after two looks without them; only with a player close: their chunk is then loaded
 function vcoChief(s, k, v, law, level, near) {
