@@ -34,6 +34,7 @@ def ns(i): return i.split(':', 1) if ':' in i else ('minecraft', i)
 
 
 TEX, TEXI = [], {}
+SHARP = ('create_radar', 'createbigcannons')
 
 
 def tex(i):
@@ -42,7 +43,10 @@ def tex(i):
         if d is None: im = Image.new('RGBA', (16, 16), (255, 0, 255, 255))
         else:
             im = Image.open(io.BytesIO(d)).convert('RGBA'); w = im.width
-            im = im.crop((0, 0, w, min(w, im.height))).resize((16, 16), Image.BOX if w > 16 else Image.NEAREST)
+            im = im.crop((0, 0, w, min(w, im.height)))
+            if w > 16 and w <= 128 and a in SHARP and im.height >= w:  # cut-out atlases: averaging them would leave half-clear edges, drawn as glass
+                im.putalpha(im.getchannel('A').point(lambda v: 255 if v > 127 else 0))
+            else: im = im.resize((16, 16), Image.BOX if w > 16 else Image.NEAREST)
         TEXI[i] = len(TEX); TEX.append(np.array(im))
     return TEXI[i]
 
@@ -232,7 +236,7 @@ def render(path, out, views, size=(740, 520), cols=2, ground=False):
             c2 = cut and (cut[0], cut[1] + int(off['xyz'.index(cut[0])])); m = mesh(sz, pal, P, S, c2); cache[cut] = (m, ctx.buffer(m.tobytes()))
         m, vb = cache[cut]
         tr = np.array([TEX[int(t)][:, :, 3].min() < 250 for t in range(len(TEX))])[m[::3, 8].astype(int)]
-        ta = ctx.texture_array((16, 16, len(TEX)), 4, np.stack(TEX).tobytes()); ta.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.NEAREST); ta.build_mipmaps(); ta.use(0); dt.use(1)
+        ta = ctx.texture_array((16, 16, len(TEX)), 4, np.stack([t if len(t) == 16 else np.array(Image.fromarray(t).resize((16, 16), Image.NEAREST)) for t in TEX]).tobytes()); ta.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.NEAREST); ta.build_mipmaps(); ta.use(0); dt.use(1)
         pr['T'] = 0; pr['D'] = 1; pr['sun'] = tuple(sun)
         yaw = math.degrees(math.atan2(-sun[0], sun[2])); L = ortho(pts, yaw, math.degrees(math.asin(sun[1])), 1, 1)
         kind, a = v.split(':'); a = [float(i) for i in a.split(',')]

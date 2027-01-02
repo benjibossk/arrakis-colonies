@@ -7,7 +7,8 @@ const VCO_KEY = 'dune_colony_villages'
 const VCO = {
   scan: 100, reach: 4, every: 200, near: 110, back: 32,   // ticks, chunks, ticks, blocks, blocks
   step: 3, tries: 2, most: 200,                           // ticks between two steps of a founding; failures allowed; villages kept
-  people: [0, 5, 8, 14], folk: [0, 2, 3, 4], awake: 100,  // by size: citizens, other people; citizens grown over all the villages awake
+  people: [0, 5, 8, 14, 40], folk: [0, 2, 3, 4, 4], awake: 100,  // by size: citizens, other people; citizens grown over all the villages awake
+  capital: 4, wide: 160, many: 4,                         // the size of a capital; from how far it is looked after, in blocks; citizens it takes in at each look
   memo: 6000                                              // chunks known to hold no village
 }
 // the peoples and their worlds, two of them on Arrakis; the first word of the key of the place is the name of its structure
@@ -22,6 +23,10 @@ const VCO_PEOPLES = {
 }
 const VCO_KINDS = {}   // name of a structure -> { people, size }
 Object.keys(VCO_PEOPLES).forEach(h => [1, 2, 3].forEach(i => { VCO_KINDS['colony_' + h + '_' + i] = { h: h, size: i } }))
+// The capitals (tools/gen_caladan_capital.py): the seat of a House. A colony as the others, but no village of the register: no chief to challenge,
+// nobody takes it. start: the piece laid in the middle of the town, the first one being its ground. huts: how many it has, for it is too wide to be
+// loaded whole around one player. name: in Dune (the book)
+VCO_KINDS.caladan_keep = { h: 'atreides', size: VCO.capital, start: 1, huts: 38, name: 'Castle Caladan' }
 const vcoKind = k => VCO_KINDS[String(k).split(':')[0]] || null
 
 // ---------- rules, without the game (tools/test_colony_villages.js) ----------
@@ -115,7 +120,9 @@ function vcoFind(s, p) {
     if (start.isEmpty()) continue
     let at = start.get(0).getChunkPos(), k = kind + ':' + Number(at.x) + ',' + Number(at.z)
     if (vcoLoad(s)[k] || vcoNow == k || vcoQueue.some(q => q.k == k)) continue
-    let box = start.get(0).getBoundingBox(), mid = start.get(0).getPieces().get(0).getBoundingBox()
+    // in a world begun before the capital, the castle is one piece and no town: nothing to found there
+    if (Number(start.get(0).getPieces().size()) <= (VCO_KINDS[kind].start || 0)) { vcoEmpty[id] = true; continue }
+    let box = start.get(0).getBoundingBox(), mid = start.get(0).getPieces().get(VCO_KINDS[kind].start || 0).getBoundingBox()
     vcoQueue.push({ k: k, level: level, box: [box.minX(), box.minZ(), box.maxX(), box.maxZ()].map(Number),
       x: (Number(mid.minX()) + Number(mid.maxX())) >> 1, y: Number(mid.minY()), z: (Number(mid.minZ()) + Number(mid.maxZ())) >> 1 })
   }
@@ -144,6 +151,9 @@ function vcoSurvey(level, box) {
   return out
 }
 
+// every hut of a capital is known to its colony
+const vcoFull = (k, col) => vcoKind(k).huts > 0 && Number(col.getServerBuildingManager().getBuildings().size()) >= vcoKind(k).huts
+
 // ---------- the founding, step by step ----------
 const vcoHall = tile => String(tile.getBlockState().getBlock().getDescriptionId()).indexOf('townhall') >= 0
 function vcoSaveData(level) { return Java.loadClass('com.minecolonies.api.colony.savedata.IServerColonySaveData').getOrComputeSaveData(level) }
@@ -166,9 +176,9 @@ function vcoPlan(s, q) {
     () => {
       e.tries = 1
       all[q.k] = e
-      const v = vcoVillage(s, q.k, e)
-      if (!v) throw 'the register is full'
-      col = vcoSaveData(level).createColony(level, vilSietch(v), hall.getPosition())
+      const own = vcoKind(q.k).name, v = own ? null : vcoVillage(s, q.k, e)
+      if (!own && !v) throw 'the register is full'
+      col = vcoSaveData(level).createColony(level, own || vilSietch(v), hall.getPosition())
       if (col == null) throw 'refused by MineColonies'
       e.id = Number(col.getID())   // written at once: a stop of the server must not leave a colony nobody knows
       col.getRaiderManager().setCanHaveRaiderEvents(false)
@@ -186,7 +196,7 @@ function vcoPlan(s, q) {
   seen.huts.sort((a, b) => (vcoHall(b) ? 1 : 0) - (vcoHall(a) ? 1 : 0)).forEach(tile => vcoHutSteps(steps, () => col, level, tile, seen.things))
   steps.push(() => duneHabiller(col, law.dress))   // dune_colonies.js: the clothes and the names of the people
   steps.push(() => {
-    if (seen.whole) e.whole = 1
+    if (seen.whole || vcoFull(q.k, col)) e.whole = 1
     delete e.tries
     vcoSave(s)
     vcoFolk(s, q.k, e)
@@ -252,7 +262,7 @@ function vcoWork(s) {
 // ---------- the life of a village ----------
 let vcoAwake = 0   // citizens of the villages seen at the last look
 function vcoLook(s, k, e, near) {
-  const law = VCO_PEOPLES[vcoKind(k).h], size = vcoKind(k).size, level = vcoLevel(s, k), day = vilDay(s), v = vcoVillage(s, k, e)
+  const law = VCO_PEOPLES[vcoKind(k).h], size = vcoKind(k).size, level = vcoLevel(s, k), day = vilDay(s), v = vcoKind(k).name ? null : vcoVillage(s, k, e)
   if (v) vcoChief(s, k, v, law, level, near)
   if (!e.id) return 0
   const col = vcoCol(s, k, e)
@@ -270,18 +280,33 @@ function vcoLook(s, k, e, near) {
   if (!e.whole && !vcoNow) {   // houses which were not loaded at the founding
     let more = vcoSurvey(level, e.box), steps = []
     more.huts.forEach(tile => { if (Number(tile.getColonyId()) != e.id || col.getServerBuildingManager().getBuilding(tile.getPosition()) == null) vcoHutSteps(steps, () => col, level, tile, more.things) })
-    steps.push(() => { if (more.whole) { e.whole = 1; vcoSave(s) } })
+    steps.push(() => { if (more.whole || vcoFull(k, col)) { e.whole = 1; vcoSave(s) } })
     vcoNow = k
     vcoSteps = steps
   }
   if (String(col.getState()) != 'ACTIVE' || col.getServerBuildingManager().getTownHall() == null) return 0
+  if (size == VCO.capital) vcoLearn(col, e)
   const men = col.getCitizenManager(), n = Number(men.getCitizens().size()), room = Number(men.getMaxCitizens()), was = JSON.stringify(e), fresh = e.day != day
   if (vcoGrows(e, size, n, room, fresh, vcoAwake)) {
-    men.spawnOrCreateCivilian(null, level, Java.loadClass('java.util.Collections').singletonList(col.getServerBuildingManager().getTownHall().getID()), true)
+    for (let i = Math.min(size == VCO.capital ? VCO.many : 1, VCO.people[size] - n, room - n); i > 0; i--) men.spawnOrCreateCivilian(null, level, Java.loadClass('java.util.Collections').singletonList(col.getServerBuildingManager().getTownHall().getID()), true)
   } else if (n >= Math.min(VCO.people[size], room)) e.full = 1
   if (fresh) { townStock(col); e.day = day }
   if (JSON.stringify(e) != was) vcoSave(s)
   return n
+}
+// A colony holds 25 citizens at most until it has done its research: the one of a capital is done from the start.
+const VCO_LEARNED = ['minecolonies:civilian/keen', 'minecolonies:civilian/outpost']   // the second one brings the limit to 50
+function vcoLearn(col, e) {
+  const known = col.getResearchManager(), tree = known.getResearchTree(), all = Java.loadClass('com.minecolonies.api.MinecoloniesAPIProxy').getInstance().getGlobalResearchTree()
+  VCO_LEARNED.forEach(name => {
+    let id = ArkRL.parse(name), law = all.getResearch(id)
+    if (law == null || tree.hasCompletedResearch(id) == true) return
+    let done = new (Java.loadClass('com.minecolonies.core.research.LocalResearch'))(id, law.getBranch(), law.getDepth())
+    done.setState(Java.loadClass('com.minecolonies.api.research.util.ResearchState').FINISHED)
+    tree.addResearch(law.getBranch(), done)
+    law.getEffects().forEach(gift => known.getResearchEffects().applyEffect(gift))
+    delete e.full
+  })
 }
 // the chief is put back after two looks without them; only with a player close: their chunk is then loaded
 function vcoChief(s, k, v, law, level, near) {
@@ -318,7 +343,7 @@ ServerEvents.tick(e => {
   let awake = 0
   Object.keys(all).forEach(k => {
     if (!vcoKind(k) || k == vcoNow) return
-    const dim = VCO_PEOPLES[vcoKind(k).h].dim, near = men.filter(p => String(p.level.dimension) == dim && Math.hypot(p.x - all[k].x, p.z - all[k].z) < VCO.near)
+    const dim = VCO_PEOPLES[vcoKind(k).h].dim, near = men.filter(p => String(p.level.dimension) == dim && Math.hypot(p.x - all[k].x, p.z - all[k].z) < (vcoKind(k).name ? VCO.wide : VCO.near))
     if (!near.length) return
     try { awake += vcoLook(s, k, all[k], near) } catch (err) { console.error('[dune] the village ' + k + ' was not looked after: ' + err) }
   })

@@ -35,7 +35,7 @@
   "apart": {
    "area": [0, 0, 54, 51],
    "from": [
-    { "set": "dune:caladan_keep", "chunks": 1, "box": [-47, -8, 176, 215] },
+    { "set": "dune:caladan_keep", "chunks": 1, "box": [-110, -110, 113, 113] },
     { "set": "dune:caladan_village", "chunks": 1, "box": [-51, -18, 62, 43] },
     { "set": "dune:caladan_hamlet", "chunks": 1, "box": [0, 0, 44, 45] }
    ]

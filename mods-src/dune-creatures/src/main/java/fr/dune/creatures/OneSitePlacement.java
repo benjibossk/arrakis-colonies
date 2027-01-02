@@ -62,11 +62,12 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
      * and the one that asks for the least digging wins, water being the worst ground. See search() for the seeds
      * with no fair ground there. Without an answer: the usual search.
      */
-    public record Around(int from, int to, List<Integer> area) {
+    public record Around(int from, int to, List<Integer> area, Optional<List<Integer>> middle) {
         static final Codec<Around> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(0, 2000).fieldOf("from").forGetter(Around::from),
                 Codec.intRange(1, 2000).fieldOf("to").forGetter(Around::to),
-                Codec.intRange(-511, 511).listOf(4, 4).fieldOf("area").forGetter(Around::area)).apply(i, Around::new));
+                Codec.intRange(-511, 511).listOf(4, 4).fieldOf("area").forGetter(Around::area),
+                Codec.intRange(-511, 511).listOf(2, 2).optionalFieldOf("middle").forGetter(Around::middle)).apply(i, Around::new));
     }
 
     record Site(ChunkPos chunk, double digging) {}
@@ -106,6 +107,12 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
     /** A town site answers with the middle of its place, whichever way it turned: that is where /locate and the scripts send people. */
     @Override
     public BlockPos getLocatePos(ChunkPos chunk) {
+        // "middle", written like the area: the castle of the town, not its market
+        Optional<List<Integer>> middle = around.flatMap(Around::middle);
+        if (middle.isPresent()) {
+            return ClearOfPlacement.Footprint.turned(ClearOfPlacement.Footprint.rotation(seed, chunk.x, chunk.z), middle.get().get(0), middle.get().get(1))
+                    .offset(chunk.getMinBlockX(), 0, chunk.getMinBlockZ());
+        }
         return around.flatMap(town -> ground).flatMap(ClearOfPlacement.Ground::footprint).map(place -> place.middle(seed, chunk.x, chunk.z))
                 .orElseGet(() -> super.getLocatePos(chunk));
     }
@@ -191,7 +198,7 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
         Site rough = null;
         Map<Long, Integer> read = new ConcurrentHashMap<>();
         for (int wider = 0; wider <= 400 && (best == null || best.digging() > FAIR); wider += 200) {
-            Around ring = wider == 0 ? town : new Around(town.to() + wider - 200, town.to() + wider, town.area());
+            Around ring = wider == 0 ? town : new Around(town.to() + wider - 200, town.to() + wider, town.area(), town.middle());
             for (Site it : measured(density, levelSeed, ring, read)) {
                 if (best != null && it.digging() >= best.digging()) {
                     break;
@@ -210,6 +217,17 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
         return best != null ? new Found(best, true) : rough != null ? new Found(rough, false) : null;
     }
 
+    /** One point of the ground of a town every 16 blocks, in step with the chunks: turned towns read the same columns. */
+    static List<BlockPos> grid(List<Integer> area) {
+        List<BlockPos> points = new ArrayList<>();
+        for (int x = Math.ceilDiv(area.get(0), 16) * 16; x <= area.get(2); x += 16) {
+            for (int z = Math.ceilDiv(area.get(1), 16) * 16; z <= area.get(3); z += 16) {
+                points.add(new BlockPos(x, 0, z));
+            }
+        }
+        return points;
+    }
+
     /**
      * The chunks at the right distance, the least digging first. A column of ground is read once, every 16 blocks (turned towns share
      * them), row by row on all the processor cores: the level is still loading and has nothing else to do.
@@ -220,6 +238,7 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
         int x2 = town.area().get(2);
         int z2 = town.area().get(3);
         int reach = (town.to() + Math.max(Math.max(-x1, x2), Math.max(-z1, z2))) / 16 + 1;
+        List<BlockPos> grid = grid(town.area());
         Map<ChunkPos, long[]> grounds = new HashMap<>();
         Map<Integer, Set<Integer>> rows = new HashMap<>();
         for (int x = -reach; x <= reach; x++) {
@@ -230,18 +249,16 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
                 if (away < town.from() || away > town.to()) {
                     continue;
                 }
-                long[] columns = new long[((x2 - x1) / 16 + 1) * ((z2 - z1) / 16 + 1)];
+                long[] columns = new long[grid.size()];
                 int n = 0;
-                for (int dx = Math.ceilDiv(x1, 16) * 16; dx <= x2; dx += 16) {
-                    for (int dz = Math.ceilDiv(z1, 16) * 16; dz <= z2; dz += 16) {
-                        BlockPos at = ClearOfPlacement.Footprint.turned(turn, dx, dz).offset(x * 16, 0, z * 16);
-                        columns[n++] = at.asLong();
-                        if (!read.containsKey(at.asLong())) {
-                            rows.computeIfAbsent(at.getZ(), k -> new TreeSet<>()).add(at.getX());
-                        }
+                for (BlockPos point : grid) {
+                    BlockPos at = ClearOfPlacement.Footprint.turned(turn, point.getX(), point.getZ()).offset(x * 16, 0, z * 16);
+                    columns[n++] = at.asLong();
+                    if (!read.containsKey(at.asLong())) {
+                        rows.computeIfAbsent(at.getZ(), k -> new TreeSet<>()).add(at.getX());
                     }
                 }
-                grounds.put(new ChunkPos(x, z), Arrays.copyOf(columns, n));
+                grounds.put(new ChunkPos(x, z), columns);
             }
         }
         rows.entrySet().parallelStream().forEach(row -> {
