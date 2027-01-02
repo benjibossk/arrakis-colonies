@@ -190,9 +190,10 @@ A name in the cells is a price computed in the script.
 | server_scripts/dune_camps.js |  | price list in the script |
 | server_scripts/dune_domes.js |  | price list in the script |
 | server_scripts/dune_factions.js | price.sell | price.buy, 16, ERA_OUTFIT_PRICE[s], 60, 64 + 56, 64, x[1] |
+| server_scripts/dune_floaters.js |  | 64 + 16, 64 + 64 |
 | server_scripts/dune_found.js |  | price list in the script |
 | server_scripts/dune_groundcars.js |  | 64 |
-| server_scripts/dune_scarab.js |  | 96 + 64 |
+| server_scripts/dune_scarab.js |  | 64 + 64 |
 | server_scripts/dune_sled.js |  | 64 + 32 |
 | server_scripts/dune_villages_town.js |  | price list in the script |
 | server_scripts/dune_water_poison.js | WP.sale[f] |  |
