@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EPE",
+  "CBC",
+  " S "
+ ],
+ "key": {
+  "E": {
+   "item": "create:electron_tube"
+  },
+  "P": {
+   "item": "create:precision_mechanism"
+  },
+  "C": {
+   "item": "create:cogwheel"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "id": "dune_defenses:turret_control",
+  "count": 1
+ }
+}

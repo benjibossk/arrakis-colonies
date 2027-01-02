@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "dune_defenses:turret_control",
+  "dune_defenses:turret_part"
+ ]
+}

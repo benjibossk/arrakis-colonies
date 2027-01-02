@@ -1,0 +1,21 @@
+{
+ "name": "Tourelle de toit",
+ "icon": "dune_defenses:turret_control",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "flag": "mod:dune_defenses",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Une tourelle antiaérienne qui sort d'un toit. Posez la commande de tourelle deux blocs au-dessus du sol, puis cliquez : le plan apparaît couche par couche, et un message nomme le prochain bloc. La rotation, 16 tr/min ou plus, entre par l'arbre du bas, du côté où vous étiez.$(br2)Accroupi, un clic change le plan : Atréides ou Harkonnen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Plan complet : cliquez pour assembler. Mettez des missiles dans les deux tonneaux de la base. La tourelle tire seule sur les ennemis volants, jamais sur un joueur ni son vaisseau.$(br2)Un signal de redstone la garde sortie. Accroupi, un clic la range et vous rend tous les blocs."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Gardez-la sortie quand le danger approche. Une tourelle tenue sortie par la redstone est prête à tirer. Rangée, elle doit d'abord sortir, puis viser : contre un chercheur-tueur, rapide, elle peut tirer trop tard.$(br2)Un levier ou tout signal de redstone continu sur la commande suffit."
+  }
+ ]
+}

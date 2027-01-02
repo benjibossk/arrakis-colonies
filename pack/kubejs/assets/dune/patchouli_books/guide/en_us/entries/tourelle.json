@@ -1,0 +1,21 @@
+{
+ "name": "Roof Turret",
+ "icon": "dune_defenses:turret_control",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "flag": "mod:dune_defenses",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "An anti-air turret that rises out of a roof. Set the turret control two blocks above the floor, then click it: the plan appears layer by layer, and a message names the next block. Rotation, 16 RPM or more, comes in by the low shaft, on the side you placed it from.$(br2)Sneak and click to change the plan: Atreides or Harkonnen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Plan complete: click to assemble. Put missiles in the two barrels of the base. The turret fires by itself at flying enemies, never at a player or their ship.$(br2)A redstone signal keeps it raised. Sneak and click to stow it and get every block back."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Keep it raised when danger is near. A turret held raised by redstone is ready to fire. A stowed one must first come out, then aim: against a fast hunter-seeker, it may fire too late.$(br2)A lever or any steady redstone signal on the control is enough."
+  }
+ ]
+}
