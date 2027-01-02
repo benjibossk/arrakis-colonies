@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -110,7 +111,20 @@ public final class TownStructure extends Structure {
         if (!any || pos.getY() < (vein ? WATER - VEIN : WATER) || !level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
             return false;
         }
-        ChunkAccess chunk = level.getChunk(pos);
+        if (paved(level, level.getChunk(pos), pos, vein)) {
+            return true;
+        }
+        // the clearing before a gate may end in a chunk that does not know the town: the ones beside it do
+        for (Direction side : vein ? List.<Direction>of() : Direction.Plane.HORIZONTAL) {
+            int x = (pos.getX() >> 4) + side.getStepX(), z = (pos.getZ() >> 4) + side.getStepZ();
+            if (level.hasChunk(x, z) && paved(level, level.getChunk(x, z), pos, false)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean paved(WorldGenLevel level, ChunkAccess chunk, BlockPos pos, boolean vein) {
         for (var entry : chunk.getAllReferences().entrySet()) {
             if (entry.getKey() instanceof TownStructure town) {
                 for (long start : entry.getValue()) {
