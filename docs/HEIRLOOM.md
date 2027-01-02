@@ -10,18 +10,18 @@ Open: `/dune_heirloom on|off|status` (operators). Players type nothing: they rig
   10). No outsider sees it. The Fremen take spice, not Imperial coin.
 
 ## What the blade keeps (all on the item)
-- A name, bought once: 20 solari, or 8 spice for a krys. An anvil name can be kept.
+- A name, bought once: 20 solari, for a krys too. An anvil name can be kept.
 - Notable victories, each foe once, so nothing can be farmed: ritual duels (not the lessons of the ladder of blades),
   champions, the Warden, a great battle per House fought, a siege held per doctrine. The blade in hand keeps it, or else
   one in the hotbar.
 - The bearer and three past bearers. The last four victories are written on it.
 
 ## Steps
-| Victories | Total gain | Materials | Price (solari / krys spice) |
+| Victories | Total gain | Materials | Price in solari (a weapon / a krys) |
 | --- | --- | --- | --- |
-| 3 | +0.5 damage | 8 iron, 4 leather | 60 / 16 |
-| 7 | +0.75 damage | 16 iron, 2 diamonds | 120 / 32 |
-| 14 | +1 damage | 4 diamonds, 1 netherite scrap | 250 / 64 |
+| 3 | +0.5 damage | 8 iron, 4 leather | 60 / 40 |
+| 7 | +0.75 damage | 16 iron, 2 diamonds | 120 / 80 |
+| 14 | +1 damage | 4 diamonds, 1 netherite scrap | 250 / 160 |
 
 Each step also repairs the blade. Damage goes on a blow struck by hand only. Blade damage runs from 5 to 8 today: the cap
 is +1, less than one level of Sharpness stacked on better loot (Sharpness III is +2), so a better blade stays better.
