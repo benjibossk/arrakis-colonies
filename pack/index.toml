@@ -27150,11 +27150,11 @@ hash = "eb70383cbcf58e0a4cf9f495bdfdcaa9369496b3ac7523b1c5ad893c74fd0861"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ladder.js"
-hash = "e343fd4cded716129ed769e0eba82cd22a5e49251e563275887207a978090333"
+hash = "1af4ad318f7937ea9376a2832934df28efe96fa8dd9b005a6ad9c67bb21015d8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ladder_engine.js"
-hash = "ca452c00d17240b78e9d45fb1bd08846bfea6e030a9242546cbf43c2c6abb45e"
+hash = "60ece7885d4155c936eb82682a601f1f7288e8546942d934a8b6dfcaa47c1bf6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_landing.js"

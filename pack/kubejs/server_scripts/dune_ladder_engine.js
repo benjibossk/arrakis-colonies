@@ -11,6 +11,7 @@ const LAD = {
                       // at most (MineColonies): alone, it takes 1 + 3 + 1 to reach the five colonies
   away: 14,           // real days without the head of the House after which the title goes to the heir
   closed: 1,          // real days: a server closed for longer than this was closed to everybody, and that time does not count
+  rival: 7,           // game days after asking to be the heir from which a rival may challenge a head who is present
   envoy: 6,           // missions that are worth the victories of an officer: the way of those who do not fight
   friend: 30,         // standing at which another House is an ally of the throne
   walls: 3,           // sieges won that are worth the audience, for those the Emperor will not receive
@@ -171,7 +172,9 @@ function ladGive(H, post, who) {
 // what a rival still misses: everything but the capital, since the head holds it and the battle is fought for it
 const ladRival = f => ladMissing(7, f).filter(x => x.id != 'capital')
 // Why `from` cannot challenge the head of their House, '' when they can
-const ladNoFight = (H, id, st, f) => (!H.head ? 'free' : H.head.id == id ? 'self' : H.fight ? 'busy' : st.lv < LAD_OWN || ladRival(f).length ? 'step' : '')
+// A rival is the heir, or a region master who asked LAD.rival game days ago: a head who is present names nobody, and is challenged
+const ladContender = (st, f) => st.lv >= LAD_OWN || (st.lv == LAD_OWN - 1 && !!f.aim && st.ask > 0 && ladNum(f.day) + 1 - st.ask >= LAD.rival)
+const ladNoFight = (H, id, st, f) => (!H.head ? 'free' : H.head.id == id ? 'self' : H.fight ? 'busy' : !ladContender(st, f) || ladRival(f).length ? 'step' : '')
 function ladOpenFight(H, from, day) {
   H.fight = { from: { id: from.id, name: from.name }, to: { id: H.head.id, name: H.head.name }, day: day }
   return H.fight
