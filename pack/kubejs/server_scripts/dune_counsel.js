@@ -105,6 +105,7 @@ const CSL_PAGES = {
   ],
   self: [
     ['dune_ladder', 'csl.go.ladder', 'gold'],
+    ['dune_tribute card', 'tbt.go.card', 'gold', s => typeof tbtOn == 'function' && tbtOn(s)],
     ['dune_great', 'gb.title', 'gold', s => gbOn(s)],
     ['dune_towns', 'spc.title', 'gold', s => gbOn(s)],
     ['dune_rank', 'csl.go.rank', 'gold', s => rnkOn(s)],
@@ -169,6 +170,8 @@ function cslStep(s, p) {
   if (!f) return { key: 'oath', go: ['oath.open', 'aqua', '/ftbquests open_book'] }
   if (homePlanet(p) !== '') return cslFound(s, p) || { key: 'home' }
   if (battleMem.run) return { key: 'battle', go: ['csl.go.battle', 'red', '/dune_battle'] }
+  // late with the tribute, or a raid of the throne told: it comes before the rest (dune_tribute.js)
+  if (typeof tbtPressing == 'function' && tbtPressing(s, p)) return { key: 'tribute', go: ['tbt.go.card', 'gold', '/dune_tribute card'] }
   const ops = opsLoad(s)
   if (opsLive(ops)) return { key: 'mission_run', args: [opsName(ops.run)], go: ['csl.go.mission', 'gold', '/dune_mission'] }
   if (!dvQuestDone(p, DV_ACT_ONE)) return { key: 'suit', go: ['oath.open', 'aqua', '/ftbquests open_book'] }

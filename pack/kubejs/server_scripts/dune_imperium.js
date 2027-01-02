@@ -62,6 +62,7 @@ function tributeSettle(s, p, ids, debt) {
 // The quest book has just taken TRIBUTE_BOOK. Each member of the team claims the reward of the quest: only the
 // first one settles the account, the others find a clock that has just started again.
 function tributeBook(s, p) {
+  if (typeof tbtOn == 'function' && tbtOn(s) && tbtFromBook(s, p)) return   // dune_tribute.js
   const ids = tributeTeam(p), clock = tributeRead(s, 'dune_tribute', ids)
   if (clock >= 0 && clock < TRIBUTE_DAY) return
   const more = tributePrice(s, ids) - TRIBUTE_BOOK
@@ -158,6 +159,7 @@ function tributeMinute(s, p, seen) {
   const before = tributeRead(s, 'dune_tribute', ids)
   if (before < 0) return
   const online = s.players.filter(q => ids.indexOf(String(q.uuid)) >= 0)
+  if (typeof tbtOn == 'function' && tbtOn(s)) { tbtTurn(s, ids, online); return }   // dune_tribute.js
   const due = difficulty(s).days * TRIBUTE_DAY, now = before + 1200
   if (now >= due && tributeUnpaid(s, ids, online)) { tributeWrite(s, 'dune_tribute', ids, Math.max(0, due - 2 * TRIBUTE_DAY)); return }
   if (before < due - TRIBUTE_DAY && now >= due - TRIBUTE_DAY) online.forEach(q => q.tell(TR('imperium.tribute_warning').color('gold')))
@@ -178,6 +180,7 @@ function basharNear(p) {
   return p.level.getEntities().find(en => en.tags.contains('dune_npc_sardaukar_bashar') && en.distanceToSqr(p) < 64)
 }
 function payTribute(s, p) {
+  if (typeof tbtOn == 'function' && tbtOn(s)) { tbtPayAt(s, p, false); return }   // dune_tribute.js
   if (!p.isAlive()) return
   if (!basharNear(p)) { p.tell(TR('imperium.bashar_far').color('red')); return }
   const days = tributeDays(s, p)
@@ -195,6 +198,7 @@ ItemEvents.entityInteracted(e => {
   if (!p || !e.server || String(e.target.type) !== 'easy_npc:humanoid' || !e.target.tags.contains('dune_npc_sardaukar_bashar')) return
   if (String(e.hand) !== 'MAIN_HAND' || p.isCrouching()) return
   if (homePlanet(p) !== '' && getFaction(p) === 'corrino') return // he gives the mission first (dune_homeworld.js)
+  if (typeof tbtOn == 'function' && tbtOn(e.server)) { tbtBashar(e.server, p); return }   // dune_tribute.js
   const days = tributeDays(e.server, p)
   if (days < 0) { basharSays(p, TR('imperium.bashar_free')); return }
   if (days == 0) { basharSays(p, TR('imperium.bashar_paid', tributeLeft(e.server, p))); return }
@@ -212,6 +216,10 @@ ServerEvents.commandRegistry(e => {
   }
   e.register(C.literal('dune_tribute')
     .executes(later(payTribute))
+    // the buttons of the lot tribute_debt (dune_tribute.js)
+    .then(C.literal('card').executes(later((s, p) => tbtCard(s, p))))
+    .then(C.literal('part').executes(later((s, p) => { if (tbtOn(s)) tbtPayAt(s, p, true) })))
+    .then(C.literal('peace').executes(later((s, p) => tbtPeaceAt(s, p))))
     // operators: the raid at once, to test it
     .then(C.literal('raid').requires(s => s.hasPermission(2)).then(C.argument('player', A.PLAYER.create(e)).executes(c => {
       const p = A.PLAYER.getResult(c, 'player')

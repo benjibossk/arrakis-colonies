@@ -1,0 +1,20 @@
+{
+ "name": "Un tribut qui grandit",
+ "icon": "dunemm:emperor_assignment",
+ "category": "dune:coop",
+ "sortnum": 9,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Si votre conseiller affiche une ligne $(l)Le tribut de l'Empereur$(), cette page est pour vous.$(br2)Le prix suit votre ville : ses habitants et son hôtel de ville, jusqu'au $(l)double$() du prix de votre Maison. Le conseiller dit ce que vous devez, jusqu'à quand, et la suite. Payez près de lui ou près du Bashar."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Un retard$() : une dette, plus de nouvel échelon, et l'Empire achète votre épice moins cher.$(br2)$(l)Deux retards$() : un raid, annoncé un jour avant. Perdu, un quart de vos entrepôts s'en va.$(br2)$(l)Trois retards$() : le duc perd son titre. Payez, puis gagnez une mission pour le réclamer.$(br2)Votre ville et ses bâtiments ne sont jamais pris."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Trois raids repoussés$() et vous êtes une Maison rebelle : plus de tribut, titres gardés, les contrebandiers paient mieux. Corrino ne vend plus rien, et un raid vient tous les trois jours joués.$(br2)Deux sorties : le $(l)trône$() par la guerre, ou la $(l)paix$() : la dette payée et la confiance de deux autres Maisons."
+  }
+ ]
+}

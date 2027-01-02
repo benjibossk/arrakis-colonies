@@ -1,0 +1,20 @@
+{
+ "name": "Ein wachsender Tribut",
+ "icon": "dunemm:emperor_assignment",
+ "category": "dune:coop",
+ "sortnum": 9,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Zeigt euer Berater die Zeile $(l)Der Tribut des Imperators$(), gilt diese Seite für euch.$(br2)Der Preis folgt eurer Stadt: Bürger und Rathaus, bis zum $(l)Doppelten$() des Preises eures Hauses. Der Berater sagt, was ihr schuldet, bis wann und was folgt. Zahlt bei ihm oder beim Bashar."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Einmal zu spät$(): Schulden, keine neue Stufe, und das Imperium zahlt weniger für euer Spice.$(br2)$(l)Zweimal$(): ein Überfall, einen Tag vorher gemeldet. Verloren: ein Viertel eurer Lager ist weg.$(br2)$(l)Dreimal$(): Der Herzog verliert den Titel. Zahlt und gewinnt dann eine Mission.$(br2)Stadt und Gebäude werden nie genommen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Drei Überfälle abgewehrt$(), und ihr seid ein rebellisches Haus: kein Tribut, Titel bleiben, Schmuggler zahlen mehr. Corrino verkauft nichts, und alle drei gespielten Tage kommt ein Überfall.$(br2)Zwei Auswege: der $(l)Thron$() durch Krieg oder $(l)Frieden$(): Schulden zahlen und das Vertrauen zweier Häuser haben."
+  }
+ ]
+}

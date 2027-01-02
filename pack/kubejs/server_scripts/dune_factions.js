@@ -181,8 +181,9 @@ function offers(f, p) {
   }
   const war = warMarket(warGet(p.server)).state
   const price = typeof ltwPrice == 'function' ? ltwPrice(war, p.server) : WAR_PRICES[war] // dune_war_engine.js, dune_latewar.js
+  const sell = typeof tbtSpice == 'function' ? tbtSpice(p, f, price.sell) : price.sell   // dune_tribute.js: less from the Empire when late
   // spice is a good like another: the caravans buy it and sell it, nothing is paid with it (docs/SPICE_PAYMENTS.md)
-  const list = [`{buy:{id:"dunemm:spice",count:4},sell:{id:"dune:solari",count:${price.sell}},maxUses:32,rewardExp:0b}`, `{buy:{id:"dune:solari",count:${price.buy}},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
+  const list = [`{buy:{id:"dunemm:spice",count:4},sell:{id:"dune:solari",count:${sell}},maxUses:32,rewardExp:0b}`, `{buy:{id:"dune:solari",count:${price.buy}},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
   // up to two stacks: [id, count], [id, count]
   const deal = (a, b, sid, uses) => `{buy:{id:"${a[0]}",count:${a[1]}},${b ? `buyB:{id:"${b[0]}",count:${b[1]}},` : ''}sell:{id:"${sid}",count:1},maxUses:${uses},rewardExp:0b}`
   // Off-world imports: nothing of this grows or lies under the sand of Arrakis
@@ -254,6 +255,7 @@ const CARAVAN_BANNED = {
 function caravanMayCome(p, f) {
   const banned = CARAVAN_BANNED[String(p.level.dimension)]
   if (banned && banned.indexOf(f) >= 0) return false
+  if (typeof tbtShunned == 'function' && tbtShunned(p, f)) return false   // dune_tribute.js: no Imperial caravan for a rebel House
   // Fremen cross the open sand at night only
   return f != 'fremen' || p.server.overworld().dayTime() % 24000 > 13000
 }

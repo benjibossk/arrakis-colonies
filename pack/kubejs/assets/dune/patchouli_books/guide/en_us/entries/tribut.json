@@ -1,0 +1,20 @@
+{
+ "name": "A tribute that grows",
+ "icon": "dunemm:emperor_assignment",
+ "category": "dune:coop",
+ "sortnum": 9,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "If your counsellor shows a line $(l)The Emperor's tribute$(), this page is for you.$(br2)The price follows your town: its citizens and its town hall, up to $(l)twice$() the price of your House. The counsellor says what you owe, until when, and what comes next. Pay beside him or beside the Bashar."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Late once$(): a debt, no new step on the ladder of power, and the Empire pays less for your spice.$(br2)$(l)Late twice$(): a raid, told a day before. Lost, a quarter of your warehouses leaves.$(br2)$(l)Late three times$(): the duke loses the title. Pay, then win a mission to claim it again.$(br2)Your town and its buildings are never taken."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Three raids beaten$() and you are a rebel House: no tribute, titles kept, smugglers pay more. Corrino sells you nothing, and raids come every three days you play.$(br2)Two ways out: claim the $(l)throne$() by war, or make $(l)peace$(): pay the debt and have the trust of two other Houses."
+  }
+ ]
+}
