@@ -82,15 +82,41 @@ function newcomer(p) {
   return getFaction(p) == '' && !p.isCreative() && !p.isSpectator()
     && (!p.persistentData.getBoolean('dune_arrived') || hlWaiting(p))
 }
+// The hold can refuse to be placed in the first seconds of a new world: it is tried again a few times before the
+// newcomer lands at the wreck instead. False while the arrival is still pending.
+const ARRIVE_TRIES = 5, ARRIVE_WAIT = 20
+const arriving = {} // uuid -> failed tries
 function sendToArrakis(server, p) {
-  if (String(p.level.dimension) === 'dune:arrakis') return
+  if (String(p.level.dimension) === 'dune:arrakis') return true
+  if (arriving[String(p.uuid)] !== undefined) return false
+  return arrive(server, p)
+}
+function arrive(server, p) {
+  const id = String(p.uuid)
   if (newcomer(p)) {
-    if (hlInHold(p) && hlWaiting(p)) return
-    if (hlOath(server, p)) return
+    if (hlInHold(p) && hlWaiting(p)) { delete arriving[id]; return true }
+    if (hlOath(server, p)) { delete arriving[id]; return true }
+    var tries = (arriving[id] || 0) + 1
+    if (tries < ARRIVE_TRIES) {
+      arriving[id] = tries
+      graceful(server, p)
+      server.scheduleInTicks(ARRIVE_WAIT, () => arriveAgain(server, id))
+      return false
+    }
+    console.error('[dune] the hold refused ' + ARRIVE_TRIES + ' times: landing at the wreck')
   }
+  delete arriving[id]
   const site = landOf(p)
   if (site) landAt(server, p, site)
   else toWreck(server, p)
+  return true
+}
+function arriveAgain(server, id) {
+  var q = null
+  server.players.forEach(p => { if (String(p.uuid) === id) q = p })
+  // gone in the meantime: the next login starts over
+  if (!q || String(q.level.dimension) !== 'minecraft:overworld') { delete arriving[id]; return }
+  if (arrive(server, q)) welcome(server, q)
 }
 function toWreck(server, p) {
   const y = crashSite(server)
@@ -206,11 +232,16 @@ PlayerEvents.respawned(e => {
 
 PlayerEvents.loggedIn(e => {
   const p = e.player
-  if (String(p.level.dimension) === 'minecraft:overworld') sendToArrakis(e.server, p)
-  if (hlWaiting(p)) e.server.scheduleInTicks(100, () => wreckReady(e.server))
+  if (String(p.level.dimension) === 'minecraft:overworld' && !sendToArrakis(e.server, p)) return
+  welcome(e.server, p)
+})
+
+// Once the player is where they belong: the starter kit and the first words, once per player.
+function welcome(server, p) {
+  if (hlWaiting(p)) server.scheduleInTicks(100, () => wreckReady(server))
   if (!p.persistentData.getBoolean('dune_arrived')) {
     p.persistentData.putBoolean('dune_arrived', true)
-    graceful(e.server, p)
+    graceful(server, p)
     showGuide(p)
     ;[GUIDE_BOOK(), 'ftbquests:book', 'legendarysurvivaloverhaul:canteen', '4x legendarysurvivaloverhaul:purified_water_bottle', '8x minecraft:bread', 'minecraft:torch',
       '6x dunemm:plastic_fibers', // a literjon and a stillsuit hood before the 10 min of heat immunity run out
@@ -218,11 +249,10 @@ PlayerEvents.loggedIn(e => {
       .forEach(i => p.give(i))
     if (hlWaiting(p)) {
       p.persistentData.putBoolean('dune_landfall', true) // the first steps on Arrakis are still to come
-      e.server.runCommandSilent(`title ${p.username} title ${TJ('heighliner.title', 'gold')}`)
-      e.server.runCommandSilent(`title ${p.username} subtitle ${TJ('welcome.choose', 'yellow')}`)
-    } else landfall(e.server, p, 1)
+      server.runCommandSilent(`title ${p.username} title ${TJ('heighliner.title', 'gold')}`)
+      server.runCommandSilent(`title ${p.username} subtitle ${TJ('welcome.choose', 'yellow')}`)
+    } else landfall(server, p, 1)
   } else {
     if (String(p.level.dimension) === 'dune:arrakis') p.tell(TR('welcome.back').color('yellow'))
   }
-})
-
+}

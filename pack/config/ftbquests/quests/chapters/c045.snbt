@@ -68,7 +68,7 @@
 			icon: { count: 1, id: "minecraft:lectern" }
 			id: "7408232F611588FB"
 			rewards: [
-				{ count: 16, id: "37889FEB89EC8B55", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_pot {p} 16", icon: { count: 1, id: "dune:solari" }, id: "37889FEB89EC8B55", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "minecraft:lectern" }, id: "5273B29611D9F421", type: "custom" }

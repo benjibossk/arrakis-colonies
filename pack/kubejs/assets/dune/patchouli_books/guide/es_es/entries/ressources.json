@@ -72,7 +72,7 @@
   {
    "type": "patchouli:text",
    "anchor": "fuels",
-   "text": "$(l)Dos combustibles$()$(br2)$(l)El aceite de semillas$() es el combustible de las primeras horas. Prensa semillas con Create y un surtidor llena el bidón vacío. Sirve para la moto, el buggy, el coche terrestre y la lanzadera.$(br2)$(l)El combustible de especia$() va en todos los motores y dura más. Los ornitópteros rechazan el aceite y las demás naves solo aceptan este.$(br2)Clic derecho en el vehículo o en el timón de la nave."
+   "text": "$(l)Dos combustibles$()$(br2)$(l)El aceite de semillas$() es el combustible de las primeras horas. Prensa semillas con Create y un surtidor llena el bidón vacío.$(br2)$(l)El combustible de especia$() va en todos los motores y dura más. Salvo la lanzadera, las naves solo aceptan este.$(br2)Clic derecho en el vehículo o en el timón de la nave."
   },
   {
    "type": "patchouli:text",

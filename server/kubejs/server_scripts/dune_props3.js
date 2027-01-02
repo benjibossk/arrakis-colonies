@@ -51,7 +51,7 @@ const P3_MASTERS = [
   { who: 'armsmaster_hk', side: 'harkonnen', foe: 'atreides', officer: 'harkonnen_officer', outfit: 'swordmaster_hk' }
 ]
 const P3 = { lessons: 5, base: 60, perGuard: 20, tips: 4 }
-const P3_SPOTS = [[2, 0], [-2, 0], [0, 2], [0, -2], [3, 1], [-3, -1], [1, 3], [-1, -3]]
+const P3_SPOTS = [[3, 0], [-3, 0], [2, 0], [-2, 0], [0, 2], [0, -2], [3, 1], [-3, -1], [1, 3], [-1, -3]]
 
 // a free place with ground under it, next to the officer
 function p3Spot(level, en) {

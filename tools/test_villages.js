@@ -1069,7 +1069,7 @@ function told(b, sites, over) {
   const t = raid(b, 'atreides', over); t.VIL.raid = 0; t.w.sites = sites
   return Object.assign(t, { look: n => { t.p.said.length = 0; t.tick(100 * (n || 1)) }, folk: () => t.put('minecolonies:citizen', [], 4, -7, 'dune:caladan') })
 }
-const RUMOUR_SITES = { caladan_village: [[-1, -1, -8, -8], [0, 0, 300, 400]], caladan_keep: [[-1, 0, -800, 900]], caladan_hamlet: [[0, 0, 40, 30]] }
+const RUMOUR_SITES = { caladan_village: [[-1, -1, -8, -8], [0, 0, 300, 400]], caladan_hamlet: [[0, 0, 40, 30], [-1, 0, -800, 900]] }
 test('a rumour names a real place, and who goes there is thanked', b => {
   const t = told(b, RUMOUR_SITES), { p } = t
   t.look(3)
@@ -1084,6 +1084,9 @@ test('a rumour names a real place, and who goes there is thanked', b => {
   assert.strictEqual(t.vilOwn(t.v(), p.uuid), was + 4)
   t.look(2); assert(!t.heard(p, 'vil.found'), 'thanked twice')
   p.x = 0; p.z = -7; t.run(p, 'dune_village'); assert(p.said.some(m => /rumour/.test(m.key)), 'a place found is still a rumour')
+})
+test('the castle of Caladan is no rumour: there is one, and the story leads there', b => {
+  assert(!boot(b).VRU_WORLDS['dune:caladan'].some(o => o[0] == 'caladan_keep'))
 })
 test('a place nobody spoke of is not thanked', b => {
   const t = told(b, RUMOUR_SITES), { p } = t
@@ -1298,7 +1301,7 @@ function checkTexts() {
   vm.runInNewContext(/^const VIL_COMMON = .*$/m.exec(read('dune_villages_houses.js'))[0].replace('const VIL_COMMON =', '')).forEach(k => add('v.' + k))
   ;['wet', 'steep', 'failed'].forEach(k => add('town.' + k)); Object.keys(t.VIL_TOWNS).forEach(k => add('town.heard.' + k)); Object.keys(t.TOWN_GUESTS).forEach(k => add('guest.' + k))
   t.peoples.forEach(h => add('folk.' + h)); Object.keys(t.VRD_TROOPS).forEach(k => add('raid.foe.' + k))
-  ;['chief', 'sworn', 'dead', 'left'].forEach(k => add('past.' + k)); Object.values(t.VRU_WORLDS).forEach(l => l.forEach(o => add('place.' + o[1])))
+  ;['chief', 'sworn', 'dead', 'left'].forEach(k => add('past.' + k)); Object.values(t.VRU_WORLDS).forEach(l => l.forEach(o => add('place.' + o[1]))); add('place.keep')   // the castle, still in the minds of players of an older world
   ;['corrino.bailiff', 'smugglers.captain', 'bene_gesserit.proctor'].forEach(add)   // the presets of their chiefs
   ;['vil_on', 'vil_towns', 'vil_town_seek', 'vil.never', 'vil.gift'].forEach(k => seen.delete('dune.' + k)); seen.delete('dune.vil.town.heard.')
   assert.deepEqual([keys.filter(k => !seen.has(k)), [...seen].filter(k => !keys.includes(k))], [[], []], 'texts nobody says, words without text')

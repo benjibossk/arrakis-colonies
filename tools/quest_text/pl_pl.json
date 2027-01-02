@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Założenie kolonii",
-  "Postaw ratusz narzędziem budowlanym w stylu swojego Rodu, a potem użyj bloku, by założyć kolonię. Pierwszych czterech osadników przybędzie samo. Ziemia wokół należy teraz do ciebie."
+  "Postaw ratusz narzędziem budowlanym w stylu swojego Rodu, a potem użyj bloku, by założyć kolonię. Pierwszych czterech osadników przybędzie samo. Ziemia wokół należy teraz do ciebie. Ród Atrydów: najpierw tytuł, idź do oficera księcia na Kaladanie."
  ],
  "c025/builder": [
   "Pierwszy budowniczy",
@@ -648,11 +648,11 @@
  "c00h": "Świat rodzinny",
  "c00h/atreides_meet": [
   "Rozkazy z Kaladanu",
-  "Porozmawiaj z oficerem Atreidów za ladą Gildii w porcie kosmicznym na Kaladanie."
+  "Porozmawiaj z oficerem Atreidów za ladą Gildii w porcie kosmicznym na Kaladanie. Przed kolonią miasto musi ci zaufać: pomagaj mieszkańcom."
  ],
  "c00h/atreides_ship": [
   "Statek na Arrakis",
-  "Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."
+  "Kup przelot na Arrakis przy ladzie Gildii: 30 solari. Brakuje ci? Oficer płaci za bruk lub pnie, trzy razy dziennie."
  ],
  "c00h/harkonnen_meet": [
   "Rozkazy z Giedi Prime",
@@ -660,7 +660,7 @@
  ],
  "c00h/harkonnen_ship": [
   "Statek na Arrakis",
-  "Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."
+  "Kup przelot na Arrakis przy ladzie Gildii: 30 solari. Brakuje ci? Oficer płaci za bruk lub pnie, trzy razy dziennie."
  ],
  "c00h/corrino_meet": [
   "Wola Imperatora",
@@ -668,7 +668,7 @@
  ],
  "c00h/corrino_ship": [
   "Statek na Arrakis",
-  "Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."
+  "Kup przelot na Arrakis przy ladzie Gildii: 30 solari. Brakuje ci? Oficer płaci za bruk lub pnie, trzy razy dziennie."
  ],
  "c00h/bene_gesserit_meet": [
   "Słowo Zgromadzenia",
@@ -676,7 +676,7 @@
  ],
  "c00h/bene_gesserit_ship": [
   "Statek na Arrakis",
-  "Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."
+  "Kup przelot na Arrakis przy ladzie Gildii: 30 solari. Brakuje ci? Oficer płaci za bruk lub pnie, trzy razy dziennie."
  ],
  "cf_atreides/home": [
   "Zielone wzgórza Kaladanu",

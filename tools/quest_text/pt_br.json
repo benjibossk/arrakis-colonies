@@ -162,7 +162,7 @@
  ],
  "c025/hall": [
   "Fundar a colônia",
-  "Coloque a prefeitura com a ferramenta de construção, no estilo da sua Casa, e use o bloco para fundar a colônia. Os quatro primeiros colonos chegam sozinhos. O terreno em volta agora é seu."
+  "Coloque a prefeitura com a ferramenta de construção, no estilo da sua Casa, e use o bloco para fundar a colônia. Os quatro primeiros colonos chegam sozinhos. O terreno em volta agora é seu. Casa Atreides: primeiro o título; fale com o oficial do duque em Caladan."
  ],
  "c025/builder": [
   "O primeiro construtor",
@@ -648,11 +648,11 @@
  "c00h": "O mundo natal",
  "c00h/atreides_meet": [
   "Ordens de Caladan",
-  "Fale com o oficial Atreides, atrás do balcão da Guilda no espaçoporto de Caladan."
+  "Fale com o oficial Atreides, atrás do balcão da Guilda no espaçoporto de Caladan. Antes de uma colônia, a cidade precisa confiar em você: ajude o povo."
  ],
  "c00h/atreides_ship": [
   "A nave para Arrakis",
-  "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+  "Compre sua passagem para Arrakis no balcão da Guilda: 30 solari. Sem fundos? Seu oficial paga pedregulho ou troncos, três vezes por dia."
  ],
  "c00h/harkonnen_meet": [
   "Ordens de Giedi Prime",
@@ -660,7 +660,7 @@
  ],
  "c00h/harkonnen_ship": [
   "A nave para Arrakis",
-  "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+  "Compre sua passagem para Arrakis no balcão da Guilda: 30 solari. Sem fundos? Seu oficial paga pedregulho ou troncos, três vezes por dia."
  ],
  "c00h/corrino_meet": [
   "A vontade do Imperador",
@@ -668,7 +668,7 @@
  ],
  "c00h/corrino_ship": [
   "A nave para Arrakis",
-  "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+  "Compre sua passagem para Arrakis no balcão da Guilda: 30 solari. Sem fundos? Seu oficial paga pedregulho ou troncos, três vezes por dia."
  ],
  "c00h/bene_gesserit_meet": [
   "A palavra da Irmandade",
@@ -676,7 +676,7 @@
  ],
  "c00h/bene_gesserit_ship": [
   "A nave para Arrakis",
-  "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+  "Compre sua passagem para Arrakis no balcão da Guilda: 30 solari. Sem fundos? Seu oficial paga pedregulho ou troncos, três vezes por dia."
  ],
  "cf_atreides/home": [
   "As verdes colinas de Caladan",
