@@ -1,6 +1,6 @@
 # Publication checklist
 
-State on 2026-12-30: our eight mods are published and approved as Beta files, and `pack/mods/*.pw.toml` points at them. The modpack project (1893445) exists and has no file yet: steps 4 to 6 are left. Do not send the Sandworm approval form again: it was sent on 2026-12-22.
+State on 2026-12-30: eight of our nine mods are published and approved as Beta files, and `pack/mods/*.pw.toml` points at them. The ninth, `dune-defenses`, came later: its page is ready, its project is not created. The modpack project (1893445) exists and has no file yet: steps 4 to 6 are left. Do not send the Sandworm approval form again: it was sent on 2026-12-22.
 
 ## Rules that apply (read on 2026-12-24)
 
@@ -33,7 +33,7 @@ Once a project exists, files can be sent with `tools/upload_curseforge.py` (offi
 2. Build the seven code mods, from each of `mods-src/dune-creatures`, `dune-vehicles`, `dune-pillards`, `dune-worms`, `dune-ships`, `dune-defenses` and `dune-ui`: `gradlew jar` (Java 21).
 3. Write the two data jars, from the repository root:
    `python -c "import sys,pathlib; sys.path.insert(0,'tools'); import build_release as b; [pathlib.Path('..',n).write_bytes(d) for n,d in (b.guide_jar(), b.world_jar(b.world_version()))]"`
-4. Keep the eight jars in one folder. These exact files are uploaded and later used in the pack.
+4. Keep the nine jars in one folder. These exact files are uploaded and later used in the pack.
 
 ## 2. Publish our mods (issue #173)
 
