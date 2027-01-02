@@ -50,6 +50,17 @@ test('who leads is an officer, once', t => {
   assert.deepStrictEqual(JSON.parse(JSON.stringify(t.officers)), [['', 'u1']])
   t.vcoRanks(t.s, { [k]: { k, chief: null } }); assert.deepStrictEqual(JSON.parse(JSON.stringify(t.officers[1])), ['u1', ''], 'the old chief keeps the rank')
 })
+test('a capital has its own name, forty people and no place in the register', t => {
+  const k = 'caladan_keep:4,4', st = json(path.join(WG, 'structure/caladan_keep.json')), kind = t.VCO_KINDS.caladan_keep
+  assert.strictEqual(t.VCO.people[kind.size], 40); assert(t.vcoGrows({}, kind.size, 39, 40, false, 0)); assert(!t.vcoGrows({}, kind.size, 40, 60, true, 0))
+  assert(kind.name && kind.start == 1, 'the ground is taken for the middle of the town')
+  const far = Math.max(...[[0, 1], [0, 3], [2, 1], [2, 3]].map(c => Math.hypot(st.area[c[0]], st.area[c[1]])))
+  assert(t.VCO.wide >= far, 'nobody looks after the corners of the town'); assert(t.VCO.wide > t.VCO.near)
+  const mid = json(path.join(WG, 'structure_set/caladan_keep.json')).placement.around.middle, out = Math.max(...[[0, 1], [0, 3], [2, 1], [2, 3]].map(c => Math.hypot(st.area[c[0]] - mid[0], st.area[c[1]] - mid[1])))
+  const OPS = vm.runInNewContext('const CHAPTERS = [], OPS_PLACES = {}, OPS = {}, OPS_BREAD = "", OPS_WATER = "", OPS_WOOL = "", opsStep = (id, kind, place) => ({ id, kind, place });' + fs.readFileSync(path.join(root, 'server/kubejs/server_scripts/dune_story_d1b.js'), 'utf8').split('\nObject.assign(').slice(0, 3).map((c, i) => (i ? 'Object.assign(' : '') + c).join('\n') + ';({ OPS_PLACES, OPS })', { OPS_IRON: '' })
+  ;['count', 'boats'].forEach(n => assert(OPS.OPS_PLACES[n].near > out + 14, n + ' is inside the town'))
+  Object.values(OPS.OPS.d1_caladan.ways).forEach(w => w.forEach(o => assert(o.place != 'castle', o.id + ' is played inside the town')))
+})
 test('nothing runs while the villages are closed, or on another world', t => {
   let asked = 0
   const p = { x: 0, z: 0, level: { dimension: 'dune:arrakis', getChunkSource() { asked++; return { getChunkNow: () => null } } } }
@@ -88,6 +99,8 @@ const defects = [
   ['.find(k => !all[k].id)', '[0]', 'a colony is forgotten'],
   [' && String(col.getPermissions().getOwner()) == VCO_PEOPLES[vcoKind(k).h].owner', '', 'the colony of a player is taken'],
   ["    if ((e.officer || '') == id) return\n", '', 'the rank is given at each save'],
+  ['start: 1, huts', 'start: 0, huts', 'the ground of a capital is its middle'],
+  ['wide: 160', 'wide: 110', 'the corners of a capital are forgotten'],
   ['t % VCO.scan == 41 && vilOn(s)', 't % VCO.scan == 41', 'searching while closed'],
   ['t % VCO.scan == 41', 't % 10 == 1', 'searching all the time'],
   ["fremen: { house: 'fremen'", "fremen: { house: 'atreides'", 'the wrong House']
