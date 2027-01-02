@@ -1,6 +1,6 @@
 // The spice silo of a colony: the building, its screen and its stock are in the mod dune_pillards (package silo).
 // This script only says whether the lot is open, and gives the next lots one way to read and move the spice.
-// Closed until an operator types /dune_silo on: nobody can place, raise or fill a silo; taking spice out always works.
+// The lots open it with the first colony (dune_lots_engine.js); /dune_silo off closes it: nobody can place, raise or fill a silo then, taking spice out always works.
 const SILO_KEY = 'dune_silo'
 const SILO_BOOK = Java.tryLoadClass('fr.dune.pillards.silo.SiloBook')   // null with an older dune_pillards
 function siloOn(s) { return s.persistentData.getBoolean(SILO_KEY) }
