@@ -123,6 +123,23 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingDropsEven
   if (n) ledCoins(mob.server, 'drop.' + String(mob.type), n)
 })
 
+// Coins of a chest filled by a loot table: filled here as the game would on opening, counted once
+function ledChest(s, be, p) {
+  if (!be || typeof be.unpackLootTable != 'function' || !be.getLootTable()) return 0
+  const table = String(be.getLootTable().location())
+  be.unpackLootTable(p)
+  let n = 0
+  for (let i = 0; i < be.getContainerSize(); i++) {
+    let it = be.getItem(i)
+    if (String(it.id) === LED_COIN) n += Number(it.count)
+  }
+  if (n) ledCoins(s, 'chest.' + table, n)
+  return n
+}
+const ledChestHit = e => { if (e.player && e.player.server && !e.player.isSpectator()) ledChest(e.player.server, e.block.entity, e.player) }
+BlockEvents.rightClicked(ledChestHit)
+BlockEvents.broken(ledChestHit)
+
 // ---------- what each player holds ----------
 const ledFloor = p => {
   const id = String(p.uuid)
