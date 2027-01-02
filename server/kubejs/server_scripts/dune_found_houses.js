@@ -466,3 +466,87 @@ function fnhUnmark(s, st, at) {
   at.m = 0
 }
 
+// ---------- House Corrino: the ordeal ----------
+// Five banners in order, each leg against time; then three duels and a captain in the ring. Time is counted while
+// somebody of the team plays, so leaving the game loses nothing but the leg.
+const fnhLeg = (a, b, late) => Math.round(Math.hypot(a.x - b.x, a.z - b.z) / 4) + FNH.margin + FNH.grace * late
+const FNH_FLAG = 'white_banner[rotation=8]{patterns:[{pattern:"dune:maison_corrino_toile",color:"white"}]}'
+FND_MISSIONS.corrino = {
+  start: (s, st, home) => {
+    const turn = Math.random()
+    return { p: [0, 1, 2, 3, 4].map(i => fnhDraw(s, st, home, 75, 100, turn + i * 0.14, 0.04)), i: 0, t: 0, l: 0, v: 0, d: 0, e: 0, w: {} }
+  },
+  card: (s, p, key, st) => {
+    const x = st.x
+    if (x.r) { p.tell(TR('found.cor.card_ring', String(x.d), String(FNH.duels + 1)).color('gold')); fnhAt([p], TR('found.cor.ring_at'), x.r); return [] }
+    p.tell(TR('found.cor.card_run').color('gold'))
+    fnhAt([p], TR('found.cor.post_at', String(x.i + 1), '5'), x.p[x.i])
+    return []
+  },
+  second: (s, key, st, team, live) => {
+    const x = st.x
+    if (!x.r) {
+      let at = x.p[x.i]
+      if (x.i) {
+        x.t--
+        team.forEach(p => fnhBar(s, p, 'found.cor.clock', x.t > 10 ? 'gold' : 'red', String(x.i + 1), '5', String(Math.max(0, x.t)), String(Math.round(fnhFar(p, at)))))
+        if (x.t <= 0) {
+          x.i = 0
+          x.l = Math.min(6, x.l + 1)
+          fnhSay(team, st, 'late', 'red')
+          fnhAt(team, TR('found.cor.post_at', '1', '5'), x.p[0])
+          return
+        }
+      }
+      if (!fnhNear(team, st, at, FNH.near).length) return
+      if (!fnhSettle(s, st, at, team, TR('found.cor.post_at', String(x.i + 1), '5'))) return
+      if (!at.m) fnhRun(s, st, `setblock ${at.x} ${at.y + 1} ${at.z} ${FNH_FLAG}`)
+      fnhMark(s, st, at, 'polished_deepslate_wall')
+      fnhGlow(s, st, at)
+      if (!fnhNear(team, st, at, 4).length) return
+      if (x.i < 4) {
+        x.t = fnhLeg(at, x.p[x.i + 1], x.l)
+        x.i++
+        fndTell(team, TR('found.cor.next', String(x.t)).color('yellow'))
+        fnhAt(team, TR('found.cor.post_at', String(x.i + 1), '5'), x.p[x.i])
+        return
+      }
+      x.p.forEach(a => { if (a.m) fnhRun(s, st, `setblock ${a.x} ${a.y + 1} ${a.z} air`); fnhUnmark(s, st, a) })
+      st.n = 1
+      x.r = fnhDraw(s, st, x.home, 55, 80, Math.random(), 0.2)
+      fnhSay(team, st, 'run_done', 'green')
+      fnhAt(team, TR('found.cor.ring_at'), x.r)
+      return
+    }
+    if (!fnhNear(team, st, x.r, FNH.near).length || !fnhSettle(s, st, x.r, team, TR('found.cor.ring_at'))) return
+    fnhMark(s, st, x.r, 'polished_deepslate_wall')
+    for (let i = 0; i < 12; i++) {
+      let a = i / 12 * FNH_TURN, px = x.r.x + 0.5 + Math.cos(a) * FNH.ring, pz = x.r.z + 0.5 + Math.sin(a) * FNH.ring
+      fnhRun(s, st, `particle minecraft:flame ${px.toFixed(1)} ${fnhHigh(s.getLevel(fnhDim(st)), Math.floor(px), Math.floor(pz)) + 0.4} ${pz.toFixed(1)} 0.1 0.3 0.1 0 4 force`)
+    }
+    const inside = fnhNear(team, st, x.r, FNH.ring), last = x.d >= FNH.duels, tag = fnhTag(key, st, 'd')
+    if (!inside.length) {
+      // the ring is left: the duel counts for nothing and starts again
+      if (x.w.o && ++x.v > 5) {
+        fnhDrop(live, tag)
+        fnhDrop(live, tag + '_c')
+        x.w = {}
+        x.e = 0
+        fnhSay(team, st, 'void', 'red')
+      }
+      return
+    }
+    x.v = 0
+    if (!x.w.o && ++x.e < 5) { inside.forEach(p => fnhBar(s, p, 'found.cor.ready', 'gold', String(5 - x.e))); return }
+    const was = x.w.o
+    const now = fnhFight(s, st, team, live, x.r, x.w, { tag: tag, house: 'corrino', n: last ? Math.max(1, inside.length - 1) : inside.length, min: 4, max: 8, chief: last })
+    if (!was && x.w.o) fnhSay(inside, st, last ? 'captain' : 'duel', 'red')
+    if (now != 'won') return
+    x.w = {}
+    x.e = 0
+    x.d++
+    if (x.d > FNH.duels) { fnhUnmark(s, st, x.r); fnhDone(s, st, team, 'proved') }
+    else fndTell(team, TR('found.cor.won', String(x.d), String(FNH.duels + 1)).color('green'))
+  }
+}
+
