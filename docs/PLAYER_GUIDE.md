@@ -84,6 +84,15 @@ The rest is not fair game: kill a civilian during a kanly (colonist, visitor, vi
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 
+When the lot `tribute_debt` is open on your world, the tribute follows your town instead (your counsellor shows a line "The Emperor's tribute": what you owe, by when, what comes next):
+- The price grows with your citizens and your town hall, up to twice the price of your House. Pay beside the counsellor or the Bashar.
+- **Late once**: a debt, no new step on the ladder of power, and the Empire buys your spice cheaper.
+- **Late twice**: a raid on your town, told a day before. Lost, a quarter of each good of your warehouses and some standing go. Beaten, the debt stays and another raid is told.
+- **Late three times**: the duke loses the title. Your heir can claim it. To claim it again yourself, pay the debt and win one mission.
+- **Three raids beaten**: you are a rebel House. No tribute, titles kept, smugglers pay more and your people are proud; Corrino sells you nothing, and a raid comes every three days you play. Way out: the throne by war, or peace, with the debt paid and the trust of two other Houses.
+
+Your town and its buildings are never taken.
+
 ## The war of the Houses
 Six Houses fight for spice and planets on their own. Every 20 minutes of play a new day begins: news, then one order from your House.
 - **Obey**: your House gets closer to its aim, and you gain reputation and solari.

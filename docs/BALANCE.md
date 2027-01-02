@@ -155,6 +155,7 @@ Write down the time, the spice and the solari of each player at the end of each 
 | --- | --- | --- | --- |
 | Spice dug in one hour, chapter 4 | 150 alone, 375 for four | put the real value in `ASSUME['spice']` first | then the amounts of `c045`, `c06`, `c09`, `c10` in `tools/build_quests.py` |
 | Hours spent only on digging spice | under 1 in 4 | more: lower the same amounts by a quarter | `tools/build_quests.py` |
+| Tribute of a town, lot `tribute_debt`, for a House that owes 64 | 80 with 25 citizens and a hall of level 2, 128 at most: 22 % and 30 % of the time of a player alone, book included | digging feels like a job: lower `most` | `TBT`, `dune_tribute_engine.js` |
 | Tributes paid on time | about 3 in 4 | fewer: lower `tribute`; all, with spice to spare: raise it | `dune_houses.js` (`tribute`), `dune_difficulty.js` (`days`) |
 | Solari of a player after 2 h | 150 to 300, spent on something | more than 500 unspent: lower the city pay | `pay` in `dune_arrakeen.js` |
 | War orders obeyed against sold | mostly obeyed | mostly sold: raise `WAR_PAY` for obeying only | `dune_war_engine.js`, `dune_war.js` |

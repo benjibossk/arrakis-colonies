@@ -492,6 +492,17 @@ Without an answer, the default applies.
 
 The review of 2026-12-24 in [VISION.md](VISION.md) challenges several choices of this document: the single difficulty note (section 6.1), and two rules that still wait for the owner: a duel between players, and no flight between worlds without the Guild. Its story points are built since 2026-12-24: the Bene Gesserit start on Wallach IX, the night Arrakeen fell, the named characters and one last act per House, open when the story is finished and the gauge is at 60.
 
+## 9b. The tribute that grows, and the rebel House (lot `tribute_debt`, closed by default)
+
+Numbers: `TBT`, `dune_tribute_engine.js`. Game side: `dune_tribute.js`. Tests: `tools/test_tribute.js`. Trial: `/dune_tribute_debt`.
+
+- Who owes: the FTB team. The town that counts is the largest colony one of its members owns. No town: the price of the House.
+- The clock is the one of `dune_imperium.js`, in time played: a world already begun keeps its deadline. Nobody is judged while nobody of the team can answer.
+- The raid is a raid of MineColonies (Sardaukar, or the men of a House the Emperor pays). Beaten when all its men are dead. Lost after 20000 ticks. Gone, and counted for nobody, if three nights pass with the team away.
+- Lost: a quarter of each good of the warehouses, once they are loaded. A raid paid by the Emperor takes a land of the map of the war instead, never the last one of a House nor the land of the open front. Never the town nor a building.
+- Throne by war: the sieges of the ladder (`LAD.walls`) and its other conditions, unchanged. Peace: the debt, and two Houses at the trust of the ladder (`LAD.friend`); the tribute is then a quarter cheaper for ten days played.
+- In the fourth era the quota takes the place of the tribute, as before.
+
 ## 10. Hand weapons without killing, and lingering poisons
 
 Closed by default: an operator opens the lot with `/dune_handarms on`, and player against player with `/dune_handarms pvp on` (the server must also allow PvP). Closed, the items can be crafted and do nothing, every creature has its AI back and every lingering poison is removed. Recipes are free of locks; the smugglers sell the same goods face to face. Engine: `dune_handarms_engine.js` (rules) and `dune_handarms.js` (game). Item models are provisional.

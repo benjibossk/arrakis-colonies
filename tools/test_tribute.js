@@ -85,9 +85,9 @@ const start = (edit, house) => {
 const tests = {
   price(e) {
     const w = boot(e), P = w.ctx.tbtPrice
-    assert.deepEqual([P(64, 0, 0, 0), P(64, 25, 2, 0), P(64, 100, 5, 0), P(64, 900, 5, 0)], [64, 96, 192, 192])
-    assert(P(64, 50, 3, 0) > P(64, 40, 3, 0) && P(64, 40, 3, 0) > P(64, 40, 2, 0))
-    assert.equal(P(64, 25, 2, 1), 72)
+    assert.deepEqual([P(64, 0, 0, 0), P(64, 25, 2, 0), P(64, 100, 5, 0), P(64, 900, 5, 0)], [64, 80, 120, 128])
+    assert(P(64, 80, 3, 0) > P(64, 40, 3, 0) && P(64, 40, 4, 0) > P(64, 40, 2, 0))
+    assert.equal(P(64, 25, 2, 1), 56)
   },
   // four days and nothing happens, a warning on the fifth, then the deadline of a world already begun is the same
   first(e) {
@@ -97,10 +97,10 @@ const tests = {
     w.minutes(w.p, 1); assert.deepEqual(w.said, ['tbt.warn'])
     w.minutes(w.p, 20)
     const A = w.acc(w.p)
-    assert.deepEqual([A.late, A.debt, A.clock, A.raid], [1, 96, 0, null])
+    assert.deepEqual([A.late, A.debt, A.clock, A.raid], [1, 80, 0, null])
     assert(w.ctx.tbtFrozen(w.p))
     assert.deepEqual([w.ctx.tbtSpice(w.p, 'corrino', 10), w.ctx.tbtSpice(w.p, 'harkonnen', 10), w.ctx.tbtSpice(w.p, 'fremen', 10)], [6, 6, 10])
-    w.p.spice = 96
+    w.p.spice = 80
     w.ctx.tbtCard(w.s, w.p); assert(w.buttons.indexOf('/dune_tribute') >= 0)
     w.ctx.tbtPayAt(w.s, w.p, false)
     assert.deepEqual([w.p.spice, w.acc(w.p).debt, w.acc(w.p).late, w.ctx.tbtFrozen(w.p)], [0, 0, 0, false])
@@ -191,7 +191,7 @@ const tests = {
     w.trust = ['fremen', 'smugglers', 'atreides']; w.ctx.tbtPeaceAt(w.s, w.p)
     const A = w.acc(w.p)
     assert.deepEqual([A.rebel, A.debt, w.p.spice, w.rep.corrino], [false, 0, 999 - debt, -10])
-    assert.equal(w.ctx.tbtCost(w.s, ['a'], A, w.ctx.tbtTown(w.s, ['a'])), 72)
+    assert.equal(w.ctx.tbtCost(w.s, ['a'], A, w.ctx.tbtTown(w.s, ['a'])), 56)
     w.minutes(w.p, 20); assert(w.felt > 0)
   },
   throne(e) {
@@ -205,11 +205,11 @@ const tests = {
   },
   part(e) {
     const w = start(e)
-    w.until(w.p, a => a.late == 1); w.minutes(w.p, 20)          // 96 of debt, and 96 of a new tribute
+    w.until(w.p, a => a.late == 1); w.minutes(w.p, 20)          // 80 of debt, and 80 of a new tribute
     w.p.spice = 100; w.ctx.tbtPayAt(w.s, w.p, false); assert.equal(w.p.spice, 100, 'a part taken without asking')
     w.ctx.tbtPayAt(w.s, w.p, true)
-    assert.deepEqual([w.p.spice, w.acc(w.p).debt, w.acc(w.p).paid], [0, 0, 4])
-    w.p.spice = 92; w.ctx.tbtPayAt(w.s, w.p, false); assert.deepEqual([w.p.spice, w.acc(w.p).late], [0, 0])
+    assert.deepEqual([w.p.spice, w.acc(w.p).debt, w.acc(w.p).paid], [0, 0, 20])
+    w.p.spice = 60; w.ctx.tbtPayAt(w.s, w.p, false); assert.deepEqual([w.p.spice, w.acc(w.p).late], [0, 0])
   },
   paying_calls_off(e) {
     const w = start(e)
@@ -222,7 +222,7 @@ const tests = {
     w.minutes(w.p, 40); w.ctx.tbtFromBook(w.s, w.p)
     assert.equal(w.acc(w.p).paid, 64); w.ctx.tbtFromBook(w.s, q); assert.equal(w.acc(w.p).paid, 64, 'counted twice')
     w.minutes(w.p, 20); w.ctx.tbtFromBook(w.s, w.p)
-    assert.deepEqual([w.acc(w.p).clock, w.p.spice], [0, 32], 'the change')
+    assert.deepEqual([w.acc(w.p).clock, w.p.spice], [0, 48], 'the change')
   },
   corrino(e) {
     const w = start(e, 'corrino')

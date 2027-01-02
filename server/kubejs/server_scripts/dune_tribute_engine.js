@@ -7,9 +7,11 @@ const TBT = {
   step: 1200,         // the account is looked at once a minute played
   day: 24000,
   // the price: that of the House, times 1 + citizens / people + hall * (level of the town hall - 1)
-  people: 100,
-  hall: 0.25,
-  most: 3,            // never more than three times the price of the House
+  // 25 citizens and a hall of level 2 pay 80 where a House asks 64: with more, digging takes over a quarter of the time of a
+  // player alone (rule 1 of docs/BALANCE.md, tools/balance_model.py)
+  people: 200,
+  hall: 0.1,
+  most: 2,            // never more than twice the price of the House
   round: 8,
   debts: 3,           // the debt never grows past three tributes
   // the first late payment

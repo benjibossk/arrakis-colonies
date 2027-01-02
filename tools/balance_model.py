@@ -247,6 +247,13 @@ def main():
     taxes = {n: goal / (v['days'] / 3) * 64 / rate(2, n) for n, goal in ((1, 30), (4, 20))}
     print('  with a tribute of 64 on time          solo %d %%, four %d %%' % ((clock[1] + taxes[1]) / .30, (clock[4] + taxes[4]) / .20))
     rule((clock[1] + taxes[1]) / 30 <= 0.25, 'one hour in four or more goes to digging spice for the book and the tribute')
+    # lot tribute_debt: the price follows the town (TBT, dune_tribute_engine.js). Town of the main line: 25 citizens, hall of level 2
+    t = {k: num(JS('dune_tribute_engine'), r'\n  %s: ([\d.]+),' % k) for k in ('people', 'hall', 'most')}
+    for name, people, hall in (('25 citizens, hall 2', 25, 2), ('50 citizens, hall 3', 50, 3), ('the most it asks', 9999, 5)):
+        grown = min(t['most'], 1 + people / t['people'] + t['hall'] * (hall - 1))
+        share = {n: (clock[n] + taxes[n] * grown) / (30 if n == 1 else 20) for n in clock}
+        print('  lot tribute_debt, %-20s %3d   solo %d %%, four %d %%' % (name, 64 * grown, 100 * share[1], 100 * share[4]))
+        if people == 25: rule(share[1] <= 0.25, 'the tribute of a town of 25 takes too much of the time of a player alone')
     rule(each == 1, 'the book gives four players four times the spice it took once')
     loose = {k: sum(n for i, n in (r for r in x['rewards'] if isinstance(r, tuple)) if i == 'dunemm:spice') for k, x in q.items()}
     side = sum(n for k, n in loose.items() if not k.startswith('cf_'))

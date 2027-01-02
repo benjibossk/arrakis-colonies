@@ -1,0 +1,20 @@
+{
+ "name": "Rosnąca danina",
+ "icon": "dunemm:emperor_assignment",
+ "category": "dune:coop",
+ "sortnum": 9,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Jeśli doradca pokazuje wiersz $(l)Danina Imperatora$(), ta strona jest dla ciebie.$(br2)Cena zależy od miasta: mieszkańców i ratusza, najwyżej $(l)dwukrotność$() ceny twojego Rodu. Doradca mówi, ile jesteś winien, do kiedy i co dalej. Zapłać przy nim albo przy Baszarze."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Jedno spóźnienie$(): dług, żadnego awansu, a Imperium płaci mniej za przyprawę.$(br2)$(l)Dwa$(): najazd, zapowiedziany dzień wcześniej. Przegrany zabiera ćwierć magazynów.$(br2)$(l)Trzy$(): książę traci tytuł. Zapłać, potem wygraj misję, by znów się o niego ubiegać.$(br2)Miasto i budynki nigdy nie przepadają."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Trzy najazdy odparte$() i jesteś zbuntowanym Rodem: bez daniny, z tytułami, a przemytnicy płacą więcej. Corrino nic ci nie sprzeda, a najazd przychodzi co trzy dni gry.$(br2)Dwa wyjścia: $(l)tron$() przez wojnę albo $(l)pokój$(): spłata długu i zaufanie dwóch innych Rodów."
+  }
+ ]
+}

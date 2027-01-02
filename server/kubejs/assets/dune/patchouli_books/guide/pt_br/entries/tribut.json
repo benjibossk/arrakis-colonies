@@ -1,0 +1,20 @@
+{
+ "name": "Um tributo que cresce",
+ "icon": "dunemm:emperor_assignment",
+ "category": "dune:coop",
+ "sortnum": 9,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Se seu conselheiro mostra a linha $(l)O tributo do Imperador$(), esta página é para você.$(br2)O preço segue sua cidade: habitantes e prefeitura, até o $(l)dobro$() do preço da sua Casa. O conselheiro diz quanto você deve, até quando e o que vem depois. Pague perto dele ou do Bashar."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Um atraso$(): uma dívida, nenhum novo degrau, e o Império paga menos pela sua especiaria.$(br2)$(l)Dois$(): um ataque, avisado um dia antes. Se perder, um quarto dos armazéns se vai.$(br2)$(l)Três$(): o duque perde o título. Pague e depois vença uma missão para reivindicá-lo.$(br2)A cidade e seus prédios nunca são tomados."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Três ataques repelidos$() e você é uma Casa rebelde: sem tributo, títulos mantidos, contrabandistas pagam mais. Corrino não lhe vende nada, e há um ataque a cada três dias jogados.$(br2)Duas saídas: o $(l)trono$() pela guerra ou a $(l)paz$(): pagar a dívida e ter a confiança de outras duas Casas."
+  }
+ ]
+}
