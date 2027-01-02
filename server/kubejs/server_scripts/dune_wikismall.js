@@ -40,7 +40,7 @@ ServerEvents.recipes(e => {
 
 // Added to the offers of a caravan (dune_factions.js): Ecaz fogwood is only bought, never made
 function wksOffers(f, r, o, list) {
-  if (f == 'smugglers' || f == 'corrino') list.push(o(20, 'dune:wks_fogwood', 1, 2))
+  if (f == 'smugglers' || f == 'corrino') list.push(o(50, 'dune:wks_fogwood', 1, 2))
 }
 
 ItemEvents.foodEaten('dune:wks_pundi_bowl', e => {

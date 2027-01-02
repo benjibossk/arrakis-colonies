@@ -298,8 +298,10 @@ test('goods and deeds: more for a group, counted from the opening of the stage',
   assert.strictEqual(X.exodusOwed(stage, w, 1).length, 0)
   // the goods follow the group, the money asked never does: the contract of the Guild has one price
   const deal = X.EXODUS_WORKS.trade.charter[2], owed = (n, id) => X.exodusOwed(deal, { got: {} }, n).filter(i => i[0] == id)[0][1]
-  ;[1, 2, 4, 8].forEach(n => assert.strictEqual(owed(n, 'dune:solari'), 120, 'the price of the contract for ' + n))
-  assert.ok(owed(8, 'dunemm:spice') > owed(1, 'dunemm:spice'))
+  ;[1, 2, 4, 8].forEach(n => assert.strictEqual(owed(n, 'dune:solari'), 200, 'the price of the contract for ' + n))
+  // a contract half paid before 2027-01-02, when it asked 120 solari and 32 spice
+  const old = X.exodusState(JSON.stringify({ works: { trade: { plan: 'charter', stage: 2, got: { 'dune:solari': 120, 'dunemm:spice': 20 }, kept: { stores: { 'dunemm:spice': 2 } } } }, spare: { 'dunemm:spice': 4 } }))
+  assert.deepStrictEqual(plain([X.exodusOwed(deal, old.works.trade, 1).length, old.works.trade.got, old.works.trade.kept.stores, old.spare]), [2, { 'dune:solari': 170 }, { 'dune:solari': 5 }, { 'dune:solari': 10 }])
   const d = { got: {} }
   assert.strictEqual(X.exodusSince(d, 7), 0, 'a deed done before does not count')
   assert.strictEqual(X.exodusSince(d, 8), 1)
@@ -449,7 +451,7 @@ test('game: goods, ports, places, deeds and the town', () => {
   w.tally.tender = 1
   Y.exodusDo(w.s, w.p, 'trade')
   assert.strictEqual(w.x().works.trade.stage, 2)
-  Object.assign(w.bag, { 'dune:solari': 50, 'dunemm:spice': 500, 'minecraft:paper': 500 })
+  Object.assign(w.bag, { 'dune:solari': 130, 'minecraft:paper': 500 })
   Y.exodusDo(w.s, w.p, 'trade')
   assert.strictEqual(w.bag['dune:solari'], 0)
   w.bag['dune:solari'] = 100

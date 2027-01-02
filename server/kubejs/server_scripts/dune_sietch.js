@@ -111,7 +111,6 @@ function acceptTrial(server, p) {
 // Opened by Fremen reputation, asked from the naib: the workshop mends, the water store, the garden and the quarters
 // give once per game day.
 const SIETCH_ROOMS = { workshop: 10, water: 25, garden: 35, quarters: 50 }
-const SIETCH_MEND = 8   // spice for one repair
 const sietchGuest = p => getFaction(p) != 'harkonnen' && getFaction(p) != 'corrino'
 function sietchRooms(s, p) {
   if (!sietchGuest(p)) return
@@ -132,8 +131,8 @@ function sietchRoom(s, p, room) {
     let held = p.mainHandItem
     let cost = sroomPerks(s).mend   // cheaper once the cistern has opened the workshop
     if (held.isEmpty() || !held.isDamaged()) { p.tell(TR('sietch.mend_nothing', String(cost)).color('gray')); return }
-    if (dvCount(p, 'dunemm:spice') < cost) { p.tell(TR('sietch.mend_poor', String(cost)).color('gray')); return }
-    dvTake(p, 'dunemm:spice', cost)
+    if (dvCount(p, 'dune:solari') < cost) { p.tell(TR('sietch.mend_poor', String(cost)).color('gray')); return }
+    dvTake(p, 'dune:solari', cost, 'sietch')
     held.setDamageValue(0)
     p.tell(TR('sietch.mended').color('green'))
     soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.anvil.use', 'player', 0.6, 1.3)
@@ -155,7 +154,7 @@ function sietchRoom(s, p, room) {
 // The dress of the fighters who went off world is a proof of service: no recipe, no loot. The naib gives it once
 // to a sworn Fremen honoured after a won war (warHonour, dune_war.js), then sells back the pieces that were lost.
 const DRESS_PIECES = ['helmet', 'chestplate', 'leggings', 'boots']
-const DRESS_SHEETS = 4, DRESS_SPICE = 16
+const DRESS_SHEETS = 4, DRESS_SOLARI = 40
 // a new cycle clears the honour, not the dress already given
 const dressOwed = p => getFaction(p) == 'fremen' && (p.persistentData.getInt('war_honoured_fremen') > 0 || p.persistentData.getInt('war_dress') > 0)
 const dressId = piece => 'dune:fremen_war_' + piece
@@ -169,7 +168,7 @@ function dressTalk(p) {
   }
   const lost = DRESS_PIECES.filter(piece => p.inventory.countItem(dressId(piece)) == 0)
   if (!lost.length) return false
-  sietchSays(p, 'fremen_naib', TR('sietch.dress_lost', String(DRESS_SHEETS), String(DRESS_SPICE)))
+  sietchSays(p, 'fremen_naib', TR('sietch.dress_lost', String(DRESS_SHEETS), String(DRESS_SOLARI)))
   lost.forEach(piece => dvTellraw(p.server, p, [dvButton('sietch.dress_button', 'gold', '/dune_dress ' + piece,
     { translate: String(Item.of(dressId(piece)).getDescriptionId()) })]))
   return false   // a lost piece must not silence the rest of what the naib has to say
@@ -178,12 +177,12 @@ function dressBuy(p, piece) {
   if (!dressOwed(p) || p.persistentData.getInt('war_dress') == 0) return
   if (!p.level.getEntities().find(en => en.tags.contains('dune_npc_fremen_naib') && en.distanceToSqr(p) < 64)) { p.tell(TR('sietch.dress_far').color('gray')); return }
   if (p.inventory.countItem(dressId(piece)) > 0) return   // an old button clicked twice
-  if (p.inventory.countItem('dune:plasteel_sheet') < DRESS_SHEETS || p.inventory.countItem('dunemm:spice') < DRESS_SPICE) {
-    p.tell(TR('sietch.dress_poor', String(DRESS_SHEETS), String(DRESS_SPICE)).color('red'))
+  if (p.inventory.countItem('dune:plasteel_sheet') < DRESS_SHEETS || dvCount(p, 'dune:solari') < DRESS_SOLARI) {
+    p.tell(TR('sietch.dress_poor', String(DRESS_SHEETS), String(DRESS_SOLARI)).color('red'))
     return
   }
   p.server.runCommandSilent(`clear ${p.username} dune:plasteel_sheet ${DRESS_SHEETS}`)
-  p.server.runCommandSilent(`clear ${p.username} dunemm:spice ${DRESS_SPICE}`)
+  dvTake(p, 'dune:solari', DRESS_SOLARI, 'sietch')
   p.give(Item.of(dressId(piece)))
 }
 

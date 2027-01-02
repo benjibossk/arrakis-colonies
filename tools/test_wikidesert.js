@@ -66,12 +66,12 @@ const run = (m, n) => F.seconds(m.w, m.api, n)
   ok(sum(p, m.g.WKD.filter) == m.g.WKD.filter / 2, 'filters alone: one more water every other cycle')
   ok(sum(p, 20) == 0 && p.told.indexOf('wkd.suit.spent') >= 0, 'filters run out, and it is said')
   ok(m.g.wkdFilter(p, q, mine) && m.g.wkdSuitOf(q).filter == m.g.WKD.friendFilter, 'a friend sets them better')
-  p.items['dunemm:spice'] = 10
-  m.g.wkdFit(m.api.s, p); ok(!m.g.wkdSuitOf(p).fit && p.items['dunemm:spice'] == 10, 'no fitting away from the naib')
+  p.items['dune:solari'] = 20
+  m.g.wkdFit(m.api.s, p); ok(!m.g.wkdSuitOf(p).fit && p.items['dune:solari'] == 20, 'no fitting away from the naib')
   m.naib(true); p.standing = 3
   m.g.wkdFit(m.api.s, p); ok(!m.g.wkdSuitOf(p).fit, 'no fitting for a stranger')
   p.standing = 20
-  m.g.wkdFit(m.api.s, p); ok(m.g.wkdSuitOf(p).fit && p.items['dunemm:spice'] == 10 - m.g.WKD.fitSpice, 'the fitting is paid and kept')
+  m.g.wkdFit(m.api.s, p); ok(m.g.wkdSuitOf(p).fit && p.items['dune:solari'] == 20 - m.g.WKD.fitPrice, 'the fitting is paid and kept')
   ok(sum(p, 40) == 20, 'fit alone: one more water every other cycle')
   m.g.wkdFilter(p, p, mine)
   ok(sum(p, 40) == 40, 'fit and filters: one more water every cycle')
@@ -276,7 +276,7 @@ const run = (m, n) => F.seconds(m.w, m.api, n)
   const tree = {}
   const node = name => ({ name, sub: [], executes(f) { this.run = f; return this }, then(x) { this.sub.push(x); return this }, requires() { return this } })
   m.api.fire('ServerEvents.commandRegistry', { commands: { literal: node, argument: node }, arguments: { INTEGER: { create: () => ({}) } }, register: n => { tree[n.name] = n } })
-  const p = human(m, 'Ada'); dress(m, p); m.naib(true); p.items['dunemm:spice'] = 6
+  const p = human(m, 'Ada'); dress(m, p); m.naib(true); p.items['dune:solari'] = 15
   tree.dune_suit.sub[0].run({ source: { server: m.api.s, player: p } }); run(m, 1)
   ok(m.g.wkdSuitOf(p).fit, '/dune_suit fit')
   tree.dune_suit.run({ source: { server: m.api.s, player: p } }); run(m, 1)

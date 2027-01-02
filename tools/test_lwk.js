@@ -180,21 +180,21 @@ const checks = {
     assert(!a.press(p, 'create:flywheel', 120, 70, 120, 'dune:arrakis'), 'the machine works off Wallach')
     assert(!a.press(p, 'minecraft:stone', 120, 70, 120), 'any block is the machine')
     assert(a.press(p, 'create:flywheel', 120, 70, 120) && !p.rows && p.told.includes('dune.lwk.nav.locked'), 'the machine answers before its mission')
-    p.items['dunemm:spice'] = 100
+    p.items['dune:solari'] = 100
     a.command(p, 'dune_lwk jump caladan')
     assert(!p.sent.length, 'the command goes round the mission')
     a.w.done = { e4_order: true }
     assert(a.press(p, 'create:flywheel', 120, 70, 120) && p.rows.length == 5, 'menu: five worlds (not Wallach, not the closed Enfeil), got ' + (p.rows && p.rows.length))
-    const fare = { arrakis: 18, caladan: 24, giedi: 24, kaitain: 48, salusa: 60 }
+    const fare = { arrakis: 45, caladan: 60, giedi: 60, kaitain: 120, salusa: 150 }
     p.rows.forEach(r => { const k = r.clickEvent.value.split(' ')[2]; assert.strictEqual(r.args[1], String(fare[k]), 'price of ' + k) })
-    p.items['dunemm:spice'] = 23
+    p.items['dune:solari'] = 59
     a.command(p, 'dune_lwk jump caladan')
-    assert(!p.sent.length && p.items['dunemm:spice'] == 23, 'sent without the fare')
-    p.items['dunemm:spice'] = 100
+    assert(!p.sent.length && p.items['dune:solari'] == 59, 'sent without the fare')
+    p.items['dune:solari'] = 100
     ;['combat', 'locked', 'busy', 'noPort'].forEach(why => {
       a.w[why] = true
       a.command(p, 'dune_lwk jump caladan')
-      assert(!p.sent.length && p.items['dunemm:spice'] == 100, 'sent or paid in spite of ' + why)
+      assert(!p.sent.length && p.items['dune:solari'] == 100, 'sent or paid in spite of ' + why)
       a.w[why] = false
     })
     a.command(p, 'dune_lwk jump enfeil')
@@ -204,7 +204,7 @@ const checks = {
     assert(!p.sent.length, 'from far away')
     p.x -= 30
     a.command(p, 'dune_lwk jump caladan')
-    assert(p.sent.join() == 'caladan' && p.items['dunemm:spice'] == 76, 'no voyage')
+    assert(p.sent.join() == 'caladan' && p.items['dune:solari'] == 40, 'no voyage')
     a.command(p, 'dune_lwk jump kaitain')
     assert.strictEqual(p.sent.length, 1, 'one touch, two voyages')
   }
