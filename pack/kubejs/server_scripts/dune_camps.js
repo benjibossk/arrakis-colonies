@@ -438,7 +438,7 @@ function campBroken(ent, p) {
   if (p && !duneIsFriend(getFaction(p), f) && !gagnants.some(q => q.username == p.username)) gagnants.push(p)
   gagnants.forEach(q => {
     const mine = getFaction(q)
-    DUNE_CAMPS[f].reward.forEach(o => dvGive(s, q, o[0], o[1]))
+    DUNE_CAMPS[f].reward.forEach(o => dvGive(s, q, o[0], o[1], 'camps'))
     s.runCommandSilent(`xp add ${q.username} 5 levels`)
     s.runCommandSilent(`ftbquests change_progress ${q.username} complete ${CAMP_TASKS.broken}`)
     if (mine != '' && DUNE_SIDES[f].enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 5; addReps(q, m, 'camp_destroyed') }
@@ -464,7 +464,7 @@ ItemEvents.entityInteracted(e => {
   deja.push(id)
   p.persistentData.putString('camp_rations', deja.slice(-50).join(','))
   const s = p.server
-  ;[['minecraft:bread', 8], ['dune:literjon', 1], ['dune:solari', 6]].forEach(o => dvGive(s, p, o[0], o[1]))
+  ;[['minecraft:bread', 8], ['dune:literjon', 1], ['dune:solari', 6]].forEach(o => dvGive(s, p, o[0], o[1], 'camps'))
   if (soeurs) s.runCommandSilent(`effect give ${p.username} minecraft:regeneration 30 1`)
   s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${CAMP_TASKS.visited}`)
   p.tell(TR(soeurs ? 'camp.blessing' : 'camp.rations').color(DUNE_CAMPS[f].color))

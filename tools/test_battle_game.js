@@ -112,7 +112,7 @@ function boot(w, file) {
   const count = (p, id) => p.items[id] || 0
   const M = Object.create(Math, { random: { value: w.random } })
   Object.getOwnPropertyNames(Math).forEach(k => { if (k != 'random') Object.defineProperty(M, k, { value: Math[k] }) })
-  const ctx = vm.createContext({
+  const ctx = vm.createContext({ ...require('./fake_ledger.js'),
     Math: M, console: { warn: t => w.bad.push(String(t)), info() {}, log() {} },
     Java: { loadClass: n => n.indexOf('BlockPos') >= 0 ? function (x, y, z) { this.x = x; this.y = y; this.z = z } : n.indexOf('IColonyManager') >= 0 ?
       { getInstance: () => ({ getColonies: () => w.colonies.map(c => ({ getCenter: () => ({ getX: () => c.x, getZ: () => c.z }), getPermissions: () => ({ getOwner: () => c.owner }) })) }) } : {} },

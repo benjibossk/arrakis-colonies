@@ -18,7 +18,7 @@ function potMembers(p) {
 }
 
 function potGive(server, p, n, friends) {
-  dvGive(server, p, 'dune:solari', n)
+  dvGive(server, p, 'dune:solari', n, 'pot')
   if (friends > 1) p.tell(TR('pot.share', String(n), String(friends)).color('gold'))
 }
 
@@ -36,7 +36,7 @@ function potSplit(server, p, base) {
   const data = server.persistentData, due = data.getCompound('dune_pot_due')
   ids.forEach(id => {
     if (online[id]) potGive(server, online[id], n, ids.length)
-    else due.putInt(id, due.getInt(id) + n)
+    else { due.putInt(id, due.getInt(id) + n); ledAway(server, id, 'pot', n) }
   })
   data.put('dune_pot_due', due)
 }
@@ -47,7 +47,8 @@ function potCollect(server, p) {
   if (n <= 0) return
   due.remove(id)
   data.put('dune_pot_due', due)
-  dvGive(server, p, 'dune:solari', n)
+  dvGive(server, p, 'dune:solari', n, null)
+  ledPaid(p, n, 'pot')
   p.tell(TR('pot.away', String(n)).color('gold'))
 }
 

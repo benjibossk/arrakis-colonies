@@ -6,37 +6,29 @@ Seats, hitbox and speed: VehicleKind.SUSPENSOR_SCARAB. Belly rings end at u 6, s
 
 # the hollow part of the cabin, rear to front
 CAB0, CAB1 = -18, 22
-# how much narrower the plan gets near the two ends: (length from the end, pixels less on each side)
-ROUND = ((2, 9), (3, 5), (4, 2), (5, 1))
+# The plan is an almond, pointed at both ends: (length from the end, pixels less on each side)
+ROUND = ((2, 13), (3, 8.5), (4, 4.5), (4, 2), (3, 0.7))
 
 
-# the lower shell: u from, u to, half width, rear, nose, extra pinch of the nose (it thins towards the belly)
-HULL = ((9, 11, 19, -35, 33, 4), (11, 14, 20, -37, 35.5, 2), (14, 18, 20, -38, 38, 0),
-        (18, 21, 20, -37, 37, 0), (21, 23, 19, -36, 34, 0))
+# The lower shell, a lens in profile too: u from, u to, half width, rear, nose. The tips are at u 15 to 18.
+HULL = ((9, 11, 17, -30, 28), (11, 13, 18.5, -34, 32), (13, 15, 19.5, -36.5, 35.5), (15, 18, 20, -38.5, 38.5),
+        (18, 21, 20, -37, 36.5), (21, 23, 19, -35.5, 33))
 
 
-def plan(half, f0, f1, nose=0, steps=ROUND):
+def plan(half, f0, f1, steps=ROUND):
     """Stepped, rounded outline as non-overlapping (half width, f start, f end) slices."""
     cuts, done = [], 0
     for length, less in steps:
         cuts.append((done, done + length, less))
         done += length
     out = [(half - less, f0 + a, f0 + b) for a, b, less in cuts]
-    out += [(half - less - nose, f1 - b, f1 - a) for a, b, less in cuts]
+    out += [(half - less, f1 - b, f1 - a) for a, b, less in cuts]
     out.append((half, f0 + done, f1 - done))
     return out
 
 
-# coarser corners for the roof, which is read from further away
-DOME = ((3, 7), (5, 2))
-
-
-def skin(u, f):
-    """Half width of the lower shell at height u and position f."""
-    for u0, u1, half, rear, front, nose in HULL:
-        if u0 <= u < u1:
-            return next((w for w, a, b in plan(half, rear, front, nose) if a <= f < b), 0)
-    return 0
+# the same for the roof, which is shorter
+DOME = ((2, 9), (3, 5.5), (4, 3), (5, 1.2))
 
 
 def merge(cubes):
@@ -75,33 +67,42 @@ def build(m, cube):
         box(-r1, -r0, u0, u1, f0, f1, mat)
 
     # ---- lower shell: solid nose and tail, two walls along the hollow cabin
-    for u0, u1, half, rear, front, nose in HULL:
-        for w, a, b in plan(half, rear, front, nose):
-            for lo, hi in ((a, min(b, CAB0)), (max(a, CAB1), b)):
-                if hi > lo:
-                    box(-w, w, u0, u1, lo, hi, 'shell')
-        both(half - 2, half, u0, u1, CAB0, CAB1, 'shell')
+    for u0, u1, half, rear, front in HULL:
+        for w, a, b in plan(half, rear, front):
+            # under one pixel a box has no texture: the sliver grows towards the end of the car
+            if min(b, CAB0) > a:
+                box(-w, w, u0, u1, min(a, CAB0 - 1), min(b, CAB0), 'shell')
+            if b > max(a, CAB1):
+                box(-w, w, u0, u1, max(a, CAB1), max(b, CAB1 + 1), 'shell')
+            lo, hi = max(a, CAB0), min(b, CAB1)
+            if hi > lo:
+                both(w - 2, w, u0, u1, lo, hi, 'shell')
     # belly, stepped in under the flanks, and the cabin floor
-    for w, a, b in plan(17, -32, 32):
+    for w, a, b in plan(15.5, -28, 26):
         box(-w, w, 7, 9, a, b, 'shell')
     box(-17, 17, 9, 10, CAB0, CAB1, 'wood')
 
-    # ---- sandstone thread along the flanks, never a band
-    for w, a, b in plan(20, -37, 37):
-        if w >= 19:                                # flanks only: no dashes round the ends
-            both(w - 0.6, w + 0.4, 20, 21, a, b, 'sandstone')
+    # ---- the only ornament: one fine bronze thread around the whole hull, from tip to tip
+    for i, (w, a, b) in enumerate(sorted(plan(20, -38.5, 38.5))):
+        top = 19.3 - 0.03 * i                                       # never level where two slices overlap
+        for lo, hi in ((a - 0.4, min(b, CAB0)), (max(a, CAB1), b + 0.4)):
+            if hi - lo >= 1:
+                box(-w - 0.4, w + 0.4, 18, top, lo, hi, 'oiled')
+        lo, hi = max(a, CAB0), min(b, CAB1)
+        if hi - lo >= 1:
+            both(w - 1, w + 0.4, 18, top, lo, hi, 'oiled')
 
-    # ---- door: a fine dark joint and a small bronze handle on each side
-    for f in (-4, 13):
-        both(19.2, 20.2, 11, 20, f, f + 1, 'joint')
-    both(19.2, 20.2, 11, 12, -3, 13, 'joint')
-    both(19.6, 20.6, 17, 18, -2, 1, 'oiled')
+    # ---- doors: a wooden panel in a dark joint, a bronze sill and handle
+    both(18.2, 20.3, 11.5, 18, -5, 14, 'joint')
+    both(18.2, 20.6, 12.5, 17.2, -4, 13, 'wood')
+    both(18, 20.7, 10.8, 11.8, -4, 13, 'oiled')
+    both(19.8, 21, 15.4, 16.4, -2, 2, 'oiled')
 
     # ---- smoked glass, front and sides, with a warm thread of light under it
     def band(u0, u1, mat, out):
         """The outline of the glass: side panes, stepped corners, windscreen."""
         prev = None
-        for half, a, b in ((19, CAB0, 19), (17, 19, 25), (14, 25, 29)):
+        for half, a, b in ((19, CAB0, 17), (17, 17, 22), (13.5, 22, 26), (9, 26, 29)):
             h = half + out
             both(h - 1, h, u0, u1, a if prev is None else prev[1], b, mat)
             if prev is not None:                       # short pane joining two steps
@@ -113,65 +114,28 @@ def build(m, cube):
     band(23, 34, 'smoke', 0)
 
     # ---- closed back: the shell climbs behind the rear seats
-    for u0, u1, half, rear in ((23, 25, 19, -35), (25, 27, 19, -34), (27, 29, 19, -33),
-                               (29, 31, 18, -32), (31, 34, 18, -30)):
+    for u0, u1, half, rear in ((23, 25, 19, -34.5), (25, 27, 18.9, -33.5), (27, 29, 18.7, -32.5),
+                               (29, 31, 18.4, -31.5), (31, 34, 18, -30.5)):
         for w, a, b in plan(half, rear, -rear):
             if a < CAB0:
-                box(-w, w, u0, u1, a, min(b, CAB0), 'shell')
+                box(-w, w, u0, u1, min(a, CAB0 - 1), min(b, CAB0), 'shell')
 
-    # ---- roof: a rounded shell; the upper steps overlap, so they rise by half a pixel (u, half width, rear, front)
-    roof = ((34, 20, -30, 30), (35, 19, -28, 28), (36, 18, -26, 26), (37, 16, -23, 23),
-            (38, 14, -20, 20), (38.5, 11, -16, 16), (39, 8, -11, 11))
-    for u, half, a, b in roof:
+    # ---- roof: a smooth pointed shell, the last step overlaps
+    for u, half, a, b in ((34, 19.6, -32.5, 31), (35, 18.8, -28.5, 29), (36, 17.5, -26, 26), (37, 15.5, -23, 22.5),
+                          (38, 13, -19, 18), (38.7, 9.5, -14.5, 13)):
         for w, f0, f1 in plan(half, a, b, steps=DOME):
             if w > 0 and f1 > f0:
                 box(-w, w, u, u + 1, f0, f1, 'shell')
-    # oiled bronze: a dorsal ridge and two ribs that follow the steps of the roof
-    for i, (u, half, a, b) in enumerate(roof):
-        inner = roof[i + 1][1] if i + 1 < len(roof) else 0
-        top = u + 1.4
-        box(-1, 1, top - 1, top, a, b, 'oiled')
-        for f in (-13, 5) if half > 10 else ():       # the ribs fade out near the crown
-            both(inner, half + 0.4, top - 1, top, f, f + 2, 'oiled')
-    # the ridge runs on down the tail and the nose
-    for u0, f0, f1 in ((33, -31, -30), (30, -33, -31), (26, -35, -33), (23, -36, -34)):
-        box(-1, 1, u0, u0 + 1, f0, f1, 'oiled')
-    box(-1, 1, 22.4, 23.4, 29, 34, 'oiled')
-    box(-1, 1, 20.4, 21.4, 34, 37, 'oiled')
-    # the same two ribs on the flanks, below the glass
-    for f in (-13, 17):
-        both(19.4, 20.4, 15, 20, f, f + 2, 'oiled')
 
-    # ---- the nose: the bronze rib runs down to the belly, a low dark intake with thin blades
-    for u0, u1, front in ((7, 9, 32),) + tuple((h[0], h[1], h[4]) for h in HULL):
-        box(-1, 1, u0, u1, front - 0.5, front + 0.5, 'oiled')
-    box(-8, -1, 11, 14, 34.7, 35.7, 'vent')            # the blades are painted: no box is thinner than a pixel
-    box(1, 8, 11, 14, 34.7, 35.7, 'vent')
-    # slim headlights set wide, running back over the rounded corners towards the flanks
-    for r0, r1, f in ((5, 11, 38), (11, 15, 36), (15, 18, 33)):
+    # ---- a low dark intake with thin blades (painted: no box is thinner than a pixel)
+    box(-5, 5, 11, 13, 31.5, 32.5, 'vent')
+    # slim headlights running back over the steps of the nose towards the flanks
+    for r0, r1, f in ((2, 7, 38.5), (7, 11.5, 36.5), (11.5, 15.5, 33.5)):
         both(r0, r1, 16, 17, f - 0.6, f + 0.4, 'lamp')
-    both(5, 8, 16, 17, -38.4, -37.4, 'glow')
-
-    # ---- the suspensors read from the side: a bronze arch and its light flush in the hull, at the four corners
-    for c in (-22, 22):
-        for u0, u1, f0, f1, mat in ((13, 14, -5, 5, 'oiled'), (9, 13, -7, -5, 'oiled'), (9, 13, 5, 7, 'oiled'),
-                                    (12, 13, -5, 5, 'glow')):
-            # cut wherever the shell steps, so that nothing floats off it or sinks in
-            us = sorted({u0, u1, *(h[0] for h in HULL if u0 < h[0] < u1)})
-            for lo, hi in zip(us, us[1:]):
-                run = []
-                for i in range(c + f0, c + f1):
-                    w = skin(lo, i + 0.5)
-                    if run and run[-1][0] == w:
-                        run[-1][2] = i + 1
-                    else:
-                        run.append([w, i, i + 1])
-                for w, a, b in run:
-                    out = 0.5 if mat == 'oiled' else 0.3
-                    both(w + out - 1, w + out, lo, hi, a, b, mat)
+    both(2, 7, 16, 17, -38.9, -37.9, 'glow')
 
     # ---- four suspensor rings sunk in the belly: two octagons with a line of light
-    for c in (-18, 18):
+    for c in (-13, 13):
         for r0, r1, f0, f1, mat, u in (
                 (-6, 6, 11, 13, 'oiled', 6.5), (-6, 6, -13, -11, 'oiled', 6.5),
                 (11, 13, -6, 6, 'oiled', 6.5), (-13, -11, -6, 6, 'oiled', 6.5),

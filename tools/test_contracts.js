@@ -249,7 +249,7 @@ test('trade and contracts together pay no more than the counter alone did', () =
 // ---------- the game file, with a false server ----------
 function world() {
   const events = {}, on = group => new Proxy({}, { get: (t, name) => (a) => { events[group + '.' + name] = a } })
-  const tags = [], said = [], c = vm.createContext({ console: console, JSON: JSON, Math: Math })
+  const tags = [], said = [], c = vm.createContext({ ...require('./fake_ledger.js'), console: console, JSON: JSON, Math: Math })
   const player = {
     username: 'Test', uuid: 'u1', x: 0, y: 70, z: 0, bag: {}, worn: {}, saved: {}, crafted: {}, house: '', rep: {}, frags: 0, alive: true,
     port: null, level: null, server: null,

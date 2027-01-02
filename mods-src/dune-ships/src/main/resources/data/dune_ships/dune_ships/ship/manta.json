@@ -1,12 +1,26 @@
 {
   "structure": "dune:block_thopter_manta",
-  "helm": [19, 4, 13],
-  "pilot_seat": [19, 4, 14],
+  "helm": [10, 4, 13],
+  "pilot_seat": [10, 4, 14],
   "speed": 14.0,
   "acceleration": 3.5,
   "climb": 6.0,
   "descend": 5.0,
   "turn": 30.0,
   "tank": 60000,
-  "burn": 1.2
+  "burn": 1.2,
+  "previous": [{"structure": "dune:block_thopter_manta_v1", "helm": [19, 4, 13]}],
+  "wings": {
+    "axis": 11.5,
+    "length": 30,
+    "chord": 2.2,
+    "vane": "minecraft:polished_deepslate",
+    "spar": "minecraft:polished_blackstone",
+    "blades": [
+      {"at": [23.1, 7.5, 27.5], "spread": [-18, 5], "folded": [82, 3], "dive": [62, 1]},
+      {"at": [23.1, 5.5, 27.5], "spread": [-8, -1], "folded": [80, -3], "dive": [66, -3]},
+      {"at": [23.1, 7.5, 32.5], "spread": [8, 5], "folded": [86, 2], "dive": [70, 1]},
+      {"at": [23.1, 5.5, 32.5], "spread": [18, -1], "folded": [84, -4], "dive": [74, -3]}
+    ]
+  }
 }

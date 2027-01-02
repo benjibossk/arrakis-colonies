@@ -119,7 +119,7 @@ function dryEnd(s, x, work) {
 }
 function dryPay(s, total) {
   const here = joueurs(s), share = Math.floor(total / Math.max(1, here.length))
-  if (share > 0) here.forEach(q => frontGive(s, q, share)) // dune_front.js
+  if (share > 0) here.forEach(q => frontGive(s, q, share, 'dry')) // dune_front.js
 }
 const DRY_DO = {
   site: (s, p, x, w, stage) => {
@@ -340,7 +340,7 @@ function dryReply(s, p, answer) {
     cost.forEach(c => dvTellraw(s, p, [{ text: '  ' + c[1] + ' ', color: 'gray' }, Object.assign(exodusItem(c[0]), { color: 'gray' })]))
     return
   }
-  cost.forEach(c => dvTake(p, c[0], c[1]))
+  cost.forEach(c => dvTake(p, c[0], c[1], 'dry'))
   const out = dryApply(x, id, answer)
   dryWrite(s, x)
   dryHide(s)

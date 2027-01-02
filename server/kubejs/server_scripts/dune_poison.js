@@ -119,7 +119,7 @@ function poisonBuy(s, p, id) {
   if (!price) return
   if (!poisonSeller(p) || getRep(p, 'smugglers') < 0) { p.tell(TR('poison.far').color('red')); return }
   if (dvCount(p, 'dune:solari') < price) { p.tell(TR('poison.poor', String(price)).color('red')); return }
-  dvTake(p, 'dune:solari', price)
+  dvTake(p, 'dune:solari', price, 'poison')
   p.give(Item.of('dune:' + id))
 }
 function poisonContract(s, p) {
@@ -145,6 +145,7 @@ function poisonOfficer(s, p, house) {
     return
   }
   p.give(Item.of('dune:solari', POISON.pay))
+  ledNote(p, 'poison', POISON.pay)
   p.tell(TR('poison.officer_done', String(POISON.pay)).color('gold'))
   addRep(p, -4, 'poison', house)
   addRep(p, 3, 'poison', 'smugglers')

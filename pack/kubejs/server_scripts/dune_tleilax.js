@@ -110,7 +110,7 @@ function tlAccuse(server, p, i) {
   if (!d) { p.tell(TR('tleilax.gone').color('gray')); return }
   if (i !== d.dancer && !d.caught) {
     let mine = getFaction(p), paid = Math.min(TL.loss, dvCount(p, DV_MONEY.solari))
-    if (paid > 0) dvTake(p, DV_MONEY.solari, paid)
+    if (paid > 0) dvTake(p, DV_MONEY.solari, paid, 'tleilax')
     p.tell(TR('tleilax.wrong', String(paid)).color('red'))
     if (mine) addRep(p, -5, 'wrong_face', mine)
     tlEndDancer(server, id)
@@ -122,7 +122,7 @@ function tlAccuse(server, p, i) {
   // refused (shield, no room): the dancer stays unmasked and can be accused again
   if (!duelStart(server, p, 'dancer_' + d.face.npc, (s, q) => {
     const mine = getFaction(q), n = killAllowed(q, 'solari', TL.solari, KILL_CAP.solari)
-    if (n > 0) q.give(Item.of('dune:solari', n))
+    if (n > 0) { q.give(Item.of('dune:solari', n)); ledNote(q, 'tleilax', n) }
     if (mine) addRep(q, 5, 'face_dancer', mine)
     q.tell(TR('tleilax.unmasked', String(n)).color('gold'))
   })) return
@@ -169,8 +169,8 @@ function tlBuy(server, p) {
     p.tell(TR('tleilax.poor', String(TL.price), String(TL.spice)).color('red'))
     return
   }
-  dvTake(p, DV_MONEY.solari, TL.price)
-  dvTake(p, DV_MONEY.spice, TL.spice)
+  dvTake(p, DV_MONEY.solari, TL.price, 'tleilax')
+  dvTake(p, DV_MONEY.spice, TL.spice, 'tleilax')
   d.putString('tl_ghola', key)
   d.putDouble('tl_ready', tlNow(server) + TL.grow)
   p.tell(TR('tleilax.bought').color('light_purple'))

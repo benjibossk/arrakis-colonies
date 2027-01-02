@@ -72,7 +72,10 @@ EntityEvents.death(e => {
   const id = String(e.entity.type)
   const n = HARKONNEN.includes(id) || BRIGANDS.includes(id) ? 1 + Math.floor(Math.random() * 3) : SARDAUKAR.includes(id) ? 2 + Math.floor(Math.random() * 4) : 0
   const paid = n > 0 ? killAllowed(e.source.player, 'solari', n, KILL_CAP.solari) : 0
-  if (paid > 0) e.entity.block.popItem(Item.of('dune:solari', paid))
+  if (paid > 0) {
+    e.entity.block.popItem(Item.of('dune:solari', paid))
+    ledCoins(e.server, 'kill', paid)
+  }
 })
 EntityEvents.death(e => {
   const p = e.source.player

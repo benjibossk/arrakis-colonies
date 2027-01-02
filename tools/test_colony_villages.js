@@ -14,9 +14,25 @@ function boot(code) {
     townMgr: () => ({ getColonyByWorld: id => w.cols[id] || null }), townChief: (on, v) => (on && v && v.chief) || '', townOfficer: (c, l, was, now) => w.officers.push([was, now]), vilGet: (st, k) => st[k] || null })
   vm.runInContext(code, ctx)
   w.s = { persistentData: {}, getLevel: () => ({}), runCommandSilent: c => w.cmds.push(c), getTickCount: () => w.t }
-  return Object.assign(w, vm.runInContext('({ VCO, VCO_PEOPLES, VCO_KINDS, vcoRead, vcoNumber, vcoGrows, vcoRoom, vcoIs, vcoRanks, vcoCol, vcoLoad, vcoQueue })', ctx))
+  return Object.assign(w, vm.runInContext('({ VCO, VCO_PEOPLES, VCO_KINDS, vcoRead, vcoNumber, vcoGrows, vcoRoom, vcoIs, vcoRanks, vcoCol, vcoLoad, vcoQueue, vcoLearn })', ctx), { ctx, code })
 }
 const tests = []
+// A world begun before the capital has the old castle, in one piece: it is passed over. The town, in several pieces, is queued
+function oldCastle(code) {
+  const look = pieces => {
+    const w = boot(code), box = { minX: () => 0, minZ: () => 0, maxX: () => 40, maxZ: () => 40, minY: () => 70 }
+    const start = { getChunkPos: () => ({ x: 0, z: 0 }), getBoundingBox: () => box, getPieces: () => ({ size: () => pieces, get: i => { if (i >= pieces) throw Error('no piece ' + i); return { getBoundingBox: () => box } } }) }
+    w.ctx.P = { x: 8, z: 8, level: { dimension: 'dune:caladan', getChunkSource: () => ({ getChunkNow: (x, z) => x || z ? null : { getPos: () => 0, getAllReferences: () => ({ isEmpty: () => false, forEach: f => f('K', { isEmpty: () => false }) }) } }),
+      structureManager: () => ({ 'startsForStructure(net.minecraft.world.level.ChunkPos,java.util.function.Predicate)': () => ({ isEmpty: () => false, get: () => start }) }),
+      registryAccess: () => ({ registryOrThrow: () => ({ getKey: () => 'dune:caladan_keep' }) }) } }
+    w.ctx.ArkRegistries = {}; w.ctx.S = w.s
+    vm.runInContext('vcoFind(S, P)', w.ctx)
+    return w.vcoQueue.length
+  }
+  assert.strictEqual(look(1), 0); assert.strictEqual(look(46), 1)
+}
+oldCastle(CODE)
+assert.throws(() => oldCastle(CODE.replace(/^.*getPieces\(\)\.size\(\).*$/m, '')), 'the test does not see the old castle')
 const test = (name, f) => tests.push([name, f])
 
 test('a broken store is an empty one', t => ['', null, '{', '[]', '3', 'null'].forEach(raw => assert.strictEqual(Object.keys(t.vcoRead(raw)).length, 0)))
@@ -49,6 +65,28 @@ test('who leads is an officer, once', t => {
   t.vcoRanks(t.s, { [k]: { k, chief: 'u1' } }); t.vcoRanks(t.s, { [k]: { k, chief: 'u1' } })
   assert.deepStrictEqual(JSON.parse(JSON.stringify(t.officers)), [['', 'u1']])
   t.vcoRanks(t.s, { [k]: { k, chief: null } }); assert.deepStrictEqual(JSON.parse(JSON.stringify(t.officers[1])), ['u1', ''], 'the old chief keeps the rank')
+})
+test('a capital has its own name, forty people and no place in the register', t => {
+  const k = 'caladan_keep:4,4', st = json(path.join(WG, 'structure/caladan_keep.json')), kind = t.VCO_KINDS.caladan_keep
+  assert.strictEqual(t.VCO.people[kind.size], 40); assert(t.vcoGrows({}, kind.size, 39, 40, false, 0)); assert(!t.vcoGrows({}, kind.size, 40, 60, true, 0))
+  assert(kind.name && kind.start == 1, 'the ground is taken for the middle of the town')
+  const far = Math.max(...[[0, 1], [0, 3], [2, 1], [2, 3]].map(c => Math.hypot(st.area[c[0]], st.area[c[1]])))
+  assert(t.VCO.wide >= far, 'nobody looks after the corners of the town'); assert(t.VCO.wide > t.VCO.near)
+  const mid = json(path.join(WG, 'structure_set/caladan_keep.json')).placement.around.middle, out = Math.max(...[[0, 1], [0, 3], [2, 1], [2, 3]].map(c => Math.hypot(st.area[c[0]] - mid[0], st.area[c[1]] - mid[1])))
+  const OPS = vm.runInNewContext('const CHAPTERS = [], OPS_PLACES = {}, OPS = {}, OPS_BREAD = "", OPS_WATER = "", OPS_WOOL = "", opsStep = (id, kind, place) => ({ id, kind, place });' + fs.readFileSync(path.join(root, 'server/kubejs/server_scripts/dune_story_d1b.js'), 'utf8').split('\nObject.assign(').slice(0, 3).map((c, i) => (i ? 'Object.assign(' : '') + c).join('\n') + ';({ OPS_PLACES, OPS })', { OPS_IRON: '' })
+  ;['count', 'boats'].forEach(n => assert(OPS.OPS_PLACES[n].near > out + 14, n + ' is inside the town'))
+  Object.values(OPS.OPS.d1_caladan.ways).forEach(w => w.forEach(o => assert(o.place != 'castle', o.id + ' is played inside the town')))
+})
+test('a capital has done the research its forty people need, once', t => {
+  const done = {}, gifts = [], e = { full: 1 }
+  const law = id => ({ getBranch: () => 'minecolonies:civilian', getDepth: () => 1, getEffects: () => [id] })
+  assert(t.code.indexOf('if (size == VCO.capital) vcoLearn(col, e)') < t.code.indexOf('const men = col.getCitizenManager(), n =') && t.code.includes('if (size == VCO.capital) vcoLearn(col, e)'), 'the research comes after the count, or never')
+  t.ctx.ArkRL = { parse: s => s }
+  t.ctx.Java.loadClass = n => n.endsWith('MinecoloniesAPIProxy') ? { getInstance: () => ({ getGlobalResearchTree: () => ({ getResearch: id => id.endsWith('keen') || id.endsWith('outpost') ? law(id) : null }) }) }
+    : n.endsWith('LocalResearch') ? function (id) { this.id = id; this.setState = s => { this.state = s } } : n.endsWith('ResearchState') ? { FINISHED: 'finished' } : assert.fail(n)
+  const col = { getResearchManager: () => ({ getResearchTree: () => ({ hasCompletedResearch: id => !!done[id], addResearch: (b, r) => { if (r.state == 'finished') done[r.id] = 1 } }), getResearchEffects: () => ({ applyEffect: g => gifts.push(g) }) }) }
+  t.vcoLearn(col, e); assert(done['minecolonies:civilian/outpost'], 'a colony stops at 25 people'); assert.strictEqual(gifts.length, 2); assert(!('full' in e), 'the places are only filled the next day')
+  e.full = 1; t.vcoLearn(col, e); assert.strictEqual(gifts.length, 2, 'the effects are added at each look'); assert(e.full)
 })
 test('nothing runs while the villages are closed, or on another world', t => {
   let asked = 0
@@ -88,6 +126,10 @@ const defects = [
   ['.find(k => !all[k].id)', '[0]', 'a colony is forgotten'],
   [' && String(col.getPermissions().getOwner()) == VCO_PEOPLES[vcoKind(k).h].owner', '', 'the colony of a player is taken'],
   ["    if ((e.officer || '') == id) return\n", '', 'the rank is given at each save'],
+  ['start: 1, huts', 'start: 0, huts', 'the ground of a capital is its middle'],
+  ["'minecolonies:civilian/outpost'", '', 'a capital stops at 25 people'],
+  ['if (size == VCO.capital) vcoLearn(col, e)', '', 'nobody calls the research'],
+  ['wide: 160', 'wide: 110', 'the corners of a capital are forgotten'],
   ['t % VCO.scan == 41 && vilOn(s)', 't % VCO.scan == 41', 'searching while closed'],
   ['t % VCO.scan == 41', 't % 10 == 1', 'searching all the time'],
   ["fremen: { house: 'fremen'", "fremen: { house: 'atreides'", 'the wrong House']

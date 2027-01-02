@@ -25,146 +25,345 @@ def cube(b, r0, r1, u0, u1, f0, f1, mat):
     b['cubes'].append({'min': [r0, u0, f0], 'size': [r1 - r0, u1 - u0, f1 - f0], 'mat': mat})
 
 
-def wheel(m, name, parent, r, u, f, width, radius):
+def wheel(m, name, parent, r, u, f, width, radius, hub='metal', cut=None):
     """Rounded voxel wheel spinning around its own axle."""
     w = m.bone(name, (r, u, f), parent=parent)
     h = width / 2
+    cut = cut or min(4, round(radius * 0.58))      # the corners of an octagon
     # three slices give a stepped, round-looking tyre
-    cube(w, r - h, r + h, u - radius, u + radius, f - radius + 4, f + radius - 4, 'tire')
-    cube(w, r - h + 0.2, r + h - 0.2, u - radius + 2, u + radius - 2, f - radius + 2, f + radius - 2, 'tire')
-    cube(w, r - h + 0.4, r + h - 0.4, u - radius + 4, u + radius - 4, f - radius, f + radius, 'tire')
-    cube(w, r - h - 1, r - h + 1, u - 2, u + 2, f - 2, f + 2, 'metal')
-    cube(w, r + h - 1, r + h + 1, u - 2, u + 2, f - 2, f + 2, 'metal')
+    cube(w, r - h, r + h, u - radius, u + radius, f - radius + cut, f + radius - cut, 'tire')
+    cube(w, r - h + 0.2, r + h - 0.2, u - radius + cut / 2, u + radius - cut / 2, f - radius + cut / 2, f + radius - cut / 2, 'tire')
+    cube(w, r - h + 0.4, r + h - 0.4, u - radius + cut, u + radius - cut, f - radius, f + radius, 'tire')
+    cube(w, r - h - 1, r - h + 1, u - 2, u + 2, f - 2, f + 2, hub)
+    cube(w, r + h - 1, r + h + 1, u - 2, u + 2, f - 2, f + 2, hub)
+
+
+def panel(m, p0, p1, width, thick, mat, across=(1, 0, 0), parent=None):
+    """A slanted plate from p0 to p1 (the middles of its two ends), `width` wide along `across`.
+
+    The only way to a surface that is not square to the axes: a bone of its own, turned once and for
+    all. It never moves, so panes may use it too. Rotation split as Rz*Ry*Rx, like ModelPart.
+    """
+    sub = lambda a, b: [x - y for x, y in zip(a, b)]
+    dot = lambda a, b: sum(x * y for x, y in zip(a, b))
+    unit = lambda a: [x / math.sqrt(dot(a, a)) for x in a]
+    length = math.sqrt(dot(sub(p1, p0), sub(p1, p0)))
+    f = unit(sub(p1, p0))
+    r = unit([a - dot(across, f) * b for a, b in zip(across, f)])
+    u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]]
+    rot = (math.atan2(u[2], f[2]), -math.asin(max(-1, min(1, r[2]))), math.atan2(r[1], r[0]))
+    if abs(r[2]) > 0.9999:                  # width straight along f: the split above has no single answer there
+        rot = (math.atan2(-u[0] * r[2], u[1]), -math.copysign(math.pi / 2, r[2]), 0)
+    c = [(a + b) / 2 for a, b in zip(p0, p1)]
+    b = m.bone('slab_%d' % sum(x['name'].startswith('slab_') for x in m.bones), [round(x, 3) for x in c],
+               [round(x, 4) for x in rot], parent)
+    cube(b, c[0] - width / 2, c[0] + width / 2, c[1] - thick / 2, c[1] + thick / 2,
+         c[2] - length / 2, c[2] + length / 2, mat)
+    return b
+
+
+def mirror(m, p0, p1, width, thick, mat, across=(1, 0, 0), parent=None):
+    """The same slanted plate on both sides; `parent` is a pair (right, left)."""
+    flip = lambda p: (-p[0], p[1], p[2])
+    right, left = parent or (None, None)
+    panel(m, p0, p1, width, thick, mat, across, right)
+    panel(m, flip(p0), flip(p1), width, thick, mat, (across[0], -across[1], -across[2]), left)
 
 
 def sandbike():
+    """Three running units (two spread at the front on arms, a wide one behind), an angular hull, a smoked
+    windscreen. Saddle top at u 13: see VehicleKind.SANDBIKE."""
     m = Model()
     body = m.bone('body')
-    cube(body, -3, 3, 6, 11, -5, 6, 'engine')
-    cube(body, -2, 2, 4, 6, -8, 8, 'dark')              # keel
-    cube(body, -4, 4, 11, 14, -1, 7, 'hull')            # tank
-    cube(body, -2, 2, 14, 15, 0, 5, 'accent')
-    cube(body, -3, 3, 11, 12, -10, -1, 'seat')
-    cube(body, -3, 3, 12, 15, -12, -10, 'seat')         # backrest
-    cube(body, -3, 3, 8, 11, -12, -5, 'hull')
-    cube(body, -4, 4, 13, 14, -18, -12, 'accent')       # rear fender
-    cube(body, -5, -3, 7, 8, -13, -6, 'metal')          # swing arms
-    cube(body, 3, 5, 7, 8, -13, -6, 'metal')
-    cube(body, -8, -5, 8, 13, -13, -6, 'cloth')         # panniers
-    cube(body, 5, 8, 8, 13, -13, -6, 'cloth')
-    cube(body, -6, -4, 5, 7, -15, -3, 'metal')          # exhausts
-    cube(body, 4, 6, 5, 7, -15, -3, 'metal')
-    cube(body, -7, -3, 7, 8, -2, 8, 'accent')           # foot boards
-    cube(body, 3, 7, 7, 8, -2, 8, 'accent')
-    wheel(m, 'wheel_rear', None, 0, 7, -15, 6, 7)
-    fork = m.bone('fork', (0, 15, 8))
-    cube(fork, -5, -3, 7, 16, 11, 13, 'metal')
-    cube(fork, 3, 5, 7, 16, 11, 13, 'metal')
-    cube(fork, -4, 4, 14, 18, 7, 12, 'hull')            # nose cowl
-    cube(fork, -2, 2, 15, 17, 12, 13, 'lamp')
-    cube(fork, -3, 3, 18, 21, 9, 10, 'glass')           # wind screen
-    cube(fork, -9, 9, 16, 17, 6, 8, 'dark')             # handlebar
-    cube(fork, -10, -8, 15, 18, 6, 8, 'seat')
-    cube(fork, 8, 10, 15, 18, 6, 8, 'seat')
-    wheel(m, 'wheel_front', 'fork', 0, 7, 13, 4, 7)
+
+    def box(r, u, f, mat):
+        cube(body, r[0], r[1], u[0], u[1], f[0], f[1], mat)
+
+    # rear unit: a track round two rollers, under side plates
+    for f, name in ((-9.5, 'wheel_rear_a'), (-22.5, 'wheel_rear_b')):
+        wheel(m, name, None, 0, 6, f, 8, 6)
+    box((-3.7, 3.7), (0.2, 1.8), (-22, -10), 'tire')
+    box((-3.7, 3.7), (10.2, 11.8), (-22, -10), 'tire')
+    pair(body, (4.8, 6.3), (5, 12), (-21, -10), 'hull')
+    mirror(m, (5.6, 9.6, -20.5), (5.6, 7.4, -29), 4.5, 1.4, 'hull', (0, 1, 0))
+    mirror(m, (5.6, 8.6, -10.5), (5.6, 6.6, -4), 4.5, 1.4, 'hull', (0, 1, 0))
+    pair(body, (6, 7), (6.5, 8), (-20, -11), 'metal')
+    panel(m, (0, 13.2, -10), (0, 14.2, -25), 11, 2, 'hull')             # deck and tail
+    panel(m, (0, 14, -24.5), (0, 8.5, -30), 10, 1.6, 'accent')
+    mirror(m, (5, 14, -14), (4.6, 24.5, -25), 1.4, 2.4, 'hull')         # hoop behind the rider
+    panel(m, (-5.3, 24.4, -25), (5.3, 24.4, -25), 2.2, 1.6, 'hull', (0, 0.72, -0.69))
+    mirror(m, (2.9, 12.3, -26.9), (2.9, 11, -28.3), 2.6, 1.2, 'lamp')
+    box((-4.6, 4.6), (11.9, 13.4), (-25, -9), 'dark')
+    box((-3.4, 3.4), (1.8, 10.2), (-18.5, -13.5), 'dark')               # no daylight between the rollers
+
+    # hull in one piece: spine, saddle, flanks that close into a sloping nose
+    box((-3.5, 3.5), (4, 9), (-5, 14), 'engine')
+    box((-5, 5), (7.5, 12), (-5, 9), 'hull')
+    box((-3.5, 3.5), (11.5, 13), (-9, 4), 'seat')
+    panel(m, (0, 13, -8), (0, 17.5, -13), 7, 2, 'seat')
+    mirror(m, (5.6, 10.5, 2), (5.2, 13, 13), 8, 1.6, 'hull', (0, 1, 0.1))
+    mirror(m, (5.1, 12.5, 12), (1.8, 8.8, 27), 7, 1.6, 'hull', (0.25, 1, 0))
+    panel(m, (0, 17, 9), (0, 11, 27.5), 5, 1.6, 'accent')               # bonnet
+    mirror(m, (3.6, 16, 9.5), (1.9, 10.8, 26.5), 3.6, 1.4, 'hull', (1, -0.75, 0))
+    panel(m, (0, 5, 12), (0, 8.4, 26.5), 4, 2, 'dark')
+    box((-3, 3), (11, 17), (6, 10), 'dark')                             # dashboard
+    pair(body, (0.7, 2.7), (9.4, 11.2), (26.6, 27.9), 'lamp')
+    # raked windscreen of three panes, on a thin frame
+    panel(m, (0, 15.6, 15), (0, 27, 7.5), 7, 1, 'smoke')
+    mirror(m, (4.9, 15.6, 13.9), (4.8, 25.6, 7.2), 3.4, 1, 'smoke', (1, 0, -0.9))
+    panel(m, (-4, 15.8, 15.2), (4, 15.8, 15.2), 1.4, 1, 'metal', (0, 0.8, -0.6))
+    # handlebar
+    box((-8, 8), (17, 18), (6.5, 7.5), 'metal')
+    mirror(m, (7, 17.5, 7.2), (10.5, 17.2, 4.8), 1.8, 1.8, 'seat')
+    pair(body, (5, 9), (6, 7), (3, 6), 'metal')                         # foot pegs
+
+    # front units: arm, then a track under its fender, all turning on the arm's end
+    steer = [m.bone('steer_right', (11, 8, 17)), m.bone('steer_left', (-11, 8, 17))]
+    names = [b['name'] for b in steer]
+    mirror(m, (4, 8.5, 10), (11.5, 8, 17), 3.4, 3, 'metal')
+    mirror(m, (4, 12, 11), (11, 11, 17), 2, 1.6, 'dark')
+    for side, b in ((1, steer[0]), (-1, steer[1])):
+        wheel(m, b['name'].replace('steer', 'wheel_front'), b['name'], side * 14.5, 7, 19, 5, 7)
+        wheel(m, b['name'].replace('steer', 'wheel_idler'), b['name'], side * 14.5, 4, 8, 5, 4)
+
+        def sided(r, u, f, mat):
+            r0, r1 = sorted((side * r[0], side * r[1]))
+            cube(b, r0, r1, u[0], u[1], f[0], f[1], mat)
+
+        sided((10, 12.4), (6, 12), (15.5, 18.5), 'metal')               # king pin
+        sided((12.3, 16.7), (0.2, 1.8), (8, 19), 'tire')
+        sided((12.7, 16.3), (1.8, 9), (10.5, 14), 'dark')
+        sided((17.1, 18.1), (4, 10), (9, 17), 'hull')                   # outer plate
+    mirror(m, (14.5, 7.4, 6.5), (14.5, 13.2, 16), 4.4, 1.6, 'tire', parent=names)
+    mirror(m, (14.7, 11.5, 7), (14.7, 15.4, 17), 6.6, 1.2, 'hull', parent=names)
+    mirror(m, (14.7, 15.4, 16.8), (14.7, 12.8, 27), 6.6, 1.2, 'hull', parent=names)
+    mirror(m, (17.6, 7.5, 16.5), (17.6, 9.8, 25), 4.5, 1, 'hull', (0, 1, 0), names)
     # Kits: a bone each, shown only once fitted (VehicleRenderer).
-    bag = m.bone('kit_bag')
-    cube(bag, -5, 5, 14, 19, -19, -12, 'seat')       # travel bag strapped on the rear fender
+    bag, tank, engine = m.bone('kit_bag'), m.bone('kit_tank'), m.bone('kit_engine')
+    # storage: an angular chest inside the hoop, over the rear unit
+    cube(bag, -4, 4, 14, 21, -25, -15, 'hull')
+    cube(bag, -3, 3, 21, 22.5, -24, -16, 'accent')
     for side in (-1, 1):
-        a, b = sorted((side * 2, side * 3))
-        cube(bag, a, b, 14, 19.5, -19.5, -11.5, 'metal')
-    tank = m.bone('kit_tank')
-    for side in (-1, 1):
-        a, b = sorted((side * 4, side * 8))
-        cube(tank, a, b, 8.5, 14, 0, 8, 'metal')        # side cans along the engine
-        cube(tank, a, b, 10, 11, -0.5, 8.5, 'accent')
-        a, b = sorted((side * 5, side * 7))
-        cube(tank, a, b, 14, 15, 5, 7, 'dark')
-    engine = m.bone('kit_engine')
-    cube(engine, -3, 3, 15, 18, 0, 4, 'engine')         # air intake over the tank
-    cube(engine, -2, 2, 18, 19, 0, 5, 'dark')
-    for side in (-1, 1):
-        a, b = sorted((side * 5, side * 8))
-        cube(engine, a, b, 4, 8, -23, -14, 'dark')      # big mufflers
-        cube(engine, a, b, 4, 8, -24, -23, 'accent')
+        a, b = sorted((side * 1.5, side * 2.5))
+        cube(bag, a, b, 15, 22.8, -25.5, -14.6, 'metal')
+        a, b = sorted((side * 5.9, side * 9.5))
+        cube(bag, a, b, 11, 17, -24, -14, 'hull')                       # and a pannier on each side
+        cube(bag, a, b + 0.3 if side > 0 else b, 17, 18, -23, -15, 'accent')
+        a, b = sorted((side * 6.4, side * 10.1))
+        cube(tank, a, b, 7.5, 11.5, -3.5, 8.5, 'metal')                 # long cans under the knees
+        for f in (-1, 5):
+            cube(tank, a, b + 0.3 if side > 0 else b, 7.3, 11.8, f, f + 1, 'accent')
+        a, b = sorted((side * 7.5, side * 9))
+        cube(tank, a, b, 11.5, 13, 6.5, 8, 'dark')
+        a, b = sorted((side * 0.8, side * 4.6))
+        cube(engine, a, b, 9.5, 13.5, -35, -26, 'engine')               # two nozzles out of the tail
+        a, b = sorted((side * 0.4, side * 5))
+        cube(engine, a, b, 9, 14, -36, -34.5, 'accent')
+        cube(engine, a + 0.9, b - 0.9, 10, 13, -36.8, -35.8, 'eye')
+    cube(engine, -5, 5, 10, 12.5, -29.5, -27, 'dark')
     return m
 
 
+def track(m, name, side, r, f0, f1, apex, parent=None):
+    """A running unit of the buggy: a triangle of tread round three rollers, closed outside by an armoured plate."""
+    b = m.bone('track_%s_%s' % (name, 'right' if side > 0 else 'left'), (side * r, 0, apex), parent=parent)
+    lr = 'right' if side > 0 else 'left'
+
+    def sided(r0, r1, u0, u1, f2, f3, mat):
+        a, z = sorted((side * r0, side * r1))
+        cube(b, a, z, u0, u1, f2, f3, mat)
+
+    def slab(p0, p1, width, thick, mat, across=(1, 0, 0)):
+        panel(m, (side * p0[0], p0[1], p0[2]), (side * p1[0], p1[1], p1[2]), width, thick, mat,
+              (across[0], side * across[1], side * across[2]), b['name'])
+
+    for f, radius, u, tag in ((f0 + 4, 4, 4, 'rear'), (f1 - 4, 4, 4, 'nose'), (apex, 3, 11.4, '')):
+        wheel(m, 'wheel_%s_%s' % (name, lr) if not tag else 'wheel_%s_%s_%s' % (name, tag, lr), parent or b['name'],
+              side * r, u, f, 8.4, radius)
+    # the tread: two long slopes, a flat crown and a flat foot
+    low, high = 7, 13.7
+    for a, z in ((f0 + 2, apex - 2.6), (f1 - 2, apex + 2.6)):
+        slab((r, low - 0.6, a), (r, high - 0.3, z), 9, 2, 'tire')
+        for k in range(5):                                          # grousers
+            t = (k + 0.5) / 5
+            f, u, s = a + (z - a) * t, low + (high - low) * t - 0.1, 1 if z > a else -1
+            slab((r, u, f - 1), (r, u + s * 2 * (high - low) / (z - a), f + 1), 9.6, 2.6, 'lug')
+    sided(r - 4.5, r + 4.5, 0.3, 2.3, f0 + 4, f1 - 4, 'tire')
+    for k in range(int((f1 - f0 - 8) // 4) + 1):
+        sided(r - 4.8, r + 4.8, 0, 2, f0 + 4 + k * 4 - 0.9, f0 + 4 + k * 4 + 0.9, 'lug')
+    sided(r - 4.5, r + 4.5, 12.6, 14.4, apex - 3, apex + 3, 'tire')
+    # no daylight inside the triangle
+    sided(r - 3, r + 3, 2, 7, f0 + 4, f1 - 4, 'iron')
+    sided(r - 3, r + 3, 7, 11, apex - (apex - f0) * 0.45, apex + (f1 - apex) * 0.45, 'iron')
+    # armoured plate, a low triangle with a cut top, and its badge
+    o = r + 5.2
+    sided(o - 1.2, o, 2.4, 6.2, f0 + 5, f1 - 5, 'plate')
+    for a, z in ((f0 + 4.6, apex - 3), (f1 - 4.6, apex + 3)):
+        slab((o - 0.5, 5.2, a), (o - 0.5, 10.6, z), 4.6, 1.2, 'plate', (0, 1, 0))
+    sided(o - 1, o + 0.2, 5.6, 12, apex - 5, apex + 5, 'plate')
+    sided(o, o + 0.5, 10, 11.2, apex - 2, apex + 1, 'pale')
+    # mudguard held over the slope that leads
+    e = f1 if name == 'front' else f0
+    s = 1 if e > apex else -1
+    slab((r, 15.2, apex + s * 2), (r, 12.4, apex + s * 8.5), 6, 1.2, 'plate')
+    sided(r - 2, r + 2, 13, 15, apex + s * 2, apex + s * 3.5, 'iron')
+    return b
+
+
 def buggy():
+    """Buggy of House Atreides: a long faceted nose, a narrow glazed cabin, an open cage under a gun ring, a tail block,
+    all carried above four triangular tracks. Cushions at u 17: see VehicleKind.BUGGY."""
     m = Model()
+    gear = m.bone('gear')
+    steer = [m.bone('steer_right', (23, 7, 23)), m.bone('steer_left', (-23, 7, 23))]
+    for side, b in ((1, steer[0]), (-1, steer[1])):
+        track(m, 'front', side, 23, 7, 42, 22, b['name'])
+        track(m, 'rear', side, 23, -37, -7, -22)
+    # spine, joint drums and the arms that come down to the tracks
+    cube(gear, -8, 8, 13, 17, -33, 32, 'iron')
+    for f, d in ((22, 3.5), (-22, -5)):
+        for half, h in ((2, 4.4), (3.3, 3.4), (4.4, 1.9)):
+            pair(gear, (8, 16.6 - half / 10), (12.6 - h, 12.6 + h), (d - half, d + half), 'metal')
+        pair(gear, (16, 17.2), (11.9, 13.3), (d - 2.6, d + 2.6), 'iron')
+        pair(gear, (16, 17.3), (10, 15.2), (d - 0.7, d + 0.7), 'iron')
+        s = 1 if f > 0 else -1
+        # the front arm keeps clear of a track at full lock
+        mirror(m, (7.6 if f > 0 else 12.5, 12.6, d + s * 2), (14.6 if f > 0 else 15.5, 8 if f > 0 else 7.6, f), 3.2 if f > 0 else 5, 4.4, 'coat', (0.3, 1, 0))
+        mirror(m, (9, 14, f - s * 5), (15.5, 9, f), 2.4, 2.4, 'metal')
+        pair(gear, (13.4, 19.4), (5, 9.4), (f - 2.4, f + 2.4), 'iron')
     body = m.bone('body')
-    cube(body, -11, 11, 6, 9, -21, 21, 'dark')          # floor pan
-    for side in (-1, 1):
-        a, b = sorted((side * 11, side * 13))
-        cube(body, a, b, 7, 14, -7, 7, 'hull')          # side pods
-        a, b = sorted((side * 9, side * 11))
-        cube(body, a, b, 9, 15, -14, 11, 'hull')
-    cube(body, -10, 10, 9, 15, 11, 19, 'hull')          # engine hood
-    cube(body, -7, 7, 15, 16, 12, 18, 'accent')
-    cube(body, -8, 8, 9, 13, 19, 23, 'hull')            # nose
-    cube(body, -5, 5, 10, 12, 23, 24, 'engine')         # intake grille
-    for side in (-1, 1):
-        a, b = sorted((side * 5, side * 8))
-        cube(body, a, b, 10, 13, 23, 24, 'lamp')
-    cube(body, -11, 11, 6, 9, 23, 25, 'metal')          # bumper
-    cube(body, -9, 9, 9, 17, -23, -15, 'cloth')         # cargo chest
-    cube(body, -10, 10, 17, 18, -23, -15, 'accent')
-    for f in (1, -11):
-        for side in (-1, 1):
-            a, b = sorted((side * 2, side * 8))
-            cube(body, a, b, 9, 11, f - 4, f + 3, 'seat')
-            cube(body, a, b, 11, 20, f - 6, f - 4, 'seat')
-    cube(body, -7, -3, 15, 16, 8, 9, 'dark')            # steering wheel
-    cube(body, -6, -4, 11, 15, 9, 10, 'metal')
-    for side in (-1, 1):
-        a, b = sorted((side * 9, side * 11))
-        cube(body, a, b, 15, 32, 10, 12, 'metal')       # front posts
-        cube(body, a, b, 15, 32, -15, -13, 'metal')     # rear posts
-        cube(body, a, b, 30, 32, -13, 10, 'metal')      # roof rails
-    cube(body, -9, 9, 30, 32, 10, 12, 'metal')
-    cube(body, -9, 9, 30, 32, -15, -13, 'metal')
-    cube(body, -9, 9, 31, 32, -13, 10, 'cloth')         # sun canopy
-    cube(body, -9, 9, 15, 16, 10, 12, 'metal')
-    cube(body, -9, 9, 16, 22, 11, 12, 'glass')
-    cube(body, 8, 9, 32, 42, -15, -14, 'dark')          # antenna
-    cube(body, 7, 10, 42, 44, -16, -13, 'accent')
-    for name, r, f in (('wheel_fl', -15, 15), ('wheel_fr', 15, 15), ('wheel_rl', -15, -15), ('wheel_rr', 15, -15)):
-        wheel(m, name, None, r, 8, f, 7, 8)
-        side = 1 if r > 0 else -1
-        a, b = sorted((side * 11, side * 19))
-        cube(body, a, b, 17, 18, f - 7, f + 7, 'accent')   # fender
-        a, b = sorted((side * 9, side * 12))
-        cube(body, a, b, 7, 9, f - 1, f + 1, 'metal')      # axle
-        a, b = sorted((side * 11, side * 12))
-        cube(body, a, b, 9, 17, f - 7, f - 6, 'metal')
-    bag = m.bone('kit_bag')                             # luggage tied on the canopy
-    cube(bag, -8, -1, 32, 38, -12, -2, 'seat')
-    cube(bag, 0, 8, 32, 36, -10, 2, 'cloth')
-    cube(bag, -7, 7, 32, 35, 3, 9, 'seat')
-    for f in (-7, 6):
-        cube(bag, -9, 9, 32, 33, f - 0.5, f + 0.5, 'metal')
+
+    def box(r, u, f, mat):
+        cube(body, r[0], r[1], u[0], u[1], f[0], f[1], mat)
+
+    box((-15, 15), (15.2, 17), (-32, 36), 'iron')                       # belly
+    box((-14.5, 14.5), (16.4, 17.4), (-15, 17), 'dark')                 # floor
+    # nose: one slope from the roof to a blunt tip, flanks leaning in above the belt
+    mirror(m, (17.6, 21.8, 0), (17.2, 20.4, 39), 7.8, 1.4, 'coat', (0, 1, 0))
+    mirror(m, (17.2, 27.6, 0), (16.6, 22.6, 38.8), 4.8, 1.3, 'coat', (-0.3, 1, 0))
+    mirror(m, (16.4, 30.2, 12), (16.5, 25.8, 29), 4.2, 1.3, 'coat', (-0.36, 1, 0))
+    mirror(m, (15.2, 33.4, 12.6), (16.2, 24.5, 37.6), 4.6, 1.3, 'coat', (-0.42, 1, 0))
+    mirror(m, (14.1, 36.1, 12.8), (15.3, 28, 29.6), 3.4, 1.2, 'coat', (-0.42, 1, 0))       # no daylight under the slope
+    mirror(m, (17.8, 25.7, 0), (17.3, 23.2, 39.4), 1.3, 1.2, 'trim', (0, 1, 0))      # the crease along the belt
+    panel(m, (0, 28.2, 30.9), (0, 23.9, 39.6), 31, 1.4, 'coat')
+    panel(m, (0, 28.1, 32.6), (0, 25.1, 38.4), 13, 1.2, 'coat')
+    box((-16.6, 16.6), (18.2, 24), (38.2, 39.6), 'coat')
+    box((-8, 8), (21.4, 22.6), (39.4, 40.2), 'iron')                    # intake slit under the brow
+    pair(body, (11, 14.6), (20.4, 22), (39.4, 40), 'iron')
+    for r in (2.2, 6.4):
+        pair(body, (r, r + 2.6), (15, 20.6), (38, 40.4), 'iron')
+    box((-2, 2), (14, 18.6), (37.6, 40.2), 'trim')
+    pair(body, (12.4, 15), (15, 17.4), (37.4, 39), 'iron')
+    pair(body, (13, 14.4), (15.6, 16.9), (38.8, 39.4), 'lamp')
+    # cabin: roof, two slanted slits of glass, a small pane in each flank
+    box((-13.8, 13.8), (37.8, 39.2), (-1, 13), 'coat')
+    box((-6, 6), (39, 39.9), (1, 11.6), 'coat')
+    mirror(m, (6.7, 37.8, 13.6), (6.7, 28.7, 31), 9.8, 1, 'glass')
+    panel(m, (0, 38.5, 12.6), (0, 28.8, 31.4), 3.4, 1.5, 'coat')
+    mirror(m, (12.9, 38.4, 12.6), (14.2, 28.8, 31.4), 3.8, 1.5, 'coat')
+    panel(m, (0, 38.4, 13), (0, 37.5, 14.7), 28, 1.5, 'coat')
+    for u0, u1, f0, f1 in ((27.2, 33, 1, 13), (36.4, 38.4, 1, 13), (33, 36.4, 1, 3.4), (33, 36.4, 11.4, 13)):
+        u = (u0 + u1) / 2
+        mirror(m, (17.3 - (u - 28) * 0.34, u, f0), (17.3 - (u - 28) * 0.34, u, f1), u1 - u0 + 0.3, 1.3, 'coat', (-0.34, 1, 0))
+    mirror(m, (17.3 - 6.7 * 0.34, 34.7, 3.4), (17.3 - 6.7 * 0.34, 34.7, 11.4), 3.5, 1, 'glass', (-0.34, 1, 0))
+    # the pillar behind the cabin stands proud of the nose
+    mirror(m, (18.1, 18, -1), (18.3, 28.4, -1), 5.6, 1.6, 'coat', (0, 0, 1))
+    mirror(m, (18.2, 28, -1), (14.4, 39, -1), 5.6, 1.6, 'coat', (0, 0, 1))
+    mirror(m, (17.5, 31.4, -1), (16.3, 35.2, -1), 2.2, 1.4, 'iron', (0, 0, 1))
+    for r0, r1, f in ((-9.8, -1.6, 7), (1.6, 9.8, 7), (-9.8, -1.6, -8), (1.6, 9.8, -8)):
+        box((r0, r1), (15.6, 17), (f - 3, f + 4.5), 'seat')
+        box((r0 + 0.3, r1 - 0.3), (17, 27), (f - 4.2, f - 2.3), 'seat')
+    box((-8.4, -2.6), (26, 27), (16.6, 17.6), 'iron')                   # wheel and dashboard
+    box((-6, -5), (21, 26), (17, 18), 'metal')
+    box((-14, 14), (22, 26.6), (18.4, 22), 'iron')
+    # open middle: low sill, tubes, ring for a gun
+    pair(body, (16, 17.6), (17, 21.4), (-15, -3.6), 'coat')
+    pair(body, (15.8, 18), (21.2, 22.4), (-15, -3.6), 'trim')
+    for f in (-14.4, -3.4):
+        mirror(m, (17, 22, f), (14.6, 40.3, f), 1.4, 1.4, 'metal', (0, 0, 1))
+    mirror(m, (16.8, 22.6, -12.8), (16.3, 28.4, -7), 1.2, 1.2, 'metal', (0, 1, -1))
+    pair(body, (16, 17.1), (27.8, 28.9), (-8, -3.4), 'metal')
+    pair(body, (13.6, 15.2), (39.6, 41.2), (-30, 8), 'metal')
+    for f in (-15, -2.4, 7):
+        box((-14.2, 14.2), (39.7, 41), (f - 0.7, f + 0.7), 'metal')
+    for f in (-15.2, -2):
+        box((-3, 3), (40.6, 42.4), (f - 0.9, f + 0.9), 'trim')
+    pair(body, (5.9, 7.7), (40.6, 42.4), (-11.4, -5.8), 'trim')
+    mirror(m, (6.8, 41.5, -6), (2.7, 41.5, -2), 1.8, 1.7, 'trim', (1, 0, 1))
+    mirror(m, (6.8, 41.5, -11.2), (2.7, 41.5, -15.2), 1.8, 1.7, 'trim', (1, 0, -1))
+    pair(body, (7.6, 14), (40.3, 41.5), (-9.4, -7.8), 'metal')
+    box((-2.4, 2.4), (42.2, 43.6), (-4, -1.4), 'iron')                  # empty gun mount
+    pair(body, (1.4, 2.6), (43.4, 47), (-3.6, -2), 'iron')
+    # tail block: hexagonal like the nose, its underside rising to the back
+    mirror(m, (17.8, 26, -15.4), (16.8, 27.6, -38), 8.6, 1.4, 'coat', (0, 1, 0))
+    mirror(m, (17.7, 19.8, -15.4), (17.2, 20, -29.5), 5, 1.4, 'coat', (0, 1, 0))
+    mirror(m, (17.1, 21.6, -28.4), (16.7, 26.6, -38), 4.6, 1.3, 'coat', (0, 1, 0))
+    mirror(m, (16, 34, -15.4), (15.2, 34.2, -38.2), 9.4, 1.4, 'coat', (-0.36, 1, 0))
+    mirror(m, (18.1, 30, -15.4), (17.2, 30.6, -38), 1.3, 1.2, 'trim', (0, 1, 0))
+    mirror(m, (18.5, 27.4, -20.6), (18, 28.2, -31.6), 11, 1, 'emblem', (0, 1, 0))                 # the hawk
+    box((-15.4, 15.4), (17, 37.4), (-16.6, -15), 'iron')
+    box((-15, 15), (17, 37), (-29, -16), 'iron')
+    box((-14.6, 14.6), (25, 37), (-37, -29), 'iron')
+    panel(m, (0, 17.4, -28), (0, 25.4, -37.4), 31, 1.4, 'iron')
+    box((-13.6, 13.6), (36.6, 38.4), (-37, -16), 'coat')               # lid
+    box((-9, 9), (38.2, 39.1), (-34.5, -18.5), 'coat')
+    panel(m, (0, 38, -36.4), (0, 31.4, -39), 24, 1.4, 'coat')          # tailgate
+    panel(m, (0, 31.6, -39), (0, 25, -37.2), 26, 1.4, 'coat')
+    panel(m, (0, 36.6, -37.6), (0, 32.8, -39.1), 17, 1.4, 'pale')
+    box((-3.4, 3.4), (30.4, 31.8), (-40.4, -39), 'iron')
+    mirror(m, (15, 35.4, -38.4), (16.4, 29.6, -38.4), 1.8, 1, 'eye', (0, 0, 1))
+    mirror(m, (13.3, 40.6, -29.5), (13.3, 39.8, -41), 2.2, 2, 'iron')   # rails running past the tail
+    mirror(m, (12.6, 39, -39.8), (13.6, 25, -38.4), 1.3, 1.3, 'metal', (1, 0, 0))
+
+    # Kits: a bone each, shown only once fitted (VehicleRenderer).
+    bag = m.bone('kit_bag')                             # luggage lashed on the lid, between the rails
+    cube(bag, -12, -0.6, 38.9, 45, -27, -18, 'seat')
+    cube(bag, 0, 11.6, 38.9, 43.4, -26.4, -17.6, 'cloth')
+    cube(bag, -11, 11, 38.9, 42.6, -36, -28.4, 'cloth')
+    for f, r0, r1, u in ((-24.5, -12.3, -0.3, 45.3), (-20, -12.3, -0.3, 45.3), (-32, -11.3, 11.3, 42.9)):
+        cube(bag, r0, r1, 38.8, u, f - 0.6, f + 0.6, 'iron')
+    cube(bag, 5, 6.2, 38.8, 43.7, -26.7, -17.3, 'iron')
     tank = m.bone('kit_tank')
     for side in (-1, 1):
-        a, b = sorted((side * 11, side * 16))
-        cube(tank, a, b, 14, 19, -6, 6, 'metal')        # a long can on each side pod
-        for f in (-4, 4):
-            cube(tank, a, b, 13.8, 19.3, f - 0.5, f + 0.5, 'accent')
-        a, b = sorted((side * 12.5, side * 14.5))
-        cube(tank, a, b, 19, 20.5, 2, 4, 'dark')
+        a, b = sorted((side * 18.1, side * 22.3))
+        cube(tank, a, b, 17.4, 24.6, -15, -4.4, 'trim')                 # a long can under each side opening
+        for f in (-13, -7.4):
+            cube(tank, a - 0.3, b + 0.3, 17.1, 24.9, f, f + 1.2, 'iron')
+        a, b = sorted((side * 19.2, side * 21.2))
+        cube(tank, a, b, 24.6, 26, -11, -9, 'metal')
+    # plates of bare steel, square and thick, edged with brass
     armor = m.bone('kit_armor')
-    for side in (-1, 1):
-        a, b = sorted((side * 13, side * 14.5))
-        cube(armor, a, b, 5, 13, -8, 8, 'dark')         # skirts over the pods
-        for f in (-6, 0, 6):
-            cube(armor, a, b, 6, 12, f - 1, f + 1, 'metal')
-        a, b = sorted((side * 10, side * 12))
-        cube(armor, a, b, 15, 21, -8, 8, 'dark')        # door plates
-        a, b = sorted((side * 8, side * 11))
-        cube(armor, a, b, 13, 16, 19, 24, 'dark')       # nose cheeks
-    cube(armor, -12, 12, 5, 11, 25, 27, 'dark')         # ram plate
-    cube(armor, -8, 8, 16, 17, 15, 20, 'hull')          # hood plate
-    for r in (-6, -2, 2, 6):
-        cube(armor, r - 0.5, r + 0.5, 16, 22, 12, 13, 'metal')  # bars before the screen
+    for f0, f1, u1 in ((2, 12.6, 27), (13.4, 24, 26), (24.8, 35, 25)):  # flanks of the nose, coming down in steps
+        pair(armor, (17.6, 20.8), (17.8, u1), (f0, f1), 'kit')
+        pair(armor, (17.4, 21.3), (u1, u1 + 1.2), (f0, f1), 'kit2')
+        for f in (f0 + 1.4, f1 - 3):
+            pair(armor, (20.6, 21.6), (19.4, 21), (f, f + 1.6), 'metal')
+    pair(armor, (17.4, 19.9), (20.8, 34.2), (-34.6, -17.4), 'kit')      # the tail, the hawk carried over its plate
+    pair(armor, (17.2, 20.6), (18.4, 20.8), (-31, -17.4), 'kit2')
+    pair(armor, (19.8, 20.8), (22, 33), (-31.5, -20.5), 'emblem')
+    cube(armor, -5, 5, 17.4, 25.6, 39.8, 42, 'kit')                     # the nose: three plates and two on the bonnet
+    pair(armor, (5.8, 16), (18, 24.6), (39.6, 41.4), 'kit')
+    cube(armor, -16.4, 16.4, 19.8, 21.2, 39.4, 42.4, 'kit2')
+    pair(armor, (1.2, 13.4), (24.6, 28), (33.2, 36.6), 'kit')
+    pair(armor, (1.2, 13.4), (22.8, 26.4), (36.4, 39.8), 'kit')
+    # guards on the tracks; the front ones turn with their track
+    for side, lr in ((1, 'right'), (-1, 'left')):
+        turning = m.bone('kit_armor_' + lr, (side * 23, 7, 23), parent='steer_' + lr)
+        for b, flip, apex, tip in ((turning, 1, 22, 42), (armor, -1, -22, 37)):
+            def guard(r, u, f, mat, flip=flip, b=b):
+                r, f = sorted(side * x for x in r), sorted(flip * x for x in f)
+                cube(b, r[0], r[1], u[0], u[1], f[0], f[1], mat)
+            a = abs(apex)
+            guard((27.4, 28.9), (2.6, 6.6), (a - 12, tip - 3.4), 'kit')
+            guard((27.4, 28.9), (6.6, 10), (a - 8, a + 10), 'kit')
+            guard((27.4, 28.9), (10, 13), (a - 5, a + 6), 'kit2')
+            guard((19.6, 28.7), (14, 16), (a - 1, a + 7.4), 'kit')
+            guard((19.6, 28.7), (11, 13.2), (a + 7.4, a + 14), 'kit')
+    for r in (2.6, 10.4):                                               # bars before the glass
+        mirror(m, (r, 40, 12), (r, 29.2, 32.6), 1.3, 1.3, 'metal', (1, 0, 0), ('kit_armor', 'kit_armor'))
+    for u in (34.8, 30.8):
+        f = 13.6 + (37.8 - u) * 1.92
+        cube(armor, -14, 14, u + 1, u + 2.2, f - 0.6, f + 0.6, 'metal')
     return m
 
 
@@ -249,7 +448,7 @@ def pair(b, r, u, f, mat):
 
 
 def groundcar():
-    """Closed six wheel car, four seats. Seat cushions end at u 9: see VehicleKind.GROUNDCAR."""
+    """Closed six wheel car, four seats, as published in 1.4.0. Seat cushions end at u 9: see VehicleKind.GROUNDCAR."""
     m = Model()
     body = m.bone('body')
 
@@ -284,9 +483,12 @@ def groundcar():
     box((-13, 13), (31, 33), (-22, 17), 'hull')                     # roof
     box((-9, 9), (33, 34), (-18, 12), 'accent')
     for f, name in ((-15, 'rear'), (1, 'mid'), (15, 'front')):
-        wheel(m, 'wheel_%s_left' % name, None, -13, 5, f, 4, 5)
-        wheel(m, 'wheel_%s_right' % name, None, 13, 5, f, 4, 5)
+        wheel(m, 'wheel_%s_left' % name, None, -13, 5, f, 4, 5, cut=4)
+        wheel(m, 'wheel_%s_right' % name, None, 13, 5, f, 4, 5, cut=4)
     return m
+
+
+CART_SCALE = 1.4
 
 
 def royal_cart():
@@ -318,6 +520,10 @@ def royal_cart():
     box((-7, 7), (11, 30), (-20, -19), 'dark')
     box((-2, 2), (11, 15), (17, 19), 'dark')                        # steering desk
     box((-5, 5), (15, 17), (16, 20), 'accent')
+    # Leto was some seven metres long by then. The scene keeps 3 x 5 blocks of ground for the cart: fill them.
+    for c in body['cubes']:
+        c['min'] = [round(x * CART_SCALE, 2) for x in c['min']]
+        c['size'] = [round(x * CART_SCALE, 2) for x in c['size']]
     return m
 
 
@@ -456,6 +662,28 @@ def suspensor_scarab():
     return m
 
 
-MODELS = {'sandbike': sandbike, 'buggy': buggy, 'ornithopter': ornithopter,
-          'groundcar': groundcar, 'royal_cart': royal_cart,
-          'suspensor_sled': suspensor_sled, 'suspensor_scarab': suspensor_scarab}
+def settle(build):
+    """Two faces in one plane flicker in game: the later cube of each pair comes out by a hair."""
+    def settled():
+        m = build()
+        for b in m.bones:
+            done = []
+            for c in b['cubes']:
+                ends = [sorted((a, a + s)) for a, s in zip(c['min'], c['size'])]
+                lo = [a for a, _ in ends]
+                hi = [max(z, a + 1) for a, z in ends]                   # under one pixel a face gets no texture in game
+                for axis in range(3):
+                    others = [d for d in done if all(
+                        min(hi[i], d[1][i]) - max(lo[i], d[0][i]) > 0.01 for i in range(3) if i != axis)]
+                    for side, out in ((lo, -0.06), (hi, 0.06)):
+                        while any(abs(d[side is hi][axis] - side[axis]) < 0.03 for d in others):
+                            side[axis] += out
+                c['min'], c['size'] = [round(a, 4) for a in lo], [round(z - a, 4) for a, z in zip(lo, hi)]
+                done.append((lo, hi))
+        return m
+    return settled
+
+
+MODELS = {'sandbike': settle(sandbike), 'buggy': settle(buggy), 'ornithopter': ornithopter,
+          'groundcar': groundcar, 'royal_cart': settle(royal_cart),
+          'suspensor_sled': suspensor_sled, 'suspensor_scarab': settle(suspensor_scarab)}

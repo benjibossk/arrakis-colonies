@@ -149,7 +149,7 @@ function srtSettle(s, run, id, aboard) {
   run.members = run.members.filter(m => m.id != id)
   srtSave(s)
   let p = frontOnline(s, id)
-  if (owed > 0) fieldGive(s, id, DV_MONEY.solari, owed)
+  if (owed > 0) fieldGive(s, id, DV_MONEY.solari, owed, 'sortie')
   if (p == null) return
   p.tell(TR(aboard && owed > 0 ? 'srt.paid' : owed > 0 ? 'srt.paid_part' : 'srt.paid_none', owed).color(aboard ? 'green' : 'gray'))
   if (first) addRep(p, 1, 'sortie', 'smugglers')

@@ -60,6 +60,11 @@ NEW_NAMES = {
 # fuel and kit texts, in the order of the LANG keys of the table
 LOCALES = ('en_us', 'fr_fr', 'de_de', 'es_es', 'it_it', 'pt_br', 'pl_pl', 'ru_ru', 'ja_jp', 'ko_kr', 'zh_cn')
 EXTRA = {
+    'variant.dune_vehicles.corrino': ['Corrino', 'Corrino', 'Corrino', 'Corrino', 'Corrino', 'Corrino', 'Corrino', 'Коррино', 'コリノ', '코리노', '科瑞诺'],
+    'variant.dune_vehicles.fremen': ['Fremen', 'Fremen', 'Fremen', 'Fremen', 'Fremen', 'Fremen', 'Fremeni', 'Фремены', 'フレメン', '프레멘', '弗雷曼人'],
+    'variant.dune_vehicles.bene_gesserit': ['Bene Gesserit', 'Bene Gesserit', 'Bene Gesserit', 'Bene Gesserit', 'Bene Gesserit', 'Bene Gesserit', 'Bene Gesserit', 'Бене Гессерит', 'ベネ・ゲセリット', '베네 게세리트', '贝尼·杰瑟里特'],
+    'variant.dune_vehicles.choam': ['CHOAM', 'CHOM', 'CHOAM', 'CHOAM', 'CHOAM', 'CHOAM', 'CHOAM', 'КАНИКТ', 'CHOAM', 'CHOAM', 'CHOAM'],
+    'tooltip.dune_vehicles.your_house': ['In the colours of your House', 'Aux couleurs de votre Maison', 'In den Farben deines Hauses', 'Con los colores de tu Casa', 'Nei colori della tua Casa', 'Nas cores da sua Casa', 'W barwach twojego rodu', 'В цветах вашего Дома', 'あなたの家の色', '당신 가문의 색상', '你的家族配色'],
     'item.dune_vehicles.fuel_can': ['Fuel Can', 'Bidon vide', 'Kanister', 'Bidón vacío', 'Tanica vuota', 'Galão vazio', 'Pusty kanister', 'Пустая канистра', '空の燃料缶', '빈 연료통', '空油罐'],
     'item.dune_vehicles.seed_oil_can': ['Seed Oil Can', 'Bidon d’huile de graines', 'Samenöl-Kanister', 'Bidón de aceite de semillas', 'Tanica di olio di semi', 'Galão de óleo de sementes', 'Kanister oleju z nasion', 'Канистра семенного масла', '種油缶', '씨앗 기름통', '籽油罐'],
     'tooltip.dune_vehicles.fuel_can': ['Fill it with seed oil under a Create spout.', 'Remplissez-le d’huile de graines sous un bec verseur Create.', 'Unter einem Create-Ausguss mit Samenöl füllen.', 'Llénalo de aceite de semillas bajo un surtidor de Create.', 'Riempila di olio di semi sotto un erogatore di Create.', 'Encha com óleo de sementes sob um bico de Create.', 'Napełnij olejem z nasion pod wylewką z Create.', 'Наполните семенным маслом под разливочным краном Create.', 'Createの注ぎ口で種油を詰める。', 'Create 주둥이 아래에서 씨앗 기름을 채웁니다.', '在机械动力的注液器下装入籽油。'],
@@ -135,7 +140,7 @@ def write_fuels(res, save):
              {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'dune_vehicles:item/' + name}})
 
 
-def write_data(res, save, variants):
+def write_data(res, save, variants, houses):
     assets = os.path.join(res, 'assets', 'dune_vehicles')
     data = os.path.join(res, 'data', 'dune_vehicles')
     for lang, row in LANG.items():
@@ -151,14 +156,13 @@ def write_data(res, save, variants):
         save(os.path.join(assets, 'lang', lang + '.json'), names)
     for name in NAMES:
         model = {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'dune_vehicles:item/' + name}}
-        if name == 'ornithopter':
-            model['overrides'] = [{'predicate': {'custom_model_data': i}, 'model': 'dune_vehicles:item/ornithopter_' + v}
-                                  for i, v in enumerate(variants) if i]
-            for i, v in enumerate(variants):
-                if i:
-                    save(os.path.join(assets, 'models', 'item', 'ornithopter_%s.json' % v),
-                         {'parent': 'minecraft:item/generated',
-                          'textures': {'layer0': 'dune_vehicles:item/ornithopter_' + v}})
+        looks = {'ornithopter': variants, 'buggy': houses}.get(name, [])
+        if looks:
+            model['overrides'] = [{'predicate': {'custom_model_data': i}, 'model': 'dune_vehicles:item/%s_%s' % (name, v)}
+                                  for i, v in enumerate(looks) if i]
+            for v in looks[1:]:
+                save(os.path.join(assets, 'models', 'item', '%s_%s.json' % (name, v)),
+                     {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'dune_vehicles:item/%s_%s' % (name, v)}})
         save(os.path.join(assets, 'models', 'item', name + '.json'), model)
 
     cond = [{'type': 'neoforge:mod_loaded', 'modid': 'create'},
@@ -172,10 +176,12 @@ def write_data(res, save, variants):
         'ornithopter': (['MPM', 'SES', 'PIP'], {'M': item('minecraft:phantom_membrane'), 'P': plate,
                         'S': item('create:brass_ingot'), 'E': item('create:precision_mechanism'), 'I': ingot}),
     }
+    # the mark of a buggy just made, whatever made it: Houses.java turns it into the House of the first player who holds it
+    made = {'buggy': {'components': {'minecraft:custom_data': {'NewBuggy': True}}}}
     for name, (pattern, key) in recipes.items():
         save(os.path.join(data, 'recipe', name + '.json'), {
             'neoforge:conditions': cond, 'type': 'minecraft:crafting_shaped', 'category': 'misc',
-            'pattern': pattern, 'key': key, 'result': {'id': 'dune_vehicles:' + name, 'count': 1}})
+            'pattern': pattern, 'key': key, 'result': dict({'id': 'dune_vehicles:' + name, 'count': 1}, **made.get(name, {}))})
 
     leather, sheet = item('minecraft:leather'), item('create:iron_sheet')
     kits = {

@@ -95,7 +95,7 @@ test('pay earned on the death screen is given once, with the new body', () => {
   assert.ok(at >= 0 && end > at)
   let back = null, data = {}
   const s = { persistentData: { getString: k => data[k] || '', putString: (k, v) => { data[k] = v } } }
-  const pay = new Function('Item', 'PlayerEvents', 'console', code.slice(at, end) + ';return routesPay')({ of: (id, n) => n }, { respawned: f => { back = f } }, console)
+  const pay = new Function('Item', 'PlayerEvents', 'console', 'ledAway', 'ledPaid', code.slice(at, end) + ';return routesPay')({ of: (id, n) => n }, { respawned: f => { back = f } }, console, () => {}, () => {})
   const body = alive => ({ uuid: 'u', server: s, got: 0, isAlive: () => alive, give(n) { this.got += n } })
   const dead = body(false), now = body(true), more = body(true)
   pay(dead, 100)

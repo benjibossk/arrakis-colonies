@@ -20,7 +20,7 @@ function tradeBuyIn(s, p, k, n) {
   if (dvAtTerminal(s, p, TRADE_REACH) != TRADE[k].from) return tradeNo(p, 'buy', [dvName(TRADE[k].from)])
   const cost = TRADE[k].cost * n
   if (dvCount(p, 'dune:solari') < cost) return tradeNo(p, 'money', [String(cost)])
-  dvTake(p, 'dune:solari', cost)
+  dvTake(p, 'dune:solari', cost, 'trade')
   p.give(Item.of(tradeItem(k), n))
   p.tell(TR('trade.bought', String(n), tradeName(k), String(cost)).color('green'))
 }
@@ -31,13 +31,13 @@ function tradeSellIn(s, p, k, n) {
   const held = Math.min(n, dvCount(p, tradeItem(k)))
   if (!held) return tradeNo(p, 'crate', [tradeName(k)])
   const book = tradeLoad(s)
-  dvTake(p, tradeItem(k), held)
+  dvTake(p, tradeItem(k), held, 'trade')
   const got = tradeSell(book, String(p.uuid), k, held, tradeNow(s))
   tradeSave(s, book)
   // a contract paid ahead of the day comes off the profit (dune_contracts.js)
   const profit = got.solari - held * TRADE[k].cost
   const levy = typeof quotaTakes == 'function' ? quotaTakes(s, profit) : 0   // dune_quota.js, only in the fourth era
-  routesPay(p, got.solari - levy - (typeof ctLevy == 'function' ? ctLevy(p, profit - levy) : 0))   // dune_plans.js
+  routesPay(p, got.solari - levy - (typeof ctLevy == 'function' ? ctLevy(p, profit - levy) : 0), 'trade')   // dune_plans.js
   if (levy > 0) p.tell(TR('e4_quota.levy', String(levy)).color('gray'))
   p.tell(TR('trade.sold', String(held), tradeName(k), String(got.solari)).color('green'))
 }

@@ -54,7 +54,7 @@ function wagesSpeak(s, p, c, name) {
   }
   if (dvCount(p, 'dune:solari') < price) { say('poor', price); return }
   delete wagesAsked[id]
-  dvTake(p, 'dune:solari', price)
+  dvTake(p, 'dune:solari', price, 'wages')
   s.persistentData.putLong(key, now + WAGES.ticks * (skill('wages2') ? 2 : 1))
   wagesRaise(c)
   say(skill('wages2') ? 'skill.common.wages_paid' : 'paid')

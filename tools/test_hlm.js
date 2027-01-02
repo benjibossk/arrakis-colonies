@@ -136,8 +136,8 @@ scenario()
 const DEFECTS = [
   ['the same foe counted again', s => s.replace('if (d.ids.indexOf(id) >= 0) return false', '')],
   ['a name bought twice', s => s.replace('if (hlmNamed(d) || n < 0', 'if (n < 0')],
-  ['a free name', s => s.replace('  dvTake(p, fee[0], fee[1])\n', '')],
-  ['a free step', s => s.replace('  hlmCost(d, at.kind).forEach(c => dvTake(p, c[0], c[1]))\n', '')],
+  ['a free name', s => s.replace("  dvTake(p, fee[0], fee[1], 'hlm')\n", '')],
+  ['a free step', s => s.replace("  hlmCost(d, at.kind).forEach(c => dvTake(p, c[0], c[1], 'hlm'))\n", '')],
   ['a step before its victories', s => s.replace("if (d.ids.length < HLM.steps[d.t].need) return 'young'", '')],
   ['the bonus on a shot', s => s.replace(' || e.source.immediate.id != a.id', '')],
   ['too strong a top', s => s.replace('dmg: 1,', 'dmg: 3,')],

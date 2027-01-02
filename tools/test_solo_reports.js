@@ -135,7 +135,7 @@ const DEFECTS = [
   ['a plan without a wish fails', testPlan, 'dune_plans_engine.js', swap('wanted ? missing.filter(k => wanted.indexOf(k) >= 0) : []', 'missing.filter(k => wanted.indexOf(k) >= 0)')],
   ['the raid is closed last', testRaid, 'dune_raid.js', both(swap("  data.run = null\n  s.persistentData.putString('dune_raid_history', JSON.stringify(past.slice(0, 12)))\n  drdSave(s)\n", "  s.persistentData.putString('dune_raid_history', JSON.stringify(past.slice(0, 12)))\n"),
     swap('  drdPrize(s, data, run, names)   // dune_raid_aims.js\n', '  drdPrize(s, data, run, names)\n  data.run = null\n  drdSave(s)\n'))],
-  ['a share of the raid is given before it is struck off', testRaid, 'dune_raid.js', swap('  delete data.owed[name]\n  drdSave(s)\n  frontGive(s, p, n)', '  frontGive(s, p, n)')],
+  ['a share of the raid is given before it is struck off', testRaid, 'dune_raid.js', swap("  delete data.owed[name]\n  drdSave(s)\n  frontGive(s, p, n, 'raid')", "  frontGive(s, p, n, 'raid')")],
   ['the camp is closed after the pay', testDig, 'dune_dig.js', both(swap("  digOwe(s, run.who, reward, 'dig_' + choice)\n  dffDone(s, data)\n  digHand(s, run.who)", "  digPay(s, run.who, reward, 'dig_' + choice)"), swap('  dffDeed(s)', '  dffDone(s, data)'))],
   ['the field is closed after the pay', testDig, 'dune_dig_fields.js', both(swap("  digOwe(s, run.who, reward, 'dig_' + choice)\n  dffDone(s, data)\n  digHand(s, run.who)", "  digPay(s, run.who, reward, 'dig_' + choice)"), swap('  dffDeed(s)\n', '  dffDone(s, data)\n'))],
   ['the share of a dig stays owed', testDig, 'dune_dig.js', swap('  delete data.owed[name]\n  digSave(s)\n', '')]

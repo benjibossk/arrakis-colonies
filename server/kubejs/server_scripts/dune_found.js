@@ -210,6 +210,7 @@ function fndGive(s, p) {
   const take = (item, have, want) => {
     let n = Math.min(want - have, dvCount(p, item))
     if (n <= 0) return have
+    ledTakes(p, item, n, 'found')
     s.runCommandSilent(`clear ${p.username} ${item} ${n}`)
     given += n
     return have + n
@@ -249,12 +250,13 @@ function fndBuy(s, p) {
   const key = fndKey(p), st = fndState(s, key)
   if (fndStage(st) != 'buy') return fndCard(s, p)
   if (dvCount(p, 'dune:solari') < FND.price) { p.tell(TR('found.poor', String(FND.price)).color('red')); return }
+  ledTakes(p, 'dune:solari', FND.price, 'found')
   s.runCommandSilent(`clear ${p.username} dune:solari ${FND.price}`)
   st.r = 1
   st.won = fndMembers(p)
   fndTeam(s, key).forEach(q => st.won.push(String(q.uuid)))
   fndSave(s, key, st)
-  dvGive(s, p, FND_HALL, 1)
+  dvGive(s, p, FND_HALL, 1, 'found')
   fndTool(s, p)
   fndTell(fndTeam(s, key), TR('found.title', p.username).color('green'))
   fndTeam(s, key).forEach(q => fndFree(s, q))
@@ -268,7 +270,7 @@ function fndFree(s, p) {
 function fndHand(s, p) {
   const kept = p.persistentData.getInt('dune_found_hall')
   if (kept > 0) {
-    dvGive(s, p, FND_HALL, kept)
+    dvGive(s, p, FND_HALL, kept, 'found')
     fndTool(s, p)
   }
   p.persistentData.putInt('dune_found_hall', 0)
@@ -277,7 +279,7 @@ function fndHand(s, p) {
 function fndTool(s, p) {
   if (p.persistentData.getBoolean('dune_found_tool')) return
   p.persistentData.putBoolean('dune_found_tool', true)
-  if (dvCount(p, FND_TOOL) <= 0) dvGive(s, p, FND_TOOL, 1)
+  if (dvCount(p, FND_TOOL) <= 0) dvGive(s, p, FND_TOOL, 1, 'found')
 }
 // Founded without the title, on a hall somebody else had set down (MineColonies asks nothing of us): a colony just
 // born is given up, the block stays (MineColonies takes it away with the colony: set back). A colony already living is left alone, and its owner is a holder.

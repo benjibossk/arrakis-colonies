@@ -104,6 +104,8 @@ class Scene:
         s.b = {tuple(int(v) for v in b['pos']): int(b['state']) for b in f['blocks'] if 'air' not in s.pal[int(b['state'])][0].split(':')[1].split('_')}
         s.shapes = {i: shape(*s.pal[i]) for i in set(s.b.values())}; s.cols = {i: colour(s.pal[i][0]) for i in s.shapes}
         s.men = men
+        s.drawn = []     # faces drawn by the mod: (four corners in blocks, normal, colour, alpha 0..255)
+        s.tilt = 0       # nose down, in degrees
 
     def grid(s, cut=()):
         sx, sy, sz = s.size; pad = 3
@@ -132,6 +134,8 @@ class Scene:
         n = np.array([-math.sin(a) * math.cos(e), math.sin(e), -math.cos(a) * math.cos(e)])
         r = np.array([-math.cos(a), 0, math.sin(a)]); u = np.cross(r, n); u = u if u[1] >= 0 or abs(e) > 1.5 else -u
         if abs(pitch) == 90: r, u = np.array([1., 0, 0]), np.array([0, 0, -1.])
+        if s.tilt:
+            t = math.radians(s.tilt); R = np.array([[1, 0, 0], [0, math.cos(t), math.sin(t)], [0, -math.sin(t), math.cos(t)]]); r, u, n = (w @ R for w in (r, u, n))
         q = px / N * 2   # supersampled twice
         # ambient occlusion: density of the matter around, box filter
         c = occ.astype(np.float32)
@@ -154,12 +158,18 @@ class Scene:
                 for da, db in ((0, 0), (1, 0), (1, 1), (0, 1)):
                     p = ce.copy(); p[:, o[0]] += da; p[:, o[1]] += db; quad.append(np.stack([p @ r * q, -(p @ u) * q], 1))
                 faces.append(((ex + .5 + nn * .5) @ n, np.stack(quad, 1), col))
+        A = [255] * sum(len(f[0]) for f in faces)
+        for pts, nn, col, al in s.drawn:
+            p = (np.array(pts) + 3) * N; nn = np.array(nn)      # 3: the margin of grid()
+            if nn @ n <= 1e-6 and al == 255: continue
+            sh = .70 + .26 * abs(nn @ light) + .20 * max(0, nn[1]) + .10 * abs(nn[2])
+            faces.append((np.array([p.mean(0) @ n]), np.stack([p @ r * q, -(p @ u) * q], 1)[None], np.array([col]) * sh)); A.append(al)
         dep = np.concatenate([f[0] for f in faces]); Q = np.concatenate([f[1] for f in faces]); C = np.concatenate([f[2] for f in faces])
         mn, mx = Q.min((0, 1)) - 16, Q.max((0, 1)) + 16
-        W, H = (int(v) for v in mx - mn); im = Image.new('RGB', (W, H), bg); dr = ImageDraw.Draw(im); Q = Q - mn
+        W, H = (int(v) for v in mx - mn); im = Image.new('RGB', (W, H), bg); dr = ImageDraw.Draw(im, 'RGBA'); Q = Q - mn
         C = np.clip(C, 0, 255).astype(int)
         for i in np.argsort(dep):
-            dr.polygon([tuple(v) for v in Q[i]], fill=(20, 18, 16) if black else tuple(C[i].tolist()))
+            dr.polygon([tuple(v) for v in Q[i]], fill=(20, 18, 16) if black else (*C[i].tolist(), A[i]))
         return im.resize((W // 2, H // 2), Image.LANCZOS)
 
 

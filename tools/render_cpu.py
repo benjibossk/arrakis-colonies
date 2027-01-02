@@ -41,7 +41,7 @@ def raster(tri, M, w, h, eye):
     sx, sy, depth, cw = (a.reshape(n, 3) for a in (sx, sy, depth, cw))
     tri = v.reshape(n, 3, 12)
     col = np.zeros((h, w, 3)); nrm = np.zeros((h, w, 3)); pos = np.zeros((h, w, 3)); zb = np.full((h, w), np.inf); hit = np.zeros((h, w), bool)
-    see = np.array([R.TEX[t][:, :, 3].min() < 250 for t in range(len(R.TEX))])[tri[:, 0, 8].astype(int)]
+    see = np.array([((R.TEX[t][:, :, 3] > 25) & (R.TEX[t][:, :, 3] < 242)).any() for t in range(len(R.TEX))])[tri[:, 0, 8].astype(int)]
     order = list(np.flatnonzero(~see)) + sorted(np.flatnonzero(see), key=lambda i: -depth[i].mean())
     for i in order:
         if eye and (clip[i * 3:i * 3 + 3, 3] < .05).any(): continue
@@ -63,7 +63,7 @@ def raster(tri, M, w, h, eye):
         bary /= bary.sum(1, keepdims=True)
         at = bary @ tri[i]
         t = R.TEX[int(tri[i, 0, 8])]
-        u = np.clip((np.clip(at[:, 6], .002, .998) * 16).astype(int), 0, 15); vv = np.clip((np.clip(at[:, 7], .002, .998) * 16).astype(int), 0, 15)
+        th, tw = t.shape[:2]; u = np.clip((np.clip(at[:, 6], .002, .998) * tw).astype(int), 0, tw - 1); vv = np.clip((np.clip(at[:, 7], .002, .998) * th).astype(int), 0, th - 1)
         tx = t[vv, u]
         keep = tx[:, 3] > 25
         yy, xx = np.nonzero(inside); yy, xx, at, tx = yy[keep] + y0, xx[keep] + x0, at[keep], tx[keep]

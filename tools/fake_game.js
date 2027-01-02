@@ -190,7 +190,8 @@ function boot(w, files, names, extra) {
     getServerBuildingManager: () => ({ getBuildings: () => values((c.buildings || []).map(b => ({ getBuildingLevel: () => b[1], getBuildingType: () => ({ getRegistryName: () => ({ getPath: () => b[0] }) }) }))) }) }))
   const ctx = vm.createContext(Object.assign({
     Math: M, console: { warn: t => w.bad.push(String(t)), info() {}, log() {} },
-    Java: { loadClass: n => n.indexOf('BlockPos') >= 0 || n.indexOf('phys.Vec3') >= 0 ? function (x, y, z) { this.x = x; this.y = y; this.z = z } : n.indexOf('IColonyManager') >= 0 ? { getInstance: () => ({ getColonies: colonies }) } : {} },
+    Java: { loadClass: n => n.indexOf('BlockPos') >= 0 || n.indexOf('phys.Vec3') >= 0 ? function (x, y, z) { this.x = x; this.y = y; this.z = z } : n.indexOf('IColonyManager') >= 0 ? { getInstance: () => ({ getColonies: colonies }) } : n.indexOf('ships.Aboard') >= 0 ? { of: p => p.aboard || null, find: (level, id) => w.craft && w.craft.id() == id ? w.craft : null } : {} },
+    wkpAboard: p => p.aboard || null,    // replaced by the one of dune_wikipeople_storm.js when that file is loaded
     CampHeightmap: {}, ServerEvents: group('ServerEvents'), EntityEvents: group('EntityEvents'), BlockEvents: group('BlockEvents'), ItemEvents: group('ItemEvents'), NativeEvents: group('NativeEvents'),
     PlayerEvents: group('PlayerEvents'), LevelEvents: group('LevelEvents'), Item: { of: (id, n) => ({ id, n: n || 1 }) }, Text: { of: text, translate: text },
     TR, TO, TJ: function (k, c) { return JSON.stringify(TO.apply(null, [k].concat(Array.prototype.slice.call(arguments, 2)))) },
@@ -200,6 +201,7 @@ function boot(w, files, names, extra) {
     dvPick: (sv, p, choices, color) => { const parts = []; choices.forEach(c => parts.push('  ', ctx.dvButton('csl.pick', color || 'aqua', c[1], typeof c[0] == 'string' ? TO(c[0]) : c[0]))); if (parts.length) ctx.dvTellraw(sv, p, parts) },
     dvTellraw: (sv, p, parts) => { ;(w.rows = w.rows || []).push(...parts); command('tellraw ' + p.username + ' ' + JSON.stringify([''].concat(parts))) },
     dvGive: require('./fake_give.js'), dvCount: count, dvTake: (p, id, n) => { p.items[id] = count(p, id) - n; if (p.items[id] < 0) w.bad.push('taken more than held: ' + id) },
+    ...require('./fake_ledger.js'),
     soundAt() {}, direction: () => 'n', campRelief: (lvl, x, z) => {
       let low = 999, high = -999
       for (let a = -8; w.hill && a <= 8; a += 4) for (let b = -8; b <= 8; b += 4) { const y = w.ground(x + a, z + b); low = Math.min(low, y); high = Math.max(high, y) }

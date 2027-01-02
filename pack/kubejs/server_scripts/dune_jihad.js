@@ -54,6 +54,7 @@ function jihadEnd(s) {
 function jihadWon(s, p, march) {
   actMates(s, p, ACT_NEAR).forEach(q => {
     q.give(Item.of('dune:solari', JIHAD_PAY))
+    ledNote(q, 'jihad', JIHAD_PAY)
     addRep(q, 6, 'jihad', getFaction(q))
     q.tell(TR(march ? 'jihad.won.march' : 'jihad.won.hold', String(JIHAD_PAY)).color('green'))
   })

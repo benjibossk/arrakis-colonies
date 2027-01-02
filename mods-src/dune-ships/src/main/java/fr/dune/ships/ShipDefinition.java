@@ -1,17 +1,21 @@
 package fr.dune.ships;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * One ship, read from {@code data/<namespace>/dune_ships/ship/<name>.json}. The front of the structure is north (-z).
@@ -31,11 +35,11 @@ import net.minecraft.util.StringRepresentable;
  * @param fuel         class of the engine in the fuel table: {@code ship}, or {@code shuttle} that also takes seed oil
  * @param house        House whose sworn players alone can craft the kit ({@link KitRecipe}); anyone may fly it
  * @param hook         can lift the cargo that the scripts offer ({@link Lifts})
- * @param previous     earlier hulls of this ship: one already built in a world still folds into its kit
+ * @param parts        what moves on it, and its earlier hulls
  */
 public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos pilotSeat, Mode mode, double speed,
                              double acceleration, double climb, double descend, double turn, double hoverHeight,
-                             int tank, double burn, String fuel, Optional<String> house, boolean hook, List<Design> previous) {
+                             int tank, double burn, String fuel, Optional<String> house, boolean hook, Parts parts) {
 
     /** A hull and the place of its helm. */
     public record Design(ResourceLocation structure, BlockPos helm) {
@@ -43,6 +47,81 @@ public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos
                 ResourceLocation.CODEC.fieldOf("structure").forGetter(Design::structure),
                 BlockPos.CODEC.fieldOf("helm").forGetter(Design::helm)
         ).apply(i, Design::new));
+    }
+
+    /**
+     * @param previous earlier hulls of this ship: one already built in a world still folds into its kit
+     * @param wings    blades drawn by the clients; the ship then glides and dives ({@link WingFlight})
+     * @param balloons drawn by the clients above a ship that carries a load ({@link fr.dune.ships.Balloons})
+     */
+    public record Parts(List<Design> previous, Optional<Wings> wings, Optional<Lift> balloons) {
+        static final MapCodec<Parts> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Design.CODEC.listOf().optionalFieldOf("previous", List.of()).forGetter(Parts::previous),
+                Wings.CODEC.optionalFieldOf("wings").forGetter(Parts::wings),
+                Lift.CODEC.optionalFieldOf("balloons").forGetter(Parts::balloons)
+        ).apply(i, Parts::new));
+    }
+
+    /**
+     * Balloons that fill while a load is winched up and until it is put down. No collision, no blocks.
+     *
+     * @param canvas  texture of one gore
+     * @param roots   where each comes out of the structure
+     * @param length  height of a full one, and its greatest radius, in blocks
+     * @param lean    how far its widest part stands aside from its root, away from the others
+     * @param inflate seconds to fill, and to empty
+     * @param cable   blocks of cable left between the hull and the load when it is up
+     */
+    public record Lift(ResourceLocation canvas, List<Vec3> roots, double length, double radius, double lean,
+                       double inflate, double deflate, double cable) {
+        static final Codec<Lift> CODEC = RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.fieldOf("canvas").forGetter(Lift::canvas),
+                Vec3.CODEC.listOf(1, 8).fieldOf("roots").forGetter(Lift::roots),
+                Codec.doubleRange(4, 120).fieldOf("length").forGetter(Lift::length),
+                Codec.doubleRange(1, 40).fieldOf("radius").forGetter(Lift::radius),
+                Codec.doubleRange(0, 40).optionalFieldOf("lean", 0.0).forGetter(Lift::lean),
+                Codec.doubleRange(0.5, 60).optionalFieldOf("inflate", 4.0).forGetter(Lift::inflate),
+                Codec.doubleRange(0.5, 60).optionalFieldOf("deflate", 6.0).forGetter(Lift::deflate),
+                Codec.doubleRange(0, 16).optionalFieldOf("cable", 0.0).forGetter(Lift::cable)
+        ).apply(i, Lift::new));
+
+        /** Middle of the roots, and of the bunch. */
+        public Vec3 middle() {
+            return roots.stream().reduce(Vec3.ZERO, Vec3::add).scale(1.0 / roots.size());
+        }
+    }
+
+    /**
+     * The blades of the right flank; those of the left one are their mirror image.
+     *
+     * @param axis   middle of the ship, along x, in the structure
+     * @param length of a blade, and its greatest width, in blocks
+     * @param vane   block whose texture the blade has, and the one of its leading edge
+     */
+    public record Wings(double axis, double length, double chord, Block vane, Block spar, List<Blade> blades) {
+        static final Codec<Wings> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.DOUBLE.fieldOf("axis").forGetter(Wings::axis),
+                Codec.doubleRange(2, 48).fieldOf("length").forGetter(Wings::length),
+                Codec.doubleRange(0.2, 6).optionalFieldOf("chord", 1.3).forGetter(Wings::chord),
+                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("vane").forGetter(Wings::vane),
+                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("spar").forGetter(Wings::spar),
+                Blade.CODEC.listOf(1, 8).fieldOf("blades").forGetter(Wings::blades)
+        ).apply(i, Wings::new));
+    }
+
+    /** Its root in the structure, and its three positions: degrees swept to the back from straight out, degrees up. */
+    public record Blade(Vec3 at, Angles spread, Angles folded, Angles dive) {
+        static final Codec<Blade> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Vec3.CODEC.fieldOf("at").forGetter(Blade::at),
+                Angles.CODEC.fieldOf("spread").forGetter(Blade::spread),
+                Angles.CODEC.fieldOf("folded").forGetter(Blade::folded),
+                Angles.CODEC.fieldOf("dive").forGetter(Blade::dive)
+        ).apply(i, Blade::new));
+    }
+
+    public record Angles(double sweep, double lift) {
+        static final Codec<Angles> CODEC = Codec.DOUBLE.listOf(2, 2).xmap(
+                l -> new Angles(l.get(0), l.get(1)), a -> List.of(a.sweep, a.lift));
     }
 
     public static final ResourceKey<Registry<ShipDefinition>> REGISTRY =
@@ -64,8 +143,20 @@ public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos
             Codec.STRING.optionalFieldOf("fuel", "ship").forGetter(ShipDefinition::fuel),
             Codec.STRING.optionalFieldOf("house").forGetter(ShipDefinition::house),
             Codec.BOOL.optionalFieldOf("hook", false).forGetter(ShipDefinition::hook),
-            Design.CODEC.listOf().optionalFieldOf("previous", List.of()).forGetter(ShipDefinition::previous)
+            Parts.CODEC.forGetter(ShipDefinition::parts)
     ).apply(i, ShipDefinition::new));
+
+    public List<Design> previous() {
+        return parts.previous;
+    }
+
+    public Optional<Wings> wings() {
+        return parts.wings;
+    }
+
+    public Optional<Lift> balloons() {
+        return parts.balloons;
+    }
 
     /** Translated name: {@code ship.<namespace>.<name>}. */
     public static MutableComponent name(ResourceLocation id) {
