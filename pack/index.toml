@@ -26666,7 +26666,7 @@ hash = "af669acf68253dbfe1109cba6f4d24a2dde29fb8afcae25296ad4c9312dcd2b7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ledger.js"
-hash = "8b945fc1ae5bde6db95b051bc53304e49af9891dc5f80b39681991dd7be3e90c"
+hash = "bf1ca96c7f0e65d96690449c5c8527570ad9a871cfb34599d10fa79a46cd6bab"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ledger_engine.js"
