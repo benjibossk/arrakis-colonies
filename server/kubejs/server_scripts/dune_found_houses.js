@@ -63,21 +63,23 @@ function fnhFlat(level, at, reach) {
   }
   return best
 }
-// The height of a place is known once somebody is near. No good ground: a few other places close by, always said, then
+// The height of a place is known once somebody is near. No good ground: another place close by, said once, or
 // the ground as it is. True when the place stands.
 function fnhSettle(s, st, at, team, name) {
   if (at.y !== undefined) return true
   const p = fnhNear(team, st, at, FNH.near)[0]
   if (!p || p.level.isPositionEntityTicking(new FrontPos(at.x, Math.floor(p.y), at.z)) != true) return false
   let g = fnhFlat(p.level, at, 14)
-  at.n = (at.n || 0) + 1
-  if (!g && at.n <= FNH.draws) {
-    let next = fnhDraw(s, st, at, 24, 40)
-    at.x = next.x
-    at.z = next.z
-    fndTell(team, TR('found.g.moved').color('gold'))
-    fnhAt(team, name, at)
-    return false
+  if (!g && !at.n) {
+    at.n = 1   // once: the place never wanders, and the player hears of it once
+    for (let i = 0; i < FNH.draws && !g; i++) g = fnhFlat(p.level, fnhDraw(s, st, at, 24, 40), 14)
+    if (g) {
+      at.x = g.x
+      at.z = g.z
+      fndTell(team, TR('found.g.moved').color('gold'))
+      fnhAt(team, name, at)
+      return false
+    }
   }
   g = g || errSpot(p.level, { x: at.x, y: p.y, z: at.z }, 0, 16) || { x: at.x, y: fnhHigh(p.level, at.x, at.z), z: at.z }
   at.x = g.x

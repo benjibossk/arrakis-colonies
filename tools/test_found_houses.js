@@ -376,6 +376,27 @@ HOUSES.filter(h => h !== 'fremen').forEach(h => {
   assert(!stop, 'the title of one House is the right of the team')
 }
 
+// bad ground: another place close by, said once; bad ground all around: where it is, and nothing said
+function ground(wide, defect) {
+  const w = world(['a'], 'harkonnen', defect), at = { x: 200, z: 0 }
+  w.home(); w.ctx.fndOath(w.players[0], 'harkonnen')
+  const level = w.players[0].level
+  level.getBlock = (x, y, z) => ({ id: Math.hypot(x - 200, z) <= wide ? 'minecraft:water' : 'minecraft:stone' })
+  let stands = false
+  for (let i = 0; i < 6 && !stands; i++) { w.go(at); stands = w.ctx.fnhSettle(w.server, w.st(), at, w.players, { key: 'x' }) }
+  assert(stands, 'the place stands in the end')
+  const told = w.heard('found.g.moved'), far = Math.hypot(at.x - 200, at.z)
+  if (wide < 100) assert(told === 1 && far > wide && far <= 60, `moved once to good ground close by: ${told} times, ${Math.round(far)} blocks`)
+  else assert(told === 0 && far <= 16, `nowhere better: it stays, ${told} times, ${Math.round(far)} blocks`)
+}
+for (let i = 0; i < 20; i++) { ground(24); ground(500) }
+;[['at.x = g.x\n      at.z = g.z\n      fndTell', 'fndTell'], ["fndTell(team, TR('found.g.moved').color('gold'))", '']].forEach(d => {
+  const was = SRC.houses, nl = s => was.indexOf('\r\n') >= 0 ? s.replace(/\n/g, '\r\n') : s
+  let seen = ''
+  try { ground(24, ['houses', nl(d[0]), d[1]]) } catch (err) { seen = String(err.message) }
+  assert(/moved once|stands in the end/.test(seen), 'a broken rule is not seen: ' + d[0] + ' ' + seen)
+})
+
 // the same rules broken on purpose
 const DEFECTS = [
   ['harkonnen', 'houses', "if (dvCount(p, 'minecraft:bread') < FNH.feed)", 'if (false)'],
@@ -409,4 +430,4 @@ DEFECTS.forEach(d => {
   assert(!/the defect changes/.test(seen), seen)
   if (process.env.SHOW) console.log(d[0], d[2].slice(0, 50), '->', seen.slice(0, 110))
 })
-console.log(`found, Houses: ${HOUSES.length} missions alone and with five, ${DEFECTS.length} defects seen`)
+console.log(`found, Houses: ${HOUSES.length} missions alone and with five, ${DEFECTS.length + 2} defects seen`)
