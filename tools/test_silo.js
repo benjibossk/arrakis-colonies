@@ -171,7 +171,7 @@ function models() {
 
 const rules = read(SRC + 'SiloRules.java'), js = read('server/kubejs/server_scripts/dune_silo.js'), java = f => read(SRC + f)
 sums(rules); wiring(java); script(js); words(); const count = models()
-assert(/id: 'silo'.*open: false/.test(read('server/kubejs/server_scripts/dune_lots_engine.js')), 'closed until its trial')
+assert(/id: 'silo'.*open: true/.test(read('server/kubejs/server_scripts/dune_lots_engine.js')), 'open since its server trial')
 
 // ---------- 5. injected defects ----------
 const swap = (src, a, b) => { const out = src.replace(a, b); assert(out != src, 'the defect changes something: ' + a); return out }
