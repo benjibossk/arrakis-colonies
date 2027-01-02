@@ -40,6 +40,11 @@
   },
   {
    "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)Die Fähre$()$(br2)Ab Ruf $(l)25$() verkauft der Schmugglerchef am Raumhafen von Arrakis ihren Bauplan: $(l)700$() Solari allein, $(l)1033$() zu zweit, $(l)1367$() zu dritt, $(l)1700$() ab vier Spielern.$(br2)Zahlen Sie in Raten. Der Preis steht ab der ersten Zahlung fest, und bis zuletzt können Sie Ihre Münzen zurücknehmen.$(br2)Der Bausatz braucht keinen Ornithopter, der Motor läuft mit Samenöl."
+  },
+  {
+   "type": "patchouli:text",
    "anchor": "floaters",
    "text": "$(l)Die Suspensorfahrzeuge$()$(br2)Die Karawane der Schmuggler verkauft die Baupläne bei gutem Ansehen.$(br)Transporter: $(l)4$() Sitze, $(l)9$() Fächer, Ansehen $(l)25$(), $(l)64$() Solari.$(br)Späher: $(l)1$() Sitz, kein Stauraum, Ansehen $(l)28$(), $(l)80$() Solari.$(br)Fähre: $(l)8$() Sitze, $(l)27$() Fächer, Ansehen $(l)40$(), $(l)128$() Solari.$(br2)Sie queren Furten, halten vor tiefem Wasser, und der Wurm hört sie. Die Fähre braucht Platz zum Wenden: Bug und Heck stoßen an Wände."
   }

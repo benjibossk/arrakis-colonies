@@ -23,6 +23,10 @@ for (const [id, list] of Object.entries(avoids)) {
 {
     const keep = sets['dune:caladan_keep'].placement, town = JSON.stringify((keep.around || {}).area);
     if (keep.type !== 'dune_creatures:one_site' || !town) bad.push('dune:caladan_keep must be a single place, with the ground of its town ("around")');
+    // a player of House Atreides lands about 500 blocks from the capital: the port of a home world is at 0, 0, and "around" counts from there
+    const from = (keep.around || {}).from, to = (keep.around || {}).to;
+    if (!(from >= 400 && to <= 600 && from < to)) bad.push(`dune:caladan_keep: ${from} to ${to} blocks from the port, 400 to 600 asked`);
+    if (!/\bcaladan: \{ dim: 'dune:caladan', x: 0, z: 0,/.test(fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_voyages.js'), 'utf8'))) bad.push('the Caladan port left 0, 0: the capital is no longer about 500 blocks away');
     for (const [id, set] of Object.entries(sets)) {
         const z = ((set.placement.apart || {}).from || []).find((o) => o.set === 'dune:caladan_keep');
         if (/^dune:(caladan|osc_ginaz)/.test(id) && id !== 'dune:caladan_keep' && (!z || JSON.stringify(z.box) !== town)) bad.push(`${id} may stand on the ground of the town of Caladan: run tools/keep_apart.py`);

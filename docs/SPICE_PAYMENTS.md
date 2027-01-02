@@ -12,7 +12,7 @@ Base rate: 4 spice for 10 solari, the price of a caravan in a calm market. A pri
 | use | where | amount | class |
 |---|---|---|---|
 | tribute to the Emperor | `dune_imperium.js` | by House and team | tribute |
-| the tribute that grows, its debt, the peace of a rebel House (lot `tribute_debt`, closed by default) | `dune_tribute.js` | price of the House times 1 to 3, see docs/GAMEPLAY_DESIGN.md | tribute |
+| the tribute that grows, its debt, the peace of a rebel House (lot `tribute_debt`, open) | `dune_tribute.js` | price of the House times 1 to 3, see docs/GAMEPLAY_DESIGN.md | tribute |
 | imperial quota | `dune_quota.js` | by stage | tribute |
 | last step of the imperial ladder | `dune_ladder.js` | 256 | tribute |
 | gift to a leader | `dune_leaders.js` | 16 | tribute |
@@ -32,7 +32,7 @@ Base rate: 4 spice for 10 solari, the price of a caravan in a calm market. A pri
 
 Waiting for a decision: the plan of the Guild ship (`dune:schematic_guild`) still asks 64 solari and 11 spice blocks. At the
 base rate this is about 311 solari, more than the two cells of a trade can hold (128). Its price is part of the work on the
-first ship.
+first ship. The shuttle no longer depends on it: its own plan is paid in solari only, in several payments (`docs/BALANCE.md`).
 
 ## What was paid in spice and is paid in solari
 

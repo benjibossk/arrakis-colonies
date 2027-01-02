@@ -12,6 +12,11 @@
    "type": "patchouli:text",
    "anchor": "spicerun",
    "text": "$(l)The spice run$()$(br2)Your counsellor leases a harvester and $(l)6$() men for $(l)40$() solari. Choose one of $(l)3$() fields, place your men, then start.$(br2)Keep a lookout: without one you hear the worm late. Call the carryall in time, or the worm takes everything. The hold keeps $(l)144$() spice, shared by the crew. Next lease after $(l)30$() minutes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "silo",
+   "text": "$(l)The spice silo$()$(br2)A hut that keeps the spice of the colony. Craft it from $(l)7$() planks, a build tool and a block of spice, place it with the build tool, then let your builder work.$(br2)Room by level: $(l)300$(), $(l)600$(), $(l)1200$(), $(l)2000$(), $(l)3000$().$(br2)Open the hut to bring or take spice. Whoever opens the huts may bring some; only those who run the colony may take it."
   }
  ]
 }

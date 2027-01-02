@@ -12,6 +12,11 @@
    "type": "patchouli:text",
    "anchor": "spicerun",
    "text": "$(l)La course à l'épice$()$(br2)Votre conseiller loue une moissonneuse et $(l)6$() hommes pour $(l)40$() solaris. Choisissez un champ sur $(l)3$(), placez vos hommes, puis lancez.$(br2)Gardez un guetteur : sans lui, vous entendez le ver trop tard. Appelez le porteur à temps, ou le ver prend tout. La soute garde $(l)144$() épices, partagées par l'équipage. Location suivante après $(l)30$() minutes."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "silo",
+   "text": "$(l)Le silo à épice$()$(br2)Une hutte qui garde l'épice de la colonie. Fabriquez-la avec $(l)7$() planches, un outil de construction et un bloc d'épice, posez-la avec l'outil, puis laissez faire votre ouvrier.$(br2)Contenance par niveau : $(l)300$(), $(l)600$(), $(l)1200$(), $(l)2000$(), $(l)3000$().$(br2)Ouvrez la hutte pour déposer ou retirer. Qui ouvre les huttes peut déposer ; seuls les dirigeants retirent."
   }
  ]
 }

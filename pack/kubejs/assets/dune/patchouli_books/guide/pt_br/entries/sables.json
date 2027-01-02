@@ -40,6 +40,11 @@
   },
   {
    "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)O ônibus espacial$()$(br2)Com $(l)25$() de reputação, o chefe dos contrabandistas, no espaçoporto de Arrakis, vende o esquema: $(l)700$() solari sozinho, $(l)1033$() em dois, $(l)1367$() em três, $(l)1700$() em quatro ou mais.$(br2)Pague em várias vezes. O preço fica fixo desde o primeiro pagamento, e você pode retomar suas moedas até quitá-lo.$(br2)O kit não pede ornitóptero, e o motor aceita óleo de sementes."
+  },
+  {
+   "type": "patchouli:text",
    "anchor": "floaters",
    "text": "$(l)Os veículos de suspensores$()$(br2)A caravana dos contrabandistas vende os esquemas a quem ela estima.$(br)Furgão: $(l)4$() lugares, $(l)9$() espaços, reputação $(l)25$(), $(l)64$() solaris.$(br)Batedor: $(l)1$() lugar, sem porta-malas, reputação $(l)28$(), $(l)80$() solaris.$(br)Transporte: $(l)8$() lugares, $(l)27$() espaços, reputação $(l)40$(), $(l)128$() solaris.$(br2)Passam por vaus, param diante de água funda, e o verme os ouve. O transporte precisa de espaço para virar: nariz e cauda batem nas paredes."
   }

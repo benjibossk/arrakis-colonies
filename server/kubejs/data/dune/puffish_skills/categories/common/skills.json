@@ -82,10 +82,10 @@
     "y": -25,
     "definition": "fight_reflexes"
   },
-  "fight_voice": {
+  "fight_steady": {
     "x": 30,
     "y": 25,
-    "definition": "fight_voice"
+    "definition": "fight_steady"
   },
   "fight_sardaukar": {
     "x": 90,

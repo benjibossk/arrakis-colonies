@@ -94,7 +94,7 @@ The rest is not fair game: kill a civilian during a kanly (colonist, visitor, vi
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 
-When the lot `tribute_debt` is open on your world, the tribute follows your town instead (your counsellor shows a line "The Emperor's tribute": what you owe, by when, what comes next):
+Once you have a colony and some missions behind you, the tribute follows your town instead (your counsellor shows a line "The Emperor's tribute": what you owe, by when, what comes next):
 - The price grows with your citizens and your town hall, up to twice the price of your House. Pay beside the counsellor or the Bashar.
 - **Late once**: a debt, no new step on the ladder of power, and the Empire buys your spice cheaper.
 - **Late twice**: a raid on your town, told a day before. Lost, a quarter of each good of your warehouses and some standing go. Beaten, the debt stays and another raid is told.

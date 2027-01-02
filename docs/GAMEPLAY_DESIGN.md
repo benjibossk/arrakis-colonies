@@ -492,7 +492,7 @@ Without an answer, the default applies.
 
 The review of 2026-12-24 in [VISION.md](VISION.md) challenges several choices of this document: the single difficulty note (section 6.1), and two rules that still wait for the owner: a duel between players, and no flight between worlds without the Guild. Its story points are built since 2026-12-24: the Bene Gesserit start on Wallach IX, the night Arrakeen fell, the named characters and one last act per House, open when the story is finished and the gauge is at 60.
 
-## 9b. The tribute that grows, and the rebel House (lot `tribute_debt`, closed by default)
+## 9b. The tribute that grows, and the rebel House (lot `tribute_debt`, open)
 
 Numbers: `TBT`, `dune_tribute_engine.js`. Game side: `dune_tribute.js`. Tests: `tools/test_tribute.js`. Trial: `/dune_tribute_debt`.
 

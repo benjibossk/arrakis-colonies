@@ -5,10 +5,10 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts')
 const LANGS = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8')
 const ENGINE = 'dune_ladder_engine.js', GAME = 'dune_ladder.js', ATOMICS = 'dune_atomics.js', TITLES = 'dune_titles_engine.js'
-const NAMES = 'LAD, LAD_TITLES, LAD_POSTS, LAD_FLAGS, ladTitle, ladNeeds, ladMissing, ladReady, ladRead, ladHolds, ladHead, ladMore, ladFacts, ladAll, ladState, ladBattle, ladChallenge, ladChallengeEnd, ladCourt, ladCard, atomicHead'
+const NAMES = 'LAD, LAD_TITLES, LAD_POSTS, LAD_HELD, LAD_FLAGS, ladTitle, ladNeeds, ladMissing, ladReady, ladRead, ladHolds, ladHead, ladMore, ladFacts, ladAll, ladState, ladBattle, ladChallenge, ladChallengeEnd, ladCourt, ladCard, atomicHead'
 
 function boot(edit) {
-  const w = { time: 24000 * 10, players: [], colonies: [], ticks: [], commands: {}, led: {}, notes: [], errors: [] }
+  const w = { real: 1.9e12, time: 24000 * 10, players: [], colonies: [], ticks: [], commands: {}, led: {}, notes: [], errors: [] }
   const src = f => (edit && edit[f] ? edit[f](read(f)) : read(f))
   const store = () => {
     const d = {}
@@ -24,6 +24,7 @@ function boot(edit) {
   const none = { commandRegistry() {}, tick() {}, loaded() {}, unloaded() {} }
   const ctx = vm.createContext({
     console: { error: m => w.errors.push(String(m)), log() {}, info() {}, warn() {} },
+    Date: { now: () => w.real }, PlayerEvents: { loggedIn: f => { w.login = p => f({ server: s, player: p }) } },
     Java: { loadClass: () => ({ fromString: x => x }) },
     ServerEvents: Object.assign({}, none, { tick: f => w.ticks.push(f), commandRegistry: f => f({ commands: { literal: node, argument: n => node('<' + n + '>') }, arguments: { PLAYER: { create: () => 0, getResult: (c, k) => c[k] }, INTEGER: { create: () => 0, getResult: (c, k) => c[k] } }, register: r => flat(r, '') }) }),
     joueurs: () => w.players.filter(p => p.on), getFaction: p => p.house, playerNamed: (_, n) => w.players.filter(p => p.on && p.username == n)[0] || null,
@@ -80,6 +81,20 @@ function grown(g, name, house, base) {
   return p
 }
 
+const DAY = 86400000
+// real days that go by with the server open, by half days; a minute of the game at the end of each
+function days(g, n) {
+  for (let left = n; left > 0; left -= 0.5) { g.w.real += Math.min(0.5, left) * DAY; g.s.tickCount = 677; for (let i = 0; i < 4; i++) g.w.ticks.forEach(f => f({ server: g.s })) }
+}
+// a head, the heir they named, and another who asked
+function court(g) {
+  const l = [grown(g, 'Ana', 'atreides', 10), grown(g, 'Bor', 'atreides', 20), grown(g, 'Cid', 'atreides', 30)]
+  ;['dune_ladder', 'dune_ladder ask', 'dune_ladder claim'].forEach(k => g.press(l[0], k))
+  g.press(l[2], 'dune_ladder'); g.press(l[2], 'dune_ladder ask')
+  g.press(l[0], 'dune_ladder name heir <player>', { player: l[1] })
+  return l
+}
+
 const T = {
   'eight steps, one title for each House and step': g => {
     assert.equal(Object.keys(g.LAD.need).length, 8)
@@ -131,17 +146,53 @@ const T = {
     g.press(p, 'dune_ladder'); assert.equal(g.step(p), 5)
     assert.equal(p.bag['dune:solari'], 750)
   },
-  'the heir: at once without a head, after seven days of silence with one': g => {
+  'the heir: at once without a head, after fourteen real days without one': g => {
     const a = grown(g, 'Ana', 'atreides', 10)
     g.press(a, 'dune_ladder'); assert(has(a, 'dune_ladder ask'))
     g.press(a, 'dune_ladder ask'); assert.equal(g.step(a), 6)
     g.press(a, 'dune_ladder claim')
     const b = grown(g, 'Bor', 'atreides', 20)
     g.press(b, 'dune_ladder'); g.press(b, 'dune_ladder ask')
-    assert.equal(g.step(b), 5); assert.equal(said(b, 'lad.asked').a[0], '7'); assert(!has(b, 'dune_ladder ask'))
+    assert.equal(g.step(b), 5); assert.equal(said(b, 'lad.asked').a[0], '14'); assert(!has(b, 'dune_ladder ask'))
     assert(said(a, 'lad.asks'))
-    g.w.time += 24000 * 6; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 5)
-    g.w.time += 24000; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 6)
+    // the days of the game do not count, and a head who is connected is never silent
+    g.w.time += 24000 * 400; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 5)
+    days(g, 20); g.press(b, 'dune_ladder'); assert.equal(g.step(b), 5); assert.equal(g.ladHead(a), true)
+    a.on = false
+    days(g, 13); g.press(b, 'dune_ladder'); assert.equal(g.step(b), 5); assert.equal(said(b, 'lad.asked').a[0], '1')
+    days(g, 1); assert.deepEqual([g.ladHead(a), g.ladHead(b)], [false, true], 'nobody was named: the one who asked')
+  },
+  'the heir takes the title after fourteen real days, the old head is told once': g => {
+    const [a, b, c] = court(g), H = () => g.ladAll(g.s).atreides
+    a.on = false
+    days(g, 13.9); assert.equal(g.ladHead(a), true); assert.equal(H().head.name, 'Ana')
+    g.press(b, 'dune_ladder'); assert.deepEqual(said(b, 'lad.heir').a, ['Ana', '1'])
+    // the one who only asked does not pass before the heir, and the title waits for an heir who is away
+    b.on = false; days(g, 3); assert.equal(H().head.name, 'Ana', 'the heir is away: the title waits')
+    b.on = true; days(g, 0.01); assert.equal(H().head.name, 'Bor')
+    assert.equal(g.w.notes.filter(m => m.key == 'lad.passed').length, 1); assert.equal(b.titles.bear, 'ruler')
+    assert.equal(H().posts.warmaster.name, 'Ana'); assert(!H().posts.heir)
+    a.on = true; a.said = []; g.w.login(a)
+    assert.deepEqual(said(a, 'lad.lost').a, ['14', 'Bor']); assert(said(a, 'lad.lost_post')); assert.equal(a.titles.bear, '')
+    a.said = []; g.w.login(a); assert(!said(a, 'lad.lost'), 'told once')
+    assert.equal(g.w.errors.length, 0, g.w.errors[0])
+  },
+  'a head who comes back in time, even on the last day, keeps the title': g => {
+    const [a, b] = court(g)
+    a.on = false; b.on = false; g.w.real += 30 * DAY; days(g, 0.01)
+    a.on = true; g.w.login(a); b.on = true; g.w.login(b); days(g, 0.01)
+    assert.equal(g.ladHead(a), true)
+    a.on = false; days(g, 13); a.on = true; g.w.login(a); a.on = false; days(g, 13); assert.equal(g.ladHead(a), true)
+  },
+  'an older save, and a server that was closed: nobody falls': g => {
+    const [a, b] = court(g), all = g.ladAll(g.s)
+    delete all.atreides.head.seen; g.s.persistentData.putString('dune_ladder', JSON.stringify(all)); g.s.persistentData.putString('dune_ladder_beat', '')
+    a.on = false; days(g, 1); assert.equal(g.ladHead(a), true)
+    g.w.real += 60 * DAY; g.w.login(b); g.press(b, 'dune_ladder'); assert.equal(g.ladHead(a), true, 'closed for sixty days')
+    days(g, 12); assert.equal(g.ladHead(a), true); days(g, 1.6); assert.equal(g.ladHead(b), true)
+    // the clock of the machine put back: nothing breaks, the count starts from the new date
+    b.on = false; g.w.real -= 500 * DAY; days(g, 1); assert.equal(g.ladHead(b), true)
+    days(g, 15); assert.equal(g.ladHead(b), false, 'a date in the future holds the title')
   },
   'the head names the heir, one post each': g => {
     const a = grown(g, 'Ana', 'atreides', 10), b = grown(g, 'Bor', 'atreides', 20), c = g.player('Cid', 'harkonnen')
@@ -155,6 +206,19 @@ const T = {
     assert.equal(g.step(b), 6)
     g.press(b, 'dune_ladder name mentat <player>', { player: a }); g.press(b, 'dune_ladder name mentat <player>', { player: g.player('Dio', 'atreides') }); g.press(a, 'dune_ladder name mentat <player>', { player: c }); g.press(a, 'dune_ladder name mentat <player>', { player: a })
     assert.deepEqual(Object.keys(g.ladAll(g.s).atreides.posts), ['heir'])
+  },
+  'the posts asked for, and the two old ones kept by who holds them': g => {
+    assert.deepEqual([...g.LAD_POSTS].sort(), ['counsellor', 'heir', 'mentat', 'spicemaster', 'swordmaster', 'warmaster'])
+    const [a, b] = court(g), d = g.player('Dio', 'atreides'), all = g.ladAll(g.s)
+    Object.assign(all.atreides.posts, { governor: { id: d.uuid, name: 'Dio' }, assassin: { id: 'u-gone', name: 'Eve' } })
+    g.s.persistentData.putString('dune_ladder', JSON.stringify(all))
+    g.press(a, 'dune_ladder house')
+    assert.deepEqual(a.said.filter(m => m.key == 'lad.post').map(m => m.a[1]), ['Bor', 'Eve', 'Dio']); assert(said(a, 'lad.old'))
+    assert(!a.buttons.some(x => /post (governor|assassin)/.test(x))); assert(!g.w.commands['dune_ladder post governor'])
+    assert.equal(a.buttons.filter(x => x.includes(' post ')).length, 6)
+    g.press(a, 'dune_ladder name spicemaster <player>', { player: d })
+    const P = g.ladAll(g.s).atreides.posts
+    assert.deepEqual(Object.keys(P).sort(), ['assassin', 'heir', 'spicemaster'], 'one post each, and the old post of another stays')
   },
   'one head for a House: the first who claims': g => {
     const a = grown(g, 'Ana', 'atreides', 10), b = grown(g, 'Bor', 'atreides', 20), c = grown(g, 'Cid', 'harkonnen', 30)
@@ -284,8 +348,13 @@ const T = {
     const a = grown(g, 'Ana', 'atreides', 10)
     g.press(a, 'dune_ladder'); g.press(a, 'dune_ladder ask'); g.press(a, 'dune_ladder claim')
     const b = grown(g, 'Bor', 'atreides', 20)
-    g.press(b, 'dune_ladder'); g.press(b, 'dune_ladder ask'); g.w.time += 24000 * 8
-    g.w.city = true; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 6)
+    g.press(b, 'dune_ladder'); g.press(b, 'dune_ladder ask')
+    g.w.city = true; g.w.towns = { [b.uuid]: 3 }
+    g.ladBattle.start = () => {}
+    // the head is here: nobody is named, and a rival may challenge seven game days after asking
+    g.w.time += 24000 * 6; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 5); assert(!has(b, 'dune_ladder challenge'), 'six days')
+    g.w.time += 24000; g.press(b, 'dune_ladder'); assert.equal(g.step(b), 5); assert(has(b, 'dune_ladder challenge'), 'seven days')
+    g.w.towns = {}
     let open = true, word = null, started = 0
     g.ladBattle.start = () => { started++ }; g.ladBattle.open = () => open; g.ladBattle.word = () => word
     g.press(b, 'dune_ladder'); assert(!has(b, 'dune_ladder challenge'), 'the towns are missing')
@@ -308,7 +377,7 @@ function texts() {
   Object.keys(g.LAD.need).forEach(n => { keys.add('lad.ask.' + n); Object.keys(g.LAD.need[n]).forEach(k => keys.add('lad.need.' + k)) })
   Object.keys(g.LAD.city).forEach(k => keys.add('lad.need.' + k))
   keys.add('lad.need.walls'); keys.add('atomic.head')
-  g.LAD_POSTS.forEach(k => keys.add('lad.post.' + k))
+  g.LAD_HELD.forEach(k => keys.add('lad.post.' + k))
   assert(keys.size > 80)
   const files = fs.readdirSync(LANGS).filter(f => f.endsWith('.json'))
   assert.equal(files.length, 11)
@@ -330,7 +399,16 @@ const DEFECTS = [
   swap(ENGINE, 'c.hall >= LAD.hall && ', ''),
   swap(ENGINE, 'if (n <= st.paid) return 0', ''),
   swap(ENGINE, '|| ladNum(f.missions) >= LAD.envoy', ''),
-  swap(ENGINE, '>= LAD.wait', '>= 0'),
+  swap(ENGINE, '= LAD_POSTS.concat(LAD_OLD)', '= LAD_POSTS'),
+  swap(ENGINE, '{ LAD_HELD.forEach', '{ LAD_POSTS.forEach'),
+  swap(ENGINE, 'away: 14', 'away: 7'),
+  swap(ENGINE, '!was || on(k.id) ? now', '!was ? now'),
+  swap(ENGINE, '!was || on(k.id) ? now', 'on(k.id) ? now'),
+  swap(ENGINE, 'was + shut', 'was'),
+  swap(ENGINE, 'Math.min(now, was + shut)', 'was + shut + 0 * now'),
+  swap(ENGINE, 'heir ? heir.id != who.id : ', ''),
+  swap(ENGINE, 'if (post) ladGive(H, post, lost)', ''),
+  swap(GAME, 'delete o.H.past[ladId(p)]', ''),
   swap(ENGINE, 'delete H.fight\n  if (!winner)', 'if (!winner)'),
   swap(ENGINE, 'ladGive(H, post, lost)', ''),
   swap(GAME, '&& sworn(id) == h', ''),

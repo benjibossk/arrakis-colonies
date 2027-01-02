@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.78'
 }
-version = '1.2.4'
+version = '1.3.0'
 group = 'fr.dune.pillards'
 base { archivesName = 'dune-pillards' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -14,7 +14,12 @@ neoForge {
 repositories {
     maven { url = 'https://maven.theillusivec4.top/' }
 }
+// the spice silo is a building of MineColonies: compiled against the jars of the pack (they are not in git)
+def packMods = (System.getenv('DUNE_MODS') ?: '../../server') + '/mods/'
+
 dependencies {
+    compileOnly files(packMods + 'minecolonies-1.1.1451-1.21.1-snapshot.jar', packMods + 'structurize-1.0.840-1.21.1.jar',
+        packMods + 'blockui-1.0.212-1.21.1-snapshot.jar')
     // the shield slot; the pack ships Curios, only its API is needed to compile
     compileOnly 'top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1:api'
 }

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "dune_pillards:block/blockhutspicesilo",
+      "y": 0
+    },
+    "facing=south": {
+      "model": "dune_pillards:block/blockhutspicesilo",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "dune_pillards:block/blockhutspicesilo",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "dune_pillards:block/blockhutspicesilo",
+      "y": 270
+    }
+  }
+}

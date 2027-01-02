@@ -266,8 +266,13 @@ Still open, in the game code: the minutes announced by the mission files `c1`, `
 | Production lines, all lots | about 13 to 37 h | no line was ever timed; about 26 lines in one game is doubtful |
 | Common quests | 6.0 to 15.0 h | time to find goods on a first game |
 | War goods | 0 to 13.8 h | not needed to win, so perhaps never made |
-| Vehicles, ships, rocket | 1.5 to 7 h | guess only |
+| Vehicles, ships, rocket | 1.5 to 7 h | guess only; the early shuttle below is inside this line |
 | Giedi Prime | 0 to 6 h | closed, and never seen in the game |
+
+**The early shuttle.** Its plan costs 700 solari for one player and 1,700 for a team of four (`docs/BALANCE.md`). With half
+of the early income set aside (250 solari an hour alone, 625 for four) that is 5.6 and 5.4 hours; the smuggler reputation of
+25 is earned by contracts during the same hours. The money comes from play already counted above, so the totals do not
+change: the plan moves the first ship earlier, it does not add hours. Calculated, never timed with a person.
 
 ## 7. Is 200 credible?
 

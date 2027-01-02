@@ -232,7 +232,7 @@ Reference: L08 (acolyte, sister, Reverend Mother, Voice, Missionaria Protectiva)
 | Quests | 2 | Chapter `cf_bene_gesserit` |
 | World | 2 | Wallach IX can be visited (Mother School, 2026-12-24); the start world is still Kaitain |
 | Vehicles, ships | 1 | No craft of their own |
-| Voices, names | 2 | The Voice implemented in `dune_voix.js` through the skill tag |
+| Voices, names | 2 | The Voice implemented in `dune_voix.js`, taught order by order by a Reverend Mother and used by the sisters (`dune_voix_school.js`) |
 
 ### Missing according to the lore
 

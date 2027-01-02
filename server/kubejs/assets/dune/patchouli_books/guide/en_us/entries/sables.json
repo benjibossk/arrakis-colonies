@@ -40,6 +40,11 @@
   },
   {
    "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)The shuttle$()$(br2)At $(l)25$() standing, the chief of the smugglers, at the spaceport of Arrakis, sells its plan: $(l)700$() solari alone, $(l)1033$() for two, $(l)1367$() for three, $(l)1700$() for four or more.$(br2)Pay in several times. The price holds from the first payment, and you can take your coins back until the plan is paid.$(br2)The kit needs no ornithopter, and the engine takes seed oil."
+  },
+  {
+   "type": "patchouli:text",
    "anchor": "floaters",
    "text": "$(l)The suspensor craft$()$(br2)The caravan of the smugglers sells their plans to those it trusts.$(br)Van: seats $(l)4$(), slots $(l)9$(), standing $(l)25$(), $(l)64$() solari.$(br)Spotter: seat $(l)1$(), no trunk, standing $(l)28$(), $(l)80$() solari.$(br)Shuttle: seats $(l)8$(), slots $(l)27$(), standing $(l)40$(), $(l)128$() solari.$(br2)They cross fords, stop before deep water, and the worm hears them on the sand. The shuttle needs room to turn: its nose and its tail stop at walls."
   }

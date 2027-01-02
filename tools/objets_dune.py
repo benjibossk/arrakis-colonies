@@ -487,6 +487,12 @@ BLUEPRINTS = {
     'guild': ((190, 132, 240), lambda d, c: (
         d.rounded_rectangle((3, 8, 36, 20), 5, outline=c), d.ellipse((29, 8, 37, 20), outline=c),
         d.ellipse((31, 11, 35, 17), fill=c), [d.line((x, 8, x, 20), fill=c) for x in (10, 17, 24)])),
+    # the shuttle, seen from the side: round nose, tail fin, two lifts below
+    'shuttle': ((120, 214, 255), lambda d, c: (
+        d.polygon([(3, 17), (6, 11), (13, 8), (31, 8), (36, 12), (36, 17)], outline=c), d.polygon([(28, 8), (34, 2), (36, 2), (35, 9)], fill=c),
+        d.rectangle((8, 11, 13, 13), fill=c), [d.rectangle((x, 11, x + 2, 13), fill=c) for x in (18, 23, 28)],
+        d.rectangle((9, 18, 15, 20), outline=c), d.rectangle((25, 18, 31, 20), outline=c),
+        d.line((10, 23, 14, 23), fill=c), d.line((26, 23, 30, 23), fill=c))),
     # the rare plans in three fragments (dune_plans.js)
     'accumulator': ((236, 212, 84), lambda d, c: (
         [d.rectangle((x, 8, x + 7, 23), outline=c) for x in (5, 16, 27)], [d.rectangle((x + 2, 5, x + 5, 8), fill=c) for x in (5, 16, 27)],

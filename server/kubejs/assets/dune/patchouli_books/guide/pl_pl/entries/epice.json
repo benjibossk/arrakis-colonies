@@ -12,6 +12,11 @@
    "type": "patchouli:text",
    "anchor": "spicerun",
    "text": "$(l)Wyprawa po przyprawę$()$(br2)Doradca wynajmie ci żniwiarkę i $(l)6$() ludzi za $(l)40$() solari. Wybierz jedno z $(l)3$() pól, rozstaw ludzi i zaczynaj.$(br2)Miej czujkę: bez niej późno usłyszysz czerwia. Wezwij carryall na czas, inaczej czerw zabierze wszystko. Ładownia mieści $(l)144$() przyprawy do podziału. Kolejny wynajem po $(l)30$() minutach."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "silo",
+   "text": "$(l)Silos na przyprawę$()$(br2)Chata, która przechowuje przyprawę kolonii. Zrób ją z $(l)7$() desek, narzędzia budowy i bloku przyprawy, postaw ją narzędziem i zostaw pracę budowniczemu.$(br2)Pojemność według poziomu: $(l)300$(), $(l)600$(), $(l)1200$(), $(l)2000$(), $(l)3000$().$(br2)Otwórz chatę, aby złożyć lub zabrać przyprawę. Zabierać może tylko kierownictwo kolonii."
   }
  ]
 }

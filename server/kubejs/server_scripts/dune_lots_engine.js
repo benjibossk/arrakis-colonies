@@ -54,6 +54,7 @@ const LOTS = [
   { id: 'errands', cmd: 'dune_errands', wave: 0, open: true, quiet: true, when: { oath: 1 }, key: 'dune_errands', t: 'b' },
   { id: 'titles', cmd: 'dune_titles', wave: 0, open: true, when: { oath: 1 }, need: 'errands', says: 'folk', key: 'dune_titles_on', t: 'b' },
   { id: 'surplus', cmd: 'dune_surplus', wave: 0, open: true, when: { colony: 1, mission: 3 }, says: 'colony', key: 'dune_surplus_on', t: 'b' },
+  { id: 'silo', cmd: 'dune_silo', wave: 0, open: true, when: { colony: 1 }, says: 'colony', key: 'dune_silo', t: 'b' },
   // wave 2: work and danger in the desert
   { id: 'createlife', cmd: 'dune_works', wave: 0, open: true, when: { colony: 1, mission: 2 }, says: 'colony', doc: 'dune_works', f: 'open' },
   { id: 'buriedrig', cmd: 'dune_buriedrig', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'desert', doc: 'dune_buriedrig', f: 'open' },
@@ -64,6 +65,8 @@ const LOTS = [
   { id: 'floaters', cmd: 'dune_floaters', wave: 0, open: true, when: { oath: 1, mission: 5 }, says: 'smugglers', key: 'dune_floaters', t: 'b' },
   { id: 'spicerun', cmd: 'dune_spicerun', wave: 0, open: true, when: { colony: 1, mission: 5 }, says: 'colony', key: 'spr_on', t: 'b' },
   { id: 'pilots', cmd: 'dune_hop', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'desert', key: 'hop_on', t: 'b' },
+  // the sisters use the Voice on who fights them (dune_voix_school.js); learning it does not wait for this
+  { id: 'voice', cmd: 'dune_voice', wave: 0, open: true, quiet: true, when: { oath: 1, mission: 1 }, key: 'dune_voice_on', t: 'b' },
   // wave 3: trials and war
   { id: 'ranks', cmd: 'dune_ranks', wave: 0, open: true, when: { oath: 1, mission: 2 }, says: 'house', key: 'rnk_on', t: 's' },
   { id: 'blade', cmd: 'dune_blade', wave: 0, open: true, when: { oath: 1, mission: 3 }, says: 'house', doc: 'dune_blade', f: 'open' },
@@ -73,7 +76,7 @@ const LOTS = [
   { id: 'trophies', cmd: 'dune_trophies', wave: 0, open: true, when: { colony: 1, mission: 4 }, says: 'house', key: 'dune_trophies_on', t: 'b' },
   { id: 'siege', cmd: 'dune_siege', wave: 0, open: true, when: { colony: 1, mission: 6 }, says: 'war', key: 'dune_siege_on', t: 'b' },
   { id: 'provoke', cmd: 'dune_provoke', wave: 0, open: true, when: { colony: 1, mission: 6 }, need: 'siege', says: 'war', key: 'dune_provoke_on', t: 'b' },
-  { id: 'tribute_debt', cmd: 'dune_tribute_debt', wave: 1, open: false, when: { colony: 1, mission: 4 }, says: 'house', key: 'dune_tbt_on', t: 'b' },
+  { id: 'tribute_debt', cmd: 'dune_tribute_debt', wave: 0, open: true, when: { colony: 1, mission: 4 }, says: 'house', key: 'dune_tbt_on', t: 'b' },
   { id: 'salusa', cmd: 'dune_salusa', wave: 0, open: true, when: { travel: 1, mission: 6 }, says: 'space', doc: 'dune_salusa', f: 'open' },
   // wave 4: the industries and the works of other worlds
   { id: 'industry', cmd: 'dune_industry', wave: 0, open: true, when: { colony: 1, mission: 4 }, says: 'colony', doc: 'dune_industry', f: 'open' },

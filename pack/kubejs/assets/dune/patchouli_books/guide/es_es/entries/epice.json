@@ -12,6 +12,11 @@
    "type": "patchouli:text",
    "anchor": "spicerun",
    "text": "$(l)La carrera de especia$()$(br2)Tu consejero alquila una cosechadora y $(l)6$() hombres por $(l)40$() solaris. Elige uno de $(l)3$() campos, coloca a tus hombres y empieza.$(br2)Ten un vigía: sin él oyes tarde al gusano. Llama al carryall a tiempo, o el gusano se lo lleva todo. La bodega guarda $(l)144$() de especia, a repartir. Otro alquiler tras $(l)30$() minutos."
+  },
+  {
+   "type": "patchouli:text",
+   "anchor": "silo",
+   "text": "$(l)El silo de especia$()$(br2)Una cabaña que guarda la especia de la colonia. Fabrícala con $(l)7$() tablones, una herramienta de construcción y un bloque de especia, colócala con la herramienta y deja trabajar a tu constructor.$(br2)Capacidad por nivel: $(l)300$(), $(l)600$(), $(l)1200$(), $(l)2000$(), $(l)3000$().$(br2)Abre la cabaña para depositar o retirar. Solo quien dirige la colonia retira."
   }
  ]
 }

@@ -40,6 +40,11 @@
   },
   {
    "type": "patchouli:text",
+   "anchor": "shuttle",
+   "text": "$(l)La navette$()$(br2)À $(l)25$() de réputation, le chef des contrebandiers, au spatioport d'Arrakis, vend son plan : $(l)700$() solaris seul, $(l)1033$() à deux, $(l)1367$() à trois, $(l)1700$() à quatre ou plus.$(br2)Payez en plusieurs fois. Le prix est fixé au premier versement, et vous pouvez reprendre vos pièces tant que le plan n'est pas payé.$(br2)Le kit se passe d'ornithoptère, et le moteur accepte l'huile de graines."
+  },
+  {
+   "type": "patchouli:text",
    "anchor": "floaters",
    "text": "$(l)Les engins à suspenseurs$()$(br2)La caravane des contrebandiers vend leurs schémas à ceux qu'elle estime.$(br)Fourgon: $(l)4$() places, $(l)9$() cases, réputation $(l)25$(), $(l)64$() solaris.$(br)Éclaireur: $(l)1$() place, sans coffre, réputation $(l)28$(), $(l)80$() solaris.$(br)Navette: $(l)8$() places, $(l)27$() cases, réputation $(l)40$(), $(l)128$() solaris.$(br2)Ils passent les gués, s'arrêtent devant l'eau profonde, et le ver les entend. La navette tourne au large : son nez et sa queue butent aux murs."
   }

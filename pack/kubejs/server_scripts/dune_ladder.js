@@ -32,6 +32,14 @@ function ladOpen(s, h) {
   return { all: all, H: H }
 }
 
+// The absence of the heads of the Houses, on the real clock. The moment it last ran is kept beside the ladder
+const ladNow = () => Number(Date.now())
+function ladBeat(s) {
+  const now = ladNow(), all = ladAll(s), on = joueurs(s).map(ladId), d = s.persistentData
+  if (ladClock(all, now, Number(d.getString(LAD_KEY + '_beat')) || 0, id => on.indexOf(id) >= 0)) ladSave(s, all)
+  d.putString(LAD_KEY + '_beat', String(now))
+}
+
 // ---------- read by the other systems ----------
 // is this player the head of their House? (dune_atomics.js)
 function ladHead(p) {
@@ -88,7 +96,8 @@ function ladFacts(s, p, st, H) {
   f.villages = ladTry('villages', 0, () => vilLed(vilLoad(s), planTeam(p), '', vilEra(s)))   // dune_villages.js
   f.aim = h && storyWon(p, 'war_aim') ? 1 : 0
   f.last = h && storyWon(p, 'last') ? 1 : 0
-  f.named = ladNamed(st, H, me, ladDay(s)) ? 1 : 0
+  f.named = ladNamed(st, H, me, ladNow()) ? 1 : 0
+  f.day = ladDay(s)
   if (st.lv < LAD_OWN - 1) return f   // the rest is only asked at the top
   const ids = ladTry('allies', [me], () => ladAllies(s, p, all))
   const held = ladCount(all.map(c => ({ hall: ladTry('hall', 0, () => ladHall(c)), c: c, holds: id => ladTry('rank', false, () => ladHolds(c, id)) })), ids)
@@ -139,9 +148,41 @@ function ladUnwear(s, p, h, H) {
   ttlPut(p, t)
   ttlShow(s, p)
 }
+// the head has not been seen for LAD.away real days: this player takes the title, if they are the heir
+function ladInherit(s, p, st, o) {
+  const r = ladSucceed(st, o.H, ladWho(p), ladDay(s), ladNow())
+  if (!r) return
+  ladSave(s, o.all)
+  s.tell(TR('lad.passed', r.lost.name, String(LAD.away), p.username, TR('house.' + st.h)).color('gold'))
+  if (st.paid < 7) ladHonour(s, p, st, 7)
+  else ladTry('title', null, () => ladWear(s, p, st.h, LAD_FLAGS[7]))
+  ladKeep(p, st)
+}
+// the old head comes back: who leads now, and the post that is theirs. Said once
+function ladReturn(s, p) {
+  const h = getFaction(p)
+  ladBeat(s)
+  if (!h) return
+  const o = ladOpen(s, h), was = o.H.past && o.H.past[ladId(p)]
+  if (!was) return
+  delete o.H.past[ladId(p)]
+  ladSave(s, o.all)
+  ladUnwear(s, p, h, o.H)
+  const post = ladPostOf(o.H, ladId(p))
+  if (ladIsHead(o.H, ladId(p))) return
+  p.tell(TR('lad.lost', String(LAD.away), was.by).color('gold'))
+  if (post) p.tell(TR('lad.lost_post', TR('lad.post.' + post)).color('yellow'))
+}
+PlayerEvents.loggedIn(e => {
+  const s = e.server, p = e.player
+  ladTry('clock', null, () => ladBeat(s))                                    // at once: a head who is back keeps the title
+  s.scheduleInTicks(120, () => ladTry('return', null, () => ladReturn(s, p)))   // after the other words of the connection
+})
 // -> what the cards need, after the steps that can be climbed now
 function ladLook(s, p) {
+  ladBeat(s)
   const st = ladState(p), o = st.h ? ladOpen(s, st.h) : { all: {}, H: { posts: {} } }
+  if (st.h) ladInherit(s, p, st, o)
   ladUnwear(s, p, st.h, o.H)
   let f = ladFacts(s, p, st, o.H)
   const up = typeof tbtFrozen == 'function' && tbtFrozen(p) ? [] : ladRise(st, f)   // dune_tribute.js: late with the tribute
@@ -156,6 +197,7 @@ function ladLook(s, p) {
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 1200 != 677) return
+  ladTry('clock', null, () => ladBeat(s))
   const list = joueurs(s)
   if (!list.length) return
   ladMem.turn = (ladMem.turn + 1) % list.length
@@ -185,12 +227,15 @@ function ladCard(s, p) {
     if (n == 6 && H.head) miss = miss.filter(x => x.id != 'capital')   // the head holds it: it is won with the title
     miss.forEach(x => p.tell(TR.apply(null, ['lad.need.' + x.id].concat(x.a.map(String))).color('gray')))
     if (n == 5 && f.aim && !f.named) {
-      if (st.ask) p.tell(TR('lad.asked', String(Math.max(1, LAD.wait - (ladDay(s) + 1 - st.ask)))).color('gray'))
+      if (st.ask) p.tell(TR('lad.asked', String(ladLeft(H, ladNow()))).color('gray'))
       else rows.push(['lad.go.ask', 'gold', '/dune_ladder ask'])
     }
     if (ladLate(p)) p.tell(TR('tbt.frozen').color('gold'))
+    if (H.head && H.posts.heir && H.posts.heir.id == ladId(p)) p.tell(TR('lad.heir', H.head.name, String(ladLeft(H, ladNow()))).color('yellow'))
+    let rival = n == 5 && H.head && ladContender(st, f)
+    if (rival) ladRival(f).forEach(x => p.tell(TR.apply(null, ['lad.need.' + x.id].concat(x.a.map(String))).color('gray')))
     if (n < 7 && ladHeirNow(p, H)) rows.push(['lad.go.claim', 'gold', '/dune_ladder claim'])
-    else if (n == 6 && !miss.length && !ladLate(p) && !ladBarred(p)) {
+    else if ((n == 6 && !miss.length || rival && !ladRival(f).length) && !ladLate(p) && !ladBarred(p)) {
       if (!H.head) rows.push(['lad.go.claim', 'gold', '/dune_ladder claim'])
       else {
         p.tell(TR('lad.held', H.head.name).color('yellow'))
@@ -230,7 +275,8 @@ function ladHousePage(s, p) {
   const o = ladLook(s, p), h = o.st.h, H = o.H
   if (!h) return ladCard(s, p)
   p.tell(TR('lad.house', TR('house.' + h), H.head ? H.head.name : TR('lad.nobody')).color('gold'))
-  LAD_POSTS.forEach(k => { if (H.posts[k]) p.tell(TR('lad.post', TR('lad.post.' + k), H.posts[k].name).color('yellow')) })
+  LAD_HELD.forEach(k => { if (H.posts[k]) p.tell(TR('lad.post', TR('lad.post.' + k), H.posts[k].name).color('yellow')) })
+  if (LAD_OLD.some(k => H.posts[k])) p.tell(TR('lad.old').color('gray'))
   if (ladIsHead(H, ladId(p))) {
     p.tell(TR('lad.give').color('gray'))
     dvPick(s, p, LAD_POSTS.map(k => ['lad.post.' + k, '/dune_ladder post ' + k]), 'gold')

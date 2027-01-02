@@ -47,6 +47,7 @@ function recorder() {
     campfireCooking: (out, i) => add({ type: 'minecraft:campfire_cooking', out: [out], in: [i] }),
     stonecutting: (out, i) => add({ type: 'minecraft:stonecutting', out: [out], in: [i] }),
     smithing: (out, t, b, a) => add({ type: 'minecraft:smithing_transform', out: [out], in: [t, b, a] }),
+    forEachRecipe() {},   // dune_resources.js adds to drill recipes that exist: they are read from the mods as they are
     remove: f => removed.push(f)
   }
   return new Proxy(api, { get: (t, k) => k in t ? t[k] : () => { throw new Error('unknown recipe call ' + String(k)) } })
