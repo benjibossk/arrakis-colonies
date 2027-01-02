@@ -38,15 +38,23 @@ public final class TurretRules {
         return part(progress, RISEN, OUT);
     }
 
-    /** The head goes down only once back in line with its well. Nothing moves without rotation. */
-    public static float next(float progress, boolean raise, boolean powered, boolean home) {
+    /**
+     * The head goes down only once back in line with its well, one step per tick. Nothing moves without rotation.
+     * rise is the time of the whole way up, in ticks: same movement, played faster.
+     */
+    public static float next(float progress, boolean raise, boolean powered, boolean home, int rise) {
         if (!powered) {
             return progress;
         }
         if (raise) {
-            return Math.min(OUT, progress + 1);
+            return Math.min(OUT, progress + OUT / Math.max(1, rise));
         }
         return home ? Math.max(0, progress - 1) : progress;
+    }
+
+    /** Whether the movement has just gone past a mark, either way. */
+    public static boolean leaves(float before, float now, float mark) {
+        return now > before ? before <= mark && now > mark : before >= mark && now < mark;
     }
 
     public static float wrap(float degrees) {

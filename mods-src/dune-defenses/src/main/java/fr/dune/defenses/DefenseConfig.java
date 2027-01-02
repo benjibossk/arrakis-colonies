@@ -16,6 +16,8 @@ public final class DefenseConfig {
             .comment("Rotation the control block needs, in RPM.").defineInRange("minSpeed", 16, 0, 256);
     public static final ModConfigSpec.DoubleValue STRESS = BUILDER
             .comment("Stress of a turret, in SU per RPM. Needs a restart.").defineInRange("stress", 8.0, 0, 1024);
+    public static final ModConfigSpec.IntValue RISE = BUILDER
+            .comment("Ticks a turret takes to come out. It always stows in 60.").defineInRange("rise", 24, 10, 200);
     public static final ModConfigSpec.IntValue HOLD = BUILDER
             .comment("Ticks a turret stays out after its last target.").defineInRange("hold", 200, 20, 6000);
 

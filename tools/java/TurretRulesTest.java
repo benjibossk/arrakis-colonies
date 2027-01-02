@@ -18,20 +18,38 @@ public class TurretRulesTest {
 
     static void movement() {
         float p = 0;
-        int ticks = 0;
-        for (; p < TurretRules.OUT; ticks++) {
-            float next = TurretRules.next(p, true, true, true);
-            check(next > p, "the head rises at each tick");
-            check(TurretRules.up(next) >= TurretRules.up(p), "never back down");
-            check(TurretRules.up(next) == 0 || TurretRules.door(next) == 1, "the doors are open before the head passes");
-            check(TurretRules.cap(next) == 0 || TurretRules.up(next) == 1, "the hats open once the head is out");
-            p = next;
+        for (int rise : new int[] {60, 24, 10, 37}) {
+            p = 0;
+            int ticks = 0;
+            int marks = 0;
+            for (; p < TurretRules.OUT && ticks < 1000; ticks++) {
+                float next = TurretRules.next(p, true, true, true, rise);
+                check(next > p, "the head rises at each tick");
+                check(TurretRules.up(next) >= TurretRules.up(p), "never back down");
+                check(TurretRules.up(next) == 0 || TurretRules.door(next) == 1, "the doors are open before the head passes");
+                check(TurretRules.cap(next) == 0 || TurretRules.up(next) == 1, "the hats open once the head is out");
+                for (float mark : new float[] {0, TurretRules.DOORS, TurretRules.RISEN}) {
+                    marks += TurretRules.leaves(p, next, mark) ? 1 : 0;
+                }
+                p = next;
+            }
+            check(ticks - rise >= 0 && ticks - rise <= 1 && TurretRules.cap(p) == 1, "out in the time of the config");
+            check(marks == 3, "each sound of the way up once");
         }
-        check(ticks == 60 && TurretRules.cap(p) == 1, "three seconds");
-        check(TurretRules.next(p, false, true, false) == p, "not stowed while turned");
-        check(TurretRules.next(p, false, true, true) == p - 1, "stowed once in line");
-        check(TurretRules.next(30, true, false, true) == 30 && TurretRules.next(30, false, false, true) == 30, "no rotation, no movement");
-        check(TurretRules.next(0, false, true, true) == 0, "stays closed");
+        int down = 0;
+        int marks = 0;
+        for (float q = p; q > 0; down++) {
+            float next = TurretRules.next(q, false, true, true, 24);
+            for (float mark : new float[] {0, TurretRules.DOORS, TurretRules.RISEN}) {
+                marks += TurretRules.leaves(q, next, mark) ? 1 : 0;
+            }
+            q = next;
+        }
+        check(down == 60 && marks == 2, "stowed in three seconds, whatever the way up");
+        check(TurretRules.next(p, false, true, false, 24) == p, "not stowed while turned");
+        check(TurretRules.next(p, false, true, true, 24) == p - 1, "stowed once in line");
+        check(TurretRules.next(30, true, false, true, 24) == 30 && TurretRules.next(30, false, false, true, 24) == 30, "no rotation, no movement");
+        check(TurretRules.next(0, false, true, true, 24) == 0, "stays closed");
     }
 
     static void aim() {

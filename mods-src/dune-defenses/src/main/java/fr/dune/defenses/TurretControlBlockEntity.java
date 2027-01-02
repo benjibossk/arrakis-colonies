@@ -84,6 +84,7 @@ public final class TurretControlBlockEntity extends KineticBlockEntity {
 
     // client only, for the frames between two ticks
     private float lastProgress;
+    private int rise = 60; // from the config of the server
     private float lastYaw;
     private float lastTilt;
 
@@ -431,15 +432,16 @@ public final class TurretControlBlockEntity extends KineticBlockEntity {
                 tilt = TurretRules.turn(tilt, 0);
             }
         }
-        progress = TurretRules.next(progress, raise, powered, TurretRules.home(yaw, tilt));
+        progress = TurretRules.next(progress, raise, powered, TurretRules.home(yaw, tilt),
+                level.isClientSide ? rise : DefenseConfig.RISE.get());
     }
 
     private void moved(float before) {
-        if (before == 0) {
+        if (TurretRules.leaves(before, progress, 0)) {
             sound(SoundEvents.IRON_TRAPDOOR_OPEN, 0.5f);
-        } else if (before == TurretRules.DOORS) {
+        } else if (TurretRules.leaves(before, progress, TurretRules.DOORS)) {
             sound(SoundEvents.PISTON_EXTEND, 0.5f);
-        } else if (before == TurretRules.RISEN) {
+        } else if (TurretRules.leaves(before, progress, TurretRules.RISEN)) {
             sound(raise ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.PISTON_CONTRACT, 0.7f);
         }
         if (progress == 0 || progress == TurretRules.OUT) {
@@ -642,6 +644,7 @@ public final class TurretControlBlockEntity extends KineticBlockEntity {
             tag.putFloat("Yaw", yaw);
             tag.putFloat("Tilt", tilt);
             tag.putInt("Target", targetId);
+            tag.putInt("Rise", DefenseConfig.RISE.get());
             Vec3 at = ship == null || level == null ? null : targetAt();
             if (at != null) {
                 tag.putDouble("X", at.x);
@@ -673,9 +676,10 @@ public final class TurretControlBlockEntity extends KineticBlockEntity {
         float now = tag.getFloat("Progress");
         if (clientPacket) {
             targetId = tag.getInt("Target");
+            rise = Math.max(1, tag.getInt("Rise"));
             shipAt = tag.contains("X") ? new Vec3(tag.getDouble("X"), tag.getDouble("Y"), tag.getDouble("Z")) : null;
             // a client in step keeps its own movement: no jerk
-            if (Math.abs(now - progress) > 4 || now == 0 || now == TurretRules.OUT) {
+            if (Math.abs(now - progress) > Math.max(4, 4 * TurretRules.OUT / rise) || now == 0 || now == TurretRules.OUT) {
                 progress = now;
             }
             if (Math.abs(TurretRules.wrap(tag.getFloat("Yaw") - yaw)) > 3 * TurretRules.TURN) {
