@@ -635,3 +635,95 @@ FND_MISSIONS.bene_gesserit = {
   }
 }
 
+// ---------- the smugglers: the seized cargo ----------
+// Two guards a crate, back to back with nothing: both turn the same way, so there is always a side they do not see.
+// The crate is taken by standing at it, and carried slowly; whoever falls or leaves loses it back to its place.
+function fnhWatch(s, key, st, team, live, at, what) {
+  const tag = fnhTag(key, st, what)
+  if (!fnhFolk(s, key, st, team, live, at, what, [['found.smu.guard', 'corrino/knight', -2, 0, 0], ['found.smu.guard', 'corrino/knight', 2, 0, 0]])) return false
+  const near = fnhNear(team, st, at, FNH.near)
+  if (!near.length) return false
+  at.a = ((at.a || 0) + FNH.turn) % 360
+  fnhRun(s, st, `execute as @e[type=minecraft:villager,tag=${tag}] at @s run tp @s ~ ~ ~ ${at.a} 0`)
+  const caught = near.filter(p => (live[tag] || []).some(en => fnhSees(en, at.a, p)))
+  at.e = caught.length ? (at.e || 0) + 1 : 0
+  caught.forEach(p => fnhBar(s, p, 'found.smu.glance', 'red'))
+  return at.e >= 2
+}
+// yaw 0 looks to +z and turns towards -x
+function fnhSees(en, yaw, p) {
+  const dx = p.x - en.x, dz = p.z - en.z, far = Math.hypot(dx, dz)
+  if (far > (p.isCrouching() ? FNH.low : FNH.sight)) return false
+  const off = Math.abs(((Math.atan2(-dx, dz) * 180 / Math.PI - yaw) % 360 + 540) % 360 - 180)
+  return off <= FNH.cone
+}
+const fnhHands = (x, p) => (x.r ? [x.r] : x.c).some(a => a.d == 2 && a.by == String(p.uuid))
+FND_MISSIONS.smugglers = {
+  start: (s, st, home) => ({ c: [0, 1, 2].map(i => Object.assign(fnhDraw(s, st, home, 80, 130, i / 3, 0.25), { d: 0, a: i * 120, w: {} })) }),
+  card: (s, p, key, st) => {
+    const x = st.x, done = x.c.filter(a => a.d == 3).length
+    if (x.r) { p.tell(TR('found.smu.card_book').color('gold')); if (x.r.d != 2) fnhAt([p], TR('found.smu.book_at'), x.r); return [] }
+    p.tell(TR('found.smu.card_crates', String(done), '3').color('gold'))
+    x.c.forEach(a => { if (a.d < 2) fnhAt([p], TR('found.smu.crate_at'), a) })
+    return []
+  },
+  second: (s, key, st, team, live) => {
+    const x = st.x, places = x.r ? [x.r] : x.c, name = x.r ? 'found.smu.book_at' : 'found.smu.crate_at'
+    places.forEach((at, i) => fnhCrate(s, key, st, team, live, at, (x.r ? 'r' : 'g') + i, name))
+    if (!x.r && x.c.every(a => a.d == 3)) {
+      st.n = 3
+      x.r = Object.assign(fnhDraw(s, st, x.home, 190, 240), { d: 0, a: 0, w: {} })
+      fnhSay(team, st, 'book', 'gold')
+      fnhAt(team, TR('found.smu.book_at'), x.r)
+    } else if (x.r && x.r.d == 3) fnhDone(s, st, team, 'burnt')
+  }
+}
+// d: 0 guarded, 1 the guards are awake or down, 2 carried by at.by, 3 brought home
+function fnhCrate(s, key, st, team, live, at, what, name) {
+  const x = st.x, more = Math.max(0, team.length - 1), big = what[0] == 'r', tag = fnhTag(key, st, what)
+  if (at.d == 3) return
+  if (at.d == 2) {
+    let q = team.filter(p => String(p.uuid) == at.by)[0]
+    if (!q || !q.isAlive() || String(q.level.dimension) != fnhDim(st)) {
+      at.d = at.w.won ? 1 : 0
+      at.by = ''
+      at.m = 0
+      fndTell(team, TR('found.smu.lost').color('red'))
+      fnhAt(team, TR(name), at)
+      return
+    }
+    s.runCommandSilent(`effect give ${q.username} minecraft:slowness 3 ${big ? 0 : 1} true`)
+    fnhBar(s, q, 'found.smu.carry', 'gold', String(Math.round(fnhFar(q, x.home))))
+    // the boss of Arrakis stands 6 west and 12 south of the counter (DV_SMUGGLERS)
+    if (!fnhNear([q], st, { x: x.home.x - 6, z: x.home.z + 12 }, 7).length) return
+    at.d = 3
+    at.by = ''
+    if (!big) {
+      st.n = x.c.filter(a => a.d == 3).length
+      fndTell(team, TR('found.smu.brought', q.username, String(st.n), '3').color('green'))
+    }
+    return
+  }
+  if (!fnhSettle(s, st, at, team, TR(name))) return
+  const near = fnhNear(team, st, at, FNH.near)
+  if (!near.length) return
+  fnhMark(s, st, at, big ? 'lectern' : 'barrel[facing=up]')
+  fnhGlow(s, st, at)
+  if (!at.d && fnhWatch(s, key, st, team, live, at, what)) { at.d = 1; fnhSay(team, st, 'awake', 'red') }
+  if (at.d == 1 && !at.w.won) {
+    fnhDrop(live, tag)
+    if (fnhFight(s, st, team, live, at, at.w, { tag: tag + 'f', house: 'corrino', n: big ? fndGuards(team.length) : 2 + more, min: 2, max: 7 }) != 'won') return
+    at.w.won = 1
+    fnhSay(team, st, 'clear', 'green')
+  }
+  const taker = fnhNear(near, st, at, 2.5).filter(p => !fnhHands(x, p))[0]
+  if (taker) fnhBar(s, taker, 'found.smu.lift', 'aqua')
+  if (!fnhStay(at, 't', !!taker, FNH.lift)) return
+  at.t = 0
+  at.by = String(taker.uuid)
+  fnhUnmark(s, st, at)
+  fnhDrop(live, tag)
+  at.s = 0
+  at.d = 2
+  fndTell(team, TR(big ? 'found.smu.book_taken' : 'found.smu.taken', taker.username).color('green'))
+}
