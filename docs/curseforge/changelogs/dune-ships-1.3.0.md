@@ -7,6 +7,4 @@
 - New: two operator commands, `/dune_ship riders` and `/dune_ship rehook`.
 - A ship you built before this version keeps its old hull and flies as before. Pack it into its kit and unfold it again to get the new hull.
 
-It also holds the changes of 1.2.0: the shuttle flies on seed oil, fuels are data shared with Dune - Vehicles, and a tank that is nearly full takes one last can.
-
 Needs the scripts of the same version of the modpack. Early beta, Minecraft 1.21.1, NeoForge.
